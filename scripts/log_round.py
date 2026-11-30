@@ -26,7 +26,7 @@ def git_push(message: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Log a golf round or driving range session to squad.json")
-    parser.add_argument("--player", default="minhao", help="Player ID in squad.json (default: minhao)")
+    parser.add_argument("--player", default="jmh", help="Player ID in squad.json (default: jmh)")
     parser.add_argument("--date", default=datetime.date.today().isoformat(), help="YYYY-MM-DD")
     parser.add_argument("--course", help="Golf course name, e.g. Bukit Jalil")
     parser.add_argument("--front9", type=int, help="Front 9 score")

@@ -5,6 +5,7 @@
 - **大吉隆坡球场交互地图与攻略**：锚定住处 **The Tropika Bukit Jalil (`3.05343, 101.67813`)**，13 座吉隆坡球场（含 **Bukit Jalil**、**KLGCC**、**The Mines**、**Saujana**、**Kota Permai** 等）自动按离家距离由近及远排序
 - **主场 18 洞逐洞攻略**：Bukit Jalil Golf & Country Resort 标准卡、破 90 策略与 150 颗球练习场方案
 - **周六球友战绩榜 & 破 90 进化曲线**：支持浏览器内临时记分、一键生成 OpenClaw / Telegram 同步命令
+- **18 洞四人组队高尔夫小游戏**：支持选择 **Bukit Jalil 主场 / KLGCC 旗舰西场 / The Mines**，内置 7 位球友按实力排行（`ADX > JHM > JMH > CSL > CLT > LMZ > LJ`），选择自己后随机抽签 4 人开球，完赛一键复制战报发球友群！
 - **中国免梯直连设计**：零 Google Fonts、零 Google Maps、零境外卡顿 CDN；内置高德中文地图 + Esri 卫星航拍切换
 
 ---

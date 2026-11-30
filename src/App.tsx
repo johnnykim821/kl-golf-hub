@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Newspaper, Map, Flag, Trophy, Compass, Wifi } from 'lucide-react';
+import { Newspaper, Map, Flag, Trophy, Compass, Wifi, Gamepad2 } from 'lucide-react';
 import newsJson from './data/news.json';
 import coursesJson from './data/courses.json';
 import bukitJalilJson from './data/bukitJalil.json';
@@ -9,14 +9,16 @@ import { NewsSection } from './components/NewsSection';
 import { CoursesSection } from './components/CoursesSection';
 import { BukitJalilSection } from './components/BukitJalilSection';
 import { SquadSection } from './components/SquadSection';
+import { GolfGameSection } from './components/GolfGameSection';
 
-type TabId = 'news' | 'courses' | 'bukit-jalil' | 'squad';
+type TabId = 'news' | 'courses' | 'bukit-jalil' | 'squad' | 'game';
 
 const NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeof Newspaper }[] = [
   { id: 'news', label: '每日高球速报', shortLabel: '每日速报', icon: Newspaper },
   { id: 'courses', label: '吉隆坡球场地图', shortLabel: 'KL球场', icon: Map },
   { id: 'bukit-jalil', label: 'Bukit Jalil 主场', shortLabel: '主场18洞', icon: Flag },
   { id: 'squad', label: '周六球友 & 破90', shortLabel: '球友战绩', icon: Trophy },
+  { id: 'game', label: '18洞高球小游戏', shortLabel: '打18洞', icon: Gamepad2 },
 ];
 
 export default function App() {
@@ -94,6 +96,7 @@ export default function App() {
         )}
         {activeTab === 'bukit-jalil' && <BukitJalilSection data={bukitJalilData} />}
         {activeTab === 'squad' && <SquadSection data={squadData} />}
+        {activeTab === 'game' && <GolfGameSection />}
       </main>
 
       {/* Footer */}
