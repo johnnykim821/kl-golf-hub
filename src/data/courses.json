@@ -1,0 +1,380 @@
+{
+  "origin": {
+    "name": "The Tropika Bukit Jalil",
+    "label": "我的住处 · The Tropika Bukit Jalil",
+    "lat": 3.05343,
+    "lng": 101.67813,
+    "address": "Jalan Jalil Perkasa 3, Bukit Jalil, 57000 Kuala Lumpur"
+  },
+  "courses": [
+    {
+      "id": "bukit-jalil",
+      "nameEn": "Bukit Jalil Golf & Country Resort",
+      "nameZh": "武吉加里尔高尔夫乡村度假村",
+      "area": "Bukit Jalil, KL",
+      "lat": 3.0537,
+      "lng": 101.6917,
+      "driveMinutes": "3-5 分钟",
+      "holes": 18,
+      "par": 72,
+      "tier": "HOME",
+      "difficulty": 3.5,
+      "weekdayFee": "RM 160 - 210",
+      "weekendFee": "RM 260 - 330",
+      "buggyCaddie": "含拼车球车；球童可选（建议周六早场提前预约）",
+      "bookingTip": "可通过球会电话、Deemples 或球友团订；周六早 7:30-8:30 最抢手，需提前一周锁 Tee Time。",
+      "weatherTip": "吉隆坡午后 15:00-17:30 常有雷阵雨，强烈建议周六开早场（7:15-8:15 开球）。",
+      "highlights": [
+        "就在 The Tropika 楼下，下班走路/开车几分钟即可去练习场打 150 颗球",
+        "球道起伏适中，前九第 5 洞（SI 1）和第 7 洞长四杆洞最考验开球",
+        "练习场灯光完善，晚上吃过晚饭去练球性价比极高"
+      ],
+      "cautions": [
+        "多处隐蔽水障与果岭前沙坑，不要盲目强攻，90-100 杆选手稳打 Par+1 策略最容易出成绩",
+        "周末早上停车场偏紧，建议提前 25 分钟到场热身推杆"
+      ],
+      "tags": ["楼下主场", "夜场练习场", "周六常规战"],
+      "isHome": true,
+      "isFeatured": true
+    },
+    {
+      "id": "kinrara",
+      "nameEn": "Kinrara Golf Club",
+      "nameZh": "金銮高尔夫俱乐部 (Kinrara)",
+      "area": "Puchong / Bandar Kinrara",
+      "lat": 3.0535,
+      "lng": 101.6360,
+      "driveMinutes": "8-12 分钟",
+      "holes": 18,
+      "par": 72,
+      "tier": "VALUE",
+      "difficulty": 3.0,
+      "weekdayFee": "RM 118 - 140",
+      "weekendFee": "RM 148 - 188",
+      "buggyCaddie": "通常含共享球车，球童非强制，整体开销极友好",
+      "bookingTip": "Deemples 上经常有好价拼组，临近 Bukit Jalil，适合临时起意加练 18 洞。",
+      "weatherTip": "地势相对平坦，雨后排水速度中等，大雨后部分低洼球道不能进车（Cart Path Only）。",
+      "highlights": [
+        "离 The Tropika 车程约 10 分钟，全巴生谷性价比最高的公共友好型球场之一",
+        "树荫多、节奏轻松，适合练铁杆距离控制和冲刺个人最佳杆数（PB）"
+      ],
+      "cautions": [
+        "果岭速度相比 KLGCC 偏慢，推杆需要果断送杆",
+        "部分球道偏窄且两侧大树林立，开球偏右容易进林子"
+      ],
+      "tags": ["离家极近", "超高性价比", "公共友好"],
+      "isHome": false,
+      "isFeatured": false
+    },
+    {
+      "id": "the-mines",
+      "nameEn": "The Mines Resort & Golf Club",
+      "nameZh": "绿野仙踪高尔夫度假村 (The Mines)",
+      "area": "Seri Kembangan",
+      "lat": 3.0314,
+      "lng": 101.7171,
+      "driveMinutes": "10-14 分钟",
+      "holes": 18,
+      "par": 71,
+      "tier": "CHAMPIONSHIP",
+      "difficulty": 4.5,
+      "weekdayFee": "会员嘉宾 / 酒店住客 RM 450+",
+      "weekendFee": "会员嘉宾 / 酒店住客 RM 650+",
+      "buggyCaddie": "强制球车与球童，服务标准高",
+      "bookingTip": "私密性很强的会员制球场，非会员通常需会员带客或通过合作酒店/高尔夫代理预约。",
+      "weatherTip": "大湖水面风向变化明显，下午起风时跨水球洞需要多拿半号到一号铁杆。",
+      "highlights": [
+        "由 Robert Trent Jones Jr. 在世界最大废弃露天锡矿湖改造而成，曾举办高尔夫世界杯与 LPGA 赛事",
+        "湖景震撼，球道养护和会所质感在大吉隆坡名列前茅"
+      ],
+      "cautions": [
+        "水障多且视觉压迫感强，多备几颗球；切忌对着旗杆硬冲水边果岭"
+      ],
+      "tags": ["锦标赛级", "绝美矿湖景观", "会员制"],
+      "isHome": false,
+      "isFeatured": true
+    },
+    {
+      "id": "kgns",
+      "nameEn": "Kelab Golf Negara Subang (KGNS)",
+      "nameZh": "梳邦国家高尔夫俱乐部 (KGNS)",
+      "area": "Petaling Jaya / Subang",
+      "lat": 3.0880,
+      "lng": 101.5963,
+      "driveMinutes": "16-22 分钟",
+      "holes": 36,
+      "par": 72,
+      "tier": "CLASSIC",
+      "difficulty": 3.5,
+      "weekdayFee": "RM 190 - 260 (访客)",
+      "weekendFee": "仅限会员/嘉宾为主",
+      "buggyCaddie": "可选步行或球车；老牌俱乐部氛围浓厚",
+      "bookingTip": "拥有 Putra 与 Kelana 两个 18 洞球场；访客建议挑周中时段，提前确认开放场次。",
+      "weatherTip": "古树参天，体感相对凉快，但需防备雷暴警报。",
+      "highlights": [
+        "马来西亚历史最悠久的传统球会之一，曾多次承办马来西亚公开赛",
+        "36 洞布局，传统林地风格，节奏优雅"
+      ],
+      "cautions": [
+        "老球场球道大树枝桠低垂，偏离球道后救球需学会压低弹道（Punch Shot）"
+      ],
+      "tags": ["36洞老牌名场", "林地经典"],
+      "isHome": false,
+      "isFeatured": false
+    },
+    {
+      "id": "klgcc",
+      "nameEn": "Kuala Lumpur Golf & Country Club (KLGCC)",
+      "nameZh": "吉隆坡高尔夫乡村俱乐部 (KLGCC / 原 TPC KL)",
+      "area": "Bukit Kiara, KL",
+      "lat": 3.1345,
+      "lng": 101.6362,
+      "driveMinutes": "18-24 分钟",
+      "holes": 36,
+      "par": 72,
+      "tier": "CHAMPIONSHIP",
+      "difficulty": 4.8,
+      "weekdayFee": "嘉宾 RM 380-480 / 国际访客 RM 800+",
+      "weekendFee": "嘉宾 RM 500-650 / 国际访客 RM 1000+",
+      "buggyCaddie": "标配豪华 GPS 球车 + 专业球童，球童读线水平全马顶级",
+      "bookingTip": "大马最顶级旗舰球场！西场（West）常年承办 PGA/LPGA（Maybank Championship），东场（East）升级改造后趣味性极佳。非会员建议找会员带打或提前通过官网/高端代理预约。",
+      "weatherTip": "拥有全马一流的地下真空排水系统（SubAir），雨后恢复速度极快，极少烂场。",
+      "highlights": [
+        "PGA Tour 与 LPGA 马来亚银行锦标赛举办地，大吉隆坡必打卡“朝圣级”球场",
+        "西场果岭速度常年保持 10-11+，草皮如地毯般细腻，沙坑白沙质感一流",
+        "会所餐饮（中餐、日料、西餐）水准极高，打完 18 洞聚餐体验满分"
+      ],
+      "cautions": [
+        "果岭速度快且暗线极多，下坡推杆一定要轻摸，千万多听球童建议",
+        "着装规范严格（必须有领球衣、高尔夫裤/短裤，禁止牛仔裤），提前 40 分钟到场感受顶级练习果岭"
+      ],
+      "tags": ["KL必打卡旗舰", "PGA/LPGA赛场", "西场&东场36洞"],
+      "isHome": false,
+      "isFeatured": true
+    },
+    {
+      "id": "palm-garden",
+      "nameEn": "Palm Garden Golf Club",
+      "nameZh": "棕榈园高尔夫俱乐部 (IOI Resort City)",
+      "area": "Putrajaya / Serdang",
+      "lat": 2.9646,
+      "lng": 101.7137,
+      "driveMinutes": "16-20 分钟",
+      "holes": 18,
+      "par": 72,
+      "tier": "RESORT",
+      "difficulty": 3.8,
+      "weekdayFee": "RM 240 - 300",
+      "weekendFee": "RM 360 - 460",
+      "buggyCaddie": "含球车，球童可选/周末常见强制",
+      "bookingTip": "从 Bukit Jalil 走 MEX 或 SILK 往南非常顺畅，紧邻 IOI City Mall，打完球方便和球友或家人逛街吃饭。",
+      "weatherTip": "球场开阔山地起伏，暴晒时段紫外线强，注意防晒与补水。",
+      "highlights": [
+        "18 洞全新升级设计（原 27 洞精华重组），球道宽阔气派、果岭维护优良",
+        "发球台居高临下视野极佳，适合尽情挥一号木"
+      ],
+      "cautions": [
+        "山地风向和落差较大，选杆需计算上下坡码数修正（上坡加 1 杆、下坡减半杆）"
+      ],
+      "tags": ["宽阔山地场", "紧邻IOI大商场", "养护优良"],
+      "isHome": false,
+      "isFeatured": false
+    },
+    {
+      "id": "rsgc",
+      "nameEn": "Royal Selangor Golf Club (RSGC)",
+      "nameZh": "皇家雪兰莪高尔夫俱乐部 (RSGC)",
+      "area": "KLCC / Jalan Tun Razak",
+      "lat": 3.1448,
+      "lng": 101.7170,
+      "driveMinutes": "18-25 分钟",
+      "holes": 45,
+      "par": 72,
+      "tier": "CHAMPIONSHIP",
+      "difficulty": 4.2,
+      "weekdayFee": "会员带客制（约 RM 400-600）",
+      "weekendFee": "仅限会员及互惠球会嘉宾",
+      "buggyCaddie": "百年皇室传统，支持步行+球童或球车",
+      "bookingTip": "严格会员制，但如果有海外互惠球会会籍或会员朋友邀请，绝对值得体验一次。",
+      "weatherTip": "地处吉隆坡市中心黄金地段，早场打球避开市区早晚高峰堵车。",
+      "highlights": [
+        "始建于 1893 年，全亚洲最古老的传奇球会之一，抬头就是双子塔与 TRX 摩天大楼天际线",
+        "Old Course 与 New Course 风格迥异，历史厚重感无可替代"
+      ],
+      "cautions": [
+        "严格执行礼仪与慢打管理，球友组需注意保持 4 小时 15 分钟内完成 18 洞的节奏"
+      ],
+      "tags": ["百年皇室名门", "双子塔天际线", "严格会员制"],
+      "isHome": false,
+      "isFeatured": false
+    },
+    {
+      "id": "glenmarie",
+      "nameEn": "Glenmarie Golf & Country Club",
+      "nameZh": "格林玛丽高尔夫乡村俱乐部",
+      "area": "Shah Alam",
+      "lat": 3.0941,
+      "lng": 101.5755,
+      "driveMinutes": "20-25 分钟",
+      "holes": 36,
+      "par": 72,
+      "tier": "CHAMPIONSHIP",
+      "difficulty": 4.3,
+      "weekdayFee": "RM 280 - 380",
+      "weekendFee": "RM 450 - 580",
+      "buggyCaddie": "含球车，球童可选或强制（视场地与时段）",
+      "bookingTip": "Garden Course 相对宽容美观，Valley Course 挑战更大（曾举办欧亚杯 EurAsia Cup）。",
+      "weatherTip": "靠近梳邦机场区域，偶尔有飞机低空掠过，声音习惯就好。",
+      "highlights": [
+        "36 洞锦标赛品质，Max Wexler 经典设计，整体养护一直处于巴生谷第一梯队",
+        "Garden 场非常适合球友周末聚会出大片"
+      ],
+      "cautions": [
+        "Valley 场起伏剧烈且狗腿洞多，第一次打容易打穿球道，强烈建议看码数本或带球童"
+      ],
+      "tags": ["欧亚杯赛场", "Garden & Valley 36洞", "品质稳定"],
+      "isHome": false,
+      "isFeatured": false
+    },
+    {
+      "id": "saujana",
+      "nameEn": "Saujana Golf & Country Club",
+      "nameZh": "绍嘉纳高尔夫乡村俱乐部 (Saujana)",
+      "area": "Shah Alam / Subang",
+      "lat": 3.1049,
+      "lng": 101.5766,
+      "driveMinutes": "20-26 分钟",
+      "holes": 36,
+      "par": 72,
+      "tier": "CHAMPIONSHIP",
+      "difficulty": 4.7,
+      "weekdayFee": "RM 350 - 480",
+      "weekendFee": "RM 550 - 700+",
+      "buggyCaddie": "强制球车与球童",
+      "bookingTip": "Palm Course 外号“眼镜蛇（The Cobra）”，曾多次举办欧巡马来西亚公开赛；想玩得轻松一点可选 Bunga Raya 场。",
+      "weatherTip": "沟壑起伏明显，雷雨天果岭周围泥坡较滑，请穿抓地力好的防滑球鞋。",
+      "highlights": [
+        "东南亚最负盛名的锦标赛场地之一，Palm Course 难度与设计感俱佳",
+        "棕榈林与山谷峡谷景观非常有东南亚特色"
+      ],
+      "cautions": [
+        "Palm 场第 2 洞等标志性深谷洞极易爆洞，90 杆选手切忌贪远，安全放球上球道最关键"
+      ],
+      "tags": ["眼镜蛇魔鬼场", "欧巡赛历史名场", "36洞"],
+      "isHome": false,
+      "isFeatured": true
+    },
+    {
+      "id": "sungai-long",
+      "nameEn": "Sungai Long Golf & Country Club",
+      "nameZh": "双溪龙高尔夫乡村俱乐部",
+      "area": "Kajang / Cheras",
+      "lat": 3.0460,
+      "lng": 101.7950,
+      "driveMinutes": "20-25 分钟",
+      "holes": 18,
+      "par": 72,
+      "tier": "CLASSIC",
+      "difficulty": 4.1,
+      "weekdayFee": "RM 220 - 290",
+      "weekendFee": "RM 360 - 460",
+      "buggyCaddie": "含共享球车，球童可选",
+      "bookingTip": "从 Bukit Jalil 走 SUKE / Cheras-Kajang 高速向东直达，周末球友换换口味的好选择。",
+      "weatherTip": "部分球洞坡度大，雨天驾驶球车下坡请控速。",
+      "highlights": [
+        "马来西亚第一座 Jack Nicklaus（金熊尼克劳斯）签名球场",
+        "沙坑造型辨识度极高，果岭周边的短杆切推很考验手感"
+      ],
+      "cautions": [
+        "尼克劳斯标志性“深脸沙坑”和炮台果岭，进沙坑后优先考虑一杆脱困上果岭，不要贪心贴旗"
+      ],
+      "tags": ["金熊尼克劳斯设计", "沙坑挑战", "车程顺畅"],
+      "isHome": false,
+      "isFeatured": false
+    },
+    {
+      "id": "tropicana",
+      "nameEn": "Tropicana Golf & Country Resort",
+      "nameZh": "丽阳高尔夫乡村度假村 (Tropicana)",
+      "area": "Petaling Jaya",
+      "lat": 3.1382,
+      "lng": 101.5880,
+      "driveMinutes": "22-28 分钟",
+      "holes": 27,
+      "par": 72,
+      "tier": "RESORT",
+      "difficulty": 3.7,
+      "weekdayFee": "RM 240 - 320",
+      "weekendFee": "RM 360 - 480",
+      "buggyCaddie": "含球车，球童可选；支持夜场高尔夫（West 9洞）",
+      "bookingTip": "最大的特色之一是**夜场灯光球场**！如果周中下班不想只打练习场，可以约球友打一场 9 洞夜场，凉快不晒太阳。",
+      "weatherTip": "夜场露水重，果岭速度会比白天明显变慢。",
+      "highlights": [
+        "大吉隆坡最受欢迎的夜场高尔夫体验地之一",
+        "27 洞（East 18 + West 9），会所设施齐全，华人球友氛围浓厚"
+      ],
+      "cautions": [
+        "周边别墅住宅密集，开球左右大曲容易出界（OB），注意控制发球稳定性"
+      ],
+      "tags": ["人气夜场高尔夫", "27洞", "华人球友多"],
+      "isHome": false,
+      "isFeatured": false
+    },
+    {
+      "id": "seri-selangor",
+      "nameEn": "Kelab Golf Seri Selangor",
+      "nameZh": "斯里雪兰莪高尔夫俱乐部",
+      "area": "Kota Damansara, PJ",
+      "lat": 3.1486,
+      "lng": 101.5911,
+      "driveMinutes": "23-30 分钟",
+      "holes": 18,
+      "par": 72,
+      "tier": "VALUE",
+      "difficulty": 4.2,
+      "weekdayFee": "RM 160 - 210",
+      "weekendFee": "RM 260 - 330",
+      "buggyCaddie": "含球车，公开球场预约极方便",
+      "bookingTip": "全马口碑最好的公共球场之一（曾举办亚巡雪兰莪大师赛），Deemples 或官网都能轻松预订。",
+      "weatherTip": "果岭起伏大、速度快，雨后依然保持不错滚速。",
+      "highlights": [
+        "Ross Watson 设计，用公共球场的价格享受锦标赛级别的果岭挑战",
+        "发球视觉设计极富策略性，每洞都需要动脑选杆"
+      ],
+      "cautions": [
+        "著名的“魔鬼果岭”暗坡多，攻果岭宁可停在旗杆下坡侧（短一点），切忌打穿到上坡留快推"
+      ],
+      "tags": ["全马顶级公共场", "挑战性果岭", "亚巡赛场地"],
+      "isHome": false,
+      "isFeatured": false
+    },
+    {
+      "id": "kota-permai",
+      "nameEn": "Kota Permai Golf & Country Club",
+      "nameZh": "哥打柏迈高尔夫乡村俱乐部",
+      "area": "Kota Kemuning, Shah Alam",
+      "lat": 3.0031,
+      "lng": 101.5430,
+      "driveMinutes": "22-28 分钟",
+      "holes": 18,
+      "par": 72,
+      "tier": "CHAMPIONSHIP",
+      "difficulty": 4.5,
+      "weekdayFee": "RM 290 - 430",
+      "weekendFee": "RM 510 - 670",
+      "buggyCaddie": "球车与球童另计，但球场品质完全对得起票价",
+      "bookingTip": "从 Bukit Jalil 走 KESAS 高速一路向西直达，不堵车 25 分钟以内即到，周六特种兵打卡极佳！",
+      "weatherTip": "球场排水全马数一数二，草皮维护堪称强迫症级别。",
+      "highlights": [
+        "常年稳居马来西亚 Top 3 球场，与 KLGCC 齐名的果岭速度标杆",
+        "Ross Watson 代表作，湖景与宽阔球道结合，视觉与打感双巅峰"
+      ],
+      "cautions": [
+        "快速且起伏大的果岭极易三推，开球前务必在练习果岭花 15 分钟适应推杆速度"
+      ],
+      "tags": ["全马Top3神场", "KESAS直达", "丝滑快果岭"],
+      "isHome": false,
+      "isFeatured": true
+    }
+  ]
+}

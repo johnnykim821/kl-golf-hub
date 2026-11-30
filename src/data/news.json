@@ -1,0 +1,78 @@
+{
+  "updatedAt": "2026-11-30 07:30 MYT",
+  "updatedBy": "KL Fairway 自动情报引擎 (Ollama qwen3.5:9b + GitHub Actions)",
+  "items": [
+    {
+      "id": "dpwt-hatton-dubai-2026",
+      "category": "DP_WORLD",
+      "titleZh": "欧巡赛收官战：泰瑞尔·哈顿称霸迪拜 DP World 巡回锦标赛，收获第 9 座欧巡桂冠",
+      "titleEn": "Tyrrell Hatton Dominates DP World Tour Championship in Dubai for 9th Tour Title",
+      "summaryZh": "在迪拜朱美拉高尔夫庄园落幕的欧巡赛赛季总决赛中，英格兰名将泰瑞尔·哈顿展现极强压制力夺得冠军，这也是他职业生涯第 9 座 DP World Tour 冠军奖杯。季后赛阶段新换上的 Ping G450 LST 一号木表现抢眼。",
+      "keyTakeaway": "球友启示：哈顿在高压决胜轮依然采用“铁杆混搭”（4-6 号容错 i240 + 7-P 操控 Blueprint S），业余 90 杆球友更应该在长铁上果断选高容错型号。",
+      "source": "DP World Tour / Plugged In Golf",
+      "publishedAt": "2026-11-28",
+      "url": "https://www.europeantour.com/dpworld-tour/news/",
+      "tags": ["欧巡赛总决赛", "Tyrrell Hatton", "WITB夺冠球包"]
+    },
+    {
+      "id": "pga-marco-penge-rsm-2026",
+      "category": "PGA",
+      "titleZh": "PGA 巡回赛：马可·彭奇在 RSM 精英赛斩获生涯首冠，PXG 巡回赛迎来背靠背夺冠",
+      "titleEn": "Marco Penge Captures Breakthrough First PGA Tour Win at The RSM Classic",
+      "summaryZh": "经历移居美国、伤病休整与更换新球具品牌等一系列变动后，PXG 签约球手 Marco Penge 在 RSM 精英赛稳住领先优势捧起个人首座美巡赛冠军，并帮助 PXG 在 PGA 巡回赛连续两周登顶。",
+      "keyTakeaway": "球友启示：新换球杆后需要完整的磨合周期，像每天练习场 150 颗球这样固定节奏建立肌肉记忆，比频繁瞎换杆管用得多。",
+      "source": "PGA Tour News",
+      "publishedAt": "2026-11-27",
+      "url": "https://www.pgatour.com/news",
+      "tags": ["PGA巡回赛", "RSM Classic", "PXG"]
+    },
+    {
+      "id": "lpga-cme-iwai-2026",
+      "category": "LPGA",
+      "titleZh": "LPGA 赛季收官战：CME 巡回锦标赛圆满落幕，岩井明爱决赛轮 14/14 上球道惊艳全场",
+      "titleEn": "LPGA Season Wraps at CME Group Tour Championship with Elite Ball-Striking Display",
+      "summaryZh": "2026 赛季 LPGA 在佛罗里达那不勒斯迎来 CME 巡回锦标赛收官之战。日本球星岩井明爱在决赛轮交出 14/14 全部上球道、16/18 标上果岭的教科书级击球表现；本赛季 LPGA 全面升级的四倍 TrackMan 追踪转播也令球迷大呼过瘾。",
+      "keyTakeaway": "球友启示：女子职业球手的节奏与控球精度最适合业余球友学习——不必追求极限挥速，把上球道率提上来，破 90 水到渠成。",
+      "source": "LPGA Official",
+      "publishedAt": "2026-11-26",
+      "url": "https://www.lpga.com/news",
+      "tags": ["LPGA", "CME锦标赛", "挥杆节奏"]
+    },
+    {
+      "id": "gear-hatton-ping-g450-2026",
+      "category": "GEAR",
+      "titleZh": "球具解析：哈顿迪拜夺冠球包拆解——Ping G450 LST 一号木配 Qi35 三号木混搭思路",
+      "titleEn": "WITB Breakdown: Ping G450 LST Driver, Qi35 3-Wood & Ping i240/Blueprint Combo",
+      "summaryZh": "哈顿在季后赛果断将新款 Ping G450 LST（9° 配 Diamana TB 60 TX）放入球包，同时搭配 TaylorMade Qi35 15° 三号木、Ping G450 Max 21° 七号木，以及 Ping PLD Oslo 400 原型大槌推杆，成为近期球具圈热议焦点。",
+      "keyTakeaway": "球具建议：越来越多巡回赛高手把“7 号木（21°）”放进主力球包替代难打的 3/4 号铁，在吉隆坡偏湿软的球道上，7 号木高弹道停球超好用！",
+      "source": "GolfWRX / Plugged In Golf",
+      "publishedAt": "2026-11-29",
+      "url": "https://www.golfwrx.com/",
+      "tags": ["球具评测", "Ping G450", "7号木趋势"]
+    },
+    {
+      "id": "gear-putter-trend-2026",
+      "category": "GEAR",
+      "titleZh": "年度球具趋势：高 MOI 大槌推杆与“零扭矩”中插推杆全面统治巡回赛果岭",
+      "titleEn": "2026 Tour Gear Trend: High-MOI Mallets & Low-Torque Center-Shafted Putters Surge",
+      "summaryZh": "回顾整个 2026 赛季，以 TaylorMade Spider 系列为代表的高容错大槌推杆，以及 Odyssey、Scotty Cameron 推出的低扭矩中插（Zero-Torque / Center-Shafted）推杆在美巡与欧巡果岭大放异彩，显著降低了短推时的杆面扭转。",
+      "keyTakeaway": "球友启示：如果你在 Bukit Jalil 或 KLGCC 快果岭上经常 3 码内推偏，试挥一支高 MOI 大槌或低扭矩推杆，立竿见影减少三推。",
+      "source": "MyGolfSpy / GolfWRX",
+      "publishedAt": "2026-11-25",
+      "url": "https://mygolfspy.com/",
+      "tags": ["推杆科技", "零扭矩推杆", "高MOI"]
+    },
+    {
+      "id": "players-rory-irons-2026",
+      "category": "PLAYERS",
+      "titleZh": "球星动态：小麦赛季中尝试凹背铁杆后回归刀背，引发“容错与手感”热议",
+      "titleEn": "Rory McIlroy's Cavity-Back Experiment & Return to Blades Sparks Iron Debate",
+      "summaryZh": "罗里·麦克罗伊今年一度尝试更具容错性的凹背铁杆，但在大赛高压环境下最终仍回归陪伴多年的刀背铁杆。与此同时，FootJoy 公布欧巡赛年度数据：全年拿下 17 场冠军且球鞋全场占有率超 64%。",
+      "keyTakeaway": "吉隆坡实战提示：马来西亚球场露水重且午后多阵雨，一双防水抓地力强的球鞋（如 FootJoy 系列）比你想象中更影响下盘稳定。",
+      "source": "MyGolfSpy / LoveLiveGolf",
+      "publishedAt": "2026-11-24",
+      "url": "https://mygolfspy.com/",
+      "tags": ["Rory McIlroy", "铁杆选择", "FootJoy"]
+    }
+  ]
+}

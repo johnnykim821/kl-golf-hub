@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --augusta-deep: #0E3B2B;
+    --augusta-green: #14533C;
+    --augusta-soft: #E8F0EC;
+    --ivory-bg: #F6F4EC;
+    --gold-accent: #C59B42;
+    --ink: #18241E;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--ivory-bg);
+    color: var(--ink);
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: Georgia, "Songti SC", "STSong", "Noto Serif SC", "Times New Roman", serif;
+  }
+
+  .font-mono-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom Leaflet polish for Masters Editorial aesthetic */
+.leaflet-container {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  background: #DCE6E0;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  border: 1px solid rgba(20, 83, 60, 0.16);
+  box-shadow: 0 12px 30px rgba(14, 59, 43, 0.14);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
+
+.golf-pin-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 11px;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(14, 59, 43, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.golf-pin-badge:hover {
+  transform: scale(1.12);
+}

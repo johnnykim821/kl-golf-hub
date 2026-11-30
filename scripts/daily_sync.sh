@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$REPO_DIR"
+
+echo "=== [KL Fairway] Daily Local Ollama Sync ($(date '+%Y-%m-%d %H:%M:%S')) ==="
+
+# 1. Pull latest changes if remote is configured
+if git remote get-url origin >/dev/null 2>&1; then
+  git pull --rebase origin main || true
+fi
+
+# 2. Fetch RSS & summarize in Chinese with local Ollama qwen3.5:9b
+python3 scripts/update_news.py --use-ollama --model qwen3.5:9b --max-items 12
+
+# 3. Commit & push if news.json changed
+if ! git diff --quiet src/data/news.json; then
+  git add src/data/news.json
+  git commit -m "chore(news): daily Ollama golf news update $(date '+%Y-%m-%d')"
+  if git remote get-url origin >/dev/null 2>&1; then
+    git push origin main
+    echo "[OK] Pushed updated news to GitHub!"
+  else
+    echo "[INFO] Local commit created. Add a GitHub remote 'origin' to auto-publish."
+  fi
+else
+  echo "[INFO] No news changes today."
+fi

@@ -1,0 +1,43 @@
+{
+  "clubName": "Bukit Jalil Golf & Country Resort",
+  "clubNameZh": "武吉加里尔高尔夫乡村度假村",
+  "designer": "Max Wexler",
+  "openedYear": 1995,
+  "par": 72,
+  "distanceFromHome": "就在 The Tropika Bukit Jalil 楼下（约 1.5 km / 3-5 分钟车程）",
+  "drivingRange": {
+    "bays": "双层灯光练习场（夜场氛围极佳）",
+    "routine": "工作日下班晚饭后 · 固定 150 颗球训练打卡",
+    "focusTips": [
+      "前 30 颗：56°/PW 挖起杆半挥杆热身，找甜点击球声音与节奏",
+      "中 70 颗：7 号铁 / 8 号铁主力铁杆定向训练，瞄准明确目标果岭",
+      "后 30 颗：一号木（Driver）控制挥速在 80%，优先保证落点在球道内",
+      "最后 20 颗：模拟 100 码以内切攻救球，这是从 94 杆突破到 89 杆的核心分水岭"
+    ]
+  },
+  "sub90Blueprint": {
+    "currentPB": 94,
+    "targetScore": 89,
+    "strategySummary": "在 Bukit Jalil（Par 72）破 90，意味着全场可以容忍 17 个 +1（Bogey）且只需保 1 个 Par！核心不是抓鸟，而是把 +3（爆洞）和 OB/下水清零。"
+  },
+  "holes": [
+    { "hole": 1, "par": 4, "si": 3, "blueYards": 342, "whiteYards": 318, "redYards": 276, "hazard": "开局难度指数 SI 3，左右侧均有树林与起伏", "strategy": "第 1 洞刚热身身体偏紧，建议用最稳的木杆/小鸡腿放到 200 码球道中央，两上两推保帕，三上两推 +1 也完全接受。", "squadNote": "周六早场第一洞经常有球友看，放松节奏，别一上来就猛抡。" },
+    { "hole": 2, "par": 4, "si": 9, "blueYards": 363, "whiteYards": 326, "redYards": 300, "hazard": "中长四杆洞，果岭前沙坑护卫", "strategy": "开球瞄球道中偏左，第二杆选够距离的铁杆，宁大勿短避开果岭前沙坑。", "squadNote": "白梯 326 码，开球正常后只需 8/9 号铁攻果岭。" },
+    { "hole": 3, "par": 5, "si": 17, "blueYards": 472, "whiteYards": 433, "redYards": 380, "hazard": "相对友好的五杆洞（SI 17）", "strategy": "绝佳保帕甚至抓鸟机会！第二杆用 7 号铁稳稳放到 90-100 码最舒服的挖起杆位置。", "squadNote": "破 90 必拿分洞，心态要稳。" },
+    { "hole": 4, "par": 3, "si": 15, "blueYards": 190, "whiteYards": 170, "redYards": 130, "hazard": "较长三杆洞，蓝梯达 190 码", "strategy": "不强求直攻旗杆，瞄果岭中心偏安全侧，哪怕落果岭边靠一切一推保帕或稳 +1。", "squadNote": "白梯 170 码看风向，逆风别犹豫多加一号铁。" },
+    { "hole": 5, "par": 4, "si": 1, "blueYards": 381, "whiteYards": 351, "redYards": 306, "hazard": "全场难度第一（SI 1）！距离长且攻果岭容错低", "strategy": "把这洞当成“Par 4.5”打！开球只要不失误，第二杆稳妥打到果岭前沿，靠短杆保 +1 就是胜利。", "squadNote": "魔鬼 5 号洞，绝不在这里交双柏忌或 +3。" },
+    { "hole": 6, "par": 4, "si": 13, "blueYards": 345, "whiteYards": 316, "redYards": 276, "hazard": "距离适中，右侧需防失误", "strategy": "顺势找回手感的四杆洞，稳健开球后留短铁攻果岭，积极争取标上（GIR）。", "squadNote": "适合用平滑节奏的一号木轻推。" },
+    { "hole": 7, "par": 4, "si": 5, "blueYards": 400, "whiteYards": 370, "redYards": 320, "hazard": "全场最长四杆洞（蓝梯 400 码，SI 5）", "strategy": "如果开球没有超过 220 码，第二杆切忌硬抽三号木硬上，改用铁杆放安全落点，三上两推稳拿 +1。", "squadNote": "周六经常有人第二杆硬攻拉左/进沙，冷静 lay up 反而赢钱。" },
+    { "hole": 8, "par": 3, "si": 11, "blueYards": 128, "whiteYards": 104, "redYards": 86, "hazard": "精致短三杆洞，风向与果岭周边沙坑是关键", "strategy": "白梯仅 104 码，平时练习场最后 20 颗短杆就在练这距离！专注落点、自信攻果岭。", "squadNote": "球友圈最容易出“最近旗杆奖（NTP）”的洞！" },
+    { "hole": 9, "par": 5, "si": 7, "blueYards": 460, "whiteYards": 430, "redYards": 369, "hazard": "前九收官五杆洞，球道策略分段明显", "strategy": "三杆上果岭战术，控制好第二杆落点避开障碍，用稳健的 Par 或 +1 漂亮收官前九。", "squadNote": "打完 9 洞记着补水、吃根香蕉再进后九。" },
+    { "hole": 10, "par": 4, "si": 16, "blueYards": 330, "whiteYards": 310, "redYards": 280, "hazard": "后九热身四杆洞（SI 16），相对友好", "strategy": "距离适中，选最顺手的发球杆上球道，开启后九稳定节奏。", "squadNote": "后九开局争取先保一个 Par 提振士气。" },
+    { "hole": 11, "par": 5, "si": 12, "blueYards": 481, "whiteYards": 450, "redYards": 395, "hazard": "标准长度五杆洞，需连续两杆保持球道内", "strategy": "不贪远，用三杆标准节奏推进；第二杆选 6/7 号铁放平地，留 100 码轻松攻果岭。", "squadNote": "注意后九太阳开始升高，及时补涂防晒和电解质水。" },
+    { "hole": 12, "par": 4, "si": 2, "blueYards": 355, "whiteYards": 333, "redYards": 301, "hazard": "后九最难球洞（SI 2），果岭防守严密", "strategy": "尊重 SI 2 的难度！宁可打安全侧两上外围切进，绝对不要硬冲死角旗位。", "squadNote": "和前九第 5 洞一样，稳拿 Bogey 就算过关。" },
+    { "hole": 13, "par": 3, "si": 14, "blueYards": 120, "whiteYards": 103, "redYards": 89, "hazard": "又一个黄金短三杆洞（白梯 103 码）", "strategy": "用挖起杆流畅全挥，不发力猛砸，控制后旋稳稳停在果岭上。", "squadNote": "全天第二次抓鸟良机！" },
+    { "hole": 14, "par": 4, "si": 18, "blueYards": 318, "whiteYards": 290, "redYards": 268, "hazard": "全场难度最低（SI 18），短四杆洞", "strategy": "无需一号木冒 OB 风险，小鸡腿/铁木杆开到 190 码，剩 100 码轻松标上保帕！", "squadNote": "策略比力量重要，稳稳拿 Par 赚回一杆。" },
+    { "hole": 15, "par": 4, "si": 8, "blueYards": 372, "whiteYards": 341, "redYards": 308, "hazard": "中长四杆洞，体力进入后半段易拉左/右曲", "strategy": "收紧挥杆幅度，盯紧球后侧；确保这洞不出现失误掉杆。", "squadNote": "15 洞以后最考验体能，记得多喝水保持专注。" },
+    { "hole": 16, "par": 3, "si": 10, "blueYards": 177, "whiteYards": 159, "redYards": 140, "hazard": "中长三杆洞，白梯 159 码，注意风向", "strategy": "6 号或 7 号铁平稳开球，瞄果岭胖的一侧，保两推。", "squadNote": "收官三洞的第一关，稳字当头。" },
+    { "hole": 17, "par": 5, "si": 4, "blueYards": 495, "whiteYards": 480, "redYards": 430, "hazard": "全场最长五杆洞（蓝梯 495 码，SI 4）", "strategy": "扎实打满三杆，切忌第二杆强抽长木导致进障碍；安全放到 90 码攻果岭。", "squadNote": "如果此时总杆在 80 左右，一定要克制冲动，守住成绩！" },
+    { "hole": 18, "par": 4, "si": 6, "blueYards": 350, "whiteYards": 325, "redYards": 275, "hazard": "经典收官四杆洞（SI 6），面向会所方向", "strategy": "不要提前算总杆给自己加压！专注最后两杆节奏，漂亮推完收官洞去会所喝冰茶复盘！", "squadNote": "周六 18 洞大结局，推完最后一推拍照发 Telegram 记战绩！" }
+  ]
+}

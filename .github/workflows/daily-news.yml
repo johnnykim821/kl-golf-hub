@@ -1,0 +1,34 @@
+name: Daily Golf News Refresh
+
+on:
+  schedule:
+    # 22:45 UTC = 06:45 MYT (Malaysia / China time) every morning
+    - cron: "45 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch latest golf RSS feeds
+        run: python3 scripts/update_news.py --max-items 12
+      - name: Commit and push updated news
+        run: |
+          git config user.name "KL Fairway Bot"
+          git config user.email "bot@kl-golf-hub.local"
+          if ! git diff --quiet src/data/news.json; then
+            git add src/data/news.json
+            git commit -m "chore(news): scheduled daily golf news update"
+            git push
+          else
+            echo "No news updates."
+          fi

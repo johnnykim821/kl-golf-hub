@@ -1,0 +1,137 @@
+export type NewsCategory = 'ALL' | 'PGA' | 'LPGA' | 'DP_WORLD' | 'PLAYERS' | 'GEAR';
+
+export interface NewsItem {
+  id: string;
+  category: Exclude<NewsCategory, 'ALL'>;
+  titleZh: string;
+  titleEn: string;
+  summaryZh: string;
+  keyTakeaway: string;
+  source: string;
+  publishedAt: string;
+  url: string;
+  tags: string[];
+}
+
+export interface NewsData {
+  updatedAt: string;
+  updatedBy: string;
+  items: NewsItem[];
+}
+
+export interface OriginPoint {
+  name: string;
+  label: string;
+  lat: number;
+  lng: number;
+  address: string;
+}
+
+export interface GolfCourse {
+  id: string;
+  nameEn: string;
+  nameZh: string;
+  area: string;
+  lat: number;
+  lng: number;
+  driveMinutes: string;
+  holes: number;
+  par: number;
+  tier: 'HOME' | 'CHAMPIONSHIP' | 'RESORT' | 'CLASSIC' | 'VALUE';
+  difficulty: number;
+  weekdayFee: string;
+  weekendFee: string;
+  buggyCaddie: string;
+  bookingTip: string;
+  weatherTip: string;
+  highlights: string[];
+  cautions: string[];
+  tags: string[];
+  isHome: boolean;
+  isFeatured: boolean;
+}
+
+export interface GolfCourseWithDistance extends GolfCourse {
+  distanceKm: number;
+  rank: number;
+}
+
+export interface CoursesData {
+  origin: OriginPoint;
+  courses: GolfCourse[];
+}
+
+export interface HoleInfo {
+  hole: number;
+  par: number;
+  si: number;
+  blueYards: number;
+  whiteYards: number;
+  redYards: number;
+  hazard: string;
+  strategy: string;
+  squadNote: string;
+}
+
+export interface BukitJalilData {
+  clubName: string;
+  clubNameZh: string;
+  designer: string;
+  openedYear: number;
+  par: number;
+  distanceFromHome: string;
+  drivingRange: {
+    bays: string;
+    routine: string;
+    focusTips: string[];
+  };
+  sub90Blueprint: {
+    currentPB: number;
+    targetScore: number;
+    strategySummary: string;
+  };
+  holes: HoleInfo[];
+}
+
+export interface SquadMember {
+  id: string;
+  name: string;
+  role: string;
+  pb: number;
+  target: number;
+  avgScore: number;
+  homeClub: string;
+  motto: string;
+  bagHighlight: string;
+}
+
+export interface RoundRecord {
+  id: string;
+  date: string;
+  course: string;
+  playerId: string;
+  score: number;
+  front9: number;
+  back9: number;
+  pars: number;
+  birdies: number;
+  putts: number;
+  note: string;
+}
+
+export interface RangeLog {
+  date: string;
+  balls: number;
+  focus: string;
+  feeling: string;
+}
+
+export interface SquadData {
+  groupName: string;
+  homeCourse: string;
+  weeklySchedule: string;
+  meId: string;
+  members: SquadMember[];
+  rounds: RoundRecord[];
+  rangeLogs: RangeLog[];
+}
