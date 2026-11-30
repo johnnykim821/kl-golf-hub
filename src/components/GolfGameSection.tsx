@@ -130,7 +130,8 @@ function simulateAiHoleScore(player: GamePlayer, hole: GameHole, course: GameCou
   const expected = hole.par + player.aiExpectedOverPar + courseMod + siMod;
   const raw = Math.round(expected + z * player.aiVariance);
   const minScore = hole.par === 3 ? 2 : hole.par - 2;
-  return Math.max(minScore, Math.min(hole.par + 4, raw));
+  const maxScore = hole.par * 2; // Double Par cap
+  return Math.max(minScore, Math.min(maxScore, raw));
 }
 
 function scoreTerm(strokes: number, par: number): { label: string; color: string } {
@@ -141,6 +142,7 @@ function scoreTerm(strokes: number, par: number): { label: string; color: string
   if (diff === 0) return { label: '标准杆 Par', color: 'text-[#0E3B2B]' };
   if (diff === 1) return { label: '柏忌 +1', color: 'text-sky-800' };
   if (diff === 2) return { label: '双柏忌 +2', color: 'text-orange-700' };
+  if (strokes >= par * 2) return { label: `Double Par (+${diff})`, color: 'text-rose-700' };
   return { label: `+${diff}`, color: 'text-rose-700' };
 }
 
@@ -325,7 +327,7 @@ export function GolfGameSection() {
       const errFromCenter = accuracyVal - 50; // negative = pull left, positive = slice right
       const isSweet = Math.abs(errFromCenter) <= sweetHalfWidth;
       const accuracyRatio = errFromCenter / 50; // -1 .. +1
-      const maxHoleStrokes = currentHole.par + 4;
+      const maxHoleStrokes = currentHole.par * 2; // Double Par cap (Par 3->6, Par 4->8, Par 5->10)
 
       // Putting physics on the green
       if (lie === 'GREEN') {
@@ -380,6 +382,7 @@ export function GolfGameSection() {
         setStatusBanner(`果岭推杆：${feedback}`);
 
         if (nextStroke >= maxHoleStrokes) {
+          setStatusBanner(`🛑 已达本洞 Double Par（${maxHoleStrokes} 杆）封顶，捡球进入下一洞！`);
           finishHole(maxHoleStrokes);
         }
         return;
@@ -443,6 +446,7 @@ export function GolfGameSection() {
         ]);
         setStatusBanner(`💦 哎呀，球落入水障！罚 1 杆后在球道边抛球（当前第 ${penaltyTotal} 杆）`);
         if (penaltyTotal >= maxHoleStrokes) {
+          setStatusBanner(`💦 下水罚杆后已达本洞 Double Par（${maxHoleStrokes} 杆）封顶，捡球前往下一洞！`);
           finishHole(maxHoleStrokes);
         }
         return;
@@ -469,6 +473,7 @@ export function GolfGameSection() {
         ]);
         setStatusBanner(`🎯 上果岭成功！距离洞口约 ${feet} 英尺（${course.greenSpeedLabel}），准备推杆！`);
         if (nextStroke >= maxHoleStrokes) {
+          setStatusBanner(`🛑 已达本洞 Double Par（${maxHoleStrokes} 杆）封顶，捡球进入下一洞！`);
           finishHole(maxHoleStrokes);
         }
         return;
@@ -509,6 +514,7 @@ export function GolfGameSection() {
       setStatusBanner(`${selectedClub.label} 打出 ${totalYards} 码 — ${lieMsg}（剩余 ${Math.round(distAfter)} 码）`);
 
       if (nextStroke >= maxHoleStrokes) {
+        setStatusBanner(`🛑 已达本洞 Double Par（${maxHoleStrokes} 杆）封顶，捡球进入下一洞！`);
         finishHole(maxHoleStrokes);
       }
     },
@@ -1079,7 +1085,7 @@ export function GolfGameSection() {
             <span className="text-[#C59B42]">·</span>
             <span className="font-mono-num">{currentHole.yards} 码</span>
             <span className="hidden text-xs font-normal text-[#64786D] sm:inline">
-              (SI {currentHole.si})
+              (SI {currentHole.si} · 封顶 Double Par {currentHole.par * 2} 杆)
             </span>
           </div>
         </div>
