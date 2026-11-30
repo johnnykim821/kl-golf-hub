@@ -7,7 +7,7 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>/Users/minhao/.gemini/antigravity/scratch/kl-golf-hub/scripts/daily_sync.sh</string>
+    <string>/Users/minhao/AI projects/Antigravity/kl-golf-hub/scripts/daily_sync.sh</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict>
