@@ -1,78 +1,198 @@
 {
-  "updatedAt": "2026-11-30 07:30 MYT",
-  "updatedBy": "KL Fairway 自动情报引擎 (Ollama qwen3.5:9b + GitHub Actions)",
+  "updatedAt": "2026-12-01 09:47 MYT",
+  "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "dpwt-hatton-dubai-2026",
+      "id": "rss-6de66cdf1622",
       "category": "DP_WORLD",
-      "titleZh": "欧巡赛收官战：泰瑞尔·哈顿称霸迪拜 DP World 巡回锦标赛，收获第 9 座欧巡桂冠",
-      "titleEn": "Tyrrell Hatton Dominates DP World Tour Championship in Dubai for 9th Tour Title",
-      "summaryZh": "在迪拜朱美拉高尔夫庄园落幕的欧巡赛赛季总决赛中，英格兰名将泰瑞尔·哈顿展现极强压制力夺得冠军，这也是他职业生涯第 9 座 DP World Tour 冠军奖杯。季后赛阶段新换上的 Ping G450 LST 一号木表现抢眼。",
-      "keyTakeaway": "球友启示：哈顿在高压决胜轮依然采用“铁杆混搭”（4-6 号容错 i240 + 7-P 操控 Blueprint S），业余 90 杆球友更应该在长铁上果断选高容错型号。",
-      "source": "DP World Tour / Plugged In Golf",
-      "publishedAt": "2026-11-28",
-      "url": "https://www.europeantour.com/dpworld-tour/news/",
-      "tags": ["欧巡赛总决赛", "Tyrrell Hatton", "WITB夺冠球包"]
+      "titleZh": "老虎归来之际：四大重量级赛事引爆高尔夫赛季",
+      "titleEn": "All eyes on Tiger's latest return in big week for golf's needle-movers",
+      "summaryZh": "尽管高尔夫历法常将此时段称为‘荒谬季’，但本周仍有四项全球瞩目的重磅赛事即将展开。这其中包括老虎·伍兹的最新回归亮相，以及多项对世界排名产生决定性影响的比赛。这些赛事的密集进行标志着年度赛程进入高潮期，吸引了全世界的目光。",
+      "keyTakeaway": "球友启示：无论赛季是否看似平淡，抓住关键周次挑战自我或观摩顶尖对决，都是提升球技与心态的最佳时机。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-11-30",
+      "url": "https://www.skysports.com/golf/news/12176/13617251/tiger-woods-ready-for-comeback-as-scottie-scheffler-rory-mcilroy-bryson-dechambeau-add-to-huge-week-of-golf",
+      "tags": [
+        "赛事",
+        "老虎伍兹",
+        "欧巡赛"
+      ]
     },
     {
-      "id": "pga-marco-penge-rsm-2026",
+      "id": "rss-2cd69e5ba024",
       "category": "PGA",
-      "titleZh": "PGA 巡回赛：马可·彭奇在 RSM 精英赛斩获生涯首冠，PXG 巡回赛迎来背靠背夺冠",
-      "titleEn": "Marco Penge Captures Breakthrough First PGA Tour Win at The RSM Classic",
-      "summaryZh": "经历移居美国、伤病休整与更换新球具品牌等一系列变动后，PXG 签约球手 Marco Penge 在 RSM 精英赛稳住领先优势捧起个人首座美巡赛冠军，并帮助 PXG 在 PGA 巡回赛连续两周登顶。",
-      "keyTakeaway": "球友启示：新换球杆后需要完整的磨合周期，像每天练习场 150 颗球这样固定节奏建立肌肉记忆，比频繁瞎换杆管用得多。",
-      "source": "PGA Tour News",
-      "publishedAt": "2026-11-27",
-      "url": "https://www.pgatour.com/news",
-      "tags": ["PGA巡回赛", "RSM Classic", "PXG"]
+      "titleZh": "USGA 与 R&A 拟推出模拟器高尔夫计分系统，室内打球也能获官方认可",
+      "titleEn": "USGA, R&A to launch handicap system for simulator golf. Here's what we know",
+      "summaryZh": "美国高尔夫协会（USGA）与英国皇家高尔夫俱乐部（R&A）正式公布计划，将为快速增长的模拟器高尔夫领域建立独立的 handicap 计分系统。此举旨在规范室内练习场及模拟器的评分标准，使其成绩能更广泛地融入全球高尔夫竞技体系。",
+      "keyTakeaway": "球友启示：未来在室内练球或玩模拟器时，你的杆数也能被官方认可，让居家挥杆同样具备竞技价值。",
+      "source": "Golf.com",
+      "publishedAt": "2026-11-30",
+      "url": "https://golf.com/news/usga-and-ra-launch-handicap-system-simulator-golf/",
+      "tags": [
+        "赛事",
+        "USGA",
+        "模拟器"
+      ]
     },
     {
-      "id": "lpga-cme-iwai-2026",
+      "id": "rss-a070cba05bf9",
+      "category": "PGA",
+      "titleZh": "黑五过后别遗憾：网一特惠清单出炉，60 款球具趁早入手",
+      "titleEn": "Cyber Monday deals: 60 sales to shop before time runs out!",
+      "summaryZh": "错过黑色星期五的球友无需懊恼，Golf.com 已整理出 60 项网络星期一（Cyber Monday）专属优惠。这份购物清单涵盖了从球杆到配件的多类商品，旨在帮助爱好者在促销窗口关闭前锁定心仪装备。文章详细列出了各品牌的折扣力度与库存情况，供读者参考选购。",
+      "keyTakeaway": "别等涨价才后悔，趁现在把预算花在刀刃上，用网一优惠升级你的战袍！",
+      "source": "Golf.com",
+      "publishedAt": "2026-11-30",
+      "url": "https://golf.com/gear/cyber-monday-deals-60-sales/",
+      "tags": [
+        "球具评测",
+        "购物指南",
+        "PGA"
+      ]
+    },
+    {
+      "id": "rss-6c67a2e37a28",
       "category": "LPGA",
-      "titleZh": "LPGA 赛季收官战：CME 巡回锦标赛圆满落幕，岩井明爱决赛轮 14/14 上球道惊艳全场",
-      "titleEn": "LPGA Season Wraps at CME Group Tour Championship with Elite Ball-Striking Display",
-      "summaryZh": "2026 赛季 LPGA 在佛罗里达那不勒斯迎来 CME 巡回锦标赛收官之战。日本球星岩井明爱在决赛轮交出 14/14 全部上球道、16/18 标上果岭的教科书级击球表现；本赛季 LPGA 全面升级的四倍 TrackMan 追踪转播也令球迷大呼过瘾。",
-      "keyTakeaway": "球友启示：女子职业球手的节奏与控球精度最适合业余球友学习——不必追求极限挥速，把上球道率提上来，破 90 水到渠成。",
-      "source": "LPGA Official",
-      "publishedAt": "2026-11-26",
-      "url": "https://www.lpga.com/news",
-      "tags": ["LPGA", "CME锦标赛", "挥杆节奏"]
+      "titleZh": "泰勒梅 Qi4D DRS 获美巡合规认证，或成科达新利器",
+      "titleEn": "New TaylorMade Qi4D DRS driver hits USGA conforming list",
+      "summaryZh": "泰勒梅新款 Qi4D DRS 一号木正式通过美国高尔夫协会（USGA）合规认证。该杆身设计暗示其具备潜在的右曲修正倾向，可能为寻求调整弹道特性的内莉·考达提供理想的适配方案。此次认证标志着该型号即将在职业赛场及业余高端市场迎来更广泛的关注与应用。",
+      "keyTakeaway": "球友启示：合规认证只是入场券，真正关键的是看 DRS 结构如何帮你把右曲球路拉回公平区。",
+      "source": "Golf.com",
+      "publishedAt": "2026-11-30",
+      "url": "https://golf.com/gear/drivers/new-taylormade-qi4d-drs-driver-usga-conforming-list/",
+      "tags": [
+        "LPGA",
+        "泰勒梅",
+        "一号木"
+      ]
     },
     {
-      "id": "gear-hatton-ping-g450-2026",
-      "category": "GEAR",
-      "titleZh": "球具解析：哈顿迪拜夺冠球包拆解——Ping G450 LST 一号木配 Qi35 三号木混搭思路",
-      "titleEn": "WITB Breakdown: Ping G450 LST Driver, Qi35 3-Wood & Ping i240/Blueprint Combo",
-      "summaryZh": "哈顿在季后赛果断将新款 Ping G450 LST（9° 配 Diamana TB 60 TX）放入球包，同时搭配 TaylorMade Qi35 15° 三号木、Ping G450 Max 21° 七号木，以及 Ping PLD Oslo 400 原型大槌推杆，成为近期球具圈热议焦点。",
-      "keyTakeaway": "球具建议：越来越多巡回赛高手把“7 号木（21°）”放进主力球包替代难打的 3/4 号铁，在吉隆坡偏湿软的球道上，7 号木高弹道停球超好用！",
-      "source": "GolfWRX / Plugged In Golf",
-      "publishedAt": "2026-11-29",
-      "url": "https://www.golfwrx.com/",
-      "tags": ["球具评测", "Ping G450", "7号木趋势"]
-    },
-    {
-      "id": "gear-putter-trend-2026",
-      "category": "GEAR",
-      "titleZh": "年度球具趋势：高 MOI 大槌推杆与“零扭矩”中插推杆全面统治巡回赛果岭",
-      "titleEn": "2026 Tour Gear Trend: High-MOI Mallets & Low-Torque Center-Shafted Putters Surge",
-      "summaryZh": "回顾整个 2026 赛季，以 TaylorMade Spider 系列为代表的高容错大槌推杆，以及 Odyssey、Scotty Cameron 推出的低扭矩中插（Zero-Torque / Center-Shafted）推杆在美巡与欧巡果岭大放异彩，显著降低了短推时的杆面扭转。",
-      "keyTakeaway": "球友启示：如果你在 Bukit Jalil 或 KLGCC 快果岭上经常 3 码内推偏，试挥一支高 MOI 大槌或低扭矩推杆，立竿见影减少三推。",
-      "source": "MyGolfSpy / GolfWRX",
-      "publishedAt": "2026-11-25",
-      "url": "https://mygolfspy.com/",
-      "tags": ["推杆科技", "零扭矩推杆", "高MOI"]
-    },
-    {
-      "id": "players-rory-irons-2026",
+      "id": "rss-3250d80421f2",
       "category": "PLAYERS",
-      "titleZh": "球星动态：小麦赛季中尝试凹背铁杆后回归刀背，引发“容错与手感”热议",
-      "titleEn": "Rory McIlroy's Cavity-Back Experiment & Return to Blades Sparks Iron Debate",
-      "summaryZh": "罗里·麦克罗伊今年一度尝试更具容错性的凹背铁杆，但在大赛高压环境下最终仍回归陪伴多年的刀背铁杆。与此同时，FootJoy 公布欧巡赛年度数据：全年拿下 17 场冠军且球鞋全场占有率超 64%。",
-      "keyTakeaway": "吉隆坡实战提示：马来西亚球场露水重且午后多阵雨，一双防水抓地力强的球鞋（如 FootJoy 系列）比你想象中更影响下盘稳定。",
-      "source": "MyGolfSpy / LoveLiveGolf",
-      "publishedAt": "2026-11-24",
-      "url": "https://mygolfspy.com/",
-      "tags": ["Rory McIlroy", "铁杆选择", "FootJoy"]
+      "titleZh": "告别无效刷单：Golf Monthly 女鞋编辑精选黑五鞋款，这 9 款库存充足且值得入手",
+      "titleEn": "I've Scoured Every Cyber Monday Sale For Women's Golf Shoe Deals (With Sizes Still In Stock), And These Are My 9 Favorites",
+      "summaryZh": "面对网络星期一（Cyber Monday）期间海量的促销信息，Golf Monthly 的女鞋编辑已亲自筛选出最值得投资的九款高尔夫球鞋。这些精选鞋款不仅保留了现货库存，更在折扣力度与性能表现上达到了最佳平衡，帮助女性球友避开无意义的反复刷新页面。",
+      "keyTakeaway": "与其在海量链接中浪费时间，不如直接锁定编辑亲测的这几款既有折扣又有货的实战好鞋。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-11-30",
+      "url": "https://www.golfmonthly.com/buying-advice/ive-scoured-every-cyber-monday-sale-for-golf-shoe-deals-with-sizes-still-in-stock-and-these-are-my-9-favorites",
+      "tags": [
+        "装备评测",
+        "女鞋推荐",
+        "黑五促销"
+      ]
+    },
+    {
+      "id": "rss-1f4043ccd7af",
+      "category": "PLAYERS",
+      "titleZh": "Golf Monthly 五星推荐 Garmin Approach S70 限时特惠，黑五前夜即刻入手",
+      "titleEn": "Our 5-Star-Rated Golf Watch Is on Sale – Grab It Before Cyber Monday Ends Tonight",
+      "summaryZh": "亚马逊已将 Garmin Approach S70 高尔夫智能手表降价 100 美元。此次捆绑优惠还包含多项额外赠品，旨在进一步提升购买价值。Golf Monthly 盛赞该设备为五星评级产品，建议球友在 Cyber Monday 结束前抓紧抢购。",
+      "keyTakeaway": "选对数据记录工具能让业余球友更精准地分析挥杆弱点，别让黑五优惠溜走。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-11-30",
+      "url": "https://www.golfmonthly.com/buying-advice/cyber-monday-garmin-golf-watch-s70",
+      "tags": [
+        "装备评测",
+        "Golf Monthly",
+        "智能手表"
+      ]
+    },
+    {
+      "id": "rss-7acb6372f9d4",
+      "category": "PLAYERS",
+      "titleZh": "黑五后劲十足：Golf Monthly 盘点 9 款网一必入的高尔夫好物",
+      "titleEn": "With $200 To Spend, These Are The 9 Cyber Monday Deals I'm Taking Advantage Of Before It Ends Tonight",
+      "summaryZh": "随着网络星期一（Cyber Monday）优惠即将在今晚结束，Golf Monthly 精选了 9 项极具性价比的装备折扣。这些优惠涵盖了球友可能急需的各类高尔夫必需品，是补全球包、以低价入手心仪装备的绝佳时机。",
+      "keyTakeaway": "别等涨价再后悔，趁今晚还能下单，用省下的钱多买几盒好球或升级一次推杆练习吧！",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-11-30",
+      "url": "https://www.golfmonthly.com/buying-advice/with-usd200-to-spend-these-are-the-9-cyber-monday-deals-im-taking-advantage-of-before-it-ends-tonight",
+      "tags": [
+        "装备评测",
+        "网一特惠",
+        "球友省钱攻略"
+      ]
+    },
+    {
+      "id": "rss-9ce912aeefe2",
+      "category": "GEAR",
+      "titleZh": "科伊文揭秘逐洞赛夺冠利器：GT2 一号木搭配 Speeder 661 TR X 杆身",
+      "titleEn": "BK’s Breakdowns: Jackson Koivun’s 2026 Skins Game winning WITB",
+      "summaryZh": "在 2026 年逐洞赛中，杰克逊·科伊文凭借一套融合现代容错性与经典杆身技术的装备组合锁定胜局。他选用 Titleist GT2 一号木并调整至 8 度倾角，旨在利用该型号高弹射特性时仍能精准控制飞行轨迹。这套搭配将 2018 年推出的 Fujikura Speeder 661 TR X 杆身与新款球头完美结合，展现了在追求距离的同时兼顾稳定性的选杆思路。",
+      "keyTakeaway": "球友启示：面对高弹射特性的现代一号木时，适当降低倾角并保留原厂 hosel 设置，是平衡起飞高度与飞行控制的有效手段。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-11-30",
+      "url": "https://golfwrx.com/790689/bks-breakdowns-jackson-koivuns-2026-skins-game-winning-witb/",
+      "tags": [
+        "装备评测",
+        "逐洞赛",
+        "Titleist"
+      ]
+    },
+    {
+      "id": "rss-274f7f266b52",
+      "category": "GEAR",
+      "titleZh": "Cobra 携 3D 打印钛合金面版一号木正式获 USGA 认证，2027 年即将上市",
+      "titleEn": "Cobra Golf debuts SVT 3D-printed titanium driver face on USGA confirming list",
+      "summaryZh": "Cobra Golf 宣布其新款 SVT 驱动杆已加入美国高尔夫协会（USGA）合规清单，标志着该型号获得官方认证。这款将于 2027 年 1 月发售的球具最大亮点在于采用了创新的 3D 打印钛合金面版技术。品牌方表示，SVT 系列不仅是一次新技术的应用，更是对品牌设计理念的深度诠释。",
+      "keyTakeaway": "球友启示：关注材料工艺革新（如 3D 打印钛合金）带来的飞行稳定性提升，为未来选杆提供新维度参考。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-11-30",
+      "url": "https://golfwrx.com/790649/cobra-golf-debuts-svt-3d-printed-titanium-driver-face-on-usga-confirming-list/",
+      "tags": [
+        "装备评测",
+        "Cobra",
+        "USGA"
+      ]
+    },
+    {
+      "id": "rss-7b982267d14f",
+      "category": "GEAR",
+      "titleZh": "卡拉威全力押注 3D 打印，六款全新 Quantum 2 一号木重磅登场",
+      "titleEn": "Callaway Goes All-In On 3D Printing With Six New Quantum 2 Drivers",
+      "summaryZh": "卡拉威高尔夫正式宣布全面投入 3D 打印技术，一口气推出六款全新的 Quantum 2 系列一号木。此次发布标志着该品牌在杆头制造工艺上的重大升级，旨在通过复杂的内部结构优化空气动力学与击球性能。作为 MyGolfSpy 重点关注的“涅槃”之作，这批新品将重新定义碳素杆头的制造标准。",
+      "keyTakeaway": "业余球友选杆时不必盲目追求顶级品牌，关注杆头内部结构设计（如 3D 打印带来的减重与重心调整）往往比单纯看品牌 Logo 更能提升实战表现。",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-11-30",
+      "url": "https://mygolfspy.com/news-opinion/callaway-goes-all-in-on-3d-printing-with-six-new-quantum-2-drivers/",
+      "tags": [
+        "卡拉威",
+        "Quantum2",
+        "3D打印"
+      ]
+    },
+    {
+      "id": "rss-5af060e60327",
+      "category": "GEAR",
+      "titleZh": "科霸 SVT 一号木面版采用 3D 打印技术，这项革新能带来什么？",
+      "titleEn": "COBRA’s SVT Driver Has A 3D-Printed Face. Here’s What We Know So Far",
+      "summaryZh": "科霸（Cobra）推出的 SVT 系列新款一号木采用了创新的 3D 打印面版技术，旨在通过更复杂的几何结构优化击球表现。目前该产品的具体性能数据与详细规格尚未完全公开，但这一举措彰显了品牌在球具研发领域对前沿制造技术的持续投入。",
+      "keyTakeaway": "球友启示：科技驱动下的杆面设计正在打破传统模具限制，未来选杆时不仅要关注品牌，更要留意厂商是否采用了如 3D 打印等能提升容错率或增加距离的新技术。",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-11-30",
+      "url": "https://mygolfspy.com/news-opinion/cobras-svt-driver-has-a-3d-printed-face-heres-what-we-know-so-far/",
+      "tags": [
+        "球具评测",
+        "科霸",
+        "3D 打印"
+      ]
+    },
+    {
+      "id": "rss-94b65a55ee37",
+      "category": "DP_WORLD",
+      "titleZh": "冯·德林格豪森险胜夺澳巡揭幕战冠军",
+      "titleEn": "Von Dellingshausen wins DP World Tour opener",
+      "summaryZh": "在悉尼举行的澳大利亚职业高尔夫锦标赛中，尼古拉伊·冯·德林格豪森顶住尼科莱·霍耶加德的猛烈反扑，最终赢得比赛。这位选手凭借稳定的发挥和关键时刻的精准击球，成功捍卫了自己的领先优势。这是 DP World Tour 新赛季的首个赛事，冯·德林格豪森的表现展现了其作为顶尖选手的韧性。",
+      "keyTakeaway": "业余球友在逐洞赛中更要学会调整心态，面对对手的反扑时保持冷静，往往能抓住稍纵即逝的机会逆转局势。",
+      "source": "BBC Golf",
+      "publishedAt": "2026-11-29",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/cwlyl97y6yvyo?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "DP World Tour",
+        "赛事回顾",
+        "冠军"
+      ]
     }
   ]
 }
