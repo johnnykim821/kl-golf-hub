@@ -1,62 +1,179 @@
-import { useState } from 'react';
-import { Newspaper, Map, Flag, Trophy, Compass, Wifi, Gamepad2 } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  Newspaper,
+  Map,
+  Flag,
+  Trophy,
+  Compass,
+  Gamepad2,
+  Globe,
+  LogIn,
+  LogOut,
+  UserCheck,
+} from 'lucide-react';
 import newsJson from './data/news.json';
 import coursesJson from './data/courses.json';
 import bukitJalilJson from './data/bukitJalil.json';
 import squadJson from './data/squad.json';
-import type { BukitJalilData, CoursesData, NewsData, SquadData } from './types';
+import rankingsJson from './data/rankings.json';
+import type {
+  AuthUser,
+  BukitJalilData,
+  ClubSyncState,
+  CoursesData,
+  NewsData,
+  RankingsData,
+  SquadData,
+} from './types';
 import { NewsSection } from './components/NewsSection';
 import { CoursesSection } from './components/CoursesSection';
 import { BukitJalilSection } from './components/BukitJalilSection';
 import { SquadSection } from './components/SquadSection';
 import { GolfGameSection } from './components/GolfGameSection';
+import { RankingsSection } from './components/RankingsSection';
+import { AuthModal } from './components/AuthModal';
+import {
+  STORAGE_MODE,
+  fetchClubSyncState,
+  logoutUser,
+  restoreSession,
+} from './services/golfBackend';
 
-type TabId = 'news' | 'courses' | 'bukit-jalil' | 'squad' | 'game';
+type TabId = 'news' | 'rankings' | 'courses' | 'bukit-jalil' | 'squad' | 'game';
 
 const NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeof Newspaper }[] = [
   { id: 'news', label: '每日高球速报', shortLabel: '每日速报', icon: Newspaper },
+  { id: 'rankings', label: '赛事与世界排名', shortLabel: '赛事排名', icon: Globe },
   { id: 'courses', label: '吉隆坡球场地图', shortLabel: 'KL球场', icon: Map },
   { id: 'bukit-jalil', label: 'Bukit Jalil 主场', shortLabel: '主场18洞', icon: Flag },
   { id: 'squad', label: '周六球友 & 破90', shortLabel: '球友战绩', icon: Trophy },
   { id: 'game', label: '18洞高球小游戏', shortLabel: '打18洞', icon: Gamepad2 },
 ];
 
+const EMPTY_SYNC_STATE: ClubSyncState = {
+  claimedMemberIds: [],
+  memberStats: {},
+  rounds: [],
+};
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('courses');
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
+  const [syncState, setSyncState] = useState<ClubSyncState>(EMPTY_SYNC_STATE);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
 
   const newsData = newsJson as NewsData;
+  const rankingsData = rankingsJson as RankingsData;
   const coursesData = coursesJson as CoursesData;
   const bukitJalilData = bukitJalilJson as BukitJalilData;
   const squadData = squadJson as SquadData;
+
+  const refreshClubState = useCallback(async () => {
+    try {
+      const next = await fetchClubSyncState();
+      setSyncState(next);
+    } catch {
+      // keep existing state on transient error
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshClubState();
+    void restoreSession().then((u) => {
+      if (u) setCurrentUser(u);
+    });
+  }, [refreshClubState]);
+
+  const handleOpenAuth = (mode: 'login' | 'register') => {
+    void refreshClubState();
+    setAuthModalMode(mode);
+    setAuthModalOpen(true);
+  };
+
+  const handleAuthSuccess = async (user: AuthUser) => {
+    setCurrentUser(user);
+    await refreshClubState();
+  };
+
+  const handleLogout = async () => {
+    await logoutUser();
+    setCurrentUser(null);
+  };
 
   return (
     <div className="min-h-screen bg-[#F6F4EC] text-[#18241E]">
       {/* Top Augusta Green Header */}
       <header className="sticky top-0 z-30 border-b border-[#C59B42]/30 bg-[#0E3B2B] text-[#F6F4EC] shadow-md">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex items-center justify-between py-3.5">
+          <div className="flex items-center justify-between gap-2 py-3.5">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#C59B42]/50 bg-[#14533C] text-[#E5C16C] shadow-inner">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C59B42]/50 bg-[#14533C] text-[#E5C16C] shadow-inner">
                 <Compass className="h-5 w-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-lg font-bold tracking-wide text-white sm:text-xl">
+                  <h1 className="text-base font-bold tracking-wide text-white sm:text-xl">
                     KL Fairway · 吉隆坡高球志
                   </h1>
-                  <span className="hidden rounded-full bg-[#C59B42]/20 px-2 py-0.5 text-[10px] font-bold text-[#E5C16C] sm:inline-block">
+                  <span className="hidden rounded-full bg-[#C59B42]/20 px-2 py-0.5 text-[10px] font-bold text-[#E5C16C] lg:inline-block">
                     The Tropika Bukit Jalil 出发
                   </span>
                 </div>
-                <p className="text-[11px] text-[#B8D2C3]">
-                  PGA / LPGA / 欧巡 / 球具日更 · 吉隆坡球场按距离排行 · 周六破九小分队
+                <p className="hidden text-[11px] text-[#B8D2C3] sm:block">
+                  PGA / LPGA / 欧巡赛排名与日更 · 吉隆坡球场按距离排行 · 周六破九小分队
                 </p>
               </div>
             </div>
 
-            <div className="hidden items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 text-[11px] text-[#D7E8DF] md:flex">
-              <Wifi className="h-3.5 w-3.5 text-emerald-300" />
-              <span>中国免梯直连 · 零境外阻塞</span>
+            {/* User Login / Registration Controls */}
+            <div className="flex shrink-0 items-center gap-2">
+              {currentUser ? (
+                <div className="flex items-center gap-1.5 rounded-full border border-[#C59B42]/45 bg-[#14533C] px-3 py-1.5 text-xs">
+                  <UserCheck className="h-3.5 w-3.5 text-[#E5C16C]" />
+                  <span className="font-bold text-white">
+                    {currentUser.squadMemberId ? (
+                      <>
+                        <span className="font-mono-num text-[#E5C16C]">
+                          {currentUser.squadMemberId.toUpperCase()}
+                        </span>
+                        <span className="ml-1 hidden font-normal text-[#CFE2D7] sm:inline">
+                          @{currentUser.username}
+                        </span>
+                      </>
+                    ) : (
+                      <span>@{currentUser.username}</span>
+                    )}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    title="退出登录"
+                    className="cursor-pointer ml-1 inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-[#D7E8DF] transition hover:bg-white/20 hover:text-white"
+                  >
+                    <LogOut className="h-3 w-3" />
+                    <span className="hidden sm:inline">退出</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenAuth('login')}
+                    className="cursor-pointer inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20"
+                  >
+                    <LogIn className="h-3.5 w-3.5 text-[#E5C16C]" />
+                    登录
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleOpenAuth('register')}
+                    className="cursor-pointer rounded-full bg-[#C59B42] px-3 py-1.5 text-xs font-bold text-[#0E3B2B] transition hover:bg-[#D8B25C]"
+                  >
+                    注册
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
@@ -69,7 +186,7 @@ export default function App() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`cursor-pointer inline-flex shrink-0 items-center gap-1.5 border-b-2 px-3.5 py-2.5 text-xs font-semibold transition sm:px-4 sm:text-sm ${
+                  className={`cursor-pointer inline-flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-semibold transition sm:px-4 sm:text-sm ${
                     active
                       ? 'border-[#E5C16C] text-[#E5C16C]'
                       : 'border-transparent text-[#BFD8CA] hover:border-white/25 hover:text-white'
@@ -88,6 +205,7 @@ export default function App() {
       {/* Main Content */}
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         {activeTab === 'news' && <NewsSection data={newsData} />}
+        {activeTab === 'rankings' && <RankingsSection data={rankingsData} />}
         {activeTab === 'courses' && (
           <CoursesSection
             data={coursesData}
@@ -95,8 +213,19 @@ export default function App() {
           />
         )}
         {activeTab === 'bukit-jalil' && <BukitJalilSection data={bukitJalilData} />}
-        {activeTab === 'squad' && <SquadSection data={squadData} />}
-        {activeTab === 'game' && <GolfGameSection />}
+        {activeTab === 'squad' && (
+          <SquadSection
+            data={squadData}
+            currentUser={currentUser}
+            syncState={syncState}
+            storageMode={STORAGE_MODE}
+            onOpenAuth={handleOpenAuth}
+            onRefreshState={refreshClubState}
+          />
+        )}
+        {activeTab === 'game' && (
+          <GolfGameSection defaultPlayerId={currentUser?.squadMemberId ?? null} />
+        )}
       </main>
 
       {/* Footer */}
@@ -106,10 +235,21 @@ export default function App() {
             KL Fairway · 吉隆坡高球志 — 专为 The Tropika Bukit Jalil 球友打造
           </p>
           <p className="mt-1">
-            纯静态构建 · 零 Google 字体/地图阻塞（中马直连）· 支持本地 Ollama (M4 Pro) & GitHub Actions 每日自动更新
+            中国免梯直连 · 零 Google 阻塞 · 支持本地 Ollama (M4 Pro) & GitHub Actions 每日自动更新 ·{' '}
+            {STORAGE_MODE === 'supabase' ? 'Supabase 云端同步已启用' : '账号支持随时接入 Supabase 云同步'}
           </p>
         </div>
       </footer>
+
+      {/* Auth Modal */}
+      <AuthModal
+        isOpen={authModalOpen}
+        initialMode={authModalMode}
+        claimedMemberIds={syncState.claimedMemberIds}
+        storageMode={STORAGE_MODE}
+        onClose={() => setAuthModalOpen(false)}
+        onSuccess={handleAuthSuccess}
+      />
     </div>
   );
 }

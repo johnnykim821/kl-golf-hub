@@ -135,3 +135,81 @@ export interface SquadData {
   rounds: RoundRecord[];
   rangeLogs: RangeLog[];
 }
+
+export type CoreMemberId = 'adx' | 'jhm' | 'jmh' | 'csl' | 'clt' | 'lmz' | 'lj';
+
+export interface AuthUser {
+  id: string;
+  username: string;
+  squadMemberId: CoreMemberId | null;
+  createdAt?: string;
+}
+
+export interface MemberStatOverride {
+  memberId: CoreMemberId;
+  pb: number;
+  target: number;
+  motto?: string;
+}
+
+export interface ClubSyncState {
+  claimedMemberIds: CoreMemberId[];
+  memberStats: Record<string, MemberStatOverride>;
+  rounds: RoundRecord[];
+}
+
+export type StorageMode = 'supabase' | 'local';
+
+export type TourId = 'PGA' | 'DP_WORLD' | 'LPGA';
+
+export interface TourEvent {
+  id: string;
+  nameZh: string;
+  nameEn: string;
+  dates: string;
+  venue: string;
+  purse?: string;
+  status: 'PAST' | 'UPCOMING';
+  winner?: string;
+  winningScore?: string;
+  runnerUp?: string;
+  highlight: string;
+}
+
+export interface TourStandingEntry {
+  rank: number;
+  player: string;
+  country: string;
+  points: string;
+  note?: string;
+}
+
+export interface TourData {
+  id: TourId;
+  nameZh: string;
+  nameEn: string;
+  seasonLabel: string;
+  standingsTitle: string;
+  pastEvents: TourEvent[];
+  upcomingEvents: TourEvent[];
+  standings: TourStandingEntry[];
+}
+
+export interface WorldRankingEntry {
+  rank: number;
+  player: string;
+  playerZh?: string;
+  country: string;
+  points?: string;
+  change?: string;
+}
+
+export interface RankingsData {
+  updatedAt: string;
+  updatedBy: string;
+  menRankingAsOf: string;
+  womenRankingAsOf: string;
+  tours: TourData[];
+  menWorldRanking: WorldRankingEntry[];
+  womenWorldRanking: WorldRankingEntry[];
+}

@@ -179,12 +179,20 @@ function buildBanter(
   return `😅 ${human.code} 这洞略微上头交了 ${myScore} 杆，好在 ${worstAi.code} 打出 ${holeScores[worstAi.id]} 杆陪你共进退，下一洞打回来！`;
 }
 
-export function GolfGameSection() {
+export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string | null } = {}) {
+  const initialId = defaultPlayerId || 'jmh';
   const [phase, setPhase] = useState<GamePhase>('LOBBY');
   const [selectedCourseId, setSelectedCourseId] = useState<string>('bukit-jalil');
-  const [selectedPlayerId, setSelectedPlayerId] = useState<string>('jmh');
+  const [selectedPlayerId, setSelectedPlayerId] = useState<string>(initialId);
   const [holeCount, setHoleCount] = useState<9 | 18>(18);
-  const [flight, setFlight] = useState<GamePlayer[]>(() => drawRandomFlight('jmh'));
+  const [flight, setFlight] = useState<GamePlayer[]>(() => drawRandomFlight(initialId));
+
+  useEffect(() => {
+    if (defaultPlayerId && phase === 'LOBBY') {
+      setSelectedPlayerId(defaultPlayerId);
+      setFlight(drawRandomFlight(defaultPlayerId));
+    }
+  }, [defaultPlayerId, phase]);
 
   // Round state
   const [holeIndex, setHoleIndex] = useState(0);

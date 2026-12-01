@@ -1,0 +1,363 @@
+import type {
+  AuthUser,
+  ClubSyncState,
+  CoreMemberId,
+  MemberStatOverride,
+  RoundRecord,
+  StorageMode,
+} from '../types';
+
+export const CORE_SQUAD_OPTIONS: { id: CoreMemberId; label: string; subtitle: string }[] = [
+  { id: 'adx', label: 'ADX', subtitle: '头号大神 · 实力榜 #1' },
+  { id: 'jhm', label: 'JHM', subtitle: '稳健二当家 · 实力榜 #2' },
+  { id: 'jmh', label: 'JMH', subtitle: '破 90 冲刺中 · 实力榜 #3' },
+  { id: 'csl', label: 'CSL', subtitle: '中坚战将 · 实力榜 #4' },
+  { id: 'clt', label: 'CLT', subtitle: '短杆好手 · 实力榜 #5' },
+  { id: 'lmz', label: 'LMZ', subtitle: '暴力挥杆 · 实力榜 #6' },
+  { id: 'lj', label: 'LJ', subtitle: '快乐高球担当 · 实力榜 #7' },
+];
+
+const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || '';
+const SUPABASE_ANON_KEY = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || '';
+
+export const STORAGE_MODE: StorageMode =
+  SUPABASE_URL && SUPABASE_ANON_KEY ? 'supabase' : 'local';
+
+const TOKEN_KEY = 'kl_golf_session_token_v2';
+const LOCAL_USERS_KEY = 'kl_golf_local_users_v2';
+const LOCAL_STATS_KEY = 'kl_golf_local_member_stats_v2';
+const LOCAL_ROUNDS_KEY = 'kl_golf_local_rounds_v2';
+
+interface LocalUserRecord {
+  id: string;
+  username: string;
+  usernameLower: string;
+  passwordHash: string;
+  squadMemberId: CoreMemberId | null;
+  createdAt: string;
+}
+
+async function hashPasswordLocal(password: string): Promise<string> {
+  const data = new TextEncoder().encode(`kl-fairway-salt:${password}`);
+  if (typeof crypto !== 'undefined' && crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+  // Simple fallback if subtle crypto unavailable on insecure context
+  let h = 2166136261;
+  for (let i = 0; i < data.length; i++) {
+    h ^= data[i];
+    h = Math.imul(h, 16777619);
+  }
+  return `fnv-${(h >>> 0).toString(16)}`;
+}
+
+function readJson<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJson(key: string, value: unknown): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+export function getStoredToken(): string | null {
+  try {
+    return localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function setStoredToken(token: string | null): void {
+  try {
+    if (token) localStorage.setItem(TOKEN_KEY, token);
+    else localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+async function supabaseRpc<T>(fnName: string, params: Record<string, unknown> = {}): Promise<T> {
+  const resp = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/rpc/${fnName}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+    },
+    body: JSON.stringify(params),
+  });
+
+  if (!resp.ok) {
+    let msg = `云端请求失败 (${resp.status})`;
+    try {
+      const errBody = await resp.json();
+      if (errBody?.message) msg = errBody.message;
+    } catch {
+      // keep default msg
+    }
+    throw new Error(msg);
+  }
+
+  const text = await resp.text();
+  if (!text) return undefined as T;
+  return JSON.parse(text) as T;
+}
+
+export async function fetchClubSyncState(): Promise<ClubSyncState> {
+  if (STORAGE_MODE === 'supabase') {
+    return supabaseRpc<ClubSyncState>('kl_get_state');
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const claimedMemberIds = users
+    .map((u) => u.squadMemberId)
+    .filter((id): id is CoreMemberId => id !== null);
+  const memberStats = readJson<Record<string, MemberStatOverride>>(LOCAL_STATS_KEY, {});
+  const rounds = readJson<RoundRecord[]>(LOCAL_ROUNDS_KEY, []);
+  return { claimedMemberIds, memberStats, rounds };
+}
+
+export async function restoreSession(): Promise<AuthUser | null> {
+  const token = getStoredToken();
+  if (!token) return null;
+
+  if (STORAGE_MODE === 'supabase') {
+    try {
+      const user = await supabaseRpc<AuthUser | null>('kl_whoami', { p_token: token });
+      if (!user) setStoredToken(null);
+      return user;
+    } catch {
+      return null;
+    }
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const matched = users.find((u) => u.id === token);
+  if (!matched) {
+    setStoredToken(null);
+    return null;
+  }
+  return {
+    id: matched.id,
+    username: matched.username,
+    squadMemberId: matched.squadMemberId,
+    createdAt: matched.createdAt,
+  };
+}
+
+export async function registerUser(
+  username: string,
+  password: string,
+  squadMemberId: CoreMemberId | null,
+): Promise<AuthUser> {
+  const cleanName = username.trim();
+  if (cleanName.length < 2 || cleanName.length > 24) {
+    throw new Error('用户名长度需在 2 到 24 个字符之间');
+  }
+  if (password.length < 4) {
+    throw new Error('密码至少需要 4 位字符');
+  }
+
+  if (STORAGE_MODE === 'supabase') {
+    const res = await supabaseRpc<{ token: string; user: AuthUser }>('kl_register', {
+      p_username: cleanName,
+      p_password: password,
+      p_squad_member_id: squadMemberId,
+    });
+    setStoredToken(res.token);
+    return res.user;
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const lower = cleanName.toLowerCase();
+  if (users.some((u) => u.usernameLower === lower)) {
+    throw new Error('该用户名已被注册，请换一个或直接登录');
+  }
+  if (squadMemberId && users.some((u) => u.squadMemberId === squadMemberId)) {
+    throw new Error('该球友身份已被其他账号认领，请刷新列表重新选择');
+  }
+
+  const passwordHash = await hashPasswordLocal(password);
+  const newUser: LocalUserRecord = {
+    id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    username: cleanName,
+    usernameLower: lower,
+    passwordHash,
+    squadMemberId,
+    createdAt: new Date().toISOString(),
+  };
+
+  writeJson(LOCAL_USERS_KEY, [...users, newUser]);
+  setStoredToken(newUser.id);
+  return {
+    id: newUser.id,
+    username: newUser.username,
+    squadMemberId: newUser.squadMemberId,
+    createdAt: newUser.createdAt,
+  };
+}
+
+export async function loginUser(username: string, password: string): Promise<AuthUser> {
+  const cleanName = username.trim();
+  if (!cleanName || !password) {
+    throw new Error('请输入用户名和密码');
+  }
+
+  if (STORAGE_MODE === 'supabase') {
+    const res = await supabaseRpc<{ token: string; user: AuthUser }>('kl_login', {
+      p_username: cleanName,
+      p_password: password,
+    });
+    setStoredToken(res.token);
+    return res.user;
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const hash = await hashPasswordLocal(password);
+  const matched = users.find(
+    (u) => u.usernameLower === cleanName.toLowerCase() && u.passwordHash === hash,
+  );
+  if (!matched) {
+    throw new Error('用户名或密码错误');
+  }
+
+  setStoredToken(matched.id);
+  return {
+    id: matched.id,
+    username: matched.username,
+    squadMemberId: matched.squadMemberId,
+    createdAt: matched.createdAt,
+  };
+}
+
+export async function logoutUser(): Promise<void> {
+  const token = getStoredToken();
+  setStoredToken(null);
+  if (STORAGE_MODE === 'supabase' && token) {
+    try {
+      await supabaseRpc<void>('kl_logout', { p_token: token });
+    } catch {
+      // ignore network errors on logout
+    }
+  }
+}
+
+export async function saveMemberProfile(
+  memberId: CoreMemberId,
+  pb: number,
+  target: number,
+  motto: string,
+): Promise<MemberStatOverride> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先登录');
+
+  const safePb = Math.max(55, Math.min(180, Math.round(pb)));
+  const safeTarget = Math.max(55, Math.min(180, Math.round(target)));
+
+  if (STORAGE_MODE === 'supabase') {
+    return supabaseRpc<MemberStatOverride>('kl_update_member_profile', {
+      p_token: token,
+      p_pb: safePb,
+      p_target: safeTarget,
+      p_motto: motto.trim(),
+    });
+  }
+
+  const stats = readJson<Record<string, MemberStatOverride>>(LOCAL_STATS_KEY, {});
+  const updated: MemberStatOverride = {
+    memberId,
+    pb: safePb,
+    target: safeTarget,
+    motto: motto.trim(),
+  };
+  stats[memberId] = updated;
+  writeJson(LOCAL_STATS_KEY, stats);
+  return updated;
+}
+
+export async function saveMemberRound(
+  memberId: CoreMemberId,
+  input: {
+    id?: string;
+    date: string;
+    course: string;
+    front9: number;
+    back9: number;
+    pars: number;
+    birdies: number;
+    putts: number;
+    note: string;
+  },
+): Promise<RoundRecord> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先登录');
+
+  const f9 = Math.max(25, Math.min(95, Math.round(input.front9)));
+  const b9 = Math.max(25, Math.min(95, Math.round(input.back9)));
+
+  if (STORAGE_MODE === 'supabase') {
+    return supabaseRpc<RoundRecord>('kl_upsert_round', {
+      p_token: token,
+      p_id: input.id || '',
+      p_date: input.date,
+      p_course: input.course.trim() || 'Bukit Jalil',
+      p_front9: f9,
+      p_back9: b9,
+      p_pars: Math.max(0, Math.min(18, Math.round(input.pars))),
+      p_birdies: Math.max(0, Math.min(18, Math.round(input.birdies))),
+      p_putts: Math.max(12, Math.min(72, Math.round(input.putts))),
+      p_note: input.note.trim(),
+    });
+  }
+
+  const rounds = readJson<RoundRecord[]>(LOCAL_ROUNDS_KEY, []);
+  const record: RoundRecord = {
+    id: input.id || `r-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    playerId: memberId,
+    date: input.date,
+    course: input.course.trim() || 'Bukit Jalil',
+    score: f9 + b9,
+    front9: f9,
+    back9: b9,
+    pars: Math.max(0, Math.min(18, Math.round(input.pars))),
+    birdies: Math.max(0, Math.min(18, Math.round(input.birdies))),
+    putts: Math.max(12, Math.min(72, Math.round(input.putts))),
+    note: input.note.trim() || '18 洞实战记录',
+  };
+
+  const idx = rounds.findIndex((r) => r.id === record.id);
+  const next = idx >= 0 ? rounds.map((r, i) => (i === idx ? record : r)) : [...rounds, record];
+  writeJson(LOCAL_ROUNDS_KEY, next);
+  return record;
+}
+
+export async function removeMemberRound(memberId: CoreMemberId, roundId: string): Promise<void> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先登录');
+
+  if (STORAGE_MODE === 'supabase') {
+    await supabaseRpc<void>('kl_delete_round', {
+      p_token: token,
+      p_id: roundId,
+    });
+    return;
+  }
+
+  const rounds = readJson<RoundRecord[]>(LOCAL_ROUNDS_KEY, []);
+  writeJson(
+    LOCAL_ROUNDS_KEY,
+    rounds.filter((r) => !(r.id === roundId && r.playerId === memberId)),
+  );
+}

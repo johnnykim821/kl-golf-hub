@@ -19,16 +19,18 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Fetch latest golf RSS feeds
-        run: python3 scripts/update_news.py --max-items 12
-      - name: Commit and push updated news
+      - name: Fetch latest golf RSS feeds & tour schedules
+        run: |
+          python3 scripts/update_news.py --max-items 12
+          python3 scripts/update_rankings.py
+      - name: Commit and push updated news & rankings
         run: |
           git config user.name "KL Fairway Bot"
           git config user.email "bot@kl-golf-hub.local"
-          if ! git diff --quiet src/data/news.json; then
-            git add src/data/news.json
-            git commit -m "chore(news): scheduled daily golf news update"
+          if ! git diff --quiet src/data/news.json src/data/rankings.json; then
+            git add src/data/news.json src/data/rankings.json
+            git commit -m "chore(data): scheduled daily golf news & rankings update"
             git push
           else
-            echo "No news updates."
+            echo "No news or rankings updates."
           fi

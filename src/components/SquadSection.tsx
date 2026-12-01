@@ -8,22 +8,57 @@ import {
   Flame,
   Calendar,
   Users,
+  Pencil,
+  Trash2,
+  Lock,
+  LogIn,
+  ShieldCheck,
+  Save,
+  X,
 } from 'lucide-react';
-import type { RangeLog, RoundRecord, SquadData } from '../types';
+import type {
+  AuthUser,
+  ClubSyncState,
+  CoreMemberId,
+  RangeLog,
+  RoundRecord,
+  SquadData,
+  SquadMember,
+  StorageMode,
+} from '../types';
+import {
+  removeMemberRound,
+  saveMemberProfile,
+  saveMemberRound,
+} from '../services/golfBackend';
 
 interface SquadSectionProps {
   data: SquadData;
+  currentUser: AuthUser | null;
+  syncState: ClubSyncState;
+  storageMode: StorageMode;
+  onOpenAuth: (mode: 'login' | 'register') => void;
+  onRefreshState: () => Promise<void>;
 }
 
-const ROUNDS_STORAGE_KEY = 'kl_golf_custom_rounds_v1';
 const RANGE_STORAGE_KEY = 'kl_golf_custom_range_v1';
 
-export function SquadSection({ data }: SquadSectionProps) {
-  const [extraRounds, setExtraRounds] = useState<RoundRecord[]>([]);
+export function SquadSection({
+  data,
+  currentUser,
+  syncState,
+  storageMode,
+  onOpenAuth,
+  onRefreshState,
+}: SquadSectionProps) {
+  const myMemberId = currentUser?.squadMemberId ?? null;
+  const [selectedMemberId, setSelectedMemberId] = useState<string>(myMemberId || data.meId);
   const [extraRange, setExtraRange] = useState<RangeLog[]>([]);
-  const [showAddForm, setShowAddForm] = useState(false);
 
-  // Form states for logging a new Saturday round
+  // Round add/edit form states
+  const [showRoundForm, setShowRoundForm] = useState(false);
+  const [editingRoundId, setEditingRoundId] = useState<string | null>(null);
+  const [roundDate, setRoundDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [course, setCourse] = useState('Bukit Jalil');
   const [front9, setFront9] = useState('46');
   const [back9, setBack9] = useState('46');
@@ -31,12 +66,27 @@ export function SquadSection({ data }: SquadSectionProps) {
   const [birdies, setBirdies] = useState('0');
   const [putts, setPutts] = useState('33');
   const [note, setNote] = useState('');
+  const [savingRound, setSavingRound] = useState(false);
+
+  // PB / Target / Motto edit states
+  const [showPbEditor, setShowPbEditor] = useState(false);
+  const [pbInput, setPbInput] = useState('');
+  const [targetInput, setTargetInput] = useState('');
+  const [mottoInput, setMottoInput] = useState('');
+  const [savingPb, setSavingPb] = useState(false);
+
+  const [feedback, setFeedback] = useState<string | null>(null);
   const [copiedCmd, setCopiedCmd] = useState(false);
+
+  // When a core member logs in, jump directly to their profile view
+  useEffect(() => {
+    if (myMemberId) {
+      setSelectedMemberId(myMemberId);
+    }
+  }, [myMemberId]);
 
   useEffect(() => {
     try {
-      const r = localStorage.getItem(ROUNDS_STORAGE_KEY);
-      if (r) setExtraRounds(JSON.parse(r));
       const l = localStorage.getItem(RANGE_STORAGE_KEY);
       if (l) setExtraRange(JSON.parse(l));
     } catch {
@@ -44,26 +94,171 @@ export function SquadSection({ data }: SquadSectionProps) {
     }
   }, []);
 
-  const allRounds = useMemo(
-    () => [...data.rounds, ...extraRounds].sort((a, b) => a.date.localeCompare(b.date)),
-    [data.rounds, extraRounds],
+  const flash = (msg: string) => {
+    setFeedback(msg);
+    setTimeout(() => setFeedback(null), 3500);
+  };
+
+  // Merge static seed rounds with synced cloud/local rounds (synced overrides by ID)
+  const allRounds = useMemo(() => {
+    const byId = new Map<string, RoundRecord>();
+    data.rounds.forEach((r) => byId.set(r.id, r));
+    syncState.rounds.forEach((r) => byId.set(r.id, r));
+    return Array.from(byId.values()).sort((a, b) => a.date.localeCompare(b.date));
+  }, [data.rounds, syncState.rounds]);
+
+  const syncedRoundIds = useMemo(
+    () => new Set(syncState.rounds.map((r) => r.id)),
+    [syncState.rounds],
   );
 
-  const myRounds = useMemo(
-    () => allRounds.filter((r) => r.playerId === data.meId),
-    [allRounds, data.meId],
+  // Merge member baseline data with PB/Target/Motto overrides + best recorded round
+  const mergedMembers: (SquadMember & { isClaimed: boolean; roundCount: number })[] = useMemo(() => {
+    return data.members.map((m) => {
+      const override = syncState.memberStats[m.id];
+      const memberRounds = allRounds.filter((r) => r.playerId === m.id);
+      const effectivePb = override?.pb ?? m.pb;
+      const effectiveTarget = override?.target ?? m.target;
+      const effectiveMotto = override?.motto || m.motto;
+      const avgScore =
+        memberRounds.length > 0
+          ? Math.round((memberRounds.reduce((a, b) => a + b.score, 0) / memberRounds.length) * 10) / 10
+          : m.avgScore;
+      return {
+        ...m,
+        pb: effectivePb,
+        target: effectiveTarget,
+        motto: effectiveMotto,
+        avgScore,
+        isClaimed: syncState.claimedMemberIds.includes(m.id as CoreMemberId),
+        roundCount: memberRounds.length,
+      };
+    });
+  }, [data.members, syncState.memberStats, syncState.claimedMemberIds, allRounds]);
+
+  const selectedMember = useMemo(
+    () => mergedMembers.find((m) => m.id === selectedMemberId) || mergedMembers[0],
+    [mergedMembers, selectedMemberId],
   );
 
-  const myPB = useMemo(
-    () => Math.min(...myRounds.map((r) => r.score), 94),
-    [myRounds],
+  const selectedRounds = useMemo(
+    () => allRounds.filter((r) => r.playerId === selectedMember.id),
+    [allRounds, selectedMember.id],
   );
 
-  const myAvg = useMemo(() => {
-    if (!myRounds.length) return 0;
-    const sum = myRounds.reduce((a, b) => a + b.score, 0);
-    return Math.round((sum / myRounds.length) * 10) / 10;
-  }, [myRounds]);
+  const canEditSelected = Boolean(myMemberId && myMemberId === selectedMember.id);
+
+  const openPbEditor = () => {
+    if (!canEditSelected) return;
+    setPbInput(String(selectedMember.pb));
+    setTargetInput(String(selectedMember.target));
+    setMottoInput(selectedMember.motto);
+    setShowPbEditor(true);
+  };
+
+  const handleSavePb = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!myMemberId) return;
+    setSavingPb(true);
+    try {
+      await saveMemberProfile(
+        myMemberId,
+        Number(pbInput) || selectedMember.pb,
+        Number(targetInput) || selectedMember.target,
+        mottoInput,
+      );
+      await onRefreshState();
+      setShowPbEditor(false);
+      flash(`已保存 ${myMemberId.toUpperCase()} 的个人最佳 PB 与目标！`);
+    } catch (err) {
+      flash(err instanceof Error ? err.message : '保存失败');
+    } finally {
+      setSavingPb(false);
+    }
+  };
+
+  const openNewRoundForm = () => {
+    if (!myMemberId) {
+      onOpenAuth('login');
+      return;
+    }
+    setSelectedMemberId(myMemberId);
+    setEditingRoundId(null);
+    setRoundDate(new Date().toISOString().slice(0, 10));
+    setCourse('Bukit Jalil');
+    setFront9('46');
+    setBack9('46');
+    setPars('5');
+    setBirdies('0');
+    setPutts('33');
+    setNote('');
+    setShowRoundForm(true);
+  };
+
+  const openEditRoundForm = (r: RoundRecord) => {
+    if (!myMemberId || r.playerId !== myMemberId) return;
+    setEditingRoundId(r.id);
+    setRoundDate(r.date);
+    setCourse(r.course);
+    setFront9(String(r.front9));
+    setBack9(String(r.back9));
+    setPars(String(r.pars));
+    setBirdies(String(r.birdies));
+    setPutts(String(r.putts));
+    setNote(r.note);
+    setShowRoundForm(true);
+  };
+
+  const handleSaveRound = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!myMemberId) return;
+    setSavingRound(true);
+    try {
+      const f9 = Number(front9) || 47;
+      const b9 = Number(back9) || 47;
+      const total = f9 + b9;
+      await saveMemberRound(myMemberId, {
+        id: editingRoundId || undefined,
+        date: roundDate || new Date().toISOString().slice(0, 10),
+        course,
+        front9: f9,
+        back9: b9,
+        pars: Number(pars) || 0,
+        birdies: Number(birdies) || 0,
+        putts: Number(putts) || 34,
+        note,
+      });
+
+      // If this round beats the member's current PB, automatically refresh PB!
+      const myProfile = mergedMembers.find((m) => m.id === myMemberId);
+      if (myProfile && total < myProfile.pb) {
+        await saveMemberProfile(myMemberId, total, myProfile.target, myProfile.motto);
+        flash(`🎉 恭喜刷新个人 PB 至 ${total} 杆！下场记录已保存`);
+      } else {
+        flash(editingRoundId ? '已更新下场记录！' : `已保存本场 ${total} 杆实战记录！`);
+      }
+
+      await onRefreshState();
+      setShowRoundForm(false);
+      setEditingRoundId(null);
+      setNote('');
+    } catch (err) {
+      flash(err instanceof Error ? err.message : '保存下场记录失败');
+    } finally {
+      setSavingRound(false);
+    }
+  };
+
+  const handleDeleteRound = async (roundId: string) => {
+    if (!myMemberId) return;
+    try {
+      await removeMemberRound(myMemberId, roundId);
+      await onRefreshState();
+      flash('已删除该条下场记录');
+    } catch (err) {
+      flash(err instanceof Error ? err.message : '删除失败');
+    }
+  };
 
   const allRangeLogs = useMemo(
     () => [...extraRange, ...data.rangeLogs],
@@ -74,34 +269,6 @@ export function SquadSection({ data }: SquadSectionProps) {
     () => allRangeLogs.reduce((acc, log) => acc + log.balls, 0),
     [allRangeLogs],
   );
-
-  const handleAddRound = (e: React.FormEvent) => {
-    e.preventDefault();
-    const f9 = Math.max(30, Math.min(70, Number(front9) || 47));
-    const b9 = Math.max(30, Math.min(70, Number(back9) || 47));
-    const newRound: RoundRecord = {
-      id: `custom-${Date.now()}`,
-      date: new Date().toISOString().slice(0, 10),
-      course: course.trim() || 'Bukit Jalil',
-      playerId: data.meId,
-      score: f9 + b9,
-      front9: f9,
-      back9: b9,
-      pars: Number(pars) || 0,
-      birdies: Number(birdies) || 0,
-      putts: Number(putts) || 34,
-      note: note.trim() || '周六早场 18 洞实战记录',
-    };
-    const next = [...extraRounds, newRound];
-    setExtraRounds(next);
-    setNote('');
-    setShowAddForm(false);
-    try {
-      localStorage.setItem(ROUNDS_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
-  };
 
   const handleQuickRangeCheckin = () => {
     const today = new Date().toISOString().slice(0, 10);
@@ -118,10 +285,11 @@ export function SquadSection({ data }: SquadSectionProps) {
     } catch {
       // ignore
     }
+    flash('今日 150 颗球练习场已打卡！');
   };
 
-  const latestScore = myRounds[myRounds.length - 1]?.score ?? 94;
-  const openclawCmd = `python3 scripts/log_round.py --course "${course}" --front9 ${front9} --back9 ${back9} --pars ${pars} --birdies ${birdies} --putts ${putts} --note "${note || '周六18洞战绩'}" --push`;
+  const latestScore = selectedRounds[selectedRounds.length - 1]?.score ?? selectedMember.pb;
+  const openclawCmd = `python3 scripts/log_round.py --player ${myMemberId || 'jmh'} --course "${course}" --front9 ${front9} --back9 ${back9} --pars ${pars} --birdies ${birdies} --putts ${putts} --note "${note || '周六18洞战绩'}" --push`;
 
   const handleCopyCmd = async () => {
     try {
@@ -133,17 +301,30 @@ export function SquadSection({ data }: SquadSectionProps) {
     }
   };
 
-  // Pure SVG Trend Chart dimensions
+  // Dynamic Pure SVG Trend Chart dimensions adapting to member's score range
   const chartW = 640;
   const chartH = 220;
   const padX = 44;
   const padY = 26;
-  const minY = 85;
-  const maxY = 108;
+  const scoresForScale = [
+    ...selectedRounds.map((r) => r.score),
+    selectedMember.target,
+    selectedMember.pb,
+  ];
+  const minY = Math.max(65, Math.floor((Math.min(...scoresForScale) - 4) / 5) * 5);
+  const maxY = Math.min(135, Math.ceil((Math.max(...scoresForScale) + 4) / 5) * 5);
+  const gridTicks = useMemo(() => {
+    const step = maxY - minY > 25 ? 10 : 5;
+    const ticks: number[] = [];
+    for (let v = minY; v <= maxY; v += step) ticks.push(v);
+    if (!ticks.includes(selectedMember.target)) ticks.push(selectedMember.target);
+    return Array.from(new Set(ticks)).sort((a, b) => b - a);
+  }, [minY, maxY, selectedMember.target]);
 
   const yPos = (score: number) => {
+    const span = Math.max(10, maxY - minY);
     const clamped = Math.max(minY, Math.min(maxY, score));
-    return padY + ((maxY - clamped) / (maxY - minY)) * (chartH - padY * 2);
+    return padY + ((maxY - clamped) / span) * (chartH - padY * 2);
   };
 
   const xPos = (index: number, total: number) => {
@@ -151,34 +332,72 @@ export function SquadSection({ data }: SquadSectionProps) {
     return padX + (index / (total - 1)) * (chartW - padX * 2);
   };
 
-  const polylinePoints = myRounds
-    .map((r, idx) => `${xPos(idx, myRounds.length)},${yPos(r.score)}`)
+  const polylinePoints = selectedRounds
+    .map((r, idx) => `${xPos(idx, selectedRounds.length)},${yPos(r.score)}`)
     .join(' ');
 
   return (
     <section className="space-y-6">
-      {/* Header Summary */}
+      {/* Feedback Toast */}
+      {feedback && (
+        <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-900 shadow-sm">
+          {feedback}
+        </div>
+      )}
+
+      {/* Header Summary + Auth Status Banner */}
       <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F0EC] px-3 py-1 text-xs font-bold text-[#0E3B2B]">
-              <Users className="h-3.5 w-3.5" />
-              <span>{data.groupName}</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F0EC] px-3 py-1 text-xs font-bold text-[#0E3B2B]">
+                <Users className="h-3.5 w-3.5" />
+                <span>{data.groupName}</span>
+              </div>
+              <span className="rounded-full border border-[#14533C]/15 bg-[#FAF8F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#4B6156]">
+                {storageMode === 'supabase' ? '☁️ 云端多手机实时同步' : '💻 本机演示模式'}
+              </span>
             </div>
             <h2 className="mt-2 text-2xl font-bold text-[#0E3B2B]">
-              周六球友战绩榜 & 破 90 进化曲线
+              周六球友战绩榜 & 个人 PB 档案
             </h2>
             <p className="mt-1 text-xs text-[#54685D]">{data.weeklySchedule}</p>
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => setShowAddForm((v) => !v)}
-              className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#14533C]"
-            >
-              <PlusCircle className="h-4 w-4 text-[#E5C16C]" />
-              {showAddForm ? '收起记分卡' : '记录一场 18 洞战绩'}
-            </button>
+            {myMemberId ? (
+              <>
+                <button
+                  onClick={() => {
+                    setSelectedMemberId(myMemberId);
+                    setShowRoundForm((v) => !v);
+                    if (!showRoundForm) openNewRoundForm();
+                  }}
+                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#14533C]"
+                >
+                  <PlusCircle className="h-4 w-4 text-[#E5C16C]" />
+                  {showRoundForm ? '收起记分卡' : `记录 ${myMemberId.toUpperCase()} 下场成绩`}
+                </button>
+                <button
+                  onClick={() => {
+                    setSelectedMemberId(myMemberId);
+                    openPbEditor();
+                  }}
+                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#0E3B2B]/25 bg-white px-3.5 py-2 text-xs font-bold text-[#0E3B2B] transition hover:bg-[#E8F0EC]"
+                >
+                  <Pencil className="h-3.5 w-3.5 text-[#C59B42]" />
+                  编辑我的 PB
+                </button>
+              </>
+            ) : (
+              <button
+                onClick={() => onOpenAuth(currentUser ? 'login' : 'register')}
+                className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-bold text-[#E5C16C] transition hover:bg-[#14533C]"
+              >
+                <LogIn className="h-4 w-4" />
+                {currentUser ? '切换 7 位核心球友账号编辑 PB' : '登录 / 认领身份以编辑 PB 与记分'}
+              </button>
+            )}
             <button
               onClick={handleQuickRangeCheckin}
               className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#C59B42] bg-[#FAF7EE] px-4 py-2 text-xs font-bold text-[#6E4F0E] transition hover:bg-[#F3E9CE]"
@@ -189,18 +408,172 @@ export function SquadSection({ data }: SquadSectionProps) {
           </div>
         </div>
 
-        {/* Collapsible Add Round Form + OpenClaw Sync Command */}
-        {showAddForm && (
+        {/* Auth Permission Banner */}
+        <div
+          className={`mt-4 flex flex-col gap-2 rounded-xl border px-3.5 py-2.5 text-xs sm:flex-row sm:items-center sm:justify-between ${
+            myMemberId
+              ? 'border-[#C59B42]/50 bg-[#FAF7EE] text-[#0E3B2B]'
+              : 'border-[#14533C]/12 bg-[#F8F7F2] text-[#4C6055]'
+          }`}
+        >
+          {myMemberId ? (
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#C59B42]" />
+              <span>
+                已登录为 <strong className="font-mono-num">{myMemberId.toUpperCase()}</strong>（@{currentUser?.username}）—
+                你可以自由编辑自己的 <strong>PB / 目标 / 个性签名</strong>，并新增、修改或删除个人每次下场记录。
+              </span>
+            </div>
+          ) : currentUser ? (
+            <div className="flex items-center gap-2">
+              <Lock className="h-4 w-4 shrink-0 text-[#64786D]" />
+              <span>
+                当前以普通球友 <strong>@{currentUser.username}</strong> 身份浏览（仅 7 位核心球友 ADX/JHM/JMH/CSL/CLT/LMZ/LJ 可编辑 PB 与下场流水）。
+              </span>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <Lock className="h-4 w-4 shrink-0 text-[#64786D]" />
+              <span>
+                你是 ADX / JHM / JMH / CSL / CLT / LMZ / LJ 之一？注册认领专属身份后即可在线维护个人 PB 与每次下场记录！
+              </span>
+            </div>
+          )}
+          {!currentUser && (
+            <div className="flex shrink-0 gap-2">
+              <button
+                type="button"
+                onClick={() => onOpenAuth('login')}
+                className="cursor-pointer rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1 text-[11px] font-bold text-[#0E3B2B] hover:bg-[#E8F0EC]"
+              >
+                登录
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenAuth('register')}
+                className="cursor-pointer rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-[11px] font-bold text-[#E5C16C] hover:bg-[#14533C]"
+              >
+                立即注册认领
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Personal PB / Target / Motto Editor */}
+        {showPbEditor && canEditSelected && (
           <form
-            onSubmit={handleAddRound}
-            className="mt-5 rounded-xl border border-[#C59B42]/40 bg-[#FAF8F0] p-4"
+            onSubmit={handleSavePb}
+            className="mt-4 rounded-xl border border-[#0E3B2B]/25 bg-[#F4F8F5] p-4"
           >
-            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-6">
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="text-sm font-bold text-[#0E3B2B]">
+                编辑 {selectedMember.name} 的个人档案与 PB
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowPbEditor(false)}
+                className="cursor-pointer text-[#5B6E64] hover:text-[#0E3B2B]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-4">
+              <div>
+                <label className="block text-[11px] font-bold text-[#3C5045]">个人最好成绩 (PB)</label>
+                <input
+                  type="number"
+                  min={55}
+                  max={180}
+                  required
+                  value={pbInput}
+                  onChange={(e) => setPbInput(e.target.value)}
+                  className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-sm font-bold text-[#0E3B2B]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#3C5045]">阶段目标杆数</label>
+                <input
+                  type="number"
+                  min={55}
+                  max={180}
+                  required
+                  value={targetInput}
+                  onChange={(e) => setTargetInput(e.target.value)}
+                  className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-sm font-bold text-[#0E3B2B]"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block text-[11px] font-bold text-[#3C5045]">高球宣言 / 备注</label>
+                <input
+                  type="text"
+                  maxLength={80}
+                  value={mottoInput}
+                  onChange={(e) => setMottoInput(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-xs text-[#18241E]"
+                />
+              </div>
+            </div>
+            <div className="mt-3 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowPbEditor(false)}
+                className="cursor-pointer rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-xs font-semibold text-[#4B6156]"
+              >
+                取消
+              </button>
+              <button
+                type="submit"
+                disabled={savingPb}
+                className="cursor-pointer inline-flex items-center gap-1 rounded-lg bg-[#0E3B2B] px-4 py-1.5 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C] disabled:opacity-60"
+              >
+                <Save className="h-3.5 w-3.5" />
+                {savingPb ? '保存中...' : '保存我的 PB'}
+              </button>
+            </div>
+          </form>
+        )}
+
+        {/* Collapsible Add / Edit Round Form */}
+        {showRoundForm && myMemberId && (
+          <form
+            onSubmit={handleSaveRound}
+            className="mt-4 rounded-xl border border-[#C59B42]/45 bg-[#FAF8F0] p-4"
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="text-sm font-bold text-[#0E3B2B]">
+                {editingRoundId
+                  ? `修改 ${myMemberId.toUpperCase()} 的下场记录`
+                  : `为 ${myMemberId.toUpperCase()} 新增 18 洞下场记录`}
+              </h3>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowRoundForm(false);
+                  setEditingRoundId(null);
+                }}
+                className="cursor-pointer text-[#5B6E64] hover:text-[#0E3B2B]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-7">
+              <div>
+                <label className="block text-[11px] font-bold text-[#3C5045]">下场日期</label>
+                <input
+                  type="date"
+                  required
+                  value={roundDate}
+                  onChange={(e) => setRoundDate(e.target.value)}
+                  className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1.5 text-xs"
+                />
+              </div>
               <div className="md:col-span-2">
                 <label className="block text-[11px] font-bold text-[#3C5045]">球场</label>
                 <input
                   value={course}
                   onChange={(e) => setCourse(e.target.value)}
+                  placeholder="例如：Bukit Jalil / KLGCC / The Mines"
                   className="mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-xs"
                 />
               </div>
@@ -208,6 +581,8 @@ export function SquadSection({ data }: SquadSectionProps) {
                 <label className="block text-[11px] font-bold text-[#3C5045]">前九 OUT</label>
                 <input
                   type="number"
+                  min={25}
+                  max={95}
                   value={front9}
                   onChange={(e) => setFront9(e.target.value)}
                   className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-xs"
@@ -217,6 +592,8 @@ export function SquadSection({ data }: SquadSectionProps) {
                 <label className="block text-[11px] font-bold text-[#3C5045]">后九 IN</label>
                 <input
                   type="number"
+                  min={25}
+                  max={95}
                   value={back9}
                   onChange={(e) => setBack9(e.target.value)}
                   className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-xs"
@@ -227,6 +604,8 @@ export function SquadSection({ data }: SquadSectionProps) {
                 <div className="mt-1 flex gap-1">
                   <input
                     type="number"
+                    min={0}
+                    max={18}
                     value={pars}
                     onChange={(e) => setPars(e.target.value)}
                     placeholder="Par"
@@ -234,6 +613,8 @@ export function SquadSection({ data }: SquadSectionProps) {
                   />
                   <input
                     type="number"
+                    min={0}
+                    max={18}
                     value={birdies}
                     onChange={(e) => setBirdies(e.target.value)}
                     placeholder="鸟"
@@ -245,6 +626,8 @@ export function SquadSection({ data }: SquadSectionProps) {
                 <label className="block text-[11px] font-bold text-[#3C5045]">总推杆</label>
                 <input
                   type="number"
+                  min={12}
+                  max={72}
                   value={putts}
                   onChange={(e) => setPutts(e.target.value)}
                   className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-xs"
@@ -264,9 +647,12 @@ export function SquadSection({ data }: SquadSectionProps) {
               </div>
               <button
                 type="submit"
-                className="cursor-pointer rounded-lg bg-[#0E3B2B] px-4 py-2 text-xs font-bold text-white hover:bg-[#14533C]"
+                disabled={savingRound}
+                className="cursor-pointer rounded-lg bg-[#0E3B2B] px-4 py-2 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C] disabled:opacity-60"
               >
-                写入本地预览（总杆 {(Number(front9) || 0) + (Number(back9) || 0)}）
+                {savingRound
+                  ? '保存中...'
+                  : `${editingRoundId ? '更新' : '保存'}记录（总杆 ${(Number(front9) || 0) + (Number(back9) || 0)}）`}
               </button>
             </div>
 
@@ -275,10 +661,10 @@ export function SquadSection({ data }: SquadSectionProps) {
               <button
                 type="button"
                 onClick={handleCopyCmd}
-                className="cursor-pointer inline-flex shrink-0 items-center gap-1 rounded bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0E3B2B] border border-[#14533C]/20 hover:bg-[#E8F0EC]"
+                className="cursor-pointer inline-flex shrink-0 items-center gap-1 rounded border border-[#14533C]/20 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0E3B2B] hover:bg-[#E8F0EC]"
               >
                 {copiedCmd ? <Check className="h-3 w-3 text-emerald-700" /> : <Copy className="h-3 w-3" />}
-                {copiedCmd ? '已复制同步命令' : '复制 OpenClaw 同步命令'}
+                {copiedCmd ? '已复制命令' : '复制 OpenClaw 命令'}
               </button>
             </div>
           </form>
@@ -287,204 +673,296 @@ export function SquadSection({ data }: SquadSectionProps) {
 
       {/* Main Analytics + Leaderboard */}
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Left: Personal Sub-90 Trend Chart */}
+        {/* Left: Selected Member Trend Chart & Rounds */}
         <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                 <TrendingDown className="h-4 w-4 text-[#14533C]" />
-                个人 18 洞杆数趋势（目标：突破 90 杆）
+                {selectedMember.name} 的 18 洞杆数趋势（目标：{selectedMember.target} 杆）
               </h3>
               <p className="text-xs text-[#64786D]">
-                历史最佳 PB：<span className="font-mono-num font-bold text-[#0E3B2B]">{myPB} 杆</span> ·
-                近期均杆：<span className="font-mono-num font-bold text-[#0E3B2B]">{myAvg} 杆</span> ·
+                个人最佳 PB：<span className="font-mono-num font-bold text-[#0E3B2B]">{selectedMember.pb} 杆</span> ·
+                近期均杆：<span className="font-mono-num font-bold text-[#0E3B2B]">{selectedMember.avgScore} 杆</span> ·
                 最近一场：<span className="font-mono-num font-bold text-[#0E3B2B]">{latestScore} 杆</span>
               </p>
             </div>
-            <span className="rounded-full bg-[#FAF2DC] px-2.5 py-1 text-[11px] font-bold text-[#7A5913]">
-              距破 90 仅差 {Math.max(0, myPB - 89)} 杆
-            </span>
-          </div>
-
-          <div className="mt-4 overflow-x-auto">
-            <svg viewBox={`0 0 ${chartW} ${chartH}`} className="w-full min-w-[420px]">
-              {/* Horizontal grid lines */}
-              {[105, 100, 95, 90].map((val) => {
-                const y = yPos(val);
-                const isTarget = val === 90;
-                return (
-                  <g key={val}>
-                    <line
-                      x1={padX}
-                      x2={chartW - padX}
-                      y1={y}
-                      y2={y}
-                      stroke={isTarget ? '#C59B42' : '#E5ECE7'}
-                      strokeWidth={isTarget ? 1.8 : 1}
-                      strokeDasharray={isTarget ? '6 5' : undefined}
-                    />
-                    <text
-                      x={padX - 8}
-                      y={y + 4}
-                      textAnchor="end"
-                      fontSize="11"
-                      fill={isTarget ? '#9B7218' : '#6A7D72'}
-                      fontWeight={isTarget ? 700 : 500}
-                    >
-                      {val}
-                    </text>
-                    {isTarget && (
-                      <text
-                        x={chartW - padX}
-                        y={y - 6}
-                        textAnchor="end"
-                        fontSize="10"
-                        fill="#9B7218"
-                        fontWeight={700}
-                      >
-                        ★ 破 90 目标线
-                      </text>
-                    )}
-                  </g>
-                );
-              })}
-
-              {/* Line path */}
-              {myRounds.length > 1 && (
-                <polyline
-                  fill="none"
-                  stroke="#14533C"
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  points={polylinePoints}
-                />
+            <div className="flex items-center gap-2">
+              {canEditSelected && (
+                <button
+                  type="button"
+                  onClick={openPbEditor}
+                  className="cursor-pointer inline-flex items-center gap-1 rounded-full border border-[#C59B42] bg-[#FAF2DC] px-2.5 py-1 text-[11px] font-bold text-[#7A5913] hover:bg-[#F3E5BF]"
+                >
+                  <Pencil className="h-3 w-3" />
+                  改 PB
+                </button>
               )}
-
-              {/* Data nodes */}
-              {myRounds.map((r, idx) => {
-                const cx = xPos(idx, myRounds.length);
-                const cy = yPos(r.score);
-                const isPB = r.score === myPB;
-                return (
-                  <g key={r.id}>
-                    <circle
-                      cx={cx}
-                      cy={cy}
-                      r={isPB ? 6.5 : 4.5}
-                      fill={isPB ? '#C59B42' : '#0E3B2B'}
-                      stroke="#FFFFFF"
-                      strokeWidth="2"
-                    />
-                    <text
-                      x={cx}
-                      y={cy - 11}
-                      textAnchor="middle"
-                      fontSize="11"
-                      fontWeight={700}
-                      fill={isPB ? '#8E640C' : '#0E3B2B'}
-                    >
-                      {r.score}
-                      {isPB ? ' PB' : ''}
-                    </text>
-                    <text
-                      x={cx}
-                      y={chartH - 5}
-                      textAnchor="middle"
-                      fontSize="10"
-                      fill="#6A7D72"
-                    >
-                      {r.date.slice(5)}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
+              <span className="rounded-full bg-[#E8F0EC] px-2.5 py-1 text-[11px] font-bold text-[#0E3B2B]">
+                {selectedMember.pb <= selectedMember.target
+                  ? '🏆 已达成目标！'
+                  : `距目标差 ${selectedMember.pb - selectedMember.target} 杆`}
+              </span>
+            </div>
           </div>
+
+          {selectedRounds.length > 0 ? (
+            <div className="mt-4 overflow-x-auto">
+              <svg viewBox={`0 0 ${chartW} ${chartH}`} className="w-full min-w-[420px]">
+                {gridTicks.map((val) => {
+                  const y = yPos(val);
+                  const isTarget = val === selectedMember.target;
+                  return (
+                    <g key={val}>
+                      <line
+                        x1={padX}
+                        x2={chartW - padX}
+                        y1={y}
+                        y2={y}
+                        stroke={isTarget ? '#C59B42' : '#E5ECE7'}
+                        strokeWidth={isTarget ? 1.8 : 1}
+                        strokeDasharray={isTarget ? '6 5' : undefined}
+                      />
+                      <text
+                        x={padX - 8}
+                        y={y + 4}
+                        textAnchor="end"
+                        fontSize="11"
+                        fill={isTarget ? '#9B7218' : '#6A7D72'}
+                        fontWeight={isTarget ? 700 : 500}
+                      >
+                        {val}
+                      </text>
+                      {isTarget && (
+                        <text
+                          x={chartW - padX}
+                          y={y - 6}
+                          textAnchor="end"
+                          fontSize="10"
+                          fill="#9B7218"
+                          fontWeight={700}
+                        >
+                          ★ 目标 {selectedMember.target} 杆
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+
+                {selectedRounds.length > 1 && (
+                  <polyline
+                    fill="none"
+                    stroke="#14533C"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    points={polylinePoints}
+                  />
+                )}
+
+                {selectedRounds.map((r, idx) => {
+                  const cx = xPos(idx, selectedRounds.length);
+                  const cy = yPos(r.score);
+                  const isPB = r.score <= selectedMember.pb;
+                  return (
+                    <g key={r.id}>
+                      <circle
+                        cx={cx}
+                        cy={cy}
+                        r={isPB ? 6.5 : 4.5}
+                        fill={isPB ? '#C59B42' : '#0E3B2B'}
+                        stroke="#FFFFFF"
+                        strokeWidth="2"
+                      />
+                      <text
+                        x={cx}
+                        y={cy - 11}
+                        textAnchor="middle"
+                        fontSize="11"
+                        fontWeight={700}
+                        fill={isPB ? '#8E640C' : '#0E3B2B'}
+                      >
+                        {r.score}
+                        {isPB ? ' PB' : ''}
+                      </text>
+                      <text
+                        x={cx}
+                        y={chartH - 5}
+                        textAnchor="middle"
+                        fontSize="10"
+                        fill="#6A7D72"
+                      >
+                        {r.date.slice(5)}
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
+          ) : (
+            <div className="mt-4 rounded-xl border border-dashed border-[#14533C]/20 bg-[#FAF9F4] p-6 text-center text-xs text-[#5B6E64]">
+              <p className="font-semibold text-[#0E3B2B]">
+                {selectedMember.name} 暂未录入 18 洞实战记录
+              </p>
+              <p className="mt-1">
+                {canEditSelected
+                  ? '点击上方「记录下场成绩」，开启你的专属杆数进化曲线！'
+                  : `点击右侧切换其他球友，或登录为 ${selectedMember.id.toUpperCase()} 后录入战绩。`}
+              </p>
+              {canEditSelected && (
+                <button
+                  type="button"
+                  onClick={openNewRoundForm}
+                  className="cursor-pointer mt-3 inline-flex items-center gap-1 rounded-lg bg-[#0E3B2B] px-3.5 py-1.5 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C]"
+                >
+                  <PlusCircle className="h-3.5 w-3.5" />
+                  录入第一场成绩
+                </button>
+              )}
+            </div>
+          )}
 
           {/* Recent Round Table */}
           <div className="mt-4 space-y-2 border-t border-[#14533C]/10 pt-4">
-            <h4 className="text-xs font-bold text-[#0E3B2B]">近期 18 洞实战流水</h4>
-            <div className="space-y-2">
-              {[...myRounds].reverse().map((r) => (
-                <div
-                  key={r.id}
-                  className="flex flex-col gap-1 rounded-xl bg-[#F9F8F3] px-3.5 py-2.5 text-xs sm:flex-row sm:items-center sm:justify-between"
+            <div className="flex items-center justify-between">
+              <h4 className="text-xs font-bold text-[#0E3B2B]">
+                {selectedMember.name} 的近期 18 洞实战流水（共 {selectedRounds.length} 场）
+              </h4>
+              {canEditSelected && (
+                <button
+                  type="button"
+                  onClick={openNewRoundForm}
+                  className="cursor-pointer text-[11px] font-bold text-[#14533C] hover:underline"
                 >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono-num font-bold text-[#0E3B2B]">{r.date}</span>
-                      <span className="font-semibold text-[#1E3328]">{r.course}</span>
-                      {r.score === myPB && (
-                        <span className="rounded bg-[#C59B42] px-1.5 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
-                          PB 最佳
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-0.5 text-[11px] text-[#5B6E64]">{r.note}</p>
-                  </div>
-                  <div className="flex items-center gap-3 sm:text-right">
-                    <span className="font-mono-num text-[11px] text-[#5C7065]">
-                      {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟 · {r.putts}推
-                    </span>
-                    <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-bold text-[#E5C16C]">
-                      {r.score}
-                    </span>
-                  </div>
-                </div>
-              ))}
+                  + 新增一场
+                </button>
+              )}
             </div>
+
+            {selectedRounds.length > 0 ? (
+              <div className="space-y-2">
+                {[...selectedRounds].reverse().map((r) => {
+                  const isOwnSynced = canEditSelected && syncedRoundIds.has(r.id);
+                  return (
+                    <div
+                      key={r.id}
+                      className="flex flex-col gap-1.5 rounded-xl bg-[#F9F8F3] px-3.5 py-2.5 text-xs sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono-num font-bold text-[#0E3B2B]">{r.date}</span>
+                          <span className="font-semibold text-[#1E3328]">{r.course}</span>
+                          {r.score <= selectedMember.pb && (
+                            <span className="rounded bg-[#C59B42] px-1.5 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
+                              PB 最佳
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-0.5 text-[11px] text-[#5B6E64]">{r.note}</p>
+                      </div>
+                      <div className="flex items-center gap-2 sm:text-right">
+                        <span className="font-mono-num text-[11px] text-[#5C7065]">
+                          {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟 · {r.putts}推
+                        </span>
+                        <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-bold text-[#E5C16C]">
+                          {r.score}
+                        </span>
+                        {canEditSelected && (
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => openEditRoundForm(r)}
+                              title="编辑本场"
+                              className="cursor-pointer rounded-md p-1 text-[#4B6156] hover:bg-[#E8F0EC] hover:text-[#0E3B2B]"
+                            >
+                              <Pencil className="h-3.5 w-3.5" />
+                            </button>
+                            {isOwnSynced && (
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteRound(r.id)}
+                                title="删除本场"
+                                className="cursor-pointer rounded-md p-1 text-rose-600 hover:bg-rose-50"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="text-[11px] text-[#64786D]">暂无实战记录。</p>
+            )}
           </div>
         </div>
 
-        {/* Right: Squad Leaderboard + 150-Ball Driving Range Log */}
+        {/* Right: Squad Leaderboard (Clickable!) + 150-Ball Driving Range Log */}
         <div className="space-y-6 lg:col-span-5">
           {/* Squad Members */}
           <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
-            <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
-              <Trophy className="h-4 w-4 text-[#C59B42]" />
-              周六球友排行榜（可在 squad.json 随时改名字）
-            </h3>
+            <div className="flex items-center justify-between">
+              <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
+                <Trophy className="h-4 w-4 text-[#C59B42]" />
+                7 位球友 PB 排行榜
+              </h3>
+              <span className="text-[11px] text-[#64786D]">点击球友查看曲线</span>
+            </div>
             <div className="mt-3 space-y-2.5">
-              {[...data.members]
+              {[...mergedMembers]
                 .sort((a, b) => a.pb - b.pb)
                 .map((m, i) => {
-                  const isMe = m.id === data.meId;
-                  const displayPB = isMe ? myPB : m.pb;
+                  const isSelected = m.id === selectedMember.id;
+                  const isLoggedMe = myMemberId === m.id;
                   return (
-                    <div
+                    <button
                       key={m.id}
-                      className={`rounded-xl border p-3.5 ${
-                        isMe
-                          ? 'border-[#C59B42] bg-[#FAF7EE]'
-                          : 'border-[#14533C]/12 bg-[#FCFBF8]'
+                      type="button"
+                      onClick={() => setSelectedMemberId(m.id)}
+                      className={`cursor-pointer w-full rounded-xl border p-3.5 text-left transition ${
+                        isSelected
+                          ? 'border-[#C59B42] bg-[#FAF7EE] shadow-sm'
+                          : 'border-[#14533C]/12 bg-[#FCFBF8] hover:border-[#14533C]/35'
                       }`}
                     >
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2.5">
-                          <span className="font-mono-num flex h-6 w-6 items-center justify-center rounded-full bg-[#0E3B2B] text-xs font-bold text-[#E5C16C]">
+                          <span className="font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0E3B2B] text-xs font-bold text-[#E5C16C]">
                             {i + 1}
                           </span>
                           <div>
-                            <div className="text-sm font-bold text-[#14251D]">
-                              {m.name}
-                              <span className="ml-2 text-[11px] font-medium text-[#64786D]">
+                            <div className="flex flex-wrap items-center gap-1.5 text-sm font-bold text-[#14251D]">
+                              <span>{m.name}</span>
+                              {isLoggedMe && (
+                                <span className="rounded bg-[#0E3B2B] px-1.5 py-0.5 text-[10px] font-bold text-[#E5C16C]">
+                                  当前登录
+                                </span>
+                              )}
+                              {m.isClaimed && !isLoggedMe && (
+                                <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800">
+                                  已认领
+                                </span>
+                              )}
+                              <span className="text-[11px] font-medium text-[#64786D]">
                                 {m.role}
                               </span>
                             </div>
-                            <div className="text-[11px] text-[#5B6E64]">{m.motto}</div>
+                            <div className="mt-0.5 text-[11px] text-[#5B6E64]">{m.motto}</div>
                           </div>
                         </div>
-                        <div className="text-right">
+                        <div className="shrink-0 text-right">
                           <div className="font-mono-num text-base font-bold text-[#0E3B2B]">
-                            PB {displayPB}
+                            PB {m.pb}
                           </div>
                           <div className="font-mono-num text-[10px] text-[#7A5913]">
-                            目标 {m.target}
+                            目标 {m.target} · {m.roundCount}场
                           </div>
                         </div>
                       </div>
-                    </div>
+                    </button>
                   );
                 })}
             </div>

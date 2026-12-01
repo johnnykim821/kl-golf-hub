@@ -1,0 +1,421 @@
+-- ============================================================================
+-- KL Fairway · 吉隆坡高球志 — Supabase Cloud Schema & Secure RPCs
+-- 用法：登录 Supabase (推荐选 Singapore 节点) → SQL Editor → 粘贴全部内容 → Run
+-- 特性：
+--   1. 纯用户名 + 密码注册/登录（无需邮箱），密码使用 pgcrypto bcrypt 哈希加密
+--   2. 7 位核心球友 (adx/jhm/jmh/csl/clt/lmz/lj) 数据库级 UNIQUE 唯一认领，绝不重复
+--   3. 第 8 选项 "我不是上面任何人" 存为 NULL，允许任意访客注册
+--   4. 只有认领 7 人之一的已登录用户，可编辑自己的 PB、目标、签名及增删改自己的下场记录
+-- ============================================================================
+
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+-- 1. 用户表
+CREATE TABLE IF NOT EXISTS public.kl_users (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  username text NOT NULL,
+  username_lower text NOT NULL UNIQUE,
+  password_hash text NOT NULL,
+  squad_member_id text UNIQUE CHECK (
+    squad_member_id IS NULL OR
+    squad_member_id IN ('adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj')
+  ),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- 2. 会话表
+CREATE TABLE IF NOT EXISTS public.kl_sessions (
+  token text PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES public.kl_users(id) ON DELETE CASCADE,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- 3. 7位核心成员个人 PB / 目标覆盖表
+CREATE TABLE IF NOT EXISTS public.kl_member_stats (
+  member_id text PRIMARY KEY CHECK (
+    member_id IN ('adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj')
+  ),
+  pb int NOT NULL CHECK (pb >= 55 AND pb <= 180),
+  target int NOT NULL CHECK (target >= 55 AND target <= 180),
+  motto text NOT NULL DEFAULT '',
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- 4. 球友下场记录表
+CREATE TABLE IF NOT EXISTS public.kl_rounds (
+  id text PRIMARY KEY,
+  player_id text NOT NULL CHECK (
+    player_id IN ('adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj')
+  ),
+  date text NOT NULL,
+  course text NOT NULL,
+  score int NOT NULL CHECK (score >= 55 AND score <= 180),
+  front9 int NOT NULL CHECK (front9 >= 25 AND front9 <= 95),
+  back9 int NOT NULL CHECK (back9 >= 25 AND back9 <= 95),
+  pars int NOT NULL DEFAULT 0,
+  birdies int NOT NULL DEFAULT 0,
+  putts int NOT NULL DEFAULT 34,
+  note text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- 启用 RLS（禁止直接读写底层表，统一走下方安全 RPC）
+ALTER TABLE public.kl_users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.kl_sessions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.kl_member_stats ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.kl_rounds ENABLE ROW LEVEL SECURITY;
+
+-- ============================================================================
+-- RPC 1: 获取公共同步状态（已认领名单、PB覆盖、下场记录，绝不返回密码）
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.kl_get_state()
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, extensions
+AS $$
+DECLARE
+  v_claimed jsonb;
+  v_stats jsonb;
+  v_rounds jsonb;
+BEGIN
+  SELECT coalesce(jsonb_agg(squad_member_id), '[]'::jsonb)
+  INTO v_claimed
+  FROM public.kl_users
+  WHERE squad_member_id IS NOT NULL;
+
+  SELECT coalesce(
+    jsonb_object_agg(
+      member_id,
+      jsonb_build_object(
+        'memberId', member_id,
+        'pb', pb,
+        'target', target,
+        'motto', motto
+      )
+    ),
+    '{}'::jsonb
+  )
+  INTO v_stats
+  FROM public.kl_member_stats;
+
+  SELECT coalesce(
+    jsonb_agg(
+      jsonb_build_object(
+        'id', id,
+        'playerId', player_id,
+        'date', date,
+        'course', course,
+        'score', score,
+        'front9', front9,
+        'back9', back9,
+        'pars', pars,
+        'birdies', birdies,
+        'putts', putts,
+        'note', note
+      )
+      ORDER BY date ASC, created_at ASC
+    ),
+    '[]'::jsonb
+  )
+  INTO v_rounds
+  FROM public.kl_rounds;
+
+  RETURN jsonb_build_object(
+    'claimedMemberIds', v_claimed,
+    'memberStats', v_stats,
+    'rounds', v_rounds
+  );
+END;
+$$;
+
+-- ============================================================================
+-- RPC 2: 用户名 + 密码注册（无需邮箱，7 人唯一认领）
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.kl_register(
+  p_username text,
+  p_password text,
+  p_squad_member_id text DEFAULT NULL
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, extensions
+AS $$
+DECLARE
+  v_clean_name text := btrim(coalesce(p_username, ''));
+  v_lower_name text := lower(btrim(coalesce(p_username, '')));
+  v_member text := NULLIF(lower(btrim(coalesce(p_squad_member_id, ''))), '');
+  v_user_id uuid;
+  v_token text;
+BEGIN
+  IF char_length(v_clean_name) < 2 OR char_length(v_clean_name) > 24 THEN
+    RAISE EXCEPTION '用户名长度需在 2 到 24 个字符之间';
+  END IF;
+
+  IF char_length(coalesce(p_password, '')) < 4 THEN
+    RAISE EXCEPTION '密码至少需要 4 位字符';
+  END IF;
+
+  IF v_member IS NOT NULL AND v_member NOT IN ('adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj') THEN
+    RAISE EXCEPTION '无效的球友身份选项';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM public.kl_users WHERE username_lower = v_lower_name) THEN
+    RAISE EXCEPTION '该用户名已被注册，请换一个或直接登录';
+  END IF;
+
+  IF v_member IS NOT NULL AND EXISTS (SELECT 1 FROM public.kl_users WHERE squad_member_id = v_member) THEN
+    RAISE EXCEPTION '该球友身份已被其他账号认领，请刷新列表重新选择';
+  END IF;
+
+  INSERT INTO public.kl_users (username, username_lower, password_hash, squad_member_id)
+  VALUES (v_clean_name, v_lower_name, crypt(p_password, gen_salt('bf')), v_member)
+  RETURNING id INTO v_user_id;
+
+  v_token := encode(gen_random_bytes(24), 'hex');
+  INSERT INTO public.kl_sessions (token, user_id) VALUES (v_token, v_user_id);
+
+  RETURN jsonb_build_object(
+    'token', v_token,
+    'user', jsonb_build_object(
+      'id', v_user_id,
+      'username', v_clean_name,
+      'squadMemberId', v_member
+    )
+  );
+END;
+$$;
+
+-- ============================================================================
+-- RPC 3: 用户名 + 密码登录
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.kl_login(
+  p_username text,
+  p_password text
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, extensions
+AS $$
+DECLARE
+  v_user record;
+  v_token text;
+BEGIN
+  SELECT id, username, password_hash, squad_member_id
+  INTO v_user
+  FROM public.kl_users
+  WHERE username_lower = lower(btrim(coalesce(p_username, '')));
+
+  IF NOT FOUND OR crypt(coalesce(p_password, ''), v_user.password_hash) <> v_user.password_hash THEN
+    RAISE EXCEPTION '用户名或密码错误';
+  END IF;
+
+  v_token := encode(gen_random_bytes(24), 'hex');
+  INSERT INTO public.kl_sessions (token, user_id) VALUES (v_token, v_user.id);
+
+  RETURN jsonb_build_object(
+    'token', v_token,
+    'user', jsonb_build_object(
+      'id', v_user.id,
+      'username', v_user.username,
+      'squadMemberId', v_user.squad_member_id
+    )
+  );
+END;
+$$;
+
+-- ============================================================================
+-- RPC 4: 会话校验 & 登出
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.kl_whoami(p_token text)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, extensions
+AS $$
+DECLARE
+  v_user record;
+BEGIN
+  SELECT u.id, u.username, u.squad_member_id
+  INTO v_user
+  FROM public.kl_sessions s
+  JOIN public.kl_users u ON u.id = s.user_id
+  WHERE s.token = p_token;
+
+  IF NOT FOUND THEN
+    RETURN NULL;
+  END IF;
+
+  RETURN jsonb_build_object(
+    'id', v_user.id,
+    'username', v_user.username,
+    'squadMemberId', v_user.squad_member_id
+  );
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.kl_logout(p_token text)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, extensions
+AS $$
+BEGIN
+  DELETE FROM public.kl_sessions WHERE token = p_token;
+END;
+$$;
+
+-- ============================================================================
+-- RPC 5: 7位成员编辑自己的 PB / 目标 / 签名
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.kl_update_member_profile(
+  p_token text,
+  p_pb int,
+  p_target int,
+  p_motto text DEFAULT ''
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, extensions
+AS $$
+DECLARE
+  v_member text;
+BEGIN
+  SELECT u.squad_member_id
+  INTO v_member
+  FROM public.kl_sessions s
+  JOIN public.kl_users u ON u.id = s.user_id
+  WHERE s.token = p_token;
+
+  IF v_member IS NULL THEN
+    RAISE EXCEPTION '仅 7 位小分队核心球友登录后可编辑个人 PB';
+  END IF;
+
+  INSERT INTO public.kl_member_stats (member_id, pb, target, motto, updated_at)
+  VALUES (v_member, p_pb, p_target, coalesce(p_motto, ''), now())
+  ON CONFLICT (member_id) DO UPDATE SET
+    pb = EXCLUDED.pb,
+    target = EXCLUDED.target,
+    motto = CASE WHEN EXCLUDED.motto <> '' THEN EXCLUDED.motto ELSE public.kl_member_stats.motto END,
+    updated_at = now();
+
+  RETURN jsonb_build_object(
+    'memberId', v_member,
+    'pb', p_pb,
+    'target', p_target,
+    'motto', coalesce(p_motto, '')
+  );
+END;
+$$;
+
+-- ============================================================================
+-- RPC 6: 7位成员新增/修改自己的下场记录
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.kl_upsert_round(
+  p_token text,
+  p_id text,
+  p_date text,
+  p_course text,
+  p_front9 int,
+  p_back9 int,
+  p_pars int DEFAULT 0,
+  p_birdies int DEFAULT 0,
+  p_putts int DEFAULT 34,
+  p_note text DEFAULT ''
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, extensions
+AS $$
+DECLARE
+  v_member text;
+  v_existing_owner text;
+  v_score int := p_front9 + p_back9;
+  v_round_id text := coalesce(NULLIF(btrim(p_id), ''), 'r-' || encode(gen_random_bytes(6), 'hex'));
+BEGIN
+  SELECT u.squad_member_id
+  INTO v_member
+  FROM public.kl_sessions s
+  JOIN public.kl_users u ON u.id = s.user_id
+  WHERE s.token = p_token;
+
+  IF v_member IS NULL THEN
+    RAISE EXCEPTION '仅 7 位小分队核心球友登录后可记录个人下场成绩';
+  END IF;
+
+  SELECT player_id INTO v_existing_owner FROM public.kl_rounds WHERE id = v_round_id;
+  IF v_existing_owner IS NOT NULL AND v_existing_owner <> v_member THEN
+    RAISE EXCEPTION '无权修改其他球友的下场记录';
+  END IF;
+
+  INSERT INTO public.kl_rounds (id, player_id, date, course, score, front9, back9, pars, birdies, putts, note)
+  VALUES (v_round_id, v_member, p_date, p_course, v_score, p_front9, p_back9, p_pars, p_birdies, p_putts, coalesce(p_note, ''))
+  ON CONFLICT (id) DO UPDATE SET
+    date = EXCLUDED.date,
+    course = EXCLUDED.course,
+    score = EXCLUDED.score,
+    front9 = EXCLUDED.front9,
+    back9 = EXCLUDED.back9,
+    pars = EXCLUDED.pars,
+    birdies = EXCLUDED.birdies,
+    putts = EXCLUDED.putts,
+    note = EXCLUDED.note;
+
+  RETURN jsonb_build_object(
+    'id', v_round_id,
+    'playerId', v_member,
+    'date', p_date,
+    'course', p_course,
+    'score', v_score,
+    'front9', p_front9,
+    'back9', p_back9,
+    'pars', p_pars,
+    'birdies', p_birdies,
+    'putts', p_putts,
+    'note', coalesce(p_note, '')
+  );
+END;
+$$;
+
+-- ============================================================================
+-- RPC 7: 7位成员删除自己的下场记录
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.kl_delete_round(
+  p_token text,
+  p_id text
+)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, extensions
+AS $$
+DECLARE
+  v_member text;
+BEGIN
+  SELECT u.squad_member_id
+  INTO v_member
+  FROM public.kl_sessions s
+  JOIN public.kl_users u ON u.id = s.user_id
+  WHERE s.token = p_token;
+
+  IF v_member IS NULL THEN
+    RAISE EXCEPTION '仅 7 位小分队核心球友登录后可管理个人下场记录';
+  END IF;
+
+  DELETE FROM public.kl_rounds WHERE id = p_id AND player_id = v_member;
+END;
+$$;
+
+-- 授权 anon / authenticated 调用安全 RPC
+GRANT EXECUTE ON FUNCTION public.kl_get_state() TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.kl_register(text, text, text) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.kl_login(text, text) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.kl_whoami(text) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.kl_logout(text) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.kl_update_member_profile(text, int, int, text) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.kl_upsert_round(text, text, text, text, int, int, int, int, int, text) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.kl_delete_round(text, text) TO anon, authenticated;

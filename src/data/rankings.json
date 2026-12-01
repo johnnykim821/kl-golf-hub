@@ -1,0 +1,357 @@
+{
+  "updatedAt": "2026-12-01 13:55 MYT",
+  "updatedBy": "KL Fairway 赛事与世界排名同步引擎",
+  "menRankingAsOf": "2026-11-29 (OWGR 第 47 周)",
+  "womenRankingAsOf": "2026-11-23 (Rolex 世界排名)",
+  "tours": [
+    {
+      "id": "PGA",
+      "nameZh": "PGA 美巡赛",
+      "nameEn": "PGA TOUR",
+      "seasonLabel": "2026 秋季收官 → 2027 揭幕前瞻",
+      "standingsTitle": "2026 FedExCup 联邦快递杯焦点排行",
+      "pastEvents": [
+        {
+          "id": "pga-rsm-2026",
+          "nameZh": "RSM 精英赛",
+          "nameEn": "The RSM Classic",
+          "dates": "2026-11-19 ~ 11-22",
+          "venue": "美国佐治亚州 · Sea Island Golf Club",
+          "purse": "$7,000,000",
+          "status": "PAST",
+          "winner": "Marco Penge (英格兰)",
+          "winningScore": "4 人延长赛胜出",
+          "runnerUp": "延长赛 3 位并列亚军",
+          "highlight": "2026 秋季系列赛收官大战，PXG 签约球手马可·彭奇历经紧张的四人延长赛斩获生涯美巡首冠，并助 PXG 背靠背夺冠。"
+        },
+        {
+          "id": "pga-wwt-2026",
+          "nameZh": "全球科技锦标赛",
+          "nameEn": "World Wide Technology Championship",
+          "dates": "2026-11-05 ~ 11-08",
+          "venue": "墨西哥洛斯卡沃斯 · El Cardonal at Diamante",
+          "purse": "$7,200,000",
+          "status": "PAST",
+          "winner": "Blades Brown (美国)",
+          "winningScore": "延长赛胜出",
+          "runnerUp": "Ben James",
+          "highlight": "在老虎·伍兹设计的 El Cardonal 球场，天才新星 Blades Brown 延长赛击败 Ben James，成为美巡赛最年轻冠军之一。"
+        },
+        {
+          "id": "pga-bermuda-2026",
+          "nameZh": "百慕大锦标赛",
+          "nameEn": "Butterfield Bermuda Championship",
+          "dates": "2026-10-22 ~ 10-26",
+          "venue": "百慕大 · Port Royal Golf Course",
+          "purse": "$6,900,000",
+          "status": "PAST",
+          "winner": "Austin Smotherman (美国)",
+          "winningScore": "54 洞延长赛胜出",
+          "runnerUp": "Seamus Power",
+          "highlight": "受强风影响缩减为 54 洞，Austin Smotherman 在大风考验中顶住压力，延长赛力克爱尔兰名将 Seamus Power 夺冠。"
+        },
+        {
+          "id": "pga-baycurrent-2026",
+          "nameZh": "横滨 Baycurrent 精英赛",
+          "nameEn": "Baycurrent Classic",
+          "dates": "2026-10-08 ~ 10-11",
+          "venue": "日本横滨 · Yokohama Country Club",
+          "purse": "$8,000,000",
+          "status": "PAST",
+          "winner": "Michael Brennan (美国)",
+          "winningScore": "72 洞夺冠",
+          "highlight": "美巡赛亚洲秋季站，Michael Brennan 在日本横滨稳健发挥捧起冠军奖杯。"
+        }
+      ],
+      "upcomingEvents": [
+        {
+          "id": "pga-hero-2026",
+          "nameZh": "英雄世界挑战赛",
+          "nameEn": "Hero World Challenge",
+          "dates": "2026-12-03 ~ 12-06",
+          "venue": "巴哈马 · Albany Golf Course",
+          "purse": "$5,000,000",
+          "status": "UPCOMING",
+          "highlight": "老虎·伍兹做东的 20 位顶级球星邀请赛（不计联邦杯积分但计 OWGR 世界积分），斯科蒂·舍夫勒领衔众星云集。"
+        },
+        {
+          "id": "pga-grant-thornton-2026",
+          "nameZh": "致同男女混合邀请赛",
+          "nameEn": "Grant Thornton Invitational",
+          "dates": "2026-12-11 ~ 12-13",
+          "venue": "美国佛罗里达 · Tiburón Golf Club",
+          "purse": "$4,100,000",
+          "status": "UPCOMING",
+          "highlight": "PGA 与 LPGA 联合主办的 16 支男女混合双人赛，观赏性拉满，含最佳球位、四人两球与改良四人四球赛制。"
+        },
+        {
+          "id": "pga-pnc-2026",
+          "nameZh": "PNC 亲子锦标赛",
+          "nameEn": "PNC Championship",
+          "dates": "2026-12-17 ~ 12-20",
+          "venue": "美国奥兰多 · Ritz-Carlton Golf Club",
+          "purse": "$1,085,000",
+          "status": "UPCOMING",
+          "highlight": "大满贯冠军携子女/父辈组队出战的年末温馨压轴大戏，每年最大看点之一。"
+        },
+        {
+          "id": "pga-amex-2027",
+          "nameZh": "美国运通锦标赛（2027 新赛季揭幕）",
+          "nameEn": "The American Express",
+          "dates": "2027-01-18 ~ 01-24",
+          "venue": "美国加州 · PGA WEST (Stadium / Nicklaus)",
+          "purse": "$8,800,000",
+          "status": "UPCOMING",
+          "highlight": "2027 联邦快递杯新赛季正式揭幕战，三座球场轮番作战，抓鸟盛宴。"
+        },
+        {
+          "id": "pga-sentry-2027",
+          "nameZh": "哨兵冠军赛（移师多利松）",
+          "nameEn": "The Sentry",
+          "dates": "2027-01-27 ~ 01-30",
+          "venue": "美国圣地亚哥 · Torrey Pines (North & South)",
+          "purse": "$20,000,000",
+          "status": "UPCOMING",
+          "highlight": "2027 年重大赛程变革：原夏威夷毛伊岛哨兵赛移师加州名场多利松，且采用少见的周六决赛轮收官！"
+        }
+      ],
+      "standings": [
+        { "rank": 1, "player": "Scottie Scheffler (舍夫勒)", "country": "USA", "points": "2026 联邦杯总冠军", "note": "年度奖金王 + 世界第一" },
+        { "rank": 2, "player": "Tommy Fleetwood (弗利特伍德)", "country": "ENG", "points": "TOUR Championship 冠军", "note": "收官总决赛加冕" },
+        { "rank": 3, "player": "Rory McIlroy (麦克罗伊)", "country": "NIR", "points": "世界 #2", "note": "大满贯与欧巡双线争冠" },
+        { "rank": 4, "player": "Xander Schauffele (谢奥菲勒)", "country": "USA", "points": "世界 #8", "note": "全年高稳定性前十常客" },
+        { "rank": 5, "player": "Matt Fitzpatrick (菲茨帕特里克)", "country": "ENG", "points": "世界 #3", "note": "美欧双巡爆发冲进世界前三" },
+        { "rank": 6, "player": "Cameron Young (卡梅隆·杨)", "country": "USA", "points": "世界 #4", "note": "暴力开球跃升世界第四" }
+      ]
+    },
+    {
+      "id": "DP_WORLD",
+      "nameZh": "DP World 欧巡赛",
+      "nameEn": "DP World Tour",
+      "seasonLabel": "2026 迪拜收官 → 2027 开幕挥杆",
+      "standingsTitle": "2026 Race to Dubai 迪拜竞赛最终积分榜",
+      "pastEvents": [
+        {
+          "id": "dp-aus-pga-2026",
+          "nameZh": "BMW 澳大利亚 PGA 锦标赛",
+          "nameEn": "BMW Australian PGA Championship",
+          "dates": "2026-11-26 ~ 11-29",
+          "venue": "澳大利亚悉尼 · The Lakes Golf Club",
+          "purse": "AUD $2,500,000",
+          "status": "PAST",
+          "winner": "Nicolai von Dellingshausen (德国)",
+          "winningScore": "-16",
+          "runnerUp": "Nicolai Højgaard / Kiradech Aphibarnrat (-14)",
+          "highlight": "2026/27 新赛季揭幕战！德国好手顶住雷暴延误与霍加德的猛烈追击，以 2 杆优势收获个人第 2 座欧巡赛冠军。"
+        },
+        {
+          "id": "dp-dubai-champ-2026",
+          "nameZh": "DP World 巡回锦标赛（迪拜总决赛）",
+          "nameEn": "DP World Tour Championship, Dubai",
+          "dates": "2026-11-12 ~ 11-15",
+          "venue": "阿联酋迪拜 · Jumeirah Golf Estates (Earth)",
+          "purse": "$10,000,000",
+          "status": "PAST",
+          "winner": "Tyrrell Hatton (英格兰)",
+          "winningScore": "-15 (273)",
+          "runnerUp": "Rory McIlroy (-10)",
+          "highlight": "哈顿 5 杆大胜斩获个人第 9 座欧巡赛与第 6 座劳力士系列赛冠军；麦克罗伊收获单独第二，成功 5 连霸（第 8 次）加冕迪拜竞赛总冠军！"
+        },
+        {
+          "id": "dp-abudhabi-2026",
+          "nameZh": "阿布扎比锦标赛（季后赛首站）",
+          "nameEn": "Abu Dhabi Championship",
+          "dates": "2026-11-05 ~ 11-08",
+          "venue": "阿联酋阿布扎比 · Yas Links",
+          "purse": "$9,000,000",
+          "status": "PAST",
+          "winner": "Jon Rahm (西班牙)",
+          "winningScore": "-23 (265)",
+          "runnerUp": "Tyrrell Hatton (-21)",
+          "highlight": "琼·拉姆王者归来，在亚斯林克斯交出 -23 佳绩，以 2 杆优势力克哈顿夺得劳力士系列赛桂冠。"
+        }
+      ],
+      "upcomingEvents": [
+        {
+          "id": "dp-aus-open-2026",
+          "nameZh": "澳大利亚公开赛",
+          "nameEn": "Capital.com Australian Open",
+          "dates": "2026-12-03 ~ 12-06",
+          "venue": "澳大利亚墨尔本 · Kingston Heath Golf Club",
+          "purse": "AUD $2,000,000",
+          "status": "UPCOMING",
+          "highlight": "墨尔本沙带名场 Kingston Heath 承办，与吉隆坡几乎零时差（+3 小时），周末上午看直播超爽。"
+        },
+        {
+          "id": "dp-nedbank-2026",
+          "nameZh": "莱利银行高尔夫挑战赛",
+          "nameEn": "Nedbank Golf Challenge",
+          "dates": "2026-12-03 ~ 12-06",
+          "venue": "南非太阳城 · Gary Player Country Club",
+          "purse": "$6,000,000",
+          "status": "UPCOMING",
+          "highlight": "素有“非洲大满贯”之称的 600 万美元高奖金精英赛，致敬加里·普莱耶。"
+        },
+        {
+          "id": "dp-mauritius-2026",
+          "nameZh": "毛里求斯公开赛",
+          "nameEn": "AfrAsia Bank Mauritius Open",
+          "dates": "2026-12-10 ~ 12-13",
+          "venue": "毛里求斯 · Mont Choisy Le Golf",
+          "purse": "$1,500,000",
+          "status": "UPCOMING",
+          "highlight": "年末海岛风光之战，海风考验精准开球与低飞抗风球。"
+        },
+        {
+          "id": "dp-team-cup-2027",
+          "nameZh": "阿布扎比团体杯",
+          "nameEn": "Team Cup",
+          "dates": "2027-01-15 ~ 01-17",
+          "venue": "阿联酋阿布扎比 · Abu Dhabi Golf Resort",
+          "purse": "团体比洞赛",
+          "status": "UPCOMING",
+          "highlight": "英国爱尔兰联队 vs 欧洲大陆联队，莱德杯前哨练兵战。"
+        },
+        {
+          "id": "dp-dubai-desert-2027",
+          "nameZh": "迪拜沙漠精英赛（劳力士系列赛）",
+          "nameEn": "Hero Dubai Desert Classic",
+          "dates": "2027-01-21 ~ 01-24",
+          "venue": "阿联酋迪拜 · Emirates Golf Club (Majlis)",
+          "purse": "$9,000,000",
+          "status": "UPCOMING",
+          "highlight": "2027 首场劳力士系列赛，麦克罗伊、哈顿等欧巡顶流悉数出战。"
+        }
+      ],
+      "standings": [
+        { "rank": 1, "player": "Rory McIlroy (麦克罗伊)", "country": "NIR", "points": "5,044.86 pts", "note": "5 连冠 · 追平蒙哥马利 8 冠神迹" },
+        { "rank": 2, "player": "Eugenio Chacarra (查卡拉)", "country": "ESP", "points": "4,919.79 pts", "note": "收官洞惜败，年度最大黑马" },
+        { "rank": 3, "player": "Tyrrell Hatton (哈顿)", "country": "ENG", "points": "3,996.53 pts", "note": "迪拜总决赛冠军" },
+        { "rank": 4, "player": "Patrick Reed (瑞德)", "country": "USA", "points": "3,627.36 pts", "note": "全年欧巡高频出战" },
+        { "rank": 5, "player": "Casey Jarvis (贾维斯)", "country": "RSA", "points": "2,956.58 pts", "note": "南非新生代强势崛起" },
+        { "rank": 6, "player": "Jon Rahm (拉姆)", "country": "ESP", "points": "2,665.85 pts", "note": "阿布扎比季后赛冠军" },
+        { "rank": 7, "player": "Aaron Rai (阿隆·莱)", "country": "ENG", "points": "2,648.95 pts", "note": "双手戴手套的稳健代表" }
+      ]
+    },
+    {
+      "id": "LPGA",
+      "nameZh": "LPGA 女子美巡",
+      "nameEn": "LPGA Tour",
+      "seasonLabel": "2026 CME 收官 → 2027 赛季前瞻",
+      "standingsTitle": "2026 LPGA 年度实力与 CME 焦点排行",
+      "pastEvents": [
+        {
+          "id": "lpga-cme-2026",
+          "nameZh": "CME 巡回锦标赛（LPGA 年度总决赛）",
+          "nameEn": "CME Group Tour Championship",
+          "dates": "2026-11-19 ~ 11-22",
+          "venue": "美国佛罗里达 · Tiburón Golf Club",
+          "purse": "$11,000,000",
+          "status": "PAST",
+          "winner": "Jeeno Thitikul (提提库 · 泰国)",
+          "winningScore": "-24 (决赛轮 65 杆)",
+          "runnerUp": "Aki Iwai 岩井明爱 (-22) / Nelly Korda (-20)",
+          "highlight": "泰国名将提提库史诗级实现 CME 总决赛三连冠，独揽 400 万美元巨奖！岩井明爱决赛轮 14/14 上球道惊艳摘亚。"
+        },
+        {
+          "id": "lpga-annika-2026",
+          "nameZh": "安妮卡驱动锦标赛",
+          "nameEn": "The ANNIKA driven by Gainbridge",
+          "dates": "2026-11-12 ~ 11-15",
+          "venue": "美国佛罗里达 · Pelican Golf Club",
+          "purse": "$3,250,000",
+          "status": "PAST",
+          "winner": "Lindy Duncan (美国)",
+          "winningScore": "72 洞夺冠",
+          "highlight": "常规赛季最后一张总决赛门票争夺战，Lindy Duncan 强势登顶。"
+        },
+        {
+          "id": "lpga-maybank-klgcc-2026",
+          "nameZh": "马来亚银行锦标赛（吉隆坡 KLGCC 主场！）",
+          "nameEn": "Maybank Championship",
+          "dates": "2026-10-29 ~ 11-01",
+          "venue": "马来西亚吉隆坡 · KLGCC West Course",
+          "purse": "$3,000,000",
+          "status": "PAST",
+          "winner": "Miyu Yamashita (山下美梦有 · 日本)",
+          "winningScore": "吉隆坡 KLGCC 加冕",
+          "highlight": "就在我们吉隆坡 KLGCC 西场举办的 LPGA 亚洲重头戏！日本名将山下美梦有征服快果岭，拿下大马站桂冠。"
+        }
+      ],
+      "upcomingEvents": [
+        {
+          "id": "lpga-grant-thornton-2026",
+          "nameZh": "致同男女混合邀请赛",
+          "nameEn": "Grant Thornton Invitational",
+          "dates": "2026-12-11 ~ 12-13",
+          "venue": "美国佛罗里达 · Tiburón Golf Club",
+          "purse": "$4,100,000",
+          "status": "UPCOMING",
+          "highlight": "LPGA 顶尖女将携手 PGA 球星同组竞技，男女同场比拼距离与精准。"
+        },
+        {
+          "id": "lpga-hgv-toc-2027",
+          "nameZh": "希尔顿分时度假冠军赛（2027 揭幕）",
+          "nameEn": "Hilton Grand Vacations Tournament of Champions",
+          "dates": "2027-02-04 ~ 02-07",
+          "venue": "美国奥兰多 · Lake Nona Golf & Country Club",
+          "purse": "$2,000,000",
+          "status": "UPCOMING",
+          "highlight": "2027 赛季 LPGA 揭幕战，近两赛季冠军齐聚诺娜湖，与名人同组挥杆。"
+        },
+        {
+          "id": "lpga-asian-swing-2027",
+          "nameZh": "LPGA 东南亚春季挥杆（泰国/新加坡）",
+          "nameEn": "Honda LPGA Thailand & HSBC Women's World Championship",
+          "dates": "2027-02 下旬 ~ 03 月初",
+          "venue": "泰国芭提雅 / 新加坡圣淘沙",
+          "purse": "亚洲顶级阵容",
+          "status": "UPCOMING",
+          "highlight": "离吉隆坡最近的 LPGA 赛事窗口！飞新加坡或曼谷观赛只需 1-2 小时。"
+        }
+      ],
+      "standings": [
+        { "rank": 1, "player": "Nelly Korda (内莉·科达)", "country": "USA", "points": "12.52 均分", "note": "Rolex 世界第一" },
+        { "rank": 2, "player": "Jeeno Thitikul (提提库)", "country": "THA", "points": "11.55 均分", "note": "CME 总决赛 3 连冠" },
+        { "rank": 3, "player": "Haeran Ryu (柳鲑澜)", "country": "KOR", "points": "9.07 均分", "note": "韩国一姐 · 世界第三" },
+        { "rank": 4, "player": "Miyu Yamashita (山下美梦有)", "country": "JPN", "points": "7.99 均分", "note": "2026 吉隆坡 Maybank 冠军" },
+        { "rank": 5, "player": "Ruoning Yin (殷若宁)", "country": "CHN", "points": "7.28 均分", "note": "中国一姐 · 稳居世界前五" },
+        { "rank": 6, "player": "Hyo Joo Kim (金孝周)", "country": "KOR", "points": "7.24 均分", "note": "铁杆教科书" }
+      ]
+    }
+  ],
+  "menWorldRanking": [
+    { "rank": 1, "player": "Scottie Scheffler", "playerZh": "斯科蒂·舍夫勒", "country": "USA" },
+    { "rank": 2, "player": "Rory McIlroy", "playerZh": "罗里·麦克罗伊", "country": "NIR" },
+    { "rank": 3, "player": "Matt Fitzpatrick", "playerZh": "马特·菲茨帕特里克", "country": "ENG" },
+    { "rank": 4, "player": "Cameron Young", "playerZh": "卡梅隆·杨", "country": "USA" },
+    { "rank": 5, "player": "Wyndham Clark", "playerZh": "温德姆·克拉克", "country": "USA" },
+    { "rank": 6, "player": "Jon Rahm", "playerZh": "琼·拉姆", "country": "ESP" },
+    { "rank": 7, "player": "Chris Gotterup", "playerZh": "克里斯·戈特鲁普", "country": "USA" },
+    { "rank": 8, "player": "Xander Schauffele", "playerZh": "赞德·谢奥菲勒", "country": "USA" },
+    { "rank": 9, "player": "Tommy Fleetwood", "playerZh": "汤米·弗利特伍德", "country": "ENG" },
+    { "rank": 10, "player": "Sam Burns", "playerZh": "萨姆·伯恩斯", "country": "USA" },
+    { "rank": 11, "player": "J.J. Spaun", "playerZh": "J.J. 斯鲍恩", "country": "USA" },
+    { "rank": 12, "player": "Russell Henley", "playerZh": "罗素·亨利", "country": "USA" },
+    { "rank": 13, "player": "Collin Morikawa", "playerZh": "科林·森川", "country": "USA" },
+    { "rank": 14, "player": "Viktor Hovland", "playerZh": "维克多·霍夫兰", "country": "NOR" },
+    { "rank": 15, "player": "Si Woo Kim", "playerZh": "金时沅", "country": "KOR" }
+  ],
+  "womenWorldRanking": [
+    { "rank": 1, "player": "Nelly Korda", "playerZh": "内莉·科达", "country": "USA", "points": "12.52" },
+    { "rank": 2, "player": "Jeeno Thitikul", "playerZh": "吉诺·提提库", "country": "THA", "points": "11.55" },
+    { "rank": 3, "player": "Haeran Ryu", "playerZh": "柳鲑澜", "country": "KOR", "points": "9.07" },
+    { "rank": 4, "player": "Miyu Yamashita", "playerZh": "山下美梦有", "country": "JPN", "points": "7.99" },
+    { "rank": 5, "player": "Ruoning Yin", "playerZh": "殷若宁", "country": "CHN", "points": "7.28" },
+    { "rank": 6, "player": "Hyo Joo Kim", "playerZh": "金孝周", "country": "KOR", "points": "7.24" },
+    { "rank": 7, "player": "Charley Hull", "playerZh": "查莉·赫尔", "country": "ENG", "points": "5.44" },
+    { "rank": 8, "player": "Lottie Woad", "playerZh": "洛蒂·沃德", "country": "ENG", "points": "5.43" },
+    { "rank": 9, "player": "Sei Young Kim", "playerZh": "金世煐", "country": "KOR", "points": "5.29" },
+    { "rank": 10, "player": "Shiho Kuwaki", "playerZh": "桑木志帆", "country": "JPN", "points": "4.67" },
+    { "rank": 11, "player": "Hannah Green", "playerZh": "汉娜·格林", "country": "AUS", "points": "4.31" },
+    { "rank": 12, "player": "Aki Iwai", "playerZh": "岩井明爱", "country": "JPN", "points": "4.14" },
+    { "rank": 13, "player": "Brooke M. Henderson", "playerZh": "布鲁克·亨德森", "country": "CAN", "points": "4.08" },
+    { "rank": 14, "player": "Hye Jin Choi", "playerZh": "崔慧珍", "country": "KOR", "points": "3.96" },
+    { "rank": 15, "player": "Gaby Lopez", "playerZh": "加比·洛佩兹", "country": "MEX", "points": "3.76" }
+  ]
+}
