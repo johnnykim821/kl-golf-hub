@@ -1,7 +1,52 @@
 {
-  "updatedAt": "2026-12-01 09:47 MYT",
-  "updatedBy": "本地 Ollama (qwen3.5:9b)",
+  "updatedAt": "2026-12-01 19:12 MYT",
+  "updatedBy": "GitHub Actions RSS 自动同步",
   "items": [
+    {
+      "id": "rss-db023d3c0933",
+      "category": "DP_WORLD",
+      "titleZh": "[DP 欧巡赛] Poulter 'really disappointed' by fees owed by LIV",
+      "titleEn": "Poulter 'really disappointed' by fees owed by LIV",
+      "summaryZh": "Ian Poulter says it is \"really disappointing\" LIV Golf has failed to pay businesses owed money by Saudi-backed tour, but stopped short of saying the players should step in.",
+      "keyTakeaway": "速报提示：来自 BBC Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "BBC Golf",
+      "publishedAt": "2026-12-01",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/cqgm3xmm9jkvo?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "DP 欧巡赛",
+        "BBC Golf"
+      ]
+    },
+    {
+      "id": "rss-0ef30b3d865b",
+      "category": "DP_WORLD",
+      "titleZh": "[DP 欧巡赛] McIlroy 'energised' to back up Race to Dubai success in Australia",
+      "titleEn": "McIlroy 'energised' to back up Race to Dubai success in Australia",
+      "summaryZh": "Rory McIlroy said he was 'energised' by the prospect of playing the Australian Open, as he gets set to make his golfing return just over a fortnight on from winning the Race to Dubai for a fifth successive year.",
+      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-01",
+      "url": "https://www.skysports.com/golf/news/12176/13618633/rory-mcilroy-energised-at-australian-open-challenge-following-on-from-record-equalling-eighth-race-to-dubai-title",
+      "tags": [
+        "DP 欧巡赛",
+        "Sky Sports Golf"
+      ]
+    },
+    {
+      "id": "rss-0a4121973715",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] Hero World Challenge Tee Times 2026: Round One Pairings For Tiger Woods' Return",
+      "titleEn": "Hero World Challenge Tee Times 2026: Round One Pairings For Tiger Woods' Return",
+      "summaryZh": "All eyes are on Tiger Woods this week as he makes his long-awaited PGA Tour return at the Hero World Challenge",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-01",
+      "url": "https://www.golfmonthly.com/news/hero-world-challenge-tee-times-2026-round-one-pairings-for-tiger-woods-return",
+      "tags": [
+        "PGA 巡回赛",
+        "Golf Monthly"
+      ]
+    },
     {
       "id": "rss-6de66cdf1622",
       "category": "DP_WORLD",
@@ -99,22 +144,6 @@
       ]
     },
     {
-      "id": "rss-7acb6372f9d4",
-      "category": "PLAYERS",
-      "titleZh": "黑五后劲十足：Golf Monthly 盘点 9 款网一必入的高尔夫好物",
-      "titleEn": "With $200 To Spend, These Are The 9 Cyber Monday Deals I'm Taking Advantage Of Before It Ends Tonight",
-      "summaryZh": "随着网络星期一（Cyber Monday）优惠即将在今晚结束，Golf Monthly 精选了 9 项极具性价比的装备折扣。这些优惠涵盖了球友可能急需的各类高尔夫必需品，是补全球包、以低价入手心仪装备的绝佳时机。",
-      "keyTakeaway": "别等涨价再后悔，趁今晚还能下单，用省下的钱多买几盒好球或升级一次推杆练习吧！",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-11-30",
-      "url": "https://www.golfmonthly.com/buying-advice/with-usd200-to-spend-these-are-the-9-cyber-monday-deals-im-taking-advantage-of-before-it-ends-tonight",
-      "tags": [
-        "装备评测",
-        "网一特惠",
-        "球友省钱攻略"
-      ]
-    },
-    {
       "id": "rss-9ce912aeefe2",
       "category": "GEAR",
       "titleZh": "科伊文揭秘逐洞赛夺冠利器：GT2 一号木搭配 Speeder 661 TR X 杆身",
@@ -160,38 +189,6 @@
         "卡拉威",
         "Quantum2",
         "3D打印"
-      ]
-    },
-    {
-      "id": "rss-5af060e60327",
-      "category": "GEAR",
-      "titleZh": "科霸 SVT 一号木面版采用 3D 打印技术，这项革新能带来什么？",
-      "titleEn": "COBRA’s SVT Driver Has A 3D-Printed Face. Here’s What We Know So Far",
-      "summaryZh": "科霸（Cobra）推出的 SVT 系列新款一号木采用了创新的 3D 打印面版技术，旨在通过更复杂的几何结构优化击球表现。目前该产品的具体性能数据与详细规格尚未完全公开，但这一举措彰显了品牌在球具研发领域对前沿制造技术的持续投入。",
-      "keyTakeaway": "球友启示：科技驱动下的杆面设计正在打破传统模具限制，未来选杆时不仅要关注品牌，更要留意厂商是否采用了如 3D 打印等能提升容错率或增加距离的新技术。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-11-30",
-      "url": "https://mygolfspy.com/news-opinion/cobras-svt-driver-has-a-3d-printed-face-heres-what-we-know-so-far/",
-      "tags": [
-        "球具评测",
-        "科霸",
-        "3D 打印"
-      ]
-    },
-    {
-      "id": "rss-94b65a55ee37",
-      "category": "DP_WORLD",
-      "titleZh": "冯·德林格豪森险胜夺澳巡揭幕战冠军",
-      "titleEn": "Von Dellingshausen wins DP World Tour opener",
-      "summaryZh": "在悉尼举行的澳大利亚职业高尔夫锦标赛中，尼古拉伊·冯·德林格豪森顶住尼科莱·霍耶加德的猛烈反扑，最终赢得比赛。这位选手凭借稳定的发挥和关键时刻的精准击球，成功捍卫了自己的领先优势。这是 DP World Tour 新赛季的首个赛事，冯·德林格豪森的表现展现了其作为顶尖选手的韧性。",
-      "keyTakeaway": "业余球友在逐洞赛中更要学会调整心态，面对对手的反扑时保持冷静，往往能抓住稍纵即逝的机会逆转局势。",
-      "source": "BBC Golf",
-      "publishedAt": "2026-11-29",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/cwlyl97y6yvyo?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "DP World Tour",
-        "赛事回顾",
-        "冠军"
       ]
     }
   ]
