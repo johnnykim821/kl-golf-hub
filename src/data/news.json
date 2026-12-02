@@ -1,194 +1,185 @@
 {
-  "updatedAt": "2026-12-01 19:12 MYT",
+  "updatedAt": "2026-12-03 01:51 MYT",
   "updatedBy": "GitHub Actions RSS 自动同步",
   "items": [
     {
-      "id": "rss-db023d3c0933",
-      "category": "DP_WORLD",
-      "titleZh": "[DP 欧巡赛] Poulter 'really disappointed' by fees owed by LIV",
-      "titleEn": "Poulter 'really disappointed' by fees owed by LIV",
-      "summaryZh": "Ian Poulter says it is \"really disappointing\" LIV Golf has failed to pay businesses owed money by Saudi-backed tour, but stopped short of saying the players should step in.",
-      "keyTakeaway": "速报提示：来自 BBC Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "BBC Golf",
-      "publishedAt": "2026-12-01",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/cqgm3xmm9jkvo?at_medium=RSS&at_campaign=rss",
+      "id": "rss-03c9cb5ba43a",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] What are the expectations this week and moving forward for Tiger Woods?",
+      "titleEn": "What are the expectations this week and moving forward for Tiger Woods?",
+      "summaryZh": "Woods is making his return to tournament golf at the Hero World Challenge. What can we expect to see and what could it mean for the upcoming season?",
+      "keyTakeaway": "速报提示：来自 ESPN Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-02",
+      "url": "https://www.espn.com/golf/story/_/id/50654746/tiger-woods-hero-world-challenge-expectations",
       "tags": [
-        "DP 欧巡赛",
-        "BBC Golf"
+        "球星动态",
+        "ESPN Golf"
       ]
     },
     {
-      "id": "rss-0ef30b3d865b",
-      "category": "DP_WORLD",
-      "titleZh": "[DP 欧巡赛] McIlroy 'energised' to back up Race to Dubai success in Australia",
-      "titleEn": "McIlroy 'energised' to back up Race to Dubai success in Australia",
-      "summaryZh": "Rory McIlroy said he was 'energised' by the prospect of playing the Australian Open, as he gets set to make his golfing return just over a fortnight on from winning the Race to Dubai for a fifth successive year.",
+      "id": "rss-9fedf8a56bcb",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] Betting on Tiger's return to golf? Here are two bets to make and one to fade",
+      "titleEn": "Betting on Tiger's return to golf? Here are two bets to make and one to fade",
+      "summaryZh": "Pamela Maldonado explains how to bet Tiger Wood's return to golf this week at the Hero World Challenge in the Bahamas.",
+      "keyTakeaway": "速报提示：来自 ESPN Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-02",
+      "url": "https://www.espn.com/betting/golf/story/_/id/50661491/bets-make-tiger-woods-pga-return",
+      "tags": [
+        "PGA 巡回赛",
+        "ESPN Golf"
+      ]
+    },
+    {
+      "id": "rss-90d148d0e819",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] 'Tiger buzz' is back for Woods' PGA Tour comeback - what can we expect?",
+      "titleEn": "'Tiger buzz' is back for Woods' PGA Tour comeback - what can we expect?",
+      "summaryZh": "We should marvel at the fact that Tiger Woods is coming back again as a lot of people, even many of the weekly golfing voices, were already talking about potential retirement and the possibility of us never seeing him play again.",
       "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
       "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-01",
-      "url": "https://www.skysports.com/golf/news/12176/13618633/rory-mcilroy-energised-at-australian-open-challenge-following-on-from-record-equalling-eighth-race-to-dubai-title",
+      "publishedAt": "2026-12-02",
+      "url": "https://www.skysports.com/golf/news/12176/13618644/tiger-woods-makes-pga-tour-comeback-what-to-expect-how-he-could-perform-and-what-it-could-mean-for-his-2027-schedule",
+      "tags": [
+        "PGA 巡回赛",
+        "Sky Sports Golf"
+      ]
+    },
+    {
+      "id": "rss-17953fc30fa4",
+      "category": "DP_WORLD",
+      "titleZh": "[DP 欧巡赛] DeChambeau discusses near-miss with snake ahead of DP World Tour return",
+      "titleEn": "DeChambeau discusses near-miss with snake ahead of DP World Tour return",
+      "summaryZh": "Bryson DeChambeau is relishing the challenge ahead in his Nedbank Golf Challenge debut, having experienced a near-miss with South Africa’s wildlife ahead of his DP World Tour return.",
+      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-02",
+      "url": "https://www.skysports.com/golf/news/12176/13619145/bryson-dechambeau-discusses-youtube-form-after-liv-golf-and-his-near-miss-with-snake-ahead-of-dp-world-tour-return",
       "tags": [
         "DP 欧巡赛",
         "Sky Sports Golf"
       ]
     },
     {
-      "id": "rss-0a4121973715",
+      "id": "rss-1f63c2e088d1",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] 'The golf calendar doesn't help': Rory McIlroy calls for big schedule change",
+      "titleEn": "'The golf calendar doesn't help': Rory McIlroy calls for big schedule change",
+      "summaryZh": "There are ton of changes to pro golf schedules in the works. On Tuesday in Australia, Rory McIlroy revealed another change he wants to see. The post ‘The golf calendar doesn’t help’: Rory McIlroy calls for big schedule change appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-02",
+      "url": "https://golf.com/news/rory-mcilroy-calls-big-schedule-change/",
+      "tags": [
+        "球星动态",
+        "Golf.com"
+      ]
+    },
+    {
+      "id": "rss-30730fc9cda7",
       "category": "PGA",
-      "titleZh": "[PGA 巡回赛] Hero World Challenge Tee Times 2026: Round One Pairings For Tiger Woods' Return",
-      "titleEn": "Hero World Challenge Tee Times 2026: Round One Pairings For Tiger Woods' Return",
-      "summaryZh": "All eyes are on Tiger Woods this week as he makes his long-awaited PGA Tour return at the Hero World Challenge",
-      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-01",
-      "url": "https://www.golfmonthly.com/news/hero-world-challenge-tee-times-2026-round-one-pairings-for-tiger-woods-return",
+      "titleZh": "[PGA 巡回赛] Streamsong's new Bone Valley unearths another thrilling test — shark teeth included",
+      "titleEn": "Streamsong's new Bone Valley unearths another thrilling test — shark teeth included",
+      "summaryZh": "With Bone Valley, David McLay Kidd moved earth to create towering ridges, dramatic reveals, blind shots and, yes, real teeth. The post Streamsong’s new Bone Valley unearths another thrilling test — shark teeth included appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-02",
+      "url": "https://golf.com/travel/streamsong-bone-valley-thrilling-test/",
       "tags": [
         "PGA 巡回赛",
+        "Golf.com"
+      ]
+    },
+    {
+      "id": "rss-84e8c28cd305",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] How Baltusrol's Upper Course landed on GOLF's Top 100 Courses in the U.S.",
+      "titleEn": "How Baltusrol's Upper Course landed on GOLF's Top 100 Courses in the U.S.",
+      "summaryZh": "A restoration of Baltusrol's Upper Course revived the beauty and strategic interest of A.W. Tillinghast's original design. The post How Baltusrol’s Upper Course landed on GOLF’s Top 100 Courses in the U.S. appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-02",
+      "url": "https://golf.com/travel/baltusrol-upper-course-landed-top-100-us/",
+      "tags": [
+        "PGA 巡回赛",
+        "Golf.com"
+      ]
+    },
+    {
+      "id": "rss-65784510df30",
+      "category": "GEAR",
+      "titleZh": "[球具新品与评测] ‘Insane Amount Of Focus’ - Golfer Completes Remarkable World Record After ‘Six Months’ Of Training",
+      "titleEn": "‘Insane Amount Of Focus’ - Golfer Completes Remarkable World Record After ‘Six Months’ Of Training",
+      "summaryZh": "Golf instructor Anup Singh covered almost five miles while juggling a golf ball between two clubs",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-02",
+      "url": "https://www.golfmonthly.com/news/insane-amount-of-focus-golfer-completes-remarkable-world-record-after-six-months-of-training",
+      "tags": [
+        "球具新品与评测",
         "Golf Monthly"
       ]
     },
     {
-      "id": "rss-6de66cdf1622",
-      "category": "DP_WORLD",
-      "titleZh": "老虎归来之际：四大重量级赛事引爆高尔夫赛季",
-      "titleEn": "All eyes on Tiger's latest return in big week for golf's needle-movers",
-      "summaryZh": "尽管高尔夫历法常将此时段称为‘荒谬季’，但本周仍有四项全球瞩目的重磅赛事即将展开。这其中包括老虎·伍兹的最新回归亮相，以及多项对世界排名产生决定性影响的比赛。这些赛事的密集进行标志着年度赛程进入高潮期，吸引了全世界的目光。",
-      "keyTakeaway": "球友启示：无论赛季是否看似平淡，抓住关键周次挑战自我或观摩顶尖对决，都是提升球技与心态的最佳时机。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-11-30",
-      "url": "https://www.skysports.com/golf/news/12176/13617251/tiger-woods-ready-for-comeback-as-scottie-scheffler-rory-mcilroy-bryson-dechambeau-add-to-huge-week-of-golf",
-      "tags": [
-        "赛事",
-        "老虎伍兹",
-        "欧巡赛"
-      ]
-    },
-    {
-      "id": "rss-2cd69e5ba024",
-      "category": "PGA",
-      "titleZh": "USGA 与 R&A 拟推出模拟器高尔夫计分系统，室内打球也能获官方认可",
-      "titleEn": "USGA, R&A to launch handicap system for simulator golf. Here's what we know",
-      "summaryZh": "美国高尔夫协会（USGA）与英国皇家高尔夫俱乐部（R&A）正式公布计划，将为快速增长的模拟器高尔夫领域建立独立的 handicap 计分系统。此举旨在规范室内练习场及模拟器的评分标准，使其成绩能更广泛地融入全球高尔夫竞技体系。",
-      "keyTakeaway": "球友启示：未来在室内练球或玩模拟器时，你的杆数也能被官方认可，让居家挥杆同样具备竞技价值。",
-      "source": "Golf.com",
-      "publishedAt": "2026-11-30",
-      "url": "https://golf.com/news/usga-and-ra-launch-handicap-system-simulator-golf/",
-      "tags": [
-        "赛事",
-        "USGA",
-        "模拟器"
-      ]
-    },
-    {
-      "id": "rss-a070cba05bf9",
-      "category": "PGA",
-      "titleZh": "黑五过后别遗憾：网一特惠清单出炉，60 款球具趁早入手",
-      "titleEn": "Cyber Monday deals: 60 sales to shop before time runs out!",
-      "summaryZh": "错过黑色星期五的球友无需懊恼，Golf.com 已整理出 60 项网络星期一（Cyber Monday）专属优惠。这份购物清单涵盖了从球杆到配件的多类商品，旨在帮助爱好者在促销窗口关闭前锁定心仪装备。文章详细列出了各品牌的折扣力度与库存情况，供读者参考选购。",
-      "keyTakeaway": "别等涨价才后悔，趁现在把预算花在刀刃上，用网一优惠升级你的战袍！",
-      "source": "Golf.com",
-      "publishedAt": "2026-11-30",
-      "url": "https://golf.com/gear/cyber-monday-deals-60-sales/",
-      "tags": [
-        "球具评测",
-        "购物指南",
-        "PGA"
-      ]
-    },
-    {
-      "id": "rss-6c67a2e37a28",
-      "category": "LPGA",
-      "titleZh": "泰勒梅 Qi4D DRS 获美巡合规认证，或成科达新利器",
-      "titleEn": "New TaylorMade Qi4D DRS driver hits USGA conforming list",
-      "summaryZh": "泰勒梅新款 Qi4D DRS 一号木正式通过美国高尔夫协会（USGA）合规认证。该杆身设计暗示其具备潜在的右曲修正倾向，可能为寻求调整弹道特性的内莉·考达提供理想的适配方案。此次认证标志着该型号即将在职业赛场及业余高端市场迎来更广泛的关注与应用。",
-      "keyTakeaway": "球友启示：合规认证只是入场券，真正关键的是看 DRS 结构如何帮你把右曲球路拉回公平区。",
-      "source": "Golf.com",
-      "publishedAt": "2026-11-30",
-      "url": "https://golf.com/gear/drivers/new-taylormade-qi4d-drs-driver-usga-conforming-list/",
-      "tags": [
-        "LPGA",
-        "泰勒梅",
-        "一号木"
-      ]
-    },
-    {
-      "id": "rss-3250d80421f2",
+      "id": "rss-38188b6d24d5",
       "category": "PLAYERS",
-      "titleZh": "告别无效刷单：Golf Monthly 女鞋编辑精选黑五鞋款，这 9 款库存充足且值得入手",
-      "titleEn": "I've Scoured Every Cyber Monday Sale For Women's Golf Shoe Deals (With Sizes Still In Stock), And These Are My 9 Favorites",
-      "summaryZh": "面对网络星期一（Cyber Monday）期间海量的促销信息，Golf Monthly 的女鞋编辑已亲自筛选出最值得投资的九款高尔夫球鞋。这些精选鞋款不仅保留了现货库存，更在折扣力度与性能表现上达到了最佳平衡，帮助女性球友避开无意义的反复刷新页面。",
-      "keyTakeaway": "与其在海量链接中浪费时间，不如直接锁定编辑亲测的这几款既有折扣又有货的实战好鞋。",
+      "titleZh": "[球星动态] Why I Won't Let Myself Fall For Another Romantic Tiger Woods Comeback (I Still Have Scars From 2024)",
+      "titleEn": "Why I Won't Let Myself Fall For Another Romantic Tiger Woods Comeback (I Still Have Scars From 2024)",
+      "summaryZh": "I am a Tiger Woods fan boy and I have a problem with tempering my expectations, but I am determined to not fall into the same comeback trap this time...",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
       "source": "Golf Monthly",
-      "publishedAt": "2026-11-30",
-      "url": "https://www.golfmonthly.com/buying-advice/ive-scoured-every-cyber-monday-sale-for-golf-shoe-deals-with-sizes-still-in-stock-and-these-are-my-9-favorites",
+      "publishedAt": "2026-12-02",
+      "url": "https://www.golfmonthly.com/features/tiger-woods-comeback",
       "tags": [
-        "装备评测",
-        "女鞋推荐",
-        "黑五促销"
+        "球星动态",
+        "Golf Monthly"
       ]
     },
     {
-      "id": "rss-1f4043ccd7af",
-      "category": "PLAYERS",
-      "titleZh": "Golf Monthly 五星推荐 Garmin Approach S70 限时特惠，黑五前夜即刻入手",
-      "titleEn": "Our 5-Star-Rated Golf Watch Is on Sale – Grab It Before Cyber Monday Ends Tonight",
-      "summaryZh": "亚马逊已将 Garmin Approach S70 高尔夫智能手表降价 100 美元。此次捆绑优惠还包含多项额外赠品，旨在进一步提升购买价值。Golf Monthly 盛赞该设备为五星评级产品，建议球友在 Cyber Monday 结束前抓紧抢购。",
-      "keyTakeaway": "选对数据记录工具能让业余球友更精准地分析挥杆弱点，别让黑五优惠溜走。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-11-30",
-      "url": "https://www.golfmonthly.com/buying-advice/cyber-monday-garmin-golf-watch-s70",
-      "tags": [
-        "装备评测",
-        "Golf Monthly",
-        "智能手表"
-      ]
-    },
-    {
-      "id": "rss-9ce912aeefe2",
+      "id": "rss-ad5f59df1c9e",
       "category": "GEAR",
-      "titleZh": "科伊文揭秘逐洞赛夺冠利器：GT2 一号木搭配 Speeder 661 TR X 杆身",
-      "titleEn": "BK’s Breakdowns: Jackson Koivun’s 2026 Skins Game winning WITB",
-      "summaryZh": "在 2026 年逐洞赛中，杰克逊·科伊文凭借一套融合现代容错性与经典杆身技术的装备组合锁定胜局。他选用 Titleist GT2 一号木并调整至 8 度倾角，旨在利用该型号高弹射特性时仍能精准控制飞行轨迹。这套搭配将 2018 年推出的 Fujikura Speeder 661 TR X 杆身与新款球头完美结合，展现了在追求距离的同时兼顾稳定性的选杆思路。",
-      "keyTakeaway": "球友启示：面对高弹射特性的现代一号木时，适当降低倾角并保留原厂 hosel 设置，是平衡起飞高度与飞行控制的有效手段。",
+      "titleZh": "[球具新品与评测] Building a Nike driver collection — GolfWRXers discuss",
+      "titleEn": "Building a Nike driver collection — GolfWRXers discuss",
+      "summaryZh": "In our forums, one user is sharing their experience attempting to collect every Nike driver released between the years 2002 and 2016. @Grayback1973 explained: “Hi all, I recently decided that I want to collect every driver model that Nike ever came out with from 2002 to 2016. They were only in the clubmaking end of […]",
+      "keyTakeaway": "速报提示：来自 GolfWRX 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
       "source": "GolfWRX",
-      "publishedAt": "2026-11-30",
-      "url": "https://golfwrx.com/790689/bks-breakdowns-jackson-koivuns-2026-skins-game-winning-witb/",
+      "publishedAt": "2026-12-02",
+      "url": "https://golfwrx.com/790605/building-a-nike-driver-collection-golfwrxers-discuss/",
       "tags": [
-        "装备评测",
-        "逐洞赛",
-        "Titleist"
+        "球具新品与评测",
+        "GolfWRX"
       ]
     },
     {
-      "id": "rss-274f7f266b52",
+      "id": "rss-23f7a187cf5e",
       "category": "GEAR",
-      "titleZh": "Cobra 携 3D 打印钛合金面版一号木正式获 USGA 认证，2027 年即将上市",
-      "titleEn": "Cobra Golf debuts SVT 3D-printed titanium driver face on USGA confirming list",
-      "summaryZh": "Cobra Golf 宣布其新款 SVT 驱动杆已加入美国高尔夫协会（USGA）合规清单，标志着该型号获得官方认证。这款将于 2027 年 1 月发售的球具最大亮点在于采用了创新的 3D 打印钛合金面版技术。品牌方表示，SVT 系列不仅是一次新技术的应用，更是对品牌设计理念的深度诠释。",
-      "keyTakeaway": "球友启示：关注材料工艺革新（如 3D 打印钛合金）带来的飞行稳定性提升，为未来选杆提供新维度参考。",
+      "titleZh": "[球具新品与评测] From the GolfWRX Classifieds: Titleist Vokey SM11 50, 56, 60º wedges",
+      "titleEn": "From the GolfWRX Classifieds: Titleist Vokey SM11 50, 56, 60º wedges",
+      "summaryZh": "At GolfWRX, we are a community of like-minded individuals who all experience and express our enjoyment of the game in many ways. It’s that sense of community that drives day-to-day interactions in the forums on topics that range from best driver to what marker you use to mark your ball. It even allows us to […]",
+      "keyTakeaway": "速报提示：来自 GolfWRX 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
       "source": "GolfWRX",
-      "publishedAt": "2026-11-30",
-      "url": "https://golfwrx.com/790649/cobra-golf-debuts-svt-3d-printed-titanium-driver-face-on-usga-confirming-list/",
+      "publishedAt": "2026-12-02",
+      "url": "https://golfwrx.com/790276/from-the-golfwrx-classifieds-titleist-vokey-sm11-50-56-60o-wedges/",
       "tags": [
-        "装备评测",
-        "Cobra",
-        "USGA"
+        "球具新品与评测",
+        "GolfWRX"
       ]
     },
     {
-      "id": "rss-7b982267d14f",
+      "id": "rss-07d1b40ad205",
       "category": "GEAR",
-      "titleZh": "卡拉威全力押注 3D 打印，六款全新 Quantum 2 一号木重磅登场",
-      "titleEn": "Callaway Goes All-In On 3D Printing With Six New Quantum 2 Drivers",
-      "summaryZh": "卡拉威高尔夫正式宣布全面投入 3D 打印技术，一口气推出六款全新的 Quantum 2 系列一号木。此次发布标志着该品牌在杆头制造工艺上的重大升级，旨在通过复杂的内部结构优化空气动力学与击球性能。作为 MyGolfSpy 重点关注的“涅槃”之作，这批新品将重新定义碳素杆头的制造标准。",
-      "keyTakeaway": "业余球友选杆时不必盲目追求顶级品牌，关注杆头内部结构设计（如 3D 打印带来的减重与重心调整）往往比单纯看品牌 Logo 更能提升实战表现。",
+      "titleZh": "[球具新品与评测] Sanfirth Golf Follows A Sellout With The Batch No. 3 Putter",
+      "titleEn": "Sanfirth Golf Follows A Sellout With The Batch No. 3 Putter",
+      "summaryZh": "Two sellouts in, Sanfirth Golf skipped the restock and built something new. Meet the $750 Batch No. 3 mid-mallet. The post Sanfirth Golf Follows A Sellout With The Batch No. 3 Putter appeared first on MyGolfSpy .",
+      "keyTakeaway": "速报提示：来自 MyGolfSpy 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
       "source": "MyGolfSpy",
-      "publishedAt": "2026-11-30",
-      "url": "https://mygolfspy.com/news-opinion/callaway-goes-all-in-on-3d-printing-with-six-new-quantum-2-drivers/",
+      "publishedAt": "2026-12-02",
+      "url": "https://mygolfspy.com/news-opinion/sanfirth-golf-follows-a-sellout-with-the-batch-no-3-putter/",
       "tags": [
-        "卡拉威",
-        "Quantum2",
-        "3D打印"
+        "球具新品与评测",
+        "MyGolfSpy"
       ]
     }
   ]
