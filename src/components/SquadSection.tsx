@@ -285,8 +285,13 @@ export function SquadSection({
 
   const handleDeleteRound = async (roundId: string) => {
     if (!myMemberId) return;
+    if (!window.confirm('确定要删除这条下场记录吗？删除后无法恢复。')) return;
     try {
       await removeMemberRound(myMemberId, roundId);
+      if (editingRoundId === roundId) {
+        setShowRoundForm(false);
+        setEditingRoundId(null);
+      }
       await onRefreshState();
       flash('已删除该条下场记录');
     } catch (err) {
@@ -743,15 +748,27 @@ export function SquadSection({
                   className="mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-xs"
                 />
               </div>
-              <button
-                type="submit"
-                disabled={savingRound}
-                className="cursor-pointer rounded-lg bg-[#0E3B2B] px-4 py-2 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C] disabled:opacity-60"
-              >
-                {savingRound
-                  ? '保存中...'
-                  : `${editingRoundId ? '更新' : '保存'}记录（总杆 ${(Number(front9) || 0) + (Number(back9) || 0)}）`}
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                {editingRoundId && (
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteRound(editingRoundId)}
+                    className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-rose-300 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    删除这条记录
+                  </button>
+                )}
+                <button
+                  type="submit"
+                  disabled={savingRound}
+                  className="cursor-pointer rounded-lg bg-[#0E3B2B] px-4 py-2 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C] disabled:opacity-60"
+                >
+                  {savingRound
+                    ? '保存中...'
+                    : `${editingRoundId ? '更新' : '保存'}记录（总杆 ${(Number(front9) || 0) + (Number(back9) || 0)}）`}
+                </button>
+              </div>
             </div>
 
             <div className="mt-3 flex flex-col gap-2 rounded-lg bg-[#0E3B2B]/5 p-2.5 sm:flex-row sm:items-center sm:justify-between">
@@ -964,23 +981,25 @@ export function SquadSection({
                               {r.score}
                             </span>
                             {canManageRound && (
-                              <div className="flex items-center gap-1">
+                              <div className="flex items-center gap-1.5">
                                 <button
                                   type="button"
                                   onClick={() => openEditRoundForm(r)}
                                   title="编辑本场"
-                                  className="cursor-pointer rounded-md p-1 text-[#4B6156] hover:bg-[#E8F0EC] hover:text-[#0E3B2B]"
+                                  className="cursor-pointer inline-flex items-center gap-1 rounded-md border border-[#14533C]/20 bg-white px-2 py-1 text-[11px] font-semibold text-[#0E3B2B] hover:bg-[#E8F0EC]"
                                 >
-                                  <Pencil className="h-3.5 w-3.5" />
+                                  <Pencil className="h-3 w-3" />
+                                  编辑
                                 </button>
                                 {canDeleteRound && (
                                   <button
                                     type="button"
                                     onClick={() => handleDeleteRound(r.id)}
                                     title="删除本场"
-                                    className="cursor-pointer rounded-md p-1 text-rose-600 hover:bg-rose-50"
+                                    className="cursor-pointer inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-semibold text-rose-700 hover:bg-rose-100"
                                   >
-                                    <Trash2 className="h-3.5 w-3.5" />
+                                    <Trash2 className="h-3 w-3" />
+                                    删除
                                   </button>
                                 )}
                               </div>
@@ -1190,23 +1209,25 @@ export function SquadSection({
                               {r.score}
                             </span>
                             {canEditSelected && (
-                              <div className="flex items-center gap-1">
+                              <div className="flex items-center gap-1.5">
                                 <button
                                   type="button"
                                   onClick={() => openEditRoundForm(r)}
                                   title="编辑本场"
-                                  className="cursor-pointer rounded-md p-1 text-[#4B6156] hover:bg-[#E8F0EC] hover:text-[#0E3B2B]"
+                                  className="cursor-pointer inline-flex items-center gap-1 rounded-md border border-[#14533C]/20 bg-white px-2 py-1 text-[11px] font-semibold text-[#0E3B2B] hover:bg-[#E8F0EC]"
                                 >
-                                  <Pencil className="h-3.5 w-3.5" />
+                                  <Pencil className="h-3 w-3" />
+                                  编辑
                                 </button>
                                 {isOwnSynced && (
                                   <button
                                     type="button"
                                     onClick={() => handleDeleteRound(r.id)}
                                     title="删除本场"
-                                    className="cursor-pointer rounded-md p-1 text-rose-600 hover:bg-rose-50"
+                                    className="cursor-pointer inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-semibold text-rose-700 hover:bg-rose-100"
                                   >
-                                    <Trash2 className="h-3.5 w-3.5" />
+                                    <Trash2 className="h-3 w-3" />
+                                    删除
                                   </button>
                                 )}
                               </div>

@@ -82,15 +82,7 @@
       "bagHighlight": "高容错 7 号木神器"
     }
   ],
-  "rounds": [
-    { "id": "r1", "date": "2026-10-18", "course": "Bukit Jalil", "playerId": "jmh", "score": 103, "front9": 53, "back9": 50, "pars": 2, "birdies": 0, "putts": 37, "note": "前九第 5 洞和第 7 洞连续失误，后九找回铁杆手感。" },
-    { "id": "r2", "date": "2026-10-25", "course": "Kinrara Golf Club", "playerId": "jmh", "score": 99, "front9": 50, "back9": 49, "pars": 3, "birdies": 0, "putts": 35, "note": "成功破百！开球收着打明显少丢了 3 颗球。" },
-    { "id": "r3", "date": "2026-11-01", "course": "Bukit Jalil", "playerId": "jmh", "score": 101, "front9": 51, "back9": 50, "pars": 3, "birdies": 0, "putts": 36, "note": "周六早场有点小雨，湿滑果岭推短了好几次。" },
-    { "id": "r4", "date": "2026-11-08", "course": "Bukit Jalil", "playerId": "jmh", "score": 97, "front9": 49, "back9": 48, "pars": 4, "birdies": 0, "putts": 34, "note": "每天 150 颗球开始见效！7 号铁方向非常稳。" },
-    { "id": "r5", "date": "2026-11-15", "course": "Bukit Jalil", "playerId": "jmh", "score": 94, "front9": 47, "back9": 47, "pars": 5, "birdies": 1, "putts": 32, "note": "个人最佳 PB 94 杆！第 8 洞短三杆洞直接抓鸟，全场零 OB！" },
-    { "id": "r6", "date": "2026-11-22", "course": "KLGCC (East)", "playerId": "jmh", "score": 98, "front9": 50, "back9": 48, "pars": 3, "birdies": 0, "putts": 38, "note": "打卡 KLGCC！果岭速度快到怀疑人生，但长杆状态在线。" },
-    { "id": "r7", "date": "2026-11-29", "course": "Bukit Jalil", "playerId": "jmh", "score": 96, "front9": 48, "back9": 48, "pars": 4, "birdies": 0, "putts": 33, "note": "状态趋稳，距离破 90 就差减少两个双柏忌！" }
-  ],
+  "rounds": [],
   "rangeLogs": [
     { "date": "2026-11-29", "balls": 150, "focus": "挖起杆 60-90 码落点 + 7 号铁节奏", "feeling": "甜点命中率高" },
     { "date": "2026-11-28", "balls": 150, "focus": "一号木 8 成力控直 + 收杆平衡", "feeling": "右曲明显收敛" },
