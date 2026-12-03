@@ -256,7 +256,7 @@ export async function logoutUser(): Promise<void> {
 }
 
 export async function saveMemberProfile(
-  memberId: CoreMemberId,
+  targetMemberId: CoreMemberId,
   pb: number,
   target: number,
   motto: string,
@@ -273,23 +273,24 @@ export async function saveMemberProfile(
       p_pb: safePb,
       p_target: safeTarget,
       p_motto: motto.trim(),
+      p_target_member_id: targetMemberId,
     });
   }
 
   const stats = readJson<Record<string, MemberStatOverride>>(LOCAL_STATS_KEY, {});
   const updated: MemberStatOverride = {
-    memberId,
+    memberId: targetMemberId,
     pb: safePb,
     target: safeTarget,
     motto: motto.trim(),
   };
-  stats[memberId] = updated;
+  stats[targetMemberId] = updated;
   writeJson(LOCAL_STATS_KEY, stats);
   return updated;
 }
 
 export async function saveMemberRound(
-  memberId: CoreMemberId,
+  targetMemberId: CoreMemberId,
   input: {
     id?: string;
     date: string;
@@ -320,13 +321,14 @@ export async function saveMemberRound(
       p_birdies: Math.max(0, Math.min(18, Math.round(input.birdies))),
       p_putts: Math.max(12, Math.min(72, Math.round(input.putts))),
       p_note: input.note.trim(),
+      p_target_member_id: targetMemberId,
     });
   }
 
   const rounds = readJson<RoundRecord[]>(LOCAL_ROUNDS_KEY, []);
   const record: RoundRecord = {
     id: input.id || `r-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    playerId: memberId,
+    playerId: targetMemberId,
     date: input.date,
     course: input.course.trim() || 'Bukit Jalil',
     score: f9 + b9,
@@ -344,7 +346,7 @@ export async function saveMemberRound(
   return record;
 }
 
-export async function removeMemberRound(memberId: CoreMemberId, roundId: string): Promise<void> {
+export async function removeMemberRound(callerMemberId: CoreMemberId, roundId: string): Promise<void> {
   const token = getStoredToken();
   if (!token) throw new Error('请先登录');
 
@@ -359,6 +361,8 @@ export async function removeMemberRound(memberId: CoreMemberId, roundId: string)
   const rounds = readJson<RoundRecord[]>(LOCAL_ROUNDS_KEY, []);
   writeJson(
     LOCAL_ROUNDS_KEY,
-    rounds.filter((r) => !(r.id === roundId && r.playerId === memberId)),
+    callerMemberId === 'jmh'
+      ? rounds.filter((r) => r.id !== roundId)
+      : rounds.filter((r) => !(r.id === roundId && r.playerId === callerMemberId)),
   );
 }

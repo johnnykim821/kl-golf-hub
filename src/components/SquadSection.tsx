@@ -58,6 +58,7 @@ export function SquadSection({
   // Round add/edit form states
   const [showRoundForm, setShowRoundForm] = useState(false);
   const [editingRoundId, setEditingRoundId] = useState<string | null>(null);
+  const [roundTargetMemberId, setRoundTargetMemberId] = useState<CoreMemberId>('jmh');
   const [roundDate, setRoundDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [course, setCourse] = useState('Bukit Jalil');
   const [front9, setFront9] = useState('46');
@@ -70,6 +71,7 @@ export function SquadSection({
 
   // PB / Target / Motto edit states
   const [showPbEditor, setShowPbEditor] = useState(false);
+  const [pbTargetMemberId, setPbTargetMemberId] = useState<CoreMemberId>('jmh');
   const [pbInput, setPbInput] = useState('');
   const [targetInput, setTargetInput] = useState('');
   const [mottoInput, setMottoInput] = useState('');
@@ -152,30 +154,46 @@ export function SquadSection({
     [isAllView, allRounds, selectedMember.id],
   );
 
-  const canEditSelected = Boolean(myMemberId && !isAllView && myMemberId === selectedMember.id);
+  const isAdmin = myMemberId === 'jmh';
+  const canEditSelected = Boolean(
+    myMemberId && !isAllView && (isAdmin || myMemberId === selectedMember.id),
+  );
 
-  const openPbEditor = () => {
-    if (!myProfile) return;
-    setPbInput(String(myProfile.pb));
-    setTargetInput(String(myProfile.target));
-    setMottoInput(myProfile.motto);
+  const loadPbFieldsFor = (targetId: CoreMemberId) => {
+    const profile = memberById.get(targetId);
+    if (!profile) return;
+    setPbTargetMemberId(targetId);
+    setPbInput(String(profile.pb));
+    setTargetInput(String(profile.target));
+    setMottoInput(profile.motto);
+  };
+
+  const openPbEditor = (explicitTarget?: CoreMemberId) => {
+    if (!myMemberId) return;
+    const defaultTarget: CoreMemberId = isAdmin
+      ? explicitTarget || (!isAllView ? (selectedMember.id as CoreMemberId) : 'jmh')
+      : myMemberId;
+    loadPbFieldsFor(defaultTarget);
     setShowPbEditor(true);
   };
 
   const handleSavePb = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!myMemberId || !myProfile) return;
+    if (!myMemberId) return;
+    const targetId: CoreMemberId = isAdmin ? pbTargetMemberId : myMemberId;
+    const targetProfile = memberById.get(targetId);
+    if (!targetProfile) return;
     setSavingPb(true);
     try {
       await saveMemberProfile(
-        myMemberId,
-        Number(pbInput) || myProfile.pb,
-        Number(targetInput) || myProfile.target,
+        targetId,
+        Number(pbInput) || targetProfile.pb,
+        Number(targetInput) || targetProfile.target,
         mottoInput,
       );
       await onRefreshState();
       setShowPbEditor(false);
-      flash(`已保存 ${myMemberId.toUpperCase()} 的个人最佳 PB 与目标！`);
+      flash(`已保存 ${targetId.toUpperCase()} 的个人最佳 PB 与目标！`);
     } catch (err) {
       flash(err instanceof Error ? err.message : '保存失败');
     } finally {
@@ -183,12 +201,15 @@ export function SquadSection({
     }
   };
 
-  const openNewRoundForm = () => {
+  const openNewRoundForm = (explicitTarget?: CoreMemberId) => {
     if (!myMemberId) {
       onOpenAuth('login');
       return;
     }
-    setSelectedMemberId(myMemberId);
+    const defaultTarget: CoreMemberId = isAdmin
+      ? explicitTarget || (!isAllView ? (selectedMember.id as CoreMemberId) : 'jmh')
+      : myMemberId;
+    setRoundTargetMemberId(defaultTarget);
     setEditingRoundId(null);
     setRoundDate(new Date().toISOString().slice(0, 10));
     setCourse('Bukit Jalil');
@@ -202,7 +223,9 @@ export function SquadSection({
   };
 
   const openEditRoundForm = (r: RoundRecord) => {
-    if (!myMemberId || r.playerId !== myMemberId) return;
+    if (!myMemberId) return;
+    if (!isAdmin && r.playerId !== myMemberId) return;
+    setRoundTargetMemberId(r.playerId as CoreMemberId);
     setEditingRoundId(r.id);
     setRoundDate(r.date);
     setCourse(r.course);
@@ -218,12 +241,13 @@ export function SquadSection({
   const handleSaveRound = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!myMemberId) return;
+    const targetId: CoreMemberId = isAdmin ? roundTargetMemberId : myMemberId;
     setSavingRound(true);
     try {
       const f9 = Number(front9) || 47;
       const b9 = Number(back9) || 47;
       const total = f9 + b9;
-      await saveMemberRound(myMemberId, {
+      await saveMemberRound(targetId, {
         id: editingRoundId || undefined,
         date: roundDate || new Date().toISOString().slice(0, 10),
         course,
@@ -235,13 +259,17 @@ export function SquadSection({
         note,
       });
 
-      // If this round beats the member's current PB, automatically refresh PB!
-      const myProfile = mergedMembers.find((m) => m.id === myMemberId);
-      if (myProfile && total < myProfile.pb) {
-        await saveMemberProfile(myMemberId, total, myProfile.target, myProfile.motto);
-        flash(`🎉 恭喜刷新个人 PB 至 ${total} 杆！下场记录已保存`);
+      // If this round beats the target member's current PB, automatically refresh their PB!
+      const targetProfile = memberById.get(targetId);
+      if (targetProfile && total < targetProfile.pb) {
+        await saveMemberProfile(targetId, total, targetProfile.target, targetProfile.motto);
+        flash(`🎉 ${targetId.toUpperCase()} 刷新个人 PB 至 ${total} 杆！下场记录已保存`);
       } else {
-        flash(editingRoundId ? '已更新下场记录！' : `已保存本场 ${total} 杆实战记录！`);
+        flash(
+          editingRoundId
+            ? `已更新 ${targetId.toUpperCase()} 的下场记录！`
+            : `已保存 ${targetId.toUpperCase()} 本场 ${total} 杆实战记录！`,
+        );
       }
 
       await onRefreshState();
@@ -295,7 +323,7 @@ export function SquadSection({
   };
 
   const latestScore = selectedRounds[selectedRounds.length - 1]?.score ?? selectedMember.pb;
-  const openclawCmd = `python3 scripts/log_round.py --player ${myMemberId || 'jmh'} --course "${course}" --front9 ${front9} --back9 ${back9} --pars ${pars} --birdies ${birdies} --putts ${putts} --note "${note || '周六18洞战绩'}" --push`;
+  const openclawCmd = `python3 scripts/log_round.py --player ${isAdmin ? roundTargetMemberId : myMemberId || 'jmh'} --course "${course}" --front9 ${front9} --back9 ${back9} --pars ${pars} --birdies ${birdies} --putts ${putts} --note "${note || '周六18洞战绩'}" --push`;
 
   const handleCopyCmd = async () => {
     try {
@@ -375,21 +403,28 @@ export function SquadSection({
               <>
                 <button
                   onClick={() => {
-                    setSelectedMemberId(myMemberId);
-                    setShowRoundForm((v) => !v);
-                    if (!showRoundForm) openNewRoundForm();
+                    if (showRoundForm) {
+                      setShowRoundForm(false);
+                      setEditingRoundId(null);
+                    } else {
+                      openNewRoundForm();
+                    }
                   }}
                   className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#14533C]"
                 >
                   <PlusCircle className="h-4 w-4 text-[#E5C16C]" />
-                  {showRoundForm ? '收起记分卡' : `记录 ${myMemberId.toUpperCase()} 下场成绩`}
+                  {showRoundForm
+                    ? '收起记分卡'
+                    : isAdmin
+                      ? '录入球友下场成绩'
+                      : `记录 ${myMemberId.toUpperCase()} 下场成绩`}
                 </button>
                 <button
                   onClick={() => openPbEditor()}
                   className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#0E3B2B]/25 bg-white px-3.5 py-2 text-xs font-bold text-[#0E3B2B] transition hover:bg-[#E8F0EC]"
                 >
                   <Pencil className="h-3.5 w-3.5 text-[#C59B42]" />
-                  编辑我的 PB
+                  {isAdmin ? '编辑全队 PB' : '编辑我的 PB'}
                 </button>
               </>
             ) : (
@@ -419,7 +454,18 @@ export function SquadSection({
               : 'border-[#14533C]/12 bg-[#F8F7F2] text-[#4C6055]'
           }`}
         >
-          {myMemberId ? (
+          {isAdmin ? (
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#C59B42]" />
+              <span>
+                <strong className="rounded bg-[#0E3B2B] px-1.5 py-0.5 text-[10px] text-[#E5C16C]">
+                  队长管理员
+                </strong>{' '}
+                已登录为 <strong className="font-mono-num">JMH</strong>（@{currentUser?.username}）—
+                你拥有全队专属管理权限，可编辑<strong>所有 7 位球友</strong>的 PB / 目标 / 签名，并代为录入、修改或删除任何人的每场下场记录。
+              </span>
+            </div>
+          ) : myMemberId ? (
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 shrink-0 text-[#C59B42]" />
               <span>
@@ -462,15 +508,15 @@ export function SquadSection({
           )}
         </div>
 
-        {/* Personal PB / Target / Motto Editor */}
+        {/* Personal / Admin PB / Target / Motto Editor */}
         {showPbEditor && myProfile && (
           <form
             onSubmit={handleSavePb}
             className="mt-4 rounded-xl border border-[#0E3B2B]/25 bg-[#F4F8F5] p-4"
           >
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-[#0E3B2B]">
-                编辑 {myProfile.name} 的个人档案与 PB
+                编辑 {(isAdmin ? memberById.get(pbTargetMemberId)?.name : myProfile.name) || '球友'} 的档案与 PB
               </h3>
               <button
                 type="button"
@@ -480,6 +526,30 @@ export function SquadSection({
                 <X className="h-4 w-4" />
               </button>
             </div>
+
+            {isAdmin && (
+              <div className="mb-3 flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-bold text-[#3C5045]">选择要编辑的球友：</span>
+                {mergedMembers.map((m) => {
+                  const active = pbTargetMemberId === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => loadPbFieldsFor(m.id as CoreMemberId)}
+                      className={`cursor-pointer font-mono-num rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                        active
+                          ? 'bg-[#0E3B2B] text-[#E5C16C]'
+                          : 'border border-[#14533C]/20 bg-white text-[#354B40] hover:border-[#C59B42]'
+                      }`}
+                    >
+                      {m.id.toUpperCase()} ({m.pb})
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             <div className="grid gap-3 sm:grid-cols-4">
               <div>
                 <label className="block text-[11px] font-bold text-[#3C5045]">个人最好成绩 (PB)</label>
@@ -530,7 +600,9 @@ export function SquadSection({
                 className="cursor-pointer inline-flex items-center gap-1 rounded-lg bg-[#0E3B2B] px-4 py-1.5 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C] disabled:opacity-60"
               >
                 <Save className="h-3.5 w-3.5" />
-                {savingPb ? '保存中...' : '保存我的 PB'}
+                {savingPb
+                  ? '保存中...'
+                  : `保存 ${(isAdmin ? pbTargetMemberId : myMemberId!).toUpperCase()} 的 PB`}
               </button>
             </div>
           </form>
@@ -545,8 +617,8 @@ export function SquadSection({
             <div className="mb-3 flex items-center justify-between">
               <h3 className="text-sm font-bold text-[#0E3B2B]">
                 {editingRoundId
-                  ? `修改 ${myMemberId.toUpperCase()} 的下场记录`
-                  : `为 ${myMemberId.toUpperCase()} 新增 18 洞下场记录`}
+                  ? `修改 ${(isAdmin ? roundTargetMemberId : myMemberId).toUpperCase()} 的下场记录`
+                  : `为 ${(isAdmin ? roundTargetMemberId : myMemberId).toUpperCase()} 新增 18 洞下场记录`}
               </h3>
               <button
                 type="button"
@@ -559,6 +631,29 @@ export function SquadSection({
                 <X className="h-4 w-4" />
               </button>
             </div>
+
+            {isAdmin && (
+              <div className="mb-3 flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-bold text-[#3C5045]">归属球友：</span>
+                {mergedMembers.map((m) => {
+                  const active = roundTargetMemberId === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setRoundTargetMemberId(m.id as CoreMemberId)}
+                      className={`cursor-pointer font-mono-num rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                        active
+                          ? 'bg-[#0E3B2B] text-[#E5C16C]'
+                          : 'border border-[#14533C]/20 bg-white text-[#354B40] hover:border-[#C59B42]'
+                      }`}
+                    >
+                      {m.id.toUpperCase()}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-7">
               <div>
@@ -815,10 +910,10 @@ export function SquadSection({
                   {myMemberId && (
                     <button
                       type="button"
-                      onClick={openNewRoundForm}
+                      onClick={() => openNewRoundForm()}
                       className="cursor-pointer text-[11px] font-bold text-[#14533C] hover:underline"
                     >
-                      + 记录 {myMemberId.toUpperCase()} 新一场
+                      {isAdmin ? '+ 录入球友新一场' : `+ 记录 ${myMemberId.toUpperCase()} 新一场`}
                     </button>
                   )}
                 </div>
@@ -828,7 +923,8 @@ export function SquadSection({
                     {[...allRounds].reverse().map((r) => {
                       const player = memberById.get(r.playerId);
                       const isMine = Boolean(myMemberId && r.playerId === myMemberId);
-                      const isOwnSynced = isMine && syncedRoundIds.has(r.id);
+                      const canManageRound = Boolean(myMemberId && (isAdmin || isMine));
+                      const canDeleteRound = canManageRound && syncedRoundIds.has(r.id);
                       const isPbRound = player ? r.score <= player.pb : false;
                       return (
                         <div
@@ -867,7 +963,7 @@ export function SquadSection({
                             <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-bold text-[#E5C16C]">
                               {r.score}
                             </span>
-                            {isMine && (
+                            {canManageRound && (
                               <div className="flex items-center gap-1">
                                 <button
                                   type="button"
@@ -877,7 +973,7 @@ export function SquadSection({
                                 >
                                   <Pencil className="h-3.5 w-3.5" />
                                 </button>
-                                {isOwnSynced && (
+                                {canDeleteRound && (
                                   <button
                                     type="button"
                                     onClick={() => handleDeleteRound(r.id)}
@@ -917,11 +1013,11 @@ export function SquadSection({
                   {canEditSelected && (
                     <button
                       type="button"
-                      onClick={openPbEditor}
+                      onClick={() => openPbEditor(selectedMember.id as CoreMemberId)}
                       className="cursor-pointer inline-flex items-center gap-1 rounded-full border border-[#C59B42] bg-[#FAF2DC] px-2.5 py-1 text-[11px] font-bold text-[#7A5913] hover:bg-[#F3E5BF]"
                     >
                       <Pencil className="h-3 w-3" />
-                      改 PB
+                      改 {selectedMember.id.toUpperCase()} PB
                     </button>
                   )}
                   <span className="rounded-full bg-[#E8F0EC] px-2.5 py-1 text-[11px] font-bold text-[#0E3B2B]">
@@ -1038,7 +1134,7 @@ export function SquadSection({
                   {canEditSelected && (
                     <button
                       type="button"
-                      onClick={openNewRoundForm}
+                      onClick={() => openNewRoundForm(selectedMember.id as CoreMemberId)}
                       className="cursor-pointer mt-3 inline-flex items-center gap-1 rounded-lg bg-[#0E3B2B] px-3.5 py-1.5 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C]"
                     >
                       <PlusCircle className="h-3.5 w-3.5" />
@@ -1057,10 +1153,10 @@ export function SquadSection({
                   {canEditSelected && (
                     <button
                       type="button"
-                      onClick={openNewRoundForm}
+                      onClick={() => openNewRoundForm(selectedMember.id as CoreMemberId)}
                       className="cursor-pointer text-[11px] font-bold text-[#14533C] hover:underline"
                     >
-                      + 新增一场
+                      + 为 {selectedMember.id.toUpperCase()} 新增一场
                     </button>
                   )}
                 </div>

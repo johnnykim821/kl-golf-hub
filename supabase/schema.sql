@@ -268,13 +268,14 @@ END;
 $$;
 
 -- ============================================================================
--- RPC 5: 7位成员编辑自己的 PB / 目标 / 签名
+-- RPC 5: 编辑 PB / 目标 / 签名（普通核心成员仅限改自己；JMH 队长可代改任意 7 人）
 -- ============================================================================
 CREATE OR REPLACE FUNCTION public.kl_update_member_profile(
   p_token text,
   p_pb int,
   p_target int,
-  p_motto text DEFAULT ''
+  p_motto text DEFAULT '',
+  p_target_member_id text DEFAULT NULL
 )
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -282,20 +283,31 @@ SECURITY DEFINER
 SET search_path = public, extensions
 AS $$
 DECLARE
-  v_member text;
+  v_caller text;
+  v_target text;
 BEGIN
   SELECT u.squad_member_id
-  INTO v_member
+  INTO v_caller
   FROM public.kl_sessions s
   JOIN public.kl_users u ON u.id = s.user_id
   WHERE s.token = p_token;
 
-  IF v_member IS NULL THEN
-    RAISE EXCEPTION '仅 7 位小分队核心球友登录后可编辑个人 PB';
+  IF v_caller IS NULL THEN
+    RAISE EXCEPTION '仅 7 位小分队核心球友登录后可编辑 PB';
+  END IF;
+
+  v_target := coalesce(NULLIF(lower(btrim(coalesce(p_target_member_id, ''))), ''), v_caller);
+
+  IF v_target NOT IN ('adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj') THEN
+    RAISE EXCEPTION '无效的目标球友 ID';
+  END IF;
+
+  IF v_target <> v_caller AND v_caller <> 'jmh' THEN
+    RAISE EXCEPTION '无权修改其他球友的 PB（仅 JMH 管理员可代为编辑）';
   END IF;
 
   INSERT INTO public.kl_member_stats (member_id, pb, target, motto, updated_at)
-  VALUES (v_member, p_pb, p_target, coalesce(p_motto, ''), now())
+  VALUES (v_target, p_pb, p_target, coalesce(p_motto, ''), now())
   ON CONFLICT (member_id) DO UPDATE SET
     pb = EXCLUDED.pb,
     target = EXCLUDED.target,
@@ -303,7 +315,7 @@ BEGIN
     updated_at = now();
 
   RETURN jsonb_build_object(
-    'memberId', v_member,
+    'memberId', v_target,
     'pb', p_pb,
     'target', p_target,
     'motto', coalesce(p_motto, '')
@@ -312,7 +324,7 @@ END;
 $$;
 
 -- ============================================================================
--- RPC 6: 7位成员新增/修改自己的下场记录
+-- RPC 6: 新增/修改下场记录（普通核心成员仅限自己；JMH 队长可为任意 7 人录入/修改）
 -- ============================================================================
 CREATE OR REPLACE FUNCTION public.kl_upsert_round(
   p_token text,
@@ -324,7 +336,8 @@ CREATE OR REPLACE FUNCTION public.kl_upsert_round(
   p_pars int DEFAULT 0,
   p_birdies int DEFAULT 0,
   p_putts int DEFAULT 34,
-  p_note text DEFAULT ''
+  p_note text DEFAULT '',
+  p_target_member_id text DEFAULT NULL
 )
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -332,29 +345,41 @@ SECURITY DEFINER
 SET search_path = public, extensions
 AS $$
 DECLARE
-  v_member text;
+  v_caller text;
+  v_target text;
   v_existing_owner text;
   v_score int := p_front9 + p_back9;
   v_round_id text := coalesce(NULLIF(btrim(p_id), ''), 'r-' || encode(gen_random_bytes(6), 'hex'));
 BEGIN
   SELECT u.squad_member_id
-  INTO v_member
+  INTO v_caller
   FROM public.kl_sessions s
   JOIN public.kl_users u ON u.id = s.user_id
   WHERE s.token = p_token;
 
-  IF v_member IS NULL THEN
-    RAISE EXCEPTION '仅 7 位小分队核心球友登录后可记录个人下场成绩';
+  IF v_caller IS NULL THEN
+    RAISE EXCEPTION '仅 7 位小分队核心球友登录后可记录下场成绩';
+  END IF;
+
+  v_target := coalesce(NULLIF(lower(btrim(coalesce(p_target_member_id, ''))), ''), v_caller);
+
+  IF v_target NOT IN ('adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj') THEN
+    RAISE EXCEPTION '无效的目标球友 ID';
+  END IF;
+
+  IF v_target <> v_caller AND v_caller <> 'jmh' THEN
+    RAISE EXCEPTION '无权为其他球友录入或修改下场成绩（仅 JMH 管理员可操作）';
   END IF;
 
   SELECT player_id INTO v_existing_owner FROM public.kl_rounds WHERE id = v_round_id;
-  IF v_existing_owner IS NOT NULL AND v_existing_owner <> v_member THEN
+  IF v_existing_owner IS NOT NULL AND v_existing_owner <> v_caller AND v_caller <> 'jmh' THEN
     RAISE EXCEPTION '无权修改其他球友的下场记录';
   END IF;
 
   INSERT INTO public.kl_rounds (id, player_id, date, course, score, front9, back9, pars, birdies, putts, note)
-  VALUES (v_round_id, v_member, p_date, p_course, v_score, p_front9, p_back9, p_pars, p_birdies, p_putts, coalesce(p_note, ''))
+  VALUES (v_round_id, v_target, p_date, p_course, v_score, p_front9, p_back9, p_pars, p_birdies, p_putts, coalesce(p_note, ''))
   ON CONFLICT (id) DO UPDATE SET
+    player_id = EXCLUDED.player_id,
     date = EXCLUDED.date,
     course = EXCLUDED.course,
     score = EXCLUDED.score,
@@ -367,7 +392,7 @@ BEGIN
 
   RETURN jsonb_build_object(
     'id', v_round_id,
-    'playerId', v_member,
+    'playerId', v_target,
     'date', p_date,
     'course', p_course,
     'score', v_score,
@@ -382,7 +407,7 @@ END;
 $$;
 
 -- ============================================================================
--- RPC 7: 7位成员删除自己的下场记录
+-- RPC 7: 删除下场记录（普通核心成员仅限删自己；JMH 队长可删除任意人的记录）
 -- ============================================================================
 CREATE OR REPLACE FUNCTION public.kl_delete_round(
   p_token text,
@@ -394,19 +419,23 @@ SECURITY DEFINER
 SET search_path = public, extensions
 AS $$
 DECLARE
-  v_member text;
+  v_caller text;
 BEGIN
   SELECT u.squad_member_id
-  INTO v_member
+  INTO v_caller
   FROM public.kl_sessions s
   JOIN public.kl_users u ON u.id = s.user_id
   WHERE s.token = p_token;
 
-  IF v_member IS NULL THEN
-    RAISE EXCEPTION '仅 7 位小分队核心球友登录后可管理个人下场记录';
+  IF v_caller IS NULL THEN
+    RAISE EXCEPTION '仅 7 位小分队核心球友登录后可管理下场记录';
   END IF;
 
-  DELETE FROM public.kl_rounds WHERE id = p_id AND player_id = v_member;
+  IF v_caller = 'jmh' THEN
+    DELETE FROM public.kl_rounds WHERE id = p_id;
+  ELSE
+    DELETE FROM public.kl_rounds WHERE id = p_id AND player_id = v_caller;
+  END IF;
 END;
 $$;
 
@@ -416,6 +445,6 @@ GRANT EXECUTE ON FUNCTION public.kl_register(text, text, text) TO anon, authenti
 GRANT EXECUTE ON FUNCTION public.kl_login(text, text) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.kl_whoami(text) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.kl_logout(text) TO anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.kl_update_member_profile(text, int, int, text) TO anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.kl_upsert_round(text, text, text, text, int, int, int, int, int, text) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.kl_update_member_profile(text, int, int, text, text) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.kl_upsert_round(text, text, text, text, int, int, int, int, int, text, text) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.kl_delete_round(text, text) TO anon, authenticated;
