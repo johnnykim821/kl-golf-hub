@@ -17,7 +17,8 @@ export const CORE_SQUAD_OPTIONS: { id: CoreMemberId; label: string; subtitle: st
   { id: 'lj', label: 'LJ', subtitle: '快乐高球担当 · 实力榜 #7' },
 ];
 
-const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || '';
+const RAW_SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || '';
+const SUPABASE_URL = RAW_SUPABASE_URL.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
 const SUPABASE_ANON_KEY = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || '';
 
 export const STORAGE_MODE: StorageMode =
