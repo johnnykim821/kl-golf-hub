@@ -1,197 +1,185 @@
 {
-  "updatedAt": "2026-12-03 07:31 MYT",
-  "updatedBy": "本地 Ollama (qwen3.5:9b)",
+  "updatedAt": "2026-12-04 05:50 MYT",
+  "updatedBy": "GitHub Actions RSS 自动同步",
   "items": [
     {
-      "id": "rss-9b663925e926",
-      "category": "DP_WORLD",
-      "titleZh": "洛瑞与莫利纳里确认担任 2027 年阿布扎比团队杯队长",
-      "titleEn": "Lowry and Molinari named playing Team Cup captains",
-      "summaryZh": "Shane Lowry 和 Francesco Molinari 已被正式确认为 2027 年在阿布扎比举行的 Team Cup 比赛场上队长。这两位欧洲顶尖选手将代表欧巡队出战，肩负带领球队争取胜利的重任。此次任命标志着赛事筹备工作取得关键进展，备受球友关注。",
-      "keyTakeaway": "业余球友选杆时也要像职业队长一样，根据自身挥杆特点而非盲目跟风来锁定最适合的装备。",
+      "id": "rss-b1db5140cbb2",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] Mansell shares lead as McIlroy scraps in Melbourne",
+      "titleEn": "Mansell shares lead as McIlroy scraps in Melbourne",
+      "summaryZh": "England's Richard Mansell shoots a five-under 66 to share the lead at the Australian Open as Rory McIlroy endures an up-and-down opening round at Kingston Heath.",
+      "keyTakeaway": "速报提示：来自 BBC Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
       "source": "BBC Golf",
-      "publishedAt": "2026-12-02",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/crgqxzjyj529o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-03",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/cqj3kve14k05o?at_medium=RSS&at_campaign=rss",
       "tags": [
-        "欧巡赛",
-        "Team Cup",
-        "球星动态"
-      ]
-    },
-    {
-      "id": "rss-03c9cb5ba43a",
-      "category": "PLAYERS",
-      "titleZh": "伍兹回归英雄世界挑战赛：赛事期待与赛季前瞻",
-      "titleEn": "What are the expectations this week and moving forward for Tiger Woods?",
-      "summaryZh": "老虎·伍兹即将在英雄世界挑战赛中重返职业赛场，开启其高尔夫巡回赛之旅。本次复出不仅标志着他个人职业生涯的重要节点，也引发了外界对其未来赛季表现的广泛讨论。媒体与球迷正密切关注他在该赛事中的表现，以评估其对后续比赛的影响。",
-      "keyTakeaway": "球友启示：顶尖高手的每一次回归都是对心态与技术的双重考验，业余球友在复健或调整期更应关注身体信号而非盲目追求成绩。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-02",
-      "url": "https://www.espn.com/golf/story/_/id/50654746/tiger-woods-hero-world-challenge-expectations",
-      "tags": [
-        "伍兹",
-        "英雄世界挑战赛",
-        "赛事前瞻"
-      ]
-    },
-    {
-      "id": "rss-9fedf8a56bcb",
-      "category": "PGA",
-      "titleZh": "伍兹回归英雄赛：专家建议下注策略与避坑指南",
-      "titleEn": "Betting on Tiger's return to golf? Here are two bets to make and one to fade",
-      "summaryZh": "在巴哈马举行的英雄世界挑战赛上，帕梅拉·马尔达纳针对老虎伍兹的复出提供了具体的投注分析。文章指出，尽管伍兹的回归备受瞩目，但球友在押注其表现时需权衡其近期状态与赛事难度。专家给出了两项值得关注的下注方向，并明确建议避开的一项潜在风险选项。",
-      "keyTakeaway": "对于业余球友而言，面对传奇球星复出时，与其盲目追捧情怀，不如冷静评估对手当下的真实击球稳定性再作决策。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-02",
-      "url": "https://www.espn.com/betting/golf/story/_/id/50661491/bets-make-tiger-woods-pga-return",
-      "tags": [
-        "PGA",
-        "老虎伍兹",
-        "英雄世界挑战赛"
-      ]
-    },
-    {
-      "id": "rss-90d148d0e819",
-      "category": "PGA",
-      "titleZh": "老虎归来再引轰动：PGA 巡回赛复出之际，我们还能期待什么",
-      "titleEn": "'Tiger buzz' is back for Woods' PGA Tour comeback - what can we expect?",
-      "summaryZh": "泰格·伍兹的 PGA 巡回赛复出再次引发广泛关注，令人惊叹。此前许多声音甚至包括部分周度高尔夫评论员，都曾讨论过他的退役可能性以及未来是否还能看到他参赛。如今伍兹重返赛场，标志着高尔夫界一段传奇故事的延续。",
-      "keyTakeaway": "球友启示：无论职业还是业余，面对伤病或低谷时，敢于重新审视自身状态并勇敢回归，往往比单纯追求完美更重要。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-02",
-      "url": "https://www.skysports.com/golf/news/12176/13618644/tiger-woods-makes-pga-tour-comeback-what-to-expect-how-he-could-perform-and-what-it-could-mean-for-his-2027-schedule",
-      "tags": [
-        "PGA",
-        "泰格·伍兹",
-        "复出"
-      ]
-    },
-    {
-      "id": "rss-17953fc30fa4",
-      "category": "DP_WORLD",
-      "titleZh": "德尚博回归欧巡：南非野生动物擦肩而过，备战纳尔逊曼德拉湾挑战赛",
-      "titleEn": "DeChambeau discusses near-miss with snake ahead of DP World Tour return",
-      "summaryZh": "布赖森·德尚博在即将迎来欧巡赛首秀的纳尔逊曼德拉湾挑战赛前，兴奋地回顾了此前在南非遭遇的惊险一幕。他在重返 DP World Tour 之际，分享了与南非野生动物近距离擦身而过的经历，并表示正期待迎接接下来的挑战。",
-      "keyTakeaway": "球友启示：无论职业还是业余，保持对自然环境的敬畏之心，是每一次挥杆前最该遵守的‘安全规则’。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-02",
-      "url": "https://www.skysports.com/golf/news/12176/13619145/bryson-dechambeau-discusses-youtube-form-after-liv-golf-and-his-near-miss-with-snake-ahead-of-dp-world-tour-return",
-      "tags": [
-        "DP World Tour",
-        "德尚博",
-        "纳尔逊曼德拉湾挑战赛"
-      ]
-    },
-    {
-      "id": "rss-ae368c3fafd2",
-      "category": "PGA",
-      "titleZh": "欧巡教练亲授：用这个训练法精准修正推杆起始线",
-      "titleEn": "Perfect your putting start line with this Tour coach-approved drill",
-      "summaryZh": "在《The Lab》最新一期节目中，职业教练斯蒂芬·斯威尼（Stephen Sweeney）指导泽菲尔·梅尔顿（Zephyr Melton）进行了一项关键的推杆训练。该训练旨在通过强化起始线控制，帮助球员显著提升推杆的精准度与稳定性。",
-      "keyTakeaway": "球友启示：推杆起步时的瞄准偏差往往是业余选手丢分的主因，务必在日常练习中刻意强化起始线感知。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-02",
-      "url": "https://golf.com/instruction/putting/dial-start-line-tour-coach-approved-drill/",
-      "tags": [
-        "推杆技巧",
-        "欧巡教练",
-        "训练方法"
-      ]
-    },
-    {
-      "id": "rss-c09ee61a8eba",
-      "category": "PLAYERS",
-      "titleZh": "伍兹反感尖锐提问：媒体挖掘其信息变得举步维艰",
-      "titleEn": "Tiger Woods’ distaste for tough questions has had chilling effect",
-      "summaryZh": "老虎·伍兹对棘手问题的抵触态度，已导致外界获取关于他的任何信息都变得异常困难。如今想要从他那里获得哪怕一点点的内幕消息或见解，只能像啃食边缘般艰难地摸索。该报道首发于 Golf.com 网站。",
-      "keyTakeaway": "球友启示：面对顶级高手的‘冷处理’，与其执着追问细节，不如保持耐心，从公开表现中解读其真实意图。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-02",
-      "url": "https://golf.com/news/tiger-woods-distaste-tough-questions/",
-      "tags": [
-        "伍兹",
-        "PLAYERS",
-        "媒体"
-      ]
-    },
-    {
-      "id": "rss-1f63c2e088d1",
-      "category": "PLAYERS",
-      "titleZh": "罗里·麦克罗伊呼吁改革赛程：现行高尔夫日历已无法适应球员需求",
-      "titleEn": "'The golf calendar doesn't help': Rory McIlroy calls for big schedule change",
-      "summaryZh": "随着职业高尔夫赛事日程面临诸多调整，罗里·麦克罗伊在澳大利亚公开赛中再次发声，指出当前赛程安排存在严重问题。他明确呼吁进行大刀阔斧的变革，以解决现有赛历对球员及比赛质量造成的负面影响。",
-      "keyTakeaway": "球友启示：别只盯着杆面角度，当赛程密度让职业选手都感到疲惫时，业余球友更应学会在紧凑行程中通过合理热身与心态管理来保持击球稳定性。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-02",
-      "url": "https://golf.com/news/rory-mcilroy-calls-big-schedule-change/",
-      "tags": [
-        "赛事日程",
-        "罗里·麦克罗伊",
-        "球员福利"
-      ]
-    },
-    {
-      "id": "rss-d6ec1ff1fd02",
-      "category": "PLAYERS",
-      "titleZh": "利维加斯巨星解雇十年球童：仅通过短信通知",
-      "titleEn": "LIV Golf Star Sacks His Long-Time Caddie...By Text!",
-      "summaryZh": "LIV Golf 明星泰勒·古奇（Talor Gooch）的长期搭档马洛·贝克（Mal Baker）表示，自己在为该球员服务了十年后突然被解雇。令人震惊的是，贝克直到事后才收到一条短信得知这一消息，而非通过正式面谈或当面告知。",
-      "keyTakeaway": "球友启示：职业赛场关系脆弱如纸，业余球手选杆伴飞更需建立透明沟通机制，别让信任在沉默中悄然崩塌。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-02",
-      "url": "https://www.golfmonthly.com/news/liv-golf-star-talor-gooch-sacks-long-time-caddie-by-text",
-      "tags": [
-        "LIV Golf",
         "球星动态",
-        "球童故事"
+        "BBC Golf"
       ]
     },
     {
-      "id": "rss-18944a68671e",
+      "id": "rss-b781354f0311",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] Fitzpatrick leads with Woods bottom in PGA Tour comeback LIVE!",
+      "titleEn": "Fitzpatrick leads with Woods bottom in PGA Tour comeback LIVE!",
+      "summaryZh": "来自 Sky Sports Golf 的最新 PGA 巡回赛 报道，点击原文查看完整赛况与技术细节。",
+      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-03",
+      "url": "https://www.skysports.com/golf/live-blog/12176/13619645/tiger-woods-pga-tour-comeback-live-latest-scores-updates-highlights-from-hero-world-challenge-opening-round",
+      "tags": [
+        "PGA 巡回赛",
+        "Sky Sports Golf"
+      ]
+    },
+    {
+      "id": "rss-1b4cbb707b52",
       "category": "DP_WORLD",
-      "titleZh": "卢克·唐纳德接班人浮出水面：莫林纳里与洛瑞联手出战团队杯",
-      "titleEn": "Team Cup Captaincy Appointments Show Clear Sign Of Luke Donald's Ryder Cup Successor",
-      "summaryZh": "欧巡赛宣布，弗朗切斯科·莫林纳里将作为队长搭档肖恩·洛瑞出战即将到来的团队杯。这一任命被视为卢克·唐纳德在莱德杯成功后的自然延续，莫林纳里有望正式接棒成为 2029 年莱德杯的选帅人选。",
-      "keyTakeaway": "球友启示：选杆如选人，与其纠结单一数据，不如寻找能与你现有水平完美契合、让你打出自信击球的伙伴。",
+      "titleZh": "[DP 欧巡赛] DeChambeau makes erratic start on DP World Tour return after LIV exit",
+      "titleEn": "DeChambeau makes erratic start on DP World Tour return after LIV exit",
+      "summaryZh": "Bryson DeChambeau made an inconsistent start as a DP World Tour member at the Nedbank Golf Challenge, as Wyndham Clark grabbed a share of the early lead.",
+      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-03",
+      "url": "https://www.skysports.com/golf/news/12176/13619569/bryson-dechambeau-makes-mixed-start-on-dp-world-tour-return-at-nedbank-golf-challenge-as-wyndham-clark-impresses",
+      "tags": [
+        "DP 欧巡赛",
+        "Sky Sports Golf"
+      ]
+    },
+    {
+      "id": "rss-1ae398a1e30f",
+      "category": "GEAR",
+      "titleZh": "[球具新品与评测] McIlroy hopes to 'limit mistakes' after mixed Australian Open first round",
+      "titleEn": "McIlroy hopes to 'limit mistakes' after mixed Australian Open first round",
+      "summaryZh": "Rory McIlroy is hoping to be more disciplined after a roller-coaster first round at the Capital.com Australian Open saw him move five shots back from the clubhouse leaders.",
+      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-03",
+      "url": "https://www.skysports.com/golf/news/12176/13619426/rory-mcilroy-looking-to-limit-mistakes-after-roller-coaster-australian-open-first-round",
+      "tags": [
+        "球具新品与评测",
+        "Sky Sports Golf"
+      ]
+    },
+    {
+      "id": "rss-f36790a6ffd8",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] The golfers who made billions off Tiger Woods are preparing for 1 last payday",
+      "titleEn": "The golfers who made billions off Tiger Woods are preparing for 1 last payday",
+      "summaryZh": "Tiger Woods is talking about playing a new tour with some old foes, and they can hardly handle their excitement. The post The golfers who made billions off Tiger Woods are preparing for 1 last payday appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-03",
+      "url": "https://golf.com/news/tiger-woods-billions-champions-tour-1-last-boost/",
+      "tags": [
+        "球星动态",
+        "Golf.com"
+      ]
+    },
+    {
+      "id": "rss-4f47e22a2d57",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] Get a free Arccos rangefinder with this limited-time promo",
+      "titleEn": "Get a free Arccos rangefinder with this limited-time promo",
+      "summaryZh": "For a limited time, when you spend $500 at Fairway Jockey, you can unlock a free Arccos Smart Laser rangefinder. Here's how. The post Get a free Arccos rangefinder with this limited-time promo appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-03",
+      "url": "https://golf.com/gear/golf-accessories/free-arccos-rangefinder-limited-time-promo/",
+      "tags": [
+        "PGA 巡回赛",
+        "Golf.com"
+      ]
+    },
+    {
+      "id": "rss-108a5e715f50",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] Tiger Woods returns: Updates, analysis from Hero World Challenge first round",
+      "titleEn": "Tiger Woods returns: Updates, analysis from Hero World Challenge first round",
+      "summaryZh": "Tiger Woods is back. On Thursday, he makes his return at the Hero World Challenge. Keep it here for a steady flow of updates and analysis. The post Tiger Woods returns: Updates, analysis from Hero World Challenge first round appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-03",
+      "url": "https://golf.com/news/tiger-woods-updates-analysis-hero-first-round/",
+      "tags": [
+        "球星动态",
+        "Golf.com"
+      ]
+    },
+    {
+      "id": "rss-77c0e1d85e73",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] Ted Scott Withdraws From Hero World Challenge",
+      "titleEn": "Ted Scott Withdraws From Hero World Challenge",
+      "summaryZh": "Scottie Scheffler's long-time caddie Ted Scott was forced to withdraw from the Hero World Challenge through illness",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
       "source": "Golf Monthly",
-      "publishedAt": "2026-12-02",
-      "url": "https://www.golfmonthly.com/news/team-cup-captaincy-appointments-show-clear-sign-of-luke-donalds-ryder-cup-successor",
+      "publishedAt": "2026-12-03",
+      "url": "https://www.golfmonthly.com/news/scottie-scheffler-caddie-ted-scott-withdraws-from-hero-world-challenge",
       "tags": [
-        "欧巡赛",
-        "团队杯",
-        "莱德杯"
+        "PGA 巡回赛",
+        "Golf Monthly"
       ]
     },
     {
-      "id": "rss-ad5f59df1c9e",
-      "category": "GEAR",
-      "titleZh": "球友挑战集齐耐克二十年一号木：从 2002 到 2016 的收藏之旅",
-      "titleEn": "Building a Nike driver collection — GolfWRXers discuss",
-      "summaryZh": "在高尔夫论坛中，一位用户分享了其收集耐克 2002 年至 2016 年间所有发布的一号木杆的经历。该球友 Grayback1973 表示，他决定完成这项涵盖品牌制杆历史重要阶段的收藏计划。",
-      "keyTakeaway": "球友启示：集齐旧款一号木不仅是怀旧，更是用实物见证科技迭代与个人击球风格变迁的绝佳方式。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-02",
-      "url": "https://golfwrx.com/790605/building-a-nike-driver-collection-golfwrxers-discuss/",
+      "id": "rss-2752b9996111",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] Should We Have Separate Winter Golf Handicaps? I Think There's A Case To Be Made...",
+      "titleEn": "Should We Have Separate Winter Golf Handicaps? I Think There's A Case To Be Made...",
+      "summaryZh": "Fergus Bisset ponders the very different conditions we face in the colder months and whether a separate handicap index could be created for winter golf",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-03",
+      "url": "https://www.golfmonthly.com/features/should-we-have-separate-winter-handicaps-in-golf",
       "tags": [
-        "装备收藏",
-        "耐克",
-        "一号木"
+        "球星动态",
+        "Golf Monthly"
       ]
     },
     {
-      "id": "rss-23f7a187cf5e",
-      "category": "GEAR",
-      "titleZh": "GolfWRX 二手市场：Titleist Vokey SM11 50/56/60 度挖起杆专场",
-      "titleEn": "From the GolfWRX Classifieds: Titleist Vokey SM11 50, 56, 60º wedges",
-      "summaryZh": "作为高尔夫爱好者社区，GolfWRX 论坛涵盖了从最佳一号木选择到球标偏好等广泛话题。此次精选的二手交易聚焦于 Titleist Vokey SM11 系列的 50、56 和 60 度三款挖起杆，展示了资深玩家对特定规格球具的青睐。这些来自社区的分享不仅反映了器材市场的动态，也体现了不同挥杆风格对短铁杆配置的个性化需求。",
-      "keyTakeaway": "选杆不必盲目追新，像 SM11 这样经典的挖起杆配置在二手市场依然极具价值，适合追求性价比和特定弹道的球友入手。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-02",
-      "url": "https://golfwrx.com/790276/from-the-golfwrx-classifieds-titleist-vokey-sm11-50-56-60o-wedges/",
+      "id": "rss-065bba98e9ea",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] With Masters Invites On The Line Who's On The Bubble Of The Top 50?",
+      "titleEn": "With Masters Invites On The Line Who's On The Bubble Of The Top 50?",
+      "summaryZh": "With the end of the year approaching we take a look at some of the big names sweating it out to finish in the top 50 of the OWGR and claim their Masters invites",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-03",
+      "url": "https://www.golfmonthly.com/news/masters-2027-field-invites-on-the-bubble-of-the-top-50",
       "tags": [
-        "Titleist",
-        "Vokey Wedges",
-        "二手市场"
+        "PGA 巡回赛",
+        "Golf Monthly"
+      ]
+    },
+    {
+      "id": "rss-fb3ad8bc7520",
+      "category": "GEAR",
+      "titleZh": "[球具新品与评测] From the GolfWRX Classifieds: New Titleist GTS300 Mini Driver 13° (head only)",
+      "titleEn": "From the GolfWRX Classifieds: New Titleist GTS300 Mini Driver 13° (head only)",
+      "summaryZh": "At GolfWRX, we are a community of like-minded individuals who all experience and express our enjoyment of the game in many ways. It’s that sense of community that drives day-to-day interactions in the forums on topics that range from best driver to what marker you use to mark your ball. It even allows us to […]",
+      "keyTakeaway": "速报提示：来自 GolfWRX 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-03",
+      "url": "https://golfwrx.com/790810/from-the-golfwrx-classifieds-new-titleist-gts300-mini-driver-13-head-only/",
+      "tags": [
+        "球具新品与评测",
+        "GolfWRX"
+      ]
+    },
+    {
+      "id": "rss-91899be86d19",
+      "category": "GEAR",
+      "titleZh": "[球具新品与评测] 2027 Scotty Cameron Blades / Mid Mallets — GolfWRXers Discuss",
+      "titleEn": "2027 Scotty Cameron Blades / Mid Mallets — GolfWRXers Discuss",
+      "summaryZh": "In our forums, users are gearing up for a new year of Scotty Cameron releases by taking a look at pre-release photos of the company’s blade and mid mallet options. @JStang began: Loving the minimalist look on these. Looks like the mid mallets will have an insert of some type. Looking forward to seeing the […]",
+      "keyTakeaway": "速报提示：来自 GolfWRX 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-03",
+      "url": "https://golfwrx.com/790807/2027-scotty-cameron-blades-mid-mallets-golfwrxers-discuss/",
+      "tags": [
+        "球具新品与评测",
+        "GolfWRX"
       ]
     }
   ]
