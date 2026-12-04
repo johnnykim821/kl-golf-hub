@@ -51,17 +51,17 @@ export function EquipmentBagModal({
 }: EquipmentBagModalProps) {
   const isAdmin = loggedInMemberId === 'jmh';
   const [targetId, setTargetId] = useState<CoreMemberId>(initialPlayerId);
-  const [draft, setDraft] = useState<MemberBagConfig>(() =>
-    resolveMemberBag(initialPlayerId, bagsMap),
-  );
+  const [draftsByMember, setDraftsByMember] = useState<
+    Partial<Record<CoreMemberId, MemberBagConfig>>
+  >({});
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
       setTargetId(initialPlayerId);
-      setDraft(resolveMemberBag(initialPlayerId, bagsMap));
+      setDraftsByMember({});
     }
-  }, [isOpen, initialPlayerId, bagsMap]);
+  }, [isOpen, initialPlayerId]);
 
   const groupedBySlot = useMemo(() => {
     const out: Record<EquipmentSlotId, ReturnType<typeof groupEquipmentByBrand>> = {
@@ -81,12 +81,24 @@ export function EquipmentBagModal({
   if (!isOpen) return null;
 
   const targetPlayer = GAME_PLAYERS.find((p) => p.id === targetId) ?? GAME_PLAYERS[2];
+  const draft = draftsByMember[targetId] ?? resolveMemberBag(targetId, bagsMap);
+  const dirtyIds = Object.keys(draftsByMember) as CoreMemberId[];
   const canCloudSave = isAdmin || (loggedInMemberId !== null && loggedInMemberId === targetId);
   const isReadOnlyOther = loggedInMemberId !== null && !canCloudSave;
 
+  const setDraft = (updater: MemberBagConfig | ((prev: MemberBagConfig) => MemberBagConfig)) => {
+    setDraftsByMember((prevMap) => {
+      const cur = prevMap[targetId] ?? resolveMemberBag(targetId, bagsMap);
+      const nextVal = typeof updater === 'function' ? updater(cur) : updater;
+      return {
+        ...prevMap,
+        [targetId]: nextVal,
+      };
+    });
+  };
+
   const handleSwitchMember = (nextId: CoreMemberId) => {
     setTargetId(nextId);
-    setDraft(resolveMemberBag(nextId, bagsMap));
   };
 
   const handleSlotChange = (slot: EquipmentSlotId, itemId: string) => {
@@ -138,11 +150,21 @@ export function EquipmentBagModal({
   const handleSave = async () => {
     setSaving(true);
     try {
-      const scope = await saveMemberBag(
-        targetId,
-        draft as unknown as Record<string, unknown>,
-      );
-      onSaved(targetId, draft, scope);
+      const idsToSave: CoreMemberId[] =
+        dirtyIds.length > 0 ? dirtyIds : [targetId];
+
+      const savedResults: { memberId: CoreMemberId; bag: MemberBagConfig; scope: 'cloud' | 'local' }[] = [];
+      for (const memberId of idsToSave) {
+        const bagToSave = draftsByMember[memberId] ?? resolveMemberBag(memberId, bagsMap);
+        const scope = await saveMemberBag(
+          memberId,
+          bagToSave as unknown as Record<string, unknown>,
+        );
+        savedResults.push({ memberId, bag: bagToSave, scope });
+      }
+      for (const item of savedResults) {
+        onSaved(item.memberId, item.bag, item.scope);
+      }
       onClose();
     } finally {
       setSaving(false);
@@ -210,6 +232,12 @@ export function EquipmentBagModal({
                     <span>{p.code}</span>
                     {isMine && (
                       <span className="rounded bg-[#C59B42] px-1 text-[9px] text-[#0E3B2B]">我</span>
+                    )}
+                    {Boolean(draftsByMember[p.id as CoreMemberId]) && (
+                      <span
+                        title="有未保存的修改"
+                        className="h-2 w-2 rounded-full bg-amber-400 ring-2 ring-white/60"
+                      />
                     )}
                   </button>
                 );
@@ -451,19 +479,23 @@ export function EquipmentBagModal({
             >
               关闭
             </button>
-            {!isReadOnlyOther && (
+            {(!isReadOnlyOther || dirtyIds.length > 0) && (
               <button
                 type="button"
                 disabled={saving}
-                onClick={handleSave}
+                onClick={() => void handleSave()}
                 className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-5 py-2 text-xs font-extrabold text-[#E5C16C] shadow-md transition hover:bg-[#14533C] disabled:opacity-60"
               >
                 <Save className="h-3.5 w-3.5" />
                 {saving
-                  ? '保存中...'
-                  : canCloudSave
-                    ? `保存 ${targetPlayer.code} 装备到云端`
-                    : `保存 ${targetPlayer.code} 装备（本机）`}
+                  ? `保存中 (${dirtyIds.length || 1} 人)...`
+                  : dirtyIds.length > 1
+                    ? canCloudSave || isAdmin
+                      ? `一次保存全部 ${dirtyIds.length} 位球友到云端`
+                      : `一次保存全部 ${dirtyIds.length} 位球友（本机）`
+                    : canCloudSave
+                      ? `保存 ${targetPlayer.code} 装备到云端`
+                      : `保存 ${targetPlayer.code} 装备（本机）`}
               </button>
             )}
           </div>

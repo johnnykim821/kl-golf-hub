@@ -43,26 +43,40 @@ export function AvatarCustomizerModal({
 }: AvatarCustomizerModalProps) {
   const isAdmin = loggedInMemberId === 'jmh';
   const [targetId, setTargetId] = useState<CoreMemberId>(initialPlayerId);
-  const [draft, setDraft] = useState<CustomAvatarConfig>(() =>
-    resolveAvatar(initialPlayerId, avatarsMap),
-  );
+  const [draftsByMember, setDraftsByMember] = useState<
+    Partial<Record<CoreMemberId, CustomAvatarConfig>>
+  >({});
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
       const startId = isAdmin ? initialPlayerId : loggedInMemberId || initialPlayerId;
       setTargetId(startId);
-      setDraft(resolveAvatar(startId, avatarsMap));
+      setDraftsByMember({});
     }
-  }, [isOpen, initialPlayerId, isAdmin, loggedInMemberId, avatarsMap]);
+  }, [isOpen, initialPlayerId, isAdmin, loggedInMemberId]);
 
   if (!isOpen) return null;
 
   const targetPlayer = GAME_PLAYERS.find((p) => p.id === targetId) ?? GAME_PLAYERS[2];
+  const draft = draftsByMember[targetId] ?? resolveAvatar(targetId, avatarsMap);
+  const dirtyIds = Object.keys(draftsByMember) as CoreMemberId[];
+
+  const setDraft = (
+    updater: CustomAvatarConfig | ((prev: CustomAvatarConfig) => CustomAvatarConfig),
+  ) => {
+    setDraftsByMember((prevMap) => {
+      const cur = prevMap[targetId] ?? resolveAvatar(targetId, avatarsMap);
+      const nextVal = typeof updater === 'function' ? updater(cur) : updater;
+      return {
+        ...prevMap,
+        [targetId]: nextVal,
+      };
+    });
+  };
 
   const handleSwitchTarget = (nextId: CoreMemberId) => {
     setTargetId(nextId);
-    setDraft(resolveAvatar(nextId, avatarsMap));
   };
 
   const handleRandomize = () => {
@@ -95,11 +109,19 @@ export function AvatarCustomizerModal({
   const handleSave = async () => {
     setSaving(true);
     try {
-      const scope = await saveMemberAvatar(
-        targetId,
-        draft as unknown as Record<string, string>,
-      );
-      onSaved(targetId, draft, scope);
+      const idsToSave: CoreMemberId[] = dirtyIds.length > 0 ? dirtyIds : [targetId];
+      const savedResults: { memberId: CoreMemberId; cfg: CustomAvatarConfig; scope: 'cloud' | 'local' }[] = [];
+      for (const memberId of idsToSave) {
+        const cfg = draftsByMember[memberId] ?? resolveAvatar(memberId, avatarsMap);
+        const scope = await saveMemberAvatar(
+          memberId,
+          cfg as unknown as Record<string, string>,
+        );
+        savedResults.push({ memberId, cfg, scope });
+      }
+      for (const item of savedResults) {
+        onSaved(item.memberId, item.cfg, item.scope);
+      }
       onClose();
     } finally {
       setSaving(false);
@@ -157,13 +179,16 @@ export function AvatarCustomizerModal({
                         type="button"
                         disabled={disabled}
                         onClick={() => handleSwitchTarget(p.id as CoreMemberId)}
-                        className={`cursor-pointer font-mono-num rounded-lg px-2 py-1 text-[11px] font-bold transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                        className={`cursor-pointer inline-flex items-center gap-1 font-mono-num rounded-lg px-2 py-1 text-[11px] font-bold transition disabled:cursor-not-allowed disabled:opacity-40 ${
                           active
                             ? 'bg-[#0E3B2B] text-[#E5C16C]'
                             : 'border border-[#14533C]/15 bg-white text-[#354B40] hover:border-[#C59B42]'
                         }`}
                       >
-                        {p.code}
+                        <span>{p.code}</span>
+                        {Boolean(draftsByMember[p.id as CoreMemberId]) && (
+                          <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                        )}
                       </button>
                     );
                   })}
@@ -503,7 +528,11 @@ export function AvatarCustomizerModal({
               className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-5 py-2 text-xs font-extrabold text-[#E5C16C] shadow-sm hover:bg-[#14533C] disabled:opacity-60"
             >
               <Save className="h-3.5 w-3.5" />
-              {saving ? '保存中...' : `保存 ${targetPlayer.code} 的形象`}
+              {saving
+                ? `保存中 (${dirtyIds.length || 1} 人)...`
+                : dirtyIds.length > 1
+                  ? `一次保存全部 ${dirtyIds.length} 位球友形象`
+                  : `保存 ${targetPlayer.code} 的形象`}
             </button>
           </div>
         </div>
