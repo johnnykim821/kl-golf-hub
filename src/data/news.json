@@ -1,35 +1,117 @@
 {
-  "updatedAt": "2026-12-04 19:17 MYT",
-  "updatedBy": "GitHub Actions RSS 自动同步",
+  "updatedAt": "2026-12-05 07:31 MYT",
+  "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
+    {
+      "id": "rss-798a07fb97b5",
+      "category": "PLAYERS",
+      "titleZh": "英雄世界挑战赛：伍兹虽未领跑但方向正确",
+      "titleEn": "Woods still off the pace but going in 'right direction'",
+      "summaryZh": "在巴哈马举行的英雄世界挑战赛中，老虎·伍兹第二轮成绩略有提升，但他承认自己目前仍落后于领先集团。伍兹表示这一进步是向正确方向迈出的重要一步，展现了其持续复苏的积极态势。",
+      "keyTakeaway": "球友启示：业余比赛不必强求每轮都追平职业顶尖水平，只要看到比上一轮更稳定的击球表现，就是心态与状态都在好转的信号。",
+      "source": "BBC Golf",
+      "publishedAt": "2026-12-04",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/c6m2lxdgjjx2o?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "PGA 巡回赛",
+        "老虎伍兹",
+        "英雄世界挑战赛"
+      ]
+    },
     {
       "id": "rss-ffb5c1909469",
       "category": "PLAYERS",
-      "titleZh": "[球星动态] First-round co-leader Mansell misses cut as McIlroy improves in Melbourne",
+      "titleZh": "墨尔本球员锦标赛首轮领先者曼塞尔遗憾出局，麦克罗伊状态回升",
       "titleEn": "First-round co-leader Mansell misses cut as McIlroy improves in Melbourne",
-      "summaryZh": "England's Richard Mansell, who shared the Australian Open lead after the first round, misses the cut at Kingston Heath following a nightmare second round but an improving Rory McIlroy keeps himself in title contention.",
-      "keyTakeaway": "速报提示：来自 BBC Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "summaryZh": "英格兰选手理查德·曼塞尔在澳大利亚公开赛（球员锦标赛）首轮与对手并列领先后，因次轮遭遇糟糕表现而未能晋级。与此同时，罗里·麦克罗伊在次轮发挥出色，成功巩固了自己在冠军争夺中的席位。",
+      "keyTakeaway": "业余球友切记：开局顺风顺水不代表稳操胜券，心态波动往往比技术失误更致命。",
       "source": "BBC Golf",
       "publishedAt": "2026-12-04",
       "url": "https://www.bbc.co.uk/sport/golf/articles/cw05302jy1pro?at_medium=RSS&at_campaign=rss",
       "tags": [
-        "球星动态",
-        "BBC Golf"
+        "球员锦标赛",
+        "赛事回顾",
+        "麦克罗伊"
       ]
     },
     {
-      "id": "rss-e74289462a2d",
+      "id": "rss-a48c35cc4884",
       "category": "PLAYERS",
-      "titleZh": "[球星动态] McIlroy 'much better' at Australian Open but six off leader Niemann",
-      "titleEn": "McIlroy 'much better' at Australian Open but six off leader Niemann",
-      "summaryZh": "Rory McIlroy is six shots off halfway leader Joaquin Niemann at the Capital.com Australian Open but was much happier after an improved two-under round of 69 on Friday.",
-      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "titleZh": "伍兹回归巴哈马：2026 英雄世界挑战赛首轮表现回顾",
+      "titleEn": "Highlights from Tiger Wood's first-round struggles at the Hero World Challenge",
+      "summaryZh": "老虎·伍兹重返巴哈马参加 2026 年英雄世界挑战赛，媒体对其首轮比赛的表现进行了详细复盘。尽管面临挑战，这位传奇球手在赛事首日的挥杆与策略选择均成为焦点。",
+      "keyTakeaway": "球友启示：无论职业还是业余，面对逆境时保持专注当下的一洞比纠结过往失误更能稳定心态。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-04",
+      "url": "https://www.espn.com/golf/story/_/id/50664053/tiger-woods-tracker-2026-hero-world-challenge",
+      "tags": [
+        "伍兹",
+        "英雄世界挑战赛",
+        "赛事回顾"
+      ]
+    },
+    {
+      "id": "rss-aee1e6f33cee",
+      "category": "PLAYERS",
+      "titleZh": "伍兹周五在巴哈马逐洞赛仅小幅度回升仍垫底",
+      "titleEn": "Tiger improves slightly but still in last place in the Bahamas",
+      "summaryZh": "老虎伍兹周五在英雄世界挑战赛交出一杆标准杆数超三杆的 75 杆成绩，较周四表现略有提升。尽管状态有所回暖，他目前仍在巴哈马赛事积分榜上排名最后。",
+      "keyTakeaway": "球友启示：哪怕只是比昨天少丢两杆也是进步，业余打球时别总盯着落后名次，关注自己每杆的稳定性才是关键。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-04",
+      "url": "https://www.espn.com/golf/story/_/id/50687277/tiger-improves-slightly-last-place-bahamas",
+      "tags": [
+        "伍兹",
+        "英雄世界挑战赛",
+        "逐洞赛"
+      ]
+    },
+    {
+      "id": "rss-03dae0f13215",
+      "category": "GEAR",
+      "titleZh": "德尚博南非首秀再交72杆，YouTube 训练能否助其缩小差距",
+      "titleEn": "DeChambeau cards another 72, sits 8 shots back in first post-LIV tourney",
+      "summaryZh": "在南非举行的 LIV 巡回赛首轮比赛中，布莱森·德尚博再次交出 72 杆的成绩，目前落后领先集团 8 个标准杆。德尚博表示，他在 YouTube 上的高尔夫内容创作帮助他保持了手感，但正式比赛的表现仍面临挑战。",
+      "keyTakeaway": "球友启示：业余球手在练习场或视频教学下状态良好时，切勿忽视下场实战中压力对挥杆节奏的潜在影响。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-04",
+      "url": "https://www.espn.com/golf/story/_/id/50684964/bryson-dechambeau-8-shots-lead-second-straight-72",
+      "tags": [
+        "LIV 巡赛",
+        "德尚博",
+        "球具评测"
+      ]
+    },
+    {
+      "id": "rss-15e7de47df1f",
+      "category": "PGA",
+      "titleZh": "伍兹归来首日表现起伏，英雄世界挑战赛次轮落后",
+      "titleEn": "Woods remains last on day two of PGA Tour return",
+      "summaryZh": "老虎·伍兹在英雄世界挑战赛的次轮比赛中展现出进步迹象，但周五打出三杆帕（+3）的 75 杆成绩仍使其暂列积分榜末位。尽管状态有所回升，这位传奇球手在 PGA 巡回赛回归的首个完整比赛日中尚未进入领先集团。",
+      "keyTakeaway": "业余球友不必因单轮波动而焦虑，关注长期趋势比纠结单次成绩更能提升心态与实战水平。",
       "source": "Sky Sports Golf",
       "publishedAt": "2026-12-04",
-      "url": "https://www.skysports.com/golf/news/12176/13619829/rory-mcilroy-six-off-australian-open-leader-joaquin-niemann-at-halfway-stage-after-improved-second-round",
+      "url": "https://www.skysports.com/golf/news/12176/13620008/pga-tour-tiger-woods-remains-last-on-day-two-of-hero-world-championship-as-scottie-scheffler-matt-fitzpatrick-chase-lead",
       "tags": [
-        "球星动态",
-        "Sky Sports Golf"
+        "伍兹",
+        "英雄世界挑战赛",
+        "PGA 巡回赛"
+      ]
+    },
+    {
+      "id": "rss-af46dd9acc12",
+      "category": "DP_WORLD",
+      "titleZh": "德尚博回归首战受挫，第九洞吞柏树水球落后七杆",
+      "titleEn": "DeChambeau endures frustrating round as Rose climbs Nedbank leaderboard",
+      "summaryZh": "布赖森·德尚博在南非内德班克挑战赛第二轮收官阶段遭遇波折，最终未能延续前轮势头。他在第九洞不慎落入水障碍，导致成绩滑落至标准杆，与榜首的差距扩大至七杆。尽管比赛尚未结束，但这位美国名将的回归首战显然未达预期目标。",
+      "keyTakeaway": "业余球友在高压赛事中切勿因单洞失误而自乱阵脚，保持节奏稳住心态往往比盲目加力更能挽回局面。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-04",
+      "url": "https://www.skysports.com/golf/news/12176/13619902/bryson-dechambeau-suffers-frustrating-second-round-finish-as-justin-rose-surges-up-nedbank-golf-challenge-leaderboard",
+      "tags": [
+        "DP World Tour",
+        "德尚博",
+        "内德班克挑战赛"
       ]
     },
     {
@@ -49,141 +131,67 @@
       ]
     },
     {
-      "id": "rss-aae53d38bc5a",
-      "category": "PLAYERS",
-      "titleZh": "[球星动态] Rickie Fowler has a chance to win this week's biggest prize",
-      "titleEn": "Rickie Fowler has a chance to win this week's biggest prize",
-      "summaryZh": "It's not all fun, games and Tiger Woods at the Hero World Challenge, where Rickie Fowler is playing with something extra at stake. The post Rickie Fowler has a chance to win this week’s biggest prize appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-04",
-      "url": "https://golf.com/news/rickie-fowler-hero-masters-tiger-prize/",
-      "tags": [
-        "球星动态",
-        "Golf.com"
-      ]
-    },
-    {
-      "id": "rss-d0ad5251bea9",
-      "category": "PLAYERS",
-      "titleZh": "[球星动态] Warren Buffett caddied for Tiger Woods — and became his mentor",
-      "titleEn": "Warren Buffett caddied for Tiger Woods — and became his mentor",
-      "summaryZh": "Tiger Woods and Warren Buffett had a shared interest in golf. But Woods said Thursday Buffett also served as a mentor. The post Warren Buffett caddied for Tiger Woods — and became his mentor appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-04",
-      "url": "https://golf.com/news/tiger-woods-warren-buffett-more-golf-buddies/",
-      "tags": [
-        "球星动态",
-        "Golf.com"
-      ]
-    },
-    {
-      "id": "rss-ade6e51b8200",
+      "id": "rss-b11e98617fea",
       "category": "PGA",
-      "titleZh": "伍兹回归PGA巡回赛：全程如临大敌，打出77杆强势归来",
-      "titleEn": "'I was racing' - Woods shoots 77 on Tour comeback",
-      "summaryZh": "老虎伍兹在时隔两年多后首次重返PGA巡回赛竞技舞台，他在赛后表示整个比赛过程都感觉像是在“全力冲刺”。这位传奇球手以77杆的成绩完赛，展现了其标志性的竞技状态与专注度。此次回归标志着伍兹正式结束长期休养，重新融入职业高尔夫的激烈角逐之中。",
-      "keyTakeaway": "业余球友在挑战高难度球场或关键比赛时，不妨将心态调整为‘全程冲刺’模式，这种紧迫感往往能激发出超越日常的击球水准。",
-      "source": "BBC Golf",
-      "publishedAt": "2026-12-03",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/ckx27y6231yxo?at_medium=RSS&at_campaign=rss",
+      "titleZh": "斯科特·谢费尔冲击巴哈马第三冠：2026 英雄世界挑战赛周六第三轮开球时间出炉",
+      "titleEn": "2026 Hero World Challenge Saturday tee times: Round 3 pairings",
+      "summaryZh": "在寻求巴哈马的第三个冠军头衔之际，斯科特·谢费尔继续领跑 2026 英雄世界挑战赛。Golf.com 公布了该赛事第三轮完整的周六配对与开球时间表，供全球球友关注这场顶级对决。",
+      "keyTakeaway": "当顶尖高手在主场寻求连胜时，业余球友更应专注自身节奏，享受每一杆而非过度纠结对手胜负。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-04",
+      "url": "https://golf.com/news/2026-hero-world-challenge-saturday-tee-times-round-3/",
       "tags": [
         "PGA",
-        "伍兹",
-        "赛事回顾"
-      ]
-    },
-    {
-      "id": "rss-2b50032d1e94",
-      "category": "PGA",
-      "titleZh": "伍兹复出战首日暂列末位，马特·菲茨帕特里克在巴哈马领跑",
-      "titleEn": "Woods bottom on PGA Tour return as Fitzpatrick grabs early lead",
-      "summaryZh": "在英雄世界挑战赛的首轮比赛中，老虎伍兹复出后暂时排在积分榜末尾。与此同时，马特·菲茨帕特里克在巴哈马的赛场上取得了领先优势。这场备受瞩目的回归赛刚刚拉开帷幕，后续局势仍有变数。",
-      "keyTakeaway": "球友启示：高手复出的首要任务是找回手感而非追求名次，心态放平才能享受比赛乐趣。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-03",
-      "url": "https://www.skysports.com/golf/news/12176/13619718/pga-tour-tiger-woods-last-after-opening-day-of-hero-world-challenge-comeback-as-matt-fitzpatrick-grabs-early-lead",
-      "tags": [
-        "伍兹",
         "英雄世界挑战赛",
-        "菲茨帕特里克"
+        "斯科特·谢费尔"
       ]
     },
     {
-      "id": "rss-d31189f3a196",
+      "id": "rss-3ddf05f5eb6e",
       "category": "PGA",
-      "titleZh": "[PGA 巡回赛] Tiger Woods 'Made A Lot Of Mistakes' In Comeback Round - But Tops Key Driving Stat In Hero World Challenge",
-      "titleEn": "Tiger Woods 'Made A Lot Of Mistakes' In Comeback Round - But Tops Key Driving Stat In Hero World Challenge",
-      "summaryZh": "Tiger Woods shot 77 in his big return to golf but it was not all bad as the 50-year-old showed the PGA Tour young guns he's still got it by leading the driving stats in the Bahamas",
-      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-03",
-      "url": "https://www.golfmonthly.com/news/tiger-woods-score-stats-hero-world-challenge-comeback-on-pga-tour",
+      "titleZh": "百元内入手！这五款高尔夫球鞋正火热促销",
+      "titleEn": "These 5 pairs of golf shoes are currently on sale for less than $100!",
+      "summaryZh": "Golf.com 精选了五双兼具时尚感与运动性能的高尔夫球鞋，目前正在进行限时特卖活动。所有款式售价均低于 100 美元，是球友更新装备的绝佳时机。读者需尽快确认尺码并下单抢购，以免错失优惠机会。",
+      "keyTakeaway": "百元价位也能找到兼顾颜值与抓地力的实战好鞋，业余球友不必盲目追求高价品牌，理性选款更能提升下场舒适度。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-04",
+      "url": "https://golf.com/gear/shoes/5-pairs-golf-shoes-on-sale-less-than-100/",
       "tags": [
-        "PGA 巡回赛",
-        "Golf Monthly"
+        "装备评测",
+        "球鞋促销",
+        "高性价比"
       ]
     },
     {
-      "id": "rss-77c0e1d85e73",
+      "id": "rss-76a53f447afb",
       "category": "PGA",
-      "titleZh": "[PGA 巡回赛] Ted Scott Withdraws From Hero World Challenge",
-      "titleEn": "Ted Scott Withdraws From Hero World Challenge",
-      "summaryZh": "Scottie Scheffler's long-time caddie Ted Scott was forced to withdraw from the Hero World Challenge through illness",
-      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "titleZh": "英雄世界挑战赛第三轮开球时间揭晓，沙克尔弗尔领跑",
+      "titleEn": "Hero World Challenge Tee Times: Round Three",
+      "summaryZh": "英雄世界挑战赛战至中场阶段，斯科蒂·谢费尔在奥尔巴尼球场继续领跑积分榜。Golf Monthly 公布了赛事第三轮所有选手的精确开球时间，供球迷与球友关注。",
+      "keyTakeaway": "业余球友学艺：在压力环境下保持专注比单纯追求低杆数更能稳定发挥",
       "source": "Golf Monthly",
-      "publishedAt": "2026-12-03",
-      "url": "https://www.golfmonthly.com/news/scottie-scheffler-caddie-ted-scott-withdraws-from-hero-world-challenge",
+      "publishedAt": "2026-12-04",
+      "url": "https://www.golfmonthly.com/news/hero-world-challenge-tee-times-round-three",
       "tags": [
-        "PGA 巡回赛",
-        "Golf Monthly"
+        "PGA",
+        "英雄世界挑战赛",
+        "斯科蒂·谢费尔"
       ]
     },
     {
-      "id": "rss-bf23a30ab425",
+      "id": "rss-97592b7b28ae",
       "category": "GEAR",
-      "titleZh": "[球具新品与评测] ‘Considerable disruption’ — Callaway CEO Chip Brewer disputes USGA’s proposed driver limits",
-      "titleEn": "‘Considerable disruption’ — Callaway CEO Chip Brewer disputes USGA’s proposed driver limits",
-      "summaryZh": "Callaway President and CEO Chip Brewer has pushed back against the USGA and R&A’s latest proposal to limit distance in professional golf, warning that tighter driver testing limits will create “considerable disruption and expense without producing a meaningful or lasting reduction in driving distance.” The statement comes in response to a notice to manufacturers issued […]",
-      "keyTakeaway": "速报提示：来自 GolfWRX 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-03",
-      "url": "https://golfwrx.com/790843/considerable-disruption-callaway-ceo-chip-brewer-disputes-usgas-proposed-driver-limits/",
+      "titleZh": "告别中距离推杆瓶颈：顶级教练保罗·福斯顿传授五招，助你化身果岭杀手",
+      "titleEn": "Are You A Mediocre Putter From Mid Range? Here's How To Become Deadly...",
+      "summaryZh": "高尔夫杂志 Golf Monthly 专访了排名前五十的教练保罗·福斯顿（Paul Foston），针对业余球友普遍面临的“中距离推杆难进洞”痛点提供专业指导。文章详细拆解了提升十英尺左右推杆命中率的五大核心技巧，旨在帮助球员稳定短距推击表现。",
+      "keyTakeaway": "球友启示：别总盯着长推练，把十英尺内的中距离推杆练成肌肉记忆，才是降低标准杆的关键。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-04",
+      "url": "https://www.golfmonthly.com/tips/are-you-a-mediocre-putter-from-mid-range-heres-how-to-become-deadly",
       "tags": [
-        "球具新品与评测",
-        "GolfWRX"
-      ]
-    },
-    {
-      "id": "rss-fb3ad8bc7520",
-      "category": "GEAR",
-      "titleZh": "GolfWRX 分类区新上架：Titleist GTS300 Mini Driver 13° 仅杆头版",
-      "titleEn": "From the GolfWRX Classifieds: New Titleist GTS300 Mini Driver 13° (head only)",
-      "summaryZh": "在 GolfWRX 社区中，球友们围绕从最佳一号木到标记球的各类话题展开热烈讨论。此次分类区特别推出了 Titleist GTS300 Mini Driver 13° 的独立杆头版本，为寻求轻量化或特定挥重配置的球友提供了新选择。该商品仅包含杆头部分，适合希望自行搭配杆身或进行定制改装的进阶玩家。",
-      "keyTakeaway": "球友启示：若你追求更轻的挥杆重量以提升击球速度，不妨考虑单独入手迷你型杆头并自配杆身。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-03",
-      "url": "https://golfwrx.com/790810/from-the-golfwrx-classifieds-new-titleist-gts300-mini-driver-13-head-only/",
-      "tags": [
-        "Titleist",
-        "GolfWRX",
-        "杆头"
-      ]
-    },
-    {
-      "id": "rss-407fd7a0f7cc",
-      "category": "GEAR",
-      "titleZh": "[球具新品与评测] Tiger Plays Golf Today (And He Has New Gear)",
-      "titleEn": "Tiger Plays Golf Today (And He Has New Gear)",
-      "summaryZh": "It's his first on-course tournament in two years. The post Tiger Plays Golf Today (And He Has New Gear) appeared first on MyGolfSpy .",
-      "keyTakeaway": "速报提示：来自 MyGolfSpy 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-03",
-      "url": "https://mygolfspy.com/news-opinion/tiger-plays-golf-today-and-he-has-new-gear/",
-      "tags": [
-        "球具新品与评测",
-        "MyGolfSpy"
+        "推杆技术",
+        "Golf Monthly",
+        "保罗·福斯顿"
       ]
     }
   ]
