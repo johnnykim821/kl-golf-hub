@@ -23,6 +23,7 @@ import { GAME_COURSES, type GameCourse, type GameHole } from '../data/gameCourse
 import {
   GolfSceneCanvas,
   GolferAvatarPortrait,
+  GolferFullCartoon,
   type ActiveFlightAnim,
   type FlightOutcome,
 } from './GolfSceneCanvas';
@@ -920,6 +921,43 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
               </button>
             </div>
           </div>
+
+          {/* 7 Friends Full-Body Cartoon Character Lineup Gallery */}
+          <div className="mt-6 border-t border-white/15 pt-5">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-bold text-[#E5C16C]">
+                🎨 周六破九小分队 · 7 位球友专属卡通形象（点击人物一键选角）
+              </span>
+              <span className="text-[#B8D2C3]">
+                开球后同组另外 3 位球友会在球场边实时围观你挥杆！
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+              {GAME_PLAYERS.map((p) => {
+                const active = p.id === selectedPlayerId;
+                return (
+                  <button
+                    key={`hero-char-${p.id}`}
+                    type="button"
+                    onClick={() => handleSelectHuman(p.id)}
+                    className={`cursor-pointer group rounded-2xl p-1.5 transition ${
+                      active
+                        ? 'bg-[#C59B42] ring-2 ring-[#FDE68A] shadow-lg -translate-y-0.5'
+                        : 'bg-white/10 hover:bg-white/20'
+                    }`}
+                  >
+                    <GolferFullCartoon
+                      playerId={p.id}
+                      code={p.code}
+                      rank={p.rank}
+                      pb={p.pb}
+                      active={active}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* Step 1: Course Selection */}
@@ -1376,11 +1414,12 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
               </div>
             </div>
 
-            {/* 2.5D Scenic KL Course Canvas with Animated Cartoon Golfer & ProTracer */}
+            {/* 2.5D Scenic KL Course Canvas with Animated Cartoon Golfer, 3 Watching Teammates & ProTracer */}
             <GolfSceneCanvas
               course={course}
               hole={currentHole}
               player={humanPlayer}
+              spectators={flight.filter((p) => p.id !== humanPlayer.id)}
               ball={ball}
               trail={trail}
               lie={lie}

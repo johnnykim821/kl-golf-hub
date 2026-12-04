@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { CoursesData, GolfCourseWithDistance } from '../types';
 import { sortCoursesFromOrigin } from '../utils/geo';
+import { Course18HolePlansPanel } from './HoleBlueprintSvg';
 
 interface CoursesSectionProps {
   data: CoursesData;
@@ -417,6 +418,15 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
           </div>
         )}
       </div>
+
+      {/* Selected Course Full 18-Hole Floor Plan Explorer */}
+      {selectedCourse && (
+        <Course18HolePlansPanel
+          courseId={selectedCourse.id}
+          courseNameZh={selectedCourse.nameZh}
+          courseNameEn={selectedCourse.nameEn}
+        />
+      )}
 
       {/* Full Ranked List from Nearest to Farthest */}
       <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">

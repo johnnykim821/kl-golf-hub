@@ -174,10 +174,156 @@ export function GolferAvatarPortrait({
   );
 }
 
+/**
+ * Full-body expressive cartoon golfer character illustration for the 7 friends gallery!
+ */
+export function GolferFullCartoon({
+  playerId,
+  code,
+  rank,
+  pb,
+  active = false,
+}: {
+  playerId: string;
+  code: string;
+  rank: number;
+  pb: number;
+  active?: boolean;
+}) {
+  const s = GOLFER_STYLES[playerId] ?? GOLFER_STYLES.jmh;
+  const poseVariant = rank % 3; // 0: club over shoulder, 1: leaning on club, 2: waving / holding wedge
+
+  return (
+    <svg
+      viewBox="0 0 120 154"
+      className="h-auto w-full select-none"
+      aria-label={`${code} 卡通高尔夫形象`}
+    >
+      <defs>
+        <linearGradient id={`sky-${playerId}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={active ? '#FEF3C7' : '#DBEAFE'} />
+          <stop offset="65%" stopColor="#E6F7EB" />
+          <stop offset="100%" stopColor="#BCE8C7" />
+        </linearGradient>
+      </defs>
+
+      {/* Card backdrop sky + sunlit turf */}
+      <rect x="2" y="2" width="116" height="150" rx="16" fill={`url(#sky-${playerId})`} />
+      {/* Mini sun & cloud */}
+      <circle cx="96" cy="24" r="10" fill="#FDE68A" opacity="0.7" />
+      <path d="M16 28 Q22 20 30 24 Q37 19 42 28 Z" fill="#FFFFFF" opacity="0.75" />
+
+      {/* Lush tee mound at bottom */}
+      <ellipse cx="60" cy="136" rx="52" ry="18" fill="#4DB567" />
+      <ellipse cx="60" cy="134" rx="28" ry="6" fill="#0E3B2B" opacity="0.22" />
+
+      {/* Golf Club behind/beside body based on pose */}
+      {poseVariant === 1 ? (
+        <>
+          <line x1="88" y1="82" x2="96" y2="132" stroke="#94A3B8" strokeWidth="3.2" strokeLinecap="round" />
+          <ellipse cx="99" cy="133" rx="6.5" ry="3.5" fill="#1E293B" />
+        </>
+      ) : (
+        <>
+          <line x1="30" y1="76" x2="95" y2="28" stroke="#CBD5E1" strokeWidth="3.2" strokeLinecap="round" />
+          <ellipse cx="97" cy="27" rx="7.5" ry="4.5" fill="#0F172A" transform="rotate(-32 97 27)" />
+        </>
+      )}
+
+      {/* Shoes */}
+      <ellipse cx="48" cy="132" rx="10" ry="5" fill={s.shoe} stroke="#1E293B" strokeWidth="1.5" />
+      <ellipse cx="72" cy="132" rx="10" ry="5" fill={s.shoe} stroke="#1E293B" strokeWidth="1.5" />
+
+      {/* Legs / Trousers */}
+      <path d="M51 98 L47 129" stroke={s.pants} strokeWidth="11" strokeLinecap="round" />
+      <path d="M69 98 L73 129" stroke={s.pants} strokeWidth="11" strokeLinecap="round" />
+      {/* Belt */}
+      <rect x="44" y="94" width="32" height="5" rx="2" fill="#1E293B" />
+      <rect x="57" y="94" width="6" height="5" rx="1" fill="#E5C16C" />
+
+      {/* Torso / Polo Shirt */}
+      <rect x="42" y="62" width="36" height="35" rx="11" fill={s.polo} />
+      <rect x="42" y="76" width="36" height="5.5" fill={s.poloTrim} />
+      <path d="M53 62 L60 72 L67 62 Z" fill={s.poloTrim} />
+
+      {/* Arms */}
+      {poseVariant === 1 ? (
+        <>
+          <path d="M44 68 Q32 80 39 92" fill="none" stroke={s.skin} strokeWidth="6.5" strokeLinecap="round" />
+          <path d="M76 68 Q88 74 88 83" fill="none" stroke={s.skin} strokeWidth="6.5" strokeLinecap="round" />
+          <circle cx="88" cy="83" r="4.5" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1" />
+        </>
+      ) : poseVariant === 2 ? (
+        <>
+          <path d="M44 68 Q30 74 34 62" fill="none" stroke={s.skin} strokeWidth="6.5" strokeLinecap="round" />
+          <path d="M76 68 Q92 60 95 48" fill="none" stroke={s.skin} strokeWidth="6.5" strokeLinecap="round" />
+          <circle cx="95" cy="48" r="4.5" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1" />
+        </>
+      ) : (
+        <>
+          <path d="M44 68 Q30 78 36 86" fill="none" stroke={s.skin} strokeWidth="6.5" strokeLinecap="round" />
+          <path d="M76 68 Q88 60 80 50" fill="none" stroke={s.skin} strokeWidth="6.5" strokeLinecap="round" />
+          <circle cx="80" cy="50" r="4.5" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1" />
+        </>
+      )}
+
+      {/* Neck & Head */}
+      <rect x="55" y="53" width="10" height="10" rx="4" fill={s.skin} />
+      <circle cx="60" cy="41" r="17" fill={s.skin} />
+      {/* Hair */}
+      <path d="M43 40 C43 26, 77 26, 77 40 C73 32, 47 32, 43 40 Z" fill={s.hair} />
+
+      {/* Signature Hat / Visor / Bucket Hat */}
+      {s.hatStyle === 'bucket' ? (
+        <>
+          <path d="M43 32 C45 20, 75 20, 77 32 Z" fill={s.hat} />
+          <ellipse cx="60" cy="32" rx="23" ry="4.8" fill={s.hat} stroke="#C59B42" strokeWidth="1.2" />
+        </>
+      ) : s.hatStyle === 'visor' ? (
+        <>
+          <rect x="43" y="27" width="34" height="6.5" rx="2.5" fill={s.hat} />
+          <path d="M44 31 Q62 36 81 30.5 L77 34 Q61 38 44 33.5 Z" fill={s.poloTrim} />
+        </>
+      ) : (
+        <>
+          <path d="M43 32 C43 19, 77 19, 77 32 Z" fill={s.hat} />
+          <path d="M43 31 Q62 36 82 31 L79 34 Q61 38 43 33.5 Z" fill={s.hat} />
+          <circle cx="60" cy="26.5" r="2.6" fill={s.poloTrim} />
+        </>
+      )}
+
+      {/* Expressive Cartoon Face */}
+      <circle cx="54" cy="41.5" r="2" fill="#18241E" />
+      <circle cx="66" cy="41.5" r="2" fill="#18241E" />
+      <circle cx="54.7" cy="40.8" r="0.7" fill="#FFFFFF" />
+      <circle cx="66.7" cy="40.8" r="0.7" fill="#FFFFFF" />
+      <path d="M54.5 48 Q60 52.5 65.5 48" fill="none" stroke="#8A4B2A" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="49" cy="45" r="2.6" fill="#F472B6" opacity="0.32" />
+      <circle cx="71" cy="45" r="2.6" fill="#F472B6" opacity="0.32" />
+
+      {/* Golf Ball at feet */}
+      <circle cx="33" cy="133" r="4" fill="#FFFFFF" stroke="#0E3B2B" strokeWidth="1" />
+
+      {/* Rank Pill Top-Left */}
+      <rect x="8" y="8" width="26" height="17" rx="8.5" fill="#0E3B2B" />
+      <text x="21" y="19.5" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#E5C16C">
+        #{rank}
+      </text>
+
+      {/* Name & PB Tag Bottom */}
+      <rect x="14" y="135" width="92" height="16" rx="8" fill={active ? '#0E3B2B' : 'rgba(14,59,43,0.88)'} />
+      <text x="60" y="146" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#E5C16C">
+        {code} · PB {pb}
+      </text>
+    </svg>
+  );
+}
+
 interface GolfSceneCanvasProps {
   course: GameCourse;
   hole: GameHole;
   player: GamePlayer;
+  spectators: GamePlayer[];
   ball: SceneBallPos;
   trail: SceneBallPos[];
   lie: SceneLie;
@@ -767,6 +913,246 @@ function drawCartoonGolfer(
   ctx.restore(); // end golfer
 }
 
+/**
+ * Draws one of the 3 watching teammates in the gallery!
+ * They watch your swing attentively, lean on clubs, turn to follow the shot,
+ * jump & clap on great shots, and pop funny reaction bubbles!
+ */
+function drawSpectatorGolfer(
+  ctx: CanvasRenderingContext2D,
+  teammate: GamePlayer,
+  x: number,
+  y: number,
+  scale: number,
+  facingRight: boolean,
+  slotIdx: number,
+  swingStage: SceneSwingStage,
+  flightProgress: number | null,
+  outcome: FlightOutcome | null,
+  isSweet: boolean,
+  t: number,
+) {
+  const s = GOLFER_STYLES[teammate.id] ?? GOLFER_STYLES.adx;
+  ctx.save();
+  ctx.translate(x, y);
+
+  const isReacting = swingStage === 'FLIGHT' && flightProgress !== null && flightProgress > 0.62;
+  const isCheering = isReacting && (outcome === 'HOLED' || outcome === 'GREEN' || isSweet);
+  const isShocked = isReacting && (outcome === 'WATER' || outcome === 'BUNKER');
+
+  const bounce = isCheering
+    ? -Math.abs(Math.sin(t * 11 + slotIdx)) * 9
+    : Math.sin(t * 2.1 + slotIdx * 1.7) * 0.9;
+
+  // Ground shadow
+  ctx.fillStyle = 'rgba(8, 28, 18, 0.3)';
+  ctx.beginPath();
+  ctx.ellipse(0, 4, 21 * scale, 6.5 * scale, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.save();
+  ctx.translate(0, bounce);
+  ctx.scale(facingRight ? scale : -scale, scale);
+
+  // Shoes
+  ctx.fillStyle = s.shoe;
+  ctx.beginPath();
+  ctx.ellipse(-8, 0, 7.5, 3.8, 0, 0, Math.PI * 2);
+  ctx.ellipse(8, 0, 7.5, 3.8, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Legs
+  ctx.strokeStyle = s.pants;
+  ctx.lineWidth = 8.2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-7, -2);
+  ctx.lineTo(-5, -31);
+  ctx.moveTo(7, -2);
+  ctx.lineTo(5, -31);
+  ctx.stroke();
+
+  // Polo Torso
+  ctx.fillStyle = s.polo;
+  ctx.beginPath();
+  ctx.roundRect(-12.5, -62, 25, 33, 9);
+  ctx.fill();
+  ctx.fillStyle = s.poloTrim;
+  ctx.fillRect(-12, -49, 24, 4);
+
+  // Arms & casual spectator prop (golf club leaning or clapping hands!)
+  ctx.strokeStyle = s.skin;
+  ctx.lineWidth = 4.8;
+  ctx.lineCap = 'round';
+  if (isCheering) {
+    // Both arms raised cheering / clapping!
+    const clap = Math.sin(t * 16 + slotIdx) * 4;
+    ctx.beginPath();
+    ctx.moveTo(-10, -54);
+    ctx.lineTo(-17, -74 + clap);
+    ctx.moveTo(10, -54);
+    ctx.lineTo(17, -74 - clap);
+    ctx.stroke();
+  } else if (isShocked) {
+    // Hands up to head in disbelief!
+    ctx.beginPath();
+    ctx.moveTo(-10, -54);
+    ctx.lineTo(-14, -71);
+    ctx.moveTo(10, -54);
+    ctx.lineTo(14, -71);
+    ctx.stroke();
+  } else if (slotIdx === 0) {
+    // Leaning casually on golf club while watching you
+    ctx.beginPath();
+    ctx.moveTo(-10, -54);
+    ctx.lineTo(-15, -38);
+    ctx.moveTo(10, -54);
+    ctx.lineTo(19, -40);
+    ctx.stroke();
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(19, -42);
+    ctx.lineTo(24, 1);
+    ctx.stroke();
+    ctx.fillStyle = '#0F172A';
+    ctx.beginPath();
+    ctx.ellipse(26, 1, 5, 2.8, 0, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (slotIdx === 1) {
+    // Shading eyes to watch your drive!
+    ctx.beginPath();
+    ctx.moveTo(-10, -54);
+    ctx.lineTo(-14, -38);
+    ctx.moveTo(10, -54);
+    ctx.lineTo(12, -73);
+    ctx.stroke();
+  } else {
+    // Folded / relaxed arms watching attentively
+    ctx.beginPath();
+    ctx.moveTo(-10, -54);
+    ctx.lineTo(-4, -42);
+    ctx.moveTo(10, -54);
+    ctx.lineTo(4, -42);
+    ctx.stroke();
+  }
+
+  // Head
+  ctx.save();
+  ctx.translate(0, -73);
+  ctx.fillStyle = s.skin;
+  ctx.beginPath();
+  ctx.arc(0, 0, 11.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Hair
+  ctx.fillStyle = s.hair;
+  ctx.beginPath();
+  ctx.arc(-1, -2, 11.2, Math.PI * 0.85, Math.PI * 2.05);
+  ctx.fill();
+
+  // Hat / Visor / Bucket
+  if (s.hatStyle === 'bucket') {
+    ctx.fillStyle = s.hat;
+    ctx.beginPath();
+    ctx.arc(0, -4.5, 11, Math.PI, 0);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(0, -4.5, 15.5, 3.6, 0, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (s.hatStyle === 'visor') {
+    ctx.fillStyle = s.hat;
+    ctx.fillRect(-11, -8, 22, 4.5);
+    ctx.fillStyle = s.poloTrim;
+    ctx.beginPath();
+    ctx.ellipse(8, -5.5, 9.5, 2.8, 0.1, 0, Math.PI * 2);
+    ctx.fill();
+  } else {
+    ctx.fillStyle = s.hat;
+    ctx.beginPath();
+    ctx.arc(0, -4.5, 11.4, Math.PI, 0);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(8, -5, 9.5, 2.8, 0.1, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Eyes watching the active hitter / flying ball
+  ctx.fillStyle = '#18241E';
+  const lookUp = swingStage === 'FLIGHT' ? -1.8 : 0;
+  ctx.beginPath();
+  ctx.arc(3.2, -0.5 + lookUp, 1.35, 0, Math.PI * 2);
+  ctx.arc(8.2, -0.5 + lookUp, 1.35, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Expression
+  ctx.strokeStyle = '#7C3E24';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  if (isCheering) {
+    ctx.arc(5.5, 3.5, 2.8, 0, Math.PI);
+  } else if (isShocked) {
+    ctx.arc(5.5, 4.5, 2.2, 0, Math.PI * 2);
+  } else {
+    ctx.moveTo(3.5, 4);
+    ctx.quadraticCurveTo(5.8, 6, 8, 4);
+  }
+  ctx.stroke();
+  ctx.restore(); // end head
+
+  ctx.restore(); // end scaled body
+
+  // Crisp Name Tag Pill below feet (never flipped!)
+  ctx.fillStyle = 'rgba(14, 59, 43, 0.86)';
+  ctx.strokeStyle = 'rgba(229, 193, 108, 0.7)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.roundRect(-22, 7, 44, 16, 8);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#E5C16C';
+  ctx.font = 'bold 9.5px system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(teammate.code, 0, 15.5);
+
+  // Animated Speech Bubble Reaction!
+  let bubble: string | null = null;
+  if (isCheering) {
+    const cheerLines = ['👏 好球!', '🔥 太稳了!', '🐮 666!'];
+    bubble = cheerLines[slotIdx % cheerLines.length];
+  } else if (isShocked) {
+    const teaseLines =
+      outcome === 'WATER'
+        ? ['💦 下水啦!', '🧋 冰茶稳了!', '😱 哎呀!']
+        : ['🏖️ 沙坑见!', '😅 救帕加油!', '👀 切出来!'];
+    bubble = teaseLines[slotIdx % teaseLines.length];
+  } else if (swingStage === 'POWER' && slotIdx === 1) {
+    bubble = '👀 看你表演';
+  } else if (swingStage === 'ACCURACY' && slotIdx === 0) {
+    bubble = '🤫 稳住甜点';
+  }
+
+  if (bubble) {
+    const by = -98 * scale + bounce;
+    ctx.font = 'bold 10px system-ui, -apple-system, sans-serif';
+    const tw = Math.max(46, ctx.measureText(bubble).width + 14);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+    ctx.strokeStyle = '#0E3B2B';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(-tw / 2, by - 12, tw, 20, 10);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#0E3B2B';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(bubble, 0, by - 1.5);
+  }
+
+  ctx.restore();
+}
+
 function drawMinimap(
   ctx: CanvasRenderingContext2D,
   hole: GameHole,
@@ -878,6 +1264,7 @@ export function GolfSceneCanvas({
   course,
   hole,
   player,
+  spectators,
   ball,
   trail,
   lie,
@@ -1070,6 +1457,30 @@ export function GolfSceneCanvas({
           ctx.arc(curGreenPt.x, curGreenPt.y - 2, br, 0, Math.PI * 2);
           ctx.fill();
         }
+
+        // Other 3 teammates watching respectfully from the green fringe!
+        const greenSpectatorSpots = [
+          { x: 118, y: 316, s: 0.78, right: true },
+          { x: 186, y: 298, s: 0.72, right: true },
+          { x: 716, y: 312, s: 0.76, right: false },
+        ];
+        spectators.slice(0, 3).forEach((mate, idx) => {
+          const sp = greenSpectatorSpots[idx];
+          drawSpectatorGolfer(
+            ctx,
+            mate,
+            sp.x,
+            sp.y,
+            sp.s,
+            sp.right,
+            idx,
+            swingStage,
+            flightProgress,
+            flightAnim?.outcome ?? null,
+            Boolean(flightAnim?.isSweet),
+            t,
+          );
+        });
 
         // Cartoon golfer putting in foreground!
         drawCartoonGolfer(
@@ -1434,6 +1845,30 @@ export function GolfSceneCanvas({
           ctx.stroke();
         }
 
+        // Other 3 teammates standing around the tee/fairway watching you swing!
+        const fairwaySpectatorSpots = [
+          { x: 112, y: 378, s: 0.88, right: true },
+          { x: 188, y: 344, s: 0.78, right: true },
+          { x: 706, y: 368, s: 0.86, right: false },
+        ];
+        spectators.slice(0, 3).forEach((mate, idx) => {
+          const sp = fairwaySpectatorSpots[idx];
+          drawSpectatorGolfer(
+            ctx,
+            mate,
+            sp.x,
+            sp.y,
+            sp.s,
+            sp.right,
+            idx,
+            swingStage,
+            flightProgress,
+            flightAnim?.outcome ?? null,
+            Boolean(flightAnim?.isSweet),
+            t,
+          );
+        });
+
         // Draw our Cartoon Golfer in the foreground!
         drawCartoonGolfer(
           ctx,
@@ -1529,6 +1964,7 @@ export function GolfSceneCanvas({
     course,
     hole,
     player,
+    spectators,
     ball,
     trail,
     lie,

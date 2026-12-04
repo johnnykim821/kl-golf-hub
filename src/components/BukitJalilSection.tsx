@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Flag, Target, Flame, Edit3, Check, Compass } from 'lucide-react';
+import { Flag, Target, Flame, Edit3, Check, Compass, Maximize2, X } from 'lucide-react';
 import type { BukitJalilData } from '../types';
+import { BUKIT_JALIL_PLANS } from '../data/allCourseHoles';
+import { HoleBlueprintSvg } from './HoleBlueprintSvg';
 
 interface BukitJalilSectionProps {
   data: BukitJalilData;
@@ -17,6 +19,7 @@ export function BukitJalilSection({ data }: BukitJalilSectionProps) {
   const [customNotes, setCustomNotes] = useState<Record<number, string>>({});
   const [editingHole, setEditingHole] = useState<number | null>(null);
   const [draftNote, setDraftNote] = useState('');
+  const [spotlightHoleNum, setSpotlightHoleNum] = useState<number | null>(null);
 
   useEffect(() => {
     try {
@@ -195,12 +198,87 @@ export function BukitJalilSection({ data }: BukitJalilSectionProps) {
           </div>
         </div>
 
+        {/* Optional Expanded Single-Hole Caddie Blueprint Spotlight */}
+        {spotlightHoleNum !== null && (() => {
+          const spotPlan = BUKIT_JALIL_PLANS.find((p) => p.hole === spotlightHoleNum);
+          const spotInfo = data.holes.find((x) => x.hole === spotlightHoleNum);
+          if (!spotPlan || !spotInfo) return null;
+          return (
+            <div className="mt-4 rounded-2xl border-2 border-[#C59B42] bg-[#FAF8F2] p-4 shadow-md">
+              <div className="mb-3 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-xs font-extrabold text-[#E5C16C]">
+                    第 {spotInfo.hole} 洞 · 放大平面图
+                  </span>
+                  <span className="text-sm font-bold text-[#0E3B2B]">
+                    Par {spotInfo.par} · {spotInfo[tee]} yd · SI {spotInfo.si}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setSpotlightHoleNum((n) => (!n || n <= 1 ? 18 : n - 1))}
+                    className="cursor-pointer rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1 text-xs font-bold text-[#0E3B2B] hover:bg-[#E8F0EC]"
+                  >
+                    ← 上一洞
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSpotlightHoleNum((n) => (!n || n >= 18 ? 1 : n + 1))}
+                    className="cursor-pointer rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C]"
+                  >
+                    下一洞 →
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSpotlightHoleNum(null)}
+                    className="cursor-pointer rounded-lg p-1 text-[#5B6E64] hover:bg-white hover:text-[#0E3B2B]"
+                    aria-label="关闭放大图"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+              <div className="grid gap-4 lg:grid-cols-12">
+                <div className="lg:col-span-7">
+                  <HoleBlueprintSvg hole={spotPlan} yards={spotInfo[tee]} />
+                </div>
+                <div className="flex flex-col justify-center space-y-2.5 text-xs lg:col-span-5">
+                  <div className="grid grid-cols-3 gap-2 text-center">
+                    <div className="rounded-lg border border-blue-200 bg-blue-50/70 py-1.5">
+                      <div className="text-[10px] text-blue-700">蓝梯</div>
+                      <div className="font-mono-num font-bold text-blue-950">{spotInfo.blueYards} yd</div>
+                    </div>
+                    <div className="rounded-lg border border-[#14533C]/20 bg-white py-1.5">
+                      <div className="text-[10px] text-[#54685D]">白梯</div>
+                      <div className="font-mono-num font-bold text-[#0E3B2B]">{spotInfo.whiteYards} yd</div>
+                    </div>
+                    <div className="rounded-lg border border-rose-200 bg-rose-50/70 py-1.5">
+                      <div className="text-[10px] text-rose-700">红梯</div>
+                      <div className="font-mono-num font-bold text-rose-950">{spotInfo.redYards} yd</div>
+                    </div>
+                  </div>
+                  <p className="rounded-lg bg-white p-2.5 text-[#695220] border border-[#14533C]/10">
+                    <span className="font-bold">障碍提醒：</span>
+                    {spotInfo.hazard}
+                  </p>
+                  <p className="rounded-lg bg-white p-2.5 leading-relaxed text-[#2F4338] border border-[#14533C]/10">
+                    <span className="font-bold text-[#0E3B2B]">破 90 攻略：</span>
+                    {spotInfo.strategy}
+                  </p>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
+
         <div className="mt-5 grid gap-3.5 md:grid-cols-2 xl:grid-cols-3">
           {holes.map((h) => {
             const isHard = h.si <= 4;
             const isScoring = h.si >= 14;
             const noteText = customNotes[h.hole] ?? h.squadNote;
             const isEditing = editingHole === h.hole;
+            const holePlan = BUKIT_JALIL_PLANS.find((p) => p.hole === h.hole) ?? BUKIT_JALIL_PLANS[0];
 
             return (
               <div
@@ -224,17 +302,37 @@ export function BukitJalilSection({ data }: BukitJalilSectionProps) {
                       </div>
                     </div>
 
-                    {isHard && (
-                      <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-800">
-                        高难防爆
-                      </span>
-                    )}
-                    {isScoring && (
-                      <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-                        抢分良机
-                      </span>
-                    )}
+                    <div className="flex items-center gap-1.5">
+                      {isHard && (
+                        <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-800">
+                          高难防爆
+                        </span>
+                      )}
+                      {isScoring && (
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                          抢分良机
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setSpotlightHoleNum(h.hole)}
+                        title="放大查看该洞平面图"
+                        className="cursor-pointer rounded-md border border-[#14533C]/15 bg-white p-1 text-[#4B6156] hover:border-[#C59B42] hover:text-[#0E3B2B]"
+                      >
+                        <Maximize2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </div>
+
+                  {/* Embedded 2D Hole Floor Plan */}
+                  <button
+                    type="button"
+                    onClick={() => setSpotlightHoleNum(h.hole)}
+                    className="cursor-pointer mt-3 block w-full overflow-hidden rounded-xl transition hover:opacity-95"
+                    title={`点击放大第 ${h.hole} 洞平面图`}
+                  >
+                    <HoleBlueprintSvg hole={holePlan} yards={h[tee]} compact />
+                  </button>
 
                   <p className="mt-2.5 text-xs text-[#695220]">
                     <span className="font-bold">障碍：</span>
