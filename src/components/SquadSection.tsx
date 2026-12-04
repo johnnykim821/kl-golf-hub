@@ -78,12 +78,12 @@ export function SquadSection({
   const [note, setNote] = useState('');
   const [savingRound, setSavingRound] = useState(false);
 
-  // PB / Target / Motto edit states
+  // PB / Target / Motto edit states (supports multi-member batch editing for JMH admin)
   const [showPbEditor, setShowPbEditor] = useState(false);
   const [pbTargetMemberId, setPbTargetMemberId] = useState<CoreMemberId>('jmh');
-  const [pbInput, setPbInput] = useState('');
-  const [targetInput, setTargetInput] = useState('');
-  const [mottoInput, setMottoInput] = useState('');
+  const [pbDraftsByMember, setPbDraftsByMember] = useState<
+    Partial<Record<CoreMemberId, { pb: string; target: string; motto: string }>>
+  >({});
   const [savingPb, setSavingPb] = useState(false);
 
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -202,13 +202,31 @@ export function SquadSection({
     myMemberId && !isAllView && (isAdmin || myMemberId === selectedMember.id),
   );
 
-  const loadPbFieldsFor = (targetId: CoreMemberId) => {
+  const getBaselinePbDraft = (targetId: CoreMemberId) => {
     const profile = memberById.get(targetId);
-    if (!profile) return;
+    return {
+      pb: String(profile?.pb ?? 90),
+      target: String(profile?.target ?? 89),
+      motto: profile?.motto ?? '',
+    };
+  };
+
+  const activePbTargetId: CoreMemberId = isAdmin ? pbTargetMemberId : (myMemberId || 'jmh');
+  const currentPbDraft = pbDraftsByMember[activePbTargetId] ?? getBaselinePbDraft(activePbTargetId);
+  const dirtyPbIds = Object.keys(pbDraftsByMember) as CoreMemberId[];
+
+  const updateCurrentPbDraft = (patch: Partial<{ pb: string; target: string; motto: string }>) => {
+    setPbDraftsByMember((prev) => ({
+      ...prev,
+      [activePbTargetId]: {
+        ...(prev[activePbTargetId] ?? getBaselinePbDraft(activePbTargetId)),
+        ...patch,
+      },
+    }));
+  };
+
+  const loadPbFieldsFor = (targetId: CoreMemberId) => {
     setPbTargetMemberId(targetId);
-    setPbInput(String(profile.pb));
-    setTargetInput(String(profile.target));
-    setMottoInput(profile.motto);
   };
 
   const openPbEditor = (explicitTarget?: CoreMemberId) => {
@@ -216,27 +234,38 @@ export function SquadSection({
     const defaultTarget: CoreMemberId = isAdmin
       ? explicitTarget || (!isAllView ? (selectedMember.id as CoreMemberId) : 'jmh')
       : myMemberId;
-    loadPbFieldsFor(defaultTarget);
+    setPbDraftsByMember({});
+    setPbTargetMemberId(defaultTarget);
     setShowPbEditor(true);
   };
 
   const handleSavePb = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!myMemberId) return;
-    const targetId: CoreMemberId = isAdmin ? pbTargetMemberId : myMemberId;
-    const targetProfile = memberById.get(targetId);
-    if (!targetProfile) return;
+    const idsToSave: CoreMemberId[] =
+      isAdmin && dirtyPbIds.length > 0 ? dirtyPbIds : [activePbTargetId];
+
     setSavingPb(true);
     try {
-      await saveMemberProfile(
-        targetId,
-        Number(pbInput) || targetProfile.pb,
-        Number(targetInput) || targetProfile.target,
-        mottoInput,
-      );
+      for (const id of idsToSave) {
+        const targetProfile = memberById.get(id);
+        if (!targetProfile) continue;
+        const draft = pbDraftsByMember[id] ?? getBaselinePbDraft(id);
+        await saveMemberProfile(
+          id,
+          Number(draft.pb) || targetProfile.pb,
+          Number(draft.target) || targetProfile.target,
+          draft.motto,
+        );
+      }
       await onRefreshState();
+      setPbDraftsByMember({});
       setShowPbEditor(false);
-      flash(`已保存 ${targetId.toUpperCase()} 的个人最佳 PB 与目标！`);
+      flash(
+        idsToSave.length > 1
+          ? `✅ 已一次性保存全部 ${idsToSave.length} 位球友的 PB 与目标！`
+          : `✅ 已保存 ${idsToSave[0].toUpperCase()} 的个人最佳 PB 与目标！`,
+      );
     } catch (err) {
       flash(err instanceof Error ? err.message : '保存失败');
     } finally {
@@ -588,18 +617,28 @@ export function SquadSection({
                 <span className="text-[11px] font-bold text-[#3C5045]">选择要编辑的球友：</span>
                 {mergedMembers.map((m) => {
                   const active = pbTargetMemberId === m.id;
+                  const draftForM = pbDraftsByMember[m.id as CoreMemberId];
+                  const shownPb = draftForM?.pb || m.pb;
                   return (
                     <button
                       key={m.id}
                       type="button"
                       onClick={() => loadPbFieldsFor(m.id as CoreMemberId)}
-                      className={`cursor-pointer font-mono-num rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                      className={`cursor-pointer inline-flex items-center gap-1 font-mono-num rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                         active
                           ? 'bg-[#0E3B2B] text-[#E5C16C]'
                           : 'border border-[#14533C]/20 bg-white text-[#354B40] hover:border-[#C59B42]'
                       }`}
                     >
-                      {m.id.toUpperCase()} ({m.pb})
+                      <span>
+                        {m.id.toUpperCase()} ({shownPb})
+                      </span>
+                      {Boolean(draftForM) && (
+                        <span
+                          title="有未保存的修改"
+                          className="h-1.5 w-1.5 rounded-full bg-amber-400"
+                        />
+                      )}
                     </button>
                   );
                 })}
@@ -614,8 +653,8 @@ export function SquadSection({
                   min={55}
                   max={180}
                   required
-                  value={pbInput}
-                  onChange={(e) => setPbInput(e.target.value)}
+                  value={currentPbDraft.pb}
+                  onChange={(e) => updateCurrentPbDraft({ pb: e.target.value })}
                   className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-sm font-bold text-[#0E3B2B]"
                 />
               </div>
@@ -626,8 +665,8 @@ export function SquadSection({
                   min={55}
                   max={180}
                   required
-                  value={targetInput}
-                  onChange={(e) => setTargetInput(e.target.value)}
+                  value={currentPbDraft.target}
+                  onChange={(e) => updateCurrentPbDraft({ target: e.target.value })}
                   className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-sm font-bold text-[#0E3B2B]"
                 />
               </div>
@@ -636,8 +675,8 @@ export function SquadSection({
                 <input
                   type="text"
                   maxLength={80}
-                  value={mottoInput}
-                  onChange={(e) => setMottoInput(e.target.value)}
+                  value={currentPbDraft.motto}
+                  onChange={(e) => updateCurrentPbDraft({ motto: e.target.value })}
                   className="mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-xs text-[#18241E]"
                 />
               </div>
@@ -645,7 +684,10 @@ export function SquadSection({
             <div className="mt-3 flex justify-end gap-2">
               <button
                 type="button"
-                onClick={() => setShowPbEditor(false)}
+                onClick={() => {
+                  setPbDraftsByMember({});
+                  setShowPbEditor(false);
+                }}
                 className="cursor-pointer rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-xs font-semibold text-[#4B6156]"
               >
                 取消
@@ -657,8 +699,10 @@ export function SquadSection({
               >
                 <Save className="h-3.5 w-3.5" />
                 {savingPb
-                  ? '保存中...'
-                  : `保存 ${(isAdmin ? pbTargetMemberId : myMemberId!).toUpperCase()} 的 PB`}
+                  ? `保存中 (${dirtyPbIds.length || 1} 人)...`
+                  : isAdmin && dirtyPbIds.length > 1
+                    ? `一次保存全部 ${dirtyPbIds.length} 位球友 PB`
+                    : `保存 ${activePbTargetId.toUpperCase()} 的 PB`}
               </button>
             </div>
           </form>
