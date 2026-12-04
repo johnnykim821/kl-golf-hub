@@ -19,11 +19,19 @@ import {
   Palette,
   Crosshair,
   Eye,
+  Briefcase,
 } from 'lucide-react';
 import type { CoreMemberId } from '../types';
 import { GAME_PLAYERS, type GamePlayer } from '../data/players';
 import { GAME_COURSES, type GameCourse, type GameHole } from '../data/gameCourses';
 import type { CustomAvatarConfig } from '../data/avatarConfig';
+import {
+  EQUIPMENT_SLOTS,
+  findEquipmentItem,
+  getEquippedClubForGame,
+  resolveMemberBag,
+  type MemberBagConfig,
+} from '../data/equipmentCatalog';
 import {
   GolfSceneCanvas,
   GolferAvatarPortrait,
@@ -32,6 +40,7 @@ import {
   type FlightOutcome,
 } from './GolfSceneCanvas';
 import { AvatarCustomizerModal } from './AvatarCustomizerModal';
+import { EquipmentBagModal } from './EquipmentBagModal';
 import { GolfClashShotPad, SpinBallControl } from './GolfClashControls';
 import { playCupDrop, playSwingHit, playWaterSplash } from '../utils/golfAudio';
 
@@ -49,8 +58,8 @@ interface Club {
 
 const CLUBS: Club[] = [
   { id: '1W', label: '1W 一号木', baseYards: 228, forgiveness: 0.84 },
-  { id: '3W', label: '3W 三号木', baseYards: 202, forgiveness: 0.9 },
-  { id: '7W', label: '7W 七号木', baseYards: 182, forgiveness: 0.96 },
+  { id: '3W', label: '3W 球道木', baseYards: 202, forgiveness: 0.9 },
+  { id: 'HY', label: 'HY 小鸡腿', baseYards: 186, forgiveness: 0.98 },
   { id: '5I', label: '5I 五号铁', baseYards: 164, forgiveness: 0.96 },
   { id: '7I', label: '7I 七号铁', baseYards: 144, forgiveness: 1.04 },
   { id: '9I', label: '9I 九号铁', baseYards: 118, forgiveness: 1.1 },
@@ -199,11 +208,13 @@ export function GolfGameSection({
   defaultPlayerId,
   loggedInMemberId = null,
   avatarsMap,
+  bagsMap,
   onAvatarSaved,
 }: {
   defaultPlayerId?: string | null;
   loggedInMemberId?: CoreMemberId | null;
   avatarsMap?: Record<string, Partial<CustomAvatarConfig>>;
+  bagsMap?: Record<string, Partial<MemberBagConfig>>;
   onAvatarSaved?: () => Promise<void> | void;
 } = {}) {
   const initialId = defaultPlayerId || 'jmh';
@@ -213,14 +224,21 @@ export function GolfGameSection({
   const [holeCount, setHoleCount] = useState<9 | 18>(18);
   const [flight, setFlight] = useState<GamePlayer[]>(() => drawRandomFlight(initialId));
 
-  // Custom cartoon avatar studio state (merges cloud/App avatars + immediate local optimistic updates)
+  // Custom cartoon avatar & WITB equipment bag state (merges cloud + immediate local optimistic updates)
   const [localAvatars, setLocalAvatars] = useState<Record<string, Partial<CustomAvatarConfig>>>({});
+  const [localBags, setLocalBags] = useState<Record<string, Partial<MemberBagConfig>>>({});
   const [customizerOpen, setCustomizerOpen] = useState(false);
+  const [bagModalOpen, setBagModalOpen] = useState(false);
+  const [bagModalPlayerId, setBagModalPlayerId] = useState<CoreMemberId>(initialId as CoreMemberId);
   const [avatarToast, setAvatarToast] = useState<string | null>(null);
 
   const mergedAvatars = useMemo(
     () => ({ ...(avatarsMap ?? {}), ...localAvatars }),
     [avatarsMap, localAvatars],
+  );
+  const mergedBags = useMemo(
+    () => ({ ...(bagsMap ?? {}), ...localBags }),
+    [bagsMap, localBags],
   );
 
   useEffect(() => {
@@ -274,6 +292,14 @@ export function GolfGameSection({
   const humanPlayer = useMemo(
     () => GAME_PLAYERS.find((p) => p.id === selectedPlayerId) ?? GAME_PLAYERS[2],
     [selectedPlayerId],
+  );
+  const activePlayerBag = useMemo(
+    () => resolveMemberBag(humanPlayer.id, mergedBags),
+    [humanPlayer.id, mergedBags],
+  );
+  const equippedClub = useMemo(
+    () => getEquippedClubForGame(selectedClub.id, activePlayerBag),
+    [selectedClub.id, activePlayerBag],
   );
   const activeHoles = useMemo(() => course.holes.slice(0, holeCount), [course, holeCount]);
   const currentHole = activeHoles[holeIndex] ?? activeHoles[0];
@@ -335,9 +361,10 @@ export function GolfGameSection({
   const sweetHalfWidth = useMemo(() => {
     const skill = lie === 'GREEN' ? humanPlayer.putting : humanPlayer.accuracy;
     const greenPenalty = lie === 'GREEN' ? 1 / course.greenSpeed : 1;
+    const gearForgive = 1 + (equippedClub.item.forgivenessMod ?? 0) * 2.5;
     const base = lie === 'GREEN' ? 12 : 11;
-    return Math.max(5.5, Math.min(18, base * skill * selectedClub.forgiveness * greenPenalty));
-  }, [humanPlayer, lie, selectedClub, course.greenSpeed]);
+    return Math.max(5.5, Math.min(18.5, base * skill * selectedClub.forgiveness * gearForgive * greenPenalty));
+  }, [humanPlayer, lie, selectedClub, equippedClub, course.greenSpeed]);
 
   // Target ideal power % shown as gold marker on the power gauge
   const idealPowerPct = useMemo(() => {
@@ -347,11 +374,12 @@ export function GolfGameSection({
       return Math.min(95, Math.max(15, Math.round((adjusted / maxPutYards) * 100)));
     }
     const lieFactor = lie === 'ROUGH' ? 0.85 : lie === 'BUNKER' ? 0.68 : 1.0;
-    const maxYards = selectedClub.baseYards * humanPlayer.power * lieFactor;
+    const gearDist = 1 + (equippedClub.item.distanceMod ?? 0);
+    const maxYards = selectedClub.baseYards * humanPlayer.power * gearDist * lieFactor;
     const windHelp = wind.dirY * wind.speed * 0.9;
     const needed = Math.max(10, distRemaining - windHelp);
     return Math.min(98, Math.max(22, Math.round((needed / maxYards) * 100)));
-  }, [lie, distRemaining, selectedClub, humanPlayer.power, wind, course.greenSpeed]);
+  }, [lie, distRemaining, selectedClub, equippedClub, humanPlayer.power, wind, course.greenSpeed]);
 
   // Finish a hole (record human + simulate 3 AI teammates)
   const finishHole = useCallback(
@@ -548,11 +576,14 @@ export function GolfGameSection({
         return;
       }
 
-      // Full / Approach / Chip Shot physics (Golf Clash Overpower + Topspin/Backspin + Sidespin)
+      // Full / Approach / Chip Shot physics (Golf Clash Overpower + Topspin/Backspin + Sidespin + Equipped Gear)
       const isOverpower = powerPct > 102;
       const lieFactor = lie === 'ROUGH' ? 0.84 : lie === 'BUNKER' ? 0.66 : 1.0;
       const mishitFactor = isSweet ? 1.0 : Math.max(0.74, 1 - Math.abs(accuracyRatio) * 0.24);
-      const rawCarry = selectedClub.baseYards * humanPlayer.power * (powerPct / 100) * lieFactor * mishitFactor;
+      const gearDist = 1 + (equippedClub.item.distanceMod ?? 0);
+      const gearForgive = 1 + (equippedClub.item.forgivenessMod ?? 0) * 2;
+      const rawCarry =
+        selectedClub.baseYards * humanPlayer.power * gearDist * (powerPct / 100) * lieFactor * mishitFactor;
       const windForward = wind.dirY * wind.speed * (selectedClub.baseYards / 180) * 1.1;
       const spinRollYards = topspin * 4.5; // +Topspin rolls further, -Backspin bites & stops faster!
       const totalYards = Math.max(12, Math.round(rawCarry + windForward + spinRollYards));
@@ -562,7 +593,8 @@ export function GolfGameSection({
       const windLateral = (wind.dirX * wind.speed) / 95;
       const spinLateral = sidespin * 0.055;
       const opPenalty = isOverpower && !isSweet ? 1.25 : 1.0;
-      const dispersion = (accuracyRatio * (isSweet ? 0.11 : 0.58) * opPenalty) / selectedClub.forgiveness;
+      const dispersion =
+        (accuracyRatio * (isSweet ? 0.11 : 0.58) * opPenalty) / (selectedClub.forgiveness * gearForgive);
       let newX = ball.x + aimOffset + dispersion + windLateral + spinLateral;
       const shotTopspin = topspin;
       const shotSidespin = sidespin;
@@ -774,6 +806,7 @@ export function GolfGameSection({
       course.greenSpeed,
       course.greenSpeedLabel,
       selectedClub,
+      equippedClub,
       humanPlayer,
       wind,
       ball,
@@ -875,6 +908,28 @@ export function GolfGameSection({
     }
   };
 
+  const handleBagModalSaved = (
+    playerId: CoreMemberId,
+    bag: MemberBagConfig,
+    scope: 'cloud' | 'local',
+  ) => {
+    setLocalBags((prev) => ({ ...prev, [playerId]: bag }));
+    setAvatarToast(
+      scope === 'cloud'
+        ? `🎒 已将 ${playerId.toUpperCase()} 的 6 槽球包装备库同步到云端，全队均可见！`
+        : `🎒 已在本地保存 ${playerId.toUpperCase()} 的球包装备库（登录后可云端同步）`,
+    );
+    window.setTimeout(() => setAvatarToast(null), 4200);
+    if (scope === 'cloud' && onAvatarSaved) {
+      void onAvatarSaved();
+    }
+  };
+
+  const openBagFor = (memberId: CoreMemberId) => {
+    setBagModalPlayerId(memberId);
+    setBagModalOpen(true);
+  };
+
   // =========================================================================
   // RENDER: LOBBY
   // =========================================================================
@@ -927,16 +982,26 @@ export function GolfGameSection({
           <div className="mt-6 border-t border-white/15 pt-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-bold text-[#E5C16C]">
-                🎨 周六破九小分队 · 7 位球友专属卡通形象（支持自定义肤色/脸型/身高/矮胖/穿搭）
+                🎨 周六破九小分队 · 7 位球友专属卡通形象与球包装备库
               </span>
-              <button
-                type="button"
-                onClick={() => setCustomizerOpen(true)}
-                className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#C59B42] px-3.5 py-2 text-xs font-extrabold text-[#0E3B2B] shadow-md transition hover:bg-[#D8B25C]"
-              >
-                <Palette className="h-3.5 w-3.5" />
-                捏脸换装 · 自定义形象
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => openBagFor(selectedPlayerId as CoreMemberId)}
+                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#E5C16C]/60 bg-white/12 px-3.5 py-2 text-xs font-extrabold text-[#FDE68A] shadow-md transition hover:bg-white/22"
+                >
+                  <Briefcase className="h-3.5 w-3.5" />
+                  球包装备库 (WITB)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCustomizerOpen(true)}
+                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#C59B42] px-3.5 py-2 text-xs font-extrabold text-[#0E3B2B] shadow-md transition hover:bg-[#D8B25C]"
+                >
+                  <Palette className="h-3.5 w-3.5" />
+                  捏脸换装 · 自定义形象
+                </button>
+              </div>
             </div>
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
               {GAME_PLAYERS.map((p) => {
@@ -1074,9 +1139,72 @@ export function GolfGameSection({
                       </div>
                     </div>
                   </div>
+                  <div className="mt-2 flex items-center justify-between border-t border-[#14533C]/10 pt-2 text-[10px]">
+                    <span className="truncate text-[#4B6156]">
+                      🪵 {findEquipmentItem('driver', resolveMemberBag(p.id, mergedBags).driver).brand}{' '}
+                      {findEquipmentItem('driver', resolveMemberBag(p.id, mergedBags).driver).model}
+                    </span>
+                    <span
+                      role="button"
+                      tabIndex={0}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openBagFor(p.id as CoreMemberId);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.stopPropagation();
+                          openBagFor(p.id as CoreMemberId);
+                        }
+                      }}
+                      className="shrink-0 rounded bg-[#0E3B2B]/10 px-1.5 py-0.5 font-bold text-[#0E3B2B] hover:bg-[#0E3B2B] hover:text-[#E5C16C]"
+                    >
+                      🎒 装备
+                    </span>
+                  </div>
                 </button>
               );
             })}
+          </div>
+
+          {/* Active Player 6-Slot WITB Showcase Strip */}
+          <div className="mt-4 rounded-xl border border-[#14533C]/15 bg-[#FAF8F2] p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#0E3B2B]">
+                <Briefcase className="h-4 w-4 text-[#C59B42]" />
+                <span>{humanPlayer.code} 当前主战装备库（6 大核心槽位 · 开球直接生效）</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => openBagFor(humanPlayer.id as CoreMemberId)}
+                className="cursor-pointer rounded-lg bg-[#0E3B2B] px-3 py-1 text-[11px] font-bold text-[#E5C16C] transition hover:bg-[#14533C]"
+              >
+                打开装备库更换球杆 →
+              </button>
+            </div>
+            <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+              {EQUIPMENT_SLOTS.map((slot) => {
+                const eq = findEquipmentItem(slot.id, activePlayerBag[slot.id]);
+                return (
+                  <button
+                    key={slot.id}
+                    type="button"
+                    onClick={() => openBagFor(humanPlayer.id as CoreMemberId)}
+                    className="cursor-pointer rounded-xl border border-[#14533C]/12 bg-white px-2.5 py-2 text-left transition hover:border-[#C59B42]"
+                  >
+                    <div className="text-[10px] font-semibold text-[#64786D]">
+                      {slot.icon} {slot.labelZh}
+                    </div>
+                    <div className="mt-0.5 truncate text-[11px] font-extrabold text-[#0E3B2B]">
+                      {eq.brand}
+                    </div>
+                    <div className="truncate text-[10px] font-semibold text-[#7A5913]">
+                      {eq.model}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -1145,6 +1273,17 @@ export function GolfGameSection({
           avatarsMap={mergedAvatars}
           onClose={() => setCustomizerOpen(false)}
           onSaved={handleAvatarModalSaved}
+        />
+
+        {/* 7-Member Golf Equipment Bag Modal */}
+        <EquipmentBagModal
+          isOpen={bagModalOpen}
+          initialPlayerId={bagModalPlayerId}
+          loggedInMemberId={loggedInMemberId}
+          avatarsMap={mergedAvatars}
+          bagsMap={mergedBags}
+          onClose={() => setBagModalOpen(false)}
+          onSaved={handleBagModalSaved}
         />
       </section>
     );
@@ -1344,6 +1483,13 @@ export function GolfGameSection({
           >
             {soundEnabled ? <Volume2 className="h-3.5 w-3.5 text-[#14533C]" /> : <VolumeX className="h-3.5 w-3.5 text-[#64786D]" />}
             <span className="hidden sm:inline">{soundEnabled ? '音效开' : '静音'}</span>
+          </button>
+          <button
+            onClick={() => openBagFor(humanPlayer.id as CoreMemberId)}
+            className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#C59B42]/45 bg-[#FAF7EE] px-2.5 py-1.5 text-xs font-bold text-[#0E3B2B] hover:bg-[#F3ECD6]"
+          >
+            <Briefcase className="h-3.5 w-3.5 text-[#9B7218]" />
+            装备库
           </button>
           <button
             onClick={() => setShowScorecardModal((v) => !v)}
@@ -1612,7 +1758,7 @@ export function GolfGameSection({
 
                 <div className="sm:col-span-8">
                   <GolfClashShotPad
-                    clubLabel={selectedClub.label}
+                    clubLabel={`${selectedClub.id} · ${equippedClub.item.brand} ${equippedClub.item.model}`}
                     idealPowerPct={idealPowerPct}
                     sweetHalfWidth={sweetHalfWidth}
                     disabled={swingStage === 'FLIGHT'}
@@ -1722,6 +1868,17 @@ export function GolfGameSection({
           </div>
         </div>
       </div>
+
+      {/* 7-Member Golf Equipment Bag Modal (Accessible Mid-Round!) */}
+      <EquipmentBagModal
+        isOpen={bagModalOpen}
+        initialPlayerId={bagModalPlayerId}
+        loggedInMemberId={loggedInMemberId}
+        avatarsMap={mergedAvatars}
+        bagsMap={mergedBags}
+        onClose={() => setBagModalOpen(false)}
+        onSaved={handleBagModalSaved}
+      />
     </section>
   );
 }

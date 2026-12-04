@@ -15,7 +15,15 @@ import {
   ShieldCheck,
   Save,
   X,
+  Briefcase,
 } from 'lucide-react';
+import type { CustomAvatarConfig } from '../data/avatarConfig';
+import {
+  findEquipmentItem,
+  resolveMemberBag,
+  type MemberBagConfig,
+} from '../data/equipmentCatalog';
+import { EquipmentBagModal } from './EquipmentBagModal';
 import type {
   AuthUser,
   ClubSyncState,
@@ -79,6 +87,40 @@ export function SquadSection({
 
   const [feedback, setFeedback] = useState<string | null>(null);
   const [copiedCmd, setCopiedCmd] = useState(false);
+
+  // 7-Member Equipment Bag (WITB) Modal State
+  const [localBags, setLocalBags] = useState<Record<string, Partial<MemberBagConfig>>>({});
+  const [bagModalOpen, setBagModalOpen] = useState(false);
+  const [bagModalPlayerId, setBagModalPlayerId] = useState<CoreMemberId>('jmh');
+
+  const mergedBags = useMemo(
+    () => ({
+      ...((syncState.bags as Record<string, Partial<MemberBagConfig>> | undefined) ?? {}),
+      ...localBags,
+    }),
+    [syncState.bags, localBags],
+  );
+
+  const openBagFor = (memberId: CoreMemberId) => {
+    setBagModalPlayerId(memberId);
+    setBagModalOpen(true);
+  };
+
+  const handleBagSaved = (
+    playerId: CoreMemberId,
+    bag: MemberBagConfig,
+    scope: 'cloud' | 'local',
+  ) => {
+    setLocalBags((prev) => ({ ...prev, [playerId]: bag }));
+    flash(
+      scope === 'cloud'
+        ? `🎒 已将 ${playerId.toUpperCase()} 的专属装备库同步到云端！`
+        : `🎒 已在本机保存 ${playerId.toUpperCase()} 的装备库（登录后可云端同步）`,
+    );
+    if (scope === 'cloud') {
+      void onRefreshState();
+    }
+  };
 
   useEffect(() => {
     try {
@@ -404,6 +446,14 @@ export function SquadSection({
           </div>
 
           <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => openBagFor((myMemberId || 'jmh') as CoreMemberId)}
+              className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#C59B42]/60 bg-[#FAF7EE] px-3.5 py-2 text-xs font-bold text-[#0E3B2B] transition hover:bg-[#F2E9CF]"
+            >
+              <Briefcase className="h-4 w-4 text-[#9B7218]" />
+              7 人装备库 (WITB)
+            </button>
             {myMemberId ? (
               <>
                 <button
@@ -1296,6 +1346,42 @@ export function SquadSection({
                               </span>
                             </div>
                             <div className="mt-0.5 text-[11px] text-[#5B6E64]">{m.motto}</div>
+                            {(() => {
+                              const mBag = resolveMemberBag(m.id, mergedBags);
+                              const drv = findEquipmentItem('driver', mBag.driver);
+                              const irn = findEquipmentItem('irons', mBag.irons);
+                              const ptr = findEquipmentItem('putter', mBag.putter);
+                              return (
+                                <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px]">
+                                  <span className="rounded bg-[#F3F1E8] px-1.5 py-0.5 font-semibold text-[#3C5045]">
+                                    🪵 {drv.brand} {drv.model}
+                                  </span>
+                                  <span className="rounded bg-[#F3F1E8] px-1.5 py-0.5 font-semibold text-[#3C5045]">
+                                    ⚔️ {irn.model}
+                                  </span>
+                                  <span className="hidden rounded bg-[#F3F1E8] px-1.5 py-0.5 font-semibold text-[#3C5045] sm:inline">
+                                    ⛳ {ptr.model}
+                                  </span>
+                                  <span
+                                    role="button"
+                                    tabIndex={0}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      openBagFor(m.id as CoreMemberId);
+                                    }}
+                                    onKeyDown={(e) => {
+                                      if (e.key === 'Enter' || e.key === ' ') {
+                                        e.stopPropagation();
+                                        openBagFor(m.id as CoreMemberId);
+                                      }
+                                    }}
+                                    className="rounded bg-[#0E3B2B] px-2 py-0.5 font-bold text-[#E5C16C] hover:bg-[#14533C]"
+                                  >
+                                    🎒 装备库
+                                  </span>
+                                </div>
+                              );
+                            })()}
                           </div>
                         </div>
                         <div className="shrink-0 text-right">
@@ -1346,6 +1432,16 @@ export function SquadSection({
           </div>
         </div>
       </div>
+      {/* 7-Member Equipment Bag Modal */}
+      <EquipmentBagModal
+        isOpen={bagModalOpen}
+        initialPlayerId={bagModalPlayerId}
+        loggedInMemberId={myMemberId}
+        avatarsMap={syncState.avatars as Record<string, Partial<CustomAvatarConfig>> | undefined}
+        bagsMap={mergedBags}
+        onClose={() => setBagModalOpen(false)}
+        onSaved={handleBagSaved}
+      />
     </section>
   );
 }

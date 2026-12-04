@@ -1,0 +1,411 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Briefcase, Check, Lock, RotateCcw, Save, Sparkles, X } from 'lucide-react';
+import type { CoreMemberId } from '../types';
+import { GAME_PLAYERS } from '../data/players';
+import type { CustomAvatarConfig } from '../data/avatarConfig';
+import {
+  DEFAULT_BAGS,
+  EQUIPMENT_CATALOG,
+  EQUIPMENT_SLOTS,
+  findEquipmentItem,
+  groupEquipmentByBrand,
+  resolveMemberBag,
+  type EquipmentSlotId,
+  type MemberBagConfig,
+} from '../data/equipmentCatalog';
+import { GolferAvatarPortrait } from './GolfSceneCanvas';
+import { saveMemberBag } from '../services/golfBackend';
+
+interface EquipmentBagModalProps {
+  isOpen: boolean;
+  initialPlayerId: CoreMemberId;
+  loggedInMemberId: CoreMemberId | null;
+  avatarsMap?: Record<string, Partial<CustomAvatarConfig>>;
+  bagsMap?: Record<string, Partial<MemberBagConfig>>;
+  onClose: () => void;
+  onSaved: (playerId: CoreMemberId, bag: MemberBagConfig, scope: 'cloud' | 'local') => void;
+}
+
+const BRAND_PRESETS: { label: string; brandMatch: string }[] = [
+  { label: '全套泰勒梅', brandMatch: 'TaylorMade' },
+  { label: '全套 Titleist', brandMatch: 'Titleist' },
+  { label: '全套卡拉威', brandMatch: 'Callaway' },
+  { label: '全套 PING', brandMatch: 'PING' },
+  { label: '全套美津浓', brandMatch: 'Mizuno' },
+];
+
+export function EquipmentBagModal({
+  isOpen,
+  initialPlayerId,
+  loggedInMemberId,
+  avatarsMap,
+  bagsMap,
+  onClose,
+  onSaved,
+}: EquipmentBagModalProps) {
+  const isAdmin = loggedInMemberId === 'jmh';
+  const [targetId, setTargetId] = useState<CoreMemberId>(initialPlayerId);
+  const [draft, setDraft] = useState<MemberBagConfig>(() =>
+    resolveMemberBag(initialPlayerId, bagsMap),
+  );
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setTargetId(initialPlayerId);
+      setDraft(resolveMemberBag(initialPlayerId, bagsMap));
+    }
+  }, [isOpen, initialPlayerId, bagsMap]);
+
+  const groupedBySlot = useMemo(() => {
+    const out: Record<EquipmentSlotId, ReturnType<typeof groupEquipmentByBrand>> = {
+      driver: groupEquipmentByBrand('driver'),
+      fairwayWood: groupEquipmentByBrand('fairwayWood'),
+      hybrid: groupEquipmentByBrand('hybrid'),
+      irons: groupEquipmentByBrand('irons'),
+      wedges: groupEquipmentByBrand('wedges'),
+      putter: groupEquipmentByBrand('putter'),
+    };
+    return out;
+  }, []);
+
+  if (!isOpen) return null;
+
+  const targetPlayer = GAME_PLAYERS.find((p) => p.id === targetId) ?? GAME_PLAYERS[2];
+  const canCloudSave = isAdmin || (loggedInMemberId !== null && loggedInMemberId === targetId);
+  const isReadOnlyOther = loggedInMemberId !== null && !canCloudSave;
+
+  const handleSwitchMember = (nextId: CoreMemberId) => {
+    setTargetId(nextId);
+    setDraft(resolveMemberBag(nextId, bagsMap));
+  };
+
+  const handleSlotChange = (slot: EquipmentSlotId, itemId: string) => {
+    setDraft((prev) => ({
+      ...prev,
+      [slot]: itemId,
+    }));
+  };
+
+  const handleNoteChange = (slot: EquipmentSlotId, noteVal: string) => {
+    setDraft((prev) => ({
+      ...prev,
+      notes: {
+        ...(prev.notes ?? {}),
+        [slot]: noteVal,
+      },
+    }));
+  };
+
+  const handleApplyBrandPreset = (brandMatch: string) => {
+    const next: MemberBagConfig = { ...draft };
+    for (const slot of EQUIPMENT_SLOTS) {
+      const found = EQUIPMENT_CATALOG[slot.id].find((item) => item.brand === brandMatch);
+      if (found) {
+        next[slot.id] = found.id;
+      }
+    }
+    setDraft(next);
+  };
+
+  const handleReset = () => {
+    setDraft({
+      ...DEFAULT_BAGS[targetId],
+      notes: { ...(DEFAULT_BAGS[targetId].notes ?? {}) },
+    });
+  };
+
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      const scope = await saveMemberBag(
+        targetId,
+        draft as unknown as Record<string, unknown>,
+      );
+      onSaved(targetId, draft, scope);
+      onClose();
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // Compute aggregate bag bonus overview for fun golf-RPG feel
+  const bagStats = EQUIPMENT_SLOTS.reduce(
+    (acc, slot) => {
+      const item = findEquipmentItem(slot.id, draft[slot.id]);
+      acc.dist += Math.round((item.distanceMod ?? 0) * 100);
+      acc.forgive += Math.round((item.forgivenessMod ?? 0) * 100);
+      return acc;
+    },
+    { dist: 0, forgive: 0 },
+  );
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3 backdrop-blur-xs sm:p-5">
+      <div className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#C59B42]/45 bg-[#F6F4EC] shadow-2xl">
+        {/* Header */}
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#0E3B2B] via-[#14533C] to-[#0B2D21] px-5 py-4 text-white">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C59B42] text-[#0E3B2B] shadow">
+              <Briefcase className="h-5 w-5" />
+            </div>
+            <div>
+              <h3 className="text-base font-extrabold tracking-wide text-white sm:text-lg">
+                球友专属装备库 · WITB（What&apos;s In The Bag）
+              </h3>
+              <p className="text-[11px] text-[#CBE0D4]">
+                收录 TaylorMade / Titleist / Callaway / PING / Mizuno 等各大品牌热门型号 · 实时同步到小游戏与球友主页
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="cursor-pointer rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"
+            aria-label="关闭装备库"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* 7-Player Switcher Bar */}
+        <div className="border-b border-[#14533C]/12 bg-white px-5 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-xs font-bold text-[#0E3B2B]">切换球友球包：</span>
+              {GAME_PLAYERS.map((p) => {
+                const active = p.id === targetId;
+                const isMine = p.id === loggedInMemberId;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => handleSwitchMember(p.id as CoreMemberId)}
+                    className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold transition ${
+                      active
+                        ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
+                        : 'bg-[#F3F1E8] text-[#35493E] hover:bg-[#E8F0EC]'
+                    }`}
+                  >
+                    <span>{p.code}</span>
+                    {isMine && (
+                      <span className="rounded bg-[#C59B42] px-1 text-[9px] text-[#0E3B2B]">我</span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2 text-[11px]">
+              {canCloudSave ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 font-bold text-emerald-800">
+                  <Check className="h-3 w-3" />
+                  {isAdmin && targetId !== 'jmh'
+                    ? 'JMH 队长权限 · 可帮其云端保存'
+                    : '可编辑并云端同步全队'}
+                </span>
+              ) : isReadOnlyOther ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 font-bold text-amber-900">
+                  <Lock className="h-3 w-3" />
+                  正在参观队友装备（可切回自己修改）
+                </span>
+              ) : (
+                <span className="rounded-full bg-[#E8F0EC] px-2.5 py-1 font-semibold text-[#35493E]">
+                  未登录预览模式（保存至本机浏览器）
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Body */}
+        <div className="flex-1 overflow-y-auto p-5 space-y-4">
+          {/* Selected Member Summary Banner + One-click Brand Suites */}
+          <div className="flex flex-col gap-3 rounded-2xl border border-[#C59B42]/40 bg-[#FAF7EE] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3">
+              <GolferAvatarPortrait
+                playerId={targetPlayer.id}
+                avatarOverride={avatarsMap?.[targetPlayer.id]}
+                size={52}
+              />
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-base font-extrabold text-[#0E3B2B]">
+                    {targetPlayer.code} 的 14 支主战球包
+                  </span>
+                  <span className="rounded bg-[#0E3B2B] px-2 py-0.5 text-[10px] font-bold text-[#E5C16C]">
+                    PB {targetPlayer.pb}
+                  </span>
+                </div>
+                <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[#4A5E53]">
+                  <span>{targetPlayer.title}</span>
+                  <span>·</span>
+                  <span className="font-semibold text-[#14533C]">
+                    游戏手感加成：距离 +{bagStats.dist}% / 容错 +{bagStats.forgive}%
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {!isReadOnlyOther && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#7A5913]">
+                  <Sparkles className="h-3 w-3" />
+                  品牌套装：
+                </span>
+                {BRAND_PRESETS.map((preset) => (
+                  <button
+                    key={preset.brandMatch}
+                    type="button"
+                    onClick={() => handleApplyBrandPreset(preset.brandMatch)}
+                    className="cursor-pointer rounded-lg border border-[#14533C]/20 bg-white px-2 py-1 text-[11px] font-semibold text-[#0E3B2B] transition hover:border-[#C59B42] hover:bg-[#0E3B2B] hover:text-[#E5C16C]"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* 6 Equipment Slots Grid */}
+          <div className="grid gap-3.5 md:grid-cols-2">
+            {EQUIPMENT_SLOTS.map((slot) => {
+              const selectedItem = findEquipmentItem(slot.id, draft[slot.id]);
+              const brandGroups = groupedBySlot[slot.id];
+              const noteVal = draft.notes?.[slot.id] ?? '';
+
+              return (
+                <div
+                  key={slot.id}
+                  className="flex flex-col justify-between rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-xs transition hover:border-[#C59B42]/60"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F3F1E8] text-lg">
+                          {slot.icon}
+                        </span>
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-sm font-extrabold text-[#0E3B2B]">
+                              {slot.labelZh}
+                            </span>
+                            <span className="text-[10px] font-semibold uppercase tracking-wide text-[#7A8C82]">
+                              {slot.labelEn}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-[#5B6E64]">{slot.description}</p>
+                        </div>
+                      </div>
+
+                      <span className="shrink-0 rounded-full bg-[#0E3B2B]/8 px-2 py-0.5 text-[10px] font-extrabold text-[#0E3B2B]">
+                        {selectedItem.brand}
+                      </span>
+                    </div>
+
+                    {/* Brand-Grouped Model Dropdown */}
+                    <div className="mt-3">
+                      <label
+                        htmlFor={`bag-slot-${slot.id}`}
+                        className="mb-1 block text-[10px] font-bold text-[#5B6E64]"
+                      >
+                        选择品牌与型号（下拉按各大品牌分类）
+                      </label>
+                      <select
+                        id={`bag-slot-${slot.id}`}
+                        disabled={isReadOnlyOther}
+                        value={selectedItem.id}
+                        onChange={(e) => handleSlotChange(slot.id, e.target.value)}
+                        className="w-full cursor-pointer rounded-xl border border-[#14533C]/25 bg-[#FCFBF8] px-3 py-2 text-xs font-bold text-[#0E3B2B] focus:border-[#C59B42] focus:outline-none focus:ring-2 focus:ring-[#C59B42]/30 disabled:cursor-not-allowed disabled:opacity-75"
+                      >
+                        {brandGroups.map((group) => (
+                          <optgroup key={group.brandLabel} label={group.brandLabel}>
+                            {group.items.map((item) => (
+                              <option key={item.id} value={item.id}>
+                                {item.brand} {item.model}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ))}
+                      </select>
+                    </div>
+
+                    {/* Active Equipment Highlight & Stat Pills */}
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5 rounded-xl bg-[#F6F4EC] px-3 py-2 text-[11px]">
+                      <span className="font-medium text-[#3C5045]">{selectedItem.tagline}</span>
+                      <div className="flex items-center gap-1.5 font-mono-num text-[10px] font-bold">
+                        {selectedItem.distanceMod ? (
+                          <span className="rounded bg-[#0E3B2B] px-1.5 py-0.5 text-[#E5C16C]">
+                            距离 +{Math.round(selectedItem.distanceMod * 100)}%
+                          </span>
+                        ) : null}
+                        {selectedItem.forgivenessMod ? (
+                          <span className="rounded bg-emerald-700 px-1.5 py-0.5 text-white">
+                            容错 +{Math.round(selectedItem.forgivenessMod * 100)}%
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Optional Shaft / Loft Spec Note */}
+                  <div className="mt-2.5">
+                    <input
+                      type="text"
+                      disabled={isReadOnlyOther}
+                      value={noteVal}
+                      onChange={(e) => handleNoteChange(slot.id, e.target.value)}
+                      placeholder="备注杆身/倾角（选填，例如：10.5° · Ventus 5S / NS Pro 950GH）"
+                      className="w-full rounded-lg border border-[#14533C]/12 bg-white px-2.5 py-1.5 text-[11px] text-[#18241E] placeholder:text-[#96A69D] focus:border-[#C59B42] focus:outline-none disabled:bg-[#F6F4EC]"
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Footer Actions */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#14533C]/12 bg-white px-5 py-3.5">
+          <div>
+            {!isReadOnlyOther && (
+              <button
+                type="button"
+                onClick={handleReset}
+                className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#14533C]/20 bg-[#FAF9F4] px-3.5 py-2 text-xs font-bold text-[#3C5045] transition hover:bg-[#E8F0EC]"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                恢复默认球包
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="cursor-pointer rounded-xl border border-[#14533C]/20 px-4 py-2 text-xs font-bold text-[#4A5E53] hover:bg-[#F3F1E8]"
+            >
+              关闭
+            </button>
+            {!isReadOnlyOther && (
+              <button
+                type="button"
+                disabled={saving}
+                onClick={handleSave}
+                className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-5 py-2 text-xs font-extrabold text-[#E5C16C] shadow-md transition hover:bg-[#14533C] disabled:opacity-60"
+              >
+                <Save className="h-3.5 w-3.5" />
+                {saving
+                  ? '保存中...'
+                  : canCloudSave
+                    ? `保存 ${targetPlayer.code} 装备到云端`
+                    : `保存 ${targetPlayer.code} 装备（本机）`}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -157,6 +157,7 @@ export interface ClubSyncState {
   memberStats: Record<string, MemberStatOverride>;
   rounds: RoundRecord[];
   avatars?: Record<string, Record<string, string>>;
+  bags?: Record<string, Record<string, unknown>>;
 }
 
 export type StorageMode = 'supabase' | 'local';

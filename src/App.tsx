@@ -27,6 +27,7 @@ import type {
   SquadData,
 } from './types';
 import type { CustomAvatarConfig } from './data/avatarConfig';
+import type { MemberBagConfig } from './data/equipmentCatalog';
 import { NewsSection } from './components/NewsSection';
 import { CoursesSection } from './components/CoursesSection';
 import { BukitJalilSection } from './components/BukitJalilSection';
@@ -242,6 +243,7 @@ export default function App() {
             defaultPlayerId={currentUser?.squadMemberId ?? null}
             loggedInMemberId={currentUser?.squadMemberId ?? null}
             avatarsMap={syncState.avatars as Record<string, Partial<CustomAvatarConfig>> | undefined}
+            bagsMap={syncState.bags as Record<string, Partial<MemberBagConfig>> | undefined}
             onAvatarSaved={refreshClubState}
           />
         )}

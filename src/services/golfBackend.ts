@@ -29,6 +29,10 @@ const LOCAL_USERS_KEY = 'kl_golf_local_users_v2';
 const LOCAL_STATS_KEY = 'kl_golf_local_member_stats_v2';
 const LOCAL_ROUNDS_KEY = 'kl_golf_local_rounds_v2';
 const LOCAL_AVATARS_KEY = 'kl_golf_local_avatars_v1';
+const LOCAL_BAGS_KEY = 'kl_golf_local_bags_v1';
+
+// Keeps latest merged cloud JSONB per member so saving avatar never overwrites _bag and vice versa
+let cachedMemberBlobs: Record<string, Record<string, unknown>> = {};
 
 interface LocalUserRecord {
   id: string;
@@ -117,13 +121,45 @@ async function supabaseRpc<T>(fnName: string, params: Record<string, unknown> = 
   return JSON.parse(text) as T;
 }
 
+function splitMemberBlobs(
+  rawMap: Record<string, Record<string, unknown>>,
+): {
+  avatars: Record<string, Record<string, string>>;
+  bags: Record<string, Record<string, unknown>>;
+} {
+  const avatars: Record<string, Record<string, string>> = {};
+  const bags: Record<string, Record<string, unknown>> = {};
+
+  for (const [memberId, blob] of Object.entries(rawMap)) {
+    if (!blob || typeof blob !== 'object') continue;
+    const avatarOnly: Record<string, string> = {};
+    for (const [k, v] of Object.entries(blob)) {
+      if (k === '_bag' && v && typeof v === 'object') {
+        bags[memberId] = v as Record<string, unknown>;
+      } else if (typeof v === 'string') {
+        avatarOnly[k] = v;
+      }
+    }
+    if (Object.keys(avatarOnly).length > 0) {
+      avatars[memberId] = avatarOnly;
+    }
+  }
+  return { avatars, bags };
+}
+
 export async function fetchClubSyncState(): Promise<ClubSyncState> {
   const localAvatars = readJson<Record<string, Record<string, string>>>(LOCAL_AVATARS_KEY, {});
+  const localBags = readJson<Record<string, Record<string, unknown>>>(LOCAL_BAGS_KEY, {});
+
   if (STORAGE_MODE === 'supabase') {
     const cloud = await supabaseRpc<ClubSyncState>('kl_get_state');
+    const rawCloudBlobs = (cloud.avatars ?? {}) as unknown as Record<string, Record<string, unknown>>;
+    cachedMemberBlobs = { ...rawCloudBlobs };
+    const { avatars: cloudAvatars, bags: cloudBags } = splitMemberBlobs(rawCloudBlobs);
     return {
       ...cloud,
-      avatars: { ...localAvatars, ...(cloud.avatars ?? {}) },
+      avatars: { ...localAvatars, ...cloudAvatars },
+      bags: { ...localBags, ...cloudBags },
     };
   }
 
@@ -133,7 +169,7 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
     .filter((id): id is CoreMemberId => id !== null);
   const memberStats = readJson<Record<string, MemberStatOverride>>(LOCAL_STATS_KEY, {});
   const rounds = readJson<RoundRecord[]>(LOCAL_ROUNDS_KEY, []);
-  return { claimedMemberIds, memberStats, rounds, avatars: localAvatars };
+  return { claimedMemberIds, memberStats, rounds, avatars: localAvatars, bags: localBags };
 }
 
 export async function saveMemberAvatar(
@@ -145,17 +181,58 @@ export async function saveMemberAvatar(
   localMap[targetMemberId] = avatar;
   writeJson(LOCAL_AVATARS_KEY, localMap);
 
+  const localBags = readJson<Record<string, Record<string, unknown>>>(LOCAL_BAGS_KEY, {});
+  const existingBag =
+    (cachedMemberBlobs[targetMemberId]?._bag as Record<string, unknown> | undefined) ??
+    localBags[targetMemberId];
+  const mergedBlob: Record<string, unknown> = existingBag
+    ? { ...avatar, _bag: existingBag }
+    : { ...avatar };
+  cachedMemberBlobs[targetMemberId] = mergedBlob;
+
   const token = getStoredToken();
   if (STORAGE_MODE === 'supabase' && token) {
     try {
       await supabaseRpc('kl_save_avatar', {
         p_token: token,
-        p_avatar: avatar,
+        p_avatar: mergedBlob,
         p_target_member_id: targetMemberId,
       });
       return 'cloud';
     } catch {
-      // Gracefully fall back to local persistence if SQL upgrade hasn't been executed yet or guest previewing
+      return 'local';
+    }
+  }
+  return 'local';
+}
+
+export async function saveMemberBag(
+  targetMemberId: CoreMemberId,
+  bag: Record<string, unknown>,
+): Promise<'cloud' | 'local'> {
+  // Always persist locally first for instant responsiveness
+  const localBags = readJson<Record<string, Record<string, unknown>>>(LOCAL_BAGS_KEY, {});
+  localBags[targetMemberId] = bag;
+  writeJson(LOCAL_BAGS_KEY, localBags);
+
+  const localAvatars = readJson<Record<string, Record<string, string>>>(LOCAL_AVATARS_KEY, {});
+  const prevBlob = cachedMemberBlobs[targetMemberId] ?? localAvatars[targetMemberId] ?? {};
+  const mergedBlob: Record<string, unknown> = {
+    ...prevBlob,
+    _bag: bag,
+  };
+  cachedMemberBlobs[targetMemberId] = mergedBlob;
+
+  const token = getStoredToken();
+  if (STORAGE_MODE === 'supabase' && token) {
+    try {
+      await supabaseRpc('kl_save_avatar', {
+        p_token: token,
+        p_avatar: mergedBlob,
+        p_target_member_id: targetMemberId,
+      });
+      return 'cloud';
+    } catch {
       return 'local';
     }
   }
