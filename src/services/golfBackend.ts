@@ -366,3 +366,124 @@ export async function removeMemberRound(callerMemberId: CoreMemberId, roundId: s
       : rounds.filter((r) => !(r.id === roundId && r.playerId === callerMemberId)),
   );
 }
+
+// ============================================================================
+// Admin-Only User Management (exclusively for JMH)
+// ============================================================================
+
+export async function adminListUsers(): Promise<AuthUser[]> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先登录');
+
+  if (STORAGE_MODE === 'supabase') {
+    return supabaseRpc<AuthUser[]>('kl_admin_list_users', { p_token: token });
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const caller = users.find((u) => u.id === token);
+  if (caller?.squadMemberId !== 'jmh') {
+    throw new Error('无权访问用户管理（仅 JMH 管理员可查看）');
+  }
+  return [...users]
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .map((u) => ({
+      id: u.id,
+      username: u.username,
+      squadMemberId: u.squadMemberId,
+      createdAt: u.createdAt,
+    }));
+}
+
+export async function adminSetUserMember(
+  userId: string,
+  squadMemberId: CoreMemberId | null,
+): Promise<AuthUser> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先登录');
+
+  if (STORAGE_MODE === 'supabase') {
+    return supabaseRpc<AuthUser>('kl_admin_set_user_member', {
+      p_token: token,
+      p_user_id: userId,
+      p_squad_member_id: squadMemberId,
+    });
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const caller = users.find((u) => u.id === token);
+  if (caller?.squadMemberId !== 'jmh') {
+    throw new Error('无权修改用户认领状态');
+  }
+  const target = users.find((u) => u.id === userId);
+  if (!target) throw new Error('目标用户不存在');
+  if (target.squadMemberId === 'jmh') {
+    throw new Error('不能取消或更改 JMH 本人的身份绑定');
+  }
+  if (squadMemberId && users.some((u) => u.squadMemberId === squadMemberId && u.id !== userId)) {
+    throw new Error('该球友身份已被其他账号占用，请先取消原账号认领');
+  }
+  const next = users.map((u) => (u.id === userId ? { ...u, squadMemberId } : u));
+  writeJson(LOCAL_USERS_KEY, next);
+  return {
+    id: target.id,
+    username: target.username,
+    squadMemberId,
+    createdAt: target.createdAt,
+  };
+}
+
+export async function adminDeleteUser(userId: string): Promise<void> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先登录');
+
+  if (STORAGE_MODE === 'supabase') {
+    await supabaseRpc<void>('kl_admin_delete_user', {
+      p_token: token,
+      p_user_id: userId,
+    });
+    return;
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const caller = users.find((u) => u.id === token);
+  if (caller?.squadMemberId !== 'jmh') {
+    throw new Error('无权删除用户');
+  }
+  const target = users.find((u) => u.id === userId);
+  if (!target) throw new Error('目标用户不存在');
+  if (target.squadMemberId === 'jmh') {
+    throw new Error('不能删除 JMH 管理员本人账号');
+  }
+  writeJson(
+    LOCAL_USERS_KEY,
+    users.filter((u) => u.id !== userId),
+  );
+}
+
+export async function adminResetUserPassword(userId: string, newPassword: string): Promise<void> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先登录');
+  if (newPassword.length < 4) {
+    throw new Error('新密码至少需要 4 位字符');
+  }
+
+  if (STORAGE_MODE === 'supabase') {
+    await supabaseRpc<void>('kl_admin_reset_password', {
+      p_token: token,
+      p_user_id: userId,
+      p_new_password: newPassword,
+    });
+    return;
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const caller = users.find((u) => u.id === token);
+  if (caller?.squadMemberId !== 'jmh') {
+    throw new Error('无权重置用户密码');
+  }
+  const hash = await hashPasswordLocal(newPassword);
+  writeJson(
+    LOCAL_USERS_KEY,
+    users.map((u) => (u.id === userId ? { ...u, passwordHash: hash } : u)),
+  );
+}

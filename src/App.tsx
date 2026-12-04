@@ -10,6 +10,7 @@ import {
   LogIn,
   LogOut,
   UserCheck,
+  Shield,
 } from 'lucide-react';
 import newsJson from './data/news.json';
 import coursesJson from './data/courses.json';
@@ -31,6 +32,7 @@ import { BukitJalilSection } from './components/BukitJalilSection';
 import { SquadSection } from './components/SquadSection';
 import { GolfGameSection } from './components/GolfGameSection';
 import { RankingsSection } from './components/RankingsSection';
+import { AdminUsersSection } from './components/AdminUsersSection';
 import { AuthModal } from './components/AuthModal';
 import {
   STORAGE_MODE,
@@ -39,9 +41,9 @@ import {
   restoreSession,
 } from './services/golfBackend';
 
-type TabId = 'news' | 'rankings' | 'courses' | 'bukit-jalil' | 'squad' | 'game';
+type TabId = 'news' | 'rankings' | 'courses' | 'bukit-jalil' | 'squad' | 'game' | 'admin-users';
 
-const NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeof Newspaper }[] = [
+const BASE_NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeof Newspaper }[] = [
   { id: 'news', label: '每日高球速报', shortLabel: '每日速报', icon: Newspaper },
   { id: 'rankings', label: '赛事与世界排名', shortLabel: '赛事排名', icon: Globe },
   { id: 'courses', label: '吉隆坡球场地图', shortLabel: 'KL球场', icon: Map },
@@ -99,7 +101,18 @@ export default function App() {
   const handleLogout = async () => {
     await logoutUser();
     setCurrentUser(null);
+    if (activeTab === 'admin-users') {
+      setActiveTab('courses');
+    }
   };
+
+  const isAdmin = currentUser?.squadMemberId === 'jmh';
+  const navTabs = isAdmin
+    ? [
+        ...BASE_NAV_TABS,
+        { id: 'admin-users' as TabId, label: '用户管理', shortLabel: '用户管理', icon: Shield },
+      ]
+    : BASE_NAV_TABS;
 
   return (
     <div className="min-h-screen bg-[#F6F4EC] text-[#18241E]">
@@ -179,7 +192,7 @@ export default function App() {
 
           {/* Navigation Tabs */}
           <nav className="-mb-px flex gap-1 overflow-x-auto pb-0.5">
-            {NAV_TABS.map((tab) => {
+            {navTabs.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
               return (
@@ -225,6 +238,13 @@ export default function App() {
         )}
         {activeTab === 'game' && (
           <GolfGameSection defaultPlayerId={currentUser?.squadMemberId ?? null} />
+        )}
+        {activeTab === 'admin-users' && isAdmin && (
+          <AdminUsersSection
+            currentUser={currentUser}
+            storageMode={STORAGE_MODE}
+            onRefreshState={refreshClubState}
+          />
         )}
       </main>
 
