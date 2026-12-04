@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { X, Save, RotateCcw, Shuffle, Sparkles } from 'lucide-react';
-import type { CoreMemberId } from '../types';
+import type { CoreMemberId, MemberStatOverride } from '../types';
 import { GAME_PLAYERS } from '../data/players';
 import {
   BOTTOM_COLORS,
@@ -26,6 +26,7 @@ interface AvatarCustomizerModalProps {
   isOpen: boolean;
   initialPlayerId: CoreMemberId;
   loggedInMemberId: CoreMemberId | null;
+  memberStats?: Record<string, MemberStatOverride>;
   avatarsMap: Record<string, Partial<CustomAvatarConfig>>;
   onClose: () => void;
   onSaved: (playerId: CoreMemberId, config: CustomAvatarConfig, scope: 'cloud' | 'local') => void;
@@ -35,6 +36,7 @@ export function AvatarCustomizerModal({
   isOpen,
   initialPlayerId,
   loggedInMemberId,
+  memberStats,
   avatarsMap,
   onClose,
   onSaved,
@@ -173,7 +175,7 @@ export function AvatarCustomizerModal({
                   playerId={targetId}
                   code={targetPlayer.code}
                   rank={targetPlayer.rank}
-                  pb={targetPlayer.pb}
+                  pb={memberStats?.[targetId]?.pb ?? targetPlayer.pb}
                   avatarOverride={draft}
                   active
                 />

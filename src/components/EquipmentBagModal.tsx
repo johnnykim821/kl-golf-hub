@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Briefcase, Check, Lock, RotateCcw, Save, Sparkles, X } from 'lucide-react';
-import type { CoreMemberId } from '../types';
+import type { CoreMemberId, MemberStatOverride } from '../types';
 import { GAME_PLAYERS } from '../data/players';
 import type { CustomAvatarConfig } from '../data/avatarConfig';
 import {
@@ -24,6 +24,7 @@ interface EquipmentBagModalProps {
   isOpen: boolean;
   initialPlayerId: CoreMemberId;
   loggedInMemberId: CoreMemberId | null;
+  memberStats?: Record<string, MemberStatOverride>;
   avatarsMap?: Record<string, Partial<CustomAvatarConfig>>;
   bagsMap?: Record<string, Partial<MemberBagConfig>>;
   onClose: () => void;
@@ -42,6 +43,7 @@ export function EquipmentBagModal({
   isOpen,
   initialPlayerId,
   loggedInMemberId,
+  memberStats,
   avatarsMap,
   bagsMap,
   onClose,
@@ -252,7 +254,7 @@ export function EquipmentBagModal({
                     {targetPlayer.code} 的 14 支主战球包
                   </span>
                   <span className="rounded bg-[#0E3B2B] px-2 py-0.5 text-[10px] font-bold text-[#E5C16C]">
-                    PB {targetPlayer.pb}
+                    PB {memberStats?.[targetPlayer.id]?.pb ?? targetPlayer.pb}
                   </span>
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[#4A5E53]">

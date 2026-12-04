@@ -21,7 +21,7 @@ import {
   Eye,
   Briefcase,
 } from 'lucide-react';
-import type { CoreMemberId } from '../types';
+import type { CoreMemberId, MemberStatOverride } from '../types';
 import { GAME_PLAYERS, type GamePlayer } from '../data/players';
 import { GAME_COURSES, type GameCourse, type GameHole } from '../data/gameCourses';
 import type { CustomAvatarConfig } from '../data/avatarConfig';
@@ -210,12 +210,14 @@ function buildBanter(
 export function GolfGameSection({
   defaultPlayerId,
   loggedInMemberId = null,
+  memberStats,
   avatarsMap,
   bagsMap,
   onAvatarSaved,
 }: {
   defaultPlayerId?: string | null;
   loggedInMemberId?: CoreMemberId | null;
+  memberStats?: Record<string, MemberStatOverride>;
   avatarsMap?: Record<string, Partial<CustomAvatarConfig>>;
   bagsMap?: Record<string, Partial<MemberBagConfig>>;
   onAvatarSaved?: () => Promise<void> | void;
@@ -226,6 +228,31 @@ export function GolfGameSection({
   const [selectedPlayerId, setSelectedPlayerId] = useState<string>(initialId);
   const [holeCount, setHoleCount] = useState<9 | 18>(18);
   const [flight, setFlight] = useState<GamePlayer[]>(() => drawRandomFlight(initialId));
+
+  // Merge live cloud PB stats into the 7 players and recompute live PB rank order
+  const syncedPlayers = useMemo(() => {
+    const withLivePb = GAME_PLAYERS.map((p) => {
+      const ov = memberStats?.[p.id];
+      return {
+        ...p,
+        pb: ov?.pb ?? p.pb,
+      };
+    });
+    const sorted = [...withLivePb].sort((a, b) => a.pb - b.pb || a.rank - b.rank);
+    const rankById: Record<string, number> = {};
+    sorted.forEach((p, idx) => {
+      rankById[p.id] = idx + 1;
+    });
+    return sorted.map((p) => ({
+      ...p,
+      rank: rankById[p.id],
+    }));
+  }, [memberStats]);
+
+  const resolvedFlight = useMemo(
+    () => flight.map((f) => syncedPlayers.find((sp) => sp.id === f.id) ?? f),
+    [flight, syncedPlayers],
+  );
 
   // Custom cartoon avatar & WITB equipment bag state (merges cloud + immediate local optimistic updates)
   const [localAvatars, setLocalAvatars] = useState<Record<string, Partial<CustomAvatarConfig>>>({});
@@ -293,8 +320,8 @@ export function GolfGameSection({
     [selectedCourseId],
   );
   const humanPlayer = useMemo(
-    () => GAME_PLAYERS.find((p) => p.id === selectedPlayerId) ?? GAME_PLAYERS[2],
-    [selectedPlayerId],
+    () => syncedPlayers.find((p) => p.id === selectedPlayerId) ?? syncedPlayers[0],
+    [selectedPlayerId, syncedPlayers],
   );
   const activePlayerBag = useMemo(
     () => resolveMemberBag(humanPlayer.id, mergedBags),
@@ -1007,7 +1034,7 @@ export function GolfGameSection({
               </div>
             </div>
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
-              {GAME_PLAYERS.map((p) => {
+              {syncedPlayers.map((p) => {
                 const active = p.id === selectedPlayerId;
                 return (
                   <button
@@ -1084,7 +1111,7 @@ export function GolfGameSection({
           </div>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {GAME_PLAYERS.map((p) => {
+            {syncedPlayers.map((p) => {
               const active = p.id === selectedPlayerId;
               return (
                 <button
@@ -1240,7 +1267,7 @@ export function GolfGameSection({
                 </button>
               </div>
               <div className="mt-3 flex flex-wrap gap-2.5">
-                {flight.map((member, idx) => (
+                {resolvedFlight.map((member, idx) => (
                   <div
                     key={member.id}
                     className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs ${
@@ -1285,6 +1312,7 @@ export function GolfGameSection({
           isOpen={customizerOpen}
           initialPlayerId={selectedPlayerId as CoreMemberId}
           loggedInMemberId={loggedInMemberId}
+          memberStats={memberStats}
           avatarsMap={mergedAvatars}
           onClose={() => setCustomizerOpen(false)}
           onSaved={handleAvatarModalSaved}
@@ -1295,6 +1323,7 @@ export function GolfGameSection({
           isOpen={bagModalOpen}
           initialPlayerId={bagModalPlayerId}
           loggedInMemberId={loggedInMemberId}
+          memberStats={memberStats}
           avatarsMap={mergedAvatars}
           bagsMap={mergedBags}
           onClose={() => setBagModalOpen(false)}
@@ -1897,6 +1926,7 @@ export function GolfGameSection({
         isOpen={bagModalOpen}
         initialPlayerId={bagModalPlayerId}
         loggedInMemberId={loggedInMemberId}
+        memberStats={memberStats}
         avatarsMap={mergedAvatars}
         bagsMap={mergedBags}
         onClose={() => setBagModalOpen(false)}

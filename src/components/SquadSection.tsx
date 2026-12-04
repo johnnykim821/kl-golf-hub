@@ -1438,6 +1438,7 @@ export function SquadSection({
         isOpen={bagModalOpen}
         initialPlayerId={bagModalPlayerId}
         loggedInMemberId={myMemberId}
+        memberStats={syncState.memberStats}
         avatarsMap={syncState.avatars as Record<string, Partial<CustomAvatarConfig>> | undefined}
         bagsMap={mergedBags}
         onClose={() => setBagModalOpen(false)}
