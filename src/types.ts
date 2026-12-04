@@ -152,12 +152,30 @@ export interface MemberStatOverride {
   motto?: string;
 }
 
+export type GamePbPlayerType = 'squad' | 'registered' | 'guest';
+
+export interface GamePbEntry {
+  id: string;
+  courseId: string;
+  holeCount: 9 | 18;
+  playerKey: string;
+  playerType: GamePbPlayerType;
+  displayName: string;
+  bestScore: number;
+  toPar: number;
+  birdies: number;
+  pars: number;
+  roundsPlayed: number;
+  updatedAt: string;
+}
+
 export interface ClubSyncState {
   claimedMemberIds: CoreMemberId[];
   memberStats: Record<string, MemberStatOverride>;
   rounds: RoundRecord[];
   avatars?: Record<string, Record<string, string>>;
   bags?: Record<string, Record<string, unknown>>;
+  gamePbs?: GamePbEntry[];
 }
 
 export type StorageMode = 'supabase' | 'local';

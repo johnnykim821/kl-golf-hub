@@ -21,9 +21,10 @@ import {
   Eye,
   Briefcase,
 } from 'lucide-react';
-import type { CoreMemberId, MemberStatOverride } from '../types';
+import type { AuthUser, CoreMemberId, GamePbEntry, MemberStatOverride } from '../types';
 import { GAME_PLAYERS, type GamePlayer } from '../data/players';
 import { GAME_COURSES, type GameCourse, type GameHole } from '../data/gameCourses';
+import { submitGameScore } from '../services/golfBackend';
 import type { CustomAvatarConfig } from '../data/avatarConfig';
 import {
   EQUIPMENT_SLOTS,
@@ -210,16 +211,20 @@ function buildBanter(
 export function GolfGameSection({
   defaultPlayerId,
   loggedInMemberId = null,
+  currentUser = null,
   memberStats,
   avatarsMap,
   bagsMap,
+  gamePbs,
   onAvatarSaved,
 }: {
   defaultPlayerId?: string | null;
   loggedInMemberId?: CoreMemberId | null;
+  currentUser?: AuthUser | null;
   memberStats?: Record<string, MemberStatOverride>;
   avatarsMap?: Record<string, Partial<CustomAvatarConfig>>;
   bagsMap?: Record<string, Partial<MemberBagConfig>>;
+  gamePbs?: GamePbEntry[];
   onAvatarSaved?: () => Promise<void> | void;
 } = {}) {
   const initialId = defaultPlayerId || 'jmh';
@@ -228,6 +233,23 @@ export function GolfGameSection({
   const [selectedPlayerId, setSelectedPlayerId] = useState<string>(initialId);
   const [holeCount, setHoleCount] = useState<9 | 18>(18);
   const [flight, setFlight] = useState<GamePlayer[]>(() => drawRandomFlight(initialId));
+
+  // Per-course Game PB leaderboard state (only real completed games!)
+  const [localGamePbs, setLocalGamePbs] = useState<GamePbEntry[]>([]);
+  const [pbBoardCourseId, setPbBoardCourseId] = useState<string>('bukit-jalil');
+  const [pbBoardHoles, setPbBoardHoles] = useState<9 | 18>(18);
+  const [pbSubmitBanner, setPbSubmitBanner] = useState<string | null>(null);
+  const roundInstanceIdRef = useRef<number>(0);
+  const submittedRoundIdRef = useRef<number>(-1);
+
+  const mergedGamePbs = useMemo(() => {
+    const byId = new Map<string, GamePbEntry>();
+    for (const item of gamePbs ?? []) byId.set(item.id, item);
+    for (const item of localGamePbs) byId.set(item.id, item);
+    return Array.from(byId.values()).sort(
+      (a, b) => a.bestScore - b.bestScore || a.updatedAt.localeCompare(b.updatedAt),
+    );
+  }, [gamePbs, localGamePbs]);
 
   // Merge live cloud PB stats into the 7 players and recompute live PB rank order
   const syncedPlayers = useMemo(() => {
@@ -381,6 +403,8 @@ export function GolfGameSection({
     flight.forEach((p) => {
       initScores[p.id] = [];
     });
+    roundInstanceIdRef.current = Date.now();
+    setPbSubmitBanner(null);
     setScores(initScores);
     setShowScorecardModal(false);
     setPhase('PLAYING');
@@ -960,6 +984,191 @@ export function GolfGameSection({
     setBagModalOpen(true);
   };
 
+  // Auto-submit the human player's completed round to the per-course Game PB Leaderboard
+  useEffect(() => {
+    if (phase !== 'FINISHED') return;
+    const roundId = roundInstanceIdRef.current;
+    if (!roundId || submittedRoundIdRef.current === roundId) return;
+    const humanRow = leaderboard.find((row) => row.player.id === humanPlayer.id);
+    if (!humanRow || humanRow.holesPlayed < activeHoles.length) return;
+
+    submittedRoundIdRef.current = roundId;
+    setPbBoardCourseId(course.id);
+    setPbBoardHoles(holeCount);
+
+    void submitGameScore({
+      currentUser,
+      courseId: course.id,
+      holeCount,
+      score: humanRow.total,
+      toPar: humanRow.toPar,
+      birdies: humanRow.birdies,
+      pars: humanRow.pars,
+    })
+      .then((res) => {
+        setLocalGamePbs((prev) => [
+          ...prev.filter((item) => item.id !== res.entry.id),
+          res.entry,
+        ]);
+        const scopeTag = res.scope === 'cloud' ? '（已同步云端全员榜单）' : '（已保存至本机榜单）';
+        setPbSubmitBanner(
+          res.isNewPb
+            ? `🔥 新纪录！你以「${res.entry.displayName}」打出 ${res.entry.bestScore} 杆（${formatToPar(res.entry.toPar)}），已刷新【${course.nameZh} · ${holeCount}洞】游戏 PB！${scopeTag}`
+            : `⛳ 本局成绩已计入「${res.entry.displayName}」战绩（当前【${course.nameZh} · ${holeCount}洞】个人游戏 PB 为 ${res.entry.bestScore} 杆）${scopeTag}`,
+        );
+        if (res.scope === 'cloud' && onAvatarSaved) {
+          void onAvatarSaved();
+        }
+      })
+      .catch(() => {
+        // ignore transient submission errors
+      });
+  }, [
+    phase,
+    leaderboard,
+    humanPlayer.id,
+    activeHoles.length,
+    course.id,
+    course.nameZh,
+    holeCount,
+    currentUser,
+    onAvatarSaved,
+  ]);
+
+  const renderCoursePbBoard = (targetCourseId: string, targetHoles: 9 | 18, allowSwitch: boolean) => {
+    const targetCourse = GAME_COURSES.find((c) => c.id === targetCourseId) ?? GAME_COURSES[0];
+    const entries = mergedGamePbs.filter(
+      (item) => item.courseId === targetCourseId && item.holeCount === targetHoles,
+    );
+
+    return (
+      <div className="rounded-2xl border border-[#C59B42]/45 bg-white p-5 shadow-sm">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
+              <Trophy className="h-4 w-4 text-[#C59B42]" />
+              <span>
+                {allowSwitch ? '各球场小游戏 PB 排行榜' : `${targetCourse.nameZh} · ${targetHoles} 洞游戏 PB 排行榜`}
+              </span>
+            </h3>
+            <p className="mt-0.5 text-[11px] text-[#5B6E64]">
+              仅统计真实玩家完赛成绩（7 位球友显示代码 · 非 7 人注册用户显示用户名 · 未登录显示 访客1/2/3）
+            </p>
+          </div>
+
+          {allowSwitch && (
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex rounded-xl bg-[#F3F1E8] p-1 text-xs">
+                {GAME_COURSES.map((c) => {
+                  const active = c.id === targetCourseId;
+                  return (
+                    <button
+                      key={`pb-tab-${c.id}`}
+                      type="button"
+                      onClick={() => setPbBoardCourseId(c.id)}
+                      className={`cursor-pointer rounded-lg px-2.5 py-1 font-bold transition ${
+                        active
+                          ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-xs'
+                          : 'text-[#4A5E53] hover:text-[#0E3B2B]'
+                      }`}
+                    >
+                      {c.nameZh.replace(' 主场', '').replace(' 西场', '')}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="inline-flex rounded-xl bg-[#F3F1E8] p-1 text-xs">
+                {([18, 9] as const).map((hc) => (
+                  <button
+                    key={`pb-holes-${hc}`}
+                    type="button"
+                    onClick={() => setPbBoardHoles(hc)}
+                    className={`cursor-pointer rounded-lg px-2.5 py-1 font-bold transition ${
+                      targetHoles === hc
+                        ? 'bg-[#C59B42] text-[#0E3B2B]'
+                        : 'text-[#4A5E53] hover:text-[#0E3B2B]'
+                    }`}
+                  >
+                    {hc}洞
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {entries.length === 0 ? (
+          <div className="mt-4 rounded-xl border border-dashed border-[#14533C]/20 bg-[#FAF8F2] px-4 py-6 text-center">
+            <div className="text-sm font-bold text-[#0E3B2B]">
+              ⛳ 【{targetCourse.nameZh} · {targetHoles} 洞】排行榜虚位以待！
+            </div>
+            <p className="mt-1 text-xs text-[#5B6E64]">
+              当前还没有玩家在此球场完成 {targetHoles} 洞游戏，完成一局即可抢占榜首成为球场纪录保持者！
+            </p>
+          </div>
+        ) : (
+          <div className="mt-4 space-y-2">
+            {entries.map((entry, idx) => {
+              const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+              const roleBadge =
+                entry.playerType === 'squad'
+                  ? { text: '核心球友', cls: 'bg-[#0E3B2B] text-[#E5C16C]' }
+                  : entry.playerType === 'registered'
+                    ? { text: '注册球友', cls: 'bg-sky-100 text-sky-900' }
+                    : { text: '访客玩家', cls: 'bg-slate-200 text-slate-700' };
+              return (
+                <div
+                  key={entry.id}
+                  className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs ${
+                    idx === 0
+                      ? 'border-[#C59B42] bg-[#FAF7EE]'
+                      : 'border-[#14533C]/12 bg-[#FCFBF8]'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-mono-num w-6 text-center text-sm font-extrabold text-[#0E3B2B]">
+                      {medal}
+                    </span>
+                    <div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-sm font-extrabold text-[#0E3B2B]">
+                          {entry.displayName}
+                        </span>
+                        <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${roleBadge.cls}`}>
+                          {roleBadge.text}
+                        </span>
+                      </div>
+                      <div className="mt-0.5 text-[10px] text-[#64786D]">
+                        {entry.birdies} 鸟 · {entry.pars} 帕 · 完赛 {entry.roundsPlayed} 局
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`font-mono-num rounded-lg px-2 py-0.5 text-xs font-bold ${
+                        entry.toPar < 0
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : entry.toPar === 0
+                            ? 'bg-[#E8F0EC] text-[#0E3B2B]'
+                            : 'bg-[#F3F1E8] text-[#7A5913]'
+                      }`}
+                    >
+                      {formatToPar(entry.toPar)}
+                    </span>
+                    <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-extrabold text-[#E5C16C]">
+                      {entry.bestScore} 杆
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    );
+  };
+
   // =========================================================================
   // RENDER: LOBBY
   // =========================================================================
@@ -990,7 +1199,10 @@ export function GolfGameSection({
 
             <div className="inline-flex self-start rounded-xl bg-black/25 p-1 text-xs">
               <button
-                onClick={() => setHoleCount(18)}
+                onClick={() => {
+                  setHoleCount(18);
+                  setPbBoardHoles(18);
+                }}
                 className={`cursor-pointer rounded-lg px-3.5 py-2 font-bold transition ${
                   holeCount === 18 ? 'bg-[#C59B42] text-[#0E3B2B]' : 'text-[#CBE0D4] hover:text-white'
                 }`}
@@ -998,7 +1210,10 @@ export function GolfGameSection({
                 标准 18 洞
               </button>
               <button
-                onClick={() => setHoleCount(9)}
+                onClick={() => {
+                  setHoleCount(9);
+                  setPbBoardHoles(9);
+                }}
                 className={`cursor-pointer rounded-lg px-3.5 py-2 font-bold transition ${
                   holeCount === 9 ? 'bg-[#C59B42] text-[#0E3B2B]' : 'text-[#CBE0D4] hover:text-white'
                 }`}
@@ -1071,10 +1286,16 @@ export function GolfGameSection({
           <div className="mt-3 grid gap-3 md:grid-cols-3">
             {GAME_COURSES.map((c) => {
               const active = c.id === selectedCourseId;
+              const courseLeader = mergedGamePbs.find(
+                (item) => item.courseId === c.id && item.holeCount === holeCount,
+              );
               return (
                 <button
                   key={c.id}
-                  onClick={() => setSelectedCourseId(c.id)}
+                  onClick={() => {
+                    setSelectedCourseId(c.id);
+                    setPbBoardCourseId(c.id);
+                  }}
                   className={`cursor-pointer text-left rounded-xl border p-4 transition ${
                     active
                       ? 'border-[#C59B42] bg-[#FAF7EE] ring-2 ring-[#C59B42]/25'
@@ -1092,11 +1313,19 @@ export function GolfGameSection({
                     <span>{c.difficultyLabel}</span>
                     <span className="font-semibold text-[#14533C]">{c.greenSpeedLabel}</span>
                   </div>
+                  <div className="mt-2 rounded-lg bg-[#0E3B2B]/6 px-2.5 py-1 text-[10px] font-bold text-[#0E3B2B]">
+                    {courseLeader
+                      ? `🏆 ${holeCount}洞纪录：${courseLeader.displayName} · ${courseLeader.bestScore} 杆 (${formatToPar(courseLeader.toPar)})`
+                      : `🏆 ${holeCount}洞纪录：暂无记录，等你登顶`}
+                  </div>
                 </button>
               );
             })}
           </div>
         </div>
+
+        {/* Per-Course Real Player Game PB Leaderboard */}
+        {renderCoursePbBoard(pbBoardCourseId, pbBoardHoles, true)}
 
         {/* Step 2: Select Yourself (7 friends ordered High -> Low) */}
         <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
@@ -1341,6 +1570,12 @@ export function GolfGameSection({
     const totalPar = activeHoles.reduce((a, b) => a + b.par, 0);
     return (
       <section className="space-y-6">
+        {pbSubmitBanner && (
+          <div className="rounded-xl border border-[#C59B42] bg-[#FAF7EE] px-4 py-3 text-xs font-extrabold text-[#0E3B2B] shadow-sm">
+            {pbSubmitBanner}
+          </div>
+        )}
+
         <div className="rounded-2xl bg-gradient-to-br from-[#0E3B2B] via-[#14533C] to-[#0A291E] p-6 text-white shadow-lg md:p-8">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div>
@@ -1410,6 +1645,9 @@ export function GolfGameSection({
             ))}
           </div>
         </div>
+
+        {/* Live Per-Course Game PB Leaderboard right after finishing */}
+        {renderCoursePbBoard(course.id, holeCount, false)}
 
         {/* Full 18-Hole PGA Scorecard Table */}
         <div className="overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">

@@ -242,9 +242,11 @@ export default function App() {
           <GolfGameSection
             defaultPlayerId={currentUser?.squadMemberId ?? null}
             loggedInMemberId={currentUser?.squadMemberId ?? null}
+            currentUser={currentUser}
             memberStats={syncState.memberStats}
             avatarsMap={syncState.avatars as Record<string, Partial<CustomAvatarConfig>> | undefined}
             bagsMap={syncState.bags as Record<string, Partial<MemberBagConfig>> | undefined}
+            gamePbs={syncState.gamePbs}
             onAvatarSaved={refreshClubState}
           />
         )}

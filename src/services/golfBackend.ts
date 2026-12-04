@@ -2,6 +2,8 @@ import type {
   AuthUser,
   ClubSyncState,
   CoreMemberId,
+  GamePbEntry,
+  GamePbPlayerType,
   MemberStatOverride,
   RoundRecord,
   StorageMode,
@@ -30,6 +32,9 @@ const LOCAL_STATS_KEY = 'kl_golf_local_member_stats_v2';
 const LOCAL_ROUNDS_KEY = 'kl_golf_local_rounds_v2';
 const LOCAL_AVATARS_KEY = 'kl_golf_local_avatars_v1';
 const LOCAL_BAGS_KEY = 'kl_golf_local_bags_v1';
+const LOCAL_GAME_PBS_KEY = 'kl_golf_local_game_pbs_v1';
+const LOCAL_GUEST_ID_KEY = 'kl_golf_guest_browser_id_v1';
+const LOCAL_GUEST_MAP_KEY = 'kl_golf_local_guest_nums_v1';
 
 // Keeps latest merged cloud JSONB per member so saving avatar never overwrites _bag and vice versa
 let cachedMemberBlobs: Record<string, Record<string, unknown>> = {};
@@ -147,9 +152,40 @@ function splitMemberBlobs(
   return { avatars, bags };
 }
 
+function getOrCreateGuestBrowserId(): string {
+  try {
+    const existing = localStorage.getItem(LOCAL_GUEST_ID_KEY);
+    if (existing) return existing;
+    const created = `g-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    localStorage.setItem(LOCAL_GUEST_ID_KEY, created);
+    return created;
+  } catch {
+    return `g-mem-${Math.random().toString(36).slice(2, 8)}`;
+  }
+}
+
+function getLocalGuestNumber(guestId: string): number {
+  const map = readJson<Record<string, number>>(LOCAL_GUEST_MAP_KEY, {});
+  if (map[guestId]) return map[guestId];
+  const nextNum = Object.values(map).reduce((m, v) => Math.max(m, v), 0) + 1;
+  map[guestId] = nextNum;
+  writeJson(LOCAL_GUEST_MAP_KEY, map);
+  return nextNum;
+}
+
+function mergeGamePbLists(localList: GamePbEntry[], cloudList: GamePbEntry[]): GamePbEntry[] {
+  const byId = new Map<string, GamePbEntry>();
+  for (const item of localList) byId.set(item.id, item);
+  for (const item of cloudList) byId.set(item.id, item);
+  return Array.from(byId.values()).sort(
+    (a, b) => a.bestScore - b.bestScore || a.updatedAt.localeCompare(b.updatedAt),
+  );
+}
+
 export async function fetchClubSyncState(): Promise<ClubSyncState> {
   const localAvatars = readJson<Record<string, Record<string, string>>>(LOCAL_AVATARS_KEY, {});
   const localBags = readJson<Record<string, Record<string, unknown>>>(LOCAL_BAGS_KEY, {});
+  const localGamePbs = readJson<GamePbEntry[]>(LOCAL_GAME_PBS_KEY, []);
 
   if (STORAGE_MODE === 'supabase') {
     const cloud = await supabaseRpc<ClubSyncState>('kl_get_state');
@@ -160,6 +196,7 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
       ...cloud,
       avatars: { ...localAvatars, ...cloudAvatars },
       bags: { ...localBags, ...cloudBags },
+      gamePbs: mergeGamePbLists(localGamePbs, cloud.gamePbs ?? []),
     };
   }
 
@@ -169,7 +206,126 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
     .filter((id): id is CoreMemberId => id !== null);
   const memberStats = readJson<Record<string, MemberStatOverride>>(LOCAL_STATS_KEY, {});
   const rounds = readJson<RoundRecord[]>(LOCAL_ROUNDS_KEY, []);
-  return { claimedMemberIds, memberStats, rounds, avatars: localAvatars, bags: localBags };
+  return {
+    claimedMemberIds,
+    memberStats,
+    rounds,
+    avatars: localAvatars,
+    bags: localBags,
+    gamePbs: localGamePbs,
+  };
+}
+
+export async function submitGameScore(params: {
+  currentUser: AuthUser | null;
+  courseId: string;
+  holeCount: 9 | 18;
+  score: number;
+  toPar: number;
+  birdies: number;
+  pars: number;
+}): Promise<{ entry: GamePbEntry; isNewPb: boolean; scope: 'cloud' | 'local' }> {
+  const token = getStoredToken();
+  const guestId = getOrCreateGuestBrowserId();
+
+  // Try cloud RPC first when Supabase is configured
+  if (STORAGE_MODE === 'supabase') {
+    try {
+      const res = await supabaseRpc<{ isNewPb: boolean; entry: GamePbEntry }>(
+        'kl_submit_game_score',
+        {
+          p_token: token ?? null,
+          p_guest_id: guestId,
+          p_course_id: params.courseId,
+          p_hole_count: params.holeCount,
+          p_score: params.score,
+          p_to_par: params.toPar,
+          p_birdies: params.birdies,
+          p_pars: params.pars,
+        },
+      );
+      // Also mirror into local storage so UI updates instantly
+      const localList = readJson<GamePbEntry[]>(LOCAL_GAME_PBS_KEY, []);
+      const filtered = localList.filter((item) => item.id !== res.entry.id);
+      writeJson(LOCAL_GAME_PBS_KEY, [...filtered, res.entry]);
+      return { entry: res.entry, isNewPb: res.isNewPb, scope: 'cloud' };
+    } catch {
+      // Gracefully fall back to local persistence if upgrade_game_pb.sql hasn't been executed yet
+    }
+  }
+
+  // Local fallback with exact same naming rules:
+  // 7 squad members -> ADX/JHM/JMH/CSL/CLT/LMZ/LJ
+  // registered non-squad -> username
+  // guest -> 访客1, 访客2, 访客3...
+  let playerKey: string;
+  let playerType: GamePbPlayerType;
+  let displayName: string;
+
+  if (params.currentUser) {
+    if (params.currentUser.squadMemberId) {
+      playerKey = `squad:${params.currentUser.squadMemberId}`;
+      playerType = 'squad';
+      displayName = params.currentUser.squadMemberId.toUpperCase();
+    } else {
+      playerKey = `user:${params.currentUser.id}`;
+      playerType = 'registered';
+      displayName = params.currentUser.username;
+    }
+  } else {
+    const guestNum = getLocalGuestNumber(guestId);
+    playerKey = `guest:${guestId}`;
+    playerType = 'guest';
+    displayName = `访客${guestNum}`;
+  }
+
+  const rowId = `${params.courseId}:${params.holeCount}:${playerKey}`;
+  const existingList = readJson<GamePbEntry[]>(LOCAL_GAME_PBS_KEY, []);
+  const prev = existingList.find((item) => item.id === rowId);
+  const nowIso = new Date().toISOString();
+
+  let isNewPb = false;
+  let entry: GamePbEntry;
+
+  if (!prev) {
+    isNewPb = true;
+    entry = {
+      id: rowId,
+      courseId: params.courseId,
+      holeCount: params.holeCount,
+      playerKey,
+      playerType,
+      displayName,
+      bestScore: params.score,
+      toPar: params.toPar,
+      birdies: params.birdies,
+      pars: params.pars,
+      roundsPlayed: 1,
+      updatedAt: nowIso,
+    };
+  } else if (params.score < prev.bestScore) {
+    isNewPb = true;
+    entry = {
+      ...prev,
+      displayName,
+      bestScore: params.score,
+      toPar: params.toPar,
+      birdies: params.birdies,
+      pars: params.pars,
+      roundsPlayed: prev.roundsPlayed + 1,
+      updatedAt: nowIso,
+    };
+  } else {
+    entry = {
+      ...prev,
+      displayName,
+      roundsPlayed: prev.roundsPlayed + 1,
+    };
+  }
+
+  const nextList = [...existingList.filter((item) => item.id !== rowId), entry];
+  writeJson(LOCAL_GAME_PBS_KEY, nextList);
+  return { entry, isNewPb, scope: 'local' };
 }
 
 export async function saveMemberAvatar(
