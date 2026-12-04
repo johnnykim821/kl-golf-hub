@@ -1,270 +1,599 @@
-import { useEffect, useState } from 'react';
-import { Compass, Flag, Grid, Maximize2, Target, Waves } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import L from 'leaflet';
+import {
+  Compass,
+  ExternalLink,
+  Flag,
+  Grid,
+  Maximize2,
+  Satellite,
+  Target,
+  Waves,
+  BookOpen,
+} from 'lucide-react';
 import { getCourseHolePlans, type CourseHolePlan } from '../data/allCourseHoles';
+import realCourseMapsRaw from '../data/realCourseMaps.json';
+import coursesJson from '../data/courses.json';
+
+interface RealOsmHoleMap {
+  hole: number;
+  par: number | null;
+  lengthM: number;
+  bearingDeg: number;
+  teeLatLng: [number, number];
+  greenLatLng: [number, number];
+  line: [number, number][];
+  fairways: [number, number][][];
+  greens: [number, number][][];
+  bunkers: [number, number][][];
+  tees: [number, number][][];
+  waters: [number, number][][];
+}
+
+interface RealCourseMapBundle {
+  holeCount: number;
+  holes: Record<string, RealOsmHoleMap>;
+}
+
+const REAL_MAPS = realCourseMapsRaw as unknown as Record<string, RealCourseMapBundle>;
+
+export const OFFICIAL_COURSE_GUIDE_URLS: Record<string, { label: string; url: string }> = {
+  'bukit-jalil': { label: 'Berjaya Clubs 武吉加里尔官网', url: 'https://www.berjayaclubs.com/jalil/' },
+  klgcc: { label: 'KLGCC 西场官方逐洞图', url: 'https://www.klgcc.com/golf/the-courses/west-course' },
+  'the-mines': { label: 'The Mines 官网球场指南', url: 'https://www.theminesgolf.com/' },
+  'kota-permai': { label: 'Kota Permai 官方 18 洞图', url: 'https://www.kotapermai.com.my/' },
+  saujana: { label: 'Saujana Palm 官方逐洞图', url: 'https://www.saujanagolf.com.my/palmcourse/' },
+  glenmarie: { label: 'Glenmarie 官网球场指南', url: 'https://www.glenmarie.com.my/' },
+  tropicana: { label: 'Tropicana 官网球场指南', url: 'https://www.tropicanagolf.com/' },
+  'palm-garden': { label: 'Palm Garden 官网球场指南', url: 'https://www.palmgardengolf.com/' },
+  rsgc: { label: 'RSGC 皇家雪兰莪官网', url: 'https://www.thersgc.com/' },
+  kgns: { label: 'KGNS 梳邦国家官网', url: 'https://www.subanggolf.com/' },
+  'seri-selangor': { label: 'Seri Selangor 官网', url: 'https://www.seriselangor.com/' },
+  'sungai-long': { label: 'Sungai Long 官网', url: 'https://www.slgcc.com.my/' },
+  kinrara: { label: 'Kinrara Golf 球场信息', url: 'https://www.kinraragolf.com/' },
+};
+
+export function getRealHoleGeometry(courseId: string, holeNumber: number): RealOsmHoleMap | null {
+  return REAL_MAPS[courseId]?.holes?.[String(holeNumber)] ?? null;
+}
 
 interface HoleBlueprintSvgProps {
+  courseId?: string;
   hole: CourseHolePlan;
   yards?: number;
   compact?: boolean;
   showRoute?: boolean;
 }
 
-function centerXAt(t: number, curve: number): number {
-  return Math.sin(t * Math.PI) * curve * 46;
-}
-
 /**
- * Caddie Yardage-Book 2D Architectural Blueprint SVG for a single golf hole.
- * Supports both compact card thumbnails and detailed interactive hole inspection.
+ * Authentic Vertical Printed Club Scorecard / Yardage Book Hole Map (Tee Bottom -> Green Top).
+ * Automatically uses REAL OpenStreetMap GPS geometry (exact fairway, green, bunker, water polygons
+ * & compass bearing) when available, and gracefully renders an organic hand-illustrated club
+ * scorecard layout for courses without OSM per-hole polygons.
  */
 export function HoleBlueprintSvg({
+  courseId = 'bukit-jalil',
   hole,
   yards,
   compact = false,
   showRoute = true,
 }: HoleBlueprintSvgProps) {
-  const W = 340;
-  const H = 136;
-  const startX = 34;
-  const endX = 296;
-  const midY = 68;
+  const realHole = getRealHoleGeometry(courseId, hole.hole);
   const displayYards = yards ?? hole.whiteYards;
 
-  // Build smooth curved fairway polygon from tee (t=0) to green (t=1)
-  const samples = 14;
-  const halfW = (compact ? 17 : 19) * hole.fairwayWidth;
-  const topPts: string[] = [];
-  const botPts: string[] = [];
+  // Vertical Scorecard Portrait Aspect Ratio (just like real club yardage books & scorecards!)
+  const W = 220;
+  const H = compact ? 250 : 320;
+  const padX = 24;
+  const topY = 38;
+  const botY = H - 36;
 
-  for (let i = 0; i <= samples; i++) {
-    const t = i / samples;
-    const x = startX + t * (endX - startX);
-    const cy = midY + centerXAt(t, hole.curve);
-    const taper = t < 0.14 ? 0.65 + t * 2.5 : t > 0.85 ? 0.85 : 1.0;
-    const hw = halfW * taper;
-    topPts.push(`${x.toFixed(1)},${(cy - hw).toFixed(1)}`);
-    botPts.unshift(`${x.toFixed(1)},${(cy + hw).toFixed(1)}`);
+  if (realHole) {
+    // Compute clean bounding box from real GPS hole line + nearby greens/bunkers
+    const allRefPts: [number, number][] = [
+      ...realHole.line,
+      ...realHole.greens.flat(),
+      ...realHole.bunkers.flat(),
+    ];
+    let minX = -46;
+    let maxX = 46;
+    let minY = -18;
+    let maxY = realHole.lengthM + 26;
+
+    allRefPts.forEach(([x, y]) => {
+      if (Math.abs(x) <= 95 && y >= -35 && y <= realHole.lengthM + 45) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    });
+
+    const spanX = Math.max(96, maxX - minX + 26);
+    const spanY = Math.max(120, maxY - minY + 18);
+    const scale = Math.min((W - padX * 2) / spanX, (botY - topY) / spanY);
+    const midWorldX = (minX + maxX) / 2;
+    const midWorldY = (minY + maxY) / 2;
+
+    const toSvg = ([wx, wy]: [number, number]): [number, number] => [
+      W / 2 + (wx - midWorldX) * scale,
+      (topY + botY) / 2 - (wy - midWorldY) * scale,
+    ];
+
+    const polyStr = (pts: [number, number][]) =>
+      pts.map((p) => toSvg(p).map((v) => v.toFixed(1)).join(',')).join(' ');
+
+    const teeSvg = toSvg(realHole.line[0]);
+    const greenSvg = toSvg(realHole.line[realHole.line.length - 1]);
+    const linePtsStr = polyStr(realHole.line);
+
+    // Synthesize a clean organic fairway band along the real GPS centerline ONLY if OSM didn't map fairway polygons
+    const hasRealFairways = realHole.fairways.length > 0;
+    const hasRealGreens = realHole.greens.length > 0;
+
+    // 100yd / 150yd / 200yd arcs from real green (1 yd = 0.9144 m)
+    const yardArcs = hole.par === 3 ? [] : hole.par === 4 ? [100, 150] : [100, 150, 200];
+
+    return (
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="block w-full select-none rounded-xl border border-[#C59B42]/45 bg-[#F6F1E2] shadow-inner"
+        aria-label={`第 ${hole.hole} 洞官方记分卡实测平面图`}
+      >
+        {/* Warm Ivory Printed Scorecard Paper Background */}
+        <rect x="0" y="0" width={W} height={H} rx="10" fill="#F6F1E2" />
+        {/* Subtle inner yardage book frame */}
+        <rect x="5" y="5" width={W - 10} height={H - 10} rx="7" fill="#E6EFE1" stroke="#C59B42" strokeWidth="1" />
+
+        {/* Subtle topographic terrain lines */}
+        <path
+          d={`M 10 ${H * 0.28} Q ${W * 0.5} ${H * 0.22} ${W - 10} ${H * 0.31}`}
+          fill="none"
+          stroke="#C8DBC0"
+          strokeWidth="1"
+          strokeDasharray="3 4"
+        />
+        <path
+          d={`M 10 ${H * 0.68} Q ${W * 0.5} ${H * 0.74} ${W - 10} ${H * 0.64}`}
+          fill="none"
+          stroke="#C8DBC0"
+          strokeWidth="1"
+          strokeDasharray="3 4"
+        />
+
+        {/* Real Water Hazards (OSM Polygons!) */}
+        {realHole.waters.map((poly, idx) => (
+          <g key={`w-${idx}`}>
+            <polygon
+              points={polyStr(poly)}
+              fill="#65B8DF"
+              stroke="#2C7DA8"
+              strokeWidth="1.2"
+              opacity="0.9"
+            />
+          </g>
+        ))}
+
+        {/* Real Fairways (OSM Polygons) OR Real-Centerline Corridor */}
+        {hasRealFairways ? (
+          realHole.fairways.map((poly, idx) => (
+            <polygon
+              key={`fw-${idx}`}
+              points={polyStr(poly)}
+              fill="#8FD183"
+              stroke="#4C9B53"
+              strokeWidth="1.2"
+            />
+          ))
+        ) : (
+          <polyline
+            points={linePtsStr}
+            fill="none"
+            stroke="#8FD183"
+            strokeWidth={Math.max(18, 30 * scale)}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        )}
+
+        {/* Real Tee Boxes */}
+        {realHole.tees.map((poly, idx) => (
+          <polygon
+            key={`tee-${idx}`}
+            points={polyStr(poly)}
+            fill="#5BB365"
+            stroke="#1F5C38"
+            strokeWidth="1"
+          />
+        ))}
+
+        {/* Real Sand Bunkers (OSM Polygons with printed bevel!) */}
+        {realHole.bunkers.map((poly, idx) => (
+          <polygon
+            key={`bk-${idx}`}
+            points={polyStr(poly)}
+            fill="#F4E3B2"
+            stroke="#B69652"
+            strokeWidth="1.1"
+          />
+        ))}
+
+        {/* Real Putting Greens (OSM Polygons) */}
+        {hasRealGreens ? (
+          realHole.greens.map((poly, idx) => (
+            <polygon
+              key={`gr-${idx}`}
+              points={polyStr(poly)}
+              fill="#4EB961"
+              stroke="#14533C"
+              strokeWidth="1.3"
+            />
+          ))
+        ) : (
+          <ellipse
+            cx={greenSvg[0]}
+            cy={greenSvg[1]}
+            rx="14"
+            ry="11"
+            fill="#4EB961"
+            stroke="#14533C"
+            strokeWidth="1.3"
+          />
+        )}
+
+        {/* 100yd / 150yd / 200yd Distance Arcs from Green Center (Real Yardage Book!) */}
+        {!compact &&
+          yardArcs.map((yd) => {
+            const rPx = yd * 0.9144 * scale;
+            if (rPx > botY - topY - 12 || rPx < 18) return null;
+            return (
+              <g key={`arc-${yd}`}>
+                <circle
+                  cx={greenSvg[0]}
+                  cy={greenSvg[1]}
+                  r={rPx}
+                  fill="none"
+                  stroke="#0E3B2B"
+                  strokeWidth="0.7"
+                  strokeDasharray="3 3"
+                  opacity="0.38"
+                />
+                <text
+                  x={Math.min(W - 22, greenSvg[0] + rPx * 0.52)}
+                  y={Math.min(botY - 6, greenSvg[1] + rPx * 0.86)}
+                  fontSize="7.5"
+                  fontWeight="700"
+                  fill="#0E3B2B"
+                  opacity="0.75"
+                >
+                  {yd}y
+                </text>
+              </g>
+            );
+          })}
+
+        {/* Real GPS Hole Centerline (Tee -> Dogleg -> Pin) */}
+        {showRoute && (
+          <polyline
+            points={linePtsStr}
+            fill="none"
+            stroke="#0E3B2B"
+            strokeWidth={compact ? '1.2' : '1.5'}
+            strokeDasharray="4 3"
+            opacity="0.7"
+          />
+        )}
+
+        {/* Tee Marker Dot */}
+        <circle cx={teeSvg[0]} cy={teeSvg[1]} r="4" fill="#FFFFFF" stroke="#0E3B2B" strokeWidth="1.4" />
+        <text
+          x={teeSvg[0]}
+          y={Math.min(H - 12, teeSvg[1] + 13)}
+          textAnchor="middle"
+          fontSize="7.5"
+          fontWeight="800"
+          fill="#0E3B2B"
+        >
+          TEE
+        </text>
+
+        {/* Flagstick on Green */}
+        <circle cx={greenSvg[0]} cy={greenSvg[1]} r="2.6" fill="#0E3B2B" />
+        <line x1={greenSvg[0]} y1={greenSvg[1]} x2={greenSvg[0]} y2={greenSvg[1] - 15} stroke="#0E3B2B" strokeWidth="1.5" />
+        <polygon
+          points={`${greenSvg[0]},${greenSvg[1] - 15} ${greenSvg[0] + 10},${greenSvg[1] - 11.5} ${greenSvg[0]},${greenSvg[1] - 8}`}
+          fill="#D97706"
+        />
+
+        {/* Printed Header Stamp: Hole # + Par + Real GPS Tag */}
+        <rect x="10" y="10" width="90" height="20" rx="5" fill="#0E3B2B" />
+        <text x="55" y="23" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#E5C16C">
+          HOLE {hole.hole} · PAR {hole.par}
+        </text>
+
+        {/* Real North Compass Arrow rotated by exact GPS bearing! */}
+        <g transform={`translate(${W - 24}, 23)`}>
+          <circle cx="0" cy="0" r="11" fill="#F6F1E2" stroke="#0E3B2B" strokeWidth="1" />
+          <g transform={`rotate(${-realHole.bearingDeg})`}>
+            <polygon points="0,-8 3,2 0,0 -3,2" fill="#B91C1C" />
+            <polygon points="0,8 2.5,0 0,1.5 -2.5,0" fill="#0E3B2B" />
+          </g>
+          <text x="0" y="18" textAnchor="middle" fontSize="6.5" fontWeight="800" fill="#0E3B2B">
+            N
+          </text>
+        </g>
+
+        {/* Bottom Printed Yardage & GPS Badge */}
+        <rect x="10" y={H - 24} width="64" height="15" rx="4" fill="#0E3B2B" opacity="0.9" />
+        <text x="42" y={H - 14} textAnchor="middle" fontSize="8" fontWeight="700" fill="#FFFFFF">
+          {displayYards} YDS
+        </text>
+
+        <rect x={W - 68} y={H - 24} width="58" height="15" rx="4" fill="#14533C" opacity="0.85" />
+        <text x={W - 39} y={H - 14} textAnchor="middle" fontSize="7.2" fontWeight="700" fill="#A7F3D0">
+          GPS实测图
+        </text>
+      </svg>
+    );
   }
-  const fairwayPolygon = [...topPts, ...botPts].join(' ');
 
-  const greenY = midY + centerXAt(1, hole.curve);
-  const teeY = midY;
+  // =========================================================================
+  // FALLBACK: Vertical Printed Scorecard Hand-Illustrated Map (for 5 courses without OSM hole lines)
+  // =========================================================================
+  const midX = W / 2;
+  const fTeeY = H - 42;
+  const fGreenY = 54;
+  const bendX = midX + hole.curve * 58;
+  const midY = (fTeeY + fGreenY) / 2;
+  const greenX = midX + hole.curve * 22;
 
-  // Recommended shot route waypoints (1 hop Par 3, 2 hops Par 4, 3 hops Par 5)
-  const landingPoints: { x: number; y: number; label: string }[] = [];
-  if (hole.par === 4) {
-    const t1 = 0.58;
-    landingPoints.push({
-      x: startX + t1 * (endX - startX),
-      y: midY + centerXAt(t1, hole.curve),
-      label: `${Math.round(displayYards * 0.58)}yd`,
-    });
-  } else if (hole.par === 5) {
-    const t1 = 0.42;
-    const t2 = 0.76;
-    landingPoints.push({
-      x: startX + t1 * (endX - startX),
-      y: midY + centerXAt(t1, hole.curve),
-      label: `${Math.round(displayYards * 0.42)}yd`,
-    });
-    landingPoints.push({
-      x: startX + t2 * (endX - startX),
-      y: midY + centerXAt(t2, hole.curve),
-      label: `${Math.round(displayYards * 0.76)}yd`,
-    });
-  }
-
-  const routePath = [
-    `${startX},${teeY}`,
-    ...landingPoints.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`),
-    `${endX},${greenY}`,
-  ].join(' ');
-
-  // Decorative treeline clusters placed deterministically around hole borders
-  const trees = [
-    { x: 74, y: 16, r: 9 },
-    { x: 132, y: 14, r: 10 },
-    { x: 205, y: 15, r: 8.5 },
-    { x: 268, y: 18, r: 9 },
-    { x: 88, y: 120, r: 9.5 },
-    { x: 158, y: 122, r: 10 },
-    { x: 230, y: 120, r: 8.5 },
-    { x: 318, y: 36, r: 9 },
-    { x: 320, y: 104, r: 9.5 },
-  ];
-
-  // Distance stakes along fairway for Par 4 / Par 5
-  const stake150X = endX - Math.min(180, (150 / Math.max(250, displayYards)) * (endX - startX));
-  const stake100X = endX - Math.min(140, (100 / Math.max(250, displayYards)) * (endX - startX));
+  const fwWidth = 22 * hole.fairwayWidth;
+  // Organic vertical curved fairway path (Tee bottom -> Green top)
+  const fwPath = `
+    M ${midX - 11} ${fTeeY}
+    Q ${bendX - fwWidth} ${midY} ${greenX - 14} ${fGreenY + 12}
+    L ${greenX + 14} ${fGreenY + 12}
+    Q ${bendX + fwWidth} ${midY} ${midX + 11} ${fTeeY}
+    Z
+  `;
 
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
-      className="block w-full select-none rounded-xl border border-[#14533C]/15 bg-[#1D573A]"
-      aria-label={`第 ${hole.hole} 洞平面图`}
+      className="block w-full select-none rounded-xl border border-[#C59B42]/45 bg-[#F6F1E2] shadow-inner"
+      aria-label={`第 ${hole.hole} 洞记分卡平面图`}
     >
-      {/* Rough Background + Subtle Mow Stripes */}
-      <rect x="0" y="0" width={W} height={H} fill="#215E40" />
-      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-        <rect
-          key={i}
-          x={i * 40}
-          y="0"
-          width="20"
-          height={H}
-          fill="#1D5439"
-          opacity="0.55"
-        />
-      ))}
+      <rect x="0" y="0" width={W} height={H} rx="10" fill="#F6F1E2" />
+      <rect x="5" y="5" width={W - 10} height={H - 10} rx="7" fill="#E6EFE1" stroke="#C59B42" strokeWidth="1" />
 
-      {/* Perimeter Tree Canopies */}
-      {trees.map((tr, i) => (
-        <g key={i} opacity="0.72">
-          <circle cx={tr.x + 2} cy={tr.y + 2} r={tr.r} fill="#103724" />
-          <circle cx={tr.x} cy={tr.y} r={tr.r} fill="#164A31" />
-          <circle cx={tr.x - 2} cy={tr.y - 2} r={tr.r * 0.55} fill="#266E49" />
+      {/* Organic Tree Clusters lining rough */}
+      {[
+        [28, 74], [24, 128], [32, 185], [190, 82], [194, 140], [186, 198],
+      ].map(([tx, ty], i) => (
+        <g key={i} opacity="0.65">
+          <circle cx={tx} cy={ty} r="12" fill="#7FB076" />
+          <circle cx={tx - 5} cy={ty - 4} r="7" fill="#9BC890" />
         </g>
       ))}
 
-      {/* Water Hazards */}
+      {/* Sculpted Water Hazard */}
       {hole.water === 'left' && (
-        <g>
-          <ellipse cx="170" cy="24" rx="74" ry="15" fill="#2A86BA" stroke="#7CC8ED" strokeWidth="1.5" />
-          <path d="M135 23 Q150 20 165 23 M178 26 Q194 23 210 26" stroke="#BCE7FA" strokeWidth="1" fill="none" opacity="0.75" />
-        </g>
+        <path
+          d={`M 20 ${midY - 38} Q 68 ${midY - 22} 54 ${midY + 26} Q 34 ${midY + 54} 16 ${midY + 30} Z`}
+          fill="#65B8DF"
+          stroke="#2C7DA8"
+          strokeWidth="1.2"
+        />
       )}
       {hole.water === 'right' && (
-        <g>
-          <ellipse cx="176" cy="112" rx="76" ry="15" fill="#2A86BA" stroke="#7CC8ED" strokeWidth="1.5" />
-          <path d="M140 111 Q156 108 172 111 M184 114 Q200 111 215 114" stroke="#BCE7FA" strokeWidth="1" fill="none" opacity="0.75" />
-        </g>
+        <path
+          d={`M ${W - 20} ${midY - 38} Q ${W - 68} ${midY - 22} ${W - 54} ${midY + 26} Q ${W - 34} ${midY + 54} ${W - 16} ${midY + 30} Z`}
+          fill="#65B8DF"
+          stroke="#2C7DA8"
+          strokeWidth="1.2"
+        />
       )}
       {hole.water === 'front-green' && (
-        <g>
-          <ellipse cx="255" cy={greenY} rx="18" ry="38" fill="#2A86BA" stroke="#7CC8ED" strokeWidth="1.5" />
-          <path d={`M248 ${greenY - 12} Q255 ${greenY - 15} 262 ${greenY - 12} M248 ${greenY + 12} Q255 ${greenY + 9} 262 ${greenY + 12}`} stroke="#BCE7FA" strokeWidth="1" fill="none" opacity="0.75" />
-        </g>
+        <ellipse cx={greenX} cy={fGreenY + 32} rx="42" ry="15" fill="#65B8DF" stroke="#2C7DA8" strokeWidth="1.2" />
       )}
       {hole.water === 'carry' && (
-        <g>
-          <rect x="132" y="10" width="48" height="116" rx="18" fill="#2A86BA" stroke="#7CC8ED" strokeWidth="1.5" />
-          <path d="M144 46 Q156 43 168 46 M144 74 Q156 71 168 74 M144 98 Q156 95 168 98" stroke="#BCE7FA" strokeWidth="1" fill="none" opacity="0.75" />
-        </g>
-      )}
-
-      {/* Fairway Corridor */}
-      <polygon points={fairwayPolygon} fill="#44A560" stroke="#62C17C" strokeWidth="1.5" />
-
-      {/* Mid-Fairway Bunker on longer holes */}
-      {hole.par >= 4 && (
-        <ellipse
-          cx={startX + 0.56 * (endX - startX)}
-          cy={midY + centerXAt(0.56, hole.curve) + (hole.curve >= 0 ? -halfW - 4 : halfW + 4)}
-          rx="13"
-          ry="6"
-          fill="#EFE2B8"
-          stroke="#C9B374"
+        <path
+          d={`M 18 ${midY + 12} Q ${W / 2} ${midY - 8} ${W - 18} ${midY + 10} L ${W - 18} ${midY + 36} Q ${W / 2} ${midY + 18} 18 ${midY + 36} Z`}
+          fill="#65B8DF"
+          stroke="#2C7DA8"
           strokeWidth="1.2"
         />
       )}
 
-      {/* Greenside Bunkers */}
+      {/* Vertical Fairway */}
+      <path d={fwPath} fill="#8FD183" stroke="#4C9B53" strokeWidth="1.2" />
+
+      {/* Organic Kidney Sand Bunkers */}
       {(hole.bunker === 'left' || hole.bunker === 'both') && (
-        <ellipse cx={endX - 18} cy={greenY - 24} rx="14" ry="7" fill="#EFE2B8" stroke="#C9B374" strokeWidth="1.2" />
+        <path
+          d={`M ${greenX - 30} ${fGreenY - 4} Q ${greenX - 36} ${fGreenY + 12} ${greenX - 20} ${fGreenY + 16} Q ${greenX - 15} ${fGreenY + 6} ${greenX - 20} ${fGreenY - 4} Z`}
+          fill="#F4E3B2"
+          stroke="#B69652"
+          strokeWidth="1.1"
+        />
       )}
       {(hole.bunker === 'right' || hole.bunker === 'both') && (
-        <ellipse cx={endX - 14} cy={greenY + 24} rx="15" ry="7.5" fill="#EFE2B8" stroke="#C9B374" strokeWidth="1.2" />
+        <path
+          d={`M ${greenX + 20} ${fGreenY - 4} Q ${greenX + 36} ${fGreenY + 4} ${greenX + 26} ${fGreenY + 18} Q ${greenX + 16} ${fGreenY + 12} ${greenX + 18} ${fGreenY - 2} Z`}
+          fill="#F4E3B2"
+          stroke="#B69652"
+          strokeWidth="1.1"
+        />
       )}
       {hole.bunker === 'front' && (
-        <ellipse cx={endX - 30} cy={greenY} rx="9" ry="16" fill="#EFE2B8" stroke="#C9B374" strokeWidth="1.2" />
+        <ellipse cx={greenX} cy={fGreenY + 24} rx="18" ry="8" fill="#F4E3B2" stroke="#B69652" strokeWidth="1.1" />
       )}
 
-      {/* Tee Boxes (Blue, White, Red) */}
-      <rect x="14" y={teeY - 12} width="26" height="24" rx="4" fill="#59BD74" stroke="#E5C16C" strokeWidth="1" />
-      <circle cx="19" cy={teeY} r="2.6" fill="#3B82F6" stroke="#FFFFFF" strokeWidth="0.7" />
-      <circle cx="27" cy={teeY} r="2.6" fill="#FFFFFF" stroke="#0E3B2B" strokeWidth="0.7" />
-      <circle cx="35" cy={teeY} r="2.6" fill="#EF4444" stroke="#FFFFFF" strokeWidth="0.7" />
+      {/* Sculpted Peanut Green */}
+      <path
+        d={`M ${greenX - 17} ${fGreenY + 4} C ${greenX - 22} ${fGreenY - 12}, ${greenX + 20} ${fGreenY - 14}, ${greenX + 17} ${fGreenY + 4} C ${greenX + 14} ${fGreenY + 16}, ${greenX - 12} ${fGreenY + 16}, ${greenX - 17} ${fGreenY + 4} Z`}
+        fill="#4EB961"
+        stroke="#14533C"
+        strokeWidth="1.3"
+      />
 
-      {/* Yardage Markers (Detailed Mode on Par 4/5) */}
+      {/* Distance Arcs */}
       {!compact && hole.par >= 4 && (
         <>
-          <g>
-            <circle cx={stake150X} cy={midY + centerXAt((stake150X - startX) / (endX - startX), hole.curve)} r="2.5" fill="#FFFFFF" />
-            <text
-              x={stake150X}
-              y={midY + centerXAt((stake150X - startX) / (endX - startX), hole.curve) + 12}
-              textAnchor="middle"
-              fontSize="7.5"
-              fontWeight="700"
-              fill="#E7F6EC"
-            >
-              150y
-            </text>
-          </g>
-          <g>
-            <circle cx={stake100X} cy={midY + centerXAt((stake100X - startX) / (endX - startX), hole.curve)} r="2.5" fill="#EF4444" />
-            <text
-              x={stake100X}
-              y={midY + centerXAt((stake100X - startX) / (endX - startX), hole.curve) + 12}
-              textAnchor="middle"
-              fontSize="7.5"
-              fontWeight="700"
-              fill="#FEE2E2"
-            >
-              100y
-            </text>
-          </g>
+          <circle cx={greenX} cy={fGreenY} r="58" fill="none" stroke="#0E3B2B" strokeWidth="0.7" strokeDasharray="3 3" opacity="0.35" />
+          <text x={greenX + 34} y={fGreenY + 50} fontSize="7.5" fontWeight="700" fill="#0E3B2B" opacity="0.7">100y</text>
+          <circle cx={greenX} cy={fGreenY} r="96" fill="none" stroke="#0E3B2B" strokeWidth="0.7" strokeDasharray="3 3" opacity="0.35" />
+          <text x={greenX + 46} y={fGreenY + 86} fontSize="7.5" fontWeight="700" fill="#0E3B2B" opacity="0.7">150y</text>
         </>
       )}
 
-      {/* Putting Green + Collar */}
-      <ellipse cx={endX} cy={greenY} rx="22" ry="18" fill="#58BD73" opacity="0.65" />
-      <ellipse cx={endX} cy={greenY} rx="18" ry="14" fill="#73DA8B" stroke="#B7F4C4" strokeWidth="1.4" />
-
-      {/* Recommended Shot Strategy Route */}
+      {/* Shot Guide Line */}
       {showRoute && (
-        <g>
-          <polyline
-            fill="none"
-            stroke="#FDE68A"
-            strokeWidth={compact ? '1.4' : '1.8'}
-            strokeDasharray="4 3"
-            opacity="0.92"
-            points={routePath}
-          />
-          {landingPoints.map((lp, idx) => (
-            <g key={idx}>
-              <circle cx={lp.x} cy={lp.y} r={compact ? 4 : 5.5} fill="rgba(253,230,138,0.28)" stroke="#FDE68A" strokeWidth="1.2" />
-              {!compact && (
-                <text x={lp.x} y={lp.y - 8} textAnchor="middle" fontSize="8" fontWeight="800" fill="#FEF08A">
-                  {lp.label}
-                </text>
-              )}
-            </g>
-          ))}
-        </g>
+        <path
+          d={`M ${midX} ${fTeeY} Q ${bendX} ${midY} ${greenX} ${fGreenY}`}
+          fill="none"
+          stroke="#0E3B2B"
+          strokeWidth="1.3"
+          strokeDasharray="4 3"
+          opacity="0.7"
+        />
       )}
 
-      {/* Cup & Flagstick */}
-      <circle cx={endX + 3} cy={greenY} r="2.4" fill="#0F1C15" />
-      <line x1={endX + 3} y1={greenY} x2={endX + 3} y2={greenY - 17} stroke="#FFFFFF" strokeWidth="1.5" />
-      <polygon
-        points={`${endX + 3},${greenY - 17} ${endX + 14},${greenY - 13} ${endX + 3},${greenY - 9}`}
-        fill="#E5C16C"
-      />
+      {/* Tee Boxes (Blue/White/Red) */}
+      <rect x={midX - 16} y={fTeeY - 5} width="32" height="12" rx="3" fill="#5BB365" stroke="#1F5C38" strokeWidth="1" />
+      <circle cx={midX - 8} cy={fTeeY + 1} r="2.2" fill="#2563EB" />
+      <circle cx={midX} cy={fTeeY + 1} r="2.2" fill="#FFFFFF" stroke="#0E3B2B" strokeWidth="0.6" />
+      <circle cx={midX + 8} cy={fTeeY + 1} r="2.2" fill="#DC2626" />
 
-      {/* Corner Hole & Par Tag */}
-      <rect x="6" y="6" width={compact ? 64 : 76} height="17" rx="6" fill="rgba(10,36,25,0.84)" />
-      <text x={compact ? 38 : 44} y="17.5" textAnchor="middle" fontSize="9" fontWeight="800" fill="#E5C16C">
-        #{hole.hole} · Par {hole.par}
+      {/* Flagstick */}
+      <circle cx={greenX} cy={fGreenY} r="2.5" fill="#0E3B2B" />
+      <line x1={greenX} y1={fGreenY} x2={greenX} y2={fGreenY - 15} stroke="#0E3B2B" strokeWidth="1.5" />
+      <polygon points={`${greenX},${fGreenY - 15} ${greenX + 10},${fGreenY - 11.5} ${greenX},${fGreenY - 8}`} fill="#D97706" />
+
+      {/* Top Header Stamp */}
+      <rect x="10" y="10" width="90" height="20" rx="5" fill="#0E3B2B" />
+      <text x="55" y="23" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#E5C16C">
+        HOLE {hole.hole} · PAR {hole.par}
       </text>
 
-      {/* Yardage Tag Bottom-Left */}
-      <rect x="6" y={H - 22} width="54" height="16" rx="5" fill="rgba(10,36,25,0.78)" />
-      <text x="33" y={H - 11} textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#FFFFFF">
-        {displayYards} yd
+      {/* Bottom Yardage Stamp */}
+      <rect x="10" y={H - 24} width="64" height="15" rx="4" fill="#0E3B2B" opacity="0.9" />
+      <text x="42" y={H - 14} textAnchor="middle" fontSize="8" fontWeight="700" fill="#FFFFFF">
+        {displayYards} YDS
+      </text>
+      <rect x={W - 64} y={H - 24} width="54" height="15" rx="4" fill="#7A5913" opacity="0.85" />
+      <text x={W - 37} y={H - 14} textAnchor="middle" fontSize="7.2" fontWeight="700" fill="#FEF3C7">
+        记分卡图
       </text>
     </svg>
+  );
+}
+
+/**
+ * Interactive Esri High-Res Satellite Aerial Hole Viewer (China-accessible, no Google Maps!)
+ * Zooms directly onto the exact GPS tee-to-green polyline of the hole when available.
+ */
+export function HoleSatelliteAerialMap({
+  courseId,
+  holeNumber,
+}: {
+  courseId: string;
+  holeNumber: number;
+}) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<L.Map | null>(null);
+
+  const realHole = getRealHoleGeometry(courseId, holeNumber);
+  const courseMeta = coursesJson.courses.find((c) => c.id === courseId) ?? coursesJson.courses[0];
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    if (mapRef.current) {
+      mapRef.current.remove();
+      mapRef.current = null;
+    }
+
+    const center: [number, number] = realHole
+      ? [
+          (realHole.teeLatLng[0] + realHole.greenLatLng[0]) / 2,
+          (realHole.teeLatLng[1] + realHole.greenLatLng[1]) / 2,
+        ]
+      : [courseMeta.lat, courseMeta.lng];
+
+    const map = L.map(containerRef.current, {
+      center,
+      zoom: realHole ? 17 : 15,
+      scrollWheelZoom: false,
+      attributionControl: false,
+    });
+
+    L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 19 },
+    ).addTo(map);
+
+    if (realHole) {
+      const tee = realHole.teeLatLng;
+      const green = realHole.greenLatLng;
+
+      // Draw Tee -> Green flight corridor line
+      L.polyline([tee, green], {
+        color: '#FDE68A',
+        weight: 3,
+        dashArray: '6 6',
+      }).addTo(map);
+
+      // Tee Marker
+      L.circleMarker(tee, {
+        radius: 6,
+        fillColor: '#FFFFFF',
+        color: '#0E3B2B',
+        weight: 2,
+        fillOpacity: 1,
+      })
+        .bindTooltip(`第 ${holeNumber} 洞发球台 (TEE)`, { permanent: true, direction: 'bottom', offset: [0, 6] })
+        .addTo(map);
+
+      // Green Pin Marker
+      L.circleMarker(green, {
+        radius: 6,
+        fillColor: '#F59E0B',
+        color: '#FFFFFF',
+        weight: 2,
+        fillOpacity: 1,
+      })
+        .bindTooltip(`🚩 果岭 (GREEN)`, { permanent: true, direction: 'top', offset: [0, -6] })
+        .addTo(map);
+
+      map.fitBounds(L.latLngBounds([tee, green]).pad(0.42), { maxZoom: 18 });
+    } else {
+      L.circleMarker([courseMeta.lat, courseMeta.lng], {
+        radius: 7,
+        fillColor: '#F59E0B',
+        color: '#FFFFFF',
+        weight: 2,
+        fillOpacity: 1,
+      })
+        .bindTooltip(`${courseMeta.nameZh} 航拍总览`, { permanent: true, direction: 'top' })
+        .addTo(map);
+    }
+
+    mapRef.current = map;
+    return () => {
+      map.remove();
+      mapRef.current = null;
+    };
+  }, [courseId, holeNumber, realHole, courseMeta.lat, courseMeta.lng, courseMeta.nameZh]);
+
+  return (
+    <div className="relative overflow-hidden rounded-xl border border-[#C59B42]/45 shadow-inner">
+      <div ref={containerRef} className="h-[320px] w-full" />
+      <div className="absolute bottom-2 left-2 z-[400] rounded-lg bg-[#0E3B2B]/85 px-2.5 py-1 text-[10px] font-bold text-[#E5C16C]">
+        {realHole
+          ? `🛰️ 真实 GPS 卫星航拍 · 第 ${holeNumber} 洞实景`
+          : `🛰️ 球场高清卫星航拍（支持缩放拖动查看各球道）`}
+      </div>
+    </div>
   );
 }
 
@@ -275,8 +604,11 @@ interface Course18HolePlansPanelProps {
 }
 
 /**
- * Full interactive 18-Hole Floor Plan Explorer for any KL golf course!
- * Supports Single-Hole Detailed Blueprint view + All-18-Holes Overview Grid.
+ * Official Club Scorecard-Style 18-Hole Explorer for all 13 KL Golf Courses!
+ * Features:
+ * - Portrait Printed Scorecard Maps (powered by REAL OpenStreetMap GPS polygons on 8 KL courses!)
+ * - 1-click toggle between Printed Scorecard Map & Real Esri High-Res Satellite Aerial Hole View
+ * - Full 18-Hole Scorecard Grid + Direct Official Club Course Guide link
  */
 export function Course18HolePlansPanel({
   courseId,
@@ -286,11 +618,12 @@ export function Course18HolePlansPanel({
   const plans = getCourseHolePlans(courseId);
   const [selectedHoleNum, setSelectedHoleNum] = useState<number>(1);
   const [viewMode, setViewMode] = useState<'DETAIL' | 'GRID'>('DETAIL');
+  const [mapVisualMode, setMapVisualMode] = useState<'SCORECARD' | 'SATELLITE'>('SCORECARD');
   const [nineFilter, setNineFilter] = useState<'ALL' | 'OUT' | 'IN'>('ALL');
 
-  // Reset to Hole 1 when switching courses
   useEffect(() => {
     setSelectedHoleNum(1);
+    setMapVisualMode('SCORECARD');
   }, [courseId]);
 
   const activeHole = plans.find((h) => h.hole === selectedHoleNum) ?? plans[0];
@@ -299,29 +632,46 @@ export function Course18HolePlansPanel({
   );
   const totalPar = plans.reduce((acc, h) => acc + h.par, 0);
   const totalWhite = plans.reduce((acc, h) => acc + h.whiteYards, 0);
+  const hasRealGpsCount = REAL_MAPS[courseId]?.holeCount ?? 0;
+  const officialLink = OFFICIAL_COURSE_GUIDE_URLS[courseId];
 
   return (
-    <div className="rounded-2xl border border-[#14533C]/20 bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-[#C59B42]/40 bg-white p-5 shadow-sm">
       {/* Header */}
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F0EC] px-3 py-1 text-[11px] font-bold text-[#0E3B2B]">
-            <Compass className="h-3.5 w-3.5 text-[#C59B42]" />
-            <span>球场 18 洞逐洞平面图 · 码数本攻略</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E3B2B] px-3 py-1 text-[11px] font-bold text-[#E5C16C]">
+              <Compass className="h-3.5 w-3.5" />
+              <span>官方记分卡码数本 · 18 洞平面图</span>
+            </span>
+            {hasRealGpsCount > 0 && (
+              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                ✓ 已接入 {hasRealGpsCount} 洞真实 GPS 球道/沙坑测绘
+              </span>
+            )}
           </div>
           <h3 className="mt-1.5 text-lg font-bold text-[#0E3B2B]">
-            {courseNameZh} · 全场 18 洞平面图
+            {courseNameZh} · 记分卡逐洞图册
           </h3>
           <p className="text-xs text-[#64786D]">
             {courseNameEn} · Par {totalPar} · 白梯总长{' '}
             <span className="font-mono-num font-bold text-[#0E3B2B]">{totalWhite} yd</span>
-            {activeHole.isOfficialCard
-              ? '（真实记分卡码数）'
-              : '（典型标准杆与球道地形参考图）'}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {officialLink && (
+            <a
+              href={officialLink.url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#C59B42]/50 bg-[#FAF7EE] px-3 py-1.5 text-xs font-bold text-[#7A5913] transition hover:bg-[#F3E9CE]"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              {officialLink.label}
+            </a>
+          )}
           <div className="inline-flex rounded-xl bg-[#F3F1E8] p-1 text-xs">
             <button
               type="button"
@@ -331,7 +681,7 @@ export function Course18HolePlansPanel({
               }`}
             >
               <Maximize2 className="h-3.5 w-3.5" />
-              单洞大图攻略
+              单洞记分卡
             </button>
             <button
               type="button"
@@ -341,7 +691,7 @@ export function Course18HolePlansPanel({
               }`}
             >
               <Grid className="h-3.5 w-3.5" />
-              18 洞全景平面图
+              18 洞全景册
             </button>
           </div>
         </div>
@@ -377,91 +727,127 @@ export function Course18HolePlansPanel({
             })}
           </div>
 
-          {/* Large Blueprint + Hole Tactical Breakdown */}
-          <div className="grid gap-4 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <HoleBlueprintSvg hole={activeHole} />
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5B6E64]">
-                <span>🔵 蓝梯 / ⚪ 白梯 / 🔴 红梯 · 🟡 虚线为推荐安全落点路线</span>
-                <span>150y 白桩 · 100y 红桩</span>
+          {/* Scorecard Map + Real Satellite Toggle + Official Club Card Breakdown */}
+          <div className="grid gap-5 lg:grid-cols-12">
+            <div className="space-y-2.5 lg:col-span-5">
+              {/* Toggle between Printed Scorecard Drawing & Real Satellite Aerial */}
+              <div className="flex items-center justify-between gap-2">
+                <div className="inline-flex rounded-lg bg-[#F3F1E8] p-1 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setMapVisualMode('SCORECARD')}
+                    className={`cursor-pointer inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-bold transition ${
+                      mapVisualMode === 'SCORECARD'
+                        ? 'bg-[#0E3B2B] text-[#E5C16C]'
+                        : 'text-[#44594E]'
+                    }`}
+                  >
+                    <BookOpen className="h-3.5 w-3.5" />
+                    记分卡平面图
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMapVisualMode('SATELLITE')}
+                    className={`cursor-pointer inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-bold transition ${
+                      mapVisualMode === 'SATELLITE'
+                        ? 'bg-[#0E3B2B] text-[#E5C16C]'
+                        : 'text-[#44594E]'
+                    }`}
+                  >
+                    <Satellite className="h-3.5 w-3.5" />
+                    真实卫星航拍
+                  </button>
+                </div>
+                <span className="text-[11px] font-semibold text-[#64786D]">
+                  发球台在下 → 果岭在上
+                </span>
               </div>
+
+              {mapVisualMode === 'SCORECARD' ? (
+                <div className="mx-auto max-w-[300px]">
+                  <HoleBlueprintSvg courseId={courseId} hole={activeHole} />
+                </div>
+              ) : (
+                <HoleSatelliteAerialMap courseId={courseId} holeNumber={activeHole.hole} />
+              )}
             </div>
 
-            <div className="flex flex-col justify-between rounded-xl border border-[#14533C]/12 bg-[#FAF8F2] p-4 lg:col-span-5">
-              <div className="space-y-3">
+            <div className="flex flex-col justify-between rounded-xl border border-[#C59B42]/35 bg-[#FAF8F2] p-4 lg:col-span-7">
+              <div className="space-y-3.5">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono-num flex h-9 w-9 items-center justify-center rounded-xl bg-[#0E3B2B] text-base font-extrabold text-[#E5C16C]">
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-mono-num flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E3B2B] text-lg font-extrabold text-[#E5C16C]">
                       {activeHole.hole}
                     </span>
                     <div>
                       <div className="text-base font-bold text-[#0E3B2B]">
                         第 {activeHole.hole} 洞 · Par {activeHole.par}
                       </div>
-                      <div className="text-[11px] text-[#64786D]">
+                      <div className="text-xs text-[#64786D]">
                         难度指数 SI {activeHole.si}{' '}
                         {activeHole.si <= 4
-                          ? '（高难防爆洞）'
+                          ? '（高难防爆洞 · 守 +1 即赢）'
                           : activeHole.si >= 14
-                            ? '（黄金抢分洞）'
-                            : '（稳健保帕洞）'}
+                            ? '（黄金抢分洞 · 积极保帕抓鸟）'
+                            : '（稳健标准保帕洞）'}
                       </div>
                     </div>
                   </div>
-                  <Flag className="h-4 w-4 text-[#C59B42]" />
+                  <Flag className="h-5 w-5 text-[#C59B42]" />
                 </div>
 
-                {/* Blue / White / Red Tee Yardage Strip */}
-                <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                  <div className="rounded-lg border border-blue-200 bg-blue-50/70 py-1.5">
-                    <div className="text-[10px] font-semibold text-blue-700">蓝梯 Blue</div>
-                    <div className="font-mono-num font-extrabold text-blue-950">
-                      {activeHole.blueYards} yd
-                    </div>
+                {/* Printed Official Club Scorecard Row */}
+                <div className="overflow-hidden rounded-xl border border-[#0E3B2B]/20 bg-white">
+                  <div className="grid grid-cols-5 bg-[#0E3B2B] py-1.5 text-center text-[10px] font-bold text-[#E5C16C]">
+                    <span>HOLE</span>
+                    <span>PAR / SI</span>
+                    <span>蓝梯 BLUE</span>
+                    <span>白梯 WHITE</span>
+                    <span>红梯 RED</span>
                   </div>
-                  <div className="rounded-lg border border-[#14533C]/20 bg-white py-1.5">
-                    <div className="text-[10px] font-semibold text-[#54685D]">白梯 White</div>
-                    <div className="font-mono-num font-extrabold text-[#0E3B2B]">
-                      {activeHole.whiteYards} yd
-                    </div>
-                  </div>
-                  <div className="rounded-lg border border-rose-200 bg-rose-50/70 py-1.5">
-                    <div className="text-[10px] font-semibold text-rose-700">红梯 Red</div>
-                    <div className="font-mono-num font-extrabold text-rose-950">
-                      {activeHole.redYards} yd
-                    </div>
+                  <div className="font-mono-num grid grid-cols-5 py-2.5 text-center text-xs font-extrabold">
+                    <span className="text-[#0E3B2B]">#{activeHole.hole}</span>
+                    <span className="text-[#0E3B2B]">
+                      {activeHole.par} / SI {activeHole.si}
+                    </span>
+                    <span className="text-blue-700">{activeHole.blueYards} yd</span>
+                    <span className="text-[#0E3B2B]">{activeHole.whiteYards} yd</span>
+                    <span className="text-rose-700">{activeHole.redYards} yd</span>
                   </div>
                 </div>
 
-                <div className="rounded-lg bg-white p-3 text-xs border border-[#14533C]/10">
+                <div className="rounded-xl border border-[#14533C]/10 bg-white p-3.5 text-xs">
                   <div className="flex items-center gap-1.5 font-bold text-[#7A5311]">
                     <Waves className="h-3.5 w-3.5 text-sky-700" />
-                    主要障碍分布
+                    球道地形与障碍分布
                   </div>
                   <p className="mt-1 text-[#354B40]">{activeHole.hazardNote}</p>
                 </div>
 
-                <div className="rounded-lg bg-white p-3 text-xs border border-[#14533C]/10">
+                <div className="rounded-xl border border-[#14533C]/10 bg-white p-3.5 text-xs">
                   <div className="flex items-center gap-1.5 font-bold text-[#0E3B2B]">
                     <Target className="h-3.5 w-3.5 text-[#C59B42]" />
-                    球童推荐攻略
+                    球童码数本攻略建议
                   </div>
                   <p className="mt-1 leading-relaxed text-[#354B40]">{activeHole.tip}</p>
                 </div>
               </div>
 
-              <div className="mt-3 flex items-center justify-between pt-2">
+              <div className="mt-4 flex items-center justify-between border-t border-[#14533C]/10 pt-3">
                 <button
                   type="button"
                   onClick={() => setSelectedHoleNum((n) => (n <= 1 ? 18 : n - 1))}
-                  className="cursor-pointer rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-xs font-bold text-[#0E3B2B] hover:bg-[#E8F0EC]"
+                  className="cursor-pointer rounded-lg border border-[#14533C]/20 bg-white px-3.5 py-1.5 text-xs font-bold text-[#0E3B2B] hover:bg-[#E8F0EC]"
                 >
                   ← 上一洞
                 </button>
+                <span className="font-mono-num text-xs font-semibold text-[#64786D]">
+                  {activeHole.hole} / 18
+                </span>
                 <button
                   type="button"
                   onClick={() => setSelectedHoleNum((n) => (n >= 18 ? 1 : n + 1))}
-                  className="cursor-pointer rounded-lg bg-[#0E3B2B] px-3 py-1.5 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C]"
+                  className="cursor-pointer rounded-lg bg-[#0E3B2B] px-3.5 py-1.5 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C]"
                 >
                   下一洞 →
                 </button>
@@ -492,10 +878,10 @@ export function Course18HolePlansPanel({
                 </button>
               ))}
             </div>
-            <span className="text-[11px] text-[#64786D]">点击任意球洞平面图可查看大图攻略</span>
+            <span className="text-[11px] text-[#64786D]">点击任意记分卡球洞图可查看大图或切卫星实景</span>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {visiblePlans.map((h) => (
               <button
                 key={h.hole}
@@ -504,18 +890,15 @@ export function Course18HolePlansPanel({
                   setSelectedHoleNum(h.hole);
                   setViewMode('DETAIL');
                 }}
-                className="cursor-pointer group rounded-xl border border-[#14533C]/12 bg-[#FCFBF8] p-2.5 text-left transition hover:border-[#C59B42] hover:shadow-sm"
+                className="cursor-pointer group rounded-xl border border-[#C59B42]/30 bg-[#FCFBF8] p-2 text-left transition hover:border-[#0E3B2B] hover:shadow-md"
               >
-                <HoleBlueprintSvg hole={h} compact />
-                <div className="mt-2 flex items-center justify-between text-xs">
-                  <span className="font-bold text-[#0E3B2B]">
-                    第 {h.hole} 洞 · Par {h.par}
-                  </span>
-                  <span className="font-mono-num text-[11px] text-[#64786D]">
-                    {h.whiteYards} yd · SI {h.si}
+                <HoleBlueprintSvg courseId={courseId} hole={h} compact />
+                <div className="mt-1.5 flex items-center justify-between text-[11px]">
+                  <span className="font-bold text-[#0E3B2B]">第 {h.hole} 洞</span>
+                  <span className="font-mono-num text-[#64786D]">
+                    P{h.par} · {h.whiteYards}y
                   </span>
                 </div>
-                <p className="mt-0.5 line-clamp-1 text-[11px] text-[#5B6E64]">{h.hazardNote}</p>
               </button>
             ))}
           </div>

@@ -26,6 +26,7 @@ import type {
   RankingsData,
   SquadData,
 } from './types';
+import type { CustomAvatarConfig } from './data/avatarConfig';
 import { NewsSection } from './components/NewsSection';
 import { CoursesSection } from './components/CoursesSection';
 import { BukitJalilSection } from './components/BukitJalilSection';
@@ -237,7 +238,12 @@ export default function App() {
           />
         )}
         {activeTab === 'game' && (
-          <GolfGameSection defaultPlayerId={currentUser?.squadMemberId ?? null} />
+          <GolfGameSection
+            defaultPlayerId={currentUser?.squadMemberId ?? null}
+            loggedInMemberId={currentUser?.squadMemberId ?? null}
+            avatarsMap={syncState.avatars as Record<string, Partial<CustomAvatarConfig>> | undefined}
+            onAvatarSaved={refreshClubState}
+          />
         )}
         {activeTab === 'admin-users' && isAdmin && (
           <AdminUsersSection

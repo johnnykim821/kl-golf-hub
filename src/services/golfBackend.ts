@@ -28,6 +28,7 @@ const TOKEN_KEY = 'kl_golf_session_token_v2';
 const LOCAL_USERS_KEY = 'kl_golf_local_users_v2';
 const LOCAL_STATS_KEY = 'kl_golf_local_member_stats_v2';
 const LOCAL_ROUNDS_KEY = 'kl_golf_local_rounds_v2';
+const LOCAL_AVATARS_KEY = 'kl_golf_local_avatars_v1';
 
 interface LocalUserRecord {
   id: string;
@@ -117,8 +118,13 @@ async function supabaseRpc<T>(fnName: string, params: Record<string, unknown> = 
 }
 
 export async function fetchClubSyncState(): Promise<ClubSyncState> {
+  const localAvatars = readJson<Record<string, Record<string, string>>>(LOCAL_AVATARS_KEY, {});
   if (STORAGE_MODE === 'supabase') {
-    return supabaseRpc<ClubSyncState>('kl_get_state');
+    const cloud = await supabaseRpc<ClubSyncState>('kl_get_state');
+    return {
+      ...cloud,
+      avatars: { ...localAvatars, ...(cloud.avatars ?? {}) },
+    };
   }
 
   const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
@@ -127,7 +133,33 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
     .filter((id): id is CoreMemberId => id !== null);
   const memberStats = readJson<Record<string, MemberStatOverride>>(LOCAL_STATS_KEY, {});
   const rounds = readJson<RoundRecord[]>(LOCAL_ROUNDS_KEY, []);
-  return { claimedMemberIds, memberStats, rounds };
+  return { claimedMemberIds, memberStats, rounds, avatars: localAvatars };
+}
+
+export async function saveMemberAvatar(
+  targetMemberId: CoreMemberId,
+  avatar: Record<string, string>,
+): Promise<'cloud' | 'local'> {
+  // Always persist locally for instant UI responsiveness
+  const localMap = readJson<Record<string, Record<string, string>>>(LOCAL_AVATARS_KEY, {});
+  localMap[targetMemberId] = avatar;
+  writeJson(LOCAL_AVATARS_KEY, localMap);
+
+  const token = getStoredToken();
+  if (STORAGE_MODE === 'supabase' && token) {
+    try {
+      await supabaseRpc('kl_save_avatar', {
+        p_token: token,
+        p_avatar: avatar,
+        p_target_member_id: targetMemberId,
+      });
+      return 'cloud';
+    } catch {
+      // Gracefully fall back to local persistence if SQL upgrade hasn't been executed yet or guest previewing
+      return 'local';
+    }
+  }
+  return 'local';
 }
 
 export async function restoreSession(): Promise<AuthUser | null> {

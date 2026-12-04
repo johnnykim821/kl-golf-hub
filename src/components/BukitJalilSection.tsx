@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Flag, Target, Flame, Edit3, Check, Compass, Maximize2, X } from 'lucide-react';
+import { Flag, Target, Flame, Edit3, Check, Compass, Maximize2, X, BookOpen, Satellite } from 'lucide-react';
 import type { BukitJalilData } from '../types';
 import { BUKIT_JALIL_PLANS } from '../data/allCourseHoles';
-import { HoleBlueprintSvg } from './HoleBlueprintSvg';
+import { HoleBlueprintSvg, HoleSatelliteAerialMap } from './HoleBlueprintSvg';
 
 interface BukitJalilSectionProps {
   data: BukitJalilData;
@@ -20,6 +20,7 @@ export function BukitJalilSection({ data }: BukitJalilSectionProps) {
   const [editingHole, setEditingHole] = useState<number | null>(null);
   const [draftNote, setDraftNote] = useState('');
   const [spotlightHoleNum, setSpotlightHoleNum] = useState<number | null>(null);
+  const [spotVisualMode, setSpotVisualMode] = useState<'SCORECARD' | 'SATELLITE'>('SCORECARD');
 
   useEffect(() => {
     try {
@@ -240,10 +241,38 @@ export function BukitJalilSection({ data }: BukitJalilSectionProps) {
                 </div>
               </div>
               <div className="grid gap-4 lg:grid-cols-12">
-                <div className="lg:col-span-7">
-                  <HoleBlueprintSvg hole={spotPlan} yards={spotInfo[tee]} />
+                <div className="space-y-2 lg:col-span-5">
+                  <div className="inline-flex rounded-lg bg-white p-1 text-xs border border-[#14533C]/15">
+                    <button
+                      type="button"
+                      onClick={() => setSpotVisualMode('SCORECARD')}
+                      className={`cursor-pointer inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-bold ${
+                        spotVisualMode === 'SCORECARD' ? 'bg-[#0E3B2B] text-[#E5C16C]' : 'text-[#44594E]'
+                      }`}
+                    >
+                      <BookOpen className="h-3.5 w-3.5" />
+                      GPS 记分卡图
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSpotVisualMode('SATELLITE')}
+                      className={`cursor-pointer inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-bold ${
+                        spotVisualMode === 'SATELLITE' ? 'bg-[#0E3B2B] text-[#E5C16C]' : 'text-[#44594E]'
+                      }`}
+                    >
+                      <Satellite className="h-3.5 w-3.5" />
+                      真实卫星航拍
+                    </button>
+                  </div>
+                  {spotVisualMode === 'SCORECARD' ? (
+                    <div className="mx-auto max-w-[270px]">
+                      <HoleBlueprintSvg courseId="bukit-jalil" hole={spotPlan} yards={spotInfo[tee]} />
+                    </div>
+                  ) : (
+                    <HoleSatelliteAerialMap courseId="bukit-jalil" holeNumber={spotInfo.hole} />
+                  )}
                 </div>
-                <div className="flex flex-col justify-center space-y-2.5 text-xs lg:col-span-5">
+                <div className="flex flex-col justify-center space-y-2.5 text-xs lg:col-span-7">
                   <div className="grid grid-cols-3 gap-2 text-center">
                     <div className="rounded-lg border border-blue-200 bg-blue-50/70 py-1.5">
                       <div className="text-[10px] text-blue-700">蓝梯</div>
@@ -324,14 +353,17 @@ export function BukitJalilSection({ data }: BukitJalilSectionProps) {
                     </div>
                   </div>
 
-                  {/* Embedded 2D Hole Floor Plan */}
+                  {/* Embedded Real GPS Printed Scorecard Hole Plan */}
                   <button
                     type="button"
-                    onClick={() => setSpotlightHoleNum(h.hole)}
-                    className="cursor-pointer mt-3 block w-full overflow-hidden rounded-xl transition hover:opacity-95"
-                    title={`点击放大第 ${h.hole} 洞平面图`}
+                    onClick={() => {
+                      setSpotlightHoleNum(h.hole);
+                      setSpotVisualMode('SCORECARD');
+                    }}
+                    className="cursor-pointer mx-auto mt-3 block max-w-[215px] overflow-hidden rounded-xl transition hover:scale-[1.01]"
+                    title={`点击放大第 ${h.hole} 洞记分卡图 / 卫星航拍`}
                   >
-                    <HoleBlueprintSvg hole={holePlan} yards={h[tee]} compact />
+                    <HoleBlueprintSvg courseId="bukit-jalil" hole={holePlan} yards={h[tee]} compact />
                   </button>
 
                   <p className="mt-2.5 text-xs text-[#695220]">

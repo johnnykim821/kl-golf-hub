@@ -156,6 +156,7 @@ export interface ClubSyncState {
   claimedMemberIds: CoreMemberId[];
   memberStats: Record<string, MemberStatOverride>;
   rounds: RoundRecord[];
+  avatars?: Record<string, Record<string, string>>;
 }
 
 export type StorageMode = 'supabase' | 'local';
