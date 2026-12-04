@@ -8,6 +8,15 @@ export type EquipmentSlotId =
   | 'wedges'
   | 'putter';
 
+export type ShaftSlotId = 'driver' | 'fairwayWood' | 'hybrid' | 'irons';
+
+export const SHAFT_ENABLED_SLOTS: ShaftSlotId[] = [
+  'driver',
+  'fairwayWood',
+  'hybrid',
+  'irons',
+];
+
 export interface EquipmentItem {
   id: string;
   brand: string;
@@ -19,12 +28,20 @@ export interface EquipmentItem {
   forgivenessMod?: number;
 }
 
+export interface ShaftItem {
+  id: string;
+  brand: string;
+  brandZh: string;
+  model: string;
+}
+
 export interface EquipmentSlotMeta {
   id: EquipmentSlotId;
   labelZh: string;
   labelEn: string;
   icon: string;
   description: string;
+  hasShaft?: boolean;
 }
 
 export interface MemberBagConfig {
@@ -34,8 +51,19 @@ export interface MemberBagConfig {
   irons: string;
   wedges: string;
   putter: string;
+  shafts?: Partial<Record<ShaftSlotId, string>>;
   notes?: Partial<Record<EquipmentSlotId, string>>;
 }
+
+export const NONE_EQUIPMENT_ID = 'none';
+
+export const NONE_EQUIPMENT_ITEM: EquipmentItem = {
+  id: NONE_EQUIPMENT_ID,
+  brand: '无',
+  brandZh: '未装备',
+  model: '无（球包空置）',
+  tagline: '当前未携带此类别球杆',
+};
 
 export const EQUIPMENT_SLOTS: EquipmentSlotMeta[] = [
   {
@@ -43,28 +71,32 @@ export const EQUIPMENT_SLOTS: EquipmentSlotMeta[] = [
     labelZh: '一号木',
     labelEn: 'Driver',
     icon: '🪵',
-    description: '开球距离与容错核心（发球台武器）',
+    description: '开球距离与容错核心（支持选配杆身）',
+    hasShaft: true,
   },
   {
     id: 'fairwayWood',
     labelZh: '球道木',
     labelEn: 'Fairway Wood',
     icon: '🔥',
-    description: '3W / 5W 长球道进攻与窄洞稳健开球',
+    description: '3W / 5W 长球道进攻与窄洞稳健开球（支持选配杆身）',
+    hasShaft: true,
   },
   {
     id: 'hybrid',
     labelZh: '小鸡腿',
     labelEn: 'Hybrid / Rescue',
     icon: '🍗',
-    description: '铁木杆 / 万能救球杆（长草 & 五杆洞神器）',
+    description: '铁木杆 / 万能救球杆（支持选配杆身）',
+    hasShaft: true,
   },
   {
     id: 'irons',
     labelZh: '铁杆组',
     labelEn: 'Iron Set',
     icon: '⚔️',
-    description: '5I–PW 精准攻果岭主力配置',
+    description: '5I–PW 精准攻果岭主力配置（支持选配铁杆杆身）',
+    hasShaft: true,
   },
   {
     id: 'wedges',
@@ -88,10 +120,13 @@ export const EQUIPMENT_CATALOG: Record<EquipmentSlotId, EquipmentItem[]> = {
     { id: 'tm-qi35-max', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Qi35 MAX', tagline: '10K MOI 碳纤维巅峰容错', distanceMod: 0.015, forgivenessMod: 0.03 },
     { id: 'tm-qi35', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Qi35', tagline: '低重心全能远距标杆', distanceMod: 0.02, forgivenessMod: 0.02 },
     { id: 'tm-qi35-ls', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Qi35 LS', tagline: '低倒旋巡回赛炮筒', distanceMod: 0.03, forgivenessMod: 0.0 },
+    { id: 'tm-qi10', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Qi10', tagline: '平衡距离与高容错标准版，舍夫勒巡回赛主力', distanceMod: 0.02, forgivenessMod: 0.024 },
     { id: 'tm-qi10-max', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Qi10 MAX', tagline: '经典 10K 容错神杆', distanceMod: 0.012, forgivenessMod: 0.03 },
-    { id: 'tm-qi10-ls', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Qi10 LS', tagline: '小麦 / 舍夫勒巡回赛系列', distanceMod: 0.025, forgivenessMod: 0.005 },
-    { id: 'tm-stealth2-plus', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Stealth 2 Plus', tagline: '红面碳木滑块配重', distanceMod: 0.02, forgivenessMod: 0.01 },
-    { id: 'tm-sim2-max', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'SIM2 MAX', tagline: '经久不衰神级口碑一代目', distanceMod: 0.012, forgivenessMod: 0.025 },
+    { id: 'tm-qi10-ls', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Qi10 LS', tagline: '低倒旋滑块配重暴力远程炮', distanceMod: 0.026, forgivenessMod: 0.008 },
+    { id: 'tm-stealth2-plus', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Stealth 2 Plus', tagline: '二代红面碳木滑块配重', distanceMod: 0.02, forgivenessMod: 0.012 },
+    { id: 'tm-stealth', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Stealth', tagline: '初代 60 层红面碳木经典之作', distanceMod: 0.018, forgivenessMod: 0.018 },
+    { id: 'tm-sim2', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'SIM2', tagline: '经典锻造铝环低旋神杆，无数球手珍藏', distanceMod: 0.022, forgivenessMod: 0.018 },
+    { id: 'tm-sim2-max', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'SIM2 MAX', tagline: '经久不衰神级口碑一代目', distanceMod: 0.012, forgivenessMod: 0.026 },
 
     // Titleist
     { id: 'ti-gt2', brand: 'Titleist', brandZh: '泰特利斯', model: 'GT2', tagline: '新一代无缝热塑冠部高容错', distanceMod: 0.02, forgivenessMod: 0.025 },
@@ -133,8 +168,12 @@ export const EQUIPMENT_CATALOG: Record<EquipmentSlotId, EquipmentItem[]> = {
     { id: 'tm-fw-qi35', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Qi35 Fairway (3W/5W)', tagline: 'V-Steel 底部滑顺易起球', distanceMod: 0.018, forgivenessMod: 0.02 },
     { id: 'tm-fw-qi10-max', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Qi10 MAX Fairway', tagline: '大头容错球道轻松二上', distanceMod: 0.012, forgivenessMod: 0.028 },
     { id: 'tm-fw-qi10-tour', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Qi10 Tour Titanium', tagline: '钛合金杆头超远距导弹', distanceMod: 0.026, forgivenessMod: 0.008 },
-    { id: 'tm-fw-stealth2', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Stealth 2 Fairway', tagline: '经典高弹道球道木', distanceMod: 0.015, forgivenessMod: 0.02 },
-    { id: 'tm-fw-sim2-max', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'SIM2 MAX Fairway', tagline: '超多人珍藏不换的球道神器', distanceMod: 0.014, forgivenessMod: 0.024 },
+    { id: 'tm-fw-stealth2', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Stealth 2 Fairway', tagline: '二代红面高弹道球道木', distanceMod: 0.015, forgivenessMod: 0.02 },
+    { id: 'tm-fw-stealth-3w', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Stealth 3号木 (3W)', tagline: '3D 碳冠低重心初代爆远 3 号木', distanceMod: 0.02, forgivenessMod: 0.02 },
+    { id: 'tm-fw-sim2-5w', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'SIM2 5号木 (5W · Titanium)', tagline: '钛合金 ZATECH 杆面暴力 5 号木神杆', distanceMod: 0.024, forgivenessMod: 0.018 },
+    { id: 'tm-fw-sim2-max-3w', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'SIM2 MAX 3号木 (3W)', tagline: '经典 V-Steel 大头超稳 3 号木', distanceMod: 0.018, forgivenessMod: 0.026 },
+    { id: 'tm-fw-sim2-max-5w', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'SIM2 MAX 5号木 (5W)', tagline: '球友口耳相传最好打的 5 号木', distanceMod: 0.014, forgivenessMod: 0.028 },
+    { id: 'tm-fw-m5-5w', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'M5 5号木 (5W · Titanium)', tagline: '65g 滑块配重双曲杆面，一代传奇钛木', distanceMod: 0.022, forgivenessMod: 0.016 },
 
     // Titleist
     { id: 'ti-fw-gt2', brand: 'Titleist', brandZh: '泰特利斯', model: 'GT2 Fairway', tagline: '高起飞低旋全能球道木', distanceMod: 0.02, forgivenessMod: 0.022 },
@@ -179,6 +218,7 @@ export const EQUIPMENT_CATALOG: Record<EquipmentSlotId, EquipmentItem[]> = {
     { id: 'ti-hy-u505', brand: 'Titleist', brandZh: '泰特利斯', model: 'U·505 Utility Iron', tagline: '开球铁木炮抗风穿透极强', distanceMod: 0.024, forgivenessMod: 0.012 },
 
     // Callaway
+    { id: 'cw-hy-paradym-4h', brand: 'Callaway', brandZh: '卡拉威', model: 'Paradym 4号 (4H · 21°)', tagline: '钨钢 Speed Cartridge 经典爆款 4 号小鸡腿', distanceMod: 0.018, forgivenessMod: 0.028 },
     { id: 'cw-hy-apex-uw', brand: 'Callaway', brandZh: '卡拉威', model: 'Apex UW (巡回赛神杆)', tagline: '木杆与小鸡腿完美融合，美巡爆款', distanceMod: 0.024, forgivenessMod: 0.022 },
     { id: 'cw-hy-elyte', brand: 'Callaway', brandZh: '卡拉威', model: 'Elyte Hybrid', tagline: '可调配重防左扎万能小鸡腿', distanceMod: 0.016, forgivenessMod: 0.025 },
     { id: 'cw-hy-aismoke', brand: 'Callaway', brandZh: '卡拉威', model: 'Paradym Ai Smoke Hybrid', tagline: 'AI 智能甜点长草切出无压力', distanceMod: 0.014, forgivenessMod: 0.026 },
@@ -203,6 +243,7 @@ export const EQUIPMENT_CATALOG: Record<EquipmentSlotId, EquipmentItem[]> = {
     // TaylorMade
     { id: 'tm-ir-p790', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'P·790 (锻造中空)', tagline: '高颜值爆距离之王，破 90 必看', distanceMod: 0.022, forgivenessMod: 0.026 },
     { id: 'tm-ir-p770', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'P·770', tagline: '紧凑中空锻造，控球距离兼得', distanceMod: 0.016, forgivenessMod: 0.018 },
+    { id: 'tm-ir-p8cb', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'P·8CB (日版软铁锻造)', tagline: '亚洲限定软铁锻造凹背，丝滑手感与容错兼得', distanceMod: 0.014, forgivenessMod: 0.022 },
     { id: 'tm-ir-p7cb', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'P·7CB', tagline: '纯正单件软铁锻造精准锁旗', distanceMod: 0.01, forgivenessMod: 0.012 },
     { id: 'tm-ir-qi', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Qi Irons', tagline: '防右曲超直远距容错铁', distanceMod: 0.02, forgivenessMod: 0.032 },
 
@@ -230,6 +271,7 @@ export const EQUIPMENT_CATALOG: Record<EquipmentSlotId, EquipmentItem[]> = {
     { id: 'mz-ir-243', brand: 'Mizuno', brandZh: '美津浓', model: 'Mizuno Pro 243', tagline: '铜底层锻造巡回赛全能铁', distanceMod: 0.014, forgivenessMod: 0.018 },
     { id: 'mz-ir-245', brand: 'Mizuno', brandZh: '美津浓', model: 'Mizuno Pro 245', tagline: '中空锻造神仙手感 + 暴力距离', distanceMod: 0.022, forgivenessMod: 0.026 },
     { id: 'mz-ir-jpx925-forged', brand: 'Mizuno', brandZh: '美津浓', model: 'JPX925 Forged', tagline: '铬钼软铁锻造高颜值万金油', distanceMod: 0.018, forgivenessMod: 0.024 },
+    { id: 'mz-ir-jpx921-forged', brand: 'Mizuno', brandZh: '美津浓', model: 'JPX 921 Forged', tagline: 'Chromoly 4120 一代神级锻造铁，手感与初速典范', distanceMod: 0.018, forgivenessMod: 0.024 },
     { id: 'mz-ir-jpx925-hm', brand: 'Mizuno', brandZh: '美津浓', model: 'JPX925 Hot Metal', tagline: '镍铬合金超高容错稳准远', distanceMod: 0.022, forgivenessMod: 0.032 },
 
     // Other Top Brands
@@ -242,8 +284,9 @@ export const EQUIPMENT_CATALOG: Record<EquipmentSlotId, EquipmentItem[]> = {
 
   wedges: [
     // Titleist Vokey
-    { id: 'ti-wg-sm10', brand: 'Titleist', brandZh: '泰特利斯 Vokey', model: 'Vokey Design SM10 (52/56/60)', tagline: '全球短杆王者，倒旋咬停果岭', forgivenessMod: 0.028 },
+    { id: 'ti-wg-sm10', brand: 'Titleist', brandZh: '泰特利斯 Vokey', model: 'Vokey Design SM10', tagline: '全球短杆王者，倒旋咬停果岭', forgivenessMod: 0.028 },
     { id: 'ti-wg-sm9', brand: 'Titleist', brandZh: '泰特利斯 Vokey', model: 'Vokey Design SM9', tagline: '经典多磨角全能挖起杆', forgivenessMod: 0.024 },
+    { id: 'ti-wg-sm8', brand: 'Titleist', brandZh: '泰特利斯 Vokey', model: 'Vokey Design SM8', tagline: '前移重心扎实击球，经典口碑神杆', forgivenessMod: 0.024 },
 
     // TaylorMade
     { id: 'tm-wg-mg4', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'MG4 (Milled Grind 4)', tagline: '激光生锈杆面雨天照样猛倒旋', forgivenessMod: 0.026 },
@@ -269,10 +312,10 @@ export const EQUIPMENT_CATALOG: Record<EquipmentSlotId, EquipmentItem[]> = {
 
   putter: [
     // Titleist Scotty Cameron
-    { id: 'sc-newport2', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Super Select Newport 2', tagline: '老虎同款经典条形推杆图腾', forgivenessMod: 0.024 },
-    { id: 'sc-phantom55', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Phantom 5.5', tagline: '贾斯汀·托马斯最爱半圆小斜颈', forgivenessMod: 0.028 },
-    { id: 'sc-phantom75', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Phantom 7.5', tagline: '双翼瞄准线超稳直线推', forgivenessMod: 0.03 },
-    { id: 'sc-squareback2', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Studio Style Squareback 2', tagline: '宽条稳健兼顾颜值与容错', forgivenessMod: 0.026 },
+    { id: 'sc-newport2', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Scotty Cameron Super Select Newport 2', tagline: '老虎同款经典条形推杆图腾', forgivenessMod: 0.024 },
+    { id: 'sc-phantom55', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Scotty Cameron Phantom 5.5', tagline: '贾斯汀·托马斯最爱半圆小斜颈', forgivenessMod: 0.028 },
+    { id: 'sc-phantom75', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Scotty Cameron Phantom 7.5', tagline: '双翼瞄准线 + 小斜颈，超高 MOI 稳推', forgivenessMod: 0.03 },
+    { id: 'sc-squareback2', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Scotty Cameron Studio Style Squareback 2', tagline: '宽条稳健兼顾颜值与容错', forgivenessMod: 0.026 },
 
     // TaylorMade
     { id: 'tm-pt-spider-tourx', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'Spider Tour X (舍夫勒同款)', tagline: '世界第一同款大蜘蛛稳推抓鸟', forgivenessMod: 0.032 },
@@ -280,10 +323,12 @@ export const EQUIPMENT_CATALOG: Record<EquipmentSlotId, EquipmentItem[]> = {
     { id: 'tm-pt-tpreserve', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'TP Reserve B11', tagline: '303 不锈钢精铣清脆手感', forgivenessMod: 0.022 },
 
     // Callaway Odyssey
-    { id: 'od-aione-jailbird', brand: 'Callaway', brandZh: 'Odyssey', model: 'Ai-ONE Jailbird Mini', tagline: '黑白斑马瞄准 + AI 偏击不减距', forgivenessMod: 0.032 },
-    { id: 'od-aione-7', brand: 'Callaway', brandZh: 'Odyssey', model: 'Ai-ONE #7 (经典獠牙)', tagline: '最畅销獠牙大头推杆', forgivenessMod: 0.032 },
-    { id: 'od-aione-rossie', brand: 'Callaway', brandZh: 'Odyssey', model: 'Ai-ONE Rossie S', tagline: '琼·拉姆钟爱的紧凑圆头', forgivenessMod: 0.028 },
-    { id: 'od-whitehot-versa', brand: 'Callaway', brandZh: 'Odyssey', model: 'White Hot Versa #7', tagline: '经典白热软垫丝滑滚球', forgivenessMod: 0.028 },
+    { id: 'od-2ball', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Odyssey 2-Ball 双球推杆', tagline: '高尔夫史上最经典双白球视觉瞄准神器', forgivenessMod: 0.032 },
+    { id: 'od-aione-jailbird-std', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Ai-ONE Jailbird (标准/Cruiser)', tagline: '美巡赛大爆款斑马纹 Ai-ONE 杆面稳如磐石', forgivenessMod: 0.034 },
+    { id: 'od-aione-jailbird', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Ai-ONE Jailbird Mini', tagline: '紧凑斑马瞄准 + AI 偏击不减距', forgivenessMod: 0.032 },
+    { id: 'od-aione-7', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Ai-ONE #7 (经典獠牙)', tagline: '最畅销獠牙大头推杆', forgivenessMod: 0.032 },
+    { id: 'od-aione-rossie', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Ai-ONE Rossie S', tagline: '琼·拉姆钟爱的紧凑圆头', forgivenessMod: 0.028 },
+    { id: 'od-whitehot-versa', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'White Hot Versa #7', tagline: '经典白热软垫丝滑滚球', forgivenessMod: 0.028 },
 
     // PING
     { id: 'pg-pt-pld-anser', brand: 'PING', brandZh: '乒', model: 'PLD Milled Anser', tagline: '条形推杆鼻祖精铣尊享版', forgivenessMod: 0.024 },
@@ -301,6 +346,137 @@ export const EQUIPMENT_CATALOG: Record<EquipmentSlotId, EquipmentItem[]> = {
   ],
 };
 
+// ============================================================================
+// WOOD / HYBRID SHAFTS (Driver, Fairway Wood, Hybrid) — "Stock" at very bottom
+// ============================================================================
+export const WOOD_SHAFTS: ShaftItem[] = [
+  // Fujikura Ventus VeloCore+ / VeloCore / Speeder
+  { id: 'fj-ventus-black-plus', brand: 'Fujikura', brandZh: '藤仓 Ventus', model: 'Ventus Black VeloCore+' },
+  { id: 'fj-ventus-blue-plus', brand: 'Fujikura', brandZh: '藤仓 Ventus', model: 'Ventus Blue VeloCore+' },
+  { id: 'fj-ventus-red-plus', brand: 'Fujikura', brandZh: '藤仓 Ventus', model: 'Ventus Red VeloCore+' },
+  { id: 'fj-ventus-tr-black', brand: 'Fujikura', brandZh: '藤仓 Ventus', model: 'Ventus TR Black (VeloCore)' },
+  { id: 'fj-ventus-tr-blue', brand: 'Fujikura', brandZh: '藤仓 Ventus', model: 'Ventus TR Blue (VeloCore)' },
+  { id: 'fj-ventus-tr-red', brand: 'Fujikura', brandZh: '藤仓 Ventus', model: 'Ventus TR Red (VeloCore)' },
+  { id: 'fj-ventus-hb-blue', brand: 'Fujikura', brandZh: '藤仓 Ventus', model: 'Ventus HB Blue / Black VeloCore (小鸡腿)' },
+  { id: 'fj-speeder-nx-blue', brand: 'Fujikura', brandZh: '藤仓 Speeder', model: 'Speeder NX Blue' },
+  { id: 'fj-speeder-nx-green', brand: 'Fujikura', brandZh: '藤仓 Speeder', model: 'Speeder NX Green' },
+  { id: 'fj-speeder-nx-black', brand: 'Fujikura', brandZh: '藤仓 Speeder', model: 'Speeder NX Black / Violet' },
+
+  // Graphite Design Tour AD — Full Lineup (UB & VR highlighted!)
+  { id: 'gd-tourad-ub', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD UB' },
+  { id: 'gd-tourad-vr', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD VR' },
+  { id: 'gd-tourad-gc', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD GC (2025新款)' },
+  { id: 'gd-tourad-vf', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD VF (老虎同款)' },
+  { id: 'gd-tourad-cq', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD CQ' },
+  { id: 'gd-tourad-hd', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD HD' },
+  { id: 'gd-tourad-xc', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD XC' },
+  { id: 'gd-tourad-iz', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD IZ' },
+  { id: 'gd-tourad-tp', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD TP' },
+  { id: 'gd-tourad-di', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD DI (传奇橙杆)' },
+  { id: 'gd-tourad-bb', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD BB' },
+  { id: 'gd-tourad-gp', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD GP' },
+  { id: 'gd-tourad-mj', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD MJ' },
+  { id: 'gd-tourad-mt', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD MT' },
+  { id: 'gd-tourad-gt', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD GT' },
+  { id: 'gd-tourad-dj', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD DJ' },
+  { id: 'gd-tourad-pt', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD PT' },
+  { id: 'gd-tourad-ev', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD EV' },
+  { id: 'gd-tourad-md', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD QuattroTech (MD)' },
+  { id: 'gd-tourad-hy', brand: 'Graphite Design', brandZh: 'Tour AD 全系', model: 'Tour AD HY / DI Hybrid (小鸡腿)' },
+
+  // Mitsubishi Diamana — Full Lineup (PD highlighted!)
+  { id: 'mc-diamana-pd', brand: 'Mitsubishi', brandZh: '三菱 Diamana', model: 'Diamana PD' },
+  { id: 'mc-diamana-wb', brand: 'Mitsubishi', brandZh: '三菱 Diamana', model: 'Diamana WB (White Board)' },
+  { id: 'mc-diamana-bb', brand: 'Mitsubishi', brandZh: '三菱 Diamana', model: 'Diamana BB (Blue Board)' },
+  { id: 'mc-diamana-rb', brand: 'Mitsubishi', brandZh: '三菱 Diamana', model: 'Diamana RB (Red Board)' },
+  { id: 'mc-diamana-gt', brand: 'Mitsubishi', brandZh: '三菱 Diamana', model: 'Diamana GT' },
+  { id: 'mc-diamana-ws', brand: 'Mitsubishi', brandZh: '三菱 Diamana', model: 'Diamana WS' },
+  { id: 'mc-diamana-tb', brand: 'Mitsubishi', brandZh: '三菱 Diamana', model: 'Diamana TB' },
+  { id: 'mc-diamana-zf', brand: 'Mitsubishi', brandZh: '三菱 Diamana', model: 'Diamana ZF' },
+  { id: 'mc-diamana-df', brand: 'Mitsubishi', brandZh: '三菱 Diamana', model: 'Diamana DF' },
+  { id: 'mc-diamana-bf', brand: 'Mitsubishi', brandZh: '三菱 Diamana', model: 'Diamana BF' },
+  { id: 'mc-diamana-rf', brand: 'Mitsubishi', brandZh: '三菱 Diamana', model: 'Diamana RF' },
+  { id: 'mc-diamana-dlim', brand: 'Mitsubishi', brandZh: '三菱 Diamana', model: 'Diamana D-Limited' },
+  { id: 'mc-diamana-thump', brand: 'Mitsubishi', brandZh: '三菱 Diamana', model: 'Diamana Thump Hybrid (小鸡腿)' },
+
+  // Mitsubishi TENSEI — Full Lineup (Orange CK Series highlighted!)
+  { id: 'mc-tensei-ck-pro-orange', brand: 'Mitsubishi', brandZh: '三菱 TENSEI', model: 'TENSEI CK Pro Orange (Orange CK Series)' },
+  { id: 'mc-tensei-ck-orange', brand: 'Mitsubishi', brandZh: '三菱 TENSEI', model: 'TENSEI CK Series Orange' },
+  { id: 'mc-tensei-ck-pro-white', brand: 'Mitsubishi', brandZh: '三菱 TENSEI', model: 'TENSEI CK Pro White' },
+  { id: 'mc-tensei-ck-pro-blue', brand: 'Mitsubishi', brandZh: '三菱 TENSEI', model: 'TENSEI CK Pro Blue' },
+  { id: 'mc-tensei-1k-pro-orange', brand: 'Mitsubishi', brandZh: '三菱 TENSEI', model: 'TENSEI 1K Pro Orange' },
+  { id: 'mc-tensei-1k-pro-white', brand: 'Mitsubishi', brandZh: '三菱 TENSEI', model: 'TENSEI 1K Pro White' },
+  { id: 'mc-tensei-1k-pro-blue', brand: 'Mitsubishi', brandZh: '三菱 TENSEI', model: 'TENSEI 1K Pro Blue' },
+  { id: 'mc-tensei-1k-pro-red', brand: 'Mitsubishi', brandZh: '三菱 TENSEI', model: 'TENSEI 1K Pro Red' },
+  { id: 'mc-tensei-1k-black', brand: 'Mitsubishi', brandZh: '三菱 TENSEI', model: 'TENSEI 1K Black' },
+  { id: 'mc-tensei-av-white', brand: 'Mitsubishi', brandZh: '三菱 TENSEI', model: 'TENSEI AV Raw White / Blue / Orange' },
+
+  // Other Major Wood Shaft Brands
+  { id: 'px-hzrdus-black-rdx', brand: 'Project X', brandZh: 'Project X / HZRDUS', model: 'HZRDUS Smoke Black RDX' },
+  { id: 'px-hzrdus-gen4-black', brand: 'Project X', brandZh: 'Project X / HZRDUS', model: 'HZRDUS Black Gen 4 / Gen 5' },
+  { id: 'px-denali-blue', brand: 'Project X', brandZh: 'Project X / HZRDUS', model: 'Denali Blue / Black' },
+  { id: 'ust-attas-king', brand: 'UST Mamiya', brandZh: 'UST Mamiya', model: 'ATTAS KING / RX SUNRISE' },
+  { id: 'ust-attas-daaas', brand: 'UST Mamiya', brandZh: 'UST Mamiya', model: 'ATTAS DAAAS / THE ATTAS V2' },
+  { id: 'ust-linq-blue', brand: 'UST Mamiya', brandZh: 'UST Mamiya', model: 'LIN-Q M40X Blue / Black' },
+  { id: 'af-sf505', brand: 'AutoFlex', brandZh: 'AutoFlex 韩国黑科技', model: 'AutoFlex SF505 / SF505X' },
+  { id: 'la-aseries', brand: 'LA Golf', brandZh: 'LA Golf', model: 'LA Golf A-Series / DJ Series' },
+  { id: 'al-rogue-white', brand: 'Aldila', brandZh: 'Aldila', model: 'Rogue White 130 MSI / Ascent' },
+  { id: 'kbs-td', brand: 'KBS', brandZh: 'KBS', model: 'KBS TD / Tour Hybrid Prototype' },
+
+  // MUST BE AT VERY BOTTOM: Stock
+  { id: 'stock', brand: 'Stock', brandZh: '原厂标配', model: 'Stock（原厂标配杆身）' },
+];
+
+// ============================================================================
+// IRON SHAFTS — NS PRO 950, MODUS 105 & all major steel/graphite shafts + Stock at bottom
+// ============================================================================
+export const IRON_SHAFTS: ShaftItem[] = [
+  // Nippon Shaft (N.S.PRO / MODUS3)
+  { id: 'np-950gh', brand: 'Nippon Shaft', brandZh: '日本杆身 N.S.PRO', model: 'N.S.PRO 950GH' },
+  { id: 'np-950gh-neo', brand: 'Nippon Shaft', brandZh: '日本杆身 N.S.PRO', model: 'N.S.PRO 950GH neo' },
+  { id: 'np-modus-105', brand: 'Nippon Shaft', brandZh: '日本杆身 N.S.PRO', model: 'N.S.PRO MODUS³ Tour 105' },
+  { id: 'np-modus-115', brand: 'Nippon Shaft', brandZh: '日本杆身 N.S.PRO', model: 'N.S.PRO MODUS³ Tour 115' },
+  { id: 'np-modus-120', brand: 'Nippon Shaft', brandZh: '日本杆身 N.S.PRO', model: 'N.S.PRO MODUS³ Tour 120' },
+  { id: 'np-modus-125', brand: 'Nippon Shaft', brandZh: '日本杆身 N.S.PRO', model: 'N.S.PRO MODUS³ System3 Tour 125' },
+  { id: 'np-modus-130', brand: 'Nippon Shaft', brandZh: '日本杆身 N.S.PRO', model: 'N.S.PRO MODUS³ Tour 130' },
+  { id: 'np-850gh-neo', brand: 'Nippon Shaft', brandZh: '日本杆身 N.S.PRO', model: 'N.S.PRO 850GH / 850GH neo' },
+  { id: 'np-zelos-7-8', brand: 'Nippon Shaft', brandZh: '日本杆身 N.S.PRO', model: 'N.S.PRO Zelos 7 / Zelos 8 (超轻钢)' },
+
+  // True Temper Dynamic Gold
+  { id: 'tt-dg-s200', brand: 'True Temper', brandZh: 'Dynamic Gold', model: 'Dynamic Gold S200 / S300' },
+  { id: 'tt-dg-x100', brand: 'True Temper', brandZh: 'Dynamic Gold', model: 'Dynamic Gold X100 (Tour Issue)' },
+  { id: 'tt-dg-120', brand: 'True Temper', brandZh: 'Dynamic Gold', model: 'Dynamic Gold 120 (S200 / S300)' },
+  { id: 'tt-dg-105', brand: 'True Temper', brandZh: 'Dynamic Gold', model: 'Dynamic Gold 105 (S200 / R300)' },
+  { id: 'tt-dg-95', brand: 'True Temper', brandZh: 'Dynamic Gold', model: 'Dynamic Gold 95 (S200 / R300)' },
+  { id: 'tt-dg-mid115', brand: 'True Temper', brandZh: 'Dynamic Gold', model: 'Dynamic Gold MID 115' },
+  { id: 'tt-elevate-95', brand: 'True Temper', brandZh: 'Dynamic Gold', model: 'Elevate MPH 95 / Tour' },
+
+  // Project X
+  { id: 'px-ir-std', brand: 'Project X', brandZh: 'Project X 铁杆', model: 'Project X (5.5 / 6.0 / 6.5)' },
+  { id: 'px-ir-lz', brand: 'Project X', brandZh: 'Project X 铁杆', model: 'Project X LZ (5.5 / 6.0 / 6.5)' },
+  { id: 'px-ir-io', brand: 'Project X', brandZh: 'Project X 铁杆', model: 'Project X IO (5.5 / 6.0)' },
+
+  // KBS
+  { id: 'kbs-tour', brand: 'KBS', brandZh: 'KBS 铁杆', model: 'KBS Tour' },
+  { id: 'kbs-tour-lite', brand: 'KBS', brandZh: 'KBS 铁杆', model: 'KBS Tour Lite' },
+  { id: 'kbs-staper', brand: 'KBS', brandZh: 'KBS 铁杆', model: 'KBS $-Taper / $-Taper Lite' },
+  { id: 'kbs-ctaper', brand: 'KBS', brandZh: 'KBS 铁杆', model: 'KBS C-Taper / C-Taper Lite' },
+  { id: 'kbs-max85', brand: 'KBS', brandZh: 'KBS 铁杆', model: 'KBS MAX MT 85' },
+
+  // Premium Graphite Iron Shafts
+  { id: 'at-steelfiber', brand: 'Aerotech', brandZh: '碳素铁杆身', model: 'SteelFiber i80 / i95 / i110' },
+  { id: 'fj-axiom', brand: 'Fujikura', brandZh: '碳素铁杆身', model: 'Fujikura Axiom 75 / 105 / 125 (VeloCore)' },
+  { id: 'fj-mci', brand: 'Fujikura', brandZh: '碳素铁杆身', model: 'Fujikura MCI 60 / 80 / 100' },
+  { id: 'mc-mmt', brand: 'Mitsubishi', brandZh: '碳素铁杆身', model: 'Mitsubishi MMT 85 / 105 / 125' },
+  { id: 'mc-oti', brand: 'Mitsubishi', brandZh: '碳素铁杆身', model: 'Mitsubishi OT Iron (OTI)' },
+  { id: 'ust-recoil', brand: 'UST Mamiya', brandZh: '碳素铁杆身', model: 'UST Recoil 95 / 110 / Dart' },
+  { id: 'gd-tourad-iron', brand: 'Graphite Design', brandZh: '碳素铁杆身', model: 'Tour AD Iron (AD-75 / AD-85 / AD-95)' },
+  { id: 'la-lseries', brand: 'LA Golf', brandZh: '碳素铁杆身', model: 'LA Golf L-Series' },
+
+  // MUST BE AT VERY BOTTOM: Stock
+  { id: 'stock', brand: 'Stock', brandZh: '原厂标配', model: 'Stock（原厂标配杆身）' },
+];
+
 export const DEFAULT_BAGS: Record<CoreMemberId, MemberBagConfig> = {
   adx: {
     driver: 'ti-gt3',
@@ -309,7 +485,13 @@ export const DEFAULT_BAGS: Record<CoreMemberId, MemberBagConfig> = {
     irons: 'mz-ir-243',
     wedges: 'ti-wg-sm10',
     putter: 'sc-newport2',
-    notes: { driver: '9° · Ventus Black 6S', irons: '5-PW · Modus 120S' },
+    shafts: {
+      driver: 'fj-ventus-black-plus',
+      fairwayWood: 'gd-tourad-ub',
+      hybrid: 'gd-tourad-hy',
+      irons: 'np-modus-120',
+    },
+    notes: { driver: '9° · 6S', irons: '5-PW' },
   },
   jhm: {
     driver: 'pg-g430-10k',
@@ -318,40 +500,70 @@ export const DEFAULT_BAGS: Record<CoreMemberId, MemberBagConfig> = {
     irons: 'ti-ir-t200',
     wedges: 'ti-wg-sm10',
     putter: 'tm-pt-spider-tourx',
-    notes: { driver: '10.5° · Alta J CB S' },
+    shafts: {
+      driver: 'gd-tourad-vr',
+      fairwayWood: 'gd-tourad-vr',
+      hybrid: 'stock',
+      irons: 'np-modus-105',
+    },
+    notes: { driver: '10.5°' },
   },
   jmh: {
     driver: 'tm-qi10-max',
-    fairwayWood: 'tm-fw-qi35',
+    fairwayWood: 'tm-fw-sim2-max-5w',
     hybrid: 'pg-hy-g430',
     irons: 'tm-ir-p790',
     wedges: 'ti-wg-sm10',
     putter: 'od-aione-jailbird',
-    notes: { driver: '10.5° · 破 90 主战一号木', irons: '5-PW · NS Pro 950GH Neo' },
+    shafts: {
+      driver: 'fj-ventus-blue-plus',
+      fairwayWood: 'mc-diamana-pd',
+      hybrid: 'stock',
+      irons: 'np-950gh-neo',
+    },
+    notes: { driver: '10.5° · 破 90 主战一号木' },
   },
   csl: {
     driver: 'cw-aismoke-max',
     fairwayWood: 'cw-fw-aismoke-max',
-    hybrid: 'cw-hy-aismoke',
+    hybrid: 'cw-hy-paradym-4h',
     irons: 'cw-ir-apex-ai200',
     wedges: 'cw-wg-opus',
     putter: 'od-aione-7',
+    shafts: {
+      driver: 'mc-tensei-ck-pro-orange',
+      fairwayWood: 'stock',
+      hybrid: 'stock',
+      irons: 'np-950gh',
+    },
   },
   clt: {
     driver: 'ti-tsr2',
-    fairwayWood: 'tm-fw-stealth2',
+    fairwayWood: 'tm-fw-stealth-3w',
     hybrid: 'ti-hy-tsr2',
-    irons: 'mz-ir-jpx925-forged',
-    wedges: 'cl-wg-rtx6',
-    putter: 'sc-phantom55',
+    irons: 'mz-ir-jpx921-forged',
+    wedges: 'ti-wg-sm8',
+    putter: 'sc-phantom75',
+    shafts: {
+      driver: 'gd-tourad-ub',
+      fairwayWood: 'stock',
+      hybrid: 'stock',
+      irons: 'np-modus-105',
+    },
   },
   lmz: {
-    driver: 'tm-qi35-ls',
-    fairwayWood: 'tm-fw-qi35',
+    driver: 'tm-qi10-ls',
+    fairwayWood: 'tm-fw-sim2-5w',
     hybrid: 'tm-hy-stealth2-plus',
-    irons: 'ti-ir-t150',
+    irons: 'tm-ir-p8cb',
     wedges: 'tm-wg-mg4',
-    putter: 'lab-df3',
+    putter: 'od-2ball',
+    shafts: {
+      driver: 'fj-ventus-black-plus',
+      fairwayWood: 'mc-tensei-ck-pro-orange',
+      hybrid: 'stock',
+      irons: 'tt-dg-s200',
+    },
   },
   lj: {
     driver: 'pg-g440-max',
@@ -359,18 +571,47 @@ export const DEFAULT_BAGS: Record<CoreMemberId, MemberBagConfig> = {
     hybrid: 'xx-hy-xxio13',
     irons: 'mz-ir-jpx925-hm',
     wedges: 'pg-wg-s159',
-    putter: 'pg-pt-pld-tyne4',
+    putter: 'od-aione-jailbird-std',
+    shafts: {
+      driver: 'stock',
+      fairwayWood: 'stock',
+      hybrid: 'stock',
+      irons: 'np-950gh',
+    },
   },
 };
 
 export function findEquipmentItem(slot: EquipmentSlotId, itemId?: string): EquipmentItem {
+  if (itemId === NONE_EQUIPMENT_ID) return NONE_EQUIPMENT_ITEM;
   const list = EQUIPMENT_CATALOG[slot];
   return list.find((item) => item.id === itemId) ?? list[0];
+}
+
+export function getShaftCatalogForSlot(slot: ShaftSlotId): ShaftItem[] {
+  return slot === 'irons' ? IRON_SHAFTS : WOOD_SHAFTS;
+}
+
+export function findShaftItem(slot: ShaftSlotId, shaftId?: string): ShaftItem {
+  const list = getShaftCatalogForSlot(slot);
+  return list.find((s) => s.id === shaftId) ?? list[list.length - 1]; // default: Stock
 }
 
 export function groupEquipmentByBrand(slot: EquipmentSlotId): { brandLabel: string; items: EquipmentItem[] }[] {
   const map = new Map<string, EquipmentItem[]>();
   for (const item of EQUIPMENT_CATALOG[slot]) {
+    const key = `${item.brand} · ${item.brandZh}`;
+    const arr = map.get(key) ?? [];
+    arr.push(item);
+    map.set(key, arr);
+  }
+  return Array.from(map.entries()).map(([brandLabel, items]) => ({ brandLabel, items }));
+}
+
+export function groupShaftsByBrand(slot: ShaftSlotId): { brandLabel: string; items: ShaftItem[] }[] {
+  const map = new Map<string, ShaftItem[]>();
+  for (const item of getShaftCatalogForSlot(slot)) {
+    // Keep Stock separate at very bottom outside grouped brands
+    if (item.id === 'stock') continue;
     const key = `${item.brand} · ${item.brandZh}`;
     const arr = map.get(key) ?? [];
     arr.push(item);
@@ -393,21 +634,48 @@ export function resolveMemberBag(
     irons: ov?.irons || base.irons,
     wedges: ov?.wedges || base.wedges,
     putter: ov?.putter || base.putter,
+    shafts: { ...(base.shafts ?? {}), ...(ov?.shafts ?? {}) },
     notes: { ...(base.notes ?? {}), ...(ov?.notes ?? {}) },
   };
 }
 
 /**
- * Maps an in-game club ID (1W, 3W, 7W, 5I, 7I, 9I, PW, SW, PT) to the player's equipped gear!
+ * Maps an in-game club ID (1W, 3W, HY, 5I, 7I, 9I, PW, SW, PT) to the player's equipped gear!
  */
 export function getEquippedClubForGame(
   clubId: string,
   bag: MemberBagConfig,
-): { slot: EquipmentSlotId; item: EquipmentItem } {
-  if (clubId === '1W') return { slot: 'driver', item: findEquipmentItem('driver', bag.driver) };
-  if (clubId === '3W') return { slot: 'fairwayWood', item: findEquipmentItem('fairwayWood', bag.fairwayWood) };
-  if (clubId === '7W' || clubId === 'HY') return { slot: 'hybrid', item: findEquipmentItem('hybrid', bag.hybrid) };
-  if (clubId === 'PW' || clubId === 'SW') return { slot: 'wedges', item: findEquipmentItem('wedges', bag.wedges) };
-  if (clubId === 'PT') return { slot: 'putter', item: findEquipmentItem('putter', bag.putter) };
-  return { slot: 'irons', item: findEquipmentItem('irons', bag.irons) };
+): { slot: EquipmentSlotId; item: EquipmentItem; shaft?: ShaftItem } {
+  if (clubId === '1W') {
+    return {
+      slot: 'driver',
+      item: findEquipmentItem('driver', bag.driver),
+      shaft: findShaftItem('driver', bag.shafts?.driver),
+    };
+  }
+  if (clubId === '3W') {
+    return {
+      slot: 'fairwayWood',
+      item: findEquipmentItem('fairwayWood', bag.fairwayWood),
+      shaft: findShaftItem('fairwayWood', bag.shafts?.fairwayWood),
+    };
+  }
+  if (clubId === '7W' || clubId === 'HY') {
+    return {
+      slot: 'hybrid',
+      item: findEquipmentItem('hybrid', bag.hybrid),
+      shaft: findShaftItem('hybrid', bag.shafts?.hybrid),
+    };
+  }
+  if (clubId === 'PW' || clubId === 'SW') {
+    return { slot: 'wedges', item: findEquipmentItem('wedges', bag.wedges) };
+  }
+  if (clubId === 'PT') {
+    return { slot: 'putter', item: findEquipmentItem('putter', bag.putter) };
+  }
+  return {
+    slot: 'irons',
+    item: findEquipmentItem('irons', bag.irons),
+    shaft: findShaftItem('irons', bag.shafts?.irons),
+  };
 }

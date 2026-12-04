@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import type { CustomAvatarConfig } from '../data/avatarConfig';
 import {
+  NONE_EQUIPMENT_ID,
   findEquipmentItem,
   resolveMemberBag,
   type MemberBagConfig,
@@ -1354,13 +1355,13 @@ export function SquadSection({
                               return (
                                 <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px]">
                                   <span className="rounded bg-[#F3F1E8] px-1.5 py-0.5 font-semibold text-[#3C5045]">
-                                    🪵 {drv.brand} {drv.model}
+                                    🪵 {drv.id === NONE_EQUIPMENT_ID ? '无' : `${drv.brand} ${drv.model}`}
                                   </span>
                                   <span className="rounded bg-[#F3F1E8] px-1.5 py-0.5 font-semibold text-[#3C5045]">
-                                    ⚔️ {irn.model}
+                                    ⚔️ {irn.id === NONE_EQUIPMENT_ID ? '无' : irn.model}
                                   </span>
                                   <span className="hidden rounded bg-[#F3F1E8] px-1.5 py-0.5 font-semibold text-[#3C5045] sm:inline">
-                                    ⛳ {ptr.model}
+                                    ⛳ {ptr.id === NONE_EQUIPMENT_ID ? '无' : ptr.model}
                                   </span>
                                   <span
                                     role="button"

@@ -7,11 +7,15 @@ import {
   DEFAULT_BAGS,
   EQUIPMENT_CATALOG,
   EQUIPMENT_SLOTS,
+  NONE_EQUIPMENT_ID,
   findEquipmentItem,
+  findShaftItem,
   groupEquipmentByBrand,
+  groupShaftsByBrand,
   resolveMemberBag,
   type EquipmentSlotId,
   type MemberBagConfig,
+  type ShaftSlotId,
 } from '../data/equipmentCatalog';
 import { GolferAvatarPortrait } from './GolfSceneCanvas';
 import { saveMemberBag } from '../services/golfBackend';
@@ -69,6 +73,9 @@ export function EquipmentBagModal({
     return out;
   }, []);
 
+  const woodShaftGroups = useMemo(() => groupShaftsByBrand('driver'), []);
+  const ironShaftGroups = useMemo(() => groupShaftsByBrand('irons'), []);
+
   if (!isOpen) return null;
 
   const targetPlayer = GAME_PLAYERS.find((p) => p.id === targetId) ?? GAME_PLAYERS[2];
@@ -84,6 +91,16 @@ export function EquipmentBagModal({
     setDraft((prev) => ({
       ...prev,
       [slot]: itemId,
+    }));
+  };
+
+  const handleShaftChange = (slot: ShaftSlotId, shaftId: string) => {
+    setDraft((prev) => ({
+      ...prev,
+      shafts: {
+        ...(prev.shafts ?? {}),
+        [slot]: shaftId,
+      },
     }));
   };
 
@@ -111,6 +128,7 @@ export function EquipmentBagModal({
   const handleReset = () => {
     setDraft({
       ...DEFAULT_BAGS[targetId],
+      shafts: { ...(DEFAULT_BAGS[targetId].shafts ?? {}) },
       notes: { ...(DEFAULT_BAGS[targetId].notes ?? {}) },
     });
   };
@@ -271,8 +289,14 @@ export function EquipmentBagModal({
           <div className="grid gap-3.5 md:grid-cols-2">
             {EQUIPMENT_SLOTS.map((slot) => {
               const selectedItem = findEquipmentItem(slot.id, draft[slot.id]);
+              const isNone = selectedItem.id === NONE_EQUIPMENT_ID;
               const brandGroups = groupedBySlot[slot.id];
               const noteVal = draft.notes?.[slot.id] ?? '';
+              const shaftSlotId = slot.hasShaft ? (slot.id as ShaftSlotId) : null;
+              const selectedShaft = shaftSlotId
+                ? findShaftItem(shaftSlotId, draft.shafts?.[shaftSlotId])
+                : null;
+              const shaftGroups = shaftSlotId === 'irons' ? ironShaftGroups : woodShaftGroups;
 
               return (
                 <div
@@ -298,18 +322,24 @@ export function EquipmentBagModal({
                         </div>
                       </div>
 
-                      <span className="shrink-0 rounded-full bg-[#0E3B2B]/8 px-2 py-0.5 text-[10px] font-extrabold text-[#0E3B2B]">
-                        {selectedItem.brand}
+                      <span
+                        className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
+                          isNone
+                            ? 'bg-slate-200 text-slate-600'
+                            : 'bg-[#0E3B2B]/8 text-[#0E3B2B]'
+                        }`}
+                      >
+                        {isNone ? '无' : selectedItem.brand}
                       </span>
                     </div>
 
-                    {/* Brand-Grouped Model Dropdown */}
+                    {/* Brand-Grouped Model Dropdown (with "无" option!) */}
                     <div className="mt-3">
                       <label
                         htmlFor={`bag-slot-${slot.id}`}
                         className="mb-1 block text-[10px] font-bold text-[#5B6E64]"
                       >
-                        选择品牌与型号（下拉按各大品牌分类）
+                        球杆品牌与型号（下拉含「无」及各大品牌）
                       </label>
                       <select
                         id={`bag-slot-${slot.id}`}
@@ -318,6 +348,7 @@ export function EquipmentBagModal({
                         onChange={(e) => handleSlotChange(slot.id, e.target.value)}
                         className="w-full cursor-pointer rounded-xl border border-[#14533C]/25 bg-[#FCFBF8] px-3 py-2 text-xs font-bold text-[#0E3B2B] focus:border-[#C59B42] focus:outline-none focus:ring-2 focus:ring-[#C59B42]/30 disabled:cursor-not-allowed disabled:opacity-75"
                       >
+                        <option value={NONE_EQUIPMENT_ID}>无（未装备此球杆）</option>
                         {brandGroups.map((group) => (
                           <optgroup key={group.brandLabel} label={group.brandLabel}>
                             {group.items.map((item) => (
@@ -329,6 +360,36 @@ export function EquipmentBagModal({
                         ))}
                       </select>
                     </div>
+
+                    {/* Shaft Dropdown for Driver, Fairway Wood, Hybrid, and Irons (Stock at very bottom!) */}
+                    {shaftSlotId && selectedShaft && (
+                      <div className="mt-2.5">
+                        <label
+                          htmlFor={`bag-shaft-${slot.id}`}
+                          className="mb-1 block text-[10px] font-bold text-[#7A5913]"
+                        >
+                          杆身选择 Shaft（{shaftSlotId === 'irons' ? '钢身 / 碳素铁杆身 · 底部含 Stock' : 'Ventus / Tour AD / Diamana / TENSEI 等 · 底部含 Stock'}）
+                        </label>
+                        <select
+                          id={`bag-shaft-${slot.id}`}
+                          disabled={isReadOnlyOther || isNone}
+                          value={selectedShaft.id}
+                          onChange={(e) => handleShaftChange(shaftSlotId, e.target.value)}
+                          className="w-full cursor-pointer rounded-xl border border-[#C59B42]/45 bg-[#FAF8F2] px-3 py-1.5 text-xs font-semibold text-[#0E3B2B] focus:border-[#C59B42] focus:outline-none focus:ring-2 focus:ring-[#C59B42]/30 disabled:cursor-not-allowed disabled:opacity-55"
+                        >
+                          {shaftGroups.map((group) => (
+                            <optgroup key={group.brandLabel} label={group.brandLabel}>
+                              {group.items.map((s) => (
+                                <option key={s.id} value={s.id}>
+                                  {s.model}
+                                </option>
+                              ))}
+                            </optgroup>
+                          ))}
+                          <option value="stock">Stock（原厂标配杆身）</option>
+                        </select>
+                      </div>
+                    )}
 
                     {/* Active Equipment Highlight & Stat Pills */}
                     <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5 rounded-xl bg-[#F6F4EC] px-3 py-2 text-[11px]">
@@ -348,14 +409,14 @@ export function EquipmentBagModal({
                     </div>
                   </div>
 
-                  {/* Optional Shaft / Loft Spec Note */}
+                  {/* Optional Flex / Weight / Loft Spec Note */}
                   <div className="mt-2.5">
                     <input
                       type="text"
-                      disabled={isReadOnlyOther}
+                      disabled={isReadOnlyOther || isNone}
                       value={noteVal}
                       onChange={(e) => handleNoteChange(slot.id, e.target.value)}
-                      placeholder="备注杆身/倾角（选填，例如：10.5° · Ventus 5S / NS Pro 950GH）"
+                      placeholder="备注硬度/克重/倾角（选填，例如：10.5° · 6S / 52° 56° 60°）"
                       className="w-full rounded-lg border border-[#14533C]/12 bg-white px-2.5 py-1.5 text-[11px] text-[#18241E] placeholder:text-[#96A69D] focus:border-[#C59B42] focus:outline-none disabled:bg-[#F6F4EC]"
                     />
                   </div>

@@ -27,10 +27,13 @@ import { GAME_COURSES, type GameCourse, type GameHole } from '../data/gameCourse
 import type { CustomAvatarConfig } from '../data/avatarConfig';
 import {
   EQUIPMENT_SLOTS,
+  NONE_EQUIPMENT_ID,
   findEquipmentItem,
+  findShaftItem,
   getEquippedClubForGame,
   resolveMemberBag,
   type MemberBagConfig,
+  type ShaftSlotId,
 } from '../data/equipmentCatalog';
 import {
   GolfSceneCanvas,
@@ -1141,8 +1144,10 @@ export function GolfGameSection({
                   </div>
                   <div className="mt-2 flex items-center justify-between border-t border-[#14533C]/10 pt-2 text-[10px]">
                     <span className="truncate text-[#4B6156]">
-                      🪵 {findEquipmentItem('driver', resolveMemberBag(p.id, mergedBags).driver).brand}{' '}
-                      {findEquipmentItem('driver', resolveMemberBag(p.id, mergedBags).driver).model}
+                      {(() => {
+                        const drv = findEquipmentItem('driver', resolveMemberBag(p.id, mergedBags).driver);
+                        return drv.id === NONE_EQUIPMENT_ID ? '🪵 一号木：无' : `🪵 ${drv.brand} ${drv.model}`;
+                      })()}
                     </span>
                     <span
                       role="button"
@@ -1185,6 +1190,11 @@ export function GolfGameSection({
             <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
               {EQUIPMENT_SLOTS.map((slot) => {
                 const eq = findEquipmentItem(slot.id, activePlayerBag[slot.id]);
+                const isNone = eq.id === NONE_EQUIPMENT_ID;
+                const sh =
+                  slot.hasShaft && !isNone
+                    ? findShaftItem(slot.id as ShaftSlotId, activePlayerBag.shafts?.[slot.id as ShaftSlotId])
+                    : null;
                 return (
                   <button
                     key={slot.id}
@@ -1196,11 +1206,16 @@ export function GolfGameSection({
                       {slot.icon} {slot.labelZh}
                     </div>
                     <div className="mt-0.5 truncate text-[11px] font-extrabold text-[#0E3B2B]">
-                      {eq.brand}
+                      {isNone ? '无' : eq.brand}
                     </div>
                     <div className="truncate text-[10px] font-semibold text-[#7A5913]">
-                      {eq.model}
+                      {isNone ? '未装备' : eq.model}
                     </div>
+                    {sh && (
+                      <div className="mt-0.5 truncate text-[9px] text-[#5B6E64]">
+                        杆身：{sh.id === 'stock' ? 'Stock' : sh.model}
+                      </div>
+                    )}
                   </button>
                 );
               })}
@@ -1758,7 +1773,15 @@ export function GolfGameSection({
 
                 <div className="sm:col-span-8">
                   <GolfClashShotPad
-                    clubLabel={`${selectedClub.id} · ${equippedClub.item.brand} ${equippedClub.item.model}`}
+                    clubLabel={
+                      equippedClub.item.id === NONE_EQUIPMENT_ID
+                        ? `${selectedClub.id} · 未装备`
+                        : `${selectedClub.id} · ${equippedClub.item.brand} ${equippedClub.item.model}${
+                            equippedClub.shaft && equippedClub.shaft.id !== 'stock'
+                              ? ` (${equippedClub.shaft.model})`
+                              : ''
+                          }`
+                    }
                     idealPowerPct={idealPowerPct}
                     sweetHalfWidth={sweetHalfWidth}
                     disabled={swingStage === 'FLIGHT'}
