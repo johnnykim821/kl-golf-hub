@@ -15,12 +15,21 @@ import {
   ChevronLeft,
   ChevronRight,
   Target,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { GAME_PLAYERS, type GamePlayer } from '../data/players';
 import { GAME_COURSES, type GameCourse, type GameHole } from '../data/gameCourses';
+import {
+  GolfSceneCanvas,
+  GolferAvatarPortrait,
+  type ActiveFlightAnim,
+  type FlightOutcome,
+} from './GolfSceneCanvas';
+import { playCupDrop, playSwingHit, playWaterSplash } from '../utils/golfAudio';
 
 type GamePhase = 'LOBBY' | 'PLAYING' | 'HOLE_SUMMARY' | 'FINISHED';
-type SwingStage = 'IDLE' | 'POWER' | 'ACCURACY';
+type SwingStage = 'IDLE' | 'POWER' | 'ACCURACY' | 'FLIGHT';
 type BallLie = 'TEE' | 'FAIRWAY' | 'ROUGH' | 'BUNKER' | 'GREEN';
 
 interface Club {
@@ -212,14 +221,24 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
   const [lastHoleBanter, setLastHoleBanter] = useState('');
   const [copiedReport, setCopiedReport] = useState(false);
 
-  // Timing meter state
+  // Timing meter & 2.5D flight animation state
   const [swingStage, setSwingStage] = useState<SwingStage>('IDLE');
   const [powerMeter, setPowerMeter] = useState(0); // 0..100
   const [lockedPower, setLockedPower] = useState(0);
   const [accMeter, setAccMeter] = useState(50); // 0..100 (50 is dead center)
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [flightAnim, setFlightAnim] = useState<ActiveFlightAnim | null>(null);
   const rafRef = useRef<number | null>(null);
   const dirRef = useRef<number>(1);
   const meterValRef = useRef<number>(0);
+  const flightTimersRef = useRef<number[]>([]);
+
+  const clearFlightTimers = useCallback(() => {
+    flightTimersRef.current.forEach((id) => window.clearTimeout(id));
+    flightTimersRef.current = [];
+  }, []);
+
+  useEffect(() => clearFlightTimers, [clearFlightTimers]);
 
   const course = useMemo(
     () => GAME_COURSES.find((c) => c.id === selectedCourseId) ?? GAME_COURSES[0],
@@ -249,6 +268,7 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
 
   const setupHole = useCallback(
     (idx: number, targetCourse: GameCourse, player: GamePlayer) => {
+      clearFlightTimers();
       const h = targetCourse.holes[idx];
       const w = createHoleWind(targetCourse);
       setHoleIndex(idx);
@@ -259,13 +279,14 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
       setWind(w);
       setAimOffset(0);
       setShotLogs([]);
+      setFlightAnim(null);
       setSwingStage('IDLE');
       setPowerMeter(0);
       setAccMeter(50);
       setSelectedClub(recommendClub(h.yards, 'TEE', player));
       setStatusBanner(`第 ${h.hole} 洞 · Par ${h.par} · ${h.yards} 码 — ${h.tip}`);
     },
-    [],
+    [clearFlightTimers],
   );
 
   const startNewRound = () => {
@@ -328,6 +349,71 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
     [flight, humanPlayer.id, currentHole, course, holeIndex],
   );
 
+  const launchShotFlight = useCallback(
+    (
+      config: {
+        from: BallPos;
+        to: BallPos;
+        isPutt: boolean;
+        isSweet: boolean;
+        clubId: string;
+        outcome: FlightOutcome;
+        calloutText: string;
+        isGreatScore?: boolean;
+      },
+      onLanded: () => void,
+    ) => {
+      clearFlightTimers();
+      const durationMs = config.isPutt ? 980 : 1280;
+      const peakHeight = config.isPutt
+        ? 0
+        : config.clubId === 'PW' || config.clubId === 'SW'
+          ? 122
+          : config.clubId === '1W' || config.clubId === '3W'
+            ? 84
+            : 102;
+
+      setSwingStage('FLIGHT');
+      setFlightAnim({
+        id: Date.now(),
+        startTime: performance.now(),
+        durationMs,
+        from: config.from,
+        to: config.to,
+        isPutt: config.isPutt,
+        isSweet: config.isSweet,
+        clubId: config.clubId,
+        outcome: config.outcome,
+        calloutText: config.calloutText,
+        peakHeight,
+      });
+
+      // Play club impact right at downswing contact
+      const tImpact = window.setTimeout(() => {
+        playSwingHit(config.isSweet, config.isPutt, soundEnabled);
+      }, Math.round(durationMs * 0.13));
+
+      // Play landing splash / cup-drop chime
+      const tLandSound = window.setTimeout(() => {
+        if (config.outcome === 'WATER') {
+          playWaterSplash(soundEnabled);
+        } else if (config.outcome === 'HOLED') {
+          playCupDrop(Boolean(config.isGreatScore), soundEnabled);
+        }
+      }, Math.round(durationMs * 0.8));
+
+      // Settle shot state after animation completes
+      const tFinish = window.setTimeout(() => {
+        setFlightAnim(null);
+        setSwingStage('IDLE');
+        onLanded();
+      }, durationMs + 60);
+
+      flightTimersRef.current = [tImpact, tLandSound, tFinish];
+    },
+    [clearFlightTimers, soundEnabled],
+  );
+
   // Execute shot physics once both Power & Accuracy are locked
   const executeShot = useCallback(
     (powerPct: number, accuracyVal: number) => {
@@ -349,20 +435,35 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
 
         if (holed) {
           const term = scoreTerm(nextStroke, currentHole.par);
-          setBall({ y: 1, x: 0 });
-          setTrail((t) => [...t, { y: 1, x: 0 }]);
-          setStrokesThisHole(nextStroke);
-          setShotLogs((logs) => [
+          setStatusBanner(`⛳ 推杆滚动中... 路线极正！`);
+          launchShotFlight(
             {
-              stroke: nextStroke,
-              club: PUTTER.label,
-              yards: Math.round(distRemaining * 3),
-              result: `进洞！${term.label}`,
+              from: ball,
+              to: { y: 1, x: 0 },
+              isPutt: true,
+              isSweet: true,
+              clubId: 'PT',
+              outcome: 'HOLED',
+              calloutText: `🎉 进洞！${term.label}`,
+              isGreatScore: nextStroke <= currentHole.par,
             },
-            ...logs,
-          ]);
-          setStatusBanner(`🎉 漂亮推杆进洞！本洞 ${nextStroke} 杆（${term.label}）`);
-          finishHole(nextStroke);
+            () => {
+              setBall({ y: 1, x: 0 });
+              setTrail((t) => [...t, { y: 1, x: 0 }]);
+              setStrokesThisHole(nextStroke);
+              setShotLogs((logs) => [
+                {
+                  stroke: nextStroke,
+                  club: PUTTER.label,
+                  yards: Math.round(distRemaining * 3),
+                  result: `进洞！${term.label}`,
+                },
+                ...logs,
+              ]);
+              setStatusBanner(`🎉 漂亮推杆进洞！本洞 ${nextStroke} 杆（${term.label}）`);
+              finishHole(nextStroke);
+            },
+          );
           return;
         }
 
@@ -373,9 +474,6 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
         );
         const newY = Math.max(0.86, 1 - remainingAfter / currentHole.yards);
         const newX = Math.max(-0.22, Math.min(0.22, accuracyRatio * 0.12));
-        setBall({ y: newY, x: newX });
-        setTrail((t) => [...t, { y: newY, x: newX }]);
-        setStrokesThisHole(nextStroke);
         const feetLeft = Math.max(2, Math.round(remainingAfter * 3));
         const feedback =
           rollYards > distRemaining + 1.5
@@ -383,16 +481,34 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
             : rollYards < distRemaining - 1.5
               ? `推短了，还差 ${feetLeft} 英尺`
               : `擦洞边而过！只剩 ${feetLeft} 英尺`;
-        setShotLogs((logs) => [
-          { stroke: nextStroke, club: PUTTER.label, yards: Math.round(rollYards * 3), result: feedback },
-          ...logs,
-        ]);
-        setStatusBanner(`果岭推杆：${feedback}`);
 
-        if (nextStroke >= maxHoleStrokes) {
-          setStatusBanner(`🛑 已达本洞 Double Par（${maxHoleStrokes} 杆）封顶，捡球进入下一洞！`);
-          finishHole(maxHoleStrokes);
-        }
+        setStatusBanner('⛳ 果岭推杆滚动中...');
+        launchShotFlight(
+          {
+            from: ball,
+            to: { y: newY, x: newX },
+            isPutt: true,
+            isSweet,
+            clubId: 'PT',
+            outcome: 'GREEN',
+            calloutText: `还差 ${feetLeft} 英尺`,
+          },
+          () => {
+            setBall({ y: newY, x: newX });
+            setTrail((t) => [...t, { y: newY, x: newX }]);
+            setStrokesThisHole(nextStroke);
+            setShotLogs((logs) => [
+              { stroke: nextStroke, club: PUTTER.label, yards: Math.round(rollYards * 3), result: feedback },
+              ...logs,
+            ]);
+            setStatusBanner(`果岭推杆：${feedback}`);
+
+            if (nextStroke >= maxHoleStrokes) {
+              setStatusBanner(`🛑 已达本洞 Double Par（${maxHoleStrokes} 杆）封顶，捡球进入下一洞！`);
+              finishHole(maxHoleStrokes);
+            }
+          },
+        );
         return;
       }
 
@@ -417,16 +533,31 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
 
       // Rare miraculous chip-in / hole-in-one!
       if (distAfter <= 1.6 && isSweet) {
-        setBall({ y: 1, x: 0 });
-        setTrail((t) => [...t, { y: 1, x: 0 }]);
-        setStrokesThisHole(nextStroke);
         const term = scoreTerm(nextStroke, currentHole.par);
-        setShotLogs((logs) => [
-          { stroke: nextStroke, club: selectedClub.label, yards: totalYards, result: `神仙球直接进洞！${term.label}` },
-          ...logs,
-        ]);
-        setStatusBanner(`🤯 不可思议！${selectedClub.label} ${totalYards} 码直接进洞（${term.label}）！`);
-        finishHole(nextStroke);
+        setStatusBanner(`✨ ${selectedClub.label} 完美起飞，直奔旗杆！！`);
+        launchShotFlight(
+          {
+            from: ball,
+            to: { y: 1, x: 0 },
+            isPutt: false,
+            isSweet: true,
+            clubId: selectedClub.id,
+            outcome: 'HOLED',
+            calloutText: `🤯 直接进洞！${term.label}`,
+            isGreatScore: true,
+          },
+          () => {
+            setBall({ y: 1, x: 0 });
+            setTrail((t) => [...t, { y: 1, x: 0 }]);
+            setStrokesThisHole(nextStroke);
+            setShotLogs((logs) => [
+              { stroke: nextStroke, club: selectedClub.label, yards: totalYards, result: `神仙球直接进洞！${term.label}` },
+              ...logs,
+            ]);
+            setStatusBanner(`🤯 不可思议！${selectedClub.label} ${totalYards} 码直接进洞（${term.label}）！`);
+            finishHole(nextStroke);
+          },
+        );
         return;
       }
 
@@ -443,20 +574,34 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
         const dropY = Math.max(0.15, newY - 0.14);
         const dropX = fairwayCenterAt(dropY, currentHole.curve);
         const dropPos = { y: dropY, x: dropX };
-        setBall(dropPos);
-        setTrail((t) => [...t, dropPos]);
-        setLie('ROUGH');
-        setStrokesThisHole(penaltyTotal);
-        setSelectedClub(recommendClub(distanceToPinYards(dropPos, currentHole), 'ROUGH', humanPlayer));
-        setShotLogs((logs) => [
-          { stroke: nextStroke, club: selectedClub.label, yards: totalYards, result: '💦 下水！罚 1 杆水边抛球' },
-          ...logs,
-        ]);
-        setStatusBanner(`💦 哎呀，球落入水障！罚 1 杆后在球道边抛球（当前第 ${penaltyTotal} 杆）`);
-        if (penaltyTotal >= maxHoleStrokes) {
-          setStatusBanner(`💦 下水罚杆后已达本洞 Double Par（${maxHoleStrokes} 杆）封顶，捡球前往下一洞！`);
-          finishHole(maxHoleStrokes);
-        }
+        setStatusBanner(`😬 ${selectedClub.label} 飞向水障区域...`);
+        launchShotFlight(
+          {
+            from: ball,
+            to: { y: newY, x: newX },
+            isPutt: false,
+            isSweet: false,
+            clubId: selectedClub.id,
+            outcome: 'WATER',
+            calloutText: '💦 SPLASH！下水罚 1 杆',
+          },
+          () => {
+            setBall(dropPos);
+            setTrail((t) => [...t, dropPos]);
+            setLie('ROUGH');
+            setStrokesThisHole(penaltyTotal);
+            setSelectedClub(recommendClub(distanceToPinYards(dropPos, currentHole), 'ROUGH', humanPlayer));
+            setShotLogs((logs) => [
+              { stroke: nextStroke, club: selectedClub.label, yards: totalYards, result: '💦 下水！罚 1 杆水边抛球' },
+              ...logs,
+            ]);
+            setStatusBanner(`💦 哎呀，球落入水障！罚 1 杆后在球道边抛球（当前第 ${penaltyTotal} 杆）`);
+            if (penaltyTotal >= maxHoleStrokes) {
+              setStatusBanner(`💦 下水罚杆后已达本洞 Double Par（${maxHoleStrokes} 杆）封顶，捡球前往下一洞！`);
+              finishHole(maxHoleStrokes);
+            }
+          },
+        );
         return;
       }
 
@@ -464,26 +609,40 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
       if (distAfter <= 24) {
         const greenPos = { y: Math.min(0.99, Math.max(0.88, newY)), x: Math.max(-0.22, Math.min(0.22, newX)) };
         const feet = Math.max(3, Math.round(distanceToPinYards(greenPos, currentHole) * 3));
-        setBall(greenPos);
-        setTrail((t) => [...t, greenPos]);
-        setLie('GREEN');
-        setStrokesThisHole(nextStroke);
-        setSelectedClub(PUTTER);
-        setAimOffset(0);
-        setShotLogs((logs) => [
+        setStatusBanner(`🎯 ${selectedClub.label} 漂亮高弹道，飞向果岭！`);
+        launchShotFlight(
           {
-            stroke: nextStroke,
-            club: selectedClub.label,
-            yards: totalYards,
-            result: `🎯 漂亮上果岭！距旗杆 ${feet} 英尺`,
+            from: ball,
+            to: greenPos,
+            isPutt: false,
+            isSweet,
+            clubId: selectedClub.id,
+            outcome: 'GREEN',
+            calloutText: `🎯 上果岭！${totalYards} 码 · 距洞 ${feet} 尺`,
           },
-          ...logs,
-        ]);
-        setStatusBanner(`🎯 上果岭成功！距离洞口约 ${feet} 英尺（${course.greenSpeedLabel}），准备推杆！`);
-        if (nextStroke >= maxHoleStrokes) {
-          setStatusBanner(`🛑 已达本洞 Double Par（${maxHoleStrokes} 杆）封顶，捡球进入下一洞！`);
-          finishHole(maxHoleStrokes);
-        }
+          () => {
+            setBall(greenPos);
+            setTrail((t) => [...t, greenPos]);
+            setLie('GREEN');
+            setStrokesThisHole(nextStroke);
+            setSelectedClub(PUTTER);
+            setAimOffset(0);
+            setShotLogs((logs) => [
+              {
+                stroke: nextStroke,
+                club: selectedClub.label,
+                yards: totalYards,
+                result: `🎯 漂亮上果岭！距旗杆 ${feet} 英尺`,
+              },
+              ...logs,
+            ]);
+            setStatusBanner(`🎯 上果岭成功！距离洞口约 ${feet} 英尺（${course.greenSpeedLabel}），准备推杆！`);
+            if (nextStroke >= maxHoleStrokes) {
+              setStatusBanner(`🛑 已达本洞 Double Par（${maxHoleStrokes} 杆）封顶，捡球进入下一洞！`);
+              finishHole(maxHoleStrokes);
+            }
+          },
+        );
         return;
       }
 
@@ -501,30 +660,51 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
 
       let nextLie: BallLie = 'FAIRWAY';
       let lieMsg = isSweet ? '✨ 甜点击球！稳稳落在球道中央' : '落在球道内，位置不错';
+      let outcome: FlightOutcome = 'FAIRWAY';
+      let callout = isSweet ? `✨ NICE SHOT！${totalYards} 码` : `⛳ ${totalYards} 码 · 球道`;
+
       if (inBunker) {
         nextLie = 'BUNKER';
         lieMsg = '🏖️ 掉进沙坑！下一杆注意选 SW 脱困';
+        outcome = 'BUNKER';
+        callout = `🏖️ 进沙坑 · ${totalYards} 码`;
       } else if (offCenter > fwHalf) {
         nextLie = 'ROUGH';
         lieMsg = newX < center ? '🌿 偏左进长草区，下杆距离约打 85 折' : '🌿 偏右进长草区，下杆距离约打 85 折';
+        outcome = 'ROUGH';
+        callout = `🌿 长草区 · ${totalYards} 码`;
       }
 
       const nextPos = { y: newY, x: newX };
-      setBall(nextPos);
-      setTrail((t) => [...t, nextPos]);
-      setLie(nextLie);
-      setStrokesThisHole(nextStroke);
-      setSelectedClub(recommendClub(distAfter, nextLie, humanPlayer));
-      setShotLogs((logs) => [
-        { stroke: nextStroke, club: selectedClub.label, yards: totalYards, result: `${totalYards} 码 · ${lieMsg}` },
-        ...logs,
-      ]);
-      setStatusBanner(`${selectedClub.label} 打出 ${totalYards} 码 — ${lieMsg}（剩余 ${Math.round(distAfter)} 码）`);
+      setStatusBanner(`⛳ ${selectedClub.label} 击球出膛，飞行中...`);
+      launchShotFlight(
+        {
+          from: ball,
+          to: nextPos,
+          isPutt: false,
+          isSweet,
+          clubId: selectedClub.id,
+          outcome,
+          calloutText: callout,
+        },
+        () => {
+          setBall(nextPos);
+          setTrail((t) => [...t, nextPos]);
+          setLie(nextLie);
+          setStrokesThisHole(nextStroke);
+          setSelectedClub(recommendClub(distAfter, nextLie, humanPlayer));
+          setShotLogs((logs) => [
+            { stroke: nextStroke, club: selectedClub.label, yards: totalYards, result: `${totalYards} 码 · ${lieMsg}` },
+            ...logs,
+          ]);
+          setStatusBanner(`${selectedClub.label} 打出 ${totalYards} 码 — ${lieMsg}（剩余 ${Math.round(distAfter)} 码）`);
 
-      if (nextStroke >= maxHoleStrokes) {
-        setStatusBanner(`🛑 已达本洞 Double Par（${maxHoleStrokes} 杆）封顶，捡球进入下一洞！`);
-        finishHole(maxHoleStrokes);
-      }
+          if (nextStroke >= maxHoleStrokes) {
+            setStatusBanner(`🛑 已达本洞 Double Par（${maxHoleStrokes} 杆）封顶，捡球进入下一洞！`);
+            finishHole(maxHoleStrokes);
+          }
+        },
+      );
     },
     [
       strokesThisHole,
@@ -540,12 +720,13 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
       ball,
       aimOffset,
       finishHole,
+      launchShotFlight,
     ],
   );
 
   // RequestAnimationFrame loop for timing bar
   useEffect(() => {
-    if (swingStage === 'IDLE') {
+    if (swingStage === 'IDLE' || swingStage === 'FLIGHT') {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       return;
     }
@@ -580,7 +761,7 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
   }, [swingStage]);
 
   const handleSwingAction = useCallback(() => {
-    if (phase !== 'PLAYING') return;
+    if (phase !== 'PLAYING' || swingStage === 'FLIGHT') return;
     if (swingStage === 'IDLE') {
       meterValRef.current = 5;
       dirRef.current = 1;
@@ -595,7 +776,6 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
       setSwingStage('ACCURACY');
     } else if (swingStage === 'ACCURACY') {
       const acc = meterValRef.current;
-      setSwingStage('IDLE');
       executeShot(lockedPower, acc);
     }
   }, [phase, swingStage, executeShot, lockedPower]);
@@ -805,12 +985,7 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div
-                        className="flex h-9 w-9 items-center justify-center rounded-full text-xs font-extrabold text-white shadow-xs"
-                        style={{ backgroundColor: p.avatarBg }}
-                      >
-                        {p.code}
-                      </div>
+                      <GolferAvatarPortrait playerId={p.id} size={42} />
                       <div>
                         <div className="flex items-center gap-1.5 text-sm font-bold text-[#0E3B2B]">
                           <span>{p.code}</span>
@@ -1106,6 +1281,14 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
             </span>
           </div>
           <button
+            onClick={() => setSoundEnabled((v) => !v)}
+            title={soundEnabled ? '关闭击球音效' : '开启击球音效'}
+            className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#14533C]/20 bg-[#FAF9F4] px-2.5 py-1.5 text-xs font-semibold text-[#0E3B2B] hover:bg-[#E8F0EC]"
+          >
+            {soundEnabled ? <Volume2 className="h-3.5 w-3.5 text-[#14533C]" /> : <VolumeX className="h-3.5 w-3.5 text-[#64786D]" />}
+            <span className="hidden sm:inline">{soundEnabled ? '音效开' : '静音'}</span>
+          </button>
+          <button
             onClick={() => setShowScorecardModal((v) => !v)}
             className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#14533C]/20 bg-[#FAF9F4] px-2.5 py-1.5 text-xs font-semibold text-[#0E3B2B] hover:bg-[#E8F0EC]"
           >
@@ -1115,15 +1298,21 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
           {phase === 'PLAYING' && (
             <button
               onClick={handleSimCurrentHole}
+              disabled={swingStage === 'FLIGHT'}
               title="快速模拟本洞杆数"
-              className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#14533C]/20 bg-[#FAF9F4] px-2.5 py-1.5 text-xs font-semibold text-[#54685D] hover:bg-[#E8F0EC]"
+              className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#14533C]/20 bg-[#FAF9F4] px-2.5 py-1.5 text-xs font-semibold text-[#54685D] hover:bg-[#E8F0EC] disabled:opacity-50"
             >
               <FastForward className="h-3.5 w-3.5" />
               模拟本洞
             </button>
           )}
           <button
-            onClick={() => setPhase('LOBBY')}
+            onClick={() => {
+              clearFlightTimers();
+              setFlightAnim(null);
+              setSwingStage('IDLE');
+              setPhase('LOBBY');
+            }}
             className="cursor-pointer rounded-lg px-2 py-1.5 text-xs text-[#6B7E73] hover:bg-rose-50 hover:text-rose-700"
           >
             回大厅
@@ -1187,101 +1376,22 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
               </div>
             </div>
 
-            <svg viewBox="0 0 600 280" className="block w-full select-none">
-              {/* Rough Background */}
-              <rect x="0" y="0" width="600" height="280" fill="#235E42" />
-              {/* Subtle mow stripes */}
-              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-                <rect
-                  key={i}
-                  x={i * 60}
-                  y="0"
-                  width="30"
-                  height="280"
-                  fill="#20583D"
-                  opacity="0.55"
-                />
-              ))}
-
-              {/* Water Hazards */}
-              {currentHole.water === 'left' && (
-                <ellipse cx="305" cy="46" rx="155" ry="30" fill="#2980B9" opacity="0.88" stroke="#7CC4E8" strokeWidth="2" />
-              )}
-              {currentHole.water === 'right' && (
-                <ellipse cx="320" cy="234" rx="155" ry="30" fill="#2980B9" opacity="0.88" stroke="#7CC4E8" strokeWidth="2" />
-              )}
-              {currentHole.water === 'front-green' && (
-                <ellipse cx="458" cy="145" rx="36" ry="72" fill="#2980B9" opacity="0.88" stroke="#7CC4E8" strokeWidth="2" />
-              )}
-              {currentHole.water === 'carry' && (
-                <rect x="255" y="18" width="95" height="244" rx="28" fill="#2980B9" opacity="0.82" stroke="#7CC4E8" strokeWidth="2" />
-              )}
-
-              {/* Fairway */}
-              <polygon points={fairwayPoints} fill="#3F9A5C" stroke="#53B06F" strokeWidth="2" />
-
-              {/* Bunkers */}
-              {(currentHole.bunker === 'left' || currentHole.bunker === 'both') && (
-                <ellipse cx="475" cy="84" rx="26" ry="13" fill="#EDE0B9" stroke="#D5C18A" strokeWidth="1.5" />
-              )}
-              {(currentHole.bunker === 'right' || currentHole.bunker === 'both') && (
-                <ellipse cx="482" cy="196" rx="28" ry="14" fill="#EDE0B9" stroke="#D5C18A" strokeWidth="1.5" />
-              )}
-              {currentHole.bunker === 'front' && (
-                <ellipse cx="456" cy="140" rx="18" ry="26" fill="#EDE0B9" stroke="#D5C18A" strokeWidth="1.5" />
-              )}
-
-              {/* Tee Box */}
-              <rect x="34" y="122" width="32" height="36" rx="6" fill="#52B671" stroke="#E5C16C" strokeWidth="1.5" />
-              <text x="50" y="172" textAnchor="middle" fontSize="10" fill="#D4E8DC" fontWeight="700">
-                TEE
-              </text>
-
-              {/* Putting Green */}
-              <ellipse cx="535" cy="140" rx="44" ry="38" fill="#63C77C" stroke="#9EE6AD" strokeWidth="2" />
-              {/* Cup & Flagstick */}
-              <circle cx={pinSvg.sx} cy={pinSvg.sy} r="3.5" fill="#18241E" />
-              <line x1={pinSvg.sx} y1={pinSvg.sy} x2={pinSvg.sx} y2={pinSvg.sy - 26} stroke="#FFFFFF" strokeWidth="1.8" />
-              <polygon
-                points={`${pinSvg.sx},${pinSvg.sy - 26} ${pinSvg.sx + 16},${pinSvg.sy - 20} ${pinSvg.sx},${pinSvg.sy - 14}`}
-                fill="#E5C16C"
-              />
-
-              {/* Aim Line Preview */}
-              {phase === 'PLAYING' && (
-                <line
-                  x1={svgBall.sx}
-                  y1={svgBall.sy}
-                  x2={Math.min(560, svgBall.sx + (lie === 'GREEN' ? 50 : 120))}
-                  y2={svgBall.sy + aimOffset * 180}
-                  stroke="#E5C16C"
-                  strokeWidth="1.6"
-                  strokeDasharray="5 5"
-                  opacity="0.85"
-                />
-              )}
-
-              {/* Shot Trail */}
-              {trail.length > 1 && (
-                <polyline
-                  fill="none"
-                  stroke="#FFFFFF"
-                  strokeWidth="2"
-                  strokeDasharray="4 4"
-                  opacity="0.7"
-                  points={trail.map((pt) => `${toSvg(pt).sx},${toSvg(pt).sy}`).join(' ')}
-                />
-              )}
-
-              {/* Golf Ball */}
-              <circle cx={svgBall.sx} cy={svgBall.sy} r="7" fill="#E5C16C" opacity="0.35" />
-              <circle cx={svgBall.sx} cy={svgBall.sy} r="4.8" fill="#FFFFFF" stroke="#0E3B2B" strokeWidth="1.5" />
-
-              {/* Distance Helper Labels */}
-              <text x="535" y="196" textAnchor="middle" fontSize="10" fill="#E7F6EC" fontWeight="700">
-                GREEN ({course.greenSpeedLabel})
-              </text>
-            </svg>
+            {/* 2.5D Scenic KL Course Canvas with Animated Cartoon Golfer & ProTracer */}
+            <GolfSceneCanvas
+              course={course}
+              hole={currentHole}
+              player={humanPlayer}
+              ball={ball}
+              trail={trail}
+              lie={lie}
+              wind={wind}
+              aimOffset={aimOffset}
+              swingStage={swingStage}
+              powerMeter={swingStage === 'ACCURACY' || swingStage === 'FLIGHT' ? lockedPower : powerMeter}
+              clubId={selectedClub.id}
+              distRemainingYards={distRemaining}
+              flightAnim={flightAnim}
+            />
 
             {/* Status Commentary Bar */}
             <div className="bg-[#0B2D21] px-4 py-2.5 text-xs text-[#F5ECD4]">
@@ -1454,12 +1564,15 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
               {/* Big Primary Swing Button */}
               <button
                 onClick={handleSwingAction}
-                className={`cursor-pointer flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-extrabold shadow-md transition active:scale-[0.99] ${
+                disabled={swingStage === 'FLIGHT'}
+                className={`cursor-pointer flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-extrabold shadow-md transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-80 ${
                   swingStage === 'IDLE'
                     ? 'bg-[#0E3B2B] text-[#E5C16C] hover:bg-[#14533C]'
                     : swingStage === 'POWER'
                       ? 'bg-[#C59B42] text-[#0E3B2B] hover:bg-[#D4AA50]'
-                      : 'bg-emerald-700 text-white hover:bg-emerald-800'
+                      : swingStage === 'FLIGHT'
+                        ? 'bg-[#1A4D38] text-[#E5C16C]'
+                        : 'bg-emerald-700 text-white hover:bg-emerald-800'
                 }`}
               >
                 <Target className="h-4 w-4" />
@@ -1468,6 +1581,7 @@ export function GolfGameSection({ defaultPlayerId }: { defaultPlayerId?: string 
                 {swingStage === 'POWER' &&
                   `点击锁定力度！（当前 ${Math.round(powerMeter)}%，目标约 ${idealPowerPct}%）`}
                 {swingStage === 'ACCURACY' && '瞄准金色甜点，点击击球！！'}
+                {swingStage === 'FLIGHT' && '⛳ 挥杆击球 · 追踪飞行轨迹中...'}
               </button>
             </div>
           )}
