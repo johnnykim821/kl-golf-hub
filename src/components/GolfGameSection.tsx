@@ -1568,8 +1568,35 @@ export function GolfGameSection({
   if (phase === 'FINISHED') {
     const winner = leaderboard[0];
     const totalPar = activeHoles.reduce((a, b) => a + b.par, 0);
+    const handleReturnToLobby = () => {
+      clearFlightTimers();
+      setFlightAnim(null);
+      setSwingStage('IDLE');
+      setFlight(drawRandomFlight(selectedPlayerId));
+      setPhase('LOBBY');
+    };
     return (
       <section className="space-y-6">
+        {/* Top Back-to-Lobby Navigation Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={handleReturnToLobby}
+            className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#14533C]/25 bg-white px-4 py-2 text-xs font-extrabold text-[#0E3B2B] shadow-xs transition hover:border-[#C59B42] hover:bg-[#FAF7EE]"
+          >
+            <ChevronLeft className="h-4 w-4 text-[#C59B42]" />
+            返回小游戏主页（换球场 / 捏脸 / 看全榜）
+          </button>
+          <button
+            type="button"
+            onClick={startNewRound}
+            className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-bold text-[#E5C16C] shadow-xs transition hover:bg-[#14533C]"
+          >
+            <Play className="h-3.5 w-3.5 fill-[#E5C16C]" />
+            {course.nameZh} 再打一局
+          </button>
+        </div>
+
         {pbSubmitBanner && (
           <div className="rounded-xl border border-[#C59B42] bg-[#FAF7EE] px-4 py-3 text-xs font-extrabold text-[#0E3B2B] shadow-sm">
             {pbSubmitBanner}
@@ -1594,6 +1621,15 @@ export function GolfGameSection({
             </div>
             <div className="flex flex-wrap gap-2">
               <button
+                type="button"
+                onClick={handleReturnToLobby}
+                className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-white/30 bg-white/15 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/25"
+              >
+                <ChevronLeft className="h-4 w-4 text-[#E5C16C]" />
+                返回游戏主页
+              </button>
+              <button
+                type="button"
                 onClick={handleCopyReport}
                 className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#C59B42] px-4 py-2.5 text-xs font-extrabold text-[#0E3B2B] transition hover:bg-[#D7AE57]"
               >
@@ -1601,14 +1637,12 @@ export function GolfGameSection({
                 {copiedReport ? '战报已复制！去群里粘贴' : '复制战报发球友群'}
               </button>
               <button
-                onClick={() => {
-                  setFlight(drawRandomFlight(selectedPlayerId));
-                  setPhase('LOBBY');
-                }}
-                className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/20"
+                type="button"
+                onClick={startNewRound}
+                className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#E5C16C]/45 bg-[#14533C] px-4 py-2.5 text-xs font-bold text-[#E5C16C] transition hover:bg-[#1A684B]"
               >
                 <RotateCcw className="h-4 w-4" />
-                重新随机 4 人再来一局
+                立即再来一局
               </button>
             </div>
           </div>
@@ -1713,6 +1747,26 @@ export function GolfGameSection({
               </tbody>
             </table>
           </div>
+        </div>
+
+        {/* Bottom Back-to-Lobby Action Bar */}
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button
+            type="button"
+            onClick={handleReturnToLobby}
+            className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#14533C]/25 bg-white px-5 py-2.5 text-xs font-extrabold text-[#0E3B2B] shadow-xs transition hover:border-[#C59B42] hover:bg-[#FAF7EE]"
+          >
+            <ChevronLeft className="h-4 w-4 text-[#C59B42]" />
+            返回 18 洞小游戏主页
+          </button>
+          <button
+            type="button"
+            onClick={startNewRound}
+            className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-5 py-2.5 text-xs font-extrabold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C]"
+          >
+            <RotateCcw className="h-4 w-4" />
+            立即再来一局
+          </button>
         </div>
       </section>
     );
