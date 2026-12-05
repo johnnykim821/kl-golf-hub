@@ -180,7 +180,7 @@ export interface ClubSyncState {
 
 export type StorageMode = 'supabase' | 'local';
 
-export type TourId = 'PGA' | 'DP_WORLD' | 'LPGA';
+export type TourId = 'PGA' | 'DP_WORLD' | 'LPGA' | 'GTOUR' | 'WGTOUR';
 
 export interface TourEvent {
   id: string;

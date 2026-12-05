@@ -5,7 +5,7 @@ import type {
   TourId,
 } from '../types';
 
-const ESPN_TOUR_URL: Record<TourId, string> = {
+const ESPN_TOUR_URL: Partial<Record<TourId, string>> = {
   PGA: 'https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard',
   DP_WORLD: 'https://site.api.espn.com/apis/site/v2/sports/golf/eur/scoreboard',
   LPGA: 'https://site.api.espn.com/apis/site/v2/sports/golf/lpga/scoreboard',

@@ -12,6 +12,7 @@ import {
   RefreshCw,
   ChevronDown,
   ChevronUp,
+  ExternalLink,
 } from 'lucide-react';
 import type { LiveTournamentBoard, RankingsData, TourId } from '../types';
 import { fetchLiveTourLeaderboards } from '../services/liveGolfLeaderboard';
@@ -85,6 +86,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
   const [showAllLeaders, setShowAllLeaders] = useState(false);
 
   const activeTour = data.tours.find((t) => t.id === selectedTourId) || data.tours[0];
+  const isKoreanTour = activeTour.id === 'GTOUR' || activeTour.id === 'WGTOUR';
 
   const refreshLiveBoard = useCallback(async (tour: typeof activeTour) => {
     setIsRefreshingLive(true);
@@ -102,6 +104,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
   useEffect(() => {
     setSelectedBoardIdx(0);
     setShowAllLeaders(false);
+    if (activeTour.id === 'GTOUR' || activeTour.id === 'WGTOUR') return;
     void refreshLiveBoard(activeTour);
     const intervalId = window.setInterval(() => {
       void refreshLiveBoard(activeTour);
@@ -128,10 +131,10 @@ export function RankingsSection({ data }: RankingsSectionProps) {
               <span>全球三大巡回赛 · 世界排名中心</span>
             </div>
             <h2 className="mt-2 text-2xl font-bold text-[#0E3B2B]">
-              PGA / 欧巡 / LPGA 赛事与男女世界排名
+              PGA / 欧巡 / LPGA / 한국 GTOUR 赛事与世界排名
             </h2>
             <p className="mt-1 text-xs text-[#54685D]">
-              覆盖过去近期完赛战果、未来赛程前瞻、年度巡回积分榜，以及最新男子 OWGR 与女子 Rolex 世界排名 Top 15
+              覆盖实时赛事领先榜、过去完赛战果、未来赛程、韩国 Golfzon GTOUR / WGTOUR（한국어 원문）以及男女世界排名 Top 15
             </p>
           </div>
           <div className="rounded-xl border border-[#C59B42]/40 bg-[#FAF7EE] px-3.5 py-2.5 text-right text-xs">
@@ -222,7 +225,13 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#C59B42] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0E3B2B]">
-                      {activeBoard.state === 'FINAL' ? '已完赛 Final' : '即将开杆'}
+                      {isKoreanTour
+                        ? activeBoard.state === 'FINAL'
+                          ? '대회 종료 · FINAL'
+                          : '개최 예정 · UPCOMING'
+                        : activeBoard.state === 'FINAL'
+                          ? '已完赛 Final'
+                          : '即将开杆'}
                     </span>
                   )}
                   <span className="rounded-full bg-white/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#E5C16C]">
@@ -247,27 +256,43 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                   </span>
                   {activeBoard.purse && (
                     <span className="font-mono-num font-bold text-[#E5C16C]">
-                      💰 总奖金 {activeBoard.purse}
+                      💰 {isKoreanTour ? activeBoard.purse : `总奖金 ${activeBoard.purse}`}
                     </span>
                   )}
-                  <span className="text-[#B8D2C3]">共 {activeBoard.totalPlayers} 位选手参赛</span>
+                  <span className="text-[#B8D2C3]">
+                    {isKoreanTour ? `출전 ${activeBoard.totalPlayers}명` : `共 ${activeBoard.totalPlayers} 位选手参赛`}
+                  </span>
                 </div>
               </div>
 
               <div className="flex flex-col items-start gap-1.5 sm:items-end">
-                <button
-                  type="button"
-                  disabled={isRefreshingLive}
-                  onClick={() => void refreshLiveBoard(activeTour)}
-                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#C59B42] px-3.5 py-2 text-xs font-extrabold text-[#0E3B2B] shadow-sm transition hover:bg-[#D8B25C] disabled:opacity-65"
-                >
-                  <RefreshCw className={`h-3.5 w-3.5 ${isRefreshingLive ? 'animate-spin' : ''}`} />
-                  {isRefreshingLive ? '拉取实时比分...' : '刷新实时榜单'}
-                </button>
+                {isKoreanTour ? (
+                  <a
+                    href="https://www.gtour.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#C59B42] px-3.5 py-2 text-xs font-extrabold text-[#0E3B2B] shadow-sm transition hover:bg-[#D8B25C]"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    gtour.com 공식 기록실
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={isRefreshingLive}
+                    onClick={() => void refreshLiveBoard(activeTour)}
+                    className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#C59B42] px-3.5 py-2 text-xs font-extrabold text-[#0E3B2B] shadow-sm transition hover:bg-[#D8B25C] disabled:opacity-65"
+                  >
+                    <RefreshCw className={`h-3.5 w-3.5 ${isRefreshingLive ? 'animate-spin' : ''}`} />
+                    {isRefreshingLive ? '拉取实时比分...' : '刷新实时榜单'}
+                  </button>
+                )}
                 <span className="font-mono-num text-[10px] text-[#BFD8CA]">
-                  {liveFetchedAt[activeTour.id]
-                    ? `🟢 已直连实时比分 · ${liveFetchedAt[activeTour.id]}（每60秒自动更新）`
-                    : `📦 最新同步快照 · ${data.updatedAt}`}
+                  {isKoreanTour
+                    ? `🇰🇷 골프존 투비전NX+ 공식 투어 · ${data.updatedAt}`
+                    : liveFetchedAt[activeTour.id]
+                      ? `🟢 已直连实时比分 · ${liveFetchedAt[activeTour.id]}（每60秒自动更新）`
+                      : `📦 最新同步快照 · ${data.updatedAt}`}
                 </span>
               </div>
             </div>
@@ -418,10 +443,12 @@ export function RankingsSection({ data }: RankingsSectionProps) {
               <div className="flex items-center justify-between">
                 <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                   <History className="h-4 w-4 text-[#14533C]" />
-                  {activeTour.nameZh} · 过去近期完赛战果
+                  {activeTour.nameZh} · {isKoreanTour ? '최근 대회 결과' : '过去近期完赛战果'}
                 </h3>
                 <span className="rounded-full bg-[#E8F0EC] px-2.5 py-0.5 text-[11px] font-bold text-[#0E3B2B]">
-                  {activeTour.pastEvents.length} 场已完赛
+                  {isKoreanTour
+                    ? `최근 ${activeTour.pastEvents.length}개 대회`
+                    : `${activeTour.pastEvents.length} 场已完赛`}
                 </span>
               </div>
 
@@ -435,7 +462,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="rounded bg-[#0E3B2B] px-2 py-0.5 text-[10px] font-bold text-[#E5C16C]">
-                            已完赛
+                            {isKoreanTour ? '대회 종료' : '已完赛'}
                           </span>
                           <h4 className="text-sm font-bold text-[#0E3B2B]">{ev.nameZh}</h4>
                           <span className="text-[11px] text-[#64786D]">{ev.nameEn}</span>
@@ -448,7 +475,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                           </span>
                           {ev.purse && (
                             <span className="font-mono-num font-semibold text-[#14533C]">
-                              总奖金 {ev.purse}
+                              {isKoreanTour ? `총상금 ${ev.purse}` : `总奖金 ${ev.purse}`}
                             </span>
                           )}
                         </div>
@@ -458,7 +485,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                         <div className="shrink-0 rounded-xl border border-[#C59B42]/45 bg-[#FAF7EE] px-3 py-2 text-left sm:text-right">
                           <div className="flex items-center gap-1 text-[10px] font-bold text-[#7A5913] sm:justify-end">
                             <Trophy className="h-3 w-3 text-[#C59B42]" />
-                            冠军
+                            {isKoreanTour ? '우승' : '冠军'}
                           </div>
                           <div className="text-xs font-extrabold text-[#0E3B2B]">{ev.winner}</div>
                           {ev.winningScore && (
@@ -473,7 +500,8 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                     <p className="mt-2.5 text-xs leading-relaxed text-[#354B40]">{ev.highlight}</p>
                     {ev.runnerUp && (
                       <div className="mt-1.5 text-[11px] text-[#64786D]">
-                        焦点亚军/追兵：<span className="font-semibold text-[#1E3328]">{ev.runnerUp}</span>
+                        {isKoreanTour ? '주요 순위：' : '焦点亚军/追兵：'}
+                        <span className="font-semibold text-[#1E3328]">{ev.runnerUp}</span>
                       </div>
                     )}
                   </div>
@@ -488,10 +516,12 @@ export function RankingsSection({ data }: RankingsSectionProps) {
               <div className="flex items-center justify-between">
                 <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                   <CalendarClock className="h-4 w-4 text-[#C59B42]" />
-                  {activeTour.nameZh} · 即将开打赛程前瞻
+                  {activeTour.nameZh} · {isKoreanTour ? '예정 대회 일정' : '即将开打赛程前瞻'}
                 </h3>
                 <span className="rounded-full bg-[#FAF2DC] px-2.5 py-0.5 text-[11px] font-bold text-[#7A5913]">
-                  {activeTour.upcomingEvents.length} 场待开球
+                  {isKoreanTour
+                    ? `${activeTour.upcomingEvents.length}개 대회 예정`
+                    : `${activeTour.upcomingEvents.length} 场待开球`}
                 </span>
               </div>
 
@@ -505,7 +535,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="rounded bg-[#C59B42] px-2 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
-                            即将开赛
+                            {isKoreanTour ? '개최 예정' : '即将开赛'}
                           </span>
                           <h4 className="text-sm font-bold text-[#0E3B2B]">{ev.nameZh}</h4>
                           <span className="text-[11px] text-[#64786D]">{ev.nameEn}</span>

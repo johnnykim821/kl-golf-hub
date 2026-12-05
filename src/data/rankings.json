@@ -1927,6 +1927,473 @@
           ]
         }
       ]
+    },
+    {
+      "id": "GTOUR",
+      "nameZh": "신한투자증권 GTOUR",
+      "nameEn": "GOLFZON 남자부",
+      "seasonLabel": "2026 시즌 최종전 완료 → 2027 개막 예정",
+      "standingsTitle": "2026 GTOUR 대상 포인트 · 상금 순위",
+      "liveTournaments": [
+        {
+          "id": "gtour-2026-championship",
+          "tourId": "GTOUR",
+          "nameEn": "2026 신한투자증권 GTOUR 챔피언십",
+          "nameZh": "2026 신한투자증권 GTOUR 챔피언십",
+          "dates": "2026-12-05 (토)",
+          "venue": "대전 골프존조이마루 챔피언스홀 · AI 레드락 CC (투비전NX+)",
+          "purse": "총상금 1억 원 (우승 2,500만 원)",
+          "state": "FINAL",
+          "statusLabel": "최종 2R 완료 · 시즌 최종전",
+          "activeRound": 2,
+          "roundColLabel": "최종",
+          "totalPlayers": 60,
+          "leaders": [
+            {
+              "pos": "1",
+              "player": "이준희",
+              "shortName": "이준희",
+              "country": "KOR",
+              "roundScore": "-27",
+              "thru": "F",
+              "total": "-27",
+              "rounds": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "pos": "2",
+              "player": "이용희1",
+              "shortName": "이용희1",
+              "country": "KOR",
+              "roundScore": "-25",
+              "thru": "F",
+              "total": "-25",
+              "rounds": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "pos": "3",
+              "player": "최민욱",
+              "shortName": "최민욱",
+              "country": "KOR",
+              "roundScore": "-23",
+              "thru": "F",
+              "total": "-23",
+              "rounds": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "pos": "4",
+              "player": "김현욱1",
+              "shortName": "김현욱1",
+              "country": "KOR",
+              "roundScore": "-22",
+              "thru": "F",
+              "total": "-22",
+              "rounds": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "pos": "T5",
+              "player": "하승빈2",
+              "shortName": "하승빈2",
+              "country": "KOR",
+              "roundScore": "-21",
+              "thru": "F",
+              "total": "-21",
+              "rounds": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "pos": "T5",
+              "player": "송한백",
+              "shortName": "송한백",
+              "country": "KOR",
+              "roundScore": "-21",
+              "thru": "F",
+              "total": "-21",
+              "rounds": [
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ]
+        }
+      ],
+      "pastEvents": [
+        {
+          "id": "gtour-2026-champ",
+          "nameZh": "2026 신한투자증권 GTOUR 챔피언십",
+          "nameEn": "시즌 최종전 · 36홀 스트로크",
+          "dates": "2026-12-05",
+          "venue": "대전 골프존조이마루 · AI 레드락 CC",
+          "purse": "1억 원",
+          "status": "PAST",
+          "winner": "이준희",
+          "winningScore": "-27 (우승 상금 2,500만 원)",
+          "runnerUp": "이용희1 (-25) · 최민욱 (-23)",
+          "highlight": "2026 시즌 최종 챔피언십에서 이준희가 1·2라운드 합계 27언더파 맹타를 휘두르며 정상에 올랐습니다. 대상·신인상 포인트 2배 적용."
+        },
+        {
+          "id": "gtour-2026-7",
+          "nameZh": "2026 신한투자증권 GTOUR 7차 대회",
+          "nameEn": "정규 투어 7차전",
+          "dates": "2026-11",
+          "venue": "대전 골프존조이마루 · 파인리즈CC (LAKE / RIDGE)",
+          "purse": "7,000만 원",
+          "status": "PAST",
+          "winner": "최민욱",
+          "winningScore": "-15 (통산 16승 타이)",
+          "highlight": "최민욱이 시즌 3승 및 통산 16승을 달성하며 GTOUR 역대 최다승 타이기록을 세웠습니다."
+        },
+        {
+          "id": "gtour-2026-6",
+          "nameZh": "2026 신한투자증권 GTOUR 6차 대회 (메이저)",
+          "nameEn": "시즌 메이저 대회",
+          "dates": "2026-10",
+          "venue": "대전 골프존조이마루 · 콕힐 GC No.4",
+          "purse": "1억 원",
+          "status": "PAST",
+          "winner": "최민욱",
+          "winningScore": "-17 (통산 15승 · 메이저 킹)",
+          "highlight": "난코스 콕힐 GC No.4에서 17언더파를 기록하며 시즌 메이저 타이틀을 거머쥐었습니다."
+        },
+        {
+          "id": "gtour-2026-5",
+          "nameZh": "2026 신한투자증권 GTOUR 5차 대회",
+          "nameEn": "정규 투어 5차전",
+          "dates": "2026-08",
+          "venue": "대전 골프존조이마루 · 장수골프리조트",
+          "purse": "7,000만 원",
+          "status": "PAST",
+          "winner": "박래성",
+          "winningScore": "-23 (GTOUR 첫 우승)",
+          "highlight": "박래성이 최종 합계 23언더파로 감격의 GTOUR 생애 첫 우승 트로피를 들어 올렸습니다."
+        }
+      ],
+      "upcomingEvents": [
+        {
+          "id": "gtour-2027-1",
+          "nameZh": "2027 신한투자증권 GTOUR 1차 대회",
+          "nameEn": "2027 시즌 개막전",
+          "dates": "2027-01 예정",
+          "venue": "대전 골프존조이마루 챔피언스홀 (투비전NX+)",
+          "purse": "7,000만 원 (예정)",
+          "status": "UPCOMING",
+          "highlight": "2027 시즌 GTOUR 남자부 개막전. 공식 일정 및 실시간 스코어는 gtour.com에서 확인할 수 있습니다."
+        }
+      ],
+      "standings": [
+        {
+          "rank": 1,
+          "player": "이성훈",
+          "country": "KOR",
+          "points": "10,020 P",
+          "note": "시즌 대상 1위 · 상금왕 (약 9,202만 원)"
+        },
+        {
+          "rank": 2,
+          "player": "이준희",
+          "country": "KOR",
+          "points": "8,480 P",
+          "note": "2026 챔피언십 우승 (-27)"
+        },
+        {
+          "rank": 3,
+          "player": "최민욱",
+          "country": "KOR",
+          "points": "8,040 P",
+          "note": "상금 2위 (7,663만 원) · 통산 16승"
+        },
+        {
+          "rank": 4,
+          "player": "심현우",
+          "country": "KOR",
+          "points": "7,950 P",
+          "note": "상금 4위 (5,560만 원)"
+        },
+        {
+          "rank": 5,
+          "player": "박래성",
+          "country": "KOR",
+          "points": "6,560 P",
+          "note": "대상 공동 5위 · 5차 대회 우승"
+        },
+        {
+          "rank": 6,
+          "player": "염돈웅",
+          "country": "KOR",
+          "points": "6,560 P",
+          "note": "대상 포인트 공동 5위"
+        },
+        {
+          "rank": 7,
+          "player": "하승빈2",
+          "country": "KOR",
+          "points": "5,704만 원",
+          "note": "시즌 상금 순위 3위 · 챔피언십 T5"
+        },
+        {
+          "rank": 8,
+          "player": "이세진2",
+          "country": "KOR",
+          "points": "5,083만 원",
+          "note": "시즌 상금 순위 5위"
+        }
+      ]
+    },
+    {
+      "id": "WGTOUR",
+      "nameZh": "롯데렌터카 WGTOUR",
+      "nameEn": "GOLFZON 여자부",
+      "seasonLabel": "2026 시즌 최종전 챔피언십 D-1",
+      "standingsTitle": "2026 WGTOUR 상금 · 대상 포인트 순위",
+      "liveTournaments": [
+        {
+          "id": "wgtour-2026-championship",
+          "tourId": "WGTOUR",
+          "nameEn": "2026 롯데렌터카 WGTOUR 챔피언십",
+          "nameZh": "2026 롯데렌터카 WGTOUR 챔피언십",
+          "dates": "2026-12-06 (일)",
+          "venue": "대전 골프존조이마루 챔피언스홀 · AI 레드락 CC (투비전NX+)",
+          "purse": "총상금 1억 원 (우승 2,000만 원)",
+          "state": "UPCOMING",
+          "statusLabel": "12월 6일(일) 개최 · 대상·신인상 포인트 2배",
+          "activeRound": 1,
+          "roundColLabel": "시즌상금",
+          "totalPlayers": 60,
+          "leaders": [
+            {
+              "pos": "1",
+              "player": "이진경",
+              "shortName": "이진경",
+              "country": "KOR",
+              "roundScore": "22,780 P",
+              "thru": "시즌 3승",
+              "total": "1억 1,853만",
+              "rounds": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "pos": "2",
+              "player": "홍현지",
+              "shortName": "홍현지",
+              "country": "KOR",
+              "roundScore": "13,900 P",
+              "thru": "통산 14승",
+              "total": "6,498만",
+              "rounds": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "pos": "3",
+              "player": "박단유",
+              "shortName": "박단유",
+              "country": "KOR",
+              "roundScore": "상금 3위",
+              "thru": "통산 9승",
+              "total": "4,779만",
+              "rounds": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "pos": "4",
+              "player": "한지민",
+              "shortName": "한지민",
+              "country": "KOR",
+              "roundScore": "상금 4위",
+              "thru": "출전",
+              "total": "3,944만",
+              "rounds": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "pos": "5",
+              "player": "최사랑2",
+              "shortName": "최사랑2",
+              "country": "KOR",
+              "roundScore": "상금 5위",
+              "thru": "출전",
+              "total": "3,583만",
+              "rounds": [
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "pos": "TOP10",
+              "player": "심지연",
+              "shortName": "심지연",
+              "country": "KOR",
+              "roundScore": "상금 TOP10",
+              "thru": "출전",
+              "total": "1,412만",
+              "rounds": [
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ]
+        }
+      ],
+      "pastEvents": [
+        {
+          "id": "wgtour-2026-7",
+          "nameZh": "2026 롯데렌터카 WGTOUR 7차 대회",
+          "nameEn": "정규 투어 7차전",
+          "dates": "2026-11",
+          "venue": "대전 골프존조이마루 · 미국 페블비치 GL (OUT/IN)",
+          "purse": "7,000만 원",
+          "status": "PAST",
+          "winner": "박단유",
+          "winningScore": "통산 9승 달성",
+          "highlight": "미국 명문 페블비치 GL 코스에서 박단유가 노련한 경기 운영으로 통산 9승째를 수확했습니다."
+        },
+        {
+          "id": "wgtour-2026-6",
+          "nameZh": "2026 롯데렌터카 WGTOUR 6차 대회 (메이저)",
+          "nameEn": "시즌 메이저 대회",
+          "dates": "2026-10",
+          "venue": "대전 골프존조이마루 · 롯데스카이힐 부여CC (SKY/HILL)",
+          "purse": "1억 원",
+          "status": "PAST",
+          "winner": "이진경",
+          "winningScore": "시즌 3승 · 통산 5승",
+          "highlight": "이진경이 메이저 우승과 함께 2026 시즌 상금왕 및 대상 포인트 1위를 조기 확정 지었습니다."
+        },
+        {
+          "id": "wgtour-2026-5",
+          "nameZh": "2026 롯데렌터카 WGTOUR 5차 대회",
+          "nameEn": "정규 투어 5차전",
+          "dates": "2026-08",
+          "venue": "대전 골프존조이마루 · 파인스톤CC",
+          "purse": "7,000만 원",
+          "status": "PAST",
+          "winner": "이진경",
+          "winningScore": "시즌 다승 · 통산 4승",
+          "highlight": "파인스톤CC에서 정교한 아이언 샷을 앞세워 시즌 다승 대열에 합류했습니다."
+        },
+        {
+          "id": "wgtour-2026-2",
+          "nameZh": "2026 롯데렌터카 WGTOUR 2차 대회",
+          "nameEn": "정규 투어 2차전",
+          "dates": "2026-02",
+          "venue": "대전 골프존조이마루 챔피언스홀",
+          "purse": "7,000만 원",
+          "status": "PAST",
+          "winner": "홍현지",
+          "winningScore": "통산 14승 (스크린 여제)",
+          "highlight": "WGTOUR 간판스타 홍현지가 압도적인 퍼팅 감각으로 통산 14승 금자탑을 쌓았습니다."
+        }
+      ],
+      "upcomingEvents": [
+        {
+          "id": "wgtour-2026-champ-up",
+          "nameZh": "2026 롯데렌터카 WGTOUR 챔피언십",
+          "nameEn": "시즌 최종전 · 컷오프 없음 36홀",
+          "dates": "2026-12-06 (일)",
+          "venue": "대전 골프존조이마루 챔피언스홀 · AI 레드락 CC",
+          "purse": "총상금 1억 원",
+          "status": "UPCOMING",
+          "highlight": "대상 포인트 상위 55명 등 총 60명의 정예 멤버가 출전하는 시즌 피날레. 대상·신인상 포인트 2배 적용."
+        },
+        {
+          "id": "wgtour-2027-1",
+          "nameZh": "2027 롯데렌터카 WGTOUR 1차 대회",
+          "nameEn": "2027 시즌 개막전",
+          "dates": "2027-01 예정",
+          "venue": "대전 골프존조이마루 챔피언스홀 (투비전NX+)",
+          "purse": "7,000만 원 (예정)",
+          "status": "UPCOMING",
+          "highlight": "2027 시즌 WGTOUR 여자부 개막전. 실시간 리더보드와 기록실은 gtour.com에서 확인 가능합니다."
+        }
+      ],
+      "standings": [
+        {
+          "rank": 1,
+          "player": "이진경",
+          "country": "KOR",
+          "points": "1억 1,853만 원",
+          "note": "대상 1위 (22,780 P) · 시즌 3승"
+        },
+        {
+          "rank": 2,
+          "player": "홍현지",
+          "country": "KOR",
+          "points": "6,498만 원",
+          "note": "대상 2위 (13,900 P) · 통산 14승"
+        },
+        {
+          "rank": 3,
+          "player": "박단유",
+          "country": "KOR",
+          "points": "4,779만 원",
+          "note": "상금 3위 · 7차 페블비치 우승"
+        },
+        {
+          "rank": 4,
+          "player": "한지민",
+          "country": "KOR",
+          "points": "3,944만 원",
+          "note": "시즌 상금 4위 · 꾸준한 상위권"
+        },
+        {
+          "rank": 5,
+          "player": "최사랑2",
+          "country": "KOR",
+          "points": "3,583만 원",
+          "note": "시즌 상금 5위"
+        },
+        {
+          "rank": 6,
+          "player": "심지연",
+          "country": "KOR",
+          "points": "1,412만 원",
+          "note": "시즌 상금 TOP 10 · 챔피언십 출전"
+        }
+      ]
     }
   ],
   "menWorldRanking": [
