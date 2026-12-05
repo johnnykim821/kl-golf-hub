@@ -1375,11 +1375,71 @@ export function GolfGameSection({
           </div>
         </div>
 
-        {/* Step 1: Course Selection */}
+        {/* Quick Start & Random 4-Ball Flight (Right Below Character Lineup!) */}
+        <div className="rounded-2xl border-2 border-[#C59B42]/55 bg-[#FAF7EE] p-5 shadow-sm">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-base font-bold text-[#0E3B2B]">
+                  今日随机 4 人 Flight 分组
+                </h3>
+                <button
+                  onClick={handleRerollFlight}
+                  className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1 text-xs font-semibold text-[#0E3B2B] transition hover:bg-[#E8F0EC]"
+                >
+                  <Shuffle className="h-3.5 w-3.5" />
+                  重新抽签换队友
+                </button>
+              </div>
+              <p className="mt-1.5 text-xs font-semibold text-[#64786D]">
+                💡 提示：可直接点击右侧立即开球，也可以在下方自由选择球场和人物（当前：{humanPlayer.code} · {course.nameZh} · {holeCount} 洞）
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                {resolvedFlight.map((member, idx) => (
+                  <div
+                    key={member.id}
+                    className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs ${
+                      idx === 0
+                        ? 'border-[#C59B42] bg-[#0E3B2B] text-white'
+                        : 'border-[#14533C]/15 bg-white text-[#18241E]'
+                    }`}
+                  >
+                    <span
+                      className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-white"
+                      style={{ backgroundColor: idx === 0 ? '#C59B42' : member.avatarBg }}
+                    >
+                      {member.code}
+                    </span>
+                    <div>
+                      <div className="font-bold">
+                        {member.code} {idx === 0 ? '(你操控)' : '(AI 同组)'}
+                      </div>
+                      <div className={`text-[10px] ${idx === 0 ? 'text-[#CBE0D4]' : 'text-[#64786D]'}`}>
+                        实力 #{member.rank} · PB {member.pb}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <button
+              onClick={startNewRound}
+              className="cursor-pointer inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#0E3B2B] px-7 py-4 text-sm font-extrabold text-[#E5C16C] shadow-lg transition hover:bg-[#14533C] hover:scale-[1.01]"
+            >
+              <Play className="h-5 w-5 fill-[#E5C16C]" />
+              <span>
+                {course.nameZh} · {holeCount} 洞开球！
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* Course Selection */}
         <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
           <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
             <Flag className="h-4 w-4 text-[#C59B42]" />
-            第一步：选择开球球场
+            选择开球球场
           </h3>
           <div className="mt-3 grid gap-3 md:grid-cols-3">
             {GAME_COURSES.map((c) => {
@@ -1425,12 +1485,12 @@ export function GolfGameSection({
         {/* Per-Course Real Player Game PB Leaderboard */}
         {renderCoursePbBoard(pbBoardCourseId, pbBoardHoles, true)}
 
-        {/* Step 2: Select Yourself (7 friends ordered High -> Low) */}
+        {/* Select Yourself (7 friends ordered High -> Low) */}
         <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
               <Users className="h-4 w-4 text-[#C59B42]" />
-              第二步：选择你自己（7 位球友按真实实力从高到低排列）
+              选择出战人物（7 位球友按真实实力从高到低排列）
             </h3>
             <span className="text-xs text-[#64786D]">
               不同人物拥有不同挥杆距离与甜点宽容度，但手感好人人都能赢 ADX！
@@ -1574,63 +1634,6 @@ export function GolfGameSection({
                 );
               })}
             </div>
-          </div>
-        </div>
-
-        {/* Step 3: Random 4-Ball Flight & Start */}
-        <div className="rounded-2xl border border-[#C59B42]/45 bg-[#FAF7EE] p-5 shadow-sm">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-[#0E3B2B]">
-                  第三步：今日随机 4 人 Flight 分组
-                </h3>
-                <button
-                  onClick={handleRerollFlight}
-                  className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1 text-xs font-semibold text-[#0E3B2B] transition hover:bg-[#E8F0EC]"
-                >
-                  <Shuffle className="h-3.5 w-3.5" />
-                  重新抽签换队友
-                </button>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2.5">
-                {resolvedFlight.map((member, idx) => (
-                  <div
-                    key={member.id}
-                    className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs ${
-                      idx === 0
-                        ? 'border-[#C59B42] bg-[#0E3B2B] text-white'
-                        : 'border-[#14533C]/15 bg-white text-[#18241E]'
-                    }`}
-                  >
-                    <span
-                      className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-white"
-                      style={{ backgroundColor: idx === 0 ? '#C59B42' : member.avatarBg }}
-                    >
-                      {member.code}
-                    </span>
-                    <div>
-                      <div className="font-bold">
-                        {member.code} {idx === 0 ? '(你操控)' : '(AI 同组)'}
-                      </div>
-                      <div className={`text-[10px] ${idx === 0 ? 'text-[#CBE0D4]' : 'text-[#64786D]'}`}>
-                        实力 #{member.rank} · PB {member.pb}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <button
-              onClick={startNewRound}
-              className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0E3B2B] px-7 py-4 text-sm font-extrabold text-[#E5C16C] shadow-lg transition hover:bg-[#14533C] hover:scale-[1.01]"
-            >
-              <Play className="h-5 w-5 fill-[#E5C16C]" />
-              <span>
-                {course.nameZh} · {holeCount} 洞开球！
-              </span>
-            </button>
           </div>
         </div>
 
