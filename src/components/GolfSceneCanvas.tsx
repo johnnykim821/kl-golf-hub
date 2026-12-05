@@ -391,6 +391,8 @@ interface GolfSceneCanvasProps {
   powerMeter: number;
   clubId: string;
   distRemainingYards: number;
+  greenBreak?: number;
+  strokesThisHole?: number;
   flightAnim: ActiveFlightAnim | null;
   onDragAim?: (deltaAimOffset: number, deltaDepth: number) => void;
 }
@@ -1346,6 +1348,8 @@ export function GolfSceneCanvas({
   powerMeter,
   clubId,
   distRemainingYards,
+  greenBreak = 0,
+  strokesThisHole = 0,
   flightAnim,
   onDragAim,
 }: GolfSceneCanvasProps) {
@@ -1444,22 +1448,32 @@ export function GolfSceneCanvas({
 
       if (isGreenCloseUp) {
         // =================================================================
-        // GOLF CLASH PUTTING GREEN CLOSE-UP
+        // GOLF CLASH PUTTING GREEN CLOSE-UP (Dynamic Distance + Camera Angle!)
         // =================================================================
+        const puttTurnIdx = Math.max(0, strokesThisHole + trail.length);
+        const viewAngleShift = Math.max(
+          -0.32,
+          Math.min(0.32, ball.x * 1.45 + Math.sin(puttTurnIdx * 1.85) * 0.15),
+        );
+        const breakScale = Math.min(1, distRemainingYards / 10);
+        const effectiveBreak = greenBreak * breakScale;
+
         const greenBg = ctx.createLinearGradient(0, dynamicHorizon, 0, LOGICAL_H);
-        greenBg.addColorStop(0, '#3C9E55');
-        greenBg.addColorStop(0.35, '#54BC6E');
-        greenBg.addColorStop(1, '#3D9D56');
+        greenBg.addColorStop(0, '#36944E');
+        greenBg.addColorStop(0.35, '#4DB466');
+        greenBg.addColorStop(1, '#37924F');
         ctx.fillStyle = greenBg;
         ctx.fillRect(0, dynamicHorizon + 8, LOGICAL_W, LOGICAL_H - dynamicHorizon);
 
-        for (let i = -5; i <= 5; i++) {
+        // Mowed green stripes shift dynamically with camera angle on every putt!
+        for (let i = -6; i <= 6; i++) {
           if (i % 2 !== 0) continue;
-          const pNearL = projectPoint(i * 0.24 - 0.12, 0.02, dynamicHorizon);
-          const pNearR = projectPoint(i * 0.24 + 0.12, 0.02, dynamicHorizon);
-          const pFarL = projectPoint(i * 0.24 - 0.12, 0.96, dynamicHorizon);
-          const pFarR = projectPoint(i * 0.24 + 0.12, 0.96, dynamicHorizon);
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+          const stripeShift = viewAngleShift * 0.48;
+          const pNearL = projectPoint(i * 0.24 - 0.12 + stripeShift, 0.02, dynamicHorizon);
+          const pNearR = projectPoint(i * 0.24 + 0.12 + stripeShift, 0.02, dynamicHorizon);
+          const pFarL = projectPoint(i * 0.24 - 0.12 + stripeShift * 0.35, 0.96, dynamicHorizon);
+          const pFarR = projectPoint(i * 0.24 + 0.12 + stripeShift * 0.35, 0.96, dynamicHorizon);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.075)';
           ctx.beginPath();
           ctx.moveTo(pNearL.x, pNearL.y);
           ctx.lineTo(pNearR.x, pNearR.y);
@@ -1469,7 +1483,7 @@ export function GolfSceneCanvas({
           ctx.fill();
         }
 
-        // Putting Slope Grid Lines
+        // Putting Slope Grid Lines + Animated Break Chevrons showing green slope!
         ctx.strokeStyle = 'rgba(255,255,255,0.16)';
         ctx.lineWidth = 1;
         for (let gz = 0.2; gz <= 0.85; gz += 0.15) {
@@ -1479,32 +1493,62 @@ export function GolfSceneCanvas({
           ctx.moveTo(left.x, left.y);
           ctx.lineTo(right.x, right.y);
           ctx.stroke();
+
+          // Subtle animated slope dots drifting in the direction of greenBreak
+          if (Math.abs(effectiveBreak) >= 0.02) {
+            const slopeDir = effectiveBreak > 0 ? 1 : -1;
+            const driftSpeed = 0.28 + Math.abs(effectiveBreak) * 3.5;
+            for (let di = -2; di <= 2; di++) {
+              const rawU = ((di * 0.36 + t * driftSpeed * slopeDir + 1.8) % 1.44) - 0.72;
+              const dotPt = projectPoint(rawU, gz, dynamicHorizon);
+              ctx.fillStyle = 'rgba(254, 240, 138, 0.65)';
+              ctx.beginPath();
+              ctx.arc(dotPt.x, dotPt.y, 2.1 * dotPt.scale + 0.8, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
         }
 
-        drawRainTree(ctx, 76, dynamicHorizon + 38, 1.05);
-        drawRainTree(ctx, 768, dynamicHorizon + 36, 1.1);
+        // Background trees shift horizontally with the camera viewing angle!
+        drawRainTree(ctx, 76 + viewAngleShift * 95, dynamicHorizon + 38, 1.05 - viewAngleShift * 0.15);
+        drawRainTree(ctx, 768 + viewAngleShift * 85, dynamicHorizon + 36, 1.1 + viewAngleShift * 0.15);
 
-        const cupZ = Math.min(0.84, Math.max(0.45, 0.48 + distRemainingYards * 0.015));
-        const cupPt = projectPoint(0, cupZ, dynamicHorizon);
+        // True dramatic cup depth & slight angle shift: 3ft tap-in is RIGHT in front, 40ft lag putt is far away!
+        const cupZ = Math.min(0.86, Math.max(0.24, 0.19 + Math.sqrt(Math.max(0.35, distRemainingYards)) * 0.155));
+        const cupU = -viewAngleShift * 0.42;
+        const cupPt = projectPoint(cupU, cupZ, dynamicHorizon);
 
-        // Glowing Golf Clash Cup Halo when aim is lined up!
-        const linedUp = Math.abs(aimOffset) < 0.05;
+        // Glowing High-Visibility Gold Cup Halo when aim + greenBreak is lined up into the cup!
+        const netLineErr = aimOffset + effectiveBreak;
+        const linedUp = Math.abs(netLineErr) <= (distRemainingYards <= 2.5 ? 0.08 : 0.055);
         if (linedUp && swingStage !== 'FLIGHT') {
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+          const pulse = 0.88 + Math.sin(t * 5) * 0.12;
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.42)';
           ctx.beginPath();
-          ctx.ellipse(cupPt.x, cupPt.y, 26 * cupPt.scale + 10, 11 * cupPt.scale + 4, 0, 0, Math.PI * 2);
+          ctx.ellipse(
+            cupPt.x,
+            cupPt.y,
+            (26 * cupPt.scale + 10) * pulse,
+            (11 * cupPt.scale + 4) * pulse,
+            0,
+            0,
+            Math.PI * 2,
+          );
           ctx.fill();
         }
 
-        ctx.fillStyle = '#0F1C15';
+        // Scale cup & flagstick realistically with distance (close tap-ins show a large inviting cup!)
+        const cupRx = 11.5 * cupPt.scale + 4.2;
+        const cupRy = 4.6 * cupPt.scale + 1.9;
+        ctx.fillStyle = '#0B1610';
         ctx.beginPath();
-        ctx.ellipse(cupPt.x, cupPt.y, 11 * cupPt.scale + 4, 4.5 * cupPt.scale + 1.8, 0, 0, Math.PI * 2);
+        ctx.ellipse(cupPt.x, cupPt.y, cupRx, cupRy, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.8;
         ctx.stroke();
 
-        const flagH = 92;
+        const flagH = Math.round(62 + cupPt.scale * 42);
         ctx.strokeStyle = '#F8FAFC';
         ctx.lineWidth = 2.6;
         ctx.beginPath();
@@ -1527,40 +1571,81 @@ export function GolfSceneCanvas({
         ctx.closePath();
         ctx.fill();
 
-        const ballStartPt = projectPoint(0, 0.14, dynamicHorizon);
+        const ballStartU = viewAngleShift * 0.18;
+        const ballStartPt = projectPoint(ballStartU, 0.14, dynamicHorizon);
         if (swingStage !== 'FLIGHT') {
-          const aimEnd = projectPoint(aimOffset * 1.4, cupZ, dynamicHorizon);
-          ctx.strokeStyle = linedUp ? '#38BDF8' : 'rgba(229, 193, 108, 0.92)';
-          ctx.lineWidth = 3.2;
-          ctx.setLineDash([7, 5]);
+          // High-Contrast Curved Putting Aim Line (dark outline + vivid Gold/White or Bright Orange — NO faint blue!)
+          const rawAimPt = projectPoint(cupU + aimOffset * 1.65, cupZ, dynamicHorizon);
+          const breakEndPt = projectPoint(cupU + netLineErr * 1.65, cupZ, dynamicHorizon);
+          const ctrlX = (ballStartPt.x + rawAimPt.x) * 0.5 + (rawAimPt.x - breakEndPt.x) * 0.25;
+          const ctrlY = (ballStartPt.y + breakEndPt.y) * 0.5;
+
+          ctx.save();
+          ctx.lineCap = 'round';
+          // Dark shadow casing for crisp readability against bright green grass
+          ctx.strokeStyle = 'rgba(7, 25, 17, 0.85)';
+          ctx.lineWidth = 7.4;
+          ctx.setLineDash([10, 7]);
           ctx.beginPath();
           ctx.moveTo(ballStartPt.x, ballStartPt.y);
-          ctx.lineTo(aimEnd.x, aimEnd.y);
+          ctx.quadraticCurveTo(ctrlX, ctrlY, breakEndPt.x, breakEndPt.y);
+          ctx.stroke();
+
+          // Vivid inner guide line: Bright White-Gold when lined up, High-Visibility Bright Orange-Yellow when off-line
+          ctx.strokeStyle = linedUp ? '#FEF08A' : '#FF9F1C';
+          ctx.lineWidth = 3.8;
+          ctx.shadowColor = linedUp ? '#FACC15' : '#EA580C';
+          ctx.shadowBlur = linedUp ? 10 : 6;
+          ctx.beginPath();
+          ctx.moveTo(ballStartPt.x, ballStartPt.y);
+          ctx.quadraticCurveTo(ctrlX, ctrlY, breakEndPt.x, breakEndPt.y);
           ctx.stroke();
           ctx.setLineDash([]);
+
+          // Crisp target bullseye dot at predicted cup-level arrival point
+          ctx.fillStyle = linedUp ? '#FEF08A' : '#FF9F1C';
+          ctx.strokeStyle = '#071911';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(breakEndPt.x, breakEndPt.y, 5.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
         }
 
         let curGreenPt = ballStartPt;
         if (flightAnim && flightProgress !== null) {
           const moveP = flightProgress <= 0.14 ? 0 : Math.min(1, (flightProgress - 0.14) / 0.72);
           const eased = 1 - Math.pow(1 - moveP, 1.8);
-          const targetU = flightAnim.outcome === 'HOLED' ? 0 : flightAnim.to.x * 1.8;
-          const targetZ = flightAnim.outcome === 'HOLED' ? cupZ : cupZ * 0.88;
-          curGreenPt = projectPoint(targetU * eased, 0.14 + (targetZ - 0.14) * eased, dynamicHorizon);
+          const targetU = flightAnim.outcome === 'HOLED' ? cupU : cupU + flightAnim.to.x * 1.9;
+          const targetZ = flightAnim.outcome === 'HOLED' ? cupZ : Math.max(0.24, cupZ * 0.9);
+          const curU = ballStartU + (targetU - ballStartU) * eased;
+          const curZ = 0.14 + (targetZ - 0.14) * eased;
+          curGreenPt = projectPoint(curU, curZ, dynamicHorizon);
 
-          ctx.strokeStyle = 'rgba(56,189,248,0.75)';
-          ctx.lineWidth = 2.6;
+          // High-contrast Pure White putt roll trail with dark shadow backing
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = 'rgba(7, 25, 17, 0.7)';
+          ctx.lineWidth = 6.2;
           ctx.beginPath();
           ctx.moveTo(ballStartPt.x, ballStartPt.y);
           ctx.lineTo(curGreenPt.x, curGreenPt.y);
           ctx.stroke();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(ballStartPt.x, ballStartPt.y);
+          ctx.lineTo(curGreenPt.x, curGreenPt.y);
+          ctx.stroke();
+          ctx.restore();
         }
 
         const ballDroppedInCup =
           flightAnim?.outcome === 'HOLED' && flightProgress !== null && flightProgress > 0.82;
         if (!ballDroppedInCup) {
-          const br = Math.max(4, 7.5 * curGreenPt.scale + 2);
-          ctx.fillStyle = 'rgba(0,0,0,0.28)';
+          const br = Math.max(4.5, 7.6 * curGreenPt.scale + 2.2);
+          ctx.fillStyle = 'rgba(0,0,0,0.3)';
           ctx.beginPath();
           ctx.ellipse(curGreenPt.x + 2, curGreenPt.y + 3, br, br * 0.45, 0, 0, Math.PI * 2);
           ctx.fill();
@@ -1570,19 +1655,32 @@ export function GolfSceneCanvas({
           ctx.fill();
         }
 
-        // 3 Watching Teammates around green fringe
-        const greenSpectatorSpots = [
-          { x: 118, y: 316, s: 0.78, right: true },
-          { x: 186, y: 298, s: 0.72, right: true },
-          { x: 716, y: 312, s: 0.76, right: false },
+        // Dynamic Watching Teammates reposition around the green collar on every putt!
+        const spectatorPresets = [
+          [
+            { x: 112, y: 316, s: 0.78, right: true },
+            { x: 184, y: 296, s: 0.71, right: true },
+            { x: 720, y: 310, s: 0.76, right: false },
+          ],
+          [
+            { x: 132, y: 300, s: 0.74, right: true },
+            { x: 646, y: 292, s: 0.7, right: false },
+            { x: 728, y: 320, s: 0.8, right: false },
+          ],
+          [
+            { x: 96, y: 332, s: 0.82, right: true },
+            { x: 670, y: 306, s: 0.74, right: false },
+            { x: 748, y: 290, s: 0.68, right: false },
+          ],
         ];
+        const greenSpectatorSpots = spectatorPresets[puttTurnIdx % spectatorPresets.length];
         spectators.slice(0, 3).forEach((mate, idx) => {
           const sp = greenSpectatorSpots[idx];
           drawSpectatorGolfer(
             ctx,
             mate,
             spectatorAvatars[idx],
-            sp.x,
+            sp.x + viewAngleShift * 26,
             sp.y,
             sp.s,
             sp.right,
@@ -1609,6 +1707,31 @@ export function GolfSceneCanvas({
           flightAnim?.outcome ?? null,
           t,
         );
+
+        // Live Putt Distance Pill at top-center so player sees exact updated distance on every putt!
+        if (!flightAnim) {
+          const feetDisp = Math.max(1, Math.round(distRemainingYards * 3));
+          ctx.save();
+          const pillW = 218;
+          const pillX = LOGICAL_W * 0.5 - pillW / 2;
+          ctx.fillStyle = 'rgba(10, 36, 25, 0.84)';
+          ctx.strokeStyle = linedUp ? '#FACC15' : 'rgba(229, 193, 108, 0.65)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(pillX, 14, pillW, 28, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = linedUp ? '#FEF08A' : '#F8FAFC';
+          ctx.font = 'bold 12px system-ui, -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(
+            `⛳ 第 ${strokesThisHole + 1} 杆推杆 · 距洞 ${feetDisp} 英尺`,
+            LOGICAL_W * 0.5,
+            28.5,
+          );
+          ctx.restore();
+        }
       } else {
         // =================================================================
         // 2.5D / 3D CHASE CAMERA FAIRWAY VIEW (GOLF CLASH STYLE!)
@@ -1620,16 +1743,16 @@ export function GolfSceneCanvas({
         ctx.fillStyle = roughGrad;
         ctx.fillRect(0, dynamicHorizon + 10, LOGICAL_W, LOGICAL_H - dynamicHorizon);
 
-        // Chase camera advances viewOriginY smoothly forward behind the ball!
-        const baseOriginY = Math.min(0.84, ball.y);
+        // Chase camera advances viewOriginY smoothly forward behind the ball (up to 0.92 near green!)
+        const baseOriginY = Math.min(0.92, ball.y);
         const chaseAdvance =
           flightAnim && !flightAnim.isPutt
             ? chaseFactor * Math.max(0, Math.min(0.45, (flightAnim.to.y - baseOriginY) * 0.58))
             : aerialZoom
               ? Math.min(0.32, (1 - baseOriginY) * 0.35)
               : 0;
-        const viewOriginY = Math.min(0.86, baseOriginY + chaseAdvance);
-        const viewSpanY = Math.max(0.14, 1 - viewOriginY);
+        const viewOriginY = Math.min(0.93, baseOriginY + chaseAdvance);
+        const viewSpanY = Math.max(0.08, 1 - viewOriginY);
         const toLocalZ = (worldY: number) => (worldY - viewOriginY) / viewSpanY;
         const camOffsetU = chaseFactor * (activeBallWorld.x - ball.x) * 0.45;
 
@@ -1695,8 +1818,10 @@ export function GolfSceneCanvas({
         else if (hole.water === 'carry') drawPerspectiveWater(0, toLocalZ(0.52), 0.92, 0.19);
 
         const drawPerspectiveBunker = (uCenter: number, zCenter: number, size: number) => {
-          if (zCenter < 0.05 || zCenter > 1.02) return;
-          const pt = projectPoint(uCenter, zCenter, dynamicHorizon, camOffsetU);
+          // Only render distant bunkers strictly AHEAD of the golfer (never falsely under feet when lie !== 'BUNKER'!)
+          if (zCenter < 0.26 || zCenter > 1.02) return;
+          const shiftedU = uCenter - ball.x * (1 - zCenter) * 0.55;
+          const pt = projectPoint(shiftedU, zCenter, dynamicHorizon, camOffsetU);
           const rx = size * 68 * pt.scale;
           const ry = size * 22 * pt.scale + 3;
           ctx.fillStyle = '#AE9359';
@@ -1786,10 +1911,11 @@ export function GolfSceneCanvas({
             camOffsetU,
           );
 
-          // Carry arc preview (curved by sidespin!)
+          // Carry arc preview (high-contrast bright gold-white with dark backing so it pops over grass!)
           if (!aerialZoom) {
-            ctx.strokeStyle = 'rgba(125, 211, 252, 0.78)';
-            ctx.lineWidth = 2.4;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(7, 25, 17, 0.55)';
+            ctx.lineWidth = 4.6;
             ctx.setLineDash([7, 6]);
             ctx.beginPath();
             ctx.moveTo(ballOriginPt.x, ballOriginPt.y - 3);
@@ -1800,12 +1926,26 @@ export function GolfSceneCanvas({
               targetPt.y,
             );
             ctx.stroke();
+
+            ctx.strokeStyle = '#FEF08A';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(ballOriginPt.x, ballOriginPt.y - 3);
+            ctx.quadraticCurveTo(
+              (ballOriginPt.x + targetPt.x) * 0.5 + sidespin * 16,
+              Math.min(ballOriginPt.y, targetPt.y) - 72,
+              targetPt.x,
+              targetPt.y,
+            );
+            ctx.stroke();
             ctx.setLineDash([]);
+            ctx.restore();
           }
 
-          // 1st Bounce hop + 2nd roll guide line (iconic Golf Clash neon cyan-gold bounce arcs!)
-          ctx.strokeStyle = '#38BDF8';
-          ctx.lineWidth = 2.6;
+          // 1st Bounce hop + 2nd roll guide line (high-contrast dark-cased bright gold/white!)
+          ctx.save();
+          ctx.strokeStyle = 'rgba(7, 25, 17, 0.72)';
+          ctx.lineWidth = 5.2;
           ctx.beginPath();
           ctx.moveTo(targetPt.x, targetPt.y);
           ctx.quadraticCurveTo(
@@ -1817,10 +1957,24 @@ export function GolfSceneCanvas({
           ctx.lineTo(rollEndPt.x, rollEndPt.y);
           ctx.stroke();
 
-          ctx.fillStyle = '#FDE68A';
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2.8;
           ctx.beginPath();
-          ctx.arc(bounce1Pt.x, bounce1Pt.y, 3.2, 0, Math.PI * 2);
-          ctx.arc(rollEndPt.x, rollEndPt.y, 4, 0, Math.PI * 2);
+          ctx.moveTo(targetPt.x, targetPt.y);
+          ctx.quadraticCurveTo(
+            (targetPt.x + bounce1Pt.x) * 0.5,
+            Math.min(targetPt.y, bounce1Pt.y) - (14 - topspin * 1.2),
+            bounce1Pt.x,
+            bounce1Pt.y,
+          );
+          ctx.lineTo(rollEndPt.x, rollEndPt.y);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = '#FACC15';
+          ctx.beginPath();
+          ctx.arc(bounce1Pt.x, bounce1Pt.y, 3.6, 0, Math.PI * 2);
+          ctx.arc(rollEndPt.x, rollEndPt.y, 4.4, 0, Math.PI * 2);
           ctx.fill();
         }
 
@@ -1840,10 +1994,39 @@ export function GolfSceneCanvas({
             ctx.arc(ballOriginPt.x + 95, ballOriginPt.y + 6, 6, 0, Math.PI * 2);
             ctx.fill();
           } else if (lie === 'BUNKER') {
+            ctx.fillStyle = '#B89A58';
+            ctx.beginPath();
+            ctx.ellipse(ballOriginPt.x, ballOriginPt.y + 7, 148, 32, 0, 0, Math.PI * 2);
+            ctx.fill();
             ctx.fillStyle = '#F3E5BC';
             ctx.beginPath();
-            ctx.ellipse(ballOriginPt.x, ballOriginPt.y + 10, 140, 28, 0, 0, Math.PI * 2);
+            ctx.ellipse(ballOriginPt.x, ballOriginPt.y + 11, 138, 27, 0, 0, Math.PI * 2);
             ctx.fill();
+          } else if (lie === 'FAIRWAY') {
+            // Crisp lush emerald fairway lie pad under feet so exiting a bunker visibly switches to grass!
+            ctx.fillStyle = '#4EBA6A';
+            ctx.beginPath();
+            ctx.ellipse(ballOriginPt.x, ballOriginPt.y + 10, 146, 26, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          } else if (lie === 'ROUGH') {
+            // Darker tufted rough grass pad under feet
+            ctx.fillStyle = '#1C5E35';
+            ctx.beginPath();
+            ctx.ellipse(ballOriginPt.x, ballOriginPt.y + 10, 146, 28, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#2B7D48';
+            for (let gi = -5; gi <= 5; gi++) {
+              const gx = ballOriginPt.x + gi * 22;
+              const gy = ballOriginPt.y + 8 + (gi % 2) * 5;
+              ctx.beginPath();
+              ctx.moveTo(gx - 5, gy + 5);
+              ctx.lineTo(gx, gy - 6);
+              ctx.lineTo(gx + 5, gy + 5);
+              ctx.fill();
+            }
           }
 
           // 3 Watching Teammates!
@@ -2068,6 +2251,8 @@ export function GolfSceneCanvas({
     powerMeter,
     clubId,
     distRemainingYards,
+    greenBreak,
+    strokesThisHole,
     flightAnim,
   ]);
 

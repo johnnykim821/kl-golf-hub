@@ -609,7 +609,8 @@ export function GolfGameSection({
         const goodSpeed = distDiff <= Math.max(1.1, distRemaining * 0.14);
         const holed =
           (isSweet && goodLine && goodSpeed) ||
-          (distRemaining <= 2.2 && Math.abs(errFromCenter) <= sweetHalfWidth * 1.65 && goodLine && distDiff <= 1.3);
+          (distRemaining <= 2.4 && Math.abs(errFromCenter) <= sweetHalfWidth * 1.75 && goodLine && distDiff <= 1.5) ||
+          (distRemaining <= 1.6 && Math.abs(errFromCenter) <= sweetHalfWidth * 2.1 && Math.abs(netLineErr) <= 0.14 && distDiff <= 1.9);
 
         if (holed) {
           const term = scoreTerm(nextStroke, currentHole.par);
@@ -878,17 +879,20 @@ export function GolfGameSection({
         return;
       }
 
-      // Check bunker or rough or fairway
+      // Check bunker or rough or fairway (discrete greenside bunker pockets matching visuals at y = 0.75..0.91!)
       const offCenter = Math.abs(newX - center);
       const fwHalf = 0.32 * currentHole.fairwayWidth;
+      const escapedCurrentBunker = lie === 'BUNKER' && totalYards >= 22 && powerPct >= 30 && (isSweet || Math.abs(accuracyRatio) <= 0.65);
       const inBunker =
-        newY > 0.55 &&
+        !escapedCurrentBunker &&
+        newY > 0.74 &&
+        newY < 0.91 &&
         offCenter > fwHalf * 0.92 &&
-        offCenter < fwHalf + 0.22 &&
+        offCenter < fwHalf + 0.24 &&
         ((currentHole.bunker === 'left' && newX < center) ||
           (currentHole.bunker === 'right' && newX > center) ||
           currentHole.bunker === 'both' ||
-          (currentHole.bunker === 'front' && newY > 0.72));
+          (currentHole.bunker === 'front' && newY > 0.77 && newY < 0.89));
 
       let nextLie: BallLie = 'FAIRWAY';
       let lieMsg = isSweet ? '★ PERFECT 甜点击球！稳稳落在球道中央' : '落在球道内，位置不错';
@@ -2078,6 +2082,8 @@ export function GolfGameSection({
                 powerMeter={swingStage === 'ACCURACY' || swingStage === 'FLIGHT' ? lockedPower : powerMeter}
                 clubId={selectedClub.id}
                 distRemainingYards={distRemaining}
+                greenBreak={greenBreak}
+                strokesThisHole={strokesThisHole}
                 flightAnim={flightAnim}
                 onDragAim={handleCanvasDragAim}
               />
