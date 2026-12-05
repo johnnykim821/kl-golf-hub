@@ -23,6 +23,24 @@ jobs:
         run: |
           python3 scripts/update_news.py --max-items 12
           python3 scripts/update_rankings.py
+      - name: Keep Supabase Free Tier active (prevent 7-day inactivity pause)
+        env:
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
+            BASE_URL="${SUPABASE_URL%/}"
+            BASE_URL="${BASE_URL%/rest/v1}"
+            HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" \
+              -X POST "${BASE_URL}/rest/v1/rpc/kl_get_state" \
+              -H "apikey: ${SUPABASE_ANON_KEY}" \
+              -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+              -H "Content-Type: application/json" \
+              -d '{}' || echo "000")
+            echo "[Keep-Alive] Supabase ping HTTP status: ${HTTP_CODE}"
+          else
+            echo "[Keep-Alive] Supabase secrets not configured; skipping ping."
+          fi
       - name: Commit and push updated news & rankings
         run: |
           git config user.name "KL Fairway Bot"
