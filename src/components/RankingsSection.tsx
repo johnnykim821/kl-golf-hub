@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Globe,
   Trophy,
@@ -14,7 +15,6 @@ import {
   ChevronUp,
   ChevronRight,
   Users,
-  X,
   Search,
   Loader2,
 } from 'lucide-react';
@@ -172,14 +172,19 @@ export function RankingsSection({ data }: RankingsSectionProps) {
     [activeTour.id, activeTour.nameZh, activeBoards],
   );
 
-  // Close modal on Escape key
+  // Close modal on Escape key & lock background scroll on mobile
   useEffect(() => {
     if (!selectedEventModal) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedEventModal(null);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [selectedEventModal]);
 
   const filteredModalLeaders = useMemo(() => {
@@ -822,237 +827,232 @@ export function RankingsSection({ data }: RankingsSectionProps) {
         </div>
       </div>
 
-      {/* Clickable Event Detail Modal: Full Final Standings (PAST) OR Confirmed Player Roster (UPCOMING) */}
-      {selectedEventModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
-          onClick={() => setSelectedEventModal(null)}
-        >
+      {/* Clickable Event Detail Modal (Portaled to document.body so iPhone edges align 100% cleanly!) */}
+      {selectedEventModal &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-[#C59B42]/50 bg-white shadow-2xl sm:rounded-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 box-border flex w-full items-center justify-center bg-black/60 p-3 backdrop-blur-[2px] sm:p-4"
+            onClick={() => setSelectedEventModal(null)}
           >
-            {/* Modal Top Dark-Green Header */}
-            <div className="bg-gradient-to-r from-[#0E3B2B] via-[#14533C] to-[#0B2D21] px-4 py-4 text-white sm:px-5">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-[#C59B42] px-2.5 py-0.5 text-[10px] font-extrabold text-[#0E3B2B]">
-                      {selectedEventModal.tourNameZh} ·{' '}
-                      {selectedEventModal.event.status === 'PAST' ? '完整完赛排名' : '参赛选手名单'}
-                    </span>
-                    {eventDetailResult?.board && (
-                      <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-[#FDE68A]">
-                        共 {eventDetailResult.board.totalPlayers} 位选手
+            <div
+              className="flex max-h-[85dvh] w-full max-w-3xl min-w-0 flex-col overflow-hidden rounded-2xl border border-[#C59B42]/55 bg-white shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Top Dark-Green Header with top-right "关闭" button (no X icon) */}
+              <div className="bg-gradient-to-r from-[#0E3B2B] via-[#14533C] to-[#0B2D21] px-4 py-3.5 text-white sm:px-5 sm:py-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-full bg-[#C59B42] px-2.5 py-0.5 text-[10px] font-extrabold text-[#0E3B2B]">
+                        {selectedEventModal.tourNameZh} ·{' '}
+                        {selectedEventModal.event.status === 'PAST' ? '完整完赛排名' : '参赛选手名单'}
                       </span>
-                    )}
+                      {eventDetailResult?.board && (
+                        <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-[#FDE68A]">
+                          共 {eventDetailResult.board.totalPlayers} 位选手
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-2 text-base font-extrabold text-white sm:text-lg">
+                      {selectedEventModal.event.nameZh}
+                    </h3>
+                    <div className="mt-0.5 text-xs text-[#CBE0D4]">
+                      {selectedEventModal.event.nameEn} · {selectedEventModal.event.dates}
+                    </div>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[#BFD8CA]">
+                      <span>📍 {selectedEventModal.event.venue}</span>
+                      {selectedEventModal.event.purse && (
+                        <span className="font-mono-num font-bold text-[#E5C16C]">
+                          💰 {selectedEventModal.event.purse}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <h3 className="mt-2 text-base font-extrabold text-white sm:text-lg">
-                    {selectedEventModal.event.nameZh}
-                  </h3>
-                  <div className="mt-0.5 text-xs text-[#CBE0D4]">
-                    {selectedEventModal.event.nameEn} · {selectedEventModal.event.dates}
-                  </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[#BFD8CA]">
-                    <span>📍 {selectedEventModal.event.venue}</span>
-                    {selectedEventModal.event.purse && (
-                      <span className="font-mono-num font-bold text-[#E5C16C]">
-                        💰 {selectedEventModal.event.purse}
-                      </span>
-                    )}
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedEventModal(null)}
-                  className="cursor-pointer shrink-0 rounded-lg bg-white/12 p-1.5 text-white transition hover:bg-white/25"
-                  aria-label="关闭窗口"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Search Filter Bar when data is loaded */}
-            {!eventDetailLoading && eventDetailResult?.board && eventDetailResult.board.leaders.length > 0 && (
-              <div className="border-b border-[#14533C]/10 bg-[#FAF8F2] px-4 py-2.5">
-                <div className="relative">
-                  <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#64786D]" />
-                  <input
-                    type="text"
-                    value={modalSearch}
-                    onChange={(e) => setModalSearch(e.target.value)}
-                    placeholder="搜索球员姓名或国家代码（如 Scheffler、CHN、KOR）..."
-                    className="w-full rounded-xl border border-[#14533C]/20 bg-white py-1.5 pr-3 pl-8 text-xs text-[#14251D] focus:border-[#C59B42] focus:outline-none"
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setSelectedEventModal(null)}
+                    className="cursor-pointer shrink-0 rounded-lg bg-[#C59B42] px-3.5 py-1.5 text-xs font-extrabold text-[#0E3B2B] shadow-xs transition hover:bg-[#D8B25C]"
+                  >
+                    关闭
+                  </button>
                 </div>
               </div>
-            )}
 
-            {/* Modal Scrollable Body */}
-            <div className="flex-1 overflow-y-auto">
-              {eventDetailLoading ? (
-                <div className="flex flex-col items-center justify-center gap-2.5 py-14 text-xs text-[#5B6E64]">
-                  <Loader2 className="h-6 w-6 animate-spin text-[#14533C]" />
-                  <span>
-                    正在直连巡回赛官方接口拉取
-                    {selectedEventModal.event.status === 'PAST' ? '完整排名...' : '参赛选手名单...'}
-                  </span>
-                </div>
-              ) : eventDetailResult?.board && eventDetailResult.board.leaders.length > 0 ? (
-                selectedEventModal.event.status === 'UPCOMING' &&
-                eventDetailResult.board.state === 'UPCOMING' ? (
-                  /* Upcoming Tournament Confirmed Player Roster Grid */
-                  <div className="p-4">
-                    <div className="mb-3 flex items-center justify-between text-[11px] text-[#5B6E64]">
-                      <span>
-                        官方已确认参赛阵容（共 {filteredModalLeaders.length} 位选手）
-                      </span>
-                      <span className="font-semibold text-[#14533C]">
-                        {eventDetailResult.board.statusLabel}
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      {filteredModalLeaders.map((row, idx) => (
-                        <div
-                          key={`field-${row.player}-${idx}`}
-                          className="flex items-center justify-between gap-2 rounded-xl border border-[#14533C]/12 bg-[#FCFBF8] px-3 py-2 text-xs"
-                        >
-                          <div className="flex min-w-0 items-center gap-2">
-                            <span className="font-mono-num w-6 shrink-0 text-[10px] font-bold text-[#7A5913]">
-                              #{idx + 1}
-                            </span>
-                            <span className="shrink-0 text-base leading-none">
-                              {COUNTRY_FLAG[row.country] || '⛳'}
-                            </span>
-                            <span className="truncate font-bold text-[#14251D]">{row.player}</span>
-                          </div>
-                          {row.country && (
-                            <span className="font-mono-num shrink-0 rounded bg-[#F3F1E8] px-1.5 py-0.5 text-[10px] font-semibold text-[#5B6E64]">
-                              {row.country}
-                            </span>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  /* Completed / Active Tournament Full Mobile-Fit Leaderboard Table */
-                  <table className="w-full table-fixed border-collapse text-left text-xs sm:table-auto">
-                    <thead className="sticky top-0 z-10">
-                      <tr className="border-b border-[#14533C]/15 bg-[#FAF8F2] text-[10.5px] font-bold text-[#4A5E53]">
-                        <th className="w-10 px-2 py-2.5 sm:w-14 sm:px-4">Pos</th>
-                        <th className="px-1.5 py-2.5 sm:px-3">Player</th>
-                        <th className="hidden px-2 py-2.5 text-center sm:table-cell">R1</th>
-                        <th className="hidden px-2 py-2.5 text-center sm:table-cell">R2</th>
-                        {eventDetailResult.board.activeRound >= 3 && (
-                          <th className="hidden px-2 py-2.5 text-center sm:table-cell">R3</th>
-                        )}
-                        {eventDetailResult.board.activeRound >= 4 && (
-                          <th className="hidden px-2 py-2.5 text-center sm:table-cell">R4</th>
-                        )}
-                        <th className="w-10 px-1 py-2.5 text-center sm:w-auto sm:px-3">
-                          {eventDetailResult.board.roundColLabel}
-                        </th>
-                        <th className="w-10 px-1 py-2.5 text-center sm:w-auto sm:px-3">Thru</th>
-                        <th className="w-12 px-2 py-2.5 text-right sm:w-auto sm:px-4">Total</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {filteredModalLeaders.map((row, idx) => (
-                        <tr
-                          key={`modal-${row.player}-${idx}`}
-                          className={`border-b border-[#14533C]/8 ${
-                            idx === 0 ? 'bg-[#FAF7EE]/80' : 'hover:bg-[#FAF7EE]/40'
-                          }`}
-                        >
-                          <td className="font-mono-num px-2 py-2 text-[11px] font-extrabold text-[#0E3B2B] sm:px-4 sm:text-xs">
-                            {row.pos}
-                          </td>
-                          <td className="min-w-0 px-1.5 py-2 sm:px-3">
-                            <div className="flex min-w-0 items-center gap-1.5">
-                              <span className="shrink-0 text-sm leading-none sm:text-base">
-                                {COUNTRY_FLAG[row.country] || '⛳'}
-                              </span>
-                              <span className="truncate font-bold text-[#14251D] sm:hidden">
-                                {row.shortName}
-                              </span>
-                              <span className="hidden truncate font-bold text-[#14251D] sm:inline">
-                                {row.player}
-                              </span>
-                            </div>
-                          </td>
-                          <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] sm:table-cell">
-                            {row.rounds[0] ?? '-'}
-                          </td>
-                          <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] sm:table-cell">
-                            {row.rounds[1] ?? '-'}
-                          </td>
-                          {(eventDetailResult?.board?.activeRound ?? 0) >= 3 && (
-                            <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] sm:table-cell">
-                              {row.rounds[2] ?? '-'}
-                            </td>
-                          )}
-                          {(eventDetailResult?.board?.activeRound ?? 0) >= 4 && (
-                            <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] sm:table-cell">
-                              {row.rounds[3] ?? '-'}
-                            </td>
-                          )}
-                          <td
-                            className={`font-mono-num px-1 py-2 text-center text-[11px] sm:px-3 sm:text-xs ${scoreColorClass(
-                              row.roundScore,
-                            )}`}
-                          >
-                            {row.roundScore}
-                          </td>
-                          <td className="font-mono-num px-1 py-2 text-center text-[11px] font-semibold text-[#4A5E53] sm:px-3 sm:text-xs">
-                            {row.thru}
-                          </td>
-                          <td
-                            className={`font-mono-num px-2 py-2 text-right text-xs sm:px-4 sm:text-sm ${scoreColorClass(
-                              row.total,
-                            )}`}
-                          >
-                            {row.total}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )
-              ) : (
-                <div className="p-6 text-center">
-                  <div className="mx-auto max-w-md rounded-xl border border-[#C59B42]/35 bg-[#FAF8F2] p-5">
-                    <div className="text-sm font-bold text-[#0E3B2B]">
-                      {selectedEventModal.event.status === 'UPCOMING'
-                        ? '📋 参赛名单待官方正式公布'
-                        : '📊 暂未匹配到完整榜单'}
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#54685D]">
-                      {eventDetailResult?.message || '请稍后再试。'}
-                    </p>
-                    <p className="mt-3 rounded-lg bg-white p-3 text-left text-xs leading-relaxed text-[#354B40]">
-                      {selectedEventModal.event.highlight}
-                    </p>
+              {/* Search Filter Bar (16px font on mobile to prevent iOS Safari auto-zoom!) */}
+              {!eventDetailLoading && eventDetailResult?.board && eventDetailResult.board.leaders.length > 0 && (
+                <div className="border-b border-[#14533C]/10 bg-[#FAF8F2] px-3.5 py-2.5 sm:px-4">
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#64786D]" />
+                    <input
+                      type="text"
+                      value={modalSearch}
+                      onChange={(e) => setModalSearch(e.target.value)}
+                      placeholder="搜索球员姓名或国家代码（如 Scheffler、CHN、KOR）..."
+                      className="w-full rounded-xl border border-[#14533C]/20 bg-white py-1.5 pr-3 pl-8 text-base text-[#14251D] focus:border-[#C59B42] focus:outline-none sm:text-xs"
+                    />
                   </div>
                 </div>
               )}
-            </div>
 
-            {/* Modal Footer */}
-            <div className="flex items-center justify-between border-t border-[#14533C]/12 bg-[#FCFBF8] px-4 py-2.5 text-[11px] text-[#64786D]">
-              <span>数据来源：ESPN 巡回赛官方实时接口</span>
-              <button
-                type="button"
-                onClick={() => setSelectedEventModal(null)}
-                className="cursor-pointer rounded-lg bg-[#0E3B2B] px-3.5 py-1.5 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C]"
-              >
-                关闭
-              </button>
+              {/* Modal Scrollable Body */}
+              <div className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
+                {eventDetailLoading ? (
+                  <div className="flex flex-col items-center justify-center gap-2.5 py-14 text-xs text-[#5B6E64]">
+                    <Loader2 className="h-6 w-6 animate-spin text-[#14533C]" />
+                    <span>
+                      正在直连巡回赛官方接口拉取
+                      {selectedEventModal.event.status === 'PAST' ? '完整排名...' : '参赛选手名单...'}
+                    </span>
+                  </div>
+                ) : eventDetailResult?.board && eventDetailResult.board.leaders.length > 0 ? (
+                  selectedEventModal.event.status === 'UPCOMING' &&
+                  eventDetailResult.board.state === 'UPCOMING' ? (
+                    /* Upcoming Tournament Confirmed Player Roster Grid */
+                    <div className="p-3.5 sm:p-4">
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5B6E64]">
+                        <span>
+                          官方已确认参赛阵容（共 {filteredModalLeaders.length} 位选手）
+                        </span>
+                        <span className="font-semibold text-[#14533C]">
+                          {eventDetailResult.board.statusLabel}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {filteredModalLeaders.map((row, idx) => (
+                          <div
+                            key={`field-${row.player}-${idx}`}
+                            className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[#14533C]/12 bg-[#FCFBF8] px-3 py-2 text-xs"
+                          >
+                            <div className="flex min-w-0 items-center gap-2">
+                              <span className="font-mono-num w-6 shrink-0 text-[10px] font-bold text-[#7A5913]">
+                                #{idx + 1}
+                              </span>
+                              <span className="shrink-0 text-base leading-none">
+                                {COUNTRY_FLAG[row.country] || '⛳'}
+                              </span>
+                              <span className="truncate font-bold text-[#14251D]">{row.player}</span>
+                            </div>
+                            {row.country && (
+                              <span className="font-mono-num shrink-0 rounded bg-[#F3F1E8] px-1.5 py-0.5 text-[10px] font-semibold text-[#5B6E64]">
+                                {row.country}
+                              </span>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    /* Completed / Active Tournament Full Mobile-Fit Leaderboard Table */
+                    <table className="w-full table-fixed border-collapse text-left text-xs sm:table-auto">
+                      <thead className="sticky top-0 z-10">
+                        <tr className="border-b border-[#14533C]/15 bg-[#FAF8F2] text-[10.5px] font-bold text-[#4A5E53]">
+                          <th className="w-10 px-2 py-2.5 sm:w-14 sm:px-4">Pos</th>
+                          <th className="px-1.5 py-2.5 sm:px-3">Player</th>
+                          <th className="hidden px-2 py-2.5 text-center sm:table-cell">R1</th>
+                          <th className="hidden px-2 py-2.5 text-center sm:table-cell">R2</th>
+                          {eventDetailResult.board.activeRound >= 3 && (
+                            <th className="hidden px-2 py-2.5 text-center sm:table-cell">R3</th>
+                          )}
+                          {eventDetailResult.board.activeRound >= 4 && (
+                            <th className="hidden px-2 py-2.5 text-center sm:table-cell">R4</th>
+                          )}
+                          <th className="w-10 px-1 py-2.5 text-center sm:w-auto sm:px-3">
+                            {eventDetailResult.board.roundColLabel}
+                          </th>
+                          <th className="w-10 px-1 py-2.5 text-center sm:w-auto sm:px-3">Thru</th>
+                          <th className="w-12 px-2 py-2.5 text-right sm:w-auto sm:px-4">Total</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filteredModalLeaders.map((row, idx) => (
+                          <tr
+                            key={`modal-${row.player}-${idx}`}
+                            className={`border-b border-[#14533C]/8 ${
+                              idx === 0 ? 'bg-[#FAF7EE]/80' : 'hover:bg-[#FAF7EE]/40'
+                            }`}
+                          >
+                            <td className="font-mono-num px-2 py-2 text-[11px] font-extrabold text-[#0E3B2B] sm:px-4 sm:text-xs">
+                              {row.pos}
+                            </td>
+                            <td className="min-w-0 px-1.5 py-2 sm:px-3">
+                              <div className="flex min-w-0 items-center gap-1.5">
+                                <span className="shrink-0 text-sm leading-none sm:text-base">
+                                  {COUNTRY_FLAG[row.country] || '⛳'}
+                                </span>
+                                <span className="truncate font-bold text-[#14251D] sm:hidden">
+                                  {row.shortName}
+                                </span>
+                                <span className="hidden truncate font-bold text-[#14251D] sm:inline">
+                                  {row.player}
+                                </span>
+                              </div>
+                            </td>
+                            <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] sm:table-cell">
+                              {row.rounds[0] ?? '-'}
+                            </td>
+                            <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] sm:table-cell">
+                              {row.rounds[1] ?? '-'}
+                            </td>
+                            {(eventDetailResult?.board?.activeRound ?? 0) >= 3 && (
+                              <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] sm:table-cell">
+                                {row.rounds[2] ?? '-'}
+                              </td>
+                            )}
+                            {(eventDetailResult?.board?.activeRound ?? 0) >= 4 && (
+                              <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] sm:table-cell">
+                                {row.rounds[3] ?? '-'}
+                              </td>
+                            )}
+                            <td
+                              className={`font-mono-num px-1 py-2 text-center text-[11px] sm:px-3 sm:text-xs ${scoreColorClass(
+                                row.roundScore,
+                              )}`}
+                            >
+                              {row.roundScore}
+                            </td>
+                            <td className="font-mono-num px-1 py-2 text-center text-[11px] font-semibold text-[#4A5E53] sm:px-3 sm:text-xs">
+                              {row.thru}
+                            </td>
+                            <td
+                              className={`font-mono-num px-2 py-2 text-right text-xs sm:px-4 sm:text-sm ${scoreColorClass(
+                                row.total,
+                              )}`}
+                            >
+                              {row.total}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )
+                ) : (
+                  <div className="p-5 text-center">
+                    <div className="mx-auto max-w-md rounded-xl border border-[#C59B42]/35 bg-[#FAF8F2] p-4 sm:p-5">
+                      <div className="text-sm font-bold text-[#0E3B2B]">
+                        {selectedEventModal.event.status === 'UPCOMING'
+                          ? '📋 参赛名单待官方正式公布'
+                          : '📊 暂未匹配到完整榜单'}
+                      </div>
+                      <p className="mt-2 text-xs leading-relaxed text-[#54685D]">
+                        {eventDetailResult?.message || '请稍后再试。'}
+                      </p>
+                      <p className="mt-3 rounded-lg bg-white p-3 text-left text-xs leading-relaxed text-[#354B40]">
+                        {selectedEventModal.event.highlight}
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Modal Footer (clean data source note only; close button is at top-right) */}
+              <div className="border-t border-[#14533C]/12 bg-[#FCFBF8] px-4 py-2 text-center text-[11px] text-[#64786D]">
+                数据来源：ESPN 巡回赛官方实时接口
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </section>
   );
 }
