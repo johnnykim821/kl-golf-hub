@@ -1520,7 +1520,7 @@ export function GolfSceneCanvas({
 
         // Glowing High-Visibility Gold Cup Halo when aim + greenBreak is lined up into the cup!
         const netLineErr = aimOffset + effectiveBreak;
-        const linedUp = Math.abs(netLineErr) <= (distRemainingYards <= 2.5 ? 0.08 : 0.055);
+        const linedUp = Math.abs(netLineErr) <= (distRemainingYards <= 2.2 ? 0.075 : 0.052);
         if (linedUp && swingStage !== 'FLIGHT') {
           const pulse = 0.88 + Math.sin(t * 5) * 0.12;
           ctx.fillStyle = 'rgba(250, 204, 21, 0.42)';
