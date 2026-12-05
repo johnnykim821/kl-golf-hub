@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Globe,
   Trophy,
@@ -12,10 +12,18 @@ import {
   RefreshCw,
   ChevronDown,
   ChevronUp,
-  ExternalLink,
+  ChevronRight,
+  Users,
+  X,
+  Search,
+  Loader2,
 } from 'lucide-react';
-import type { LiveTournamentBoard, RankingsData, TourId } from '../types';
-import { fetchLiveTourLeaderboards } from '../services/liveGolfLeaderboard';
+import type { LiveTournamentBoard, RankingsData, TourEvent, TourId } from '../types';
+import {
+  fetchEventFullDetail,
+  fetchLiveTourLeaderboards,
+  type EventDetailFetchResult,
+} from '../services/liveGolfLeaderboard';
 
 interface RankingsSectionProps {
   data: RankingsData;
@@ -26,6 +34,7 @@ const COUNTRY_FLAG: Record<string, string> = {
   NIR: '🇬🇧',
   ENG: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
   SCO: '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+  WAL: '🏴󠁧󠁢󠁷󠁬󠁳󠁿',
   IRL: '🇮🇪',
   ESP: '🇪🇸',
   NOR: '🇳🇴',
@@ -55,6 +64,12 @@ const COUNTRY_FLAG: Record<string, string> = {
   VEN: '🇻🇪',
   FIN: '🇫🇮',
   POL: '🇵🇱',
+  PHI: '🇵🇭',
+  SUI: '🇨🇭',
+  PUR: '🇵🇷',
+  ZIM: '🇿🇼',
+  PAR: '🇵🇾',
+  CZE: '🇨🇿',
 };
 
 function scoreColorClass(score: string): string {
@@ -65,6 +80,12 @@ function scoreColorClass(score: string): string {
 }
 
 export function RankingsSection({ data }: RankingsSectionProps) {
+  // Only global tours (PGA / DP World Tour / LPGA); GTOUR & WGTOUR live in their own dedicated tab!
+  const globalTours = useMemo(
+    () => data.tours.filter((t) => t.id !== 'GTOUR' && t.id !== 'WGTOUR'),
+    [data.tours],
+  );
+
   const [selectedTourId, setSelectedTourId] = useState<TourId>('PGA');
   const [eventView, setEventView] = useState<'ALL' | 'PAST' | 'UPCOMING'>('ALL');
 
@@ -74,6 +95,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
   >(() => {
     const init: Partial<Record<TourId, LiveTournamentBoard[]>> = {};
     for (const t of data.tours) {
+      if (t.id === 'GTOUR' || t.id === 'WGTOUR') continue;
       if (t.liveTournaments && t.liveTournaments.length > 0) {
         init[t.id] = t.liveTournaments;
       }
@@ -85,10 +107,20 @@ export function RankingsSection({ data }: RankingsSectionProps) {
   const [isRefreshingLive, setIsRefreshingLive] = useState(false);
   const [showAllLeaders, setShowAllLeaders] = useState(false);
 
-  const activeTour = data.tours.find((t) => t.id === selectedTourId) || data.tours[0];
-  const isKoreanTour = activeTour.id === 'GTOUR' || activeTour.id === 'WGTOUR';
+  // Interactive Event Detail Modal (Click any Past or Upcoming card -> Full Leaderboard or Player Field!)
+  const [selectedEventModal, setSelectedEventModal] = useState<{
+    tourId: TourId;
+    tourNameZh: string;
+    event: TourEvent;
+  } | null>(null);
+  const [eventDetailLoading, setEventDetailLoading] = useState(false);
+  const [eventDetailResult, setEventDetailResult] = useState<EventDetailFetchResult | null>(null);
+  const [modalSearch, setModalSearch] = useState('');
+
+  const activeTour = globalTours.find((t) => t.id === selectedTourId) || globalTours[0];
 
   const refreshLiveBoard = useCallback(async (tour: typeof activeTour) => {
+    if (!tour) return;
     setIsRefreshingLive(true);
     try {
       const res = await fetchLiveTourLeaderboards(tour);
@@ -102,9 +134,9 @@ export function RankingsSection({ data }: RankingsSectionProps) {
   }, []);
 
   useEffect(() => {
+    if (!activeTour) return;
     setSelectedBoardIdx(0);
     setShowAllLeaders(false);
-    if (activeTour.id === 'GTOUR' || activeTour.id === 'WGTOUR') return;
     void refreshLiveBoard(activeTour);
     const intervalId = window.setInterval(() => {
       void refreshLiveBoard(activeTour);
@@ -120,24 +152,66 @@ export function RankingsSection({ data }: RankingsSectionProps) {
       : activeBoard.leaders.slice(0, 10)
     : [];
 
+  const handleOpenEventDetail = useCallback(
+    async (event: TourEvent) => {
+      setSelectedEventModal({
+        tourId: activeTour.id,
+        tourNameZh: activeTour.nameZh,
+        event,
+      });
+      setModalSearch('');
+      setEventDetailResult(null);
+      setEventDetailLoading(true);
+      try {
+        const res = await fetchEventFullDetail(activeTour.id, event, activeBoards);
+        setEventDetailResult(res);
+      } finally {
+        setEventDetailLoading(false);
+      }
+    },
+    [activeTour.id, activeTour.nameZh, activeBoards],
+  );
+
+  // Close modal on Escape key
+  useEffect(() => {
+    if (!selectedEventModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedEventModal(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedEventModal]);
+
+  const filteredModalLeaders = useMemo(() => {
+    const list = eventDetailResult?.board?.leaders ?? [];
+    const q = modalSearch.trim().toLowerCase();
+    if (!q) return list;
+    return list.filter(
+      (row) =>
+        row.player.toLowerCase().includes(q) ||
+        row.shortName.toLowerCase().includes(q) ||
+        row.country.toLowerCase().includes(q),
+    );
+  }, [eventDetailResult, modalSearch]);
+
   return (
     <section className="space-y-6">
       {/* Header Hero */}
-      <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F0EC] px-3 py-1 text-xs font-bold text-[#0E3B2B]">
               <Globe className="h-3.5 w-3.5 text-[#14533C]" />
               <span>全球三大巡回赛 · 世界排名中心</span>
             </div>
-            <h2 className="mt-2 text-2xl font-bold text-[#0E3B2B]">
-              PGA / 欧巡 / LPGA / 한국 GTOUR 赛事与世界排名
+            <h2 className="mt-2 text-xl font-bold text-[#0E3B2B] sm:text-2xl">
+              PGA / 欧巡 / LPGA 赛事与世界排名
             </h2>
             <p className="mt-1 text-xs text-[#54685D]">
-              覆盖实时赛事领先榜、过去完赛战果、未来赛程、韩国 Golfzon GTOUR / WGTOUR（한국어 원문）以及男女世界排名 Top 15
+              实时赛事领先榜每 60 秒自动刷新；点击任意已完赛或即将开赛卡片可查看完整排名与参赛选手名单
             </p>
           </div>
-          <div className="rounded-xl border border-[#C59B42]/40 bg-[#FAF7EE] px-3.5 py-2.5 text-right text-xs">
+          <div className="rounded-xl border border-[#C59B42]/40 bg-[#FAF7EE] px-3.5 py-2.5 text-left text-xs md:text-right">
             <div className="font-bold text-[#0E3B2B]">数据同步时间</div>
             <div className="font-mono-num mt-0.5 text-[11px] text-[#7A5913]">{data.updatedAt}</div>
             <div className="mt-0.5 text-[10px] text-[#64786D]">{data.updatedBy}</div>
@@ -147,14 +221,14 @@ export function RankingsSection({ data }: RankingsSectionProps) {
         {/* Tour Switcher + Past/Upcoming Filter */}
         <div className="mt-5 flex flex-col gap-3 border-t border-[#14533C]/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
-            {data.tours.map((tour) => {
+            {globalTours.map((tour) => {
               const active = tour.id === activeTour.id;
               return (
                 <button
                   key={tour.id}
                   type="button"
                   onClick={() => setSelectedTourId(tour.id)}
-                  className={`cursor-pointer rounded-xl px-4 py-2 text-xs font-bold transition ${
+                  className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-bold transition sm:px-4 ${
                     active
                       ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
                       : 'border border-[#14533C]/15 bg-[#FAF8F2] text-[#354B40] hover:border-[#C59B42]'
@@ -162,7 +236,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                 >
                   {tour.nameZh}
                   <span
-                    className={`ml-1.5 text-[10px] font-medium ${
+                    className={`ml-1.5 hidden text-[10px] font-medium sm:inline ${
                       active ? 'text-[#BFD8CA]' : 'text-[#6A7D72]'
                     }`}
                   >
@@ -180,7 +254,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
             })}
           </div>
 
-          <div className="inline-flex rounded-xl border border-[#14533C]/15 bg-[#FAF8F2] p-1 text-xs">
+          <div className="inline-flex self-start rounded-xl border border-[#14533C]/15 bg-[#FAF8F2] p-1 text-xs sm:self-auto">
             {(
               [
                 { id: 'ALL', label: '全部赛事' },
@@ -209,7 +283,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
       {activeBoard && (
         <div className="overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-white shadow-md">
           {/* Top Broadcast Dark-Green Banner */}
-          <div className="bg-gradient-to-r from-[#0E3B2B] via-[#14533C] to-[#0B2D21] px-5 py-4 text-white">
+          <div className="bg-gradient-to-r from-[#0E3B2B] via-[#14533C] to-[#0B2D21] px-4 py-4 text-white sm:px-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -225,13 +299,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#C59B42] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0E3B2B]">
-                      {isKoreanTour
-                        ? activeBoard.state === 'FINAL'
-                          ? '대회 종료 · FINAL'
-                          : '개최 예정 · UPCOMING'
-                        : activeBoard.state === 'FINAL'
-                          ? '已完赛 Final'
-                          : '即将开杆'}
+                      {activeBoard.state === 'FINAL' ? '已完赛 Final' : '即将开杆'}
                     </span>
                   )}
                   <span className="rounded-full bg-white/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#E5C16C]">
@@ -248,7 +316,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                   )}
                 </h3>
 
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#CBE0D4]">
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#CBE0D4]">
                   <span className="font-mono-num">📅 {activeBoard.dates}</span>
                   <span className="inline-flex items-center gap-1">
                     <MapPin className="h-3.5 w-3.5 text-[#E5C16C]" />
@@ -256,48 +324,32 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                   </span>
                   {activeBoard.purse && (
                     <span className="font-mono-num font-bold text-[#E5C16C]">
-                      💰 {isKoreanTour ? activeBoard.purse : `总奖金 ${activeBoard.purse}`}
+                      💰 总奖金 {activeBoard.purse}
                     </span>
                   )}
-                  <span className="text-[#B8D2C3]">
-                    {isKoreanTour ? `출전 ${activeBoard.totalPlayers}명` : `共 ${activeBoard.totalPlayers} 位选手参赛`}
-                  </span>
+                  <span className="text-[#B8D2C3]">共 {activeBoard.totalPlayers} 位选手参赛</span>
                 </div>
               </div>
 
               <div className="flex flex-col items-start gap-1.5 sm:items-end">
-                {isKoreanTour ? (
-                  <a
-                    href="https://www.gtour.com/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#C59B42] px-3.5 py-2 text-xs font-extrabold text-[#0E3B2B] shadow-sm transition hover:bg-[#D8B25C]"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    gtour.com 공식 기록실
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    disabled={isRefreshingLive}
-                    onClick={() => void refreshLiveBoard(activeTour)}
-                    className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#C59B42] px-3.5 py-2 text-xs font-extrabold text-[#0E3B2B] shadow-sm transition hover:bg-[#D8B25C] disabled:opacity-65"
-                  >
-                    <RefreshCw className={`h-3.5 w-3.5 ${isRefreshingLive ? 'animate-spin' : ''}`} />
-                    {isRefreshingLive ? '拉取实时比分...' : '刷新实时榜单'}
-                  </button>
-                )}
+                <button
+                  type="button"
+                  disabled={isRefreshingLive}
+                  onClick={() => void refreshLiveBoard(activeTour)}
+                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#C59B42] px-3.5 py-2 text-xs font-extrabold text-[#0E3B2B] shadow-sm transition hover:bg-[#D8B25C] disabled:opacity-65"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${isRefreshingLive ? 'animate-spin' : ''}`} />
+                  {isRefreshingLive ? '拉取实时比分...' : '刷新实时榜单'}
+                </button>
                 <span className="font-mono-num text-[10px] text-[#BFD8CA]">
-                  {isKoreanTour
-                    ? `🇰🇷 골프존 투비전NX+ 공식 투어 · ${data.updatedAt}`
-                    : liveFetchedAt[activeTour.id]
-                      ? `🟢 已直连实时比分 · ${liveFetchedAt[activeTour.id]}（每60秒自动更新）`
-                      : `📦 最新同步快照 · ${data.updatedAt}`}
+                  {liveFetchedAt[activeTour.id]
+                    ? `🟢 已直连实时比分 · ${liveFetchedAt[activeTour.id]}（每60秒自动更新）`
+                    : `📦 最新同步快照 · ${data.updatedAt}`}
                 </span>
               </div>
             </div>
 
-            {/* Multiple Active Tournaments Switcher (e.g. DP World Tour Australian Open / Nedbank) */}
+            {/* Multiple Active Tournaments Switcher */}
             {activeBoards.length > 1 && (
               <div className="mt-3.5 flex flex-wrap gap-1.5 border-t border-white/15 pt-3">
                 {activeBoards.map((b, idx) => {
@@ -325,13 +377,13 @@ export function RankingsSection({ data }: RankingsSectionProps) {
             )}
           </div>
 
-          {/* Live Leaderboard Table (Pos | Player | R1-R4 | Active Round | Thru | Total) */}
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[540px] border-collapse text-left text-xs">
+          {/* Mobile-First Zero-Horizontal-Scroll Live Leaderboard Table (fits iPhone 16 Pro in 1 screen!) */}
+          <div>
+            <table className="w-full table-fixed border-collapse text-left text-xs sm:table-auto">
               <thead>
-                <tr className="border-b border-[#14533C]/12 bg-[#FAF8F2] text-[11px] font-bold text-[#4A5E53]">
-                  <th className="px-4 py-2.5 w-14">Pos</th>
-                  <th className="px-3 py-2.5">Player</th>
+                <tr className="border-b border-[#14533C]/12 bg-[#FAF8F2] text-[10.5px] font-bold text-[#4A5E53] sm:text-[11px]">
+                  <th className="w-10 px-2 py-2.5 sm:w-14 sm:px-4">Pos</th>
+                  <th className="px-1.5 py-2.5 sm:px-3">Player</th>
                   <th className="hidden px-2.5 py-2.5 text-center sm:table-cell">R1</th>
                   <th className="hidden px-2.5 py-2.5 text-center sm:table-cell">R2</th>
                   {activeBoard.activeRound >= 3 && (
@@ -340,9 +392,11 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                   {activeBoard.activeRound >= 4 && (
                     <th className="hidden px-2.5 py-2.5 text-center sm:table-cell">R4</th>
                   )}
-                  <th className="px-3 py-2.5 text-center">{activeBoard.roundColLabel}</th>
-                  <th className="px-3 py-2.5 text-center">Thru</th>
-                  <th className="px-4 py-2.5 text-right">Total</th>
+                  <th className="w-10 px-1 py-2.5 text-center sm:w-auto sm:px-3">
+                    {activeBoard.roundColLabel}
+                  </th>
+                  <th className="w-10 px-1 py-2.5 text-center sm:w-auto sm:px-3">Thru</th>
+                  <th className="w-12 px-2 py-2.5 text-right sm:w-auto sm:px-4">Total</th>
                 </tr>
               </thead>
               <tbody>
@@ -353,16 +407,21 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                       idx === 0 ? 'bg-[#FAF7EE]/75' : ''
                     }`}
                   >
-                    <td className="font-mono-num px-4 py-2.5 font-extrabold text-[#0E3B2B]">
-                      {idx === 0 ? '🥇 ' : ''}
+                    <td className="font-mono-num px-2 py-2.5 text-[11px] font-extrabold text-[#0E3B2B] sm:px-4 sm:text-xs">
+                      <span className="hidden sm:inline">{idx === 0 ? '🥇 ' : ''}</span>
                       {row.pos}
                     </td>
-                    <td className="px-3 py-2.5">
-                      <div className="flex items-center gap-2">
-                        <span className="text-base leading-none">
+                    <td className="min-w-0 px-1.5 py-2.5 sm:px-3">
+                      <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+                        <span className="shrink-0 text-sm leading-none sm:text-base">
                           {COUNTRY_FLAG[row.country] || '⛳'}
                         </span>
-                        <span className="font-bold text-[#14251D]">{row.player}</span>
+                        <span className="truncate font-bold text-[#14251D] sm:hidden">
+                          {row.shortName}
+                        </span>
+                        <span className="hidden truncate font-bold text-[#14251D] sm:inline">
+                          {row.player}
+                        </span>
                         {row.country && (
                           <span className="hidden rounded bg-[#F3F1E8] px-1.5 py-0.5 text-[9px] font-semibold text-[#64786D] md:inline">
                             {row.country}
@@ -387,17 +446,17 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                       </td>
                     )}
                     <td
-                      className={`font-mono-num px-3 py-2.5 text-center ${scoreColorClass(
+                      className={`font-mono-num px-1 py-2.5 text-center text-[11px] sm:px-3 sm:text-xs ${scoreColorClass(
                         row.roundScore,
                       )}`}
                     >
                       {row.roundScore}
                     </td>
-                    <td className="font-mono-num px-3 py-2.5 text-center font-semibold text-[#4A5E53]">
+                    <td className="font-mono-num px-1 py-2.5 text-center text-[11px] font-semibold text-[#4A5E53] sm:px-3 sm:text-xs">
                       {row.thru}
                     </td>
                     <td
-                      className={`font-mono-num px-4 py-2.5 text-right text-sm ${scoreColorClass(
+                      className={`font-mono-num px-2 py-2.5 text-right text-xs sm:px-4 sm:text-sm ${scoreColorClass(
                         row.total,
                       )}`}
                     >
@@ -424,7 +483,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                 ) : (
                   <>
                     <ChevronDown className="h-3.5 w-3.5" />
-                    展开查看更多领先榜选手（共展示 {activeBoard.leaders.length} 人）
+                    展开查看全部 {activeBoard.leaders.length} 位选手
                   </>
                 )}
               </button>
@@ -436,38 +495,40 @@ export function RankingsSection({ data }: RankingsSectionProps) {
       {/* Tour Events (Past + Upcoming) + Tour Standings */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left 8 cols: Past & Upcoming Events */}
-        <div className="space-y-5 lg:col-span-8">
-          {/* Past Events */}
+        <div className="min-w-0 space-y-5 lg:col-span-8">
+          {/* Past Events (Clickable -> Full Final Leaderboard!) */}
           {(eventView === 'ALL' || eventView === 'PAST') && (
-            <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
+            <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                   <History className="h-4 w-4 text-[#14533C]" />
-                  {activeTour.nameZh} · {isKoreanTour ? '최근 대회 결과' : '过去近期完赛战果'}
+                  {activeTour.nameZh} · 过去近期完赛战果
                 </h3>
                 <span className="rounded-full bg-[#E8F0EC] px-2.5 py-0.5 text-[11px] font-bold text-[#0E3B2B]">
-                  {isKoreanTour
-                    ? `최근 ${activeTour.pastEvents.length}개 대회`
-                    : `${activeTour.pastEvents.length} 场已完赛`}
+                  {activeTour.pastEvents.length} 场已完赛 · 点击查完整排名
                 </span>
               </div>
 
               <div className="mt-4 space-y-3">
                 {activeTour.pastEvents.map((ev) => (
-                  <div
+                  <button
                     key={ev.id}
-                    className="rounded-xl border border-[#14533C]/12 bg-[#FCFBF8] p-4 transition hover:border-[#C59B42]/60"
+                    type="button"
+                    onClick={() => void handleOpenEventDetail(ev)}
+                    className="cursor-pointer group block w-full rounded-xl border border-[#14533C]/12 bg-[#FCFBF8] p-4 text-left transition hover:border-[#C59B42] hover:bg-[#FAF7EE]/60 hover:shadow-xs"
                   >
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                      <div>
+                      <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="rounded bg-[#0E3B2B] px-2 py-0.5 text-[10px] font-bold text-[#E5C16C]">
-                            {isKoreanTour ? '대회 종료' : '已完赛'}
+                            已完赛
                           </span>
-                          <h4 className="text-sm font-bold text-[#0E3B2B]">{ev.nameZh}</h4>
+                          <h4 className="text-sm font-bold text-[#0E3B2B] group-hover:text-[#14533C]">
+                            {ev.nameZh}
+                          </h4>
                           <span className="text-[11px] text-[#64786D]">{ev.nameEn}</span>
                         </div>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-[#5B6E64]">
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#5B6E64]">
                           <span className="font-mono-num">{ev.dates}</span>
                           <span className="inline-flex items-center gap-1">
                             <MapPin className="h-3 w-3 text-[#C59B42]" />
@@ -475,7 +536,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                           </span>
                           {ev.purse && (
                             <span className="font-mono-num font-semibold text-[#14533C]">
-                              {isKoreanTour ? `총상금 ${ev.purse}` : `总奖金 ${ev.purse}`}
+                              总奖金 {ev.purse}
                             </span>
                           )}
                         </div>
@@ -485,7 +546,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                         <div className="shrink-0 rounded-xl border border-[#C59B42]/45 bg-[#FAF7EE] px-3 py-2 text-left sm:text-right">
                           <div className="flex items-center gap-1 text-[10px] font-bold text-[#7A5913] sm:justify-end">
                             <Trophy className="h-3 w-3 text-[#C59B42]" />
-                            {isKoreanTour ? '우승' : '冠军'}
+                            冠军
                           </div>
                           <div className="text-xs font-extrabold text-[#0E3B2B]">{ev.winner}</div>
                           {ev.winningScore && (
@@ -498,49 +559,59 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                     </div>
 
                     <p className="mt-2.5 text-xs leading-relaxed text-[#354B40]">{ev.highlight}</p>
-                    {ev.runnerUp && (
-                      <div className="mt-1.5 text-[11px] text-[#64786D]">
-                        {isKoreanTour ? '주요 순위：' : '焦点亚军/追兵：'}
-                        <span className="font-semibold text-[#1E3328]">{ev.runnerUp}</span>
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#14533C]/8 pt-2 text-[11px]">
+                      <div className="text-[#64786D]">
+                        {ev.runnerUp ? (
+                          <>
+                            焦点亚军/追兵：
+                            <span className="font-semibold text-[#1E3328]">{ev.runnerUp}</span>
+                          </>
+                        ) : (
+                          <span>点击卡片直连查看本场全部选手成绩</span>
+                        )}
                       </div>
-                    )}
-                  </div>
+                      <span className="inline-flex items-center gap-0.5 font-bold text-[#0E3B2B] group-hover:text-[#9B7218]">
+                        查看完整排名
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </button>
                 ))}
               </div>
             </div>
           )}
 
-          {/* Upcoming Events */}
+          {/* Upcoming Events (Clickable -> Confirmed Player Field / Entry List!) */}
           {(eventView === 'ALL' || eventView === 'UPCOMING') && (
-            <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
+            <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                   <CalendarClock className="h-4 w-4 text-[#C59B42]" />
-                  {activeTour.nameZh} · {isKoreanTour ? '예정 대회 일정' : '即将开打赛程前瞻'}
+                  {activeTour.nameZh} · 即将开打赛程前瞻
                 </h3>
                 <span className="rounded-full bg-[#FAF2DC] px-2.5 py-0.5 text-[11px] font-bold text-[#7A5913]">
-                  {isKoreanTour
-                    ? `${activeTour.upcomingEvents.length}개 대회 예정`
-                    : `${activeTour.upcomingEvents.length} 场待开球`}
+                  {activeTour.upcomingEvents.length} 场待开球 · 点击查参赛选手
                 </span>
               </div>
 
               <div className="mt-4 space-y-3">
                 {activeTour.upcomingEvents.map((ev) => (
-                  <div
+                  <button
                     key={ev.id}
-                    className="rounded-xl border border-[#C59B42]/30 bg-[#FAF9F3] p-4"
+                    type="button"
+                    onClick={() => void handleOpenEventDetail(ev)}
+                    className="cursor-pointer group block w-full rounded-xl border border-[#C59B42]/30 bg-[#FAF9F3] p-4 text-left transition hover:border-[#C59B42] hover:bg-[#FAF5E4]/80 hover:shadow-xs"
                   >
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                      <div>
+                      <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="rounded bg-[#C59B42] px-2 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
-                            {isKoreanTour ? '개최 예정' : '即将开赛'}
+                            即将开赛
                           </span>
                           <h4 className="text-sm font-bold text-[#0E3B2B]">{ev.nameZh}</h4>
                           <span className="text-[11px] text-[#64786D]">{ev.nameEn}</span>
                         </div>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-[#5B6E64]">
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#5B6E64]">
                           <span className="font-mono-num font-bold text-[#0E3B2B]">{ev.dates}</span>
                           <span className="inline-flex items-center gap-1">
                             <MapPin className="h-3 w-3 text-[#14533C]" />
@@ -549,13 +620,18 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                         </div>
                       </div>
                       {ev.purse && (
-                        <span className="font-mono-num shrink-0 rounded-lg border border-[#14533C]/15 bg-white px-2.5 py-1 text-xs font-bold text-[#0E3B2B]">
+                        <span className="font-mono-num shrink-0 self-start rounded-lg border border-[#14533C]/15 bg-white px-2.5 py-1 text-xs font-bold text-[#0E3B2B]">
                           {ev.purse}
                         </span>
                       )}
                     </div>
                     <p className="mt-2 text-xs leading-relaxed text-[#354B40]">{ev.highlight}</p>
-                  </div>
+                    <div className="mt-2.5 flex items-center justify-end border-t border-[#C59B42]/20 pt-2 text-[11px] font-bold text-[#7A5913] group-hover:text-[#0E3B2B]">
+                      <Users className="mr-1 h-3.5 w-3.5" />
+                      <span>查看参赛选手名单</span>
+                      <ChevronRight className="ml-0.5 h-3.5 w-3.5" />
+                    </div>
+                  </button>
                 ))}
               </div>
             </div>
@@ -563,8 +639,8 @@ export function RankingsSection({ data }: RankingsSectionProps) {
         </div>
 
         {/* Right 4 cols: Active Tour Season Standings */}
-        <div className="lg:col-span-4">
-          <div className="sticky top-28 rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
+        <div className="min-w-0 lg:col-span-4">
+          <div className="sticky top-28 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
             <div className="flex items-center justify-between gap-2">
               <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                 <Award className="h-4 w-4 text-[#C59B42]" />
@@ -583,7 +659,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                       : 'border-[#14533C]/10 bg-[#FCFBF8]'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex min-w-0 items-center gap-2.5">
                     <span
                       className={`font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                         row.rank === 1
@@ -593,12 +669,12 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                     >
                       {row.rank}
                     </span>
-                    <div>
-                      <div className="text-xs font-bold text-[#14251D]">
+                    <div className="min-w-0">
+                      <div className="truncate text-xs font-bold text-[#14251D]">
                         {COUNTRY_FLAG[row.country] || '⛳'} {row.player}
                       </div>
                       {row.note && (
-                        <div className="mt-0.5 text-[10px] text-[#5B6E64]">{row.note}</div>
+                        <div className="mt-0.5 truncate text-[10px] text-[#5B6E64]">{row.note}</div>
                       )}
                     </div>
                   </div>
@@ -615,7 +691,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
       {/* World Rankings: Men (OWGR) + Women (Rolex) */}
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Men's OWGR Top 15 */}
-        <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
+        <div className="min-w-0 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#14533C]/10 pb-3">
             <div>
               <h3 className="flex items-center gap-2 text-lg font-bold text-[#0E3B2B]">
@@ -637,11 +713,11 @@ export function RankingsSection({ data }: RankingsSectionProps) {
               return (
                 <div
                   key={`men-${item.rank}`}
-                  className={`flex items-center justify-between px-2 py-2.5 text-xs ${
+                  className={`flex items-center justify-between gap-2 px-2 py-2.5 text-xs ${
                     item.rank === 1 ? 'rounded-xl bg-[#FAF7EE]' : ''
                   }`}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 items-center gap-2.5">
                     <span
                       className={`font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
                         item.rank === 1
@@ -653,16 +729,16 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                     >
                       {item.rank}
                     </span>
-                    <div>
+                    <div className="min-w-0 truncate">
                       <span className="font-bold text-[#14251D]">
                         {COUNTRY_FLAG[item.country] || '⛳'} {item.player}
                       </span>
                       {item.playerZh && (
-                        <span className="ml-2 text-[11px] text-[#5B6E64]">{item.playerZh}</span>
+                        <span className="ml-1.5 text-[11px] text-[#5B6E64]">{item.playerZh}</span>
                       )}
                     </div>
                   </div>
-                  <span className="font-mono-num rounded bg-[#F5F7F5] px-2 py-0.5 text-[11px] font-semibold text-[#475E52]">
+                  <span className="font-mono-num shrink-0 rounded bg-[#F5F7F5] px-2 py-0.5 text-[11px] font-semibold text-[#475E52]">
                     {item.country}
                   </span>
                 </div>
@@ -672,7 +748,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
         </div>
 
         {/* Women's Rolex World Rankings Top 15 */}
-        <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
+        <div className="min-w-0 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#14533C]/10 pb-3">
             <div>
               <h3 className="flex items-center gap-2 text-lg font-bold text-[#0E3B2B]">
@@ -695,7 +771,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
               return (
                 <div
                   key={`women-${item.rank}`}
-                  className={`flex items-center justify-between px-2 py-2.5 text-xs ${
+                  className={`flex items-center justify-between gap-2 px-2 py-2.5 text-xs ${
                     item.rank === 1
                       ? 'rounded-xl bg-[#FAF7EE]'
                       : isChina
@@ -703,7 +779,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                         : ''
                   }`}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 items-center gap-2.5">
                     <span
                       className={`font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
                         item.rank === 1
@@ -715,12 +791,12 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                     >
                       {item.rank}
                     </span>
-                    <div>
+                    <div className="min-w-0 truncate">
                       <span className="font-bold text-[#14251D]">
                         {COUNTRY_FLAG[item.country] || '⛳'} {item.player}
                       </span>
                       {item.playerZh && (
-                        <span className="ml-2 text-[11px] text-[#5B6E64]">{item.playerZh}</span>
+                        <span className="ml-1.5 text-[11px] text-[#5B6E64]">{item.playerZh}</span>
                       )}
                       {isChina && (
                         <span className="ml-1.5 rounded bg-rose-600 px-1.5 py-0.5 text-[9px] font-bold text-white">
@@ -729,7 +805,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                       )}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-1.5">
                     {item.points && (
                       <span className="font-mono-num text-[11px] font-bold text-[#0E3B2B]">
                         {item.points} 分
@@ -745,6 +821,238 @@ export function RankingsSection({ data }: RankingsSectionProps) {
           </div>
         </div>
       </div>
+
+      {/* Clickable Event Detail Modal: Full Final Standings (PAST) OR Confirmed Player Roster (UPCOMING) */}
+      {selectedEventModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+          onClick={() => setSelectedEventModal(null)}
+        >
+          <div
+            className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-[#C59B42]/50 bg-white shadow-2xl sm:rounded-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Top Dark-Green Header */}
+            <div className="bg-gradient-to-r from-[#0E3B2B] via-[#14533C] to-[#0B2D21] px-4 py-4 text-white sm:px-5">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-[#C59B42] px-2.5 py-0.5 text-[10px] font-extrabold text-[#0E3B2B]">
+                      {selectedEventModal.tourNameZh} ·{' '}
+                      {selectedEventModal.event.status === 'PAST' ? '完整完赛排名' : '参赛选手名单'}
+                    </span>
+                    {eventDetailResult?.board && (
+                      <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-[#FDE68A]">
+                        共 {eventDetailResult.board.totalPlayers} 位选手
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="mt-2 text-base font-extrabold text-white sm:text-lg">
+                    {selectedEventModal.event.nameZh}
+                  </h3>
+                  <div className="mt-0.5 text-xs text-[#CBE0D4]">
+                    {selectedEventModal.event.nameEn} · {selectedEventModal.event.dates}
+                  </div>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[#BFD8CA]">
+                    <span>📍 {selectedEventModal.event.venue}</span>
+                    {selectedEventModal.event.purse && (
+                      <span className="font-mono-num font-bold text-[#E5C16C]">
+                        💰 {selectedEventModal.event.purse}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedEventModal(null)}
+                  className="cursor-pointer shrink-0 rounded-lg bg-white/12 p-1.5 text-white transition hover:bg-white/25"
+                  aria-label="关闭窗口"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Search Filter Bar when data is loaded */}
+            {!eventDetailLoading && eventDetailResult?.board && eventDetailResult.board.leaders.length > 0 && (
+              <div className="border-b border-[#14533C]/10 bg-[#FAF8F2] px-4 py-2.5">
+                <div className="relative">
+                  <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#64786D]" />
+                  <input
+                    type="text"
+                    value={modalSearch}
+                    onChange={(e) => setModalSearch(e.target.value)}
+                    placeholder="搜索球员姓名或国家代码（如 Scheffler、CHN、KOR）..."
+                    className="w-full rounded-xl border border-[#14533C]/20 bg-white py-1.5 pr-3 pl-8 text-xs text-[#14251D] focus:border-[#C59B42] focus:outline-none"
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Modal Scrollable Body */}
+            <div className="flex-1 overflow-y-auto">
+              {eventDetailLoading ? (
+                <div className="flex flex-col items-center justify-center gap-2.5 py-14 text-xs text-[#5B6E64]">
+                  <Loader2 className="h-6 w-6 animate-spin text-[#14533C]" />
+                  <span>
+                    正在直连巡回赛官方接口拉取
+                    {selectedEventModal.event.status === 'PAST' ? '完整排名...' : '参赛选手名单...'}
+                  </span>
+                </div>
+              ) : eventDetailResult?.board && eventDetailResult.board.leaders.length > 0 ? (
+                selectedEventModal.event.status === 'UPCOMING' &&
+                eventDetailResult.board.state === 'UPCOMING' ? (
+                  /* Upcoming Tournament Confirmed Player Roster Grid */
+                  <div className="p-4">
+                    <div className="mb-3 flex items-center justify-between text-[11px] text-[#5B6E64]">
+                      <span>
+                        官方已确认参赛阵容（共 {filteredModalLeaders.length} 位选手）
+                      </span>
+                      <span className="font-semibold text-[#14533C]">
+                        {eventDetailResult.board.statusLabel}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {filteredModalLeaders.map((row, idx) => (
+                        <div
+                          key={`field-${row.player}-${idx}`}
+                          className="flex items-center justify-between gap-2 rounded-xl border border-[#14533C]/12 bg-[#FCFBF8] px-3 py-2 text-xs"
+                        >
+                          <div className="flex min-w-0 items-center gap-2">
+                            <span className="font-mono-num w-6 shrink-0 text-[10px] font-bold text-[#7A5913]">
+                              #{idx + 1}
+                            </span>
+                            <span className="shrink-0 text-base leading-none">
+                              {COUNTRY_FLAG[row.country] || '⛳'}
+                            </span>
+                            <span className="truncate font-bold text-[#14251D]">{row.player}</span>
+                          </div>
+                          {row.country && (
+                            <span className="font-mono-num shrink-0 rounded bg-[#F3F1E8] px-1.5 py-0.5 text-[10px] font-semibold text-[#5B6E64]">
+                              {row.country}
+                            </span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  /* Completed / Active Tournament Full Mobile-Fit Leaderboard Table */
+                  <table className="w-full table-fixed border-collapse text-left text-xs sm:table-auto">
+                    <thead className="sticky top-0 z-10">
+                      <tr className="border-b border-[#14533C]/15 bg-[#FAF8F2] text-[10.5px] font-bold text-[#4A5E53]">
+                        <th className="w-10 px-2 py-2.5 sm:w-14 sm:px-4">Pos</th>
+                        <th className="px-1.5 py-2.5 sm:px-3">Player</th>
+                        <th className="hidden px-2 py-2.5 text-center sm:table-cell">R1</th>
+                        <th className="hidden px-2 py-2.5 text-center sm:table-cell">R2</th>
+                        {eventDetailResult.board.activeRound >= 3 && (
+                          <th className="hidden px-2 py-2.5 text-center sm:table-cell">R3</th>
+                        )}
+                        {eventDetailResult.board.activeRound >= 4 && (
+                          <th className="hidden px-2 py-2.5 text-center sm:table-cell">R4</th>
+                        )}
+                        <th className="w-10 px-1 py-2.5 text-center sm:w-auto sm:px-3">
+                          {eventDetailResult.board.roundColLabel}
+                        </th>
+                        <th className="w-10 px-1 py-2.5 text-center sm:w-auto sm:px-3">Thru</th>
+                        <th className="w-12 px-2 py-2.5 text-right sm:w-auto sm:px-4">Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredModalLeaders.map((row, idx) => (
+                        <tr
+                          key={`modal-${row.player}-${idx}`}
+                          className={`border-b border-[#14533C]/8 ${
+                            idx === 0 ? 'bg-[#FAF7EE]/80' : 'hover:bg-[#FAF7EE]/40'
+                          }`}
+                        >
+                          <td className="font-mono-num px-2 py-2 text-[11px] font-extrabold text-[#0E3B2B] sm:px-4 sm:text-xs">
+                            {row.pos}
+                          </td>
+                          <td className="min-w-0 px-1.5 py-2 sm:px-3">
+                            <div className="flex min-w-0 items-center gap-1.5">
+                              <span className="shrink-0 text-sm leading-none sm:text-base">
+                                {COUNTRY_FLAG[row.country] || '⛳'}
+                              </span>
+                              <span className="truncate font-bold text-[#14251D] sm:hidden">
+                                {row.shortName}
+                              </span>
+                              <span className="hidden truncate font-bold text-[#14251D] sm:inline">
+                                {row.player}
+                              </span>
+                            </div>
+                          </td>
+                          <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] sm:table-cell">
+                            {row.rounds[0] ?? '-'}
+                          </td>
+                          <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] sm:table-cell">
+                            {row.rounds[1] ?? '-'}
+                          </td>
+                          {(eventDetailResult?.board?.activeRound ?? 0) >= 3 && (
+                            <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] sm:table-cell">
+                              {row.rounds[2] ?? '-'}
+                            </td>
+                          )}
+                          {(eventDetailResult?.board?.activeRound ?? 0) >= 4 && (
+                            <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] sm:table-cell">
+                              {row.rounds[3] ?? '-'}
+                            </td>
+                          )}
+                          <td
+                            className={`font-mono-num px-1 py-2 text-center text-[11px] sm:px-3 sm:text-xs ${scoreColorClass(
+                              row.roundScore,
+                            )}`}
+                          >
+                            {row.roundScore}
+                          </td>
+                          <td className="font-mono-num px-1 py-2 text-center text-[11px] font-semibold text-[#4A5E53] sm:px-3 sm:text-xs">
+                            {row.thru}
+                          </td>
+                          <td
+                            className={`font-mono-num px-2 py-2 text-right text-xs sm:px-4 sm:text-sm ${scoreColorClass(
+                              row.total,
+                            )}`}
+                          >
+                            {row.total}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )
+              ) : (
+                <div className="p-6 text-center">
+                  <div className="mx-auto max-w-md rounded-xl border border-[#C59B42]/35 bg-[#FAF8F2] p-5">
+                    <div className="text-sm font-bold text-[#0E3B2B]">
+                      {selectedEventModal.event.status === 'UPCOMING'
+                        ? '📋 参赛名单待官方正式公布'
+                        : '📊 暂未匹配到完整榜单'}
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-[#54685D]">
+                      {eventDetailResult?.message || '请稍后再试。'}
+                    </p>
+                    <p className="mt-3 rounded-lg bg-white p-3 text-left text-xs leading-relaxed text-[#354B40]">
+                      {selectedEventModal.event.highlight}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Modal Footer */}
+            <div className="flex items-center justify-between border-t border-[#14533C]/12 bg-[#FCFBF8] px-4 py-2.5 text-[11px] text-[#64786D]">
+              <span>数据来源：ESPN 巡回赛官方实时接口</span>
+              <button
+                type="button"
+                onClick={() => setSelectedEventModal(null)}
+                className="cursor-pointer rounded-lg bg-[#0E3B2B] px-3.5 py-1.5 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C]"
+              >
+                关闭
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

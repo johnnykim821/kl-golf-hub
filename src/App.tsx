@@ -7,6 +7,7 @@ import {
   Compass,
   Gamepad2,
   Globe,
+  MonitorPlay,
   LogIn,
   LogOut,
   UserCheck,
@@ -34,6 +35,7 @@ import { BukitJalilSection } from './components/BukitJalilSection';
 import { SquadSection } from './components/SquadSection';
 import { GolfGameSection } from './components/GolfGameSection';
 import { RankingsSection } from './components/RankingsSection';
+import { GTourSection } from './components/GTourSection';
 import { AdminUsersSection } from './components/AdminUsersSection';
 import { AuthModal } from './components/AuthModal';
 import {
@@ -43,11 +45,37 @@ import {
   restoreSession,
 } from './services/golfBackend';
 
-type TabId = 'news' | 'rankings' | 'courses' | 'bukit-jalil' | 'squad' | 'game' | 'admin-users';
+type TabId =
+  | 'news'
+  | 'rankings'
+  | 'gtour'
+  | 'courses'
+  | 'bukit-jalil'
+  | 'squad'
+  | 'game'
+  | 'admin-users';
+
+const VALID_TABS: readonly TabId[] = [
+  'news',
+  'rankings',
+  'gtour',
+  'courses',
+  'bukit-jalil',
+  'squad',
+  'game',
+  'admin-users',
+];
+
+function getInitialTabFromHash(): TabId {
+  if (typeof window === 'undefined') return 'news';
+  const raw = window.location.hash.replace(/^#/, '').trim() as TabId;
+  return VALID_TABS.includes(raw) ? raw : 'news';
+}
 
 const BASE_NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeof Newspaper }[] = [
   { id: 'news', label: '每日高球速报', shortLabel: '每日速报', icon: Newspaper },
   { id: 'rankings', label: '赛事与世界排名', shortLabel: '赛事排名', icon: Globe },
+  { id: 'gtour', label: '韩国 GTOUR', shortLabel: 'GTOUR', icon: MonitorPlay },
   { id: 'courses', label: '吉隆坡球场地图', shortLabel: 'KL球场', icon: Map },
   { id: 'bukit-jalil', label: 'Bukit Jalil 主场', shortLabel: '主场18洞', icon: Flag },
   { id: 'squad', label: '周六球友 & 破90', shortLabel: '球友战绩', icon: Trophy },
@@ -61,11 +89,29 @@ const EMPTY_SYNC_STATE: ClubSyncState = {
 };
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TabId>('courses');
+  const [activeTab, setActiveTabState] = useState<TabId>(getInitialTabFromHash);
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [syncState, setSyncState] = useState<ClubSyncState>(EMPTY_SYNC_STATE);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
+
+  const setActiveTab = useCallback((nextTab: TabId) => {
+    setActiveTabState(nextTab);
+    if (typeof window !== 'undefined') {
+      const targetHash = `#${nextTab}`;
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, '', targetHash);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setActiveTabState(getInitialTabFromHash());
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   const newsData = newsJson as NewsData;
   const rankingsData = rankingsJson as RankingsData;
@@ -104,7 +150,7 @@ export default function App() {
     await logoutUser();
     setCurrentUser(null);
     if (activeTab === 'admin-users') {
-      setActiveTab('courses');
+      setActiveTab('news');
     }
   };
 
@@ -117,7 +163,7 @@ export default function App() {
     : BASE_NAV_TABS;
 
   return (
-    <div className="min-h-screen bg-[#F6F4EC] text-[#18241E]">
+    <div className="min-h-screen overflow-x-clip bg-[#F6F4EC] text-[#18241E]">
       {/* Top Augusta Green Header */}
       <header className="sticky top-0 z-30 border-b border-[#C59B42]/30 bg-[#0E3B2B] text-[#F6F4EC] shadow-md">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -221,6 +267,7 @@ export default function App() {
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         {activeTab === 'news' && <NewsSection data={newsData} />}
         {activeTab === 'rankings' && <RankingsSection data={rankingsData} />}
+        {activeTab === 'gtour' && <GTourSection data={rankingsData} />}
         {activeTab === 'courses' && (
           <CoursesSection
             data={coursesData}

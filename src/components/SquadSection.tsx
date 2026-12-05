@@ -457,7 +457,7 @@ export function SquadSection({
       )}
 
       {/* Header Summary + Auth Status Banner */}
-      <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -884,9 +884,9 @@ export function SquadSection({
       {/* Main Analytics + Leaderboard */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: One-Tap 7-Member Switcher + All-Squad Feed / Individual Trend Chart */}
-        <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm lg:col-span-7">
+        <div className="min-w-0 overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5 lg:col-span-7">
           {/* One-Tap Quick Switcher Bar */}
-          <div className="mb-4 flex gap-1.5 overflow-x-auto pb-1">
+          <div className="mb-4 flex max-w-full gap-1.5 overflow-x-auto pb-1">
             <button
               type="button"
               onClick={() => setSelectedMemberId('ALL')}
@@ -1068,7 +1068,7 @@ export function SquadSection({
                             </div>
                             <p className="mt-0.5 text-[11px] text-[#5B6E64]">{r.note}</p>
                           </div>
-                          <div className="flex items-center gap-2 sm:text-right">
+                          <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
                             <span className="font-mono-num text-[11px] text-[#5C7065]">
                               {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟 · {r.putts}推
                             </span>
@@ -1143,8 +1143,8 @@ export function SquadSection({
               </div>
 
               {selectedRounds.length > 0 ? (
-                <div className="mt-4 overflow-x-auto">
-                  <svg viewBox={`0 0 ${chartW} ${chartH}`} className="w-full min-w-[420px]">
+                <div className="mt-4 w-full overflow-hidden">
+                  <svg viewBox={`0 0 ${chartW} ${chartH}`} className="h-auto w-full">
                     {gridTicks.map((val) => {
                       const y = yPos(val);
                       const isTarget = val === selectedMember.target;
@@ -1296,7 +1296,7 @@ export function SquadSection({
                             </div>
                             <p className="mt-0.5 text-[11px] text-[#5B6E64]">{r.note}</p>
                           </div>
-                          <div className="flex items-center gap-2 sm:text-right">
+                          <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
                             <span className="font-mono-num text-[11px] text-[#5C7065]">
                               {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟 · {r.putts}推
                             </span>
@@ -1341,9 +1341,9 @@ export function SquadSection({
         </div>
 
         {/* Right: Squad Leaderboard (Clickable!) + 150-Ball Driving Range Log */}
-        <div className="space-y-6 lg:col-span-5">
+        <div className="min-w-0 space-y-6 lg:col-span-5">
           {/* Squad Members */}
-          <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
+          <div className="overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
             <div className="flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                 <Trophy className="h-4 w-4 text-[#C59B42]" />
@@ -1368,12 +1368,12 @@ export function SquadSection({
                           : 'border-[#14533C]/12 bg-[#FCFBF8] hover:border-[#14533C]/35'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2.5">
-                          <span className="font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0E3B2B] text-xs font-bold text-[#E5C16C]">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex min-w-0 items-start gap-2.5">
+                          <span className="font-mono-num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0E3B2B] text-xs font-bold text-[#E5C16C]">
                             {i + 1}
                           </span>
-                          <div>
+                          <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-1.5 text-sm font-bold text-[#14251D]">
                               <span>{m.name}</span>
                               {isLoggedMe && (
@@ -1445,7 +1445,7 @@ export function SquadSection({
           </div>
 
           {/* 150-Ball Driving Range Log */}
-          <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
+          <div className="overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
             <div className="flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                 <Calendar className="h-4 w-4 text-[#14533C]" />
