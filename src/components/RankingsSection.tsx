@@ -79,6 +79,21 @@ function scoreColorClass(score: string): string {
   return 'text-[#5B6E64]';
 }
 
+function normalizeEventKey(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/^the\s+/, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function eventNamesOverlap(a: string, b: string): boolean {
+  const na = normalizeEventKey(a);
+  const nb = normalizeEventKey(b);
+  if (!na || !nb) return false;
+  return na === nb || na.includes(nb) || nb.includes(na);
+}
+
 export function RankingsSection({ data }: RankingsSectionProps) {
   // Only global tours (PGA / DP World Tour / LPGA); GTOUR & WGTOUR live in their own dedicated tab!
   const globalTours = useMemo(
@@ -146,6 +161,35 @@ export function RankingsSection({ data }: RankingsSectionProps) {
 
   const activeBoards = liveBoardsByTour[activeTour.id] ?? activeTour.liveTournaments ?? [];
   const activeBoard = activeBoards[selectedBoardIdx] ?? activeBoards[0] ?? null;
+
+  // Exclude tournaments that are currently underway (LIVE / BREAK) or already finished (FINAL / pastEvents)
+  const filteredUpcomingEvents = useMemo(() => {
+    const todayIso = new Date().toISOString().slice(0, 10);
+    return activeTour.upcomingEvents.filter((ev) => {
+      const isLiveOrDoneInBoard = activeBoards.some(
+        (b) =>
+          (b.state === 'LIVE' || b.state === 'BREAK' || b.state === 'FINAL') &&
+          eventNamesOverlap(b.nameEn, ev.nameEn),
+      );
+      if (isLiveOrDoneInBoard) return false;
+
+      const isAlreadyPast = activeTour.pastEvents.some((p) => eventNamesOverlap(p.nameEn, ev.nameEn));
+      if (isAlreadyPast) return false;
+
+      // Also drop events whose end date already passed
+      const datesMatch = ev.dates.match(/(\d{4})-(\d{2})-(\d{2})(?:\s*~\s*(?:(\d{4})-)?(\d{2})-(\d{2}))?/);
+      if (datesMatch) {
+        const endYear = datesMatch[4] || datesMatch[1];
+        const endDateIso = datesMatch[5]
+          ? `${endYear}-${datesMatch[5]}-${datesMatch[6]}`
+          : `${datesMatch[1]}-${datesMatch[2]}-${datesMatch[3]}`;
+        if (endDateIso < todayIso) return false;
+      }
+
+      return true;
+    });
+  }, [activeTour.upcomingEvents, activeTour.pastEvents, activeBoards]);
+
   const visibleLeaders = activeBoard
     ? showAllLeaders
       ? activeBoard.leaders
@@ -595,12 +639,17 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                   {activeTour.nameZh} · 即将开打赛程前瞻
                 </h3>
                 <span className="rounded-full bg-[#FAF2DC] px-2.5 py-0.5 text-[11px] font-bold text-[#7A5913]">
-                  {activeTour.upcomingEvents.length} 场待开球 · 点击查参赛选手
+                  {filteredUpcomingEvents.length} 场待开球 · 点击查参赛选手
                 </span>
               </div>
 
               <div className="mt-4 space-y-3">
-                {activeTour.upcomingEvents.map((ev) => (
+                {filteredUpcomingEvents.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-[#C59B42]/35 bg-[#FAF9F3] p-5 text-center text-xs text-[#64786D]">
+                    当前赛程均为进行中赛事（见上方实时榜单），新一轮待开球赛程将于巡回赛公布后自动同步。
+                  </div>
+                ) : (
+                  filteredUpcomingEvents.map((ev) => (
                   <button
                     key={ev.id}
                     type="button"
@@ -637,7 +686,8 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                       <ChevronRight className="ml-0.5 h-3.5 w-3.5" />
                     </div>
                   </button>
-                ))}
+                  ))
+                )}
               </div>
             </div>
           )}

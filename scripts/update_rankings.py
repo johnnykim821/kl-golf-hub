@@ -324,7 +324,17 @@ def sync_tour_events(tour_obj: dict, espn_data: dict) -> bool:
             ]
             changed = True
 
-        elif state in ("pre", "in") and name.lower() not in existing_upcoming_names:
+        elif state == "in":
+            # Currently live/in-progress tournaments belong in liveTournaments, not upcomingEvents
+            before_len = len(tour_obj.get("upcomingEvents", []))
+            tour_obj["upcomingEvents"] = [
+                u for u in tour_obj.get("upcomingEvents", []) if u["nameEn"].lower() != name.lower()
+            ]
+            if len(tour_obj["upcomingEvents"]) != before_len:
+                existing_upcoming_names.discard(name.lower())
+                changed = True
+
+        elif state == "pre" and name.lower() not in existing_upcoming_names:
             entry = {
                 "id": f"espn-{ev.get('id', name[:12])}",
                 "nameZh": name,
@@ -332,7 +342,7 @@ def sync_tour_events(tour_obj: dict, espn_data: dict) -> bool:
                 "dates": date_str,
                 "venue": venue,
                 "status": "UPCOMING",
-                "highlight": f"{tour_obj['nameZh']} {'正在激战中' if state == 'in' else '近期即将开杆'}，可在上方实时领先榜追踪最新战况。",
+                "highlight": f"{tour_obj['nameZh']} 近期即将开杆，点击卡片可查看官方参赛选手名单。",
             }
             tour_obj["upcomingEvents"].insert(0, entry)
             tour_obj["upcomingEvents"] = tour_obj["upcomingEvents"][:6]
