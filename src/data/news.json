@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-05 07:31 MYT",
-  "updatedBy": "本地 Ollama (qwen3.5:9b)",
+  "updatedAt": "2026-12-05 11:50 MYT",
+  "updatedBy": "GitHub Actions RSS 自动同步",
   "items": [
     {
       "id": "rss-798a07fb97b5",
@@ -32,54 +32,6 @@
         "球员锦标赛",
         "赛事回顾",
         "麦克罗伊"
-      ]
-    },
-    {
-      "id": "rss-a48c35cc4884",
-      "category": "PLAYERS",
-      "titleZh": "伍兹回归巴哈马：2026 英雄世界挑战赛首轮表现回顾",
-      "titleEn": "Highlights from Tiger Wood's first-round struggles at the Hero World Challenge",
-      "summaryZh": "老虎·伍兹重返巴哈马参加 2026 年英雄世界挑战赛，媒体对其首轮比赛的表现进行了详细复盘。尽管面临挑战，这位传奇球手在赛事首日的挥杆与策略选择均成为焦点。",
-      "keyTakeaway": "球友启示：无论职业还是业余，面对逆境时保持专注当下的一洞比纠结过往失误更能稳定心态。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-04",
-      "url": "https://www.espn.com/golf/story/_/id/50664053/tiger-woods-tracker-2026-hero-world-challenge",
-      "tags": [
-        "伍兹",
-        "英雄世界挑战赛",
-        "赛事回顾"
-      ]
-    },
-    {
-      "id": "rss-aee1e6f33cee",
-      "category": "PLAYERS",
-      "titleZh": "伍兹周五在巴哈马逐洞赛仅小幅度回升仍垫底",
-      "titleEn": "Tiger improves slightly but still in last place in the Bahamas",
-      "summaryZh": "老虎伍兹周五在英雄世界挑战赛交出一杆标准杆数超三杆的 75 杆成绩，较周四表现略有提升。尽管状态有所回暖，他目前仍在巴哈马赛事积分榜上排名最后。",
-      "keyTakeaway": "球友启示：哪怕只是比昨天少丢两杆也是进步，业余打球时别总盯着落后名次，关注自己每杆的稳定性才是关键。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-04",
-      "url": "https://www.espn.com/golf/story/_/id/50687277/tiger-improves-slightly-last-place-bahamas",
-      "tags": [
-        "伍兹",
-        "英雄世界挑战赛",
-        "逐洞赛"
-      ]
-    },
-    {
-      "id": "rss-03dae0f13215",
-      "category": "GEAR",
-      "titleZh": "德尚博南非首秀再交72杆，YouTube 训练能否助其缩小差距",
-      "titleEn": "DeChambeau cards another 72, sits 8 shots back in first post-LIV tourney",
-      "summaryZh": "在南非举行的 LIV 巡回赛首轮比赛中，布莱森·德尚博再次交出 72 杆的成绩，目前落后领先集团 8 个标准杆。德尚博表示，他在 YouTube 上的高尔夫内容创作帮助他保持了手感，但正式比赛的表现仍面临挑战。",
-      "keyTakeaway": "球友启示：业余球手在练习场或视频教学下状态良好时，切勿忽视下场实战中压力对挥杆节奏的潜在影响。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-04",
-      "url": "https://www.espn.com/golf/story/_/id/50684964/bryson-dechambeau-8-shots-lead-second-straight-72",
-      "tags": [
-        "LIV 巡赛",
-        "德尚博",
-        "球具评测"
       ]
     },
     {
@@ -131,6 +83,21 @@
       ]
     },
     {
+      "id": "rss-0baab68a8734",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] Tiger Woods is in last place. His reaction tells the real story",
+      "titleEn": "Tiger Woods is in last place. His reaction tells the real story",
+      "summaryZh": "Tiger Woods delivered one five-word sentence that summed up his last-place position at the Hero World Challenge. The post Tiger Woods is in last place. His reaction tells the real story appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-04",
+      "url": "https://golf.com/news/tiger-woods-last-place-hero-real-story/",
+      "tags": [
+        "球星动态",
+        "Golf.com"
+      ]
+    },
+    {
       "id": "rss-b11e98617fea",
       "category": "PGA",
       "titleZh": "斯科特·谢费尔冲击巴哈马第三冠：2026 英雄世界挑战赛周六第三轮开球时间出炉",
@@ -179,6 +146,21 @@
       ]
     },
     {
+      "id": "rss-89c29522e125",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] Scottish Golf Club Hopeful Of Reopening After Being Forced To Close In Its Centenary Year",
+      "titleEn": "Scottish Golf Club Hopeful Of Reopening After Being Forced To Close In Its Centenary Year",
+      "summaryZh": "Lybster Golf Club in Scotland closed in late November, but there is still hope that it could reopen",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-04",
+      "url": "https://www.golfmonthly.com/news/scottish-golf-club-hopeful-of-reopening-after-being-forced-to-close-in-its-centenary-year",
+      "tags": [
+        "球星动态",
+        "Golf Monthly"
+      ]
+    },
+    {
       "id": "rss-97592b7b28ae",
       "category": "GEAR",
       "titleZh": "告别中距离推杆瓶颈：顶级教练保罗·福斯顿传授五招，助你化身果岭杀手",
@@ -192,6 +174,21 @@
         "推杆技术",
         "Golf Monthly",
         "保罗·福斯顿"
+      ]
+    },
+    {
+      "id": "rss-0c723f28d60e",
+      "category": "GEAR",
+      "titleZh": "[球具新品与评测] Best deep-faced driver of 2026? — GolfWRXers discuss",
+      "titleEn": "Best deep-faced driver of 2026? — GolfWRXers discuss",
+      "summaryZh": "In our forums, one user is looking into deep-faced drivers, hoping to find any standouts that will suit what they’re looking for. @cyr67 began: “Which drivers have the deepest (tallest) faces for 2026? I assume this will probably be the LS models from each manufacturer, but which heads stand out in the height department? I’m […]",
+      "keyTakeaway": "速报提示：来自 GolfWRX 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-04",
+      "url": "https://golfwrx.com/790408/best-deep-faced-driver-of-2026-golfwrxers-discuss/",
+      "tags": [
+        "球具新品与评测",
+        "GolfWRX"
       ]
     }
   ]
