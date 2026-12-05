@@ -204,6 +204,33 @@ export interface TourStandingEntry {
   note?: string;
 }
 
+export interface LiveTournamentLeader {
+  pos: string;
+  player: string;
+  shortName: string;
+  country: string;
+  roundScore: string;
+  thru: string;
+  total: string;
+  rounds: (number | null)[];
+}
+
+export interface LiveTournamentBoard {
+  id: string;
+  tourId: TourId;
+  nameEn: string;
+  nameZh: string;
+  dates: string;
+  venue: string;
+  purse?: string;
+  state: 'LIVE' | 'BREAK' | 'FINAL' | 'UPCOMING';
+  statusLabel: string;
+  activeRound: number;
+  roundColLabel: string;
+  totalPlayers: number;
+  leaders: LiveTournamentLeader[];
+}
+
 export interface TourData {
   id: TourId;
   nameZh: string;
@@ -213,6 +240,7 @@ export interface TourData {
   pastEvents: TourEvent[];
   upcomingEvents: TourEvent[];
   standings: TourStandingEntry[];
+  liveTournaments?: LiveTournamentBoard[];
 }
 
 export interface WorldRankingEntry {
