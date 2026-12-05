@@ -166,8 +166,8 @@ export function GolfClashShotPad({
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      // Pro Golf Clash speed: fast base (174/s), blazing on Overpower (265/s) & multiplied by rough/bunker/long club!
-      const baseSpeed = pullRef.current > 102 ? 265 : 174;
+      // Balanced Golf Clash speed: smooth & readable base (128/s), brisk on Overpower (182/s)
+      const baseSpeed = pullRef.current > 102 ? 182 : 128;
       const speed = baseSpeed * speedMultRef.current;
       let next = needleRef.current + dirRef.current * speed * dt;
       if (next >= 96) {

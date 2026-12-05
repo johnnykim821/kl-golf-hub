@@ -20,6 +20,7 @@ import {
   Crosshair,
   Eye,
   Briefcase,
+  Square,
 } from 'lucide-react';
 import type { AuthUser, CoreMemberId, GamePbEntry, MemberStatOverride } from '../types';
 import { GAME_PLAYERS, type GamePlayer } from '../data/players';
@@ -112,8 +113,8 @@ function drawRandomFlight(humanId: string): GamePlayer[] {
 }
 
 function createHoleWind(course: GameCourse): HoleWind {
-  const minWind = course.id === 'bukit-jalil' ? 4 : 6;
-  const maxWind = course.id === 'the-mines' ? 16 : course.id === 'klgcc' ? 15 : 12;
+  const minWind = course.id === 'bukit-jalil' ? 3 : 5;
+  const maxWind = course.id === 'the-mines' ? 13 : course.id === 'klgcc' ? 12 : 10;
   const speed = Math.floor(Math.random() * (maxWind - minWind + 1)) + minWind;
   const dirs: { dirX: number; dirY: number; label: string }[] = [
     { dirX: 0, dirY: 1, label: '顺风 ↑' },
@@ -130,8 +131,8 @@ function createHoleWind(course: GameCourse): HoleWind {
 }
 
 function createGreenBreak(course: GameCourse): number {
-  const maxBreak = course.id === 'klgcc' ? 0.16 : course.id === 'the-mines' ? 0.14 : 0.12;
-  const steps = [-1, -0.75, -0.5, 0, 0.5, 0.75, 1];
+  const maxBreak = course.id === 'klgcc' ? 0.12 : course.id === 'the-mines' ? 0.11 : 0.09;
+  const steps = [-1, -0.7, -0.4, 0, 0.4, 0.7, 1];
   const pick = steps[Math.floor(Math.random() * steps.length)];
   return Math.round(pick * maxBreak * 100) / 100;
 }
@@ -149,7 +150,7 @@ function distanceToPinYards(pos: BallPos, hole: GameHole): number {
 function recommendClub(distYards: number, lie: BallLie, player: GamePlayer): Club {
   if (lie === 'GREEN') return PUTTER;
   if (lie === 'BUNKER' && distYards < 78) return CLUBS[CLUBS.length - 1];
-  const lieFactor = lie === 'ROUGH' ? 0.85 : lie === 'BUNKER' ? 0.68 : 1.0;
+  const lieFactor = lie === 'ROUGH' ? 0.8 : lie === 'BUNKER' ? 0.64 : 1.0;
   for (let i = CLUBS.length - 1; i >= 0; i--) {
     const eff = CLUBS[i].baseYards * player.power * lieFactor;
     if (eff >= distYards * 0.94) return CLUBS[i];
@@ -312,6 +313,7 @@ export function GolfGameSection({
   const [holeIndex, setHoleIndex] = useState(0);
   const [scores, setScores] = useState<Record<string, number[]>>({});
   const [showScorecardModal, setShowScorecardModal] = useState(false);
+  const [confirmStopRound, setConfirmStopRound] = useState(false);
 
   // Current hole live play state
   const [ball, setBall] = useState<BallPos>({ y: 0, x: 0 });
@@ -417,46 +419,60 @@ export function GolfGameSection({
     setPbSubmitBanner(null);
     setScores(initScores);
     setShowScorecardModal(false);
+    setConfirmStopRound(false);
     setPhase('PLAYING');
     setupHole(0, course, humanPlayer);
   };
 
-  // Pro-challenge sweet spot width in accuracy meter (0..100 scale, centered at 50)
-  // Much tighter & truer to Golf Clash: ~4.0..7.8 (narrower in rough/bunker & on fast greens!)
+  const stopRoundToLobby = () => {
+    clearFlightTimers();
+    setFlightAnim(null);
+    setSwingStage('IDLE');
+    setPowerMeter(0);
+    setLockedPower(0);
+    setShowScorecardModal(false);
+    setConfirmStopRound(false);
+    setScores({});
+    setHoleIndex(0);
+    setPhase('LOBBY');
+  };
+
+  // Balanced sweet spot width in accuracy meter (0..100 scale, centered at 50): ~5.4..10.2
   const sweetHalfWidth = useMemo(() => {
     const skill = lie === 'GREEN' ? humanPlayer.putting : humanPlayer.accuracy;
-    const greenPenalty = lie === 'GREEN' ? 1 / course.greenSpeed : 1;
-    const liePenalty = lie === 'BUNKER' ? 0.72 : lie === 'ROUGH' ? 0.84 : 1.0;
+    const greenPenalty = lie === 'GREEN' ? Math.max(0.86, 1 / course.greenSpeed) : 1;
+    const liePenalty = lie === 'BUNKER' ? 0.8 : lie === 'ROUGH' ? 0.88 : 1.0;
     const gearForgive = 1 + (equippedClub.item.forgivenessMod ?? 0) * 2.0;
-    const base = lie === 'GREEN' ? 6.2 : 6.0;
+    const base = lie === 'GREEN' ? 8.2 : 7.8;
     return Math.max(
-      3.8,
-      Math.min(8.0, base * skill * selectedClub.forgiveness * gearForgive * greenPenalty * liePenalty),
+      5.4,
+      Math.min(10.2, base * skill * selectedClub.forgiveness * gearForgive * greenPenalty * liePenalty),
     );
   }, [humanPlayer, lie, selectedClub, equippedClub, course.greenSpeed]);
 
-  // Dynamic pendulum needle speed multiplier: faster on Driver/3W, Rough, Bunker & Championship courses!
+  // Balanced pendulum needle speed multiplier: calm on green, moderately brisk in bunker/rough/1W
   const needleSpeedMultiplier = useMemo(() => {
-    let mult = course.id === 'klgcc' ? 1.08 : course.id === 'the-mines' ? 1.04 : 1.0;
-    if (lie === 'BUNKER') mult *= 1.35;
-    else if (lie === 'ROUGH') mult *= 1.22;
-    else if (lie === 'GREEN') mult *= 0.96;
-    else if (selectedClub.id === '1W') mult *= 1.15;
-    else if (selectedClub.id === '3W') mult *= 1.08;
+    let mult = course.id === 'klgcc' ? 1.04 : course.id === 'the-mines' ? 1.02 : 1.0;
+    if (lie === 'BUNKER') mult *= 1.18;
+    else if (lie === 'ROUGH') mult *= 1.1;
+    else if (lie === 'GREEN') mult *= 0.9;
+    else if (selectedClub.id === '1W') mult *= 1.06;
+    else if (selectedClub.id === '3W') mult *= 1.03;
     return Math.round(mult * 100) / 100;
   }, [course.id, lie, selectedClub.id]);
 
   const lieHazardHint = useMemo(() => {
-    if (lie === 'BUNKER') return `🏖️ 沙坑 58% · 摆针 ${needleSpeedMultiplier}x`;
-    if (lie === 'ROUGH') return `🌿 长草 76% · 摆针 ${needleSpeedMultiplier}x`;
+    if (lie === 'BUNKER') return `🏖️ 沙坑 64% · 摆针 ${needleSpeedMultiplier}x`;
+    if (lie === 'ROUGH') return `🌿 长草 80% · 摆针 ${needleSpeedMultiplier}x`;
     if (lie === 'GREEN') {
-      if (Math.abs(greenBreak) < 0.02) return '⛳ 平直果岭';
-      const dir = greenBreak > 0 ? `右偏坡 ↗（左瞄 ${Math.round(greenBreak * 100)}）` : `左偏坡 ↙（右瞄 ${Math.round(Math.abs(greenBreak) * 100)}）`;
+      const effBreak = Math.round(greenBreak * Math.min(1, distRemaining / 10) * 100);
+      if (Math.abs(effBreak) < 2) return '⛳ 平直果岭';
+      const dir = effBreak > 0 ? `右偏坡 ↗（左瞄 ${effBreak}）` : `左偏坡 ↙（右瞄 ${Math.abs(effBreak)}）`;
       return `⛳ 暗线：${dir}`;
     }
-    if (selectedClub.id === '1W') return `🪵 一号木高难度 · 摆针 ${needleSpeedMultiplier}x`;
+    if (selectedClub.id === '1W') return `🪵 一号木 · 摆针 ${needleSpeedMultiplier}x`;
     return null;
-  }, [lie, needleSpeedMultiplier, greenBreak, selectedClub.id]);
+  }, [lie, needleSpeedMultiplier, greenBreak, distRemaining, selectedClub.id]);
 
   // Target ideal power % shown as gold marker on the power gauge
   const idealPowerPct = useMemo(() => {
@@ -465,10 +481,10 @@ export function GolfGameSection({
       const adjusted = distRemaining / course.greenSpeed;
       return Math.min(95, Math.max(15, Math.round((adjusted / maxPutYards) * 100)));
     }
-    const lieFactor = lie === 'ROUGH' ? 0.76 : lie === 'BUNKER' ? 0.58 : 1.0;
+    const lieFactor = lie === 'ROUGH' ? 0.8 : lie === 'BUNKER' ? 0.64 : 1.0;
     const gearDist = 1 + (equippedClub.item.distanceMod ?? 0);
     const maxYards = selectedClub.baseYards * humanPlayer.power * gearDist * lieFactor;
-    const windHelp = wind.dirY * wind.speed * (selectedClub.baseYards / 155) * 1.35;
+    const windHelp = wind.dirY * wind.speed * (selectedClub.baseYards / 155) * 1.15;
     const needed = Math.max(10, distRemaining - windHelp);
     return Math.min(100, Math.max(20, Math.round((needed / maxYards) * 100)));
   }, [lie, distRemaining, selectedClub, equippedClub, humanPlayer.power, wind, course.greenSpeed]);
@@ -579,19 +595,21 @@ export function GolfGameSection({
       const accuracyRatio = errFromCenter / 50; // -1 .. +1
       const maxHoleStrokes = currentHole.par * 2; // Double Par cap (Par 3->6, Par 4->8, Par 5->10)
 
-      // Putting physics on the green (includes real Green Break slope + tighter speed & line check!)
+      // Putting physics on the green (distance-scaled Green Break + accurate remaining position!)
       if (lie === 'GREEN') {
         const maxPutYards = Math.max(12, Math.min(34, distRemaining * 1.45));
         const rollYards = (powerPct / 100) * maxPutYards * course.greenSpeed;
         const distDiff = Math.abs(rollYards - distRemaining);
-        // Net lateral error combines player aim vs green slope break + timing needle error!
-        const netLineErr = aimOffset + greenBreak + accuracyRatio * 0.22;
-        const lateralMissYards = Math.abs(netLineErr) * Math.max(3, distRemaining * 0.65);
-        const goodLine = Math.abs(netLineErr) <= (distRemaining <= 2.2 ? 0.085 : 0.055);
-        const goodSpeed = distDiff <= Math.max(0.85, distRemaining * 0.11);
+        // Short tap-ins feel less slope break than long lag putts
+        const breakScale = Math.min(1, distRemaining / 10);
+        const effectiveBreak = greenBreak * breakScale;
+        const netLineErr = aimOffset + effectiveBreak + accuracyRatio * 0.18;
+        const lateralMissYards = Math.abs(netLineErr) * Math.max(2.2, distRemaining * 0.55);
+        const goodLine = Math.abs(netLineErr) <= (distRemaining <= 2.5 ? 0.11 : 0.075);
+        const goodSpeed = distDiff <= Math.max(1.1, distRemaining * 0.14);
         const holed =
           (isSweet && goodLine && goodSpeed) ||
-          (distRemaining <= 1.8 && Math.abs(errFromCenter) <= sweetHalfWidth * 1.5 && goodLine && distDiff <= 1.1);
+          (distRemaining <= 2.2 && Math.abs(errFromCenter) <= sweetHalfWidth * 1.65 && goodLine && distDiff <= 1.3);
 
         if (holed) {
           const term = scoreTerm(nextStroke, currentHole.par);
@@ -627,17 +645,23 @@ export function GolfGameSection({
           return;
         }
 
-        // Missed putt: move closer to pin with honest speed & break miss feedback
+        // Missed putt: place ball accurately at remainingAfter yards (NEVER jumps backward!)
         const remainingAfter = Math.max(
-          0.8,
-          Math.min(distRemaining * 0.92, Math.hypot(distDiff, lateralMissYards)),
+          0.6,
+          Math.min(distRemaining * 0.82, Math.hypot(distDiff, lateralMissYards)),
         );
-        const newY = Math.max(0.86, 1 - remainingAfter / currentHole.yards);
-        const newX = Math.max(-0.24, Math.min(0.24, netLineErr * 0.75));
+        const missAngle = Math.atan2(
+          lateralMissYards * Math.sign(netLineErr || 1),
+          Math.max(0.35, distDiff),
+        );
+        const dxYards = Math.sin(missAngle) * remainingAfter;
+        const dyYards = Math.cos(missAngle) * remainingAfter;
+        const newY = Math.max(0.88, Math.min(0.998, 1 - dyYards / currentHole.yards));
+        const newX = Math.max(-0.2, Math.min(0.2, dxYards / 58));
         const feetLeft = Math.max(2, Math.round(remainingAfter * 3));
         const feedback =
-          !goodLine && Math.abs(greenBreak) >= 0.04
-            ? `果岭暗线拐偏了（${greenBreak > 0 ? '向右侧滑' : '向左侧滑'}），剩 ${feetLeft} 英尺`
+          !goodLine && Math.abs(effectiveBreak) >= 0.03
+            ? `果岭暗线拐偏了（${effectiveBreak > 0 ? '向右侧滑' : '向左侧滑'}），剩 ${feetLeft} 英尺`
             : rollYards > distRemaining + 1.1
               ? `推大了滚过洞口，剩 ${feetLeft} 英尺回推`
               : rollYards < distRemaining - 1.1
@@ -674,39 +698,56 @@ export function GolfGameSection({
         return;
       }
 
-      // Full / Approach / Chip Shot physics (Pro Golf Clash: stronger wind, rougher penalties, honest mishits!)
+      // Full / Approach / Chip Shot physics (2D vector-to-pin ballistics — NEVER gets stuck behind/beside green!)
       const isOverpower = powerPct > 102;
-      const lieFactor = lie === 'ROUGH' ? 0.76 : lie === 'BUNKER' ? 0.58 : 1.0;
-      const mishitFactor = isSweet ? 1.0 : Math.max(0.72, 1 - Math.abs(accuracyRatio) * 0.34);
+      const lieFactor = lie === 'ROUGH' ? 0.8 : lie === 'BUNKER' ? 0.64 : 1.0;
+      const mishitFactor = isSweet ? 1.0 : Math.max(0.76, 1 - Math.abs(accuracyRatio) * 0.28);
       const gearDist = 1 + (equippedClub.item.distanceMod ?? 0);
       const gearForgive = 1 + (equippedClub.item.forgivenessMod ?? 0) * 1.8;
       const rawCarry =
         selectedClub.baseYards * humanPlayer.power * gearDist * (powerPct / 100) * lieFactor * mishitFactor;
-      const windForward = wind.dirY * wind.speed * (selectedClub.baseYards / 155) * 1.4;
+      const windForward = wind.dirY * wind.speed * (selectedClub.baseYards / 155) * 1.15;
       const spinRollYards = topspin * 4.5; // +Topspin rolls further, -Backspin bites & stops faster!
-      const totalYards = Math.max(12, Math.round(rawCarry + windForward + spinRollYards));
+      const totalYards = Math.max(10, Math.round(rawCarry + windForward + spinRollYards));
 
-      const progressDelta = totalYards / currentHole.yards;
-      let newY = ball.y + progressDelta;
-      // Realistic crosswind push (must drag bullseye ring to compensate!)
-      const windLateral = (wind.dirX * wind.speed) / 56;
-      const spinLateral = sidespin * 0.058;
-      const opPenalty = isOverpower && !isSweet ? 1.38 : 1.0;
+      // Compute 2D direction vector from current ball toward the pin (0, hole.yards)
+      const lateralScale = 58;
+      const currY_yd = ball.y * currentHole.yards;
+      const currX_yd = ball.x * lateralScale;
+      const toPinY = currentHole.yards - currY_yd;
+      const toPinX = 0 - currX_yd;
+      const toPinDist = Math.hypot(toPinY, toPinX);
+      const dirY = toPinDist > 0.1 ? toPinY / toPinDist : 1;
+      const dirX = toPinDist > 0.1 ? toPinX / toPinDist : 0;
+      const perpX = dirY;
+      const perpY = -dirX;
+
+      // Crosswind, sidespin, aimOffset & timing dispersion applied perpendicular to shot line
+      const windLateral = (wind.dirX * wind.speed) / 68;
+      const spinLateral = sidespin * 0.055;
+      const opPenalty = isOverpower && !isSweet ? 1.28 : 1.0;
       const dispersion =
-        (accuracyRatio * (isSweet ? 0.08 : 0.92) * opPenalty) / (selectedClub.forgiveness * gearForgive);
-      let newX = ball.x + aimOffset + dispersion + windLateral + spinLateral;
+        (accuracyRatio * (isSweet ? 0.07 : 0.76) * opPenalty) / (selectedClub.forgiveness * gearForgive);
+      const lateralDevYards = (aimOffset + dispersion + windLateral + spinLateral) * lateralScale;
+
+      const nextY_yd = Math.max(
+        6,
+        Math.min(currentHole.yards + 16, currY_yd + dirY * totalYards + perpY * lateralDevYards),
+      );
+      const nextX_yd = Math.max(
+        -0.96 * lateralScale,
+        Math.min(0.96 * lateralScale, currX_yd + dirX * totalYards + perpX * lateralDevYards),
+      );
+      const newY = nextY_yd / currentHole.yards;
+      const newX = nextX_yd / lateralScale;
       const shotTopspin = topspin;
       const shotSidespin = sidespin;
       const perfectTag = isSweet ? '★ PERFECT! ' : isOverpower ? '🔥 OVERPOWER! ' : '';
 
-      // Clamp overshoot past green
-      if (newY > 1.06) newY = 1.04;
-      newX = Math.max(-0.96, Math.min(0.96, newX));
-
       const distAfter = distanceToPinYards({ y: newY, x: newX }, currentHole);
 
-      // Truly rare miraculous chip-in / hole-in-one (must be dead-on <= 0.75 yd + PERFECT!)
-      if (distAfter <= 0.75 && isSweet) {
+      // Rare miraculous chip-in / hole-in-one (<= 1.0 yd + PERFECT)
+      if (distAfter <= 1.0 && isSweet) {
         const term = scoreTerm(nextStroke, currentHole.par);
         setStatusBanner(`✨ ${selectedClub.label} 完美起飞，直奔旗杆！！`);
         launchShotFlight(
@@ -747,7 +788,13 @@ export function GolfGameSection({
 
       if (inWater) {
         const penaltyTotal = nextStroke + 1;
-        const dropY = Math.max(0.15, newY - 0.14);
+        const baseDropY = Math.max(0.15, newY - 0.14);
+        const dropY =
+          currentHole.water === 'carry'
+            ? Math.min(0.4, baseDropY)
+            : currentHole.water === 'front-green'
+              ? Math.min(0.76, baseDropY)
+              : baseDropY;
         const dropX = fairwayCenterAt(dropY, currentHole.curve);
         const dropPos = { y: dropY, x: dropX };
         setStatusBanner(`😬 ${selectedClub.label} 飞向水障区域...`);
@@ -786,8 +833,8 @@ export function GolfGameSection({
         return;
       }
 
-      // Check green landing (realistic 18-yard championship green radius!)
-      if (distAfter <= 18) {
+      // Check green landing (realistic 20-yard championship green radius!)
+      if (distAfter <= 20) {
         const greenPos = { y: Math.min(0.99, Math.max(0.88, newY)), x: Math.max(-0.22, Math.min(0.22, newX)) };
         const feet = Math.max(3, Math.round(distanceToPinYards(greenPos, currentHole) * 3));
         setStatusBanner(`🎯 ${selectedClub.label} 漂亮高弹道，飞向果岭！`);
@@ -855,7 +902,7 @@ export function GolfGameSection({
         callout = `🏖️ 进沙坑 · ${totalYards} 码`;
       } else if (offCenter > fwHalf) {
         nextLie = 'ROUGH';
-        lieMsg = newX < center ? '🌿 偏左进长草区，下杆距离约打 85 折' : '🌿 偏右进长草区，下杆距离约打 85 折';
+        lieMsg = newX < center ? '🌿 偏左进长草区，下杆距离约打 8 折' : '🌿 偏右进长草区，下杆距离约打 8 折';
         outcome = 'ROUGH';
         callout = `🌿 长草区 · ${totalYards} 码`;
       }
@@ -1824,8 +1871,8 @@ export function GolfGameSection({
   const lieLabel: Record<BallLie, string> = {
     TEE: '发球台 100%',
     FAIRWAY: '球道 100%',
-    ROUGH: '长草 76%',
-    BUNKER: '沙坑 58%',
+    ROUGH: '长草 80%',
+    BUNKER: '沙坑 64%',
     GREEN: '果岭推杆',
   };
 
@@ -1892,18 +1939,41 @@ export function GolfGameSection({
             </button>
           )}
           <button
-            onClick={() => {
-              clearFlightTimers();
-              setFlightAnim(null);
-              setSwingStage('IDLE');
-              setPhase('LOBBY');
-            }}
-            className="cursor-pointer rounded-lg px-2 py-1.5 text-xs text-[#6B7E73] hover:bg-rose-50 hover:text-rose-700"
+            type="button"
+            onClick={() => setConfirmStopRound((v) => !v)}
+            title="终止当前比赛并返回游戏主页"
+            className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-700 transition hover:bg-rose-100"
           >
-            回大厅
+            <Square className="h-3 w-3 fill-rose-600" />
+            停止比赛
           </button>
         </div>
       </div>
+
+      {/* Inline Stop-Round Confirmation Banner */}
+      {confirmStopRound && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-300 bg-rose-50 px-4 py-2.5 text-xs text-rose-900 shadow-xs">
+          <span className="font-bold">
+            🛑 确定要停止当前这局比赛并返回主页吗？（未完赛对局不会计入球场 PB 榜）
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={stopRoundToLobby}
+              className="cursor-pointer rounded-lg bg-rose-600 px-3 py-1.5 font-bold text-white transition hover:bg-rose-700"
+            >
+              确认停止并回主页
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmStopRound(false)}
+              className="cursor-pointer rounded-lg border border-rose-300 bg-white px-3 py-1.5 font-semibold text-rose-800 hover:bg-rose-100/50"
+            >
+              继续比赛
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Collapsible Live Scorecard */}
       {showScorecardModal && (
@@ -1955,11 +2025,11 @@ export function GolfGameSection({
                 <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold">
                   {lieLabel[lie]}
                 </span>
-                {lie === 'GREEN' && Math.abs(greenBreak) >= 0.02 && (
+                {lie === 'GREEN' && Math.abs(greenBreak * Math.min(1, distRemaining / 10)) >= 0.02 && (
                   <span className="rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-bold text-[#FDE68A]">
                     {greenBreak > 0
-                      ? `坡度 ↗ 右拐 ${Math.round(greenBreak * 100)}`
-                      : `坡度 ↙ 左拐 ${Math.round(Math.abs(greenBreak) * 100)}`}
+                      ? `坡度 ↗ 右拐 ${Math.round(greenBreak * Math.min(1, distRemaining / 10) * 100)}`
+                      : `坡度 ↙ 左拐 ${Math.round(Math.abs(greenBreak) * Math.min(1, distRemaining / 10) * 100)}`}
                   </span>
                 )}
               </div>
@@ -2032,7 +2102,7 @@ export function GolfGameSection({
                         const estYards = Math.round(
                           club.baseYards *
                             humanPlayer.power *
-                            (lie === 'ROUGH' ? 0.76 : lie === 'BUNKER' ? 0.58 : 1),
+                            (lie === 'ROUGH' ? 0.8 : lie === 'BUNKER' ? 0.64 : 1),
                         );
                         return (
                           <button
