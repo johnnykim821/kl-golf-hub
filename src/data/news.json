@@ -1,69 +1,181 @@
 {
-  "updatedAt": "2026-12-05 11:50 MYT",
-  "updatedBy": "GitHub Actions RSS 自动同步",
+  "updatedAt": "2026-12-06 06:31 MYT",
+  "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-798a07fb97b5",
+      "id": "rss-6389de3f8d1b",
       "category": "PLAYERS",
-      "titleZh": "英雄世界挑战赛：伍兹虽未领跑但方向正确",
-      "titleEn": "Woods still off the pace but going in 'right direction'",
-      "summaryZh": "在巴哈马举行的英雄世界挑战赛中，老虎·伍兹第二轮成绩略有提升，但他承认自己目前仍落后于领先集团。伍兹表示这一进步是向正确方向迈出的重要一步，展现了其持续复苏的积极态势。",
-      "keyTakeaway": "球友启示：业余比赛不必强求每轮都追平职业顶尖水平，只要看到比上一轮更稳定的击球表现，就是心态与状态都在好转的信号。",
+      "titleZh": "麦吉洛伊落后九杆：澳网 PLAYERS 赛争冠希望渺茫",
+      "titleEn": "McIlroy nine shots off lead at Australian Open",
+      "summaryZh": "罗里·麦吉洛伊在澳大利亚公开赛（PLAYERS 锦标赛）中因让乔金·尼曼恩拉开差距，目前落后领先者九杆。他坦言在此局面下赢得冠军的可能性极低。随着比赛进入后半段，这位北爱尔兰名将的争冠形势已不容乐观。",
+      "keyTakeaway": "业余球友在长草区或攻果岭时若连续出现失误，需及时调整心态避免陷入‘越急越错’的恶性循环。",
       "source": "BBC Golf",
-      "publishedAt": "2026-12-04",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/c6m2lxdgjjx2o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-05",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/cwdd1nyj0vv5o?at_medium=RSS&at_campaign=rss",
       "tags": [
-        "PGA 巡回赛",
+        "PLAYERS",
+        "麦吉洛伊",
+        "赛事动态"
+      ]
+    },
+    {
+      "id": "rss-a48c35cc4884",
+      "category": "PLAYERS",
+      "titleZh": "老虎归来：2026 英雄世界挑战赛首轮表现回顾",
+      "titleEn": "Highlights from Tiger Wood's first-round struggles at the Hero World Challenge",
+      "summaryZh": "老虎伍兹已重返巴哈马赛场，备战 2026 年英雄世界挑战赛。媒体回顾了他在该赛事首轮比赛中的具体表现与关键瞬间。此次回归标志着这位传奇球手在休整后重新踏上职业巡回赛舞台。",
+      "keyTakeaway": "无论过往战绩如何，每一轮都是新的起点，专注当下击球的稳定性比纠结历史包袱更重要。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-05",
+      "url": "https://www.espn.com/golf/story/_/id/50664053/tiger-woods-tracker-2026-hero-world-challenge",
+      "tags": [
         "老虎伍兹",
+        "英雄世界挑战赛",
+        "赛事回顾"
+      ]
+    },
+    {
+      "id": "rss-ab9a804f9b57",
+      "category": "DP_WORLD",
+      "titleZh": "戴维斯·布莱恩特罚杆后仍领跑南非挑战赛，德尚博落后五杆",
+      "titleEn": "Bryant retains Nedbank lead despite 1-shot penalty; DeChambeau 5 shots back",
+      "summaryZh": "在欧巡赛南非挑战赛的最后一轮开赛前，戴维斯·布莱恩特尽管因违规被处以一杆罚杆，依然成功保住了领先位置。美国名将布鲁克斯·德尚博目前落后五杆，比赛悬念犹存。",
+      "keyTakeaway": "球友启示：业余打球时心态比技术更关键，哪怕开局失误也要稳住节奏，把每一洞都当成重新洗牌的机会。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-05",
+      "url": "https://www.espn.com/golf/story/_/id/50693188/davis-bryant-retains-nedbank-lead-1-shot-penalty",
+      "tags": [
+        "DP World Tour",
+        "南非挑战赛",
+        "戴维斯·布莱恩特"
+      ]
+    },
+    {
+      "id": "rss-5c4787a57f6d",
+      "category": "PLAYERS",
+      "titleZh": "尼曼扩大澳网领先优势至四杆，麦吉罗落后差距拉大",
+      "titleEn": "Niemann stretches Australian Open lead to 4 shots as McIlroy falls further back",
+      "summaryZh": "乔阿金·尼曼在澳大利亚公开赛上射出一杆低于标准杆的 66 杆，以四杆的优势领跑赛事。与此同时，罗里·麦克伊洛伊在进入最后一轮前已落后九杆，形势不容乐观。",
+      "keyTakeaway": "业余球友切记：当领先优势扩大到四杆以上时，心态要稳如老狗，切勿因对手起伏而盲目加力或改变击球节奏。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-05",
+      "url": "https://www.espn.com/golf/story/_/id/50690264/joaquin-niemann-stretches-australian-open-lead-rory-mcilroy-9-back",
+      "tags": [
+        "PGA",
+        "澳大利亚公开赛",
+        "尼曼"
+      ]
+    },
+    {
+      "id": "rss-ddc6676fcca8",
+      "category": "PLAYERS",
+      "titleZh": "王者归来：伍兹在英雄世界挑战赛交出本周最佳一轮",
+      "titleEn": "'More intuitive' Woods shoots his best round of week at Hero World Challenge",
+      "summaryZh": "老虎·伍兹在时隔两年重返赛场的首秀中，从第三轮开局不佳中强势反弹，最终以 73 杆（净杆 +1）完成比赛。他在英雄世界挑战赛的最后一洞表现令人鼓舞，成功保持在集团末尾位置。这是伍兹近期状态回升的积极信号，展现了其强大的调整能力。",
+      "keyTakeaway": "球友启示：开局慢热或失误并不可怕，关键看能否像老虎一样在剩余回合迅速找回手感、稳住心态。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-05",
+      "url": "https://www.skysports.com/golf/news/12176/13620316/tiger-woods-at-hero-world-challenge-15-time-major-champion-cards-best-round-of-week-with-one-over-73-after-strong-finish",
+      "tags": [
+        "赛事",
+        "伍兹",
         "英雄世界挑战赛"
       ]
     },
     {
-      "id": "rss-ffb5c1909469",
-      "category": "PLAYERS",
-      "titleZh": "墨尔本球员锦标赛首轮领先者曼塞尔遗憾出局，麦克罗伊状态回升",
-      "titleEn": "First-round co-leader Mansell misses cut as McIlroy improves in Melbourne",
-      "summaryZh": "英格兰选手理查德·曼塞尔在澳大利亚公开赛（球员锦标赛）首轮与对手并列领先后，因次轮遭遇糟糕表现而未能晋级。与此同时，罗里·麦克罗伊在次轮发挥出色，成功巩固了自己在冠军争夺中的席位。",
-      "keyTakeaway": "业余球友切记：开局顺风顺水不代表稳操胜券，心态波动往往比技术失误更致命。",
-      "source": "BBC Golf",
-      "publishedAt": "2026-12-04",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/cw05302jy1pro?at_medium=RSS&at_campaign=rss",
+      "id": "rss-d6137c706630",
+      "category": "GEAR",
+      "titleZh": "卡拉威 Quantum 2 一号木在首轮周末迎来关键采用",
+      "titleEn": "Callaway's Quantum 2 driver gets crucial adoptions in opening weekend",
+      "summaryZh": "尽管卡拉威家族在 2026 年新款球杆的推广初期面临挑战，但部分职业球员在本周已率先换用全新的 Quantum 2 一号木。这一转变发生在赛事首轮周末，标志着该型号在职业赛场获得了重要的早期认可。",
+      "keyTakeaway": "球友启示：当顶级厂商的新品在职业赛场获得首批采用时，往往意味着其性能稳定性或容错性已跨过业余球友的实用门槛，值得尝试。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-05",
+      "url": "https://golf.com/gear/drivers/callaways-quantum-2-drive-crucial-athlete-adoptions/",
       "tags": [
-        "球员锦标赛",
-        "赛事回顾",
-        "麦克罗伊"
+        "卡拉威",
+        "一号木",
+        "新品评测"
       ]
     },
     {
-      "id": "rss-15e7de47df1f",
+      "id": "rss-d7131971675c",
       "category": "PGA",
-      "titleZh": "伍兹归来首日表现起伏，英雄世界挑战赛次轮落后",
-      "titleEn": "Woods remains last on day two of PGA Tour return",
-      "summaryZh": "老虎·伍兹在英雄世界挑战赛的次轮比赛中展现出进步迹象，但周五打出三杆帕（+3）的 75 杆成绩仍使其暂列积分榜末位。尽管状态有所回升，这位传奇球手在 PGA 巡回赛回归的首个完整比赛日中尚未进入领先集团。",
-      "keyTakeaway": "业余球友不必因单轮波动而焦虑，关注长期趋势比纠结单次成绩更能提升心态与实战水平。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-04",
-      "url": "https://www.skysports.com/golf/news/12176/13620008/pga-tour-tiger-woods-remains-last-on-day-two-of-hero-world-championship-as-scottie-scheffler-matt-fitzpatrick-chase-lead",
+      "titleZh": "排名192的“草根”选手自我判罚后死守领先，周日决战Nedbank Challenge",
+      "titleEn": "Underdog Tour pro clings to tournament lead after calling penalty on himself",
+      "summaryZh": "世界排名第192位的戴维斯·布莱恩特（Davis Bryant）在 Nedbank Challenge 中上演了惊人逆转。这位来自挑战巡回赛的业余高手在赛后主动承认并接受了违规处罚，尽管此举可能影响其最终成绩，但他仍试图凭借顽强的意志力守住领先优势。周日比赛进入最后决战阶段，他需要顶住众多名将对他的围剿，以争取最终的胜利或更好的名次。",
+      "keyTakeaway": "球友启示：真正的职业精神不在于从不犯错，而在于敢于直面错误、主动承担责任，这种心态在业余赛场同样能赢得尊重与转机。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-05",
+      "url": "https://golf.com/news/underdog-tour-pro-clings-tournament-lead-penalty/",
       "tags": [
-        "伍兹",
-        "英雄世界挑战赛",
+        "Nedbank Challenge",
+        "挑战巡回赛",
+        "戴维斯·布莱恩特"
+      ]
+    },
+    {
+      "id": "rss-01d080a542cc",
+      "category": "PGA",
+      "titleZh": "澳网周日：三位前 LIV 旗手为未见的职业未来而战",
+      "titleEn": "On Australian Open Sunday, 3 LIV Golf returnees will battle for an unseen prize",
+      "summaryZh": "在澳大利亚举行的周日赛事中，三位曾代表 LIV 高尔夫的昔日旗手将展开激烈角逐。他们争夺的并非传统奖杯，而是一条通往稳定职业未来的关键路径。这场对决不仅是技术的比拼，更是对选手职业生涯走向的重要考验。",
+      "keyTakeaway": "球友启示：无论身处何种平台，真正的稳定源于自身实力的持续积累与对职业道路的清醒规划。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-05",
+      "url": "https://golf.com/news/liv-golf-returnees-australian-open-joaquin-niemann/",
+      "tags": [
+        "LIV 高尔夫",
+        "澳网",
+        "职业未来"
+      ]
+    },
+    {
+      "id": "rss-d98237fd7468",
+      "category": "PGA",
+      "titleZh": "前 LIV 球员与大牌球星在 PGA 巡回赛外卡赛第二阶段遭遇不同命运",
+      "titleEn": "Mixed Fortunes For Former LIV Golfers And Other Big Names At Second Stage Of PGA Tour Q-School",
+      "summaryZh": "在 PGA 巡回赛外卡赛第二阶段的五场资格赛中，多位知名选手展现了截然不同的竞技状态。部分前 LIV Golf 球员及其他大牌球星成功晋级，而另一些则遗憾止步。所有参赛者将争夺下周在佛罗里达举行的最终阶段决赛的入场券。",
+      "keyTakeaway": "对于业余球友而言，无论过往资历多深或装备多昂贵，面对关键比赛时保持专注与平常心才是通往胜利的唯一路径。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-05",
+      "url": "https://www.golfmonthly.com/news/mixed-fortunes-for-former-liv-golfers-and-other-big-names-at-second-stage-of-pga-tour-q-school",
+      "tags": [
+        "LIV 球员",
+        "外卡赛",
         "PGA 巡回赛"
       ]
     },
     {
-      "id": "rss-af46dd9acc12",
-      "category": "DP_WORLD",
-      "titleZh": "德尚博回归首战受挫，第九洞吞柏树水球落后七杆",
-      "titleEn": "DeChambeau endures frustrating round as Rose climbs Nedbank leaderboard",
-      "summaryZh": "布赖森·德尚博在南非内德班克挑战赛第二轮收官阶段遭遇波折，最终未能延续前轮势头。他在第九洞不慎落入水障碍，导致成绩滑落至标准杆，与榜首的差距扩大至七杆。尽管比赛尚未结束，但这位美国名将的回归首战显然未达预期目标。",
-      "keyTakeaway": "业余球友在高压赛事中切勿因单洞失误而自乱阵脚，保持节奏稳住心态往往比盲目加力更能挽回局面。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-04",
-      "url": "https://www.skysports.com/golf/news/12176/13619902/bryson-dechambeau-suffers-frustrating-second-round-finish-as-justin-rose-surges-up-nedbank-golf-challenge-leaderboard",
+      "id": "rss-ba913737bfee",
+      "category": "GEAR",
+      "titleZh": "美巡与欧巡联手限制开球距离遭老将质疑：不过是临时止血贴",
+      "titleEn": "Champions Tour Stars Weigh In On Golf Ball Rollback: “A Band-Aid”",
+      "summaryZh": "高尔夫管理机构正着手限制职业选手的开球距离，但多位受影响球员认为此举无法根本解决问题。在 Skechers World Champions Cup 赛前欧洲队新闻发布会上，记者就此提问时，多位冠军巡回赛球星表达了保留意见。他们指出，单纯调整用球规格仅是权宜之计，未能触及导致击球过远的核心症结。",
+      "keyTakeaway": "业余球友选杆不必盲目追求极致距离，合理的弹道控制与果岭攻占率远比盲目推远更重要。",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-05",
+      "url": "https://mygolfspy.com/news-opinion/champions-tour-stars-weigh-in-on-golf-ball-rollback-a-band-aid/",
       "tags": [
-        "DP World Tour",
-        "德尚博",
-        "内德班克挑战赛"
+        "装备评测",
+        "冠军巡回赛",
+        "规则变革"
+      ]
+    },
+    {
+      "id": "rss-6bb39b3f0809",
+      "category": "GEAR",
+      "titleZh": "大师赛夺冠秘籍：扎克·约翰逊曾用的挖起杆训练法",
+      "titleEn": "MyGolfSpy Drill Of The Week: The Wedge Drill Zach Johnson Used Before His Masters Win",
+      "summaryZh": "本周 MyGolfSpy 专栏推荐了一项由前美巡名将扎克·约翰逊在赢得大师赛前使用的挖起杆专项训练。该训练方法旨在提升短杆击球的精准度与触球质量，被评价为极具价值的实战技巧。文章强调通过针对性练习，业余球手也能显著改善沙坑及果岭边的高难度攻果岭表现。",
+      "keyTakeaway": "别总盯着长铁杆练距离，每天花十分钟打磨挖起杆的击球点控制，下场救球时你会感谢自己的坚持。",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-05",
+      "url": "https://mygolfspy.com/news-opinion/mygolfspy-drill-of-the-week-the-wedge-drill-zach-johnson-used-before-his-masters-win/",
+      "tags": [
+        "训练技巧",
+        "大师赛",
+        "挖起杆"
       ]
     },
     {
@@ -80,115 +192,6 @@
         "LPGA",
         "DP World Tour",
         "麦吉罗"
-      ]
-    },
-    {
-      "id": "rss-0baab68a8734",
-      "category": "PLAYERS",
-      "titleZh": "[球星动态] Tiger Woods is in last place. His reaction tells the real story",
-      "titleEn": "Tiger Woods is in last place. His reaction tells the real story",
-      "summaryZh": "Tiger Woods delivered one five-word sentence that summed up his last-place position at the Hero World Challenge. The post Tiger Woods is in last place. His reaction tells the real story appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-04",
-      "url": "https://golf.com/news/tiger-woods-last-place-hero-real-story/",
-      "tags": [
-        "球星动态",
-        "Golf.com"
-      ]
-    },
-    {
-      "id": "rss-b11e98617fea",
-      "category": "PGA",
-      "titleZh": "斯科特·谢费尔冲击巴哈马第三冠：2026 英雄世界挑战赛周六第三轮开球时间出炉",
-      "titleEn": "2026 Hero World Challenge Saturday tee times: Round 3 pairings",
-      "summaryZh": "在寻求巴哈马的第三个冠军头衔之际，斯科特·谢费尔继续领跑 2026 英雄世界挑战赛。Golf.com 公布了该赛事第三轮完整的周六配对与开球时间表，供全球球友关注这场顶级对决。",
-      "keyTakeaway": "当顶尖高手在主场寻求连胜时，业余球友更应专注自身节奏，享受每一杆而非过度纠结对手胜负。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-04",
-      "url": "https://golf.com/news/2026-hero-world-challenge-saturday-tee-times-round-3/",
-      "tags": [
-        "PGA",
-        "英雄世界挑战赛",
-        "斯科特·谢费尔"
-      ]
-    },
-    {
-      "id": "rss-3ddf05f5eb6e",
-      "category": "PGA",
-      "titleZh": "百元内入手！这五款高尔夫球鞋正火热促销",
-      "titleEn": "These 5 pairs of golf shoes are currently on sale for less than $100!",
-      "summaryZh": "Golf.com 精选了五双兼具时尚感与运动性能的高尔夫球鞋，目前正在进行限时特卖活动。所有款式售价均低于 100 美元，是球友更新装备的绝佳时机。读者需尽快确认尺码并下单抢购，以免错失优惠机会。",
-      "keyTakeaway": "百元价位也能找到兼顾颜值与抓地力的实战好鞋，业余球友不必盲目追求高价品牌，理性选款更能提升下场舒适度。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-04",
-      "url": "https://golf.com/gear/shoes/5-pairs-golf-shoes-on-sale-less-than-100/",
-      "tags": [
-        "装备评测",
-        "球鞋促销",
-        "高性价比"
-      ]
-    },
-    {
-      "id": "rss-76a53f447afb",
-      "category": "PGA",
-      "titleZh": "英雄世界挑战赛第三轮开球时间揭晓，沙克尔弗尔领跑",
-      "titleEn": "Hero World Challenge Tee Times: Round Three",
-      "summaryZh": "英雄世界挑战赛战至中场阶段，斯科蒂·谢费尔在奥尔巴尼球场继续领跑积分榜。Golf Monthly 公布了赛事第三轮所有选手的精确开球时间，供球迷与球友关注。",
-      "keyTakeaway": "业余球友学艺：在压力环境下保持专注比单纯追求低杆数更能稳定发挥",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-04",
-      "url": "https://www.golfmonthly.com/news/hero-world-challenge-tee-times-round-three",
-      "tags": [
-        "PGA",
-        "英雄世界挑战赛",
-        "斯科蒂·谢费尔"
-      ]
-    },
-    {
-      "id": "rss-89c29522e125",
-      "category": "PLAYERS",
-      "titleZh": "[球星动态] Scottish Golf Club Hopeful Of Reopening After Being Forced To Close In Its Centenary Year",
-      "titleEn": "Scottish Golf Club Hopeful Of Reopening After Being Forced To Close In Its Centenary Year",
-      "summaryZh": "Lybster Golf Club in Scotland closed in late November, but there is still hope that it could reopen",
-      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-04",
-      "url": "https://www.golfmonthly.com/news/scottish-golf-club-hopeful-of-reopening-after-being-forced-to-close-in-its-centenary-year",
-      "tags": [
-        "球星动态",
-        "Golf Monthly"
-      ]
-    },
-    {
-      "id": "rss-97592b7b28ae",
-      "category": "GEAR",
-      "titleZh": "告别中距离推杆瓶颈：顶级教练保罗·福斯顿传授五招，助你化身果岭杀手",
-      "titleEn": "Are You A Mediocre Putter From Mid Range? Here's How To Become Deadly...",
-      "summaryZh": "高尔夫杂志 Golf Monthly 专访了排名前五十的教练保罗·福斯顿（Paul Foston），针对业余球友普遍面临的“中距离推杆难进洞”痛点提供专业指导。文章详细拆解了提升十英尺左右推杆命中率的五大核心技巧，旨在帮助球员稳定短距推击表现。",
-      "keyTakeaway": "球友启示：别总盯着长推练，把十英尺内的中距离推杆练成肌肉记忆，才是降低标准杆的关键。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-04",
-      "url": "https://www.golfmonthly.com/tips/are-you-a-mediocre-putter-from-mid-range-heres-how-to-become-deadly",
-      "tags": [
-        "推杆技术",
-        "Golf Monthly",
-        "保罗·福斯顿"
-      ]
-    },
-    {
-      "id": "rss-0c723f28d60e",
-      "category": "GEAR",
-      "titleZh": "[球具新品与评测] Best deep-faced driver of 2026? — GolfWRXers discuss",
-      "titleEn": "Best deep-faced driver of 2026? — GolfWRXers discuss",
-      "summaryZh": "In our forums, one user is looking into deep-faced drivers, hoping to find any standouts that will suit what they’re looking for. @cyr67 began: “Which drivers have the deepest (tallest) faces for 2026? I assume this will probably be the LS models from each manufacturer, but which heads stand out in the height department? I’m […]",
-      "keyTakeaway": "速报提示：来自 GolfWRX 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-04",
-      "url": "https://golfwrx.com/790408/best-deep-faced-driver-of-2026-golfwrxers-discuss/",
-      "tags": [
-        "球具新品与评测",
-        "GolfWRX"
       ]
     }
   ]
