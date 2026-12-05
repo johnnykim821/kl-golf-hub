@@ -2021,231 +2021,322 @@ export function GolfGameSection({
 
       {/* Main Arena Grid */}
       <div className="grid gap-4 lg:grid-cols-12">
-        {/* Left: Unified Single-Screen Golf Canvas + Glued Control Dock (Desktop & Mobile 1-Screen!) */}
+        {/* Left: Unified Single-Screen Golf Canvas (PLAYING) OR Broadcast Intermission Screen (HOLE_SUMMARY) */}
         <div className="space-y-3 lg:col-span-8">
-          <div className="overflow-hidden rounded-2xl border-2 border-[#C59B42]/40 bg-[#0B2D21] shadow-lg">
-            {/* Ultra-Compact Stadium Top Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0E3B2B] px-3 py-1.5 text-[11px] text-[#E5EFE9]">
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-[#E5C16C]">
-                  {humanPlayer.code} · 第 {strokesThisHole + (phase === 'PLAYING' ? 1 : 0)} 杆
-                </span>
-                <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold">
-                  {lieLabel[lie]}
-                </span>
-                {lie === 'GREEN' && Math.abs(greenBreak * Math.min(1, distRemaining / 10)) >= 0.02 && (
-                  <span className="rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-bold text-[#FDE68A]">
-                    {greenBreak > 0
-                      ? `坡度 ↗ 右拐 ${Math.round(greenBreak * Math.min(1, distRemaining / 10) * 100)}`
-                      : `坡度 ↙ 左拐 ${Math.round(Math.abs(greenBreak) * Math.min(1, distRemaining / 10) * 100)}`}
-                  </span>
-                )}
-              </div>
-              <div className="flex items-center gap-2">
-                {lie !== 'GREEN' && phase === 'PLAYING' && (
-                  <button
-                    type="button"
-                    disabled={swingStage === 'FLIGHT'}
-                    onClick={() => setAerialZoom((v) => !v)}
-                    className={`cursor-pointer inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold transition disabled:opacity-50 ${
-                      aerialZoom
-                        ? 'bg-[#C59B42] text-[#0E3B2B]'
-                        : 'bg-white/15 text-[#E5EFE9] hover:bg-white/25'
-                    }`}
-                  >
-                    <Eye className="h-3 w-3" />
-                    {aerialZoom ? '切回挥杆' : '高空俯瞰'}
-                  </button>
-                )}
-                <div className="font-mono-num font-bold text-white">
-                  {lie === 'GREEN'
-                    ? `距洞 ${Math.max(1, Math.round(distRemaining * 3))} 尺`
-                    : `距旗 ${Math.round(distRemaining)} 码`}
-                </div>
-              </div>
-            </div>
-
-            {/* 2.5D Golf Scene Canvas with floating 1-line status ticker */}
-            <div className="relative">
-              <GolfSceneCanvas
-                course={course}
-                hole={currentHole}
-                player={humanPlayer}
-                spectators={flight.filter((p) => p.id !== humanPlayer.id)}
-                avatarsMap={mergedAvatars}
-                ball={ball}
-                trail={trail}
-                lie={lie}
-                wind={wind}
-                aimOffset={aimOffset}
-                aimDepthFrac={aimDepthFrac}
-                topspin={topspin}
-                sidespin={sidespin}
-                aerialZoom={aerialZoom}
-                swingStage={swingStage}
-                powerMeter={swingStage === 'ACCURACY' || swingStage === 'FLIGHT' ? lockedPower : powerMeter}
-                clubId={selectedClub.id}
-                distRemainingYards={distRemaining}
-                greenBreak={greenBreak}
-                strokesThisHole={strokesThisHole}
-                flightAnim={flightAnim}
-                onDragAim={handleCanvasDragAim}
-              />
-              <div className="pointer-events-none absolute right-2 bottom-1.5 left-2 truncate rounded-md bg-black/50 px-2.5 py-0.5 text-[10px] font-semibold text-[#F5ECD4] backdrop-blur-[1px]">
-                💬 {statusBanner}
-              </div>
-            </div>
-
-            {/* Directly Glued Golf Clash Shot Console (ZERO gap from grass — always visible together!) */}
-            {phase === 'PLAYING' && (
-              <div className="space-y-2 border-t border-[#C59B42]/30 bg-gradient-to-b from-[#0E3B2B] to-[#08241A] p-2.5">
-                {/* Slim Single-Row Club Selector + Aiming Fine-Tune */}
-                <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <div className="flex gap-1 overflow-x-auto pb-0.5">
-                    {lie === 'GREEN' ? (
-                      <span className="rounded-md bg-[#C59B42]/20 px-2.5 py-1 text-[11px] font-bold text-[#FDE68A]">
-                        ⛳ {PUTTER.label}（请按果岭坡度调整左右瞄准）
+          {phase === 'HOLE_SUMMARY' ? (
+            /* Broadcast-Style Hole Complete Intermission Screen (Replaces Frozen Last-Putt Canvas!) */
+            (() => {
+              const myHoleScore = scores[humanPlayer.id]?.[holeIndex] ?? currentHole.par;
+              const myTerm = scoreTerm(myHoleScore, currentHole.par);
+              const myDiff = myHoleScore - currentHole.par;
+              const isFinalHole = holeIndex + 1 >= activeHoles.length;
+              const nextHole = !isFinalHole ? activeHoles[holeIndex + 1] : null;
+              const heroEmoji =
+                myHoleScore === 1
+                  ? '🤯'
+                  : myDiff <= -2
+                    ? '🦅'
+                    : myDiff === -1
+                      ? '🔥'
+                      : myDiff === 0
+                        ? '⛳'
+                        : myDiff === 1
+                          ? '👍'
+                          : '💪';
+              return (
+                <div className="overflow-hidden rounded-2xl border-2 border-[#C59B42]/65 bg-gradient-to-br from-[#0B2D21] via-[#124633] to-[#082218] text-white shadow-xl">
+                  {/* Broadcast Top Bar */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 bg-black/25 px-4 py-2.5 text-xs">
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-full bg-[#C59B42] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0E3B2B]">
+                        第 {currentHole.hole}/{holeCount} 洞完赛过场
                       </span>
-                    ) : (
-                      CLUBS.map((club) => {
-                        const active = selectedClub.id === club.id;
-                        const estYards = Math.round(
-                          club.baseYards *
-                            humanPlayer.power *
-                            (lie === 'ROUGH' ? 0.8 : lie === 'BUNKER' ? 0.64 : 1),
-                        );
+                      <span className="font-semibold text-[#D6E7DD]">
+                        {course.nameZh} · Par {currentHole.par} · {currentHole.yards} 码
+                      </span>
+                    </div>
+                    <span className="font-mono-num text-[11px] font-bold text-[#FDE68A]">
+                      已完成 {holeIndex + 1} / {holeCount} 洞
+                    </span>
+                  </div>
+
+                  {/* Center Celebration Hero */}
+                  <div className="px-5 pt-5 pb-4 text-center sm:px-7">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-[#E5C16C]/40 bg-black/25 px-4 py-1.5 text-xs font-bold text-[#FDE68A]">
+                      <span>{heroEmoji}</span>
+                      <span>
+                        {humanPlayer.code} 本洞成绩：{myHoleScore} 杆 · {myTerm.label}
+                      </span>
+                    </div>
+                    <p className="mx-auto mt-3 max-w-2xl text-sm font-semibold leading-relaxed text-[#E6F2EB]">
+                      {lastHoleBanter}
+                    </p>
+
+                    {/* 4-Player Hole Score + Cumulative Match Standings Grid */}
+                    <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      {leaderboard.map((row, rankIdx) => {
+                        const holeScore = row.holeScores[holeIndex] ?? currentHole.par;
+                        const term = scoreTerm(holeScore, currentHole.par);
+                        const holeDiff = holeScore - currentHole.par;
+                        const isMe = row.player.id === humanPlayer.id;
+                        const medal = rankIdx === 0 ? '🥇' : rankIdx === 1 ? '🥈' : rankIdx === 2 ? '🥉' : '4th';
+                        const holePillCls =
+                          holeDiff <= -1
+                            ? 'bg-emerald-500/25 text-emerald-200 border-emerald-400/40'
+                            : holeDiff === 0
+                              ? 'bg-[#C59B42]/20 text-[#FDE68A] border-[#C59B42]/45'
+                              : holeDiff === 1
+                                ? 'bg-sky-500/20 text-sky-200 border-sky-400/35'
+                                : 'bg-rose-500/25 text-rose-200 border-rose-400/35';
                         return (
-                          <button
-                            key={club.id}
-                            disabled={swingStage !== 'IDLE'}
-                            onClick={() => setSelectedClub(club)}
-                            className={`cursor-pointer shrink-0 rounded-md px-2 py-1 text-[10.5px] font-bold transition disabled:opacity-55 ${
-                              active
-                                ? 'bg-[#C59B42] text-[#0E3B2B] shadow-xs'
-                                : 'bg-white/10 text-[#DCEAE2] hover:bg-white/20'
+                          <div
+                            key={row.player.id}
+                            className={`flex flex-col items-center rounded-2xl border p-3.5 transition ${
+                              isMe
+                                ? 'border-[#E5C16C] bg-white/14 shadow-lg ring-1 ring-[#FDE68A]/40'
+                                : 'border-white/15 bg-black/25'
                             }`}
                           >
-                            {club.id}{' '}
-                            <span className="font-mono-num opacity-85">{estYards}y</span>
-                          </button>
+                            <div className="flex w-full items-center justify-between text-[10px] font-bold">
+                              <span className="text-[#FDE68A]">{medal}</span>
+                              <span className="font-mono-num text-[#CBE0D4]">
+                                总 {row.total} ({formatToPar(row.toPar)})
+                              </span>
+                            </div>
+                            <div className="mt-2">
+                              <GolferAvatarPortrait
+                                playerId={row.player.id}
+                                avatarOverride={mergedAvatars[row.player.id]}
+                                size={48}
+                              />
+                            </div>
+                            <div className="mt-1.5 text-xs font-extrabold text-white">
+                              {row.player.code} {isMe ? '(你)' : ''}
+                            </div>
+                            <div className="font-mono-num mt-1 text-2xl font-black text-[#FDE68A]">
+                              {holeScore} <span className="text-xs font-bold text-[#DCECE2]">杆</span>
+                            </div>
+                            <span
+                              className={`mt-1.5 rounded-full border px-2 py-0.5 text-[10px] font-bold ${holePillCls}`}
+                            >
+                              {term.label}
+                            </span>
+                          </div>
                         );
-                      })
-                    )}
+                      })}
+                    </div>
                   </div>
 
-                  {/* Aiming Fine-Tuner (works for both fairway wind & green break!) */}
-                  <div className="inline-flex shrink-0 items-center gap-0.5 rounded-lg bg-black/35 p-0.5 text-[10.5px] text-white">
+                  {/* Bottom Next-Hole Preview & Action Bar */}
+                  <div className="flex flex-col items-center justify-between gap-3 border-t border-white/15 bg-black/30 px-5 py-4 sm:flex-row sm:px-7">
+                    <div className="text-center text-xs text-[#CBE0D4] sm:text-left">
+                      {nextHole ? (
+                        <>
+                          <div className="font-bold text-[#FDE68A]">
+                            ⏭ 下一洞预告：第 {nextHole.hole} 洞 · Par {nextHole.par} · {nextHole.yards} 码
+                          </div>
+                          <div className="mt-0.5 text-[11px] text-[#B4D0C0]">{nextHole.tip}</div>
+                        </>
+                      ) : (
+                        <div className="font-bold text-[#FDE68A]">
+                          🏆 本局 {holeCount} 洞已全部打完！点击右侧进入最终颁奖台与 PB 榜结算
+                        </div>
+                      )}
+                    </div>
                     <button
-                      disabled={swingStage === 'FLIGHT'}
-                      onClick={() => setAimOffset((v) => Math.max(-0.28, Math.round((v - 0.03) * 100) / 100))}
-                      className="cursor-pointer rounded p-1 hover:bg-white/15"
-                      title="向左微调瞄准"
+                      type="button"
+                      onClick={handleNextHole}
+                      className="cursor-pointer inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#C59B42] px-6 py-3 text-sm font-extrabold text-[#0E3B2B] shadow-lg transition hover:bg-[#D8B25C] hover:scale-[1.02]"
                     >
-                      <ChevronLeft className="h-3.5 w-3.5 text-[#E5C16C]" />
-                    </button>
-                    <span className="inline-flex items-center gap-1 px-1.5 font-semibold text-[#FDE68A]">
-                      <Crosshair className="h-3 w-3" />
-                      {aimOffset < -0.015
-                        ? `左瞄 ${Math.round(Math.abs(aimOffset) * 100)}`
-                        : aimOffset > 0.015
-                          ? `右瞄 ${Math.round(aimOffset * 100)}`
-                          : '瞄正中'}
-                    </span>
-                    <button
-                      disabled={swingStage === 'FLIGHT'}
-                      onClick={() => setAimOffset((v) => Math.min(0.28, Math.round((v + 0.03) * 100) / 100))}
-                      className="cursor-pointer rounded p-1 hover:bg-white/15"
-                      title="向右微调瞄准"
-                    >
-                      <ChevronRight className="h-3.5 w-3.5 text-[#E5C16C]" />
+                      <Play className="h-4 w-4 fill-[#0E3B2B]" />
+                      <span>
+                        {isFinalHole
+                          ? `查看 ${holeCount} 洞最终颁奖台 🏆`
+                          : `开始第 ${currentHole.hole + 1} 洞 →`}
+                      </span>
                     </button>
                   </div>
                 </div>
-
-                {/* Compact Side-by-Side Spin Dial + Pull-Back Pendulum Shot Pad */}
-                <div className="flex items-stretch gap-2">
-                  <SpinBallControl
-                    topspin={topspin}
-                    sidespin={sidespin}
-                    compact
-                    disabled={lie === 'GREEN' || swingStage === 'FLIGHT'}
-                    onChange={(ts, ss) => {
-                      setTopspin(ts);
-                      setSidespin(ss);
-                    }}
-                  />
-                  <GolfClashShotPad
-                    clubLabel={
-                      equippedClub.item.id === NONE_EQUIPMENT_ID
-                        ? `${selectedClub.id} · 未装备`
-                        : `${selectedClub.id} · ${equippedClub.item.brand} ${equippedClub.item.model}${
-                            equippedClub.shaft && equippedClub.shaft.id !== 'stock'
-                              ? ` (${equippedClub.shaft.model})`
-                              : ''
-                          }`
-                    }
-                    idealPowerPct={idealPowerPct}
-                    sweetHalfWidth={sweetHalfWidth}
-                    needleSpeedMultiplier={needleSpeedMultiplier}
-                    lieHazardHint={lieHazardHint}
-                    resetKey={`${course.id}-${holeIndex}-${roundInstanceIdRef.current}`}
-                    disabled={swingStage === 'FLIGHT'}
-                    onPullPowerChange={(pct, pulling) => {
-                      setPowerMeter(pct);
-                      setLockedPower(pct);
-                      setSwingStage(pulling ? 'POWER' : 'IDLE');
-                    }}
-                    onReleaseShot={(finalPower, finalAcc) => executeShot(finalPower, finalAcc)}
-                  />
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Hole Summary Panel (shown right below canvas when hole completes) */}
-          {phase === 'HOLE_SUMMARY' && (
-            <div className="rounded-2xl border-2 border-[#C59B42] bg-[#FAF7EE] p-5 shadow-md">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <span className="rounded-full bg-[#0E3B2B] px-3 py-1 text-xs font-bold text-[#E5C16C]">
-                    第 {currentHole.hole} 洞完赛战报
+              );
+            })()
+          ) : (
+            <div className="overflow-hidden rounded-2xl border-2 border-[#C59B42]/40 bg-[#0B2D21] shadow-lg">
+              {/* Ultra-Compact Stadium Top Strip */}
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0E3B2B] px-3 py-1.5 text-[11px] text-[#E5EFE9]">
+                <div className="flex items-center gap-2">
+                  <span className="font-bold text-[#E5C16C]">
+                    {humanPlayer.code} · 第 {strokesThisHole + (phase === 'PLAYING' ? 1 : 0)} 杆
                   </span>
-                  <p className="mt-2.5 text-sm font-bold text-[#0E3B2B]">{lastHoleBanter}</p>
+                  <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold">
+                    {lieLabel[lie]}
+                  </span>
+                  {lie === 'GREEN' && Math.abs(greenBreak * Math.min(1, distRemaining / 10)) >= 0.02 && (
+                    <span className="rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-bold text-[#FDE68A]">
+                      {greenBreak > 0
+                        ? `坡度 ↗ 右拐 ${Math.round(greenBreak * Math.min(1, distRemaining / 10) * 100)}`
+                        : `坡度 ↙ 左拐 ${Math.round(Math.abs(greenBreak) * Math.min(1, distRemaining / 10) * 100)}`}
+                    </span>
+                  )}
                 </div>
-                <button
-                  onClick={handleNextHole}
-                  className="cursor-pointer shrink-0 rounded-xl bg-[#0E3B2B] px-5 py-3 text-xs font-extrabold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C]"
-                >
-                  {holeIndex + 1 >= activeHoles.length
-                    ? '查看 18 洞最终颁奖台 🏆'
-                    : `进入第 ${currentHole.hole + 1} 洞 →`}
-                </button>
-              </div>
-
-              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                {flight.map((p) => {
-                  const s = scores[p.id]?.[holeIndex] ?? currentHole.par;
-                  const term = scoreTerm(s, currentHole.par);
-                  return (
-                    <div
-                      key={p.id}
-                      className={`rounded-xl border p-3 text-center ${
-                        p.id === humanPlayer.id
-                          ? 'border-[#C59B42] bg-white'
-                          : 'border-[#14533C]/12 bg-white/75'
+                <div className="flex items-center gap-2">
+                  {lie !== 'GREEN' && phase === 'PLAYING' && (
+                    <button
+                      type="button"
+                      disabled={swingStage === 'FLIGHT'}
+                      onClick={() => setAerialZoom((v) => !v)}
+                      className={`cursor-pointer inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold transition disabled:opacity-50 ${
+                        aerialZoom
+                          ? 'bg-[#C59B42] text-[#0E3B2B]'
+                          : 'bg-white/15 text-[#E5EFE9] hover:bg-white/25'
                       }`}
                     >
-                      <div className="text-xs font-bold text-[#0E3B2B]">
-                        {p.code} {p.id === humanPlayer.id ? '(你)' : ''}
-                      </div>
-                      <div className="font-mono-num mt-1 text-xl font-extrabold text-[#0E3B2B]">
-                        {s} 杆
-                      </div>
-                      <div className={`text-[11px] font-bold ${term.color}`}>{term.label}</div>
-                    </div>
-                  );
-                })}
+                      <Eye className="h-3 w-3" />
+                      {aerialZoom ? '切回挥杆' : '高空俯瞰'}
+                    </button>
+                  )}
+                  <div className="font-mono-num font-bold text-white">
+                    {lie === 'GREEN'
+                      ? `距洞 ${Math.max(1, Math.round(distRemaining * 3))} 尺`
+                      : `距旗 ${Math.round(distRemaining)} 码`}
+                  </div>
+                </div>
               </div>
+
+              {/* 2.5D Golf Scene Canvas with floating 1-line status ticker */}
+              <div className="relative">
+                <GolfSceneCanvas
+                  course={course}
+                  hole={currentHole}
+                  player={humanPlayer}
+                  spectators={flight.filter((p) => p.id !== humanPlayer.id)}
+                  avatarsMap={mergedAvatars}
+                  ball={ball}
+                  trail={trail}
+                  lie={lie}
+                  wind={wind}
+                  aimOffset={aimOffset}
+                  aimDepthFrac={aimDepthFrac}
+                  topspin={topspin}
+                  sidespin={sidespin}
+                  aerialZoom={aerialZoom}
+                  swingStage={swingStage}
+                  powerMeter={swingStage === 'ACCURACY' || swingStage === 'FLIGHT' ? lockedPower : powerMeter}
+                  clubId={selectedClub.id}
+                  distRemainingYards={distRemaining}
+                  greenBreak={greenBreak}
+                  strokesThisHole={strokesThisHole}
+                  flightAnim={flightAnim}
+                  onDragAim={handleCanvasDragAim}
+                />
+                <div className="pointer-events-none absolute right-2 bottom-1.5 left-2 truncate rounded-md bg-black/50 px-2.5 py-0.5 text-[10px] font-semibold text-[#F5ECD4] backdrop-blur-[1px]">
+                  💬 {statusBanner}
+                </div>
+              </div>
+
+              {/* Directly Glued Golf Clash Shot Console (ZERO gap from grass — always visible together!) */}
+              {phase === 'PLAYING' && (
+                <div className="space-y-2 border-t border-[#C59B42]/30 bg-gradient-to-b from-[#0E3B2B] to-[#08241A] p-2.5">
+                  {/* Slim Single-Row Club Selector + Aiming Fine-Tune */}
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="flex gap-1 overflow-x-auto pb-0.5">
+                      {lie === 'GREEN' ? (
+                        <span className="rounded-md bg-[#C59B42]/20 px-2.5 py-1 text-[11px] font-bold text-[#FDE68A]">
+                          ⛳ {PUTTER.label}（请按果岭坡度调整左右瞄准）
+                        </span>
+                      ) : (
+                        CLUBS.map((club) => {
+                          const active = selectedClub.id === club.id;
+                          const estYards = Math.round(
+                            club.baseYards *
+                              humanPlayer.power *
+                              (lie === 'ROUGH' ? 0.8 : lie === 'BUNKER' ? 0.64 : 1),
+                          );
+                          return (
+                            <button
+                              key={club.id}
+                              disabled={swingStage !== 'IDLE'}
+                              onClick={() => setSelectedClub(club)}
+                              className={`cursor-pointer shrink-0 rounded-md px-2 py-1 text-[10.5px] font-bold transition disabled:opacity-55 ${
+                                active
+                                  ? 'bg-[#C59B42] text-[#0E3B2B] shadow-xs'
+                                  : 'bg-white/10 text-[#DCEAE2] hover:bg-white/20'
+                              }`}
+                            >
+                              {club.id}{' '}
+                              <span className="font-mono-num opacity-85">{estYards}y</span>
+                            </button>
+                          );
+                        })
+                      )}
+                    </div>
+
+                    {/* Aiming Fine-Tuner (works for both fairway wind & green break!) */}
+                    <div className="inline-flex shrink-0 items-center gap-0.5 rounded-lg bg-black/35 p-0.5 text-[10.5px] text-white">
+                      <button
+                        disabled={swingStage === 'FLIGHT'}
+                        onClick={() => setAimOffset((v) => Math.max(-0.28, Math.round((v - 0.03) * 100) / 100))}
+                        className="cursor-pointer rounded p-1 hover:bg-white/15"
+                        title="向左微调瞄准"
+                      >
+                        <ChevronLeft className="h-3.5 w-3.5 text-[#E5C16C]" />
+                      </button>
+                      <span className="inline-flex items-center gap-1 px-1.5 font-semibold text-[#FDE68A]">
+                        <Crosshair className="h-3 w-3" />
+                        {aimOffset < -0.015
+                          ? `左瞄 ${Math.round(Math.abs(aimOffset) * 100)}`
+                          : aimOffset > 0.015
+                            ? `右瞄 ${Math.round(aimOffset * 100)}`
+                            : '瞄正中'}
+                      </span>
+                      <button
+                        disabled={swingStage === 'FLIGHT'}
+                        onClick={() => setAimOffset((v) => Math.min(0.28, Math.round((v + 0.03) * 100) / 100))}
+                        className="cursor-pointer rounded p-1 hover:bg-white/15"
+                        title="向右微调瞄准"
+                      >
+                        <ChevronRight className="h-3.5 w-3.5 text-[#E5C16C]" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Compact Side-by-Side Spin Dial + Pull-Back Pendulum Shot Pad */}
+                  <div className="flex items-stretch gap-2">
+                    <SpinBallControl
+                      topspin={topspin}
+                      sidespin={sidespin}
+                      compact
+                      disabled={lie === 'GREEN' || swingStage === 'FLIGHT'}
+                      onChange={(ts, ss) => {
+                        setTopspin(ts);
+                        setSidespin(ss);
+                      }}
+                    />
+                    <GolfClashShotPad
+                      clubLabel={
+                        equippedClub.item.id === NONE_EQUIPMENT_ID
+                          ? `${selectedClub.id} · 未装备`
+                          : `${selectedClub.id} · ${equippedClub.item.brand} ${equippedClub.item.model}${
+                              equippedClub.shaft && equippedClub.shaft.id !== 'stock'
+                                ? ` (${equippedClub.shaft.model})`
+                                : ''
+                            }`
+                      }
+                      idealPowerPct={idealPowerPct}
+                      sweetHalfWidth={sweetHalfWidth}
+                      needleSpeedMultiplier={needleSpeedMultiplier}
+                      lieHazardHint={lieHazardHint}
+                      resetKey={`${course.id}-${holeIndex}-${roundInstanceIdRef.current}`}
+                      disabled={swingStage === 'FLIGHT'}
+                      onPullPowerChange={(pct, pulling) => {
+                        setPowerMeter(pct);
+                        setLockedPower(pct);
+                        setSwingStage(pulling ? 'POWER' : 'IDLE');
+                      }}
+                      onReleaseShot={(finalPower, finalAcc) => executeShot(finalPower, finalAcc)}
+                    />
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>
