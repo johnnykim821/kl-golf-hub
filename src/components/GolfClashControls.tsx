@@ -194,22 +194,22 @@ export function GolfClashShotPad({
     // Start needle from randomized left or right side so player can't memorize fixed timing!
     const startFromLeft = Math.random() < 0.5;
     const startPos = startFromLeft ? 10 + Math.random() * 14 : 76 + Math.random() * 14;
-    pullRef.current = 24;
+    pullRef.current = 10;
     needleRef.current = startPos;
     dirRef.current = startFromLeft ? 1 : -1;
     setFrozenNeedleVal(null);
     setLastGrade(null);
-    setPullPct(24);
+    setPullPct(10);
     setNeedleVal(startPos);
     setIsPulling(true);
-    onPullPowerChange(24, true);
+    onPullPowerChange(10, true);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isPulling || disabled) return;
     const dy = Math.max(0, e.clientY - startYRef.current);
-    // Compact 66px drag = 100% power; up to 76px = 115% Overpower (keeps ball & canvas in one screen!)
-    const pct = Math.min(115, Math.max(15, Math.round((dy / 66) * 100)));
+    // Smooth 54px drag = 100% power; up to 62px = 115% Overpower (drag back near top <10% to cancel)
+    const pct = Math.min(115, Math.max(0, Math.round((dy / 54) * 100)));
     pullRef.current = pct;
     setPullPct(pct);
     onPullPowerChange(pct, true);
@@ -223,7 +223,8 @@ export function GolfClashShotPad({
     setPullPct(0);
     onPullPowerChange(0, false);
 
-    if (finalPower >= 18) {
+    // Fire shot on any genuine pull >= 10% (only dragging back up to the top cancels!)
+    if (finalPower >= 10) {
       // FREEZE needle right where the player released!
       setFrozenNeedleVal(finalAcc);
       setNeedleVal(finalAcc);
@@ -248,7 +249,8 @@ export function GolfClashShotPad({
   const isInPerfectNow = Math.abs(displayedNeedleVal - 50) <= sweetHalfWidth;
   const greatHalfWidth = Math.min(34, sweetHalfWidth * 2.3);
 
-  const ballOffsetPx = isPulling ? Math.min(54, (pullPct / 115) * 54) : 0;
+  // Exact pixel-matched 44px travel scale for BOTH golf ball and target power ring!
+  const ballOffsetPx = isPulling ? Math.min(44, (pullPct / 115) * 44) : 0;
   const shakeX = isOverpower ? Math.sin(needleVal * 1.9) * 3.5 : 0;
 
   const gradeBadge = (() => {
@@ -360,10 +362,10 @@ export function GolfClashShotPad({
               isOverpower
                 ? 'border-orange-400 shadow-[0_0_18px_rgba(249,115,22,0.8)]'
                 : isPulling && Math.abs(pullPct - idealPowerPct) <= 6
-                  ? 'border-[#38BDF8] shadow-[0_0_16px_rgba(56,189,248,0.85)]'
-                  : 'border-[#E5C16C]/55'
+                  ? 'border-[#FACC15] shadow-[0_0_16px_rgba(250,204,21,0.9)]'
+                  : 'border-[#E5C16C]/65'
             }`}
-            style={{ top: `${6 + Math.min(44, (idealPowerPct / 115) * 44)}px` }}
+            style={{ top: `${4 + Math.min(44, (idealPowerPct / 115) * 44)}px` }}
           />
 
           {/* Draggable 3D Golf Ball */}
@@ -385,7 +387,7 @@ export function GolfClashShotPad({
                 超力红区
               </span>
             ) : (
-              <span className="text-[#B8D2C3]">对准蓝圈松手</span>
+              <span className="text-[#B8D2C3]">对准金圈松手</span>
             )}
           </div>
         </div>

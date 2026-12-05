@@ -477,9 +477,10 @@ export function GolfGameSection({
   // Target ideal power % shown as gold marker on the power gauge
   const idealPowerPct = useMemo(() => {
     if (lie === 'GREEN') {
-      const maxPutYards = Math.max(12, Math.min(34, distRemaining * 1.45));
+      // Scale putting stroke smoothly down for short tap-ins (so 3ft putts sit comfortably at ~40-60% pull!)
+      const maxPutYards = Math.max(2.2, Math.min(34, distRemaining * 1.55));
       const adjusted = distRemaining / course.greenSpeed;
-      return Math.min(95, Math.max(15, Math.round((adjusted / maxPutYards) * 100)));
+      return Math.min(95, Math.max(20, Math.round((adjusted / maxPutYards) * 100)));
     }
     const lieFactor = lie === 'ROUGH' ? 0.8 : lie === 'BUNKER' ? 0.64 : 1.0;
     const gearDist = 1 + (equippedClub.item.distanceMod ?? 0);
@@ -597,7 +598,7 @@ export function GolfGameSection({
 
       // Putting physics on the green (distance-scaled Green Break + accurate remaining position!)
       if (lie === 'GREEN') {
-        const maxPutYards = Math.max(12, Math.min(34, distRemaining * 1.45));
+        const maxPutYards = Math.max(2.2, Math.min(34, distRemaining * 1.55));
         const rollYards = (powerPct / 100) * maxPutYards * course.greenSpeed;
         const distDiff = Math.abs(rollYards - distRemaining);
         // Short tap-ins feel less slope break than long lag putts
