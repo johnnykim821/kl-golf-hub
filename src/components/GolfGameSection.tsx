@@ -112,20 +112,28 @@ function drawRandomFlight(humanId: string): GamePlayer[] {
 }
 
 function createHoleWind(course: GameCourse): HoleWind {
-  const maxWind = course.id === 'the-mines' ? 14 : course.id === 'klgcc' ? 11 : 9;
-  const speed = Math.floor(Math.random() * maxWind) + 2;
+  const minWind = course.id === 'bukit-jalil' ? 4 : 6;
+  const maxWind = course.id === 'the-mines' ? 16 : course.id === 'klgcc' ? 15 : 12;
+  const speed = Math.floor(Math.random() * (maxWind - minWind + 1)) + minWind;
   const dirs: { dirX: number; dirY: number; label: string }[] = [
     { dirX: 0, dirY: 1, label: '顺风 ↑' },
     { dirX: 0, dirY: -1, label: '逆风 ↓' },
     { dirX: 1, dirY: 0, label: '右横风 →' },
     { dirX: -1, dirY: 0, label: '左横风 ←' },
-    { dirX: 0.7, dirY: 0.7, label: '右顺风 ↗' },
-    { dirX: -0.7, dirY: 0.7, label: '左顺风 ↖' },
-    { dirX: 0.7, dirY: -0.7, label: '右逆风 ↘' },
-    { dirX: -0.7, dirY: -0.7, label: '左逆风 ↙' },
+    { dirX: 0.75, dirY: 0.65, label: '右顺风 ↗' },
+    { dirX: -0.75, dirY: 0.65, label: '左顺风 ↖' },
+    { dirX: 0.75, dirY: -0.65, label: '右逆风 ↘' },
+    { dirX: -0.75, dirY: -0.65, label: '左逆风 ↙' },
   ];
   const pick = dirs[Math.floor(Math.random() * dirs.length)];
   return { speed, ...pick };
+}
+
+function createGreenBreak(course: GameCourse): number {
+  const maxBreak = course.id === 'klgcc' ? 0.16 : course.id === 'the-mines' ? 0.14 : 0.12;
+  const steps = [-1, -0.75, -0.5, 0, 0.5, 0.75, 1];
+  const pick = steps[Math.floor(Math.random() * steps.length)];
+  return Math.round(pick * maxBreak * 100) / 100;
 }
 
 function fairwayCenterAt(y: number, curve: number): number {
@@ -311,6 +319,7 @@ export function GolfGameSection({
   const [lie, setLie] = useState<BallLie>('TEE');
   const [strokesThisHole, setStrokesThisHole] = useState(0);
   const [wind, setWind] = useState<HoleWind>(() => createHoleWind(GAME_COURSES[0]));
+  const [greenBreak, setGreenBreak] = useState<number>(() => createGreenBreak(GAME_COURSES[0])); // -0.16 (breaks left) .. +0.16 (breaks right)
   const [aimOffset, setAimOffset] = useState(0); // -0.28 .. +0.28
   const [aimDepthFrac, setAimDepthFrac] = useState(0.72); // 0.35 .. 0.95 (target bullseye ring depth)
   const [topspin, setTopspin] = useState(0); // -5 (backspin) .. +5 (topspin)
@@ -382,6 +391,7 @@ export function GolfGameSection({
       setLie('TEE');
       setStrokesThisHole(0);
       setWind(w);
+      setGreenBreak(createGreenBreak(targetCourse));
       setAimOffset(0);
       setAimDepthFrac(0.72);
       setTopspin(0);
@@ -411,14 +421,42 @@ export function GolfGameSection({
     setupHole(0, course, humanPlayer);
   };
 
-  // Sweet spot width in accuracy meter (0..100 scale, centered at 50)
+  // Pro-challenge sweet spot width in accuracy meter (0..100 scale, centered at 50)
+  // Much tighter & truer to Golf Clash: ~4.0..7.8 (narrower in rough/bunker & on fast greens!)
   const sweetHalfWidth = useMemo(() => {
     const skill = lie === 'GREEN' ? humanPlayer.putting : humanPlayer.accuracy;
     const greenPenalty = lie === 'GREEN' ? 1 / course.greenSpeed : 1;
-    const gearForgive = 1 + (equippedClub.item.forgivenessMod ?? 0) * 2.5;
-    const base = lie === 'GREEN' ? 12 : 11;
-    return Math.max(5.5, Math.min(18.5, base * skill * selectedClub.forgiveness * gearForgive * greenPenalty));
+    const liePenalty = lie === 'BUNKER' ? 0.72 : lie === 'ROUGH' ? 0.84 : 1.0;
+    const gearForgive = 1 + (equippedClub.item.forgivenessMod ?? 0) * 2.0;
+    const base = lie === 'GREEN' ? 6.2 : 6.0;
+    return Math.max(
+      3.8,
+      Math.min(8.0, base * skill * selectedClub.forgiveness * gearForgive * greenPenalty * liePenalty),
+    );
   }, [humanPlayer, lie, selectedClub, equippedClub, course.greenSpeed]);
+
+  // Dynamic pendulum needle speed multiplier: faster on Driver/3W, Rough, Bunker & Championship courses!
+  const needleSpeedMultiplier = useMemo(() => {
+    let mult = course.id === 'klgcc' ? 1.08 : course.id === 'the-mines' ? 1.04 : 1.0;
+    if (lie === 'BUNKER') mult *= 1.35;
+    else if (lie === 'ROUGH') mult *= 1.22;
+    else if (lie === 'GREEN') mult *= 0.96;
+    else if (selectedClub.id === '1W') mult *= 1.15;
+    else if (selectedClub.id === '3W') mult *= 1.08;
+    return Math.round(mult * 100) / 100;
+  }, [course.id, lie, selectedClub.id]);
+
+  const lieHazardHint = useMemo(() => {
+    if (lie === 'BUNKER') return `🏖️ 沙坑 58% · 摆针 ${needleSpeedMultiplier}x`;
+    if (lie === 'ROUGH') return `🌿 长草 76% · 摆针 ${needleSpeedMultiplier}x`;
+    if (lie === 'GREEN') {
+      if (Math.abs(greenBreak) < 0.02) return '⛳ 平直果岭';
+      const dir = greenBreak > 0 ? `右偏坡 ↗（左瞄 ${Math.round(greenBreak * 100)}）` : `左偏坡 ↙（右瞄 ${Math.round(Math.abs(greenBreak) * 100)}）`;
+      return `⛳ 暗线：${dir}`;
+    }
+    if (selectedClub.id === '1W') return `🪵 一号木高难度 · 摆针 ${needleSpeedMultiplier}x`;
+    return null;
+  }, [lie, needleSpeedMultiplier, greenBreak, selectedClub.id]);
 
   // Target ideal power % shown as gold marker on the power gauge
   const idealPowerPct = useMemo(() => {
@@ -427,12 +465,12 @@ export function GolfGameSection({
       const adjusted = distRemaining / course.greenSpeed;
       return Math.min(95, Math.max(15, Math.round((adjusted / maxPutYards) * 100)));
     }
-    const lieFactor = lie === 'ROUGH' ? 0.85 : lie === 'BUNKER' ? 0.68 : 1.0;
+    const lieFactor = lie === 'ROUGH' ? 0.76 : lie === 'BUNKER' ? 0.58 : 1.0;
     const gearDist = 1 + (equippedClub.item.distanceMod ?? 0);
     const maxYards = selectedClub.baseYards * humanPlayer.power * gearDist * lieFactor;
-    const windHelp = wind.dirY * wind.speed * 0.9;
+    const windHelp = wind.dirY * wind.speed * (selectedClub.baseYards / 155) * 1.35;
     const needed = Math.max(10, distRemaining - windHelp);
-    return Math.min(98, Math.max(22, Math.round((needed / maxYards) * 100)));
+    return Math.min(100, Math.max(20, Math.round((needed / maxYards) * 100)));
   }, [lie, distRemaining, selectedClub, equippedClub, humanPlayer.power, wind, course.greenSpeed]);
 
   // Finish a hole (record human + simulate 3 AI teammates)
@@ -541,15 +579,19 @@ export function GolfGameSection({
       const accuracyRatio = errFromCenter / 50; // -1 .. +1
       const maxHoleStrokes = currentHole.par * 2; // Double Par cap (Par 3->6, Par 4->8, Par 5->10)
 
-      // Putting physics on the green
+      // Putting physics on the green (includes real Green Break slope + tighter speed & line check!)
       if (lie === 'GREEN') {
         const maxPutYards = Math.max(12, Math.min(34, distRemaining * 1.45));
         const rollYards = (powerPct / 100) * maxPutYards * course.greenSpeed;
         const distDiff = Math.abs(rollYards - distRemaining);
-        const lateralMissYards = Math.abs(accuracyRatio) * (distRemaining * 0.24);
+        // Net lateral error combines player aim vs green slope break + timing needle error!
+        const netLineErr = aimOffset + greenBreak + accuracyRatio * 0.22;
+        const lateralMissYards = Math.abs(netLineErr) * Math.max(3, distRemaining * 0.65);
+        const goodLine = Math.abs(netLineErr) <= (distRemaining <= 2.2 ? 0.085 : 0.055);
+        const goodSpeed = distDiff <= Math.max(0.85, distRemaining * 0.11);
         const holed =
-          (isSweet && distDiff <= Math.max(1.35, distRemaining * 0.16)) ||
-          (distRemaining <= 2.8 && Math.abs(errFromCenter) <= sweetHalfWidth * 1.45 && distDiff <= 1.8);
+          (isSweet && goodLine && goodSpeed) ||
+          (distRemaining <= 1.8 && Math.abs(errFromCenter) <= sweetHalfWidth * 1.5 && goodLine && distDiff <= 1.1);
 
         if (holed) {
           const term = scoreTerm(nextStroke, currentHole.par);
@@ -585,20 +627,22 @@ export function GolfGameSection({
           return;
         }
 
-        // Missed putt: move closer to pin
+        // Missed putt: move closer to pin with honest speed & break miss feedback
         const remainingAfter = Math.max(
-          0.9,
-          Math.min(distRemaining * 0.85, Math.hypot(distDiff, lateralMissYards)),
+          0.8,
+          Math.min(distRemaining * 0.92, Math.hypot(distDiff, lateralMissYards)),
         );
         const newY = Math.max(0.86, 1 - remainingAfter / currentHole.yards);
-        const newX = Math.max(-0.22, Math.min(0.22, accuracyRatio * 0.12));
+        const newX = Math.max(-0.24, Math.min(0.24, netLineErr * 0.75));
         const feetLeft = Math.max(2, Math.round(remainingAfter * 3));
         const feedback =
-          rollYards > distRemaining + 1.5
-            ? `力道略大推过了洞口，剩 ${feetLeft} 英尺`
-            : rollYards < distRemaining - 1.5
-              ? `推短了，还差 ${feetLeft} 英尺`
-              : `擦洞边而过！只剩 ${feetLeft} 英尺`;
+          !goodLine && Math.abs(greenBreak) >= 0.04
+            ? `果岭暗线拐偏了（${greenBreak > 0 ? '向右侧滑' : '向左侧滑'}），剩 ${feetLeft} 英尺`
+            : rollYards > distRemaining + 1.1
+              ? `推大了滚过洞口，剩 ${feetLeft} 英尺回推`
+              : rollYards < distRemaining - 1.1
+                ? `力道略短，还差 ${feetLeft} 英尺`
+                : `擦洞边涮出！还剩 ${feetLeft} 英尺`;
 
         setStatusBanner('⛳ 果岭推杆滚动中...');
         launchShotFlight(
@@ -630,25 +674,26 @@ export function GolfGameSection({
         return;
       }
 
-      // Full / Approach / Chip Shot physics (Golf Clash Overpower + Topspin/Backspin + Sidespin + Equipped Gear)
+      // Full / Approach / Chip Shot physics (Pro Golf Clash: stronger wind, rougher penalties, honest mishits!)
       const isOverpower = powerPct > 102;
-      const lieFactor = lie === 'ROUGH' ? 0.84 : lie === 'BUNKER' ? 0.66 : 1.0;
-      const mishitFactor = isSweet ? 1.0 : Math.max(0.74, 1 - Math.abs(accuracyRatio) * 0.24);
+      const lieFactor = lie === 'ROUGH' ? 0.76 : lie === 'BUNKER' ? 0.58 : 1.0;
+      const mishitFactor = isSweet ? 1.0 : Math.max(0.72, 1 - Math.abs(accuracyRatio) * 0.34);
       const gearDist = 1 + (equippedClub.item.distanceMod ?? 0);
-      const gearForgive = 1 + (equippedClub.item.forgivenessMod ?? 0) * 2;
+      const gearForgive = 1 + (equippedClub.item.forgivenessMod ?? 0) * 1.8;
       const rawCarry =
         selectedClub.baseYards * humanPlayer.power * gearDist * (powerPct / 100) * lieFactor * mishitFactor;
-      const windForward = wind.dirY * wind.speed * (selectedClub.baseYards / 180) * 1.1;
+      const windForward = wind.dirY * wind.speed * (selectedClub.baseYards / 155) * 1.4;
       const spinRollYards = topspin * 4.5; // +Topspin rolls further, -Backspin bites & stops faster!
       const totalYards = Math.max(12, Math.round(rawCarry + windForward + spinRollYards));
 
       const progressDelta = totalYards / currentHole.yards;
       let newY = ball.y + progressDelta;
-      const windLateral = (wind.dirX * wind.speed) / 95;
-      const spinLateral = sidespin * 0.055;
-      const opPenalty = isOverpower && !isSweet ? 1.25 : 1.0;
+      // Realistic crosswind push (must drag bullseye ring to compensate!)
+      const windLateral = (wind.dirX * wind.speed) / 56;
+      const spinLateral = sidespin * 0.058;
+      const opPenalty = isOverpower && !isSweet ? 1.38 : 1.0;
       const dispersion =
-        (accuracyRatio * (isSweet ? 0.11 : 0.58) * opPenalty) / (selectedClub.forgiveness * gearForgive);
+        (accuracyRatio * (isSweet ? 0.08 : 0.92) * opPenalty) / (selectedClub.forgiveness * gearForgive);
       let newX = ball.x + aimOffset + dispersion + windLateral + spinLateral;
       const shotTopspin = topspin;
       const shotSidespin = sidespin;
@@ -660,8 +705,8 @@ export function GolfGameSection({
 
       const distAfter = distanceToPinYards({ y: newY, x: newX }, currentHole);
 
-      // Rare miraculous chip-in / hole-in-one!
-      if (distAfter <= 1.6 && isSweet) {
+      // Truly rare miraculous chip-in / hole-in-one (must be dead-on <= 0.75 yd + PERFECT!)
+      if (distAfter <= 0.75 && isSweet) {
         const term = scoreTerm(nextStroke, currentHole.par);
         setStatusBanner(`✨ ${selectedClub.label} 完美起飞，直奔旗杆！！`);
         launchShotFlight(
@@ -741,8 +786,8 @@ export function GolfGameSection({
         return;
       }
 
-      // Check green landing
-      if (distAfter <= 24) {
+      // Check green landing (realistic 18-yard championship green radius!)
+      if (distAfter <= 18) {
         const greenPos = { y: Math.min(0.99, Math.max(0.88, newY)), x: Math.max(-0.22, Math.min(0.22, newX)) };
         const feet = Math.max(3, Math.round(distanceToPinYards(greenPos, currentHole) * 3));
         setStatusBanner(`🎯 ${selectedClub.label} 漂亮高弹道，飞向果岭！`);
@@ -863,6 +908,7 @@ export function GolfGameSection({
       equippedClub,
       humanPlayer,
       wind,
+      greenBreak,
       ball,
       aimOffset,
       topspin,
@@ -1778,8 +1824,8 @@ export function GolfGameSection({
   const lieLabel: Record<BallLie, string> = {
     TEE: '发球台 100%',
     FAIRWAY: '球道 100%',
-    ROUGH: '长草 84%',
-    BUNKER: '沙坑 66%',
+    ROUGH: '长草 76%',
+    BUNKER: '沙坑 58%',
     GREEN: '果岭推杆',
   };
 
@@ -1896,17 +1942,26 @@ export function GolfGameSection({
       )}
 
       {/* Main Arena Grid */}
-      <div className="grid gap-5 lg:grid-cols-12">
-        {/* Left: Overhead Hole Canvas + Swing Console */}
-        <div className="space-y-4 lg:col-span-8">
-          {/* Overhead SVG Golf Hole Visualization */}
-          <div className="overflow-hidden rounded-2xl border border-[#14533C]/20 bg-[#1B4D35] shadow-md">
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0E3B2B] px-4 py-2 text-xs text-[#E5EFE9]">
-              <div className="flex items-center gap-3">
+      <div className="grid gap-4 lg:grid-cols-12">
+        {/* Left: Unified Single-Screen Golf Canvas + Glued Control Dock (Desktop & Mobile 1-Screen!) */}
+        <div className="space-y-3 lg:col-span-8">
+          <div className="overflow-hidden rounded-2xl border-2 border-[#C59B42]/40 bg-[#0B2D21] shadow-lg">
+            {/* Ultra-Compact Stadium Top Strip */}
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0E3B2B] px-3 py-1.5 text-[11px] text-[#E5EFE9]">
+              <div className="flex items-center gap-2">
                 <span className="font-bold text-[#E5C16C]">
-                  {humanPlayer.code} · 本洞第 {strokesThisHole + (phase === 'PLAYING' ? 1 : 0)} 杆
+                  {humanPlayer.code} · 第 {strokesThisHole + (phase === 'PLAYING' ? 1 : 0)} 杆
                 </span>
-                <span className="rounded bg-white/15 px-2 py-0.5">{lieLabel[lie]}</span>
+                <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold">
+                  {lieLabel[lie]}
+                </span>
+                {lie === 'GREEN' && Math.abs(greenBreak) >= 0.02 && (
+                  <span className="rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-bold text-[#FDE68A]">
+                    {greenBreak > 0
+                      ? `坡度 ↗ 右拐 ${Math.round(greenBreak * 100)}`
+                      : `坡度 ↙ 左拐 ${Math.round(Math.abs(greenBreak) * 100)}`}
+                  </span>
+                )}
               </div>
               <div className="flex items-center gap-2">
                 {lie !== 'GREEN' && phase === 'PLAYING' && (
@@ -1914,56 +1969,161 @@ export function GolfGameSection({
                     type="button"
                     disabled={swingStage === 'FLIGHT'}
                     onClick={() => setAerialZoom((v) => !v)}
-                    className={`cursor-pointer inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition disabled:opacity-50 ${
+                    className={`cursor-pointer inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold transition disabled:opacity-50 ${
                       aerialZoom
                         ? 'bg-[#C59B42] text-[#0E3B2B]'
                         : 'bg-white/15 text-[#E5EFE9] hover:bg-white/25'
                     }`}
                   >
                     <Eye className="h-3 w-3" />
-                    {aerialZoom ? '切回球员视角' : '高空俯瞰落点'}
+                    {aerialZoom ? '切回挥杆' : '高空俯瞰'}
                   </button>
                 )}
                 <div className="font-mono-num font-bold text-white">
                   {lie === 'GREEN'
-                    ? `距洞口 ${Math.max(1, Math.round(distRemaining * 3))} 英尺`
-                    : `距旗杆 ${Math.round(distRemaining)} 码`}
+                    ? `距洞 ${Math.max(1, Math.round(distRemaining * 3))} 尺`
+                    : `距旗 ${Math.round(distRemaining)} 码`}
                 </div>
               </div>
             </div>
 
-            {/* Golf Clash 2.5D Scenic KL Course Canvas with Target Bullseye, Custom Avatars & 3D Chase Camera */}
-            <GolfSceneCanvas
-              course={course}
-              hole={currentHole}
-              player={humanPlayer}
-              spectators={flight.filter((p) => p.id !== humanPlayer.id)}
-              avatarsMap={mergedAvatars}
-              ball={ball}
-              trail={trail}
-              lie={lie}
-              wind={wind}
-              aimOffset={aimOffset}
-              aimDepthFrac={aimDepthFrac}
-              topspin={topspin}
-              sidespin={sidespin}
-              aerialZoom={aerialZoom}
-              swingStage={swingStage}
-              powerMeter={swingStage === 'ACCURACY' || swingStage === 'FLIGHT' ? lockedPower : powerMeter}
-              clubId={selectedClub.id}
-              distRemainingYards={distRemaining}
-              flightAnim={flightAnim}
-              onDragAim={handleCanvasDragAim}
-            />
-
-            {/* Status Commentary Bar */}
-            <div className="bg-[#0B2D21] px-4 py-2.5 text-xs text-[#F5ECD4]">
-              💬 {statusBanner}
+            {/* 2.5D Golf Scene Canvas with floating 1-line status ticker */}
+            <div className="relative">
+              <GolfSceneCanvas
+                course={course}
+                hole={currentHole}
+                player={humanPlayer}
+                spectators={flight.filter((p) => p.id !== humanPlayer.id)}
+                avatarsMap={mergedAvatars}
+                ball={ball}
+                trail={trail}
+                lie={lie}
+                wind={wind}
+                aimOffset={aimOffset}
+                aimDepthFrac={aimDepthFrac}
+                topspin={topspin}
+                sidespin={sidespin}
+                aerialZoom={aerialZoom}
+                swingStage={swingStage}
+                powerMeter={swingStage === 'ACCURACY' || swingStage === 'FLIGHT' ? lockedPower : powerMeter}
+                clubId={selectedClub.id}
+                distRemainingYards={distRemaining}
+                flightAnim={flightAnim}
+                onDragAim={handleCanvasDragAim}
+              />
+              <div className="pointer-events-none absolute right-2 bottom-1.5 left-2 truncate rounded-md bg-black/50 px-2.5 py-0.5 text-[10px] font-semibold text-[#F5ECD4] backdrop-blur-[1px]">
+                💬 {statusBanner}
+              </div>
             </div>
+
+            {/* Directly Glued Golf Clash Shot Console (ZERO gap from grass — always visible together!) */}
+            {phase === 'PLAYING' && (
+              <div className="space-y-2 border-t border-[#C59B42]/30 bg-gradient-to-b from-[#0E3B2B] to-[#08241A] p-2.5">
+                {/* Slim Single-Row Club Selector + Aiming Fine-Tune */}
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex gap-1 overflow-x-auto pb-0.5">
+                    {lie === 'GREEN' ? (
+                      <span className="rounded-md bg-[#C59B42]/20 px-2.5 py-1 text-[11px] font-bold text-[#FDE68A]">
+                        ⛳ {PUTTER.label}（请按果岭坡度调整左右瞄准）
+                      </span>
+                    ) : (
+                      CLUBS.map((club) => {
+                        const active = selectedClub.id === club.id;
+                        const estYards = Math.round(
+                          club.baseYards *
+                            humanPlayer.power *
+                            (lie === 'ROUGH' ? 0.76 : lie === 'BUNKER' ? 0.58 : 1),
+                        );
+                        return (
+                          <button
+                            key={club.id}
+                            disabled={swingStage !== 'IDLE'}
+                            onClick={() => setSelectedClub(club)}
+                            className={`cursor-pointer shrink-0 rounded-md px-2 py-1 text-[10.5px] font-bold transition disabled:opacity-55 ${
+                              active
+                                ? 'bg-[#C59B42] text-[#0E3B2B] shadow-xs'
+                                : 'bg-white/10 text-[#DCEAE2] hover:bg-white/20'
+                            }`}
+                          >
+                            {club.id}{' '}
+                            <span className="font-mono-num opacity-85">{estYards}y</span>
+                          </button>
+                        );
+                      })
+                    )}
+                  </div>
+
+                  {/* Aiming Fine-Tuner (works for both fairway wind & green break!) */}
+                  <div className="inline-flex shrink-0 items-center gap-0.5 rounded-lg bg-black/35 p-0.5 text-[10.5px] text-white">
+                    <button
+                      disabled={swingStage === 'FLIGHT'}
+                      onClick={() => setAimOffset((v) => Math.max(-0.28, Math.round((v - 0.03) * 100) / 100))}
+                      className="cursor-pointer rounded p-1 hover:bg-white/15"
+                      title="向左微调瞄准"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5 text-[#E5C16C]" />
+                    </button>
+                    <span className="inline-flex items-center gap-1 px-1.5 font-semibold text-[#FDE68A]">
+                      <Crosshair className="h-3 w-3" />
+                      {aimOffset < -0.015
+                        ? `左瞄 ${Math.round(Math.abs(aimOffset) * 100)}`
+                        : aimOffset > 0.015
+                          ? `右瞄 ${Math.round(aimOffset * 100)}`
+                          : '瞄正中'}
+                    </span>
+                    <button
+                      disabled={swingStage === 'FLIGHT'}
+                      onClick={() => setAimOffset((v) => Math.min(0.28, Math.round((v + 0.03) * 100) / 100))}
+                      className="cursor-pointer rounded p-1 hover:bg-white/15"
+                      title="向右微调瞄准"
+                    >
+                      <ChevronRight className="h-3.5 w-3.5 text-[#E5C16C]" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Compact Side-by-Side Spin Dial + Pull-Back Pendulum Shot Pad */}
+                <div className="flex items-stretch gap-2">
+                  <SpinBallControl
+                    topspin={topspin}
+                    sidespin={sidespin}
+                    compact
+                    disabled={lie === 'GREEN' || swingStage === 'FLIGHT'}
+                    onChange={(ts, ss) => {
+                      setTopspin(ts);
+                      setSidespin(ss);
+                    }}
+                  />
+                  <GolfClashShotPad
+                    clubLabel={
+                      equippedClub.item.id === NONE_EQUIPMENT_ID
+                        ? `${selectedClub.id} · 未装备`
+                        : `${selectedClub.id} · ${equippedClub.item.brand} ${equippedClub.item.model}${
+                            equippedClub.shaft && equippedClub.shaft.id !== 'stock'
+                              ? ` (${equippedClub.shaft.model})`
+                              : ''
+                          }`
+                    }
+                    idealPowerPct={idealPowerPct}
+                    sweetHalfWidth={sweetHalfWidth}
+                    needleSpeedMultiplier={needleSpeedMultiplier}
+                    lieHazardHint={lieHazardHint}
+                    resetKey={`${course.id}-${holeIndex}-${roundInstanceIdRef.current}`}
+                    disabled={swingStage === 'FLIGHT'}
+                    onPullPowerChange={(pct, pulling) => {
+                      setPowerMeter(pct);
+                      setLockedPower(pct);
+                      setSwingStage(pulling ? 'POWER' : 'IDLE');
+                    }}
+                    onReleaseShot={(finalPower, finalAcc) => executeShot(finalPower, finalAcc)}
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Either Hole Summary Panel OR Swing Controls */}
-          {phase === 'HOLE_SUMMARY' ? (
+          {/* Hole Summary Panel (shown right below canvas when hole completes) */}
+          {phase === 'HOLE_SUMMARY' && (
             <div className="rounded-2xl border-2 border-[#C59B42] bg-[#FAF7EE] p-5 shadow-md">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
@@ -2005,115 +2165,6 @@ export function GolfGameSection({
                     </div>
                   );
                 })}
-              </div>
-            </div>
-          ) : (
-            <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm space-y-4">
-              {/* Club Selector & Aiming */}
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-wrap gap-1.5">
-                  {lie === 'GREEN' ? (
-                    <span className="rounded-lg bg-[#0E3B2B] px-3 py-1.5 text-xs font-bold text-[#E5C16C]">
-                      ⛳ 已自动切换：{PUTTER.label}
-                    </span>
-                  ) : (
-                    CLUBS.map((club) => {
-                      const active = selectedClub.id === club.id;
-                      const estYards = Math.round(
-                        club.baseYards *
-                          humanPlayer.power *
-                          (lie === 'ROUGH' ? 0.84 : lie === 'BUNKER' ? 0.66 : 1),
-                      );
-                      return (
-                        <button
-                          key={club.id}
-                          disabled={swingStage !== 'IDLE'}
-                          onClick={() => setSelectedClub(club)}
-                          className={`cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-semibold transition disabled:opacity-60 ${
-                            active
-                              ? 'bg-[#0E3B2B] text-[#E5C16C]'
-                              : 'bg-[#F3F1E8] text-[#35493E] hover:bg-[#E8F0EC]'
-                          }`}
-                        >
-                          {club.id}{' '}
-                          <span className="font-mono-num opacity-80">{estYards}y</span>
-                        </button>
-                      );
-                    })
-                  )}
-                </div>
-
-                {/* Aiming Adjuster */}
-                <div className="inline-flex items-center gap-1 rounded-lg bg-[#F3F1E8] p-1 text-xs">
-                  <button
-                    disabled={swingStage === 'FLIGHT'}
-                    onClick={() => setAimOffset((v) => Math.max(-0.28, Math.round((v - 0.04) * 100) / 100))}
-                    className="cursor-pointer rounded p-1 hover:bg-white"
-                    title="向左微调靶心"
-                  >
-                    <ChevronLeft className="h-4 w-4 text-[#0E3B2B]" />
-                  </button>
-                  <span className="inline-flex items-center gap-1 px-1.5 text-[11px] font-semibold text-[#0E3B2B]">
-                    <Crosshair className="h-3 w-3 text-[#C59B42]" />
-                    {aimOffset < -0.02
-                      ? `左瞄 ${Math.round(Math.abs(aimOffset) * 100)}`
-                      : aimOffset > 0.02
-                        ? `右瞄 ${Math.round(aimOffset * 100)}`
-                        : '瞄正中（可拖靶心）'}
-                  </span>
-                  <button
-                    disabled={swingStage === 'FLIGHT'}
-                    onClick={() => setAimOffset((v) => Math.min(0.28, Math.round((v + 0.04) * 100) / 100))}
-                    className="cursor-pointer rounded p-1 hover:bg-white"
-                    title="向右微调靶心"
-                  >
-                    <ChevronRight className="h-4 w-4 text-[#0E3B2B]" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Golf Clash Pro Control Deck: Interactive Spin Ball + Pull-Back Pendulum Shot Pad */}
-              <div className="grid gap-4 sm:grid-cols-12">
-                <div className="sm:col-span-4 flex flex-col justify-between gap-2">
-                  <SpinBallControl
-                    topspin={topspin}
-                    sidespin={sidespin}
-                    disabled={lie === 'GREEN' || swingStage === 'FLIGHT'}
-                    onChange={(ts, ss) => {
-                      setTopspin(ts);
-                      setSidespin(ss);
-                    }}
-                  />
-                  <div className="rounded-xl border border-[#14533C]/12 bg-[#FAF7EE] px-3 py-2 text-[11px] text-[#4A5E53]">
-                    💡 <strong>高手贴士：</strong>
-                    {lie === 'GREEN'
-                      ? '果岭推杆请看准方向线，下拉至蓝圈并对准 ★ PERFECT 松手即可稳推进洞！'
-                      : '可直接在上方球道画面拖动红黄靶心抵消横风；拉过 102% 触发 OVERPOWER 超远轰炸！'}
-                  </div>
-                </div>
-
-                <div className="sm:col-span-8">
-                  <GolfClashShotPad
-                    clubLabel={
-                      equippedClub.item.id === NONE_EQUIPMENT_ID
-                        ? `${selectedClub.id} · 未装备`
-                        : `${selectedClub.id} · ${equippedClub.item.brand} ${equippedClub.item.model}${
-                            equippedClub.shaft && equippedClub.shaft.id !== 'stock'
-                              ? ` (${equippedClub.shaft.model})`
-                              : ''
-                          }`
-                    }
-                    idealPowerPct={idealPowerPct}
-                    sweetHalfWidth={sweetHalfWidth}
-                    disabled={swingStage === 'FLIGHT'}
-                    onPullPowerChange={(pct, pulling) => {
-                      setPowerMeter(pct);
-                      setLockedPower(pct);
-                      setSwingStage(pulling ? 'POWER' : 'IDLE');
-                    }}
-                    onReleaseShot={(finalPower, finalAcc) => executeShot(finalPower, finalAcc)}
-                  />
-                </div>
               </div>
             </div>
           )}

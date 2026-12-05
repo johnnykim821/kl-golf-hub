@@ -2078,7 +2078,7 @@ export function GolfSceneCanvas({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className="block aspect-[840/440] w-full touch-none select-none bg-[#1B4D35] cursor-crosshair"
+      className="block aspect-[840/440] max-h-[42vh] w-full touch-none select-none bg-[#1B4D35] cursor-crosshair sm:max-h-[48vh]"
       aria-label={`${course.nameZh} 第 ${hole.hole} 洞 决战高尔夫实景球场`}
     />
   );
