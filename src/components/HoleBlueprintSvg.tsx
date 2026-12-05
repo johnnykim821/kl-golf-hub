@@ -13,7 +13,77 @@ import {
 } from 'lucide-react';
 import { getCourseHolePlans, type CourseHolePlan } from '../data/allCourseHoles';
 import realCourseMapsRaw from '../data/realCourseMaps.json';
+import officialHoleMapsRaw from '../data/officialHoleMaps.json';
 import coursesJson from '../data/courses.json';
+
+interface OfficialHoleCourseBundle {
+  kind: 'official-diagram' | 'official-aerial';
+  label: string;
+  count: number;
+  holes: Record<string, string>;
+}
+
+const OFFICIAL_HOLE_MAPS = officialHoleMapsRaw as unknown as Record<
+  string,
+  OfficialHoleCourseBundle
+>;
+
+function getOfficialHoleImage(
+  courseId: string,
+  holeNumber: number,
+): { src: string; kind: 'official-diagram' | 'official-aerial'; label: string } | null {
+  const bundle = OFFICIAL_HOLE_MAPS[courseId];
+  const rel = bundle?.holes?.[String(holeNumber)];
+  if (!bundle || !rel) return null;
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+  return { src: `${base}${rel}`, kind: bundle.kind, label: bundle.label };
+}
+
+/**
+ * Builds an organic tapered polygon ribbon hugging a real GPS centerline polyline
+ * (so OSM courses with hole lines but no fairway polygons still render like a lush yardage book!).
+ */
+function buildCenterlineRibbon(
+  pts: [number, number][],
+  halfWidthAt: (frac: number) => number,
+): string {
+  if (pts.length < 2) return '';
+  // Resample polyline gently so curves & pinch zones look smooth
+  const dense: [number, number][] = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x1, y1] = pts[i];
+    const [x2, y2] = pts[i + 1];
+    const steps = 4;
+    for (let s = 0; s < steps; s++) {
+      const f = s / steps;
+      dense.push([x1 + (x2 - x1) * f, y1 + (y2 - y1) * f]);
+    }
+  }
+  dense.push(pts[pts.length - 1]);
+
+  const leftSide: [number, number][] = [];
+  const rightSide: [number, number][] = [];
+  const n = dense.length;
+
+  for (let i = 0; i < n; i++) {
+    const prev = dense[Math.max(0, i - 1)];
+    const next = dense[Math.min(n - 1, i + 1)];
+    const dx = next[0] - prev[0];
+    const dy = next[1] - prev[1];
+    const len = Math.hypot(dx, dy) || 1;
+    // Perpendicular unit normal
+    const nx = -dy / len;
+    const ny = dx / len;
+    const frac = i / Math.max(1, n - 1);
+    const hw = halfWidthAt(frac);
+    leftSide.push([dense[i][0] + nx * hw, dense[i][1] + ny * hw]);
+    rightSide.unshift([dense[i][0] - nx * hw, dense[i][1] - ny * hw]);
+  }
+
+  return [...leftSide, ...rightSide]
+    .map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`)
+    .join(' ');
+}
 
 interface RealOsmHoleMap {
   hole: number;
@@ -39,15 +109,15 @@ const REAL_MAPS = realCourseMapsRaw as unknown as Record<string, RealCourseMapBu
 
 export const OFFICIAL_COURSE_GUIDE_URLS: Record<string, { label: string; url: string }> = {
   'bukit-jalil': { label: 'Berjaya Clubs 武吉加里尔官网', url: 'https://www.berjayaclubs.com/jalil/' },
-  klgcc: { label: 'KLGCC 西场官方逐洞图', url: 'https://www.klgcc.com/golf/the-courses/west-course' },
-  'the-mines': { label: 'The Mines 官网球场指南', url: 'https://www.theminesgolf.com/' },
-  'kota-permai': { label: 'Kota Permai 官方 18 洞图', url: 'https://www.kotapermai.com.my/' },
-  saujana: { label: 'Saujana Palm 官方逐洞图', url: 'https://www.saujanagolf.com.my/palmcourse/' },
-  glenmarie: { label: 'Glenmarie 官网球场指南', url: 'https://www.glenmarie.com.my/' },
-  tropicana: { label: 'Tropicana 官网球场指南', url: 'https://www.tropicanagolf.com/' },
-  'palm-garden': { label: 'Palm Garden 官网球场指南', url: 'https://www.palmgardengolf.com/' },
+  klgcc: { label: 'KLGCC 西场官方逐洞图', url: 'https://www.klgcc.com/golf/courses/west-course' },
+  'the-mines': { label: 'The Mines 官网球场指南', url: 'https://www.theminesgolf.com/course-guide' },
+  'kota-permai': { label: 'Kota Permai 官方 18 洞图', url: 'https://www.kotapermai.com.my/golf/' },
+  saujana: { label: 'Saujana Palm 官方逐洞图', url: 'https://www.saujanagolf.com.my/' },
+  glenmarie: { label: 'Glenmarie Garden 官方图', url: 'https://www.glenmarie.com.my/golf/garden-course' },
+  tropicana: { label: 'Tropicana 官网球场指南', url: 'https://tropicanagolf.com/the-club/golf-course' },
+  'palm-garden': { label: 'Palm Garden 官网球场指南', url: 'https://www.palmgardengolf.com/golf-courses/eugenia' },
   rsgc: { label: 'RSGC 皇家雪兰莪官网', url: 'https://www.thersgc.com/' },
-  kgns: { label: 'KGNS 梳邦国家官网', url: 'https://www.subanggolf.com/' },
+  kgns: { label: 'KGNS 梳邦国家官方码数本', url: 'https://www.subanggolf.com/putra-course' },
   'seri-selangor': { label: 'Seri Selangor 官网', url: 'https://www.seriselangor.com/' },
   'sungai-long': { label: 'Sungai Long 官网', url: 'https://www.slgcc.com.my/' },
   kinrara: { label: 'Kinrara Golf 球场信息', url: 'https://www.kinraragolf.com/' },
@@ -78,8 +148,51 @@ export function HoleBlueprintSvg({
   compact = false,
   showRoute = true,
 }: HoleBlueprintSvgProps) {
+  const officialImg = getOfficialHoleImage(courseId, hole.hole);
   const realHole = getRealHoleGeometry(courseId, hole.hole);
   const displayYards = yards ?? hole.whiteYards;
+
+  // Priority 1: REAL Official Club Original Scorecard Diagram / Drone Aerial (90 official maps across 5 clubs!)
+  if (officialImg) {
+    const isAerial = officialImg.kind === 'official-aerial';
+    return (
+      <div
+        className={`relative overflow-hidden rounded-xl border border-[#C59B42]/50 shadow-inner ${
+          isAerial ? 'bg-[#0E3B2B]' : 'bg-white'
+        }`}
+      >
+        {/* Top Printed Header Stamp */}
+        <div className="pointer-events-none absolute top-2 left-2 z-10 rounded-md bg-[#0E3B2B]/90 px-2 py-0.5 text-[10px] font-extrabold text-[#E5C16C] shadow">
+          HOLE {hole.hole} · PAR {hole.par}
+        </div>
+
+        <img
+          src={officialImg.src}
+          alt={`${courseId} 第 ${hole.hole} 洞官方球洞图`}
+          loading="lazy"
+          className={`block w-full ${
+            isAerial
+              ? compact
+                ? 'h-40 object-cover'
+                : 'h-[300px] object-cover'
+              : compact
+                ? 'h-48 object-contain p-2 pt-7 pb-7'
+                : 'h-[330px] object-contain p-3 pt-8 pb-8'
+          }`}
+        />
+
+        {/* Bottom Yardage & Official Source Stamp */}
+        <div className="pointer-events-none absolute right-2 bottom-2 left-2 z-10 flex items-center justify-between gap-1">
+          <span className="font-mono-num rounded bg-[#0E3B2B]/90 px-2 py-0.5 text-[9.5px] font-bold text-white shadow">
+            {displayYards} YDS
+          </span>
+          <span className="rounded bg-emerald-800/90 px-2 py-0.5 text-[9px] font-bold text-[#A7F3D0] shadow">
+            {isAerial ? '官网航拍图' : '官网原版图'}
+          </span>
+        </div>
+      </div>
+    );
+  }
 
   // Vertical Scorecard Portrait Aspect Ratio (just like real club yardage books & scorecards!)
   const W = 220;
@@ -87,6 +200,7 @@ export function HoleBlueprintSvg({
   const padX = 24;
   const topY = 38;
   const botY = H - 36;
+  const stripePatternId = `fairway-stripes-${courseId}-${hole.hole}-${compact ? 'c' : 'f'}`;
 
   if (realHole) {
     // Compute clean bounding box from real GPS hole line + nearby greens/bunkers
@@ -125,11 +239,30 @@ export function HoleBlueprintSvg({
 
     const teeSvg = toSvg(realHole.line[0]);
     const greenSvg = toSvg(realHole.line[realHole.line.length - 1]);
+    const lineSvgPts: [number, number][] = realHole.line.map((p) => toSvg(p));
     const linePtsStr = polyStr(realHole.line);
 
-    // Synthesize a clean organic fairway band along the real GPS centerline ONLY if OSM didn't map fairway polygons
+    // Synthesize a rich organic yardage-book fairway ribbon along the real GPS centerline ONLY if OSM didn't map fairway polygons
     const hasRealFairways = realHole.fairways.length > 0;
     const hasRealGreens = realHole.greens.length > 0;
+    const hasRealBunkers = realHole.bunkers.length > 0;
+
+    const roughRibbonPts = !hasRealFairways
+      ? buildCenterlineRibbon(lineSvgPts, (f) => {
+          const baseW = hole.par === 3 ? 20 : 28 * hole.fairwayWidth;
+          const taper = f < 0.14 ? 0.62 + f * 2.5 : f > 0.88 ? 0.85 : 1.0 + Math.sin(f * Math.PI * 2) * 0.12;
+          return baseW * taper;
+        })
+      : '';
+
+    const fairwayRibbonPts = !hasRealFairways
+      ? buildCenterlineRibbon(lineSvgPts, (f) => {
+          if (hole.par === 3 && f < 0.72) return 7;
+          const baseW = hole.par === 3 ? 11 : 17.5 * hole.fairwayWidth;
+          const shape = f < 0.16 ? 0.45 + f * 3.1 : f > 0.88 ? 0.65 : 0.92 + Math.sin(f * Math.PI * 3) * 0.16;
+          return baseW * shape;
+        })
+      : '';
 
     // 100yd / 150yd / 200yd arcs from real green (1 yd = 0.9144 m)
     const yardArcs = hole.par === 3 ? [] : hole.par === 4 ? [100, 150] : [100, 150, 200];
@@ -140,23 +273,30 @@ export function HoleBlueprintSvg({
         className="block w-full select-none rounded-xl border border-[#C59B42]/45 bg-[#F6F1E2] shadow-inner"
         aria-label={`第 ${hole.hole} 洞官方记分卡实测平面图`}
       >
+        <defs>
+          <pattern id={stripePatternId} width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+            <rect width="10" height="10" fill="#88CE7B" />
+            <rect width="5" height="10" fill="#99DA8C" />
+          </pattern>
+        </defs>
+
         {/* Warm Ivory Printed Scorecard Paper Background */}
         <rect x="0" y="0" width={W} height={H} rx="10" fill="#F6F1E2" />
         {/* Subtle inner yardage book frame */}
-        <rect x="5" y="5" width={W - 10} height={H - 10} rx="7" fill="#E6EFE1" stroke="#C59B42" strokeWidth="1" />
+        <rect x="5" y="5" width={W - 10} height={H - 10} rx="7" fill="#DCEAD4" stroke="#C59B42" strokeWidth="1" />
 
         {/* Subtle topographic terrain lines */}
         <path
           d={`M 10 ${H * 0.28} Q ${W * 0.5} ${H * 0.22} ${W - 10} ${H * 0.31}`}
           fill="none"
-          stroke="#C8DBC0"
+          stroke="#BFD5B6"
           strokeWidth="1"
           strokeDasharray="3 4"
         />
         <path
           d={`M 10 ${H * 0.68} Q ${W * 0.5} ${H * 0.74} ${W - 10} ${H * 0.64}`}
           fill="none"
-          stroke="#C8DBC0"
+          stroke="#BFD5B6"
           strokeWidth="1"
           strokeDasharray="3 4"
         />
@@ -166,79 +306,147 @@ export function HoleBlueprintSvg({
           <g key={`w-${idx}`}>
             <polygon
               points={polyStr(poly)}
-              fill="#65B8DF"
-              stroke="#2C7DA8"
+              fill="#5AB4DE"
+              stroke="#22719C"
               strokeWidth="1.2"
-              opacity="0.9"
+              opacity="0.92"
             />
           </g>
         ))}
 
-        {/* Real Fairways (OSM Polygons) OR Real-Centerline Corridor */}
+        {/* Real Fairways (OSM Polygons) OR Lush Sculpted Yardage-Book Corridor hugging Real GPS Line */}
         {hasRealFairways ? (
           realHole.fairways.map((poly, idx) => (
             <polygon
               key={`fw-${idx}`}
               points={polyStr(poly)}
-              fill="#8FD183"
-              stroke="#4C9B53"
+              fill={`url(#${stripePatternId})`}
+              stroke="#46924D"
               strokeWidth="1.2"
             />
           ))
         ) : (
-          <polyline
-            points={linePtsStr}
-            fill="none"
-            stroke="#8FD183"
-            strokeWidth={Math.max(18, 30 * scale)}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <g>
+            {/* Dark-green rough tree-lined boundary */}
+            <polygon points={roughRibbonPts} fill="#5B9E5C" opacity="0.45" />
+            {/* Mowed-stripe organic fairway hugging real GPS dogleg! */}
+            <polygon
+              points={fairwayRibbonPts}
+              fill={`url(#${stripePatternId})`}
+              stroke="#46924D"
+              strokeWidth="1.2"
+            />
+            {/* Flanking tropical tree canopy accents */}
+            {[0.25, 0.52, 0.76].map((frac, ti) => {
+              const pIdx = Math.min(lineSvgPts.length - 1, Math.round(frac * (lineSvgPts.length - 1)));
+              const [cx, cy] = lineSvgPts[pIdx];
+              const side = ti % 2 === 0 ? -1 : 1;
+              const tx = Math.max(18, Math.min(W - 18, cx + side * 36));
+              return (
+                <g key={`tr-${ti}`} opacity="0.72">
+                  <circle cx={tx} cy={cy} r="9.5" fill="#3D7C47" />
+                  <circle cx={tx - 3} cy={cy - 3} r="5.5" fill="#63A867" />
+                </g>
+              );
+            })}
+          </g>
         )}
 
-        {/* Real Tee Boxes */}
-        {realHole.tees.map((poly, idx) => (
-          <polygon
-            key={`tee-${idx}`}
-            points={polyStr(poly)}
-            fill="#5BB365"
-            stroke="#1F5C38"
-            strokeWidth="1"
-          />
-        ))}
+        {/* Real Tee Boxes OR Classic 3-Marker Tee Pad */}
+        {realHole.tees.length > 0 ? (
+          realHole.tees.map((poly, idx) => (
+            <polygon
+              key={`tee-${idx}`}
+              points={polyStr(poly)}
+              fill="#5BB365"
+              stroke="#1F5C38"
+              strokeWidth="1"
+            />
+          ))
+        ) : (
+          <g>
+            <rect
+              x={teeSvg[0] - 12}
+              y={teeSvg[1] - 5}
+              width="24"
+              height="10"
+              rx="3"
+              fill="#5BB365"
+              stroke="#1F5C38"
+              strokeWidth="1"
+            />
+            <circle cx={teeSvg[0] - 6} cy={teeSvg[1]} r="1.8" fill="#2563EB" />
+            <circle cx={teeSvg[0]} cy={teeSvg[1]} r="1.8" fill="#FFFFFF" stroke="#0E3B2B" strokeWidth="0.5" />
+            <circle cx={teeSvg[0] + 6} cy={teeSvg[1]} r="1.8" fill="#DC2626" />
+          </g>
+        )}
 
-        {/* Real Sand Bunkers (OSM Polygons with printed bevel!) */}
-        {realHole.bunkers.map((poly, idx) => (
-          <polygon
-            key={`bk-${idx}`}
-            points={polyStr(poly)}
-            fill="#F4E3B2"
-            stroke="#B69652"
-            strokeWidth="1.1"
-          />
-        ))}
+        {/* Real Sand Bunkers (OSM Polygons) OR Greenside Strategic Bunkers */}
+        {hasRealBunkers ? (
+          realHole.bunkers.map((poly, idx) => (
+            <polygon
+              key={`bk-${idx}`}
+              points={polyStr(poly)}
+              fill="#F5E5B8"
+              stroke="#B69652"
+              strokeWidth="1.1"
+            />
+          ))
+        ) : (
+          <g>
+            {(hole.bunker === 'left' || hole.bunker === 'both') && (
+              <path
+                d={`M ${greenSvg[0] - 24} ${greenSvg[1] - 3} Q ${greenSvg[0] - 30} ${greenSvg[1] + 10} ${greenSvg[0] - 16} ${greenSvg[1] + 13} Q ${greenSvg[0] - 12} ${greenSvg[1] + 4} ${greenSvg[0] - 16} ${greenSvg[1] - 3} Z`}
+                fill="#F5E5B8"
+                stroke="#B69652"
+                strokeWidth="1.1"
+              />
+            )}
+            {(hole.bunker === 'right' || hole.bunker === 'both') && (
+              <path
+                d={`M ${greenSvg[0] + 16} ${greenSvg[1] - 3} Q ${greenSvg[0] + 30} ${greenSvg[1] + 4} ${greenSvg[0] + 22} ${greenSvg[1] + 14} Q ${greenSvg[0] + 13} ${greenSvg[1] + 9} ${greenSvg[0] + 15} ${greenSvg[1] - 2} Z`}
+                fill="#F5E5B8"
+                stroke="#B69652"
+                strokeWidth="1.1"
+              />
+            )}
+            {hole.bunker === 'front' && (
+              <ellipse cx={greenSvg[0]} cy={greenSvg[1] + 18} rx="14" ry="6" fill="#F5E5B8" stroke="#B69652" strokeWidth="1.1" />
+            )}
+          </g>
+        )}
 
-        {/* Real Putting Greens (OSM Polygons) */}
+        {/* Real Putting Greens (OSM Polygons) OR Sculpted Peanut Green with Contour */}
         {hasRealGreens ? (
           realHole.greens.map((poly, idx) => (
             <polygon
               key={`gr-${idx}`}
               points={polyStr(poly)}
-              fill="#4EB961"
+              fill="#46B85B"
               stroke="#14533C"
               strokeWidth="1.3"
             />
           ))
         ) : (
-          <ellipse
-            cx={greenSvg[0]}
-            cy={greenSvg[1]}
-            rx="14"
-            ry="11"
-            fill="#4EB961"
-            stroke="#14533C"
-            strokeWidth="1.3"
-          />
+          <g>
+            <path
+              d={`M ${greenSvg[0] - 15} ${greenSvg[1] + 3} C ${greenSvg[0] - 19} ${greenSvg[1] - 11}, ${greenSvg[0] + 18} ${greenSvg[1] - 12}, ${greenSvg[0] + 15} ${greenSvg[1] + 3} C ${greenSvg[0] + 12} ${greenSvg[1] + 14}, ${greenSvg[0] - 10} ${greenSvg[1] + 14}, ${greenSvg[0] - 15} ${greenSvg[1] + 3} Z`}
+              fill="#46B85B"
+              stroke="#14533C"
+              strokeWidth="1.3"
+            />
+            <ellipse
+              cx={greenSvg[0]}
+              cy={greenSvg[1]}
+              rx="8"
+              ry="5"
+              fill="none"
+              stroke="#A7F3D0"
+              strokeWidth="0.7"
+              strokeDasharray="2 2"
+              opacity="0.7"
+            />
+          </g>
         )}
 
         {/* 100yd / 150yd / 200yd Distance Arcs from Green Center (Real Yardage Book!) */}
@@ -363,16 +571,22 @@ export function HoleBlueprintSvg({
       className="block w-full select-none rounded-xl border border-[#C59B42]/45 bg-[#F6F1E2] shadow-inner"
       aria-label={`第 ${hole.hole} 洞记分卡平面图`}
     >
+      <defs>
+        <pattern id={stripePatternId} width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+          <rect width="10" height="10" fill="#88CE7B" />
+          <rect width="5" height="10" fill="#99DA8C" />
+        </pattern>
+      </defs>
       <rect x="0" y="0" width={W} height={H} rx="10" fill="#F6F1E2" />
-      <rect x="5" y="5" width={W - 10} height={H - 10} rx="7" fill="#E6EFE1" stroke="#C59B42" strokeWidth="1" />
+      <rect x="5" y="5" width={W - 10} height={H - 10} rx="7" fill="#DCEAD4" stroke="#C59B42" strokeWidth="1" />
 
       {/* Organic Tree Clusters lining rough */}
       {[
         [28, 74], [24, 128], [32, 185], [190, 82], [194, 140], [186, 198],
       ].map(([tx, ty], i) => (
-        <g key={i} opacity="0.65">
-          <circle cx={tx} cy={ty} r="12" fill="#7FB076" />
-          <circle cx={tx - 5} cy={ty - 4} r="7" fill="#9BC890" />
+        <g key={i} opacity="0.72">
+          <circle cx={tx} cy={ty} r="13" fill="#3D7C47" />
+          <circle cx={tx - 4} cy={ty - 4} r="7.5" fill="#63A867" />
         </g>
       ))}
 
@@ -405,8 +619,8 @@ export function HoleBlueprintSvg({
         />
       )}
 
-      {/* Vertical Fairway */}
-      <path d={fwPath} fill="#8FD183" stroke="#4C9B53" strokeWidth="1.2" />
+      {/* Vertical Fairway with Mowed Stripes */}
+      <path d={fwPath} fill={`url(#${stripePatternId})`} stroke="#46924D" strokeWidth="1.2" />
 
       {/* Organic Kidney Sand Bunkers */}
       {(hole.bunker === 'left' || hole.bunker === 'both') && (
@@ -633,6 +847,7 @@ export function Course18HolePlansPanel({
   const totalPar = plans.reduce((acc, h) => acc + h.par, 0);
   const totalWhite = plans.reduce((acc, h) => acc + h.whiteYards, 0);
   const hasRealGpsCount = REAL_MAPS[courseId]?.holeCount ?? 0;
+  const officialBundle = OFFICIAL_HOLE_MAPS[courseId];
   const officialLink = OFFICIAL_COURSE_GUIDE_URLS[courseId];
 
   return (
@@ -645,9 +860,14 @@ export function Course18HolePlansPanel({
               <Compass className="h-3.5 w-3.5" />
               <span>官方记分卡码数本 · 18 洞平面图</span>
             </span>
+            {officialBundle && (
+              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+                ★ 已收录 {officialBundle.count} 洞{officialBundle.label}
+              </span>
+            )}
             {hasRealGpsCount > 0 && (
               <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
-                ✓ 已接入 {hasRealGpsCount} 洞真实 GPS 球道/沙坑测绘
+                ✓ 已接入 {hasRealGpsCount} 洞真实 GPS 球道测绘
               </span>
             )}
           </div>
@@ -743,7 +963,7 @@ export function Course18HolePlansPanel({
                     }`}
                   >
                     <BookOpen className="h-3.5 w-3.5" />
-                    记分卡平面图
+                    {officialBundle ? '官网原版球洞图' : '记分卡平面图'}
                   </button>
                   <button
                     type="button"
@@ -758,13 +978,21 @@ export function Course18HolePlansPanel({
                     真实卫星航拍
                   </button>
                 </div>
-                <span className="text-[11px] font-semibold text-[#64786D]">
-                  发球台在下 → 果岭在上
-                </span>
+                {!officialBundle && (
+                  <span className="text-[11px] font-semibold text-[#64786D]">
+                    发球台在下 → 果岭在上
+                  </span>
+                )}
               </div>
 
               {mapVisualMode === 'SCORECARD' ? (
-                <div className="mx-auto max-w-[300px]">
+                <div
+                  className={`mx-auto ${
+                    officialBundle?.kind === 'official-aerial' || courseId === 'kota-permai'
+                      ? 'max-w-[460px]'
+                      : 'max-w-[300px]'
+                  }`}
+                >
                   <HoleBlueprintSvg courseId={courseId} hole={activeHole} />
                 </div>
               ) : (
