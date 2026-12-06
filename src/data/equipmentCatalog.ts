@@ -330,6 +330,19 @@ export const EQUIPMENT_CATALOG: Record<EquipmentSlotId, EquipmentItem[]> = {
     { id: 'od-aione-rossie', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Ai-ONE Rossie S', tagline: '琼·拉姆钟爱的紧凑圆头', forgivenessMod: 0.028 },
     { id: 'od-whitehot-versa', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'White Hot Versa #7', tagline: '经典白热软垫丝滑滚球', forgivenessMod: 0.028 },
 
+    // Odyssey Toulon Design (Premium Milled — Blade / 一字条形 + Mallet Lineup)
+    { id: 'od-toulon-madison', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Madison (一字条形)', tagline: '经典圆润一字条形，深菱形精铣清脆手感', forgivenessMod: 0.025 },
+    { id: 'od-toulon-sandiego', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design San Diego (一字条形)', tagline: '利落方正 Newport 2 风格一字条形，精准控线', forgivenessMod: 0.025 },
+    { id: 'od-toulon-austin', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Austin (一字条形)', tagline: '经典复古圆角一字刀背，细腻柔和推击反馈', forgivenessMod: 0.024 },
+    { id: 'od-toulon-chicago', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Chicago (宽底一字条形)', tagline: '宽底高容错一字条形，颜值与稳定度兼得', forgivenessMod: 0.028 },
+    { id: 'od-toulon-rochester', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Rochester (流颈一字条形)', tagline: '流颈设计经典一字条形，适合带弧度推击节奏', forgivenessMod: 0.024 },
+    { id: 'od-toulon-sf', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design San Francisco (经典条形)', tagline: '纤巧流畅轮廓，职业级敏锐距离手感', forgivenessMod: 0.024 },
+    { id: 'od-toulon-lasvegas', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Las Vegas (双翼獠牙)', tagline: '谢奥菲勒同款双翼獠牙，超高 MOI 稳推', forgivenessMod: 0.032 },
+    { id: 'od-toulon-atlanta', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Atlanta (紧凑半圆)', tagline: '小斜颈紧凑半圆槌头，巡回赛热门之选', forgivenessMod: 0.03 },
+    { id: 'od-toulon-memphis', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Memphis (半圆槌头)', tagline: '经典圆弧稳重槌头，顺直滚球极稳', forgivenessMod: 0.03 },
+    { id: 'od-toulon-daytona', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Daytona Beach (高MOI獠牙)', tagline: '加长双翼视觉瞄准通道，抗偏击出色', forgivenessMod: 0.032 },
+    { id: 'od-toulon-lemans', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Le Mans (大头槌头)', tagline: '现代高 MOI 精铣大槌头，稳如磐石', forgivenessMod: 0.032 },
+
     // PING
     { id: 'pg-pt-pld-anser', brand: 'PING', brandZh: '乒', model: 'PLD Milled Anser', tagline: '条形推杆鼻祖精铣尊享版', forgivenessMod: 0.024 },
     { id: 'pg-pt-pld-tyne4', brand: 'PING', brandZh: '乒', model: 'PLD Milled Prime Tyne 4', tagline: '黑武士双翼超高 MOI 稳推', forgivenessMod: 0.03 },
