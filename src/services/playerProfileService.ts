@@ -2,6 +2,7 @@ import {
   findCuratedPlayerProfile,
   getLocalPlayerPhotoUrl,
   type CuratedPlayerProfile,
+  type WitbClubItem,
 } from '../data/playerProfiles';
 import playerProfilesDynamicJson from '../data/playerProfilesDynamic.json';
 
@@ -48,7 +49,8 @@ export interface ResolvedPlayerProfile {
   careerHighlight?: string;
   recentFormZh?: string;
   playStyle?: string;
-  witbHighlight?: string;
+  witbAsOf?: string;
+  witb?: WitbClubItem[];
   bioZh: string;
   tags: string[];
   rankBadge?: string;
@@ -175,7 +177,8 @@ function buildFromCurated(
     careerHighlight: curated.careerHighlight,
     recentFormZh: dynamicEntry?.recentFormZh || undefined,
     playStyle: curated.playStyle,
-    witbHighlight: curated.witbHighlight,
+    witbAsOf: curated.witbAsOf,
+    witb: curated.witb,
     bioZh: curated.bioZh,
     tags: curated.tags,
     rankBadge,

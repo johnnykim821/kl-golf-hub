@@ -28,7 +28,7 @@ TOUR_ENDPOINTS = {
 
 OWGR_API = (
     "https://apiweb.owgr.com/api/owgr/rankings/getRankings"
-    "?regionId=0&pageSize=15&pageNumber=1&countryId=0&sortString=Rank+ASC"
+    "?regionId=0&pageSize=30&pageNumber=1&countryId=0&sortString=Rank+ASC"
 )
 
 KNOWN_ZH_NAMES = {
@@ -60,6 +60,20 @@ KNOWN_ZH_NAMES = {
     "Sepp Straka": "塞普·斯特拉卡",
     "Ben Griffin": "本·格里芬",
     "Maverick McNealy": "马弗里克·麦克尼利",
+    "Jacob Bridgeman": "雅各布·布里奇曼",
+    "Michael Brennan": "迈克尔·布伦南",
+    "Justin Rose": "贾斯汀·罗斯",
+    "Aaron Rai": "阿隆·莱",
+    "Ryan Fox": "瑞安·福克斯",
+    "Ryan Gerard": "瑞安·杰拉德",
+    "Alex Noren": "亚历克斯·诺伦",
+    "Min Woo Lee": "李旻宇",
+    "Tom Kim": "金柱亨",
+    "Corey Conners": "科里·康纳斯",
+    "Sungjae Im": "任成宰",
+    "Shane Lowry": "肖恩·劳瑞",
+    "Jordan Spieth": "乔丹·斯皮思",
+    "Akshay Bhatia": "阿克沙伊·巴蒂亚",
 }
 
 COUNTRY_NAME_TO_CODE = {
@@ -365,7 +379,7 @@ def sync_owgr_men_rankings(data: dict) -> bool:
     zh_map = {**KNOWN_ZH_NAMES, **existing_zh}
 
     updated_list = []
-    for row in owgr["rankingsList"][:15]:
+    for row in owgr["rankingsList"][:30]:
         rank = int(row.get("rank") or 0)
         last_rank = int(row.get("lastWeekRank") or rank)
         player_obj = row.get("player") or {}

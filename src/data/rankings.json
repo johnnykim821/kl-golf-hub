@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06 06:31 MYT",
+  "updatedAt": "2026-12-06 08:46 MYT",
   "updatedBy": "KL Fairway 赛事与世界排名同步引擎",
   "menRankingAsOf": "2026-12-06 (OWGR 官方实时同步)",
   "womenRankingAsOf": "2026-11-23 (Rolex 世界排名)",
@@ -64,16 +64,6 @@
         }
       ],
       "upcomingEvents": [
-        {
-          "id": "pga-hero-2026",
-          "nameZh": "英雄世界挑战赛",
-          "nameEn": "Hero World Challenge",
-          "dates": "2026-12-03 ~ 12-06",
-          "venue": "巴哈马 · Albany Golf Course",
-          "purse": "$5,000,000",
-          "status": "UPCOMING",
-          "highlight": "老虎·伍兹做东的 20 位顶级球星邀请赛（不计联邦杯积分但计 OWGR 世界积分），斯科蒂·舍夫勒领衔众星云集。"
-        },
         {
           "id": "pga-grant-thornton-2026",
           "nameZh": "致同男女混合邀请赛",
@@ -164,10 +154,10 @@
           "id": "live-401850982",
           "tourId": "PGA",
           "nameEn": "Hero World Challenge",
-          "nameZh": "英雄世界挑战赛",
+          "nameZh": "Hero World Challenge",
           "dates": "2026-12-03 ~ 12-06",
-          "venue": "巴哈马 · Albany Golf Course",
-          "purse": "$5,000,000",
+          "venue": "PGA 美巡赛官方球场",
+          "purse": "",
           "state": "BREAK",
           "statusLabel": "Round 3 - Play Complete",
           "activeRound": 3,
@@ -527,26 +517,6 @@
       ],
       "upcomingEvents": [
         {
-          "id": "dp-aus-open-2026",
-          "nameZh": "澳大利亚公开赛",
-          "nameEn": "Capital.com Australian Open",
-          "dates": "2026-12-03 ~ 12-06",
-          "venue": "澳大利亚墨尔本 · Kingston Heath Golf Club",
-          "purse": "AUD $2,000,000",
-          "status": "UPCOMING",
-          "highlight": "墨尔本沙带名场 Kingston Heath 承办，与吉隆坡几乎零时差（+3 小时），周末上午看直播超爽。"
-        },
-        {
-          "id": "dp-nedbank-2026",
-          "nameZh": "莱利银行高尔夫挑战赛",
-          "nameEn": "Nedbank Golf Challenge",
-          "dates": "2026-12-03 ~ 12-06",
-          "venue": "南非太阳城 · Gary Player Country Club",
-          "purse": "$6,000,000",
-          "status": "UPCOMING",
-          "highlight": "素有“非洲大满贯”之称的 600 万美元高奖金精英赛，致敬加里·普莱耶。"
-        },
-        {
           "id": "dp-mauritius-2026",
           "nameZh": "毛里求斯公开赛",
           "nameEn": "AfrAsia Bank Mauritius Open",
@@ -633,10 +603,10 @@
           "id": "live-401921632",
           "tourId": "DP_WORLD",
           "nameEn": "Capital.com Australian Open",
-          "nameZh": "澳大利亚公开赛",
+          "nameZh": "Capital.com Australian Open",
           "dates": "2026-12-03 ~ 12-06",
-          "venue": "澳大利亚墨尔本 · Kingston Heath Golf Club",
-          "purse": "AUD $2,000,000",
+          "venue": "DP World 欧巡赛官方球场",
+          "purse": "",
           "state": "BREAK",
           "statusLabel": "Round 3 - Play Complete",
           "activeRound": 3,
@@ -1024,10 +994,10 @@
           "id": "live-401921633",
           "tourId": "DP_WORLD",
           "nameEn": "Nedbank Golf Challenge",
-          "nameZh": "莱利银行高尔夫挑战赛",
+          "nameZh": "Nedbank Golf Challenge",
           "dates": "2026-12-03 ~ 12-06",
-          "venue": "南非太阳城 · Gary Player Country Club",
-          "purse": "$6,000,000",
+          "venue": "DP World 欧巡赛官方球场",
+          "purse": "",
           "state": "BREAK",
           "statusLabel": "Round 3 - Play Complete",
           "activeRound": 3,
@@ -2515,6 +2485,126 @@
       "country": "KOR",
       "playerZh": "金时沅",
       "points": "4.17",
+      "change": "-"
+    },
+    {
+      "rank": 16,
+      "player": "Tyrrell Hatton",
+      "country": "ENG",
+      "playerZh": "泰瑞尔·哈顿",
+      "points": "4.09",
+      "change": "-"
+    },
+    {
+      "rank": 17,
+      "player": "Jacob Bridgeman",
+      "country": "USA",
+      "playerZh": "雅各布·布里奇曼",
+      "points": "3.88",
+      "change": "-"
+    },
+    {
+      "rank": 18,
+      "player": "Michael Brennan",
+      "country": "USA",
+      "playerZh": "迈克尔·布伦南",
+      "points": "3.72",
+      "change": "▲1"
+    },
+    {
+      "rank": 19,
+      "player": "Justin Rose",
+      "country": "ENG",
+      "playerZh": "贾斯汀·罗斯",
+      "points": "3.72",
+      "change": "▼1"
+    },
+    {
+      "rank": 20,
+      "player": "Aaron Rai",
+      "country": "ENG",
+      "playerZh": "阿隆·莱",
+      "points": "3.70",
+      "change": "-"
+    },
+    {
+      "rank": 21,
+      "player": "Ludvig Aberg",
+      "country": "SWE",
+      "playerZh": "卢德维格·阿伯格",
+      "points": "3.62",
+      "change": "-"
+    },
+    {
+      "rank": 22,
+      "player": "Robert MacIntyre",
+      "country": "SCO",
+      "playerZh": "罗伯特·麦金泰尔",
+      "points": "3.59",
+      "change": "-"
+    },
+    {
+      "rank": 23,
+      "player": "Ryan Fox",
+      "country": "NZL",
+      "playerZh": "瑞安·福克斯",
+      "points": "3.45",
+      "change": "-"
+    },
+    {
+      "rank": 24,
+      "player": "Ryan Gerard",
+      "country": "USA",
+      "playerZh": "瑞安·杰拉德",
+      "points": "3.42",
+      "change": "-"
+    },
+    {
+      "rank": 25,
+      "player": "Alex Noren",
+      "country": "SWE",
+      "playerZh": "亚历克斯·诺伦",
+      "points": "3.39",
+      "change": "-"
+    },
+    {
+      "rank": 26,
+      "player": "Ben Griffin",
+      "country": "USA",
+      "playerZh": "本·格里芬",
+      "points": "3.16",
+      "change": "-"
+    },
+    {
+      "rank": 27,
+      "player": "Min Woo Lee",
+      "country": "AUS",
+      "playerZh": "李旻宇",
+      "points": "3.12",
+      "change": "▲1"
+    },
+    {
+      "rank": 28,
+      "player": "Tom Kim",
+      "country": "KOR",
+      "playerZh": "金柱亨",
+      "points": "3.11",
+      "change": "▼1"
+    },
+    {
+      "rank": 29,
+      "player": "Hideki Matsuyama",
+      "country": "JPN",
+      "playerZh": "松山英树",
+      "points": "3.08",
+      "change": "-"
+    },
+    {
+      "rank": 30,
+      "player": "Patrick Cantlay",
+      "country": "USA",
+      "playerZh": "帕特里克·坎特利",
+      "points": "3.05",
       "change": "-"
     }
   ],

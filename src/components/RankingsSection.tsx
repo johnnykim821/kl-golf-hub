@@ -791,15 +791,15 @@ export function RankingsSection({ data }: RankingsSectionProps) {
         </div>
       </div>
 
-      {/* World Rankings: Men (OWGR) + Women (Rolex) */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* Men's OWGR Top 15 */}
+      {/* World Rankings: Men Top 30 (OWGR) + Women Top 15 (Rolex) */}
+      <div className="grid items-start gap-6 lg:grid-cols-2">
+        {/* Men's OWGR Top 30 */}
         <div className="min-w-0 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#14533C]/10 pb-3">
             <div>
               <h3 className="flex items-center gap-2 text-lg font-bold text-[#0E3B2B]">
                 <Crown className="h-5 w-5 text-[#C59B42]" />
-                男子世界排名 Top 15（OWGR）
+                男子世界排名 Top 30（OWGR）
               </h3>
               <p className="mt-0.5 text-[11px] text-[#64786D]">
                 Official World Golf Ranking · {data.menRankingAsOf} · 点击球员查看照片与介绍

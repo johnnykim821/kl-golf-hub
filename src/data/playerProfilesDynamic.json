@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06 08:15 MYT",
+  "updatedAt": "2026-12-06 08:46 MYT",
   "profiles": {
     "aaron-rai": {
       "slug": "aaron-rai",
@@ -7,11 +7,11 @@
       "nameZh": "阿隆·莱",
       "country": "ENG",
       "countryZh": "英格兰",
-      "tour": "DP World Tour",
+      "tour": "PGA Tour",
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "DP World 欧巡赛 积分榜 #7（2,648.95 pts）",
+      "recentFormZh": "男子世界排名 OWGR #20 · DP World 欧巡赛 积分榜 #7（2,648.95 pts）",
       "hasLocalPhoto": true,
       "espnId": "",
       "lastSynced": "2026-12-06"
@@ -30,6 +30,48 @@
       "hasLocalPhoto": true,
       "espnId": "",
       "lastSynced": "2026-12-06"
+    },
+    "alex-noren": {
+      "slug": "alex-noren",
+      "nameEn": "Alex Noren",
+      "nameZh": "亚历克斯·诺伦",
+      "country": "SWE",
+      "countryZh": "瑞典",
+      "tour": "PGA Tour",
+      "dob": "1982-07-12",
+      "heightCm": "180 cm",
+      "turnedPro": "",
+      "recentFormZh": "男子世界排名 OWGR #25",
+      "hasLocalPhoto": true,
+      "espnId": "3832",
+      "lastSynced": "2026-12-06",
+      "bioZh": "Alex Noren 是来自瑞典的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #25。",
+      "tags": [
+        "瑞典",
+        "PGA Tour",
+        "榜单球星"
+      ]
+    },
+    "ben-griffin": {
+      "slug": "ben-griffin",
+      "nameEn": "Ben Griffin",
+      "nameZh": "本·格里芬",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA Tour",
+      "dob": "1996-05-06",
+      "heightCm": "185 cm",
+      "turnedPro": "",
+      "recentFormZh": "男子世界排名 OWGR #26",
+      "hasLocalPhoto": true,
+      "espnId": "4404992",
+      "lastSynced": "2026-12-06",
+      "bioZh": "Ben Griffin 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #26。",
+      "tags": [
+        "美国",
+        "PGA Tour",
+        "榜单球星"
+      ]
     },
     "brooke-henderson": {
       "slug": "brooke-henderson",
@@ -56,7 +98,7 @@
       "dob": "1991-09-17",
       "heightCm": "188 cm",
       "turnedPro": "",
-      "recentFormZh": "澳大利亚公开赛 暂列 T2 (-9)",
+      "recentFormZh": "Capital.com Australian Open 暂列 T2 (-9)",
       "hasLocalPhoto": true,
       "espnId": "5285",
       "lastSynced": "2026-12-06",
@@ -77,7 +119,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #4 · PGA 美巡赛 积分榜 #6（世界 #4） · 英雄世界挑战赛 暂列 T3 (-13)",
+      "recentFormZh": "男子世界排名 OWGR #4 · PGA 美巡赛 积分榜 #6（世界 #4） · Hero World Challenge 暂列 T3 (-13)",
       "hasLocalPhoto": true,
       "espnId": "",
       "lastSynced": "2026-12-06"
@@ -152,7 +194,7 @@
       "dob": "2001-12-07",
       "heightCm": "188 cm",
       "turnedPro": "",
-      "recentFormZh": "莱利银行高尔夫挑战赛 暂列 T3 (-5)",
+      "recentFormZh": "Nedbank Golf Challenge 暂列 T3 (-5)",
       "hasLocalPhoto": true,
       "espnId": "4895429",
       "lastSynced": "2026-12-06",
@@ -173,7 +215,7 @@
       "dob": "2000-01-07",
       "heightCm": "173 cm",
       "turnedPro": "",
-      "recentFormZh": "莱利银行高尔夫挑战赛 暂列 1 (-7)",
+      "recentFormZh": "Nedbank Golf Challenge 暂列 1 (-7)",
       "hasLocalPhoto": false,
       "espnId": "10238",
       "lastSynced": "2026-12-06",
@@ -194,7 +236,7 @@
       "dob": "2002-04-23",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "澳大利亚公开赛 暂列 T2 (-9)",
+      "recentFormZh": "Capital.com Australian Open 暂列 T2 (-9)",
       "hasLocalPhoto": true,
       "espnId": "4714133",
       "lastSynced": "2026-12-06",
@@ -265,6 +307,27 @@
       "espnId": "",
       "lastSynced": "2026-12-06"
     },
+    "hideki-matsuyama": {
+      "slug": "hideki-matsuyama",
+      "nameEn": "Hideki Matsuyama",
+      "nameZh": "松山英树",
+      "country": "JPN",
+      "countryZh": "日本",
+      "tour": "PGA Tour",
+      "dob": "1992-02-25",
+      "heightCm": "180 cm",
+      "turnedPro": "",
+      "recentFormZh": "男子世界排名 OWGR #29",
+      "hasLocalPhoto": true,
+      "espnId": "5860",
+      "lastSynced": "2026-12-06",
+      "bioZh": "Hideki Matsuyama 是来自日本的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #29。",
+      "tags": [
+        "日本",
+        "PGA Tour",
+        "榜单球星"
+      ]
+    },
     "hye-jin-choi": {
       "slug": "hye-jin-choi",
       "nameEn": "Hye Jin Choi",
@@ -294,6 +357,27 @@
       "hasLocalPhoto": true,
       "espnId": "",
       "lastSynced": "2026-12-06"
+    },
+    "jacob-bridgeman": {
+      "slug": "jacob-bridgeman",
+      "nameEn": "Jacob Bridgeman",
+      "nameZh": "雅各布·布里奇曼",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA Tour",
+      "dob": "1999-12-06",
+      "heightCm": "178 cm",
+      "turnedPro": "",
+      "recentFormZh": "男子世界排名 OWGR #17",
+      "hasLocalPhoto": true,
+      "espnId": "5054388",
+      "lastSynced": "2026-12-06",
+      "bioZh": "Jacob Bridgeman 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #17。",
+      "tags": [
+        "美国",
+        "PGA Tour",
+        "榜单球星"
+      ]
     },
     "jeeno-thitikul": {
       "slug": "jeeno-thitikul",
@@ -335,7 +419,7 @@
       "dob": "1998-11-07",
       "heightCm": "183 cm",
       "turnedPro": "",
-      "recentFormZh": "澳大利亚公开赛 暂列 1 (-13)",
+      "recentFormZh": "Capital.com Australian Open 暂列 1 (-13)",
       "hasLocalPhoto": true,
       "espnId": "11099",
       "lastSynced": "2026-12-06",
@@ -364,14 +448,14 @@
     "justin-rose": {
       "slug": "justin-rose",
       "nameEn": "Justin Rose",
-      "nameZh": "",
+      "nameZh": "贾斯汀·罗斯",
       "country": "ENG",
       "countryZh": "英格兰",
-      "tour": "DP World Tour",
+      "tour": "PGA Tour",
       "dob": "1980-07-30",
       "heightCm": "190 cm",
       "turnedPro": "",
-      "recentFormZh": "莱利银行高尔夫挑战赛 暂列 2 (-6)",
+      "recentFormZh": "男子世界排名 OWGR #19 · Nedbank Golf Challenge 暂列 2 (-6)",
       "hasLocalPhoto": true,
       "espnId": "569",
       "lastSynced": "2026-12-06",
@@ -392,7 +476,7 @@
       "dob": "1989-07-23",
       "heightCm": "173 cm",
       "turnedPro": "",
-      "recentFormZh": "澳大利亚公开赛 暂列 5 (-8)",
+      "recentFormZh": "Capital.com Australian Open 暂列 5 (-8)",
       "hasLocalPhoto": true,
       "espnId": "5771",
       "lastSynced": "2026-12-06",
@@ -413,7 +497,7 @@
       "dob": "1998-03-08",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "莱利银行高尔夫挑战赛 暂列 T3 (-5)",
+      "recentFormZh": "Nedbank Golf Challenge 暂列 T3 (-5)",
       "hasLocalPhoto": true,
       "espnId": "4348470",
       "lastSynced": "2026-12-06",
@@ -439,6 +523,27 @@
       "espnId": "",
       "lastSynced": "2026-12-06"
     },
+    "ludvig-aberg": {
+      "slug": "ludvig-aberg",
+      "nameEn": "Ludvig Aberg",
+      "nameZh": "卢德维格·阿伯格",
+      "country": "SWE",
+      "countryZh": "瑞典",
+      "tour": "PGA Tour",
+      "dob": "1999-10-31",
+      "heightCm": "190 cm",
+      "turnedPro": "",
+      "recentFormZh": "男子世界排名 OWGR #21",
+      "hasLocalPhoto": true,
+      "espnId": "4375972",
+      "lastSynced": "2026-12-06",
+      "bioZh": "Ludvig Aberg 是来自瑞典的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #21。",
+      "tags": [
+        "瑞典",
+        "PGA Tour",
+        "榜单球星"
+      ]
+    },
     "marc-leishman": {
       "slug": "marc-leishman",
       "nameEn": "Marc Leishman",
@@ -449,7 +554,7 @@
       "dob": "1983-10-24",
       "heightCm": "188 cm",
       "turnedPro": "",
-      "recentFormZh": "澳大利亚公开赛 暂列 T2 (-9)",
+      "recentFormZh": "Capital.com Australian Open 暂列 T2 (-9)",
       "hasLocalPhoto": true,
       "espnId": "3351",
       "lastSynced": "2026-12-06",
@@ -470,10 +575,52 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #3 · PGA 美巡赛 积分榜 #5（世界 #3） · 英雄世界挑战赛 暂列 T3 (-13)",
+      "recentFormZh": "男子世界排名 OWGR #3 · PGA 美巡赛 积分榜 #5（世界 #3） · Hero World Challenge 暂列 T3 (-13)",
       "hasLocalPhoto": true,
       "espnId": "",
       "lastSynced": "2026-12-06"
+    },
+    "michael-brennan": {
+      "slug": "michael-brennan",
+      "nameEn": "Michael Brennan",
+      "nameZh": "迈克尔·布伦南",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA Tour",
+      "dob": "2002-02-09",
+      "heightCm": "185 cm",
+      "turnedPro": "",
+      "recentFormZh": "男子世界排名 OWGR #18",
+      "hasLocalPhoto": true,
+      "espnId": "4921329",
+      "lastSynced": "2026-12-06",
+      "bioZh": "Michael Brennan 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #18。",
+      "tags": [
+        "美国",
+        "PGA Tour",
+        "榜单球星"
+      ]
+    },
+    "min-woo-lee": {
+      "slug": "min-woo-lee",
+      "nameEn": "Min Woo Lee",
+      "nameZh": "李旻宇",
+      "country": "AUS",
+      "countryZh": "澳大利亚",
+      "tour": "PGA Tour",
+      "dob": "1998-07-27",
+      "heightCm": "183 cm",
+      "turnedPro": "",
+      "recentFormZh": "男子世界排名 OWGR #27",
+      "hasLocalPhoto": true,
+      "espnId": "4410932",
+      "lastSynced": "2026-12-06",
+      "bioZh": "Min Woo Lee 是来自澳大利亚的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #27。",
+      "tags": [
+        "澳大利亚",
+        "PGA Tour",
+        "榜单球星"
+      ]
     },
     "miyu-yamashita": {
       "slug": "miyu-yamashita",
@@ -526,6 +673,27 @@
         "榜单球星"
       ]
     },
+    "patrick-cantlay": {
+      "slug": "patrick-cantlay",
+      "nameEn": "Patrick Cantlay",
+      "nameZh": "帕特里克·坎特利",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA Tour",
+      "dob": "1992-03-17",
+      "heightCm": "183 cm",
+      "turnedPro": "",
+      "recentFormZh": "男子世界排名 OWGR #30",
+      "hasLocalPhoto": true,
+      "espnId": "6007",
+      "lastSynced": "2026-12-06",
+      "bioZh": "Patrick Cantlay 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #30。",
+      "tags": [
+        "美国",
+        "PGA Tour",
+        "榜单球星"
+      ]
+    },
     "patrick-reed": {
       "slug": "patrick-reed",
       "nameEn": "Patrick Reed",
@@ -540,6 +708,27 @@
       "hasLocalPhoto": true,
       "espnId": "",
       "lastSynced": "2026-12-06"
+    },
+    "robert-macintyre": {
+      "slug": "robert-macintyre",
+      "nameEn": "Robert MacIntyre",
+      "nameZh": "罗伯特·麦金泰尔",
+      "country": "SCO",
+      "countryZh": "苏格兰",
+      "tour": "PGA Tour",
+      "dob": "1996-08-03",
+      "heightCm": "180 cm",
+      "turnedPro": "",
+      "recentFormZh": "男子世界排名 OWGR #22",
+      "hasLocalPhoto": true,
+      "espnId": "11378",
+      "lastSynced": "2026-12-06",
+      "bioZh": "Robert MacIntyre 是来自苏格兰的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #22。",
+      "tags": [
+        "苏格兰",
+        "PGA Tour",
+        "榜单球星"
+      ]
     },
     "rory-mcilroy": {
       "slug": "rory-mcilroy",
@@ -586,6 +775,48 @@
       "espnId": "",
       "lastSynced": "2026-12-06"
     },
+    "ryan-fox": {
+      "slug": "ryan-fox",
+      "nameEn": "Ryan Fox",
+      "nameZh": "瑞安·福克斯",
+      "country": "NZL",
+      "countryZh": "新西兰",
+      "tour": "PGA Tour",
+      "dob": "1987-01-22",
+      "heightCm": "185 cm",
+      "turnedPro": "",
+      "recentFormZh": "男子世界排名 OWGR #23",
+      "hasLocalPhoto": true,
+      "espnId": "4251",
+      "lastSynced": "2026-12-06",
+      "bioZh": "Ryan Fox 是来自新西兰的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #23。",
+      "tags": [
+        "新西兰",
+        "PGA Tour",
+        "榜单球星"
+      ]
+    },
+    "ryan-gerard": {
+      "slug": "ryan-gerard",
+      "nameEn": "Ryan Gerard",
+      "nameZh": "瑞安·杰拉德",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA Tour",
+      "dob": "1999-08-02",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "男子世界排名 OWGR #24",
+      "hasLocalPhoto": true,
+      "espnId": "5076021",
+      "lastSynced": "2026-12-06",
+      "bioZh": "Ryan Gerard 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #24。",
+      "tags": [
+        "美国",
+        "PGA Tour",
+        "榜单球星"
+      ]
+    },
     "sam-burns": {
       "slug": "sam-burns",
       "nameEn": "Sam Burns",
@@ -596,7 +827,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #10 · 英雄世界挑战赛 暂列 T1 (-14)",
+      "recentFormZh": "男子世界排名 OWGR #10 · Hero World Challenge 暂列 T1 (-14)",
       "hasLocalPhoto": true,
       "espnId": "",
       "lastSynced": "2026-12-06"
@@ -611,7 +842,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #1 · PGA 美巡赛 积分榜 #1（2026 联邦杯总冠军） · 英雄世界挑战赛 暂列 T1 (-14)",
+      "recentFormZh": "男子世界排名 OWGR #1 · PGA 美巡赛 积分榜 #1（2026 联邦杯总冠军） · Hero World Challenge 暂列 T1 (-14)",
       "hasLocalPhoto": true,
       "espnId": "",
       "lastSynced": "2026-12-06"
@@ -661,6 +892,27 @@
       "espnId": "",
       "lastSynced": "2026-12-06"
     },
+    "tom-kim": {
+      "slug": "tom-kim",
+      "nameEn": "Tom Kim",
+      "nameZh": "金柱亨",
+      "country": "KOR",
+      "countryZh": "韩国",
+      "tour": "PGA Tour",
+      "dob": "2002-06-21",
+      "heightCm": "183 cm",
+      "turnedPro": "",
+      "recentFormZh": "男子世界排名 OWGR #28",
+      "hasLocalPhoto": true,
+      "espnId": "4602673",
+      "lastSynced": "2026-12-06",
+      "bioZh": "Tom Kim 是来自韩国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #28。",
+      "tags": [
+        "韩国",
+        "PGA Tour",
+        "榜单球星"
+      ]
+    },
     "tommy-fleetwood": {
       "slug": "tommy-fleetwood",
       "nameEn": "Tommy Fleetwood",
@@ -679,14 +931,14 @@
     "tyrrell-hatton": {
       "slug": "tyrrell-hatton",
       "nameEn": "Tyrrell Hatton",
-      "nameZh": "哈顿",
+      "nameZh": "泰瑞尔·哈顿",
       "country": "ENG",
       "countryZh": "英格兰",
-      "tour": "DP World Tour",
+      "tour": "PGA Tour",
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "DP World 欧巡赛 积分榜 #3（3,996.53 pts）",
+      "recentFormZh": "男子世界排名 OWGR #16 · DP World 欧巡赛 积分榜 #3（3,996.53 pts）",
       "hasLocalPhoto": true,
       "espnId": "",
       "lastSynced": "2026-12-06"
@@ -716,7 +968,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #5 · 莱利银行高尔夫挑战赛 暂列 T3 (-5)",
+      "recentFormZh": "男子世界排名 OWGR #5 · Nedbank Golf Challenge 暂列 T3 (-5)",
       "hasLocalPhoto": true,
       "espnId": "",
       "lastSynced": "2026-12-06"
@@ -731,7 +983,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #8 · PGA 美巡赛 积分榜 #4（世界 #8） · 英雄世界挑战赛 暂列 T3 (-13)",
+      "recentFormZh": "男子世界排名 OWGR #8 · PGA 美巡赛 积分榜 #4（世界 #8） · Hero World Challenge 暂列 T3 (-13)",
       "hasLocalPhoto": true,
       "espnId": "",
       "lastSynced": "2026-12-06"

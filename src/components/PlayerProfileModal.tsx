@@ -231,29 +231,51 @@ export function PlayerProfileModal({
               <p className="mt-1.5 text-xs leading-relaxed text-[#2C4035]">{profile.bioZh}</p>
             </div>
 
-            {/* Play Style & Equipment (WITB) */}
-            {(profile.playStyle || profile.witbHighlight) && (
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                {profile.playStyle && (
-                  <div className="rounded-xl border border-[#14533C]/12 bg-white p-3">
-                    <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#0E3B2B]">
-                      <Award className="h-3.5 w-3.5 text-[#C59B42]" />
-                      <span>技术特点与球风</span>
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[#4A5E53]">{profile.playStyle}</p>
+            {/* Play Style */}
+            {profile.playStyle && (
+              <div className="rounded-xl border border-[#14533C]/12 bg-white p-3.5">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0E3B2B]">
+                  <Award className="h-3.5 w-3.5 text-[#C59B42]" />
+                  <span>技术特点与球风</span>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-[#4A5E53]">{profile.playStyle}</p>
+              </div>
+            )}
+
+            {/* Full 2026 WITB Table (All Clubs + Exact Shafts!) */}
+            {profile.witb && profile.witb.length > 0 && (
+              <div className="overflow-hidden rounded-xl border border-[#C59B42]/45 bg-white">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#14533C]/10 bg-[#FAF7EE] px-3.5 py-2.5">
+                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0E3B2B]">
+                    <Briefcase className="h-3.5 w-3.5 text-[#9B7218]" />
+                    <span>完整球包装备与杆身明细（WITB）</span>
                   </div>
-                )}
-                {profile.witbHighlight && (
-                  <div className="rounded-xl border border-[#14533C]/12 bg-white p-3">
-                    <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#0E3B2B]">
-                      <Briefcase className="h-3.5 w-3.5 text-[#14533C]" />
-                      <span>代表球具看点 (WITB)</span>
+                  {profile.witbAsOf && (
+                    <span className="font-mono-num rounded-full bg-[#0E3B2B] px-2 py-0.5 text-[10px] font-bold text-[#E5C16C]">
+                      {profile.witbAsOf} 赛季最新
+                    </span>
+                  )}
+                </div>
+                <div className="divide-y divide-[#14533C]/8">
+                  {profile.witb.map((item, idx) => (
+                    <div
+                      key={`${item.category}-${idx}`}
+                      className="flex items-start gap-2.5 px-3.5 py-2 text-xs"
+                    >
+                      <span className="mt-0.5 w-16 shrink-0 rounded-md bg-[#E8F0EC] px-1.5 py-0.5 text-center text-[10px] font-extrabold text-[#0E3B2B]">
+                        {item.category}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-bold text-[#14251D]">{item.club}</div>
+                        {item.shaft && (
+                          <div className="mt-0.5 text-[11px] font-medium text-[#7A5913]">
+                            杆身：{item.shaft}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[#4A5E53]">
-                      {profile.witbHighlight}
-                    </p>
-                  </div>
-                )}
+                  ))}
+                </div>
               </div>
             )}
           </div>
