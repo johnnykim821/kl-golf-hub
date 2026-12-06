@@ -181,7 +181,6 @@ export function SquadBookingPanel({
 
   // Admin selection state for the 3 playing partners
   const [pickedPartners, setPickedPartners] = useState<CoreMemberId[]>([]);
-  const [requireBuggy, setRequireBuggy] = useState(false);
   const [submittingEdit, setSubmittingEdit] = useState(false);
 
   useEffect(() => {
@@ -199,8 +198,7 @@ export function SquadBookingPanel({
       }
       setPickedPartners(suggested);
     }
-    setRequireBuggy(Boolean(activeRecord.requireBuggy));
-  }, [selectedDate, activeRecord.selectedPartners, activeRecord.requireBuggy, activeRecord.signups]);
+  }, [selectedDate, activeRecord.selectedPartners, activeRecord.signups]);
 
   // Admin manual booking metadata editor
   const [showMetaEditor, setShowMetaEditor] = useState(false);
@@ -275,7 +273,7 @@ export function SquadBookingPanel({
         playDate: selectedDate,
         selectedPartners: pickedPartners,
         bookingId: activeRecord.bookingId || undefined,
-        requireBuggy,
+        requireBuggy: false,
       });
       await onRefreshState();
       onFlash(
@@ -310,7 +308,7 @@ export function SquadBookingPanel({
         teeTime: metaTeeTime,
         teeBox: metaTeeBox,
         courseName: metaCourse,
-        requireBuggy,
+        requireBuggy: false,
       });
       await onRefreshState();
       setShowMetaEditor(false);
@@ -849,20 +847,9 @@ export function SquadBookingPanel({
           {/* JMH Admin Picker + Auto-Submit to Golf Club Script */}
           {isAdmin ? (
             <div className="mt-3 rounded-xl border border-[#0E3B2B]/15 bg-[#F4F8F5] p-3">
-              <div className="flex flex-wrap items-center justify-between gap-1.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0E3B2B]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#C59B42]" />
-                  <span>队长直接勾选本周上场球友（1~3 位）· 提交即触发自动改单</span>
-                </div>
-                <label className="cursor-pointer inline-flex items-center gap-1 text-[11px] font-semibold text-[#3C5045]">
-                  <input
-                    type="checkbox"
-                    checked={requireBuggy}
-                    onChange={(e) => setRequireBuggy(e.target.checked)}
-                    className="h-3.5 w-3.5 accent-[#0E3B2B]"
-                  />
-                  需球车
-                </label>
+              <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0E3B2B]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#C59B42]" />
+                <span>队长直接勾选本周上场球友（1~3 位）· 提交即触发自动改单</span>
               </div>
               <p className="mt-1 text-[10px] text-[#5B6E64]">
                 球友不上网站点报名也没关系：直接勾选 1~3 人点击提交，本机 25 秒内自动删 2 Guest 并写入会员号（共号球友自动互斥）。
