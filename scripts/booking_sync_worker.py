@@ -1,38 +1,43 @@
 #!/usr/bin/env python3
 """
-KL Fairway · 本机 Mac 球场改单自动联动 Worker
+KL Fairway · 本机 Mac 球场改单自动联动 Worker（零轮询球场登录版）
 
-作用：
-  1. 轮询 Supabase `kl_bot_pull_booking_tasks`，发现 JMH 队长在网站「球友页」提交的待改单任务后，
-     自动调用 golf_edit_booking.py 的 GolfEditBooking 逻辑：删除占位 Guest、写入所选 1~3 位会员号，
-     并把最终确认结果回写到 Supabase（网页 5 秒内自动刷新为绿灯已同步）。
-  2. 定期（默认每 10 分钟或手动加 --sync-bookings）只读查询球场已有订单 (GolfGetBooking)，
-     自动把最新的 BookingID / TeeTime / TeeBox / 当前名单同步上墙到网页出征卡。
+工作机制：
+  1. 【只读本地日志，不登录球场 App】：检查 `/Users/minhao/bin/golf_booking.log` 是否有新抢到的周六坑位，
+     解析出目标日期、开球时间、TeeBox 和订单号，自动同步上墙到网站「球友」页。
+     —— 绝不会定时轮询登录球场 App！
+  2. 【仅在网页提交改单时才登录球场】：每 25 秒轻量查询一次 Supabase 待改单队列
+     (`kl_bot_pull_booking_tasks`)。只有当 JMH 队长在网站勾选 1~3 位球友并点击「提交」后，
+     才调用 golf_edit_booking.py 登录球场完成 `GolfEditBooking`（删 2 Guest + 写 3 会员号）
+     并把最终确认结果回写到网页。
 
 配置（写入项目根目录 .env.local，已在 .gitignore 中忽略）：
   VITE_SUPABASE_URL=https://你的项目.supabase.co
   VITE_SUPABASE_ANON_KEY=你的anon-key
   BOOKING_BOT_SECRET=执行 supabase/upgrade_booking.sql 后生成的密钥
+  BOOKING_LOG_PATH=/Users/minhao/bin/golf_booking.log
   BJ_USERNAME=BJ6052-N
   BJ_PASSWORD=...
   BJ_MEMBER_JMH=BJ6052-N
   ...
 
 用法：
-  # 单次检查待改单任务 + 同步球场订单（适合测试或 launchd 定时调用）
-  /opt/homebrew/bin/python3 scripts/booking_sync_worker.py --once --sync-bookings
+  # 单次检查（读本地日志同步新抢到的坑位 + 处理网页提交的改单任务）
+  /opt/homebrew/bin/python3 scripts/booking_sync_worker.py --once
 
-  # 持续常驻模式（每 20 秒检查一次网页提交的改单任务，每 10 分钟同步一次球场订单）
-  /opt/homebrew/bin/python3 scripts/booking_sync_worker.py --daemon --interval 20
+  # 强制重新解析本地日志并同步最近记录到网页
+  /opt/homebrew/bin/python3 scripts/booking_sync_worker.py --once --sync-log
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
+import re
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -53,13 +58,114 @@ from golf_edit_booking import (  # noqa: E402
     select_target_booking,
 )
 
-LAST_SYNC_STAMP = Path("/tmp/kl-golf-booking-last-sync.ts")
-DEFAULT_BOOKING_SYNC_INTERVAL_SEC = 600  # 每 10 分钟主动拉一次已有订单同步上墙
+DEFAULT_BOOKING_LOG_PATH = Path("/Users/minhao/bin/golf_booking.log")
+LOG_SYNC_STATE_PATH = Path("/tmp/kl-golf-booking-log-state.json")
+
+RE_TARGET_DATE = re.compile(r"目标日期[:：]\s*(\d{4}[/-]\d{2}[/-]\d{2})")
+RE_LOCK_TARGET = re.compile(
+    r"(?:尝试锁单|尝试锁定时间[:：]?)\s*([0-9T:\-]+)\s*\(TeeBox[:：]\s*([0-9A-Za-z]+)",
+    re.IGNORECASE,
+)
+RE_SUCCESS = re.compile(
+    r"预约大获成功.*?时间[:：]\s*([^\s,，]+).*?订单号[:：]\s*([A-Za-z0-9\-]+)"
+)
+RE_INLINE_TEEBOX = re.compile(r"Tee\s*Box[:：]?\s*([0-9A-Za-z]+)", re.IGNORECASE)
+RE_BOOKING_ID_DATE = re.compile(r"^(\d{2})(\d{2})(\d{4})-")
 
 
 def log(msg: str) -> None:
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     print(f"[{ts}] [booking-worker] {msg}", flush=True)
+
+
+def date_from_booking_id(booking_id: str) -> str | None:
+    """从订单号 DDMMYYYY-NNN（如 05122026-010）反推 YYYY-MM-DD（2026-12-05）。"""
+    m = RE_BOOKING_ID_DATE.match(booking_id.strip())
+    if not m:
+        return None
+    dd, mm, yyyy = m.group(1), m.group(2), m.group(3)
+    return f"{yyyy}-{mm}-{dd}"
+
+
+def parse_booking_log(log_path: Path) -> list[dict[str, str]]:
+    """
+    解析 /Users/minhao/bin/golf_booking.log 中的抢坑成功记录。
+    返回按出现顺序排列的列表，每项包含：playDate, bookingId, teeTime, teeBox, sessionName。
+    """
+    if not log_path.exists():
+        return []
+
+    current_target_date: str | None = None
+    last_lock_time: str | None = None
+    last_lock_teebox: str | None = None
+    records_by_date: dict[str, dict[str, str]] = {}
+
+    for raw_line in log_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+
+        m_date = RE_TARGET_DATE.search(line)
+        if m_date:
+            current_target_date = normalize_iso_date(m_date.group(1))
+            last_lock_time = None
+            last_lock_teebox = None
+            continue
+
+        m_lock = RE_LOCK_TARGET.search(line)
+        if m_lock:
+            last_lock_time = m_lock.group(1).strip()
+            last_lock_teebox = m_lock.group(2).strip()
+            continue
+
+        m_ok = RE_SUCCESS.search(line)
+        if m_ok:
+            raw_time = m_ok.group(1).strip()
+            booking_id = m_ok.group(2).strip()
+            tee_time = format_tee_time(raw_time)
+
+            m_inline_tb = RE_INLINE_TEEBOX.search(line)
+            if m_inline_tb:
+                tee_box = m_inline_tb.group(1).strip()
+            elif last_lock_teebox and (
+                not last_lock_time or format_tee_time(last_lock_time) == tee_time
+            ):
+                tee_box = last_lock_teebox
+            else:
+                tee_box = last_lock_teebox or ""
+
+            play_date = date_from_booking_id(booking_id) or current_target_date
+            if not play_date:
+                continue
+
+            hour_str = tee_time.split(":")[0] if ":" in tee_time else "07"
+            session_name = "Afternoon" if hour_str.isdigit() and int(hour_str) >= 12 else "Morning"
+
+            records_by_date[play_date] = {
+                "playDate": play_date,
+                "bookingId": booking_id,
+                "teeTime": tee_time,
+                "teeBox": tee_box,
+                "sessionName": session_name,
+            }
+
+    return sorted(records_by_date.values(), key=lambda x: x["playDate"])
+
+
+def load_log_sync_state() -> dict[str, Any]:
+    try:
+        if LOG_SYNC_STATE_PATH.exists():
+            return json.loads(LOG_SYNC_STATE_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    return {"mtime": 0, "size": 0, "syncedIds": []}
+
+
+def save_log_sync_state(state: dict[str, Any]) -> None:
+    try:
+        LOG_SYNC_STATE_PATH.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+    except Exception:
+        pass
 
 
 class SupabaseBotClient:
@@ -164,6 +270,70 @@ def sanitize_players_for_web(
     return sanitized
 
 
+def sync_from_booking_log(
+    *,
+    log_path: Path,
+    sb: SupabaseBotClient,
+    force: bool = False,
+) -> None:
+    """
+    读取本地 golf_booking.log，把新抢到的订单（时间、发球台、订单号）同步到网页。
+    完全不登录球场 App。
+    """
+    if not log_path.exists():
+        return
+
+    stat = log_path.stat()
+    state = load_log_sync_state()
+    if not force and stat.st_mtime == state.get("mtime") and stat.st_size == state.get("size"):
+        return
+
+    records = parse_booking_log(log_path)
+    synced_ids = set(state.get("syncedIds") or [])
+
+    # 同步所有未来的订单 + 最近 7 天内的最新订单（方便周日也能看到刚打完的记录）
+    cutoff_iso = (datetime.now() - timedelta(days=7)).strftime("%Y-%m-%d")
+    candidates = [r for r in records if r["playDate"] >= cutoff_iso]
+
+    changed = False
+    for rec in candidates:
+        bid = rec["bookingId"]
+        if not force and bid in synced_ids:
+            continue
+
+        placeholder_players = [
+            {"counter": 1, "guestType": "MEMBER", "name": "JMH", "squadMemberId": "jmh"},
+            {"counter": 2, "guestType": "Guest", "name": "Member Guest", "squadMemberId": None},
+            {"counter": 3, "guestType": "Guest", "name": "Member Guest", "squadMemberId": None},
+        ]
+        sb.report_sync(
+            play_date=rec["playDate"],
+            booking_id=bid,
+            tee_time=rec["teeTime"],
+            tee_box=rec["teeBox"],
+            session_name=rec["sessionName"],
+            pax=3,
+            require_buggy=False,
+            synced_players=placeholder_players,
+        )
+        synced_ids.add(bid)
+        changed = True
+        log(
+            f"从本地日志同步抢坑结果上墙: {rec['playDate']} #{bid} "
+            f"{rec['teeTime']} Tee {rec['teeBox'] or '?'}"
+        )
+
+    save_log_sync_state(
+        {
+            "mtime": stat.st_mtime,
+            "size": stat.st_size,
+            "syncedIds": sorted(synced_ids)[-50:],
+        }
+    )
+    if force and not changed:
+        log("本地日志暂无新的近期订单需要同步。")
+
+
 def execute_edit_task(
     task: dict[str, Any],
     *,
@@ -177,7 +347,10 @@ def execute_edit_task(
     selected_partners = [str(x).strip().lower() for x in (task.get("selectedPartners") or []) if str(x).strip()]
     require_buggy = bool(task.get("requireBuggy", False))
 
-    log(f"开始处理改单任务: playDate={play_date}, bookingId={requested_booking_id or '自动'}, partners={selected_partners}")
+    log(
+        f"收到网页改单触发: playDate={play_date}, bookingId={requested_booking_id or '自动匹配'}, "
+        f"partners={selected_partners}"
+    )
 
     try:
         partner_member_ids = parse_member_inputs(selected_partners, alias_map, bj_username)
@@ -285,73 +458,22 @@ def execute_edit_task(
             log(f"❌ 回写失败状态也出错: {report_err}")
 
 
-def sync_active_bookings_to_web(
-    *,
-    bj_username: str,
-    bj_password: str,
-    alias_map: dict[str, str],
-    sb: SupabaseBotClient,
-) -> None:
-    """只读拉取球场已有订单，自动同步 BookingID / TeeTime / TeeBox 上墙。"""
-    client = BukitJalilClient(bj_username, bj_password)
-    client.login()
-    bookings = client.get_bookings()
-    if not bookings:
-        log("球场当前暂无已预订订单可同步。")
-        return
-
-    for b in bookings:
-        bid = str(b.get("BookingID") or "").strip()
-        if not bid:
-            continue
-        header, players = client.get_booking_detail(bid)
-        play_date = normalize_iso_date(str(header.get("BookingDate") or b.get("TxnDate") or ""))
-        tee_time = format_tee_time(str(header.get("TeeTime") or b.get("TeeTime") or ""))
-        tee_box = str(header.get("TeeBox") or b.get("TeeBox") or "")
-        session_name = str(header.get("Session") or b.get("Session") or "Morning")
-        pax = int(header.get("Pax") or b.get("Pax") or len(players) or 3)
-        require_buggy = bool(header.get("RequireBuggy", False))
-        web_players = sanitize_players_for_web(players, alias_map)
-
-        sb.report_sync(
-            play_date=play_date,
-            booking_id=bid,
-            tee_time=tee_time,
-            tee_box=tee_box,
-            session_name=session_name,
-            pax=pax,
-            require_buggy=require_buggy,
-            synced_players=web_players,
-        )
-        log(f"已同步球场订单上墙: {play_date} #{bid} {tee_time} Tee {tee_box} ({pax}人)")
-
-
-def should_run_periodic_booking_sync(sync_interval_sec: int) -> bool:
-    try:
-        if not LAST_SYNC_STAMP.exists():
-            return True
-        last_ts = float(LAST_SYNC_STAMP.read_text(encoding="utf-8").strip())
-        return (time.time() - last_ts) >= sync_interval_sec
-    except Exception:
-        return True
-
-
-def mark_periodic_booking_sync_done() -> None:
-    try:
-        LAST_SYNC_STAMP.write_text(str(time.time()), encoding="utf-8")
-    except Exception:
-        pass
-
-
 def run_cycle(
     *,
     sb: SupabaseBotClient,
     bj_username: str,
     bj_password: str,
     alias_map: dict[str, str],
-    force_sync_bookings: bool,
-    sync_interval_sec: int,
+    log_path: Path,
+    force_sync_log: bool,
 ) -> None:
+    # 1. 先检查本地 golf_booking.log（纯本地文件读取，不登录球场 App）
+    try:
+        sync_from_booking_log(log_path=log_path, sb=sb, force=force_sync_log)
+    except Exception as log_err:
+        log(f"⚠️ 读取本地抢坑日志失败: {log_err}")
+
+    # 2. 检查网页是否有 JMH 提交的待改单任务（有任务时才登录球场执行 GolfEditBooking）
     tasks = sb.pull_pending_tasks()
     if tasks:
         log(f"领到 {len(tasks)} 条网页待改单任务。")
@@ -363,21 +485,6 @@ def run_cycle(
                 alias_map=alias_map,
                 sb=sb,
             )
-        if not force_sync_bookings:
-            mark_periodic_booking_sync_done()
-            return
-
-    if force_sync_bookings or should_run_periodic_booking_sync(sync_interval_sec):
-        try:
-            sync_active_bookings_to_web(
-                bj_username=bj_username,
-                bj_password=bj_password,
-                alias_map=alias_map,
-                sb=sb,
-            )
-            mark_periodic_booking_sync_done()
-        except Exception as sync_err:
-            log(f"⚠️ 同步球场已有订单上墙失败（稍后重试）: {sync_err}")
 
 
 def main() -> int:
@@ -389,15 +496,14 @@ def main() -> int:
     mode.add_argument("--daemon", action="store_true", help="常驻循环运行")
     parser.add_argument("--interval", type=int, default=20, help="daemon 模式轮询间隔秒数（默认 20）")
     parser.add_argument(
-        "--sync-interval",
-        type=int,
-        default=DEFAULT_BOOKING_SYNC_INTERVAL_SEC,
-        help="自动只读同步球场订单上墙的间隔秒数（默认 600 秒）",
+        "--log-path",
+        default=os.environ.get("BOOKING_LOG_PATH", str(DEFAULT_BOOKING_LOG_PATH)),
+        help="周二定时抢坑脚本输出日志路径（默认 /Users/minhao/bin/golf_booking.log）",
     )
     parser.add_argument(
-        "--sync-bookings",
+        "--sync-log",
         action="store_true",
-        help="本轮强制同步一次球场已有订单到网页出征卡",
+        help="忽略文件修改时间缓存，强制重新解析本地日志并同步近期订单到网页",
     )
     args = parser.parse_args()
 
@@ -427,9 +533,10 @@ def main() -> int:
 
     alias_map = load_member_alias_map()
     sb = SupabaseBotClient(sb_url, sb_key, bot_secret)
+    log_path = Path(args.log_path).expanduser()
 
     if args.daemon:
-        log(f"启动常驻监听模式：每 {args.interval}s 检查网页改单队列，每 {args.sync_interval}s 同步球场订单。")
+        log(f"启动常驻监听模式：每 {args.interval}s 检查本地日志 ({log_path}) 与网页改单队列。")
         while True:
             try:
                 run_cycle(
@@ -437,8 +544,8 @@ def main() -> int:
                     bj_username=bj_username,
                     bj_password=bj_password,
                     alias_map=alias_map,
-                    force_sync_bookings=False,
-                    sync_interval_sec=args.sync_interval,
+                    log_path=log_path,
+                    force_sync_log=False,
                 )
             except Exception as loop_err:
                 log(f"⚠️ 本轮检查异常: {loop_err}")
@@ -449,8 +556,8 @@ def main() -> int:
         bj_username=bj_username,
         bj_password=bj_password,
         alias_map=alias_map,
-        force_sync_bookings=bool(args.sync_bookings),
-        sync_interval_sec=args.sync_interval,
+        log_path=log_path,
+        force_sync_log=bool(args.sync_log),
     )
     return 0
 
