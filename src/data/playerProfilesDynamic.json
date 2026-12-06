@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06 08:46 MYT",
+  "updatedAt": "2026-12-06 09:12 MYT",
   "profiles": {
     "aaron-rai": {
       "slug": "aaron-rai",
@@ -44,13 +44,7 @@
       "recentFormZh": "男子世界排名 OWGR #25",
       "hasLocalPhoto": true,
       "espnId": "3832",
-      "lastSynced": "2026-12-06",
-      "bioZh": "Alex Noren 是来自瑞典的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #25。",
-      "tags": [
-        "瑞典",
-        "PGA Tour",
-        "榜单球星"
-      ]
+      "lastSynced": "2026-12-06"
     },
     "ben-griffin": {
       "slug": "ben-griffin",
@@ -65,13 +59,7 @@
       "recentFormZh": "男子世界排名 OWGR #26",
       "hasLocalPhoto": true,
       "espnId": "4404992",
-      "lastSynced": "2026-12-06",
-      "bioZh": "Ben Griffin 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #26。",
-      "tags": [
-        "美国",
-        "PGA Tour",
-        "榜单球星"
-      ]
+      "lastSynced": "2026-12-06"
     },
     "brooke-henderson": {
       "slug": "brooke-henderson",
@@ -102,6 +90,61 @@
       "hasLocalPhoto": true,
       "espnId": "5285",
       "lastSynced": "2026-12-06",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Titleist GT4 (9 °, B2 SureFit setting)",
+          "shaft": "Fujikura Motore X F1 6 X"
+        },
+        {
+          "category": "铁木杆",
+          "club": "Callaway Apex UW (19 °)",
+          "shaft": "Fujikura Ventus Blue 9 X"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist U-505 (1)",
+          "shaft": "Mitsubishi MMT Utility Iron 105 TX"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist T200 (3)",
+          "shaft": "Mitsubishi MMT Utility Iron 105 TX"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist T150 (4, 5)",
+          "shaft": "True Temper Project X 6.5"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist 620 MB (6-9)",
+          "shaft": "True Temper Project X 6.5"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM10 (48-10F, 52-08F, 56-08M)",
+          "shaft": "True Temper Project X 6.5"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design WedgeWorks (60-T)",
+          "shaft": "True Temper Dynamic Gold S400"
+        },
+        {
+          "category": "推杆",
+          "club": "L.A.B. Golf MEZZ.1 Max"
+        },
+        {
+          "category": "推杆",
+          "club": "Titleist Scotty Cameron T11 Prototype"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1x"
+        }
+      ],
+      "witbAsOf": "2024-06-04",
       "bioZh": "Byeong Hun An 是来自韩国的职业高尔夫球手，目前征战 DP World Tour。最新排名与赛况：澳大利亚公开赛 暂列 T2 (-9)。",
       "tags": [
         "韩国",
@@ -320,13 +363,7 @@
       "recentFormZh": "男子世界排名 OWGR #29",
       "hasLocalPhoto": true,
       "espnId": "5860",
-      "lastSynced": "2026-12-06",
-      "bioZh": "Hideki Matsuyama 是来自日本的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #29。",
-      "tags": [
-        "日本",
-        "PGA Tour",
-        "榜单球星"
-      ]
+      "lastSynced": "2026-12-06"
     },
     "hye-jin-choi": {
       "slug": "hye-jin-choi",
@@ -371,13 +408,7 @@
       "recentFormZh": "男子世界排名 OWGR #17",
       "hasLocalPhoto": true,
       "espnId": "5054388",
-      "lastSynced": "2026-12-06",
-      "bioZh": "Jacob Bridgeman 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #17。",
-      "tags": [
-        "美国",
-        "PGA Tour",
-        "榜单球星"
-      ]
+      "lastSynced": "2026-12-06"
     },
     "jeeno-thitikul": {
       "slug": "jeeno-thitikul",
@@ -430,6 +461,73 @@
         "榜单球星"
       ]
     },
+    "joaquin-niemann": {
+      "slug": "joaquin-niemann",
+      "nameEn": "Joaquín Niemann",
+      "nameZh": "",
+      "country": "CHI",
+      "countryZh": "智利",
+      "tour": "DP World Tour",
+      "dob": "1998-11-07",
+      "heightCm": "183 cm",
+      "turnedPro": "",
+      "recentFormZh": "Capital.com Australian Open 暂列 1 (-13)",
+      "hasLocalPhoto": true,
+      "espnId": "11099",
+      "lastSynced": "2026-12-06",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "PING G430 LST (10.5 °)",
+          "shaft": "Graphite Design Tour AD DI 6 X"
+        },
+        {
+          "category": "3号木",
+          "club": "PING G440 Max (15 °)",
+          "shaft": "Graphite Design Tour AD DI 8 X"
+        },
+        {
+          "category": "4号木",
+          "club": "PING G440 Max (17 ° @16.5)",
+          "shaft": "Graphite Design Tour AD DI 8 X"
+        },
+        {
+          "category": "7号木",
+          "club": "PING G425 Max (20.5 °)",
+          "shaft": "Graphite Design Tour AD DI 8 X"
+        },
+        {
+          "category": "铁木杆",
+          "club": "PING G430 (26 °)",
+          "shaft": "Graphite Design Tour AD DI Hybrid 95 X"
+        },
+        {
+          "category": "铁杆组",
+          "club": "PING Blueprint S (5-PW)",
+          "shaft": "True Temper Project X 6.5"
+        },
+        {
+          "category": "挖起杆",
+          "club": "PING S159 (52-12S, 56-12S, 60-08B)",
+          "shaft": "True Temper Project X 6.5"
+        },
+        {
+          "category": "推杆",
+          "club": "PING PLD Anser Prototype"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1x"
+        }
+      ],
+      "witbAsOf": "2025-05-16",
+      "bioZh": "Joaquín Niemann 是来自智利的职业高尔夫球手，目前征战 DP World Tour。最新排名与赛况：Capital.com Australian Open 暂列 1 (-13)。",
+      "tags": [
+        "智利",
+        "DP World Tour",
+        "榜单球星"
+      ]
+    },
     "jon-rahm": {
       "slug": "jon-rahm",
       "nameEn": "Jon Rahm",
@@ -458,13 +556,7 @@
       "recentFormZh": "男子世界排名 OWGR #19 · Nedbank Golf Challenge 暂列 2 (-6)",
       "hasLocalPhoto": true,
       "espnId": "569",
-      "lastSynced": "2026-12-06",
-      "bioZh": "Justin Rose 是来自英格兰的职业高尔夫球手，目前征战 DP World Tour。最新排名与赛况：莱利银行高尔夫挑战赛 暂列 2 (-6)。",
-      "tags": [
-        "英格兰",
-        "DP World Tour",
-        "榜单球星"
-      ]
+      "lastSynced": "2026-12-06"
     },
     "kiradech-aphibarnrat": {
       "slug": "kiradech-aphibarnrat",
@@ -501,6 +593,42 @@
       "hasLocalPhoto": true,
       "espnId": "4348470",
       "lastSynced": "2026-12-06",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "PING G440 Max (9 °)",
+          "shaft": "Mitsubishi Tensei 1K White 60 TX"
+        },
+        {
+          "category": "3号木",
+          "club": "PING G440 Max (15 °)",
+          "shaft": "Mitsubishi Tensei 1K White 80 TX"
+        },
+        {
+          "category": "7号木",
+          "club": "PING G440 Max (21 °)",
+          "shaft": "Mitsubishi Tensei 1K Black 85 TX"
+        },
+        {
+          "category": "铁杆组",
+          "club": "PING Blueprint S (4-9)",
+          "shaft": "KBS Tour X"
+        },
+        {
+          "category": "挖起杆",
+          "club": "PING S259 (46-S, 50-S, 54-S, 58-S)",
+          "shaft": "True Temper Dynamic Gold Tour Issue S400"
+        },
+        {
+          "category": "推杆",
+          "club": "PING PLD Custom Ally Blue H"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1"
+        }
+      ],
+      "witbAsOf": "2026-01-01",
       "bioZh": "Kristoffer Reitan 是来自挪威的职业高尔夫球手，目前征战 DP World Tour。最新排名与赛况：莱利银行高尔夫挑战赛 暂列 T3 (-5)。",
       "tags": [
         "挪威",
@@ -536,13 +664,7 @@
       "recentFormZh": "男子世界排名 OWGR #21",
       "hasLocalPhoto": true,
       "espnId": "4375972",
-      "lastSynced": "2026-12-06",
-      "bioZh": "Ludvig Aberg 是来自瑞典的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #21。",
-      "tags": [
-        "瑞典",
-        "PGA Tour",
-        "榜单球星"
-      ]
+      "lastSynced": "2026-12-06"
     },
     "marc-leishman": {
       "slug": "marc-leishman",
@@ -558,6 +680,37 @@
       "hasLocalPhoto": true,
       "espnId": "3351",
       "lastSynced": "2026-12-06",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Callaway Rogue ST Triple Diamond LS (10.5 ° loft)",
+          "shaft": "Fujikura Ventus Black 7 X"
+        },
+        {
+          "category": "3号木",
+          "club": "Callaway Rogue ST Triple Diamond T (16 °)",
+          "shaft": "Fujikura Ventus Black 8 X"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Callaway Apex TCB (3-PW)",
+          "shaft": "Nippon NS Pro Modus3 Tour 130 X"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Callaway Jaws MD5 Raw (50-10S, 54-10S, and 60-08T)",
+          "shaft": "Nippon NS Pro Modus3 Tour 130 X"
+        },
+        {
+          "category": "推杆",
+          "club": "Odyssey Tri-Hot 5K"
+        },
+        {
+          "category": "用球",
+          "club": "Callaway Chrome Soft X"
+        }
+      ],
+      "witbAsOf": "2022-03-22",
       "bioZh": "Marc Leishman 是来自澳大利亚的职业高尔夫球手，目前征战 DP World Tour。最新排名与赛况：澳大利亚公开赛 暂列 T2 (-9)。",
       "tags": [
         "澳大利亚",
@@ -593,13 +746,7 @@
       "recentFormZh": "男子世界排名 OWGR #18",
       "hasLocalPhoto": true,
       "espnId": "4921329",
-      "lastSynced": "2026-12-06",
-      "bioZh": "Michael Brennan 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #18。",
-      "tags": [
-        "美国",
-        "PGA Tour",
-        "榜单球星"
-      ]
+      "lastSynced": "2026-12-06"
     },
     "min-woo-lee": {
       "slug": "min-woo-lee",
@@ -614,13 +761,7 @@
       "recentFormZh": "男子世界排名 OWGR #27",
       "hasLocalPhoto": true,
       "espnId": "4410932",
-      "lastSynced": "2026-12-06",
-      "bioZh": "Min Woo Lee 是来自澳大利亚的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #27。",
-      "tags": [
-        "澳大利亚",
-        "PGA Tour",
-        "榜单球星"
-      ]
+      "lastSynced": "2026-12-06"
     },
     "miyu-yamashita": {
       "slug": "miyu-yamashita",
@@ -686,13 +827,7 @@
       "recentFormZh": "男子世界排名 OWGR #30",
       "hasLocalPhoto": true,
       "espnId": "6007",
-      "lastSynced": "2026-12-06",
-      "bioZh": "Patrick Cantlay 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #30。",
-      "tags": [
-        "美国",
-        "PGA Tour",
-        "榜单球星"
-      ]
+      "lastSynced": "2026-12-06"
     },
     "patrick-reed": {
       "slug": "patrick-reed",
@@ -722,13 +857,7 @@
       "recentFormZh": "男子世界排名 OWGR #22",
       "hasLocalPhoto": true,
       "espnId": "11378",
-      "lastSynced": "2026-12-06",
-      "bioZh": "Robert MacIntyre 是来自苏格兰的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #22。",
-      "tags": [
-        "苏格兰",
-        "PGA Tour",
-        "榜单球星"
-      ]
+      "lastSynced": "2026-12-06"
     },
     "rory-mcilroy": {
       "slug": "rory-mcilroy",
@@ -788,13 +917,7 @@
       "recentFormZh": "男子世界排名 OWGR #23",
       "hasLocalPhoto": true,
       "espnId": "4251",
-      "lastSynced": "2026-12-06",
-      "bioZh": "Ryan Fox 是来自新西兰的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #23。",
-      "tags": [
-        "新西兰",
-        "PGA Tour",
-        "榜单球星"
-      ]
+      "lastSynced": "2026-12-06"
     },
     "ryan-gerard": {
       "slug": "ryan-gerard",
@@ -809,13 +932,7 @@
       "recentFormZh": "男子世界排名 OWGR #24",
       "hasLocalPhoto": true,
       "espnId": "5076021",
-      "lastSynced": "2026-12-06",
-      "bioZh": "Ryan Gerard 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #24。",
-      "tags": [
-        "美国",
-        "PGA Tour",
-        "榜单球星"
-      ]
+      "lastSynced": "2026-12-06"
     },
     "sam-burns": {
       "slug": "sam-burns",
@@ -905,13 +1022,7 @@
       "recentFormZh": "男子世界排名 OWGR #28",
       "hasLocalPhoto": true,
       "espnId": "4602673",
-      "lastSynced": "2026-12-06",
-      "bioZh": "Tom Kim 是来自韩国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #28。",
-      "tags": [
-        "韩国",
-        "PGA Tour",
-        "榜单球星"
-      ]
+      "lastSynced": "2026-12-06"
     },
     "tommy-fleetwood": {
       "slug": "tommy-fleetwood",

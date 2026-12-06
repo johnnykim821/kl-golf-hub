@@ -44,7 +44,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '2+ 座大满贯（含美国大师赛绿夹克）',
     careerHighlight: '长期稳居世界第一 · 巴黎奥运男单金牌 · 联邦快递杯总冠军',
     playStyle: '教科书级铁杆精准度 + 标志性“舞步”下盘发力，攻果岭数据断层领先',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'TaylorMade Qi4D (8° 调至 7.8°)', shaft: 'Fujikura Ventus Black 7 X (45")' },
       { category: '3号木', club: 'TaylorMade Qi10 (15° 调至 13.5°)', shaft: 'Fujikura Ventus Black 8 X' },
@@ -75,7 +75,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '大满贯多冠王（生涯全满贯传奇）',
     careerHighlight: '多次迪拜竞赛总冠军 · 三届联邦快递杯总冠军 · 莱德杯欧洲核心',
     playStyle: '高球界最具观赏性的暴力美学一号木，超远高弹道开球压制全场',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'TaylorMade Qi4D (9° 调至 8°)', shaft: 'Fujikura Ventus Black 6 X (45.625")' },
       { category: '3号木', club: 'TaylorMade Qi10 (15°)', shaft: 'Fujikura Ventus Black 8 X' },
@@ -106,7 +106,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '1 座大满贯（2022 美国公开赛）',
     careerHighlight: '美欧双巡赛冠军 · 迪拜世界锦标赛多冠 · 极端精细的数据派代表',
     playStyle: '严谨冷静的球场管理大师，标志性交叉握杆短切与高成功率推杆',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist GT3 (9°) / TSi3 (8°)', shaft: 'Mitsubishi Tensei AV Raw Orange 65 TX' },
       { category: '3号木', club: 'TaylorMade Qi35 (15°)', shaft: 'Mitsubishi Tensei AV Raw Orange 75 TX' },
@@ -137,7 +137,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '英国公开赛亚军（大满贯多次前十）',
     careerHighlight: '2022 美巡赛年度最佳新人 · 标志性顶部停顿暴力挥杆',
     playStyle: '上杆顶点明显停顿蓄力的爆发型重炮，开球距离与球速名列前茅',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist GT2 / GTS2 (9°)', shaft: 'Mitsubishi Diamana PD 60 TX / Blackboard Proto' },
       { category: '3号木', club: 'Titleist GT2 (15°)', shaft: 'Mitsubishi Tensei 1K Blue 80 TX' },
@@ -167,7 +167,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '1 座大满贯（2023 美国公开赛）',
     careerHighlight: '美国公开赛冠军 · 圆石滩职业业余配对赛 60 杆球场纪录夺冠',
     playStyle: '兼具超远开球爆发力与大心脏推杆，擅长高难度大赛硬仗',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist GT3 / TSi3 (9°)', shaft: 'Project X Titan Yellow 60 TX' },
       { category: '3号木', club: 'TaylorMade Qi35 / Qi10 (15°)', shaft: 'Project X Titan Black 80 TX' },
@@ -196,7 +196,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '2 座大满贯（2021 美国公开赛 / 2023 美国大师赛）',
     careerHighlight: '前世界第一 · 2023 绿夹克得主 · 西班牙高尔夫旗帜人物',
     playStyle: '标志性紧凑短上杆 + 极致稳定小右曲（Fade），全能无短板',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Callaway Quantum / Elyte Triple Diamond (10.5°)', shaft: 'Fujikura Ventus Black 7 X' },
       { category: '3号木 / 5号木', club: 'Callaway Quantum Triple Diamond (15° & 18°)', shaft: 'Graphite Design Tour AD DI-8 X' },
@@ -226,7 +226,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '美巡新生代崛起重炮',
     careerHighlight: '前 NCAA 尼克劳斯奖得主 · 美巡赛冠军 · 世界排名飙升进前十',
     playStyle: '巡回赛顶级球速重炮手，木杆进攻极具侵略性',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'PING G440 LST (9°)', shaft: 'Project X HZRDUS Smoke Black RDX 70 TX' },
       { category: '迷你一号木', club: 'TaylorMade BRNR / R7 Mini (13.5°)', shaft: 'Project X HZRDUS Smoke Black RDX 80 TX' },
@@ -256,7 +256,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '2 座大满贯（2024 PGA 锦标赛 / 2024 英国公开赛）',
     careerHighlight: '东京奥运男单金牌 · 2024 单季双大满贯 · 美巡最稳晋级机器',
     playStyle: '全能均衡的“六边形战士”，开球、铁杆、推杆均稳居巡回赛顶尖',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Callaway Paradym Ai Smoke Triple Diamond (10.5°)', shaft: 'Mitsubishi Diamana PD 70 TX' },
       { category: '3号木', club: 'Callaway Quantum Triple Diamond HL (16.5°)', shaft: 'Mitsubishi Tensei 1K White 80 TX' },
@@ -286,7 +286,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '美国公开赛 & 英国公开赛亚军 · 巴黎奥运男单银牌',
     careerHighlight: 'TOUR Championship 冠军 · 迪拜竞赛总冠军 · 莱德杯“Moliwood”传奇',
     playStyle: '低弹道控球大师，收杆截击感极强，擅长林克斯大风作战',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'TaylorMade Qi4D / Qi35 (9°)', shaft: 'Fujikura Ventus TR Blue 6 X' },
       { category: '迷你一号木', club: 'TaylorMade R7 Quad / BRNR Mini (13.5°)', shaft: 'Fujikura Ventus TR Blue 6 X' },
@@ -316,7 +316,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '美巡赛 5 冠王（含 WGC 世界比洞赛）',
     careerHighlight: '威士伯锦标赛卫冕冠军 · WGC 戴尔比洞赛冠军 · 舍夫勒铁哥们',
     playStyle: '巡回赛数一数二的顶级推杆大师 + 凶猛开球火力',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Callaway Quantum Triple Diamond (9° 调至 10°)', shaft: 'Fujikura Ventus Blue 7 TX' },
       { category: '3号木', club: 'Callaway Quantum Triple Diamond (15° 调至 16°)', shaft: 'Mitsubishi Tensei 1K White 70 TX' },
@@ -347,7 +347,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '大满贯高光竞争者 · 美巡赛冠军',
     careerHighlight: '瓦莱罗德州公开赛冠军 · 球员锦标赛高光争冠 · 强硬精准型选手',
     playStyle: '扎实精准的攻果岭铁杆与果敢关键推杆，逆境韧性极强',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist GT3 (9°)', shaft: 'Fujikura Ventus Black VeloCore+ 6 X' },
       { category: '3号木', club: 'TaylorMade Qi10 (15°)', shaft: 'Mitsubishi Diamana PD 70 TX' },
@@ -377,7 +377,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '多次大满贯前五 · 美巡赛多冠王',
     careerHighlight: '帕尔默邀请赛等美巡名赛冠军 · 总统杯美国队悍将',
     playStyle: '美巡赛最精准的直球机器之一，球道命中率与短铁攻旗杆极稳',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist TSi3 / GT3 (10°)', shaft: 'Project X HZRDUS Smoke Black 70 6.5 TX' },
       { category: '3号木', club: 'Titleist TS3 (16.5°)', shaft: 'Project X HZRDUS Smoke Black 80 TX' },
@@ -407,7 +407,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '2 座大满贯（2020 PGA 锦标赛 / 2021 英国公开赛）',
     careerHighlight: '首次出战即夺英国公开赛 · 迪拜竞赛首位美国总冠军 · 铁杆外科医生',
     playStyle: '极致控球的小右曲（Cut）专家，中长铁杆精准度堪称外科手术级',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'TaylorMade Qi4D / Qi35 LS (9°)', shaft: 'Mitsubishi Diamana D+ Limited 60 TX' },
       { category: '3号木 / 5号木', club: 'TaylorMade Qi35 / Qi10 (15° & 18°)', shaft: 'Mitsubishi Diamana D+ Limited 80 TX' },
@@ -437,7 +437,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: 'PGA 锦标赛亚军 · 多场大满贯争冠',
     careerHighlight: '2023 联邦快递杯总冠军 · 挪威首位美巡冠军 · 阳光笑容人气王',
     playStyle: '强力抗压型木杆 + 锋利铁杆，标志性阳光笑容与重金属摇滚乐迷',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'PING G440 LST / G425 LST (9°)', shaft: 'Fujikura Ventus TR Black VeloCore+ 6 X' },
       { category: '3号木', club: 'TaylorMade Stealth Plus / Qi35 (15°)', shaft: 'Fujikura Ventus Black 7 X' },
@@ -467,7 +467,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '球员锦标赛史上最年轻冠军（21 岁）',
     careerHighlight: '美巡赛 4 冠王 · 杭州亚运会高尔夫男团金牌 · 总统杯国际队悍将',
     playStyle: '球风犀利果敢、富于激情，铁杆与三号木攻果岭极具想象力',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Callaway Quantum Triple Diamond (8.5°)', shaft: 'Fujikura Ventus Black 6 X' },
       { category: '迷你一号木', club: 'Callaway Paradym Ai Smoke Mini (11.5°)', shaft: 'Fujikura Ventus Black 7 X' },
@@ -497,7 +497,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '欧巡赛 8 冠王（含登喜路林克斯锦标赛三冠）',
     careerHighlight: '阿诺德·帕尔默邀请赛冠军 · 莱德杯欧洲队不败功臣 · 迪拜沙漠精英赛冠军',
     playStyle: '性情直率的“暴躁大师”，却拥有世界顶级的精准铁杆与大风林克斯掌控力',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'PING G450 LST / G440 LST (9°)', shaft: 'Mitsubishi Diamana TB 60 TX' },
       { category: '3号木', club: 'TaylorMade Qi35 / PING G440 Max (15°)', shaft: 'Mitsubishi Diamana TB 70 TX' },
@@ -527,7 +527,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '美巡赛上升势头最猛新生代之一',
     careerHighlight: '克莱姆森大学王牌出身 · 杀入世界前 20 · 巡回赛顶尖推杆手',
     playStyle: '推杆极其冷血、短杆救球细腻，擅长在关键轮稳健抢分',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'TaylorMade Qi4D / Qi35 (9°)', shaft: 'Project X Titan Green 60 (6.5)' },
       { category: '3号木 / 9号木', club: 'TaylorMade Qi35 (3W 15° & 9W 24°)', shaft: 'Mitsubishi Tensei 1K Blue 70 TX (3W) / 80 TX (9W)' },
@@ -556,7 +556,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '2026 横滨 Baycurrent 精英赛冠军',
     careerHighlight: '维克森林大学高材生 · 02 年美巡超级黑马 · 冲入世界前 20',
     playStyle: '挥杆舒展有力、进攻节奏果断，长杆爆发力出众',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist GT3 (9°)', shaft: 'Project X HZRDUS Smoke Blue RDX 70 TX' },
       { category: '3号木 / 7号木', club: 'Titleist GT2 (15° & 21°)', shaft: 'Project X Titan Yellow 80 TX' },
@@ -585,7 +585,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '1 座大满贯（2013 美国公开赛）· 2016 里约奥运金牌',
     careerHighlight: '前世界第一 · 奥运金牌得主 · 45+ 岁依然稳居世界前 20 的常青传奇',
     playStyle: '教科书级古典均衡挥杆 + Miura 锻造铁杆极致手感',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Callaway Paradym Ai Smoke Triple Diamond Max (9°)', shaft: 'Mitsubishi Diamana WB 63 TX' },
       { category: '3号木 / 7号木', club: 'TaylorMade Qi4D Tour (15°) & Qi4D (21°)', shaft: 'Project X HZRDUS Smoke Black RDX 80 TX' },
@@ -613,7 +613,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '美巡温丹锦标赛冠军 · 苏格兰公开赛 & 香港公开赛冠军',
     careerHighlight: '标志性“双手戴手套 + 铁杆套”绅士球星 · 美欧双巡精准标杆',
     playStyle: '美巡与欧巡上球道率顶级的极致直球大师，性格谦逊儒雅',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'TaylorMade M6 (9° 经典御用)', shaft: 'Aldila Synergy Blue 70 TX' },
       { category: '3号木', club: 'TaylorMade Qi10 (15°)', shaft: 'Fujikura Ventus Blue 8 X' },
@@ -644,7 +644,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '2024 美国大师赛首秀即获亚军',
     careerHighlight: '捷恩斯邀请赛冠军 · 转职业 3 个月即入选莱德杯并狂胜 · 瑞典天才',
     playStyle: '高大修长的机械化直球开球机器，打球节奏飞快、毫不拖泥带水',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist GT2 / TSR2 (9.75°)', shaft: 'Fujikura Ventus Black 6 X' },
       { category: '3号木', club: 'TaylorMade Stealth 2 (15°)', shaft: 'Fujikura Ventus TR Blue 8 X' },
@@ -673,7 +673,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '苏格兰公开赛主场夺冠 · 加拿大公开赛冠军（父亲当球童）',
     careerHighlight: '莱德杯欧洲队不败左手悍将 · 苏格兰一哥',
     playStyle: '富有激情的左手重炮，擅长林克斯强风作战与铁血逆转',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist GTS2 / TSR2 (9° 左手)', shaft: 'Graphite Design Tour AD DI-7 X' },
       { category: '3号木', club: 'Titleist GTS Proto / TaylorMade AeroBurner (15°)', shaft: 'Mitsubishi Tensei AV Raw White 85 TX' },
@@ -702,7 +702,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: 'BMW 欧巡旗舰赛（温特沃斯）冠军 · 美巡赛冠军',
     careerHighlight: '新西兰高尔夫一哥 · 欧巡赛 4 冠重炮（全黑橄榄球传奇之子）',
     playStyle: '巡回赛最具威慑力的力量型重炮之一，球速与倒旋控制兼具',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Srixon ZXi RKT LS+ (10.5°)', shaft: 'Fujikura Ventus TR Black VeloCore+ 6 TX' },
       { category: '3号木', club: 'Srixon ZXi RKT (15°)', shaft: 'Fujikura Ventus Black VeloCore+ 8 X' },
@@ -731,7 +731,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '美巡赛上升势头迅猛新锐',
     careerHighlight: '北卡罗来纳大学名将 · 美巡赛冠军 · 杀入世界前 25',
     playStyle: '球路细腻多变，擅长 9 号木等高弹道攻果岭策略',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist GT3 (9°)', shaft: 'Mitsubishi Tensei 1K Blue 60 X' },
       { category: '3号木 / 9号木', club: 'Titleist GT2 (3W 15° & 9W 24°)', shaft: 'Fujikura Ventus TR Red 7 X' },
@@ -760,7 +760,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '欧巡赛 10+ 冠传奇（含 BMW 旗舰赛、法国公开赛）',
     careerHighlight: '曾高居世界前十 · 2018 莱德杯绝杀推进 · 瑞典老将常青树',
     playStyle: '标志性大幅夸张预演挥杆 + 巡回赛顶级果岭短切与推杆',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Callaway Quantum Max D / Ai Smoke Max D (9°)', shaft: 'Graphite Design Tour AD VF 6 X' },
       { category: '3号木', club: 'Callaway Quantum Triple Diamond (15°)', shaft: 'Mitsubishi Diamana BB 83 TX' },
@@ -789,7 +789,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '从房贷顾问逆袭重返高坛的励志传奇',
     careerHighlight: '美巡赛冠军 · 曾短暂退役去银行当房贷专员后强势逆袭冲入世界前 30',
     playStyle: '铁杆精准扎实（Mizuno 锻造铁忠粉），心态极稳且极具韧性',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'TaylorMade Qi4D Max / PING G430 Max 10K (9°)', shaft: 'UST Mamiya LIN-Q PowerCore White 6 TX / 7 TX' },
       { category: '3号木 / 7号木', club: 'TaylorMade Qi4D (15° & 21°)', shaft: 'UST Mamiya LIN-Q PowerCore White 8 TX' },
@@ -818,7 +818,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '美巡休斯顿公开赛冠军 · 苏格兰公开赛 & 澳巡 PGA 冠军',
     careerHighlight: '大满贯双冠王李旻智的亲弟弟 · 全球人气爆棚“Let Him Cook”大厨',
     playStyle: '巡回赛顶级球速重炮 + 极具创意的果岭边魔术切杆',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Callaway Quantum Triple Diamond (10.5°@9.5°)', shaft: 'Fujikura Ventus Black VeloCore+ 7 X' },
       { category: '迷你一号木', club: 'Callaway Quantum Mini / Elyte Mini (13.5°)', shaft: 'Fujikura Ventus Blue 9 X' },
@@ -848,7 +848,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '2023 英国公开赛并列亚军 · 美巡赛 3 冠王',
     careerHighlight: '21 岁前斩获 3 座美巡冠军（比肩老虎伍兹纪录） · 韩国人气天才',
     playStyle: '情绪饱满、极具感染力的进攻型天才，精准铁杆与大胆抓鸟见长',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist GTS3 (9°)', shaft: 'Fujikura Atmos Tour Spec Black 6 X' },
       { category: '3号木', club: 'Titleist GTS3 (15°)', shaft: 'Fujikura Atmos Tour Spec Black 7 X' },
@@ -878,7 +878,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '1 座大满贯（2021 美国大师赛 · 亚洲首位男子绿夹克）',
     careerHighlight: '美巡赛 11 冠（亚洲历史第一） · 巴黎奥运男单铜牌 · 哨兵赛 -35 杆破美巡纪录',
     playStyle: '标志性上杆顶点明显停顿蓄力 + 教科书级铁杆与细腻短切',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Srixon ZXi LS / ZXi RKT LS (9°)', shaft: 'Graphite Design Tour AD DI-8 TX / AD FI-8 TX' },
       { category: '3号木', club: 'TaylorMade Qi10 (15°)', shaft: 'Graphite Design Tour AD DI-9 TX' },
@@ -907,7 +907,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '多次大满贯前五 · 美巡赛 8 冠王',
     careerHighlight: '2021 联邦快递杯总冠军 & 年度最佳球员 · “冰人”冷静杀手',
     playStyle: '极度理性冷静的“冰人”风格，长短杆无明显短板且擅长加洞赛',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist GT4 / TS3 (9°)', shaft: 'Mitsubishi Diamana ZF 60 TX' },
       { category: '3号木', club: 'Titleist 915F (15° 经典老将)', shaft: 'Mitsubishi Diamana ZF 70 TX' },
@@ -940,7 +940,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '2 座大满贯（2021 女子 PGA / 2024 雪佛龙锦标赛）',
     careerHighlight: '东京奥运女单金牌 · LPGA 历史追平 5 连冠神迹 · 长期女子世界第一',
     playStyle: '高坛公认最流畅优雅的挥杆动作，兼具超远开球与精准长铁',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'TaylorMade Qi4D (10.5°)', shaft: 'Graphite Design Tour AD FI 6 S' },
       { category: '3号木 / 7号木', club: 'TaylorMade Qi4D / Stealth 2 (15° & 21°)', shaft: 'Fujikura Ventus Red 7 S' },
@@ -970,7 +970,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: 'CME 巡回锦标赛总冠军（400 万美元巨奖）',
     careerHighlight: '前女子世界第一（19 岁登顶） · LPGA 年度最佳新人 · 东南亚骄傲',
     playStyle: '全面细腻的抓鸟高手，节奏轻快、切推手感极佳',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Callaway Quantum Triple Diamond (9°)', shaft: 'Fujikura Ventus TR Red 5 S' },
       { category: '3号木 / 5号木', club: 'Callaway Quantum / Elyte (15° & 18°)', shaft: 'Fujikura Ventus Red 6 S' },
@@ -1000,7 +1000,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: 'LPGA 多冠王 · 大满贯常年争冠',
     careerHighlight: '2023 LPGA 年度最佳新人 · KLPGA 5 冠名将 · 韩国女队新一姐',
     playStyle: '击球极稳的强力铁杆进攻手，节奏干脆、心理抗压极强',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'TaylorMade Qi4D LS (8° / 9°)', shaft: 'Fujikura Ventus Blue 5 S' },
       { category: '3号木 / 5号木', club: 'TaylorMade Qi4D / Qi10 (15° & 18°)', shaft: 'Fujikura Ventus Blue 6 S' },
@@ -1030,7 +1030,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '女子大满贯领军争冠 · 日巡两届年度总冠军',
     careerHighlight: 'JLPGA 13 冠女王 · 巴黎奥运第 4 名 · LPGA 资格考状元登陆',
     playStyle: '身高 150 cm 却拥有惊人的精准度与魔术般果岭短杆，失误率极低',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Srixon ZXi (9°)', shaft: 'Fujikura Speeder NX 40 SR' },
       { category: '3号木 / 5号木', club: 'Srixon ZXi (15° & 18°)', shaft: 'Fujikura Speeder NX 50 SR' },
@@ -1060,7 +1060,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '1 座大满贯（2023 毕马威女子 PGA 锦标赛）',
     careerHighlight: '中国大陆第二位女子世界第一 · LPGA 多冠王 · 别克 LPGA 上海主场夺冠',
     playStyle: '击球干脆利落、大心脏关键推杆极其冷血，攻果岭精准',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Callaway Quantum Triple Diamond (9°)', shaft: 'Fujikura Ventus TR Blue 6 S' },
       { category: '3号木 / 5号木', club: 'Callaway Quantum / Elyte (15° & 18°)', shaft: 'Fujikura Ventus TR Blue 6 S / 7 S' },
@@ -1090,7 +1090,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '1 座大满贯（2014 依云锦标赛）',
     careerHighlight: '依云锦标赛首轮 61 杆大满贯纪录 · LPGA 6+ 冠名将',
     playStyle: '丝滑教科书节奏 + 顶级推杆手感，素有“果岭刺客”之称',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Yonex EZONE GT 460 (9°)', shaft: 'Yonex REXIS KAIZA-M 6 S' },
       { category: '3号木 / 5号木', club: 'Yonex EZONE GT (15° & 18°)', shaft: 'Yonex REXIS KAIZA-M2' },
@@ -1120,7 +1120,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '多座大满贯亚军（美国女子公开赛 / 英国女子公开赛）',
     careerHighlight: '索尔海姆杯史上最年轻欧洲队成员 · LPGA & LET 多冠 · 全球超高人气',
     playStyle: '快节奏进攻型打法，从不拖泥带水，霸气十足',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'TaylorMade Qi4D LS (8°)', shaft: 'UST Mamiya Attas 6Star 6 X' },
       { category: '3号木', club: 'TaylorMade Qi4D / Qi10 (15°)', shaft: 'UST Mamiya Attas 6Star 7 X' },
@@ -1150,7 +1150,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '2024 奥古斯塔女子业余赛冠军 · 转职业迅速爆发',
     careerHighlight: '前女子世界业余第一（WAGR #1） · 04 年英格兰超级新星',
     playStyle: '大心脏冲刺型全能球手，关键收官洞敢打敢拼',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist GTS3 / GT3 (9° / 10°)', shaft: 'Fujikura Ventus TR Red 6 S' },
       { category: '3号木', club: 'Titleist GT2 (15°)', shaft: 'Mitsubishi Diamana BB 63 S' },
@@ -1181,7 +1181,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '1 座大满贯（2020 女子 PGA 锦标赛）',
     careerHighlight: 'LPGA 12+ 冠名将 · 标志性“决赛轮红裤”逆转女王 · LPGA 72洞-31杆纪录',
     playStyle: '跆拳道黑带出身的爆发力重炮，越到决赛轮越凶猛',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'TaylorMade Qi35 LS (9°)', shaft: 'Fujikura Ventus TR Black 5 S' },
       { category: '3号木', club: 'TaylorMade Qi10 Tour Rocket (13.5°)', shaft: 'Graphite Design Tour AD VF-5 S' },
@@ -1211,7 +1211,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '日巡大满贯（理光杯 JLPGA 巡回锦标赛）冠军',
     careerHighlight: '日本 03 年“黄金世代”核心 · 日巡多冠王 · 世界前十新锐',
     playStyle: '进攻积极、节奏轻快，铁杆与长杆距离在日巡名列前茅',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Bridgestone B-Limited BX1LS (9°)', shaft: 'Fujikura Speeder NX / Tour AD 定制 50g S' },
       { category: '球道木', club: 'Bridgestone B2 HT (3W & 5W)', shaft: 'Fujikura Speeder NX 50 S' },
@@ -1241,7 +1241,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '1 座大满贯（2019 女子 PGA 锦标赛）',
     careerHighlight: 'LPGA 6 冠王 · 汇丰女子世锦赛（新加坡）等亚洲强赛冠军',
     playStyle: '冷静沉稳的球场策略家，推杆细腻且大赛抗压极强',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist GT3 (10°)', shaft: 'Mitsubishi Diamana RB 53 S' },
       { category: '3号木 / 5号木', club: 'Titleist GT2 / TaylorMade Qi10 (15° & 18°)', shaft: 'Mitsubishi Diamana RB 63 S' },
@@ -1271,7 +1271,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '日本最强双胞胎姐姐（妹妹岩井千怜同战 LPGA）',
     careerHighlight: 'JLPGA 6 冠名将 · 携手双胞胎妹妹登陆 LPGA 掀起日本旋风',
     playStyle: '球风奔放敢打、极富创造力，甚至敢在球道直接用一号木攻果岭',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Yonex EZONE GT Type S (9°)', shaft: 'Yonex REXIS KAIZA-M (50g S)' },
       { category: '3号木 / 5号木', club: 'Yonex EZONE GT (14.5° & 18°)', shaft: 'Yonex REXIS KAIZA-M (60g S)' },
@@ -1300,7 +1300,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '2 座大满贯（2016 女子 PGA / 2022 依云锦标赛）',
     careerHighlight: '加拿大历史最多冠军球手（LPGA 13+ 冠，含男女全部巡回赛）',
     playStyle: '标志性 48 英寸超长一号木握短击球，挥杆充满冰球式爆发力',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'TaylorMade Qi4D (9° 超长杆身)', shaft: 'Fujikura Ventus TR Blue 6 S' },
       { category: '3号木 / 5号木', club: 'TaylorMade Qi10 (15° & 18°)', shaft: 'Fujikura Ventus TR Blue 6 S' },
@@ -1330,7 +1330,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '17 岁业余身份斩获美国女子公开赛亚军',
     careerHighlight: 'KLPGA 三届年度大奖女王 · LPGA 极高前十率稳定机器',
     playStyle: '攻果岭铁杆极其扎实，标准杆上果岭率（GIR）常年位居 LPGA 前列',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'TaylorMade Qi10 / Qi35 (9°)', shaft: 'Fujikura Ventus Blue 5 S' },
       { category: '球道木', club: 'TaylorMade Qi10 (3W & 5W)', shaft: 'Fujikura Ventus Blue 6 S' },
@@ -1360,7 +1360,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: 'LPGA 3 冠王 · 墨西哥奥运旗手',
     careerHighlight: '蓝湾大师赛（中国海南）冠军 · 钻石度假村冠军赛冠军',
     playStyle: '挥杆沉稳、擅长在海风与热带球场作战，极具领袖气质',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Callaway Elyte Triple Diamond (9°)', shaft: 'Fujikura Ventus Blue 5 S' },
       { category: '球道木', club: 'Callaway Elyte (3W & 5W)', shaft: 'Fujikura Ventus Blue 6 S' },
@@ -1393,7 +1393,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '欧巡赛冠军 · 西班牙 00 后新生代领军',
     careerHighlight: '曾高居世界业余第二 · 曼谷国际系列赛/欧巡印度公开赛冠军',
     playStyle: '高大身材带来的超远开球 + 积极凶悍的抓鸟风格',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist GT3 / TaylorMade Qi35 (9°)', shaft: 'Project X HZRDUS Black 60 6.5' },
       { category: '3号木', club: 'TaylorMade Qi35 (15°)', shaft: 'Project X Titan Black 80 TX' },
@@ -1423,7 +1423,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '1 座大满贯（2018 美国大师赛绿夹克）',
     careerHighlight: '绿夹克得主 · 莱德杯“美国队长” · 香港公开赛等亚欧赛场常胜将',
     playStyle: '高坛公认最强果岭边短杆魔术师之一，救球与关键推杆极其刁钻',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'Titleist GT3 / TSi3 (9°)', shaft: 'Aldila Rogue Silver 125 M.S.I. 70 TX' },
       { category: '3号木', club: 'TaylorMade Qi10 / Stealth 2 (15°)', shaft: 'Fujikura Ventus Blue 7 X' },
@@ -1452,7 +1452,7 @@ export const CURATED_PLAYER_PROFILES: CuratedPlayerProfile[] = [
     majors: '欧洲挑战巡回赛高光晋级 · 南非超级新星',
     careerHighlight: '史上最年轻南非比洞赛冠军（16 岁） · 迪拜竞赛新赛季抢眼领跑',
     playStyle: '高大稳健的南非流派挥杆，长杆距离充沛且大赛沉着冷静',
-    witbAsOf: '2026',
+    witbAsOf: '2026-12-06',
     witb: [
       { category: '一号木', club: 'TaylorMade Qi4D / Qi35 (9°)', shaft: 'Project X HZRDUS Titan 60 TX' },
       { category: '迷你一号木', club: 'TaylorMade R7 / BRNR Mini (13.5°)', shaft: 'Fujikura Ventus Blue 6 X' },

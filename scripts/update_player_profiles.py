@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """
-KL Fairway Golf Player Profiles & Headshots Auto-Updater
-- Scans src/data/rankings.json for all ranked Men's Top 15, Women's Top 15,
+KL Fairway Golf Player Profiles, Headshots & Weekly WITB Auto-Updater
+- Scans src/data/rankings.json for all ranked Men's Top 30, Women's Top 15,
   Tour Standings stars, and top Live Tournament leaders.
 - Immediately downloads & optimizes local PNG headshots into public/players/<slug>.png
   for any newly ranked player (100% China no-VPN local delivery!).
-- Refreshes recent tournament form & ranking context on every run, and refreshes
-  full ESPN athlete bios every Monday (or when --force is passed).
+- Weekly (every Monday) & for any newly ranked player lacking WITB (or via --sync-witb):
+  1) Checks live WITB RSS articles (Golf Monthly, Golf.com, National Club Golfer) for
+     fresh tournament-winner / pro WITB updates (optionally structured via local Ollama).
+  2) Parses pgaclubtracker.com structured 5-column WITB tables (Club | Brand | Model | Loft | Shaft)
+     with strict date comparison (NEVER overwrites a newer curated/synced WITB with older data!).
 - Optionally enriches new players' Chinese bios & play styles with local Ollama
   (--use-ollama --model qwen3.5:9b).
 - Pure Python stdlib (zero third-party pip dependencies).
@@ -14,11 +17,14 @@ KL Fairway Golf Player Profiles & Headshots Auto-Updater
 
 import argparse
 import datetime
+import email.utils
+import html
 import json
 import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -29,7 +35,16 @@ CURATED_TS_PATH = ROOT_DIR / "src" / "data" / "playerProfiles.ts"
 DYNAMIC_JSON_PATH = ROOT_DIR / "src" / "data" / "playerProfilesDynamic.json"
 PLAYERS_IMG_DIR = ROOT_DIR / "public" / "players"
 
-USER_AGENT = "Mozilla/5.0 (compatible; KLFairwayBot/1.2; +https://github.com/johnnykim821/kl-golf-hub)"
+USER_AGENT = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
+WITB_RSS_FEEDS = [
+    "https://www.golfmonthly.com/feeds.xml",
+    "https://golf.com/feed/",
+    "https://www.nationalclubgolfer.com/feed/",
+]
 
 COUNTRY_CODE_TO_ZH = {
     "USA": "美国",
@@ -82,7 +97,41 @@ KNOWN_ALIAS_SLUGS = {
     "sei young kim": "sei-young-kim",
     "matthew fitzpatrick": "matt-fitzpatrick",
     "eugenio lopez chacarra": "eugenio-chacarra",
+    "ludvig aberg": "ludvig-aberg",
+    "joaquin niemann": "joaquin-niemann",
 }
+
+CLUB_CATEGORY_ZH = {
+    "driver": "一号木",
+    "mini driver": "迷你一号木",
+    "3-wood": "3号木",
+    "3 wood": "3号木",
+    "4-wood": "4号木",
+    "5-wood": "5号木",
+    "5 wood": "5号木",
+    "7-wood": "7号木",
+    "7 wood": "7号木",
+    "9-wood": "9号木",
+    "fairway wood": "球道木",
+    "fairway woods": "球道木",
+    "hybrid": "铁木杆",
+    "utility": "长铁",
+    "utility iron": "长铁",
+    "iron": "铁杆组",
+    "irons": "铁杆组",
+    "wedge": "挖起杆",
+    "wedges": "挖起杆",
+    "putter": "推杆",
+    "grip": "握把",
+    "grips": "握把",
+    "ball": "用球",
+    "golf ball": "用球",
+}
+
+
+def strip_accents(text: str) -> str:
+    nfd = unicodedata.normalize("NFD", text or "")
+    return "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn")
 
 
 def clean_player_name(raw: str) -> str:
@@ -97,7 +146,7 @@ def extract_paren_zh(raw: str) -> str:
 
 
 def to_slug(name_en: str) -> str:
-    norm = re.sub(r"[^a-z0-9]+", " ", clean_player_name(name_en).lower()).strip()
+    norm = re.sub(r"[^a-z0-9]+", " ", strip_accents(clean_player_name(name_en)).lower()).strip()
     if norm in KNOWN_ALIAS_SLUGS:
         return KNOWN_ALIAS_SLUGS[norm]
     return re.sub(r"\s+", "-", norm)
@@ -113,13 +162,23 @@ def feet_inches_to_cm(raw: str) -> str:
     return f"{round(inches * 2.54)} cm"
 
 
-def fetch_json(url: str, timeout: int = 10) -> dict | None:
+def fetch_text(url: str, timeout: int = 10) -> str | None:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+            return resp.read().decode("utf-8", "ignore")
     except Exception as exc:
         print(f"[WARN] Fetch failed ({url}): {exc}", file=sys.stderr)
+        return None
+
+
+def fetch_json(url: str, timeout: int = 10) -> dict | None:
+    txt = fetch_text(url, timeout=timeout)
+    if not txt:
+        return None
+    try:
+        return json.loads(txt)
+    except Exception:
         return None
 
 
@@ -132,7 +191,6 @@ def download_headshot(url: str, dest: Path) -> bool:
                 return False
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(raw)
-            # Resize cleanly on macOS if sips is available to keep bundle lightweight
             if shutil.which("sips"):
                 subprocess.run(
                     ["sips", "-Z", "280", str(dest)],
@@ -145,11 +203,21 @@ def download_headshot(url: str, dest: Path) -> bool:
         return False
 
 
-def load_curated_slugs() -> set[str]:
+def load_curated_meta() -> dict[str, str]:
+    """Returns {slug: witbAsOf} for all curated players in playerProfiles.ts."""
     if not CURATED_TS_PATH.exists():
-        return set()
+        return {}
     text = CURATED_TS_PATH.read_text(encoding="utf-8")
-    return set(re.findall(r"slug:\s*'([a-z0-9-]+)'", text))
+    result: dict[str, str] = {}
+    blocks = re.split(r"\{\s*\n\s*slug:\s*'", text)
+    for blk in blocks[1:]:
+        m_slug = re.match(r"([a-z0-9-]+)'", blk)
+        if not m_slug:
+            continue
+        slug = m_slug.group(1)
+        m_asof = re.search(r"witbAsOf:\s*'([^']+)'", blk)
+        result[slug] = m_asof.group(1) if m_asof else "2026-01-01"
+    return result
 
 
 def lookup_espn_player(name_en: str) -> dict | None:
@@ -175,6 +243,186 @@ def lookup_espn_player(name_en: str) -> dict | None:
         "heightCm": feet_inches_to_cm(bio.get("displayHeight") or ""),
         "turnedPro": str(bio.get("turnedPro") or "").strip(),
     }
+
+
+def map_club_category(raw_cat: str) -> str:
+    low = raw_cat.strip().lower()
+    if low in CLUB_CATEGORY_ZH:
+        return CLUB_CATEGORY_ZH[low]
+    for key, zh in CLUB_CATEGORY_ZH.items():
+        if key in low:
+            return zh
+    return raw_cat.strip() or "球杆"
+
+
+def parse_human_date_to_iso(raw_date: str) -> str:
+    raw = (raw_date or "").strip()
+    if not raw:
+        return ""
+    # Try "Jun 29, 2026" / "December 6, 2026"
+    for fmt in ("%b %d, %Y", "%B %d, %Y", "%Y-%m-%d"):
+        try:
+            return datetime.datetime.strptime(raw, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    # Try RFC 2822 RSS pubDate
+    try:
+        dt = email.utils.parsedate_to_datetime(raw)
+        if dt:
+            return dt.strftime("%Y-%m-%d")
+    except Exception:
+        pass
+    return ""
+
+
+def fetch_pgaclubtracker_witb(name_en: str) -> tuple[str, list[dict]] | None:
+    """
+    Fetches structured 5-column WITB table + official date from pgaclubtracker.com.
+    Returns (witb_date_iso, witb_items) or None.
+    """
+    slug_part = re.sub(r"[^a-z0-9]+", "-", strip_accents(clean_player_name(name_en)).lower()).strip("-")
+    if not slug_part:
+        return None
+    url = f"https://www.pgaclubtracker.com/players/{slug_part}-witb-whats-in-the-bag"
+    page = fetch_text(url, timeout=9)
+    if not page:
+        return None
+
+    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S | re.I)
+    if not rows:
+        return None
+
+    in_bag_table = False
+    in_date_table = False
+    bag_items: list[dict] = []
+    latest_date = ""
+
+    for row in rows:
+        cells = [
+            html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c))).strip()
+            for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S | re.I)
+        ]
+        if not cells:
+            continue
+        header_sig = [c.lower() for c in cells]
+        if len(cells) >= 5 and header_sig[0] == "club" and "shaft" in header_sig[-1]:
+            in_bag_table = True
+            in_date_table = False
+            continue
+        if len(cells) >= 2 and header_sig[0] == "date" and "driver" in header_sig[1]:
+            in_bag_table = False
+            in_date_table = True
+            continue
+
+        if in_bag_table and len(cells) >= 3:
+            raw_cat, brand, model = cells[0], cells[1], cells[2]
+            loft = cells[3] if len(cells) > 3 else ""
+            shaft = cells[4] if len(cells) > 4 else ""
+            if raw_cat.lower() == "grip":
+                continue  # keep bag focused on clubs + ball
+            cat_zh = map_club_category(raw_cat)
+            club_parts = [p for p in [brand, model] if p]
+            club_str = " ".join(club_parts).strip()
+            if loft:
+                clean_loft = loft.replace("degrees", "°").replace("degree", "°").strip()
+                club_str = f"{club_str} ({clean_loft})" if club_str else clean_loft
+            if club_str:
+                item: dict = {"category": cat_zh, "club": club_str}
+                if shaft:
+                    item["shaft"] = shaft
+                bag_items.append(item)
+        elif in_date_table and not latest_date and cells:
+            iso = parse_human_date_to_iso(cells[0])
+            if iso:
+                latest_date = iso
+            in_date_table = False
+
+    if len(bag_items) < 3:
+        return None
+    return (latest_date or "2026-01-01", bag_items)
+
+
+def fetch_rss_witb_articles() -> list[dict]:
+    """Scans major golf RSS feeds for fresh WITB articles (title, pubDate ISO, plain text)."""
+    found: list[dict] = []
+    for feed_url in WITB_RSS_FEEDS:
+        xml_text = fetch_text(feed_url, timeout=9)
+        if not xml_text:
+            continue
+        for item_xml in re.findall(r"<item>(.*?)</item>", xml_text, re.S)[:35]:
+            m_title = re.search(r"<title>(.*?)</title>", item_xml, re.S)
+            if not m_title:
+                continue
+            title = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", m_title.group(1))).strip()
+            if not re.search(r"\bWITB\b|What.?s In The Bag|Winning Bag", title, re.I):
+                continue
+            m_pub = re.search(r"<pubDate>(.*?)</pubDate>", item_xml, re.S)
+            pub_iso = parse_human_date_to_iso(m_pub.group(1) if m_pub else "")
+            m_content = re.search(
+                r"<content:encoded>(.*?)</content:encoded>|<description>(.*?)</description>",
+                item_xml,
+                re.S,
+            )
+            raw_body = ""
+            if m_content:
+                raw_body = m_content.group(1) or m_content.group(2) or ""
+                raw_body = re.sub(r"<!\[CDATA\[|\]\]>", "", raw_body)
+            plain = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw_body))).strip()
+            if len(plain) > 120:
+                found.append({"title": title, "date": pub_iso, "text": plain[:3200]})
+    return found
+
+
+def extract_witb_from_article_with_ollama(
+    model: str,
+    player_name: str,
+    article_text: str,
+) -> list[dict] | None:
+    prompt = (
+        f"从以下关于职业高尔夫球手 {player_name} 的最新球包(WITB)英文报道中，提取完整球杆与杆身列表。\n"
+        "严格输出 JSON 数组（不要 markdown 代码块），每项格式："
+        '{"category":"一号木/3号木/5号木/7号木/铁木杆/长铁/铁杆组/挖起杆/推杆/用球","club":"品牌型号与角度","shaft":"杆身型号与硬度(无则省略)"}。\n'
+        f"报道正文：{article_text[:2400]}"
+    )
+    payload = json.dumps(
+        {
+            "model": model,
+            "prompt": prompt,
+            "stream": False,
+            "think": False,
+            "options": {"temperature": 0.15},
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        "http://127.0.0.1:11434/api/generate",
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=50) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+            raw_text = (body.get("response") or "").strip()
+            m = re.search(r"\[[\s\S]*\]", raw_text)
+            if not m:
+                return None
+            parsed = json.loads(m.group(0))
+            if isinstance(parsed, list) and len(parsed) >= 4:
+                clean_list = []
+                for it in parsed:
+                    if isinstance(it, dict) and it.get("category") and it.get("club"):
+                        row = {
+                            "category": str(it["category"]).strip(),
+                            "club": str(it["club"]).strip(),
+                        }
+                        if it.get("shaft"):
+                            row["shaft"] = str(it["shaft"]).strip()
+                        clean_list.append(row)
+                if len(clean_list) >= 4:
+                    return clean_list
+    except Exception as exc:
+        print(f"[WARN] Ollama WITB parse skipped for {player_name}: {exc}", file=sys.stderr)
+    return None
 
 
 def generate_chinese_bio_with_ollama(
@@ -266,7 +514,6 @@ def collect_ranked_players(rankings: dict) -> dict[str, dict]:
                 note += f"（{s.get('points')}）"
             p["formNotes"].append(note)
 
-        # Capture top-5 live/latest tournament form!
         for board in (tour.get("liveTournaments") or [])[:2]:
             b_state = board.get("state", "")
             b_name = board.get("nameZh") or board.get("nameEn") or ""
@@ -279,10 +526,11 @@ def collect_ranked_players(rankings: dict) -> dict[str, dict]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Auto-sync golf player profiles & local headshots")
-    parser.add_argument("--use-ollama", action="store_true", help="Use local Ollama for Chinese bios")
+    parser = argparse.ArgumentParser(description="Auto-sync golf player profiles, headshots & weekly WITB")
+    parser.add_argument("--use-ollama", action="store_true", help="Use local Ollama for Chinese bios & RSS WITB parsing")
     parser.add_argument("--model", default="qwen3.5:9b", help="Ollama model name")
     parser.add_argument("--force", action="store_true", help="Force refresh ESPN bios even if not Monday")
+    parser.add_argument("--sync-witb", action="store_true", help="Force run weekly WITB check today")
     args = parser.parse_args()
 
     if not RANKINGS_JSON_PATH.exists():
@@ -290,7 +538,7 @@ def main() -> int:
         return 1
 
     rankings = json.loads(RANKINGS_JSON_PATH.read_text(encoding="utf-8"))
-    curated_slugs = load_curated_slugs()
+    curated_meta = load_curated_meta()
 
     if DYNAMIC_JSON_PATH.exists():
         dynamic_doc = json.loads(DYNAMIC_JSON_PATH.read_text(encoding="utf-8"))
@@ -303,31 +551,31 @@ def main() -> int:
     now_myt = datetime.datetime.now(myt)
     today_iso = now_myt.strftime("%Y-%m-%d")
     is_monday = now_myt.weekday() == 0
+    run_witb_sweep = is_monday or args.sync_witb
 
     ranked_players = collect_ranked_players(rankings)
+    rss_witb_articles = fetch_rss_witb_articles() if run_witb_sweep else []
+
     changed = False
     downloaded_photos = 0
     ollama_enriched = 0
+    witb_updated = 0
 
     for slug, info in ranked_players.items():
         if not slug:
             continue
         existing = profiles_map.get(slug) or {}
-        is_curated = slug in curated_slugs
+        is_curated = slug in curated_meta
+        curated_witb_asof = curated_meta.get(slug, "")
         local_img = PLAYERS_IMG_DIR / f"{slug}.png"
         has_local = local_img.exists() and local_img.stat().st_size > 2000
 
-        # Deduplicate & format recent form string
         dedup_notes: list[str] = []
         for n in info["formNotes"]:
             if n and n not in dedup_notes:
                 dedup_notes.append(n)
         recent_form_zh = " · ".join(dedup_notes[:3])
 
-        # Determine if we should hit ESPN for this player today:
-        # 1) Missing local photo (except known no-photo players unless Monday/force)
-        # 2) Brand-new uncurated player with no dynamic entry yet
-        # 3) Weekly Monday refresh (or --force) and not yet synced today
         already_synced_today = existing.get("lastSynced") == today_iso
         need_espn = (
             args.force
@@ -347,7 +595,7 @@ def main() -> int:
         country_code = info["country"] or existing.get("country") or ""
         country_zh = COUNTRY_CODE_TO_ZH.get(country_code, country_code or "国际球手")
 
-        entry = {
+        entry: dict = {
             "slug": slug,
             "nameEn": info["nameEn"],
             "nameZh": info["nameZh"] or existing.get("nameZh") or "",
@@ -363,7 +611,48 @@ def main() -> int:
             "lastSynced": today_iso if (need_espn or not existing.get("lastSynced")) else existing.get("lastSynced"),
         }
 
-        # Preserve or generate Chinese bio/style/tags for non-curated players
+        # Preserve any previously synced dynamic WITB
+        if existing.get("witb"):
+            entry["witb"] = existing["witb"]
+            entry["witbAsOf"] = existing.get("witbAsOf") or ""
+
+        # Weekly WITB Sync (or immediate backfill for uncurated players with no WITB yet!)
+        baseline_witb_date = max(curated_witb_asof, entry.get("witbAsOf", ""))
+        need_witb_check = (not is_curated and not entry.get("witb")) or run_witb_sweep
+
+        if need_witb_check:
+            # 1) Check fresh RSS WITB articles (especially with Ollama on M4 Pro)
+            name_lower = strip_accents(info["nameEn"]).lower()
+            matched_article = next(
+                (a for a in rss_witb_articles if name_lower in strip_accents(a["title"]).lower()),
+                None,
+            )
+            if (
+                matched_article
+                and args.use_ollama
+                and (not baseline_witb_date or (matched_article["date"] and matched_article["date"] > baseline_witb_date))
+            ):
+                parsed_witb = extract_witb_from_article_with_ollama(
+                    args.model, info["nameEn"], matched_article["text"]
+                )
+                if parsed_witb:
+                    entry["witb"] = parsed_witb
+                    entry["witbAsOf"] = matched_article["date"] or today_iso
+                    baseline_witb_date = entry["witbAsOf"]
+                    witb_updated += 1
+
+            # 2) Check pgaclubtracker.com structured 5-column table (strict anti-downgrade date guard!)
+            if "LPGA" not in (entry["tour"] or "").upper():
+                tracker_res = fetch_pgaclubtracker_witb(info["nameEn"])
+                if tracker_res:
+                    tracker_date, tracker_items = tracker_res
+                    if (not is_curated and not entry.get("witb")) or (
+                        tracker_date and tracker_date > baseline_witb_date
+                    ):
+                        entry["witb"] = tracker_items
+                        entry["witbAsOf"] = tracker_date or today_iso
+                        witb_updated += 1
+
         if not is_curated:
             bio_zh = existing.get("bioZh") or ""
             play_style = existing.get("playStyle") or ""
@@ -400,7 +689,6 @@ def main() -> int:
                 entry["playStyle"] = play_style
             entry["tags"] = tags
 
-        # Compare excluding lastSynced to avoid noisy daily commits when nothing changed
         prev_cmp = {k: v for k, v in existing.items() if k != "lastSynced"}
         next_cmp = {k: v for k, v in entry.items() if k != "lastSynced"}
         if prev_cmp != next_cmp:
@@ -419,10 +707,11 @@ def main() -> int:
         )
         print(
             f"[OK] Player profiles synced ({len(profiles_map)} players, "
-            f"{downloaded_photos} new photos, {ollama_enriched} Ollama bios) at {dynamic_doc['updatedAt']}"
+            f"{downloaded_photos} new photos, {witb_updated} WITB updated, "
+            f"{ollama_enriched} Ollama bios) at {dynamic_doc['updatedAt']}"
         )
     else:
-        print(f"[OK] All {len(ranked_players)} ranked player profiles already up to date.")
+        print(f"[OK] All {len(ranked_players)} ranked player profiles & WITBs already up to date.")
 
     return 0
 

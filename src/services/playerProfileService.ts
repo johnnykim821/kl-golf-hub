@@ -19,6 +19,8 @@ interface DynamicPlayerEntry {
   recentFormZh?: string;
   bioZh?: string;
   playStyle?: string;
+  witbAsOf?: string;
+  witb?: WitbClubItem[];
   tags?: string[];
   hasLocalPhoto?: boolean;
   espnId?: string;
@@ -161,6 +163,13 @@ function buildFromCurated(
     : null;
   const dob = dynamicEntry?.dob || curated.dob;
 
+  const useDynamicWitb = Boolean(
+    dynamicEntry?.witb &&
+      dynamicEntry.witb.length >= 3 &&
+      dynamicEntry.witbAsOf &&
+      dynamicEntry.witbAsOf > curated.witbAsOf,
+  );
+
   return {
     nameEn: curated.nameEn,
     nameZh: curated.nameZh,
@@ -177,8 +186,8 @@ function buildFromCurated(
     careerHighlight: curated.careerHighlight,
     recentFormZh: dynamicEntry?.recentFormZh || undefined,
     playStyle: curated.playStyle,
-    witbAsOf: curated.witbAsOf,
-    witb: curated.witb,
+    witbAsOf: useDynamicWitb ? dynamicEntry?.witbAsOf : curated.witbAsOf,
+    witb: useDynamicWitb ? dynamicEntry?.witb : curated.witb,
     bioZh: curated.bioZh,
     tags: curated.tags,
     rankBadge,
@@ -212,6 +221,8 @@ function buildFromDynamic(
     turnedPro: entry.turnedPro || undefined,
     recentFormZh: entry.recentFormZh || undefined,
     playStyle: entry.playStyle || undefined,
+    witbAsOf: entry.witb && entry.witb.length > 0 ? entry.witbAsOf : undefined,
+    witb: entry.witb && entry.witb.length > 0 ? entry.witb : undefined,
     bioZh:
       entry.bioZh ||
       `${entry.nameEn} 是来自${countryZh}的职业高尔夫球手，现征战 ${entry.tour || '国际职业巡回赛'}。`,

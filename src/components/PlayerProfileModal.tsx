@@ -252,7 +252,7 @@ export function PlayerProfileModal({
                   </div>
                   {profile.witbAsOf && (
                     <span className="font-mono-num rounded-full bg-[#0E3B2B] px-2 py-0.5 text-[10px] font-bold text-[#E5C16C]">
-                      {profile.witbAsOf} 赛季最新
+                      {profile.witbAsOf} 同步
                     </span>
                   )}
                 </div>
