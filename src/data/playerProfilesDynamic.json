@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06 09:12 MYT",
+  "updatedAt": "2026-12-07 06:31 MYT",
   "profiles": {
     "aaron-rai": {
       "slug": "aaron-rai",
@@ -8,13 +8,13 @@
       "country": "ENG",
       "countryZh": "英格兰",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1995-03-03",
+      "heightCm": "180 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #20 · DP World 欧巡赛 积分榜 #7（2,648.95 pts）",
+      "recentFormZh": "男子世界排名 OWGR #19 · DP World 欧巡赛 积分榜 #7（2,648.95 pts）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "10906",
+      "lastSynced": "2026-12-07"
     },
     "aki-iwai": {
       "slug": "aki-iwai",
@@ -23,13 +23,13 @@
       "country": "JPN",
       "countryZh": "日本",
       "tour": "LPGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "2002-07-05",
+      "heightCm": "160 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #12（4.14分） · CME 巡回锦标赛（LPGA 年度总决赛） 完赛 2 (-22)",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "5129950",
+      "lastSynced": "2026-12-07"
     },
     "alex-noren": {
       "slug": "alex-noren",
@@ -41,10 +41,10 @@
       "dob": "1982-07-12",
       "heightCm": "180 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #25",
+      "recentFormZh": "男子世界排名 OWGR #26",
       "hasLocalPhoto": true,
       "espnId": "3832",
-      "lastSynced": "2026-12-06"
+      "lastSynced": "2026-12-07"
     },
     "ben-griffin": {
       "slug": "ben-griffin",
@@ -56,10 +56,10 @@
       "dob": "1996-05-06",
       "heightCm": "185 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #26",
+      "recentFormZh": "男子世界排名 OWGR #28",
       "hasLocalPhoto": true,
       "espnId": "4404992",
-      "lastSynced": "2026-12-06"
+      "lastSynced": "2026-12-07"
     },
     "brooke-henderson": {
       "slug": "brooke-henderson",
@@ -159,13 +159,13 @@
       "country": "USA",
       "countryZh": "美国",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1997-05-07",
+      "heightCm": "180 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #4 · PGA 美巡赛 积分榜 #6（世界 #4） · Hero World Challenge 暂列 T3 (-13)",
+      "recentFormZh": "男子世界排名 OWGR #3 · PGA 美巡赛 积分榜 #6（世界 #4） · Hero World Challenge 完赛 2 (-20)",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "4425906",
+      "lastSynced": "2026-12-07"
     },
     "casey-jarvis": {
       "slug": "casey-jarvis",
@@ -174,13 +174,13 @@
       "country": "RSA",
       "countryZh": "南非",
       "tour": "DP World Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "2003-07-28",
+      "heightCm": "185 cm",
       "turnedPro": "",
-      "recentFormZh": "DP World 欧巡赛 积分榜 #5（2,956.58 pts）",
+      "recentFormZh": "DP World 欧巡赛 积分榜 #5（2,956.58 pts） · Nedbank Golf Challenge 完赛 T5 (-4)",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "4610056",
+      "lastSynced": "2026-12-07"
     },
     "charley-hull": {
       "slug": "charley-hull",
@@ -189,13 +189,13 @@
       "country": "ENG",
       "countryZh": "英格兰",
       "tour": "LPGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1996-03-20",
+      "heightCm": "168 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #7（5.44分）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "7774",
+      "lastSynced": "2026-12-07"
     },
     "chris-gotterup": {
       "slug": "chris-gotterup",
@@ -204,13 +204,13 @@
       "country": "USA",
       "countryZh": "美国",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1999-07-20",
+      "heightCm": "183 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #7",
+      "recentFormZh": "男子世界排名 OWGR #9",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "4690755",
+      "lastSynced": "2026-12-07"
     },
     "collin-morikawa": {
       "slug": "collin-morikawa",
@@ -219,13 +219,13 @@
       "country": "USA",
       "countryZh": "美国",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1997-02-06",
+      "heightCm": "175 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #13",
+      "recentFormZh": "男子世界排名 OWGR #14",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "10592",
+      "lastSynced": "2026-12-07"
     },
     "david-puig": {
       "slug": "david-puig",
@@ -237,10 +237,10 @@
       "dob": "2001-12-07",
       "heightCm": "188 cm",
       "turnedPro": "",
-      "recentFormZh": "Nedbank Golf Challenge 暂列 T3 (-5)",
+      "recentFormZh": "Nedbank Golf Challenge 完赛 1 (-8)",
       "hasLocalPhoto": true,
       "espnId": "4895429",
-      "lastSynced": "2026-12-06",
+      "lastSynced": "2026-12-07",
       "bioZh": "David Puig 是来自西班牙的职业高尔夫球手，目前征战 DP World Tour。最新排名与赛况：莱利银行高尔夫挑战赛 暂列 T3 (-5)。",
       "tags": [
         "西班牙",
@@ -258,10 +258,10 @@
       "dob": "2000-01-07",
       "heightCm": "173 cm",
       "turnedPro": "",
-      "recentFormZh": "Nedbank Golf Challenge 暂列 1 (-7)",
+      "recentFormZh": "Nedbank Golf Challenge 完赛 4 (-5)",
       "hasLocalPhoto": false,
       "espnId": "10238",
-      "lastSynced": "2026-12-06",
+      "lastSynced": "2026-12-07",
       "bioZh": "Davis Bryant 是来自美国的职业高尔夫球手，目前征战 DP World Tour。最新排名与赛况：莱利银行高尔夫挑战赛 暂列 1 (-7)。",
       "tags": [
         "美国",
@@ -279,10 +279,10 @@
       "dob": "2002-04-23",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "Capital.com Australian Open 暂列 T2 (-9)",
+      "recentFormZh": "Capital.com Australian Open 完赛 T5 (-11)",
       "hasLocalPhoto": true,
       "espnId": "4714133",
-      "lastSynced": "2026-12-06",
+      "lastSynced": "2026-12-07",
       "bioZh": "Elvis Smylie 是来自澳大利亚的职业高尔夫球手，目前征战 DP World Tour。最新排名与赛况：澳大利亚公开赛 暂列 T2 (-9)。",
       "tags": [
         "澳大利亚",
@@ -297,13 +297,13 @@
       "country": "ESP",
       "countryZh": "西班牙",
       "tour": "DP World Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "2000-03-22",
+      "heightCm": "188 cm",
       "turnedPro": "",
       "recentFormZh": "DP World 欧巡赛 积分榜 #2（4,919.79 pts）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "4565467",
+      "lastSynced": "2026-12-07"
     },
     "gaby-lopez": {
       "slug": "gaby-lopez",
@@ -327,13 +327,13 @@
       "country": "KOR",
       "countryZh": "韩国",
       "tour": "LPGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "2001-03-23",
+      "heightCm": "175 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #3（9.07分） · LPGA 女子美巡 积分榜 #3（9.07 均分）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "10620",
+      "lastSynced": "2026-12-07"
     },
     "hannah-green": {
       "slug": "hannah-green",
@@ -342,13 +342,13 @@
       "country": "AUS",
       "countryZh": "澳大利亚",
       "tour": "LPGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1996-12-20",
+      "heightCm": "173 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #11（4.31分）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "10429",
+      "lastSynced": "2026-12-07"
     },
     "hideki-matsuyama": {
       "slug": "hideki-matsuyama",
@@ -372,13 +372,13 @@
       "country": "KOR",
       "countryZh": "韩国",
       "tour": "LPGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1999-08-23",
+      "heightCm": "168 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #14（3.96分）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "9945",
+      "lastSynced": "2026-12-07"
     },
     "hyo-joo-kim": {
       "slug": "hyo-joo-kim",
@@ -387,13 +387,13 @@
       "country": "KOR",
       "countryZh": "韩国",
       "tour": "LPGA Tour",
-      "dob": "",
+      "dob": "1995-07-14",
       "heightCm": "",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #6（7.24分） · LPGA 女子美巡 积分榜 #6（7.24 均分）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "7913",
+      "lastSynced": "2026-12-07"
     },
     "jacob-bridgeman": {
       "slug": "jacob-bridgeman",
@@ -417,13 +417,13 @@
       "country": "THA",
       "countryZh": "泰国",
       "tour": "LPGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "2003-02-20",
+      "heightCm": "163 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #2（11.55分） · LPGA 女子美巡 积分榜 #2（11.55 均分） · CME 巡回锦标赛（LPGA 年度总决赛） 完赛 1 (-24)",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "10982",
+      "lastSynced": "2026-12-07"
     },
     "jj-spaun": {
       "slug": "jj-spaun",
@@ -432,13 +432,13 @@
       "country": "USA",
       "countryZh": "美国",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1990-08-21",
+      "heightCm": "175 cm",
       "turnedPro": "",
       "recentFormZh": "男子世界排名 OWGR #11",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "10166",
+      "lastSynced": "2026-12-07"
     },
     "joaqu-n-niemann": {
       "slug": "joaqu-n-niemann",
@@ -463,18 +463,18 @@
     },
     "joaquin-niemann": {
       "slug": "joaquin-niemann",
-      "nameEn": "Joaquín Niemann",
+      "nameEn": "Joaquin Niemann",
       "nameZh": "",
       "country": "CHI",
       "countryZh": "智利",
-      "tour": "DP World Tour",
+      "tour": "PGA Tour",
       "dob": "1998-11-07",
       "heightCm": "183 cm",
       "turnedPro": "",
-      "recentFormZh": "Capital.com Australian Open 暂列 1 (-13)",
+      "recentFormZh": "男子世界排名 OWGR #25 · Capital.com Australian Open 完赛 T1 (-14)",
       "hasLocalPhoto": true,
       "espnId": "11099",
-      "lastSynced": "2026-12-06",
+      "lastSynced": "2026-12-07",
       "witb": [
         {
           "category": "一号木",
@@ -535,13 +535,35 @@
       "country": "ESP",
       "countryZh": "西班牙",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1994-11-10",
+      "heightCm": "188 cm",
       "turnedPro": "",
       "recentFormZh": "男子世界排名 OWGR #6 · DP World 欧巡赛 积分榜 #6（2,665.85 pts）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "9780",
+      "lastSynced": "2026-12-07"
+    },
+    "joost-luiten": {
+      "slug": "joost-luiten",
+      "nameEn": "Joost Luiten",
+      "nameZh": "尤斯·吕滕",
+      "country": "NED",
+      "countryZh": "荷兰",
+      "tour": "DP World Tour",
+      "dob": "1986-01-07",
+      "heightCm": "178 cm",
+      "turnedPro": "",
+      "recentFormZh": "Nedbank Golf Challenge 完赛 3 (-6)",
+      "hasLocalPhoto": true,
+      "espnId": "4831",
+      "lastSynced": "2026-12-07",
+      "bioZh": "荷兰职业高尔夫球手尤斯·吕滕活跃于 DP World Tour。他凭借稳健的击球和出色的心理素质，多次在南非等地赛事取得佳绩。最新一站 Nedbank Golf Challenge 他以总杆数 -6 完赛，展现了持续的高水平竞技状态。",
+      "playStyle": "擅长长杆进攻，果岭边控制精准，近年来在欧巡赛表现稳定且具备冲击前八的实力。",
+      "tags": [
+        "DP World Tour",
+        "荷兰选手",
+        "Nedbank Golf Challenge"
+      ]
     },
     "justin-rose": {
       "slug": "justin-rose",
@@ -553,10 +575,10 @@
       "dob": "1980-07-30",
       "heightCm": "190 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #19 · Nedbank Golf Challenge 暂列 2 (-6)",
+      "recentFormZh": "男子世界排名 OWGR #18 · Nedbank Golf Challenge 完赛 2 (-7)",
       "hasLocalPhoto": true,
       "espnId": "569",
-      "lastSynced": "2026-12-06"
+      "lastSynced": "2026-12-07"
     },
     "kiradech-aphibarnrat": {
       "slug": "kiradech-aphibarnrat",
@@ -643,13 +665,13 @@
       "country": "ENG",
       "countryZh": "英格兰",
       "tour": "LPGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "2004-01-17",
+      "heightCm": "173 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #8（5.43分）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "5201229",
+      "lastSynced": "2026-12-07"
     },
     "ludvig-aberg": {
       "slug": "ludvig-aberg",
@@ -676,10 +698,10 @@
       "dob": "1983-10-24",
       "heightCm": "188 cm",
       "turnedPro": "",
-      "recentFormZh": "Capital.com Australian Open 暂列 T2 (-9)",
+      "recentFormZh": "Capital.com Australian Open 完赛 4 (-12)",
       "hasLocalPhoto": true,
       "espnId": "3351",
-      "lastSynced": "2026-12-06",
+      "lastSynced": "2026-12-07",
       "witb": [
         {
           "category": "一号木",
@@ -725,13 +747,13 @@
       "country": "ENG",
       "countryZh": "英格兰",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1994-09-01",
+      "heightCm": "178 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #3 · PGA 美巡赛 积分榜 #5（世界 #3） · Hero World Challenge 暂列 T3 (-13)",
+      "recentFormZh": "男子世界排名 OWGR #4 · PGA 美巡赛 积分榜 #5（世界 #3）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "9037",
+      "lastSynced": "2026-12-07"
     },
     "michael-brennan": {
       "slug": "michael-brennan",
@@ -743,10 +765,10 @@
       "dob": "2002-02-09",
       "heightCm": "185 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #18",
+      "recentFormZh": "男子世界排名 OWGR #20",
       "hasLocalPhoto": true,
       "espnId": "4921329",
-      "lastSynced": "2026-12-06"
+      "lastSynced": "2026-12-07"
     },
     "min-woo-lee": {
       "slug": "min-woo-lee",
@@ -758,10 +780,10 @@
       "dob": "1998-07-27",
       "heightCm": "183 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #27",
+      "recentFormZh": "男子世界排名 OWGR #27 · Capital.com Australian Open 完赛 3 (-13)",
       "hasLocalPhoto": true,
       "espnId": "4410932",
-      "lastSynced": "2026-12-06"
+      "lastSynced": "2026-12-07"
     },
     "miyu-yamashita": {
       "slug": "miyu-yamashita",
@@ -770,13 +792,13 @@
       "country": "JPN",
       "countryZh": "日本",
       "tour": "LPGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "2001-08-02",
+      "heightCm": "150 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #4（7.99分） · LPGA 女子美巡 积分榜 #4（7.99 均分）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "4939784",
+      "lastSynced": "2026-12-07"
     },
     "nelly-korda": {
       "slug": "nelly-korda",
@@ -785,13 +807,13 @@
       "country": "USA",
       "countryZh": "美国",
       "tour": "LPGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1998-07-28",
+      "heightCm": "178 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #1（12.52分） · LPGA 女子美巡 积分榜 #1（12.52 均分） · CME 巡回锦标赛（LPGA 年度总决赛） 完赛 3 (-20)",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "9012",
+      "lastSynced": "2026-12-07"
     },
     "pajaree-anannarukarn": {
       "slug": "pajaree-anannarukarn",
@@ -836,13 +858,13 @@
       "country": "USA",
       "countryZh": "美国",
       "tour": "DP World Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1990-08-05",
+      "heightCm": "183 cm",
       "turnedPro": "",
       "recentFormZh": "DP World 欧巡赛 积分榜 #4（3,627.36 pts）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "5579",
+      "lastSynced": "2026-12-07"
     },
     "robert-macintyre": {
       "slug": "robert-macintyre",
@@ -866,13 +888,13 @@
       "country": "NIR",
       "countryZh": "北爱尔兰",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1989-05-04",
+      "heightCm": "178 cm",
       "turnedPro": "",
       "recentFormZh": "男子世界排名 OWGR #2 · PGA 美巡赛 积分榜 #3（世界 #2） · DP World 欧巡赛 积分榜 #1（5,044.86 pts）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "3470",
+      "lastSynced": "2026-12-07"
     },
     "ruoning-yin": {
       "slug": "ruoning-yin",
@@ -881,13 +903,13 @@
       "country": "CHN",
       "countryZh": "中国",
       "tour": "LPGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "2002-09-28",
+      "heightCm": "157 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #5（7.28分） · LPGA 女子美巡 积分榜 #5（7.28 均分）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "4592235",
+      "lastSynced": "2026-12-07"
     },
     "russell-henley": {
       "slug": "russell-henley",
@@ -896,13 +918,13 @@
       "country": "USA",
       "countryZh": "美国",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1989-04-12",
+      "heightCm": "183 cm",
       "turnedPro": "",
       "recentFormZh": "男子世界排名 OWGR #12",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "5409",
+      "lastSynced": "2026-12-07"
     },
     "ryan-fox": {
       "slug": "ryan-fox",
@@ -914,10 +936,10 @@
       "dob": "1987-01-22",
       "heightCm": "185 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #23",
+      "recentFormZh": "男子世界排名 OWGR #24",
       "hasLocalPhoto": true,
       "espnId": "4251",
-      "lastSynced": "2026-12-06"
+      "lastSynced": "2026-12-07"
     },
     "ryan-gerard": {
       "slug": "ryan-gerard",
@@ -929,10 +951,32 @@
       "dob": "1999-08-02",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #24",
+      "recentFormZh": "男子世界排名 OWGR #23",
       "hasLocalPhoto": true,
       "espnId": "5076021",
-      "lastSynced": "2026-12-06"
+      "lastSynced": "2026-12-07"
+    },
+    "ryo-hisatsune": {
+      "slug": "ryo-hisatsune",
+      "nameEn": "Ryo Hisatsune",
+      "nameZh": "久保龙生",
+      "country": "JPN",
+      "countryZh": "日本",
+      "tour": "DP World Tour",
+      "dob": "2002-09-09",
+      "heightCm": "175 cm",
+      "turnedPro": "",
+      "recentFormZh": "Capital.com Australian Open 完赛 T1 (-14)",
+      "hasLocalPhoto": true,
+      "espnId": "4858572",
+      "lastSynced": "2026-12-07",
+      "bioZh": "日本职业高尔夫球手，征战 DP World Tour 多年。以稳健的推杆技术和出色的短杆控制著称。近期在 Capital.com Australian Open 交出 T1 佳绩，展现顶尖水准。",
+      "playStyle": "擅长长铁杆精准度与果岭攻果能力，击球稳定且具备强抗压心态。",
+      "tags": [
+        "日本选手",
+        "DP World Tour",
+        "长铁专家"
+      ]
     },
     "sam-burns": {
       "slug": "sam-burns",
@@ -941,13 +985,13 @@
       "country": "USA",
       "countryZh": "美国",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1996-07-23",
+      "heightCm": "185 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #10 · Hero World Challenge 暂列 T1 (-14)",
+      "recentFormZh": "男子世界排名 OWGR #8 · Hero World Challenge 完赛 T3 (-14)",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "9938",
+      "lastSynced": "2026-12-07"
     },
     "scottie-scheffler": {
       "slug": "scottie-scheffler",
@@ -956,13 +1000,13 @@
       "country": "USA",
       "countryZh": "美国",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1996-06-21",
+      "heightCm": "190 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #1 · PGA 美巡赛 积分榜 #1（2026 联邦杯总冠军） · Hero World Challenge 暂列 T1 (-14)",
+      "recentFormZh": "男子世界排名 OWGR #1 · PGA 美巡赛 积分榜 #1（2026 联邦杯总冠军） · Hero World Challenge 完赛 1 (-22)",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "9478",
+      "lastSynced": "2026-12-07"
     },
     "sei-young-kim": {
       "slug": "sei-young-kim",
@@ -971,13 +1015,13 @@
       "country": "KOR",
       "countryZh": "韩国",
       "tour": "LPGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1993-01-21",
+      "heightCm": "163 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #9（5.29分）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "9212",
+      "lastSynced": "2026-12-07"
     },
     "shiho-kuwaki": {
       "slug": "shiho-kuwaki",
@@ -986,13 +1030,13 @@
       "country": "JPN",
       "countryZh": "日本",
       "tour": "LPGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "2003-01-29",
+      "heightCm": "163 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #10（4.67分）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "5180578",
+      "lastSynced": "2026-12-07"
     },
     "si-woo-kim": {
       "slug": "si-woo-kim",
@@ -1001,13 +1045,13 @@
       "country": "KOR",
       "countryZh": "韩国",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1995-06-28",
+      "heightCm": "180 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #15",
+      "recentFormZh": "男子世界排名 OWGR #13 · Hero World Challenge 完赛 T3 (-14)",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "7081",
+      "lastSynced": "2026-12-07"
     },
     "tom-kim": {
       "slug": "tom-kim",
@@ -1019,10 +1063,10 @@
       "dob": "2002-06-21",
       "heightCm": "183 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #28",
+      "recentFormZh": "男子世界排名 OWGR #29",
       "hasLocalPhoto": true,
       "espnId": "4602673",
-      "lastSynced": "2026-12-06"
+      "lastSynced": "2026-12-07"
     },
     "tommy-fleetwood": {
       "slug": "tommy-fleetwood",
@@ -1031,13 +1075,13 @@
       "country": "ENG",
       "countryZh": "英格兰",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1991-01-19",
+      "heightCm": "180 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #9 · PGA 美巡赛 积分榜 #2（TOUR Championship 冠军）",
+      "recentFormZh": "男子世界排名 OWGR #10 · PGA 美巡赛 积分榜 #2（TOUR Championship 冠军）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "5539",
+      "lastSynced": "2026-12-07"
     },
     "tyrrell-hatton": {
       "slug": "tyrrell-hatton",
@@ -1046,13 +1090,13 @@
       "country": "ENG",
       "countryZh": "英格兰",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1991-10-14",
+      "heightCm": "175 cm",
       "turnedPro": "",
       "recentFormZh": "男子世界排名 OWGR #16 · DP World 欧巡赛 积分榜 #3（3,996.53 pts）",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "5553",
+      "lastSynced": "2026-12-07"
     },
     "viktor-hovland": {
       "slug": "viktor-hovland",
@@ -1061,13 +1105,13 @@
       "country": "NOR",
       "countryZh": "挪威",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1997-09-18",
+      "heightCm": "178 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #14",
+      "recentFormZh": "男子世界排名 OWGR #15",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "4364873",
+      "lastSynced": "2026-12-07"
     },
     "wyndham-clark": {
       "slug": "wyndham-clark",
@@ -1076,13 +1120,13 @@
       "country": "USA",
       "countryZh": "美国",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1993-12-09",
+      "heightCm": "183 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #5 · Nedbank Golf Challenge 暂列 T3 (-5)",
+      "recentFormZh": "男子世界排名 OWGR #5",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "11119",
+      "lastSynced": "2026-12-07"
     },
     "xander-schauffele": {
       "slug": "xander-schauffele",
@@ -1091,13 +1135,13 @@
       "country": "USA",
       "countryZh": "美国",
       "tour": "PGA Tour",
-      "dob": "",
-      "heightCm": "",
+      "dob": "1993-10-25",
+      "heightCm": "178 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #8 · PGA 美巡赛 积分榜 #4（世界 #8） · Hero World Challenge 暂列 T3 (-13)",
+      "recentFormZh": "男子世界排名 OWGR #7 · PGA 美巡赛 积分榜 #4（世界 #8） · Hero World Challenge 完赛 T3 (-14)",
       "hasLocalPhoto": true,
-      "espnId": "",
-      "lastSynced": "2026-12-06"
+      "espnId": "10140",
+      "lastSynced": "2026-12-07"
     },
     "yan-liu": {
       "slug": "yan-liu",

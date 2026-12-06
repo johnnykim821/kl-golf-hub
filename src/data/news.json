@@ -1,176 +1,133 @@
 {
-  "updatedAt": "2026-12-06 10:54 MYT",
-  "updatedBy": "GitHub Actions RSS 自动同步",
+  "updatedAt": "2026-12-07 06:31 MYT",
+  "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-920a92f50547",
-      "category": "PGA",
-      "titleZh": "[PGA 巡回赛] Australian Open Full Prize Money Payout 2026",
-      "titleEn": "Australian Open Full Prize Money Payout 2026",
-      "summaryZh": "A seven-figure prize purse and slots at The Open and The Masters are on the line at Kingston Heath Golf Club",
-      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf Monthly",
+      "id": "rss-f53a2fb8ed21",
+      "category": "PLAYERS",
+      "titleZh": "伍兹回归首战垫底：耐心是重建之路",
+      "titleEn": "'It takes time' - Woods reflects after finishing last on return",
+      "summaryZh": "老虎·伍兹在结束职业高尔夫生涯多年后重返赛场，参加英雄世界挑战赛（Hero World Challenge），最终排名垫底。面对这一结果，伍兹表示需要时间来调整状态并适应比赛节奏。他强调自己将保持耐心，专注于未来的成长与表现。",
+      "keyTakeaway": "球友启示：别因一次失利否定自己，重建信心比追求即时胜利更重要。",
+      "source": "BBC Golf",
       "publishedAt": "2026-12-06",
-      "url": "https://www.golfmonthly.com/news/australian-open-full-prize-money-payout-2026",
-      "tags": [
-        "PGA 巡回赛",
-        "Golf Monthly"
-      ]
-    },
-    {
-      "id": "rss-6389de3f8d1b",
-      "category": "PLAYERS",
-      "titleZh": "麦吉洛伊落后九杆：澳网 PLAYERS 赛争冠希望渺茫",
-      "titleEn": "McIlroy nine shots off lead at Australian Open",
-      "summaryZh": "罗里·麦吉洛伊在澳大利亚公开赛（PLAYERS 锦标赛）中因让乔金·尼曼恩拉开差距，目前落后领先者九杆。他坦言在此局面下赢得冠军的可能性极低。随着比赛进入后半段，这位北爱尔兰名将的争冠形势已不容乐观。",
-      "keyTakeaway": "业余球友在长草区或攻果岭时若连续出现失误，需及时调整心态避免陷入‘越急越错’的恶性循环。",
-      "source": "BBC Golf",
-      "publishedAt": "2026-12-05",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/cwdd1nyj0vv5o?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "PLAYERS",
-        "麦吉洛伊",
-        "赛事动态"
-      ]
-    },
-    {
-      "id": "rss-62730a60e364",
-      "category": "GEAR",
-      "titleZh": "[球具新品与评测] My senses are starting to come back - Woods",
-      "titleEn": "My senses are starting to come back - Woods",
-      "summaryZh": "He may still be propping up the leaderboard after the third day of the Hero World Challenge in the Bahamas but Tiger Woods sees the positives.",
-      "keyTakeaway": "速报提示：来自 BBC Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "BBC Golf",
-      "publishedAt": "2026-12-05",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/cmge388p13ngo?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "球具新品与评测",
-        "BBC Golf"
-      ]
-    },
-    {
-      "id": "rss-ddc6676fcca8",
-      "category": "PLAYERS",
-      "titleZh": "王者归来：伍兹在英雄世界挑战赛交出本周最佳一轮",
-      "titleEn": "'More intuitive' Woods shoots his best round of week at Hero World Challenge",
-      "summaryZh": "老虎·伍兹在时隔两年重返赛场的首秀中，从第三轮开局不佳中强势反弹，最终以 73 杆（净杆 +1）完成比赛。他在英雄世界挑战赛的最后一洞表现令人鼓舞，成功保持在集团末尾位置。这是伍兹近期状态回升的积极信号，展现了其强大的调整能力。",
-      "keyTakeaway": "球友启示：开局慢热或失误并不可怕，关键看能否像老虎一样在剩余回合迅速找回手感、稳住心态。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-05",
-      "url": "https://www.skysports.com/golf/news/12176/13620316/tiger-woods-at-hero-world-challenge-15-time-major-champion-cards-best-round-of-week-with-one-over-73-after-strong-finish",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/c6zjrw31nprgo?at_medium=RSS&at_campaign=rss",
       "tags": [
         "赛事",
+        "球星",
+        "心态"
+      ]
+    },
+    {
+      "id": "rss-b57e5d9828fb",
+      "category": "DP_WORLD",
+      "titleZh": "罗里·麦克罗伊：若欧巡顺利，2027 莱德杯后考虑休赛数月",
+      "titleEn": "McIlroy considers taking break after 2027 Ryder Cup",
+      "summaryZh": "北爱尔兰名将罗里·麦克罗伊表示，在 2027 年 9 月举行的莱德杯之后，如果当年表现顺利，他可能会选择暂时隐退球坛几个月。他认为这种短暂消失的方式听起来非常惬意，有助于调整状态。",
+      "keyTakeaway": "职业球员懂得适时‘充电’，业余球友在赛季中段若感疲惫，不妨主动放个短假找回击球手感。",
+      "source": "BBC Golf",
+      "publishedAt": "2026-12-06",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/cxyvd9zp5eqyo?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "DP World Tour",
+        "莱德杯",
+        "麦克罗伊"
+      ]
+    },
+    {
+      "id": "rss-8285265e5eb1",
+      "category": "DP_WORLD",
+      "titleZh": "普伊格险胜罗斯夺得纳尔班克挑战赛冠军",
+      "titleEn": "Puig pips Rose to win Nedbank Golf Challenge",
+      "summaryZh": "西班牙选手大卫·普伊格在南非举行的纳尔班克高尔夫挑战赛中，以仅领先一杆的优势击败英国名将贾斯汀·罗斯。这位来自西班牙的高尔夫球手最终力压对手，成功捧起该项赛事的冠军奖杯。",
+      "keyTakeaway": "业余球友在稳定发挥时，往往只需比对手多抓一两个关键小鸟推就能锁定胜局，心态上不必过度追求完美击球。",
+      "source": "BBC Golf",
+      "publishedAt": "2026-12-06",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/cmy0x1rd2yr4o?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "DP World Tour",
+        "纳尔班克挑战赛",
+        "大卫·普伊格"
+      ]
+    },
+    {
+      "id": "rss-1f8538654325",
+      "category": "PLAYERS",
+      "titleZh": "伍兹回归首战交出 75 杆：投球速仍在，只需打磨细节",
+      "titleEn": "Tiger sums up return after 75: 'Still have a fastball,' just need to hone it",
+      "summaryZh": "老虎·伍兹在英雄世界挑战赛（PLAYERS）的复出之战中交出了 3 杆高于标准杆的 75 杆成绩。尽管开局并不完美，但伍兹表示自己的击球速度依然在线，目前正处于调整与磨练的关键阶段。这场高杆数比赛被视为他重返顶级赛场后的重要适应过程。",
+      "keyTakeaway": "业余球友别被单轮高杆吓退，只要核心发力机制（ fastball）还在，通过针对性练习打磨短铁和果岭边就是最快的进步路径。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-06",
+      "url": "https://www.espn.com/golf/story/_/id/50706758/tiger-woods-finishes-last-return-hero-world-challenge",
+      "tags": [
         "伍兹",
-        "英雄世界挑战赛"
+        "英雄世界挑战赛",
+        "复出"
       ]
     },
     {
-      "id": "rss-f4ec68c22e8e",
-      "category": "PLAYERS",
-      "titleZh": "[球星动态] McIlroy falls further behind leader at Australian Open",
-      "titleEn": "McIlroy falls further behind leader at Australian Open",
-      "summaryZh": "Former LIV Golf standout Joaquin Niemann increased his Australian Open lead on Saturday with a five-under 66, while Rory McIlroy shot 69 and fell further behind on the leaderboard.",
-      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "id": "rss-9c8c96d3d40c",
+      "category": "DP_WORLD",
+      "titleZh": "普伊格力克罗斯逆转夺魁，助前 LIV 球员包揽欧巡赛",
+      "titleEn": "Puig wins Nedbank Challenge, gives ex-LIV players sweep of European tour events",
+      "summaryZh": "大卫·普伊格在南非内德班克高尔夫挑战赛最后一轮打出 3 杆低于标准杆的 69 杆，成功抵挡住贾斯汀·罗斯的挑战并锁定一杆优势夺冠。这场胜利标志着前 LIV 巡回赛球员再次联手包揽了欧洲巡回赛的赛事冠军。",
+      "keyTakeaway": "球友启示：心态比技术更重要，只要稳住最后一轮的节奏，哪怕落后也能创造奇迹。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-06",
+      "url": "https://www.espn.com/golf/story/_/id/50702356/david-puig-wins-nedbank-challenge-liv-sweep-euro-tour",
+      "tags": [
+        "DP World Tour",
+        "Nedbank Challenge",
+        "David Puig"
+      ]
+    },
+    {
+      "id": "rss-f9e7df1714d1",
+      "category": "DP_WORLD",
+      "titleZh": "麦吉罗赛后考虑休赛数月，坦言暂别赛场是个不错的主意",
+      "titleEn": "McIlroy already eyeing post-Ryder break, 'disappearing' for a few months",
+      "summaryZh": "北爱尔兰名将罗里·麦克伊罗伊透露，他正在认真考虑在明年莱德杯之后暂停高尔夫运动一段时间。这位世界顶尖选手表示，暂时放下球杆休息几个月听起来是一件令人惬意的事情。",
+      "keyTakeaway": "职业巅峰期适时休整并非退缩，而是为了长远保持对这项运动的热爱与专注。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-06",
+      "url": "https://www.espn.com/golf/story/_/id/50701631/rory-mcilroy-ponders-lengthy-break-2027-ryder-cup",
+      "tags": [
+        "DP World Tour",
+        "莱德杯",
+        "罗里·麦克伊罗伊"
+      ]
+    },
+    {
+      "id": "rss-7e0361650d0f",
+      "category": "PGA",
+      "titleZh": "谢菲尔临床式夺冠再揽英雄赛，伍兹复出收官战吞败绩",
+      "titleEn": "Clinical Scheffler wins Hero World Challenge as Tiger flickers while coming last",
+      "summaryZh": "斯科蒂·谢菲尔轻松赢得英雄世界挑战赛冠军，这是他四年内获得的第三个该赛事头衔。老虎伍兹在复出参赛的这场赛事中表现挣扎，最终以 12 杆总成绩排名垫底，他在最后四洞打出 75 杆（高于标准杆三杆）的糟糕成绩加剧了差距。",
+      "keyTakeaway": "球友启示：业余打球时心态比技术更重要，一旦开局不顺千万别急着换杆，稳住呼吸把下一杆打好才是正解。",
       "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-05",
-      "url": "https://www.skysports.com/golf/news/12176/13620156/rory-mcilroy-shoots-round-of-69-at-australian-open-but-falls-further-behind-leader-joaquin-niemann",
+      "publishedAt": "2026-12-06",
+      "url": "https://www.skysports.com/golf/news/12176/13621008/tiger-woods-at-hero-world-challenge-15-time-major-champion-cards-best-round-of-week-with-one-over-73-after-strong-finish",
       "tags": [
-        "球星动态",
-        "Sky Sports Golf"
+        "PGA",
+        "英雄世界挑战赛",
+        "伍兹"
       ]
     },
     {
-      "id": "rss-bbacc05dbc9d",
-      "category": "PGA",
-      "titleZh": "[PGA 巡回赛] Gil Hanse resigns from $40 million restoration of Top 100 course",
-      "titleEn": "Gil Hanse resigns from $40 million restoration of Top 100 course",
-      "summaryZh": "Turmoil at Mid Ocean, a fabled century-old course, led to the resignation of the architect hired to restore it. The post Gil Hanse resigns from $40 million restoration of Top 100 course appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-05",
-      "url": "https://golf.com/travel/gil-hanse-resigns-40-million-restoration-mid-ocean/",
-      "tags": [
-        "PGA 巡回赛",
-        "Golf.com"
-      ]
-    },
-    {
-      "id": "rss-3ca6e501692d",
+      "id": "rss-3c8ce1ba065a",
       "category": "PLAYERS",
-      "titleZh": "[球星动态] Tiger Woods sees Hero return as a 'success.' Next he must answer 1 critical question",
-      "titleEn": "Tiger Woods sees Hero return as a 'success.' Next he must answer 1 critical question",
-      "summaryZh": "Tiger Woods is in last place at the Hero World Challenge. Despite that, he sees this week as a \"success.\" But one crucial question looms. The post Tiger Woods sees Hero return as a ‘success.’ Next he must answer 1 critical question appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-05",
-      "url": "https://golf.com/news/tiger-woods-return-success-question-schedule/",
+      "titleZh": "舍弗勒期待伍兹归来：美巡赛焦点人物回归引发广泛共鸣",
+      "titleEn": "Scheffler hopes to see more of Woods after much-anticipated return",
+      "summaryZh": "世界排名第一的科林·舍弗勒在球员锦标赛期间表达了对传奇球星泰格·伍兹重返赛场的高度期待。作为赛事核心看点之一，伍兹的复出不仅象征着高尔夫运动的传承，也点燃了全球球迷的热情。舍弗勒认为，看到伍兹再次站在聚光灯下是本届赛事最珍贵的时刻之一。",
+      "keyTakeaway": "球友启示：无论职业还是业余，保持对传奇的敬畏与对未来的期待，能让每一次挥杆都充满故事感。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-06",
+      "url": "https://www.skysports.com/golf/live-blog/12176/13620808/hero-world-challenge-final-round-live-tiger-woods-in-action-as-scottie-scheffler-targets-third-title-in-four-years",
       "tags": [
-        "球星动态",
-        "Golf.com"
-      ]
-    },
-    {
-      "id": "rss-d6137c706630",
-      "category": "GEAR",
-      "titleZh": "卡拉威 Quantum 2 一号木在首轮周末迎来关键采用",
-      "titleEn": "Callaway's Quantum 2 driver gets crucial adoptions in opening weekend",
-      "summaryZh": "尽管卡拉威家族在 2026 年新款球杆的推广初期面临挑战，但部分职业球员在本周已率先换用全新的 Quantum 2 一号木。这一转变发生在赛事首轮周末，标志着该型号在职业赛场获得了重要的早期认可。",
-      "keyTakeaway": "球友启示：当顶级厂商的新品在职业赛场获得首批采用时，往往意味着其性能稳定性或容错性已跨过业余球友的实用门槛，值得尝试。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-05",
-      "url": "https://golf.com/gear/drivers/callaways-quantum-2-drive-crucial-athlete-adoptions/",
-      "tags": [
-        "卡拉威",
-        "一号木",
-        "新品评测"
-      ]
-    },
-    {
-      "id": "rss-d98237fd7468",
-      "category": "PGA",
-      "titleZh": "前 LIV 球员与大牌球星在 PGA 巡回赛外卡赛第二阶段遭遇不同命运",
-      "titleEn": "Mixed Fortunes For Former LIV Golfers And Other Big Names At Second Stage Of PGA Tour Q-School",
-      "summaryZh": "在 PGA 巡回赛外卡赛第二阶段的五场资格赛中，多位知名选手展现了截然不同的竞技状态。部分前 LIV Golf 球员及其他大牌球星成功晋级，而另一些则遗憾止步。所有参赛者将争夺下周在佛罗里达举行的最终阶段决赛的入场券。",
-      "keyTakeaway": "对于业余球友而言，无论过往资历多深或装备多昂贵，面对关键比赛时保持专注与平常心才是通往胜利的唯一路径。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-05",
-      "url": "https://www.golfmonthly.com/news/mixed-fortunes-for-former-liv-golfers-and-other-big-names-at-second-stage-of-pga-tour-q-school",
-      "tags": [
-        "LIV 球员",
-        "外卡赛",
-        "PGA 巡回赛"
-      ]
-    },
-    {
-      "id": "rss-ba913737bfee",
-      "category": "GEAR",
-      "titleZh": "美巡与欧巡联手限制开球距离遭老将质疑：不过是临时止血贴",
-      "titleEn": "Champions Tour Stars Weigh In On Golf Ball Rollback: “A Band-Aid”",
-      "summaryZh": "高尔夫管理机构正着手限制职业选手的开球距离，但多位受影响球员认为此举无法根本解决问题。在 Skechers World Champions Cup 赛前欧洲队新闻发布会上，记者就此提问时，多位冠军巡回赛球星表达了保留意见。他们指出，单纯调整用球规格仅是权宜之计，未能触及导致击球过远的核心症结。",
-      "keyTakeaway": "业余球友选杆不必盲目追求极致距离，合理的弹道控制与果岭攻占率远比盲目推远更重要。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-05",
-      "url": "https://mygolfspy.com/news-opinion/champions-tour-stars-weigh-in-on-golf-ball-rollback-a-band-aid/",
-      "tags": [
-        "装备评测",
-        "冠军巡回赛",
-        "规则变革"
-      ]
-    },
-    {
-      "id": "rss-6bb39b3f0809",
-      "category": "GEAR",
-      "titleZh": "大师赛夺冠秘籍：扎克·约翰逊曾用的挖起杆训练法",
-      "titleEn": "MyGolfSpy Drill Of The Week: The Wedge Drill Zach Johnson Used Before His Masters Win",
-      "summaryZh": "本周 MyGolfSpy 专栏推荐了一项由前美巡名将扎克·约翰逊在赢得大师赛前使用的挖起杆专项训练。该训练方法旨在提升短杆击球的精准度与触球质量，被评价为极具价值的实战技巧。文章强调通过针对性练习，业余球手也能显著改善沙坑及果岭边的高难度攻果岭表现。",
-      "keyTakeaway": "别总盯着长铁杆练距离，每天花十分钟打磨挖起杆的击球点控制，下场救球时你会感谢自己的坚持。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-05",
-      "url": "https://mygolfspy.com/news-opinion/mygolfspy-drill-of-the-week-the-wedge-drill-zach-johnson-used-before-his-masters-win/",
-      "tags": [
-        "训练技巧",
-        "大师赛",
-        "挖起杆"
+        "球员锦标赛",
+        "泰格·伍兹",
+        "舍弗勒"
       ]
     },
     {
@@ -187,6 +144,54 @@
         "LPGA",
         "DP World Tour",
         "麦吉罗"
+      ]
+    },
+    {
+      "id": "rss-9a99524739b2",
+      "category": "PLAYERS",
+      "titleZh": "伍兹迈复出第一步：巴哈马之旅虽垫底，但他已看清前路",
+      "titleEn": "Tiger Woods took the first step in his latest comeback. Now comes the hard part",
+      "summaryZh": "老虎伍兹在英雄世界挑战赛中以最后一名的成绩结束比赛，尽管未能取得理想名次，但他对未来的前进道路充满热情。这次在巴哈马的尝试标志着他最新一次复出的重要开端，但真正的挑战才刚刚开始。接下来他将面临如何将这些积极心态转化为稳定竞技状态的艰难考验。",
+      "keyTakeaway": "球友启示：复出之路往往始于心理重建而非成绩突破，保持对未来的热情比单场胜负更能决定长远发展。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-06",
+      "url": "https://golf.com/news/tiger-woods-comeback-hero-hard-part/",
+      "tags": [
+        "伍兹",
+        "英雄世界挑战赛",
+        "复出"
+      ]
+    },
+    {
+      "id": "rss-57aab29a96d1",
+      "category": "GEAR",
+      "titleZh": "为何重新审视一号木与球道木配置？长铁杆的替代方案值得深思",
+      "titleEn": "Why I'm reconsidering the long irons in my golf bag | Fully Equipped",
+      "summaryZh": "文章探讨了是否应使用高 loft 值的球道木取代传统的长铁杆。作者分享了重新评估现有装备配置的考量，并分析了这种调整如何具体提升业余球友的开球距离、飞行稳定性及整体击球信心。",
+      "keyTakeaway": "选杆不必盲目追求低 loft，找到适合自己挥速与击球习惯的高 loft 球道木，往往比死守长铁杆更能兼顾距离与控制。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-06",
+      "url": "https://golf.com/gear/fairway-woods/should-you-replace-long-irons-high-lofted-fairway-woods/",
+      "tags": [
+        "装备评测",
+        "球道木",
+        "业余提升"
+      ]
+    },
+    {
+      "id": "rss-40ffc7518ecc",
+      "category": "GEAR",
+      "titleZh": "斯科蒂·谢弗2026英雄世界挑战赛夺冠球杆配置：一号木至挖起杆全解析",
+      "titleEn": "Scottie Scheffler’s winning WITB: 2026 Hero World Challenge",
+      "summaryZh": "在刚刚结束的2026英雄世界挑战赛中，斯科蒂·谢弗以一套精心调校的泰勒梅与美津浓混合配置赢得胜利。其一号木采用泰勒梅 Qi4D 搭配富士克拉 Ventus Black 7X 杆身，并配重优化；铁杆部分则呈现独特的混搭风格，3号和4号木使用 Srixon ZU85，而 5 号至洞挖起杆则选用泰勒梅 P7TW。整套装备展现了顶级球员在追求极致性能与个性化手感之间的平衡策略。",
+      "keyTakeaway": "球友启示：不必盲目追求全套同品牌，像谢弗这样根据击球距离和挥速特点混搭不同品牌的木杆与铁杆，往往能更精准地匹配个人技术风格。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-06",
+      "url": "https://golfwrx.com/790904/scottie-scheffler-witb-2026-december/",
+      "tags": [
+        "装备评测",
+        "斯科蒂·谢弗",
+        "英雄世界挑战赛"
       ]
     }
   ]
