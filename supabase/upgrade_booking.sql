@@ -2,7 +2,7 @@
 -- KL Fairway · 升级脚本：周六 18 洞下场报名 + 球场订单自动改单联动
 -- 特性：
 --   1. 7 位核心球友 (ADX/JHM/JMH/CSL/CLT/LMZ/LJ) 登录后可一键报名「出战 / 待定 / 请假」
---   2. JMH 队长从报名人中勾选 1~3 位球友（自动防呆：共用会员号的 CLT/CSL、LMZ/LJ 互斥）并点击提交
+--   2. JMH 队长从报名人中勾选 1~3 位球友（共号球友 CLT/CSL、LMZ/LJ 可同时上场，本机脚本自动借用未上场球友空闲会员号）并点击提交
 --   3. 提交后写入待执行队列 (edit_status = 'pending')，本机 Mac 后台监听脚本自动调用
 --      scripts/golf_edit_booking.py 删除 2 个 Guest 并写入对应会员号，完成后自动回写绿灯状态
 --   4. 球场账密与真实会员号完全保留在本机 .env.local，绝不存入公开网页或公有状态接口
@@ -312,13 +312,7 @@ BEGIN
     v_clean_partners := array_append(v_clean_partners, v_partner);
   END LOOP;
 
-  -- 共用会员号互斥校验：CLT/CSL 共用 BJ5982-N，LMZ/LJ 共用 BG9236-N
-  IF ('clt' = ANY(v_clean_partners)) AND ('csl' = ANY(v_clean_partners)) THEN
-    RAISE EXCEPTION 'CLT 与 CSL 共用同一球场会员号，不能同时填入同一张订单';
-  END IF;
-  IF ('lmz' = ANY(v_clean_partners)) AND ('lj' = ANY(v_clean_partners)) THEN
-    RAISE EXCEPTION 'LMZ 与 LJ 共用同一球场会员号，不能同时填入同一张订单';
-  END IF;
+  -- 共用会员号球友允许同时上场；由本机脚本自动从未上场球友中借用空闲会员号补齐
 
   INSERT INTO public.kl_weekly_bookings (
     play_date,

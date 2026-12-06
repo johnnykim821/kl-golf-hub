@@ -859,12 +859,6 @@ export async function adminSubmitBookingEdit(params: {
   if (uniquePartners.length < 1 || uniquePartners.length > 3) {
     throw new Error('请勾选 1 到 3 位同组球友（不含主订人 JMH）');
   }
-  if (uniquePartners.includes('clt') && uniquePartners.includes('csl')) {
-    throw new Error('CLT 与 CSL 共用同一球场会员号，不能同时选入同一订单');
-  }
-  if (uniquePartners.includes('lmz') && uniquePartners.includes('lj')) {
-    throw new Error('LMZ 与 LJ 共用同一球场会员号，不能同时选入同一订单');
-  }
 
   if (STORAGE_MODE === 'supabase') {
     await supabaseRpc('kl_admin_submit_booking_edit', {

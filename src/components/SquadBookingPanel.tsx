@@ -187,12 +187,10 @@ export function SquadBookingPanel({
     if (activeRecord.selectedPartners && activeRecord.selectedPartners.length > 0) {
       setPickedPartners(activeRecord.selectedPartners);
     } else {
-      // Pre-suggest up to 3 signed-up ('in') non-conflict partners when idle
+      // Pre-suggest up to 3 signed-up ('in') partners when idle
       const suggested: CoreMemberId[] = [];
       for (const id of PARTNER_CANDIDATE_IDS) {
         if (activeRecord.signups[id]?.status !== 'in') continue;
-        const peer = getSharedMembershipPeer(id);
-        if (peer && suggested.includes(peer)) continue;
         suggested.push(id);
         if (suggested.length === 3) break;
       }
@@ -247,11 +245,6 @@ export function SquadBookingPanel({
     setPickedPartners((prev) => {
       if (prev.includes(id)) {
         return prev.filter((item) => item !== id);
-      }
-      const peer = getSharedMembershipPeer(id);
-      if (peer && prev.includes(peer)) {
-        onFlash(`⚠️ ${id.toUpperCase()} 与 ${peer.toUpperCase()} 共用同一球场会员号，不能同时勾选`);
-        return prev;
       }
       if (prev.length >= 3) {
         onFlash('⚠️ 每张订单除主订人 JMH 外最多勾选 3 位同组球友');
@@ -852,19 +845,14 @@ export function SquadBookingPanel({
                 <span>队长直接勾选本周上场球友（1~3 位）· 提交即触发自动改单</span>
               </div>
               <p className="mt-1 text-[10px] text-[#5B6E64]">
-                球友不上网站点报名也没关系：直接勾选 1~3 人点击提交，本机 25 秒内自动删 2 Guest 并写入会员号（共号球友自动互斥）。
+                球友不上网站点报名也没关系：直接勾选 1~3 人点击提交，本机 25 秒内自动删 2 Guest 并写入会员号（共号球友可同时上场，脚本会自动借用未上场球友的空闲会员号）。
               </p>
 
               <div className="mt-2 grid grid-cols-3 gap-1.5">
                 {orderedCandidates.map((id) => {
                   const selected = pickedPartners.includes(id);
-                  const peer = getSharedMembershipPeer(id);
-                  const conflictWithPeer = Boolean(peer && pickedPartners.includes(peer));
                   const rsvp = activeRecord.signups[id]?.status;
-                  const disabled =
-                    conflictWithPeer ||
-                    (!selected && pickedPartners.length >= 3) ||
-                    submittingEdit;
+                  const disabled = (!selected && pickedPartners.length >= 3) || submittingEdit;
 
                   return (
                     <button
@@ -882,15 +870,7 @@ export function SquadBookingPanel({
                     >
                       <span className="font-mono-num">{id.toUpperCase()}</span>
                       <span className="text-[10px] font-semibold">
-                        {selected
-                          ? '✓'
-                          : conflictWithPeer
-                            ? '共号'
-                            : rsvp === 'in'
-                              ? '🙋'
-                              : rsvp === 'maybe'
-                                ? '🤔'
-                                : ''}
+                        {selected ? '✓' : rsvp === 'in' ? '🙋' : rsvp === 'maybe' ? '🤔' : ''}
                       </span>
                     </button>
                   );

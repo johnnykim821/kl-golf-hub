@@ -54,7 +54,7 @@ from golf_edit_booking import (  # noqa: E402
     load_member_alias_map,
     normalize_iso_date,
     normalize_txn_date,
-    parse_member_inputs,
+    resolve_member_assignments,
     select_target_booking,
 )
 
@@ -236,11 +236,19 @@ def sanitize_players_for_web(
     players: list[dict[str, Any]],
     alias_map: dict[str, str],
     preferred_partners: list[str] | None = None,
+    assignments: list[dict[str, str | None]] | None = None,
 ) -> list[dict[str, Any]]:
     """
     把球场返回的人员列表脱敏成网页展示数据（绝不上传真实球场会员号）。
-    若遇到共用会员号（CLT/CSL 或 LMZ/LJ），优先匹配本次勾选的球友代号。
+    若本次存在共号借用，优先按 assignments 精确映射回实际出场球友代号。
     """
+    assignment_by_mno: dict[str, str] = {}
+    for a in assignments or []:
+        mno = str(a.get("memberId") or "").strip().upper()
+        code = str(a.get("code") or "").strip().lower()
+        if mno and code:
+            assignment_by_mno[mno] = code
+
     member_no_to_codes: dict[str, list[str]] = {}
     for code, mno in alias_map.items():
         member_no_to_codes.setdefault(mno.upper(), []).append(code.lower())
@@ -250,7 +258,9 @@ def sanitize_players_for_web(
     for p in players:
         raw_mno = str(p.get("MemberNo") or "").strip().upper()
         matched_code: str | None = None
-        if raw_mno and raw_mno in member_no_to_codes:
+        if raw_mno and raw_mno in assignment_by_mno:
+            matched_code = assignment_by_mno[raw_mno]
+        elif raw_mno and raw_mno in member_no_to_codes:
             candidates = member_no_to_codes[raw_mno]
             for c in candidates:
                 if c in preferred_set or c == "jmh":
@@ -353,7 +363,15 @@ def execute_edit_task(
     )
 
     try:
-        partner_member_ids = parse_member_inputs(selected_partners, alias_map, bj_username)
+        assignments = resolve_member_assignments(selected_partners, alias_map, bj_username)
+        partner_member_ids = [str(a["memberId"]) for a in assignments]
+        borrowed_notes = [
+            f"{str(a['code']).upper()}借用{str(a['borrowedFrom']).upper()}空闲号"
+            for a in assignments
+            if a.get("borrowedFrom") and a.get("code")
+        ]
+        if borrowed_notes:
+            log(f"共号同场自动借号: {', '.join(borrowed_notes)}")
 
         client = BukitJalilClient(bj_username, bj_password)
         client.login()
@@ -422,12 +440,15 @@ def execute_edit_task(
 
         # 二次回查并脱敏回写 Supabase
         after_header, after_players = client.get_booking_detail(booking_id)
-        web_players = sanitize_players_for_web(after_players, alias_map, selected_partners)
+        web_players = sanitize_players_for_web(
+            after_players, alias_map, selected_partners, assignments=assignments
+        )
         lineup_str = " / ".join(["JMH"] + [p.upper() for p in selected_partners])
+        borrow_suffix = f"（{'，'.join(borrowed_notes)}）" if borrowed_notes else ""
         msg = (
             f"🎉 已自动同步到 Bukit Jalil 订单 #{booking_id}（"
             f"{format_tee_time(str(after_header.get('TeeTime') or tee_time))} · "
-            f"Tee {after_header.get('TeeBox') or tee_box}）：{lineup_str}"
+            f"Tee {after_header.get('TeeBox') or tee_box}）：{lineup_str}{borrow_suffix}"
         )
 
         sb.report_sync(

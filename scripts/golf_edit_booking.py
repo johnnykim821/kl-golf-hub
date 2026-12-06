@@ -300,12 +300,17 @@ class BukitJalilClient:
         return self._post(API_URL, payload)
 
 
-def parse_member_inputs(
+def resolve_member_assignments(
     raw_items: list[str],
     alias_map: dict[str, str],
     primary_account: str,
-) -> list[str]:
-    """解析命令行传入的球友代号或会员号（支持逗号或空格分隔），去重并检查不与主订人重复。"""
+) -> list[dict[str, str | None]]:
+    """
+    解析命令行传入的 1~3 位同组球友（支持代号或会员号），并分配不重复的球场会员号：
+      - 若两位球友共用同一会员号（如 CLT/CSL 共用 BJ5982-N、LMZ/LJ 共用 BG9236-N）且同时上场，
+        第二位球友会自动借用本场未上场球友的空闲会员号。
+    返回列表每项：{"input": 原始输入, "code": 球友代号或None, "memberId": 最终提交会员号, "borrowedFrom": 被借用球友代号或None}
+    """
     tokens: list[str] = []
     for item in raw_items:
         for part in item.split(","):
@@ -313,29 +318,99 @@ def parse_member_inputs(
             if cleaned:
                 tokens.append(cleaned)
 
-    resolved: list[str] = []
-    seen: set[str] = set()
+    if not tokens or len(tokens) > 3:
+        raise ValueError(f"请传入 1~3 位同组球友（当前收到 {len(tokens)} 位）。")
+
     primary_upper = primary_account.strip().upper()
+    seen_tokens: set[str] = set()
+    parsed: list[dict[str, str | None]] = []
 
     for token in tokens:
         lower = token.lower()
+        if lower in seen_tokens:
+            raise ValueError(f"球友列表存在重复项: {token}")
+        seen_tokens.add(lower)
+
         if lower in alias_map:
-            member_id = alias_map[lower]
+            own_id = alias_map[lower].upper()
+            code: str | None = lower
         else:
-            member_id = token.upper()
+            own_id = token.upper()
+            code = None
 
-        if member_id == primary_upper:
+        if own_id == primary_upper:
             raise ValueError(
-                f"球友 {token} ({member_id}) 是主订人本人，只需传入同组其他 1~3 位球友即可。"
+                f"球友 {token} ({own_id}) 是主订人本人，只需传入同组其他 1~3 位球友即可。"
             )
-        if member_id in seen:
-            raise ValueError(f"球友列表存在重复会员号: {member_id}")
-        seen.add(member_id)
-        resolved.append(member_id)
+        parsed.append({"input": token, "code": code, "ownId": own_id})
 
-    if not resolved or len(resolved) > 3:
-        raise ValueError(f"请传入 1~3 位同组球友（当前收到 {len(resolved)} 位）。")
-    return resolved
+    # 第一轮：优先给每位球友分配自己的会员号（未冲突者直接落位）
+    used_member_ids: set[str] = {primary_upper}
+    assignments: list[dict[str, str | None] | None] = [None] * len(parsed)
+    pending_indices: list[int] = []
+
+    for idx, item in enumerate(parsed):
+        own_id = str(item["ownId"])
+        if own_id not in used_member_ids:
+            used_member_ids.add(own_id)
+            assignments[idx] = {
+                "input": item["input"],
+                "code": item["code"],
+                "memberId": own_id,
+                "borrowedFrom": None,
+            }
+        else:
+            if item["code"] is None:
+                # 直接传入两个相同裸会员号属于误操作，报错提示
+                raise ValueError(f"球友列表存在重复会员号: {own_id}")
+            pending_indices.append(idx)
+
+    # 第二轮：若有共号球友同时上场，从未上场球友池中借用空闲会员号
+    if pending_indices:
+        selected_codes = {str(item["code"]) for item in parsed if item["code"]}
+        preferred_pool_order = ["jhm", "adx", "clt", "csl", "lmz", "lj"]
+        ordered_pool_codes = [c for c in preferred_pool_order if c in alias_map] + [
+            c for c in sorted(alias_map.keys()) if c not in preferred_pool_order
+        ]
+
+        spare_pool: list[tuple[str, str]] = []
+        seen_spare_ids: set[str] = set()
+        for c in ordered_pool_codes:
+            if c in selected_codes:
+                continue
+            mid = alias_map[c].upper()
+            if mid in used_member_ids or mid in seen_spare_ids:
+                continue
+            seen_spare_ids.add(mid)
+            spare_pool.append((c, mid))
+
+        for idx in pending_indices:
+            if not spare_pool:
+                raise ValueError(
+                    f"球友 {parsed[idx]['input']} 与同组球友共用会员号，且没有可用的未上场球友空闲会员号可借用。"
+                )
+            donor_code, spare_mid = spare_pool.pop(0)
+            used_member_ids.add(spare_mid)
+            assignments[idx] = {
+                "input": parsed[idx]["input"],
+                "code": parsed[idx]["code"],
+                "memberId": spare_mid,
+                "borrowedFrom": donor_code,
+            }
+
+    return [a for a in assignments if a is not None]
+
+
+def parse_member_inputs(
+    raw_items: list[str],
+    alias_map: dict[str, str],
+    primary_account: str,
+) -> list[str]:
+    """解析命令行传入的球友代号或会员号，返回最终不重复的 1~3 个球场会员号列表。"""
+    return [
+        str(a["memberId"])
+        for a in resolve_member_assignments(raw_items, alias_map, primary_account)
+    ]
 
 
 def select_target_booking(
@@ -505,7 +580,15 @@ def main() -> int:
         if not args.members:
             raise ValueError("请通过 --members 指定 1~3 位同组球友（例如 --members jhm,adx,clt），或使用 --list 查看订单。")
 
-        partner_ids = parse_member_inputs(args.members, alias_map, client.username)
+        assignments = resolve_member_assignments(args.members, alias_map, client.username)
+        partner_ids = [str(a["memberId"]) for a in assignments]
+        for a in assignments:
+            if a.get("borrowedFrom"):
+                log(
+                    f"共号自动分配: {str(a['code'] or a['input']).upper()} 借用未上场球友 "
+                    f"{str(a['borrowedFrom']).upper()} 的会员号 {a['memberId']}",
+                    quiet=quiet,
+                )
         target = select_target_booking(bookings, booking_id=args.booking_id, target_date=args.date)
         booking_id = str(target["BookingID"])
 
