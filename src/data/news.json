@@ -1,7 +1,22 @@
 {
-  "updatedAt": "2026-12-06 06:31 MYT",
-  "updatedBy": "本地 Ollama (qwen3.5:9b)",
+  "updatedAt": "2026-12-06 10:54 MYT",
+  "updatedBy": "GitHub Actions RSS 自动同步",
   "items": [
+    {
+      "id": "rss-920a92f50547",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] Australian Open Full Prize Money Payout 2026",
+      "titleEn": "Australian Open Full Prize Money Payout 2026",
+      "summaryZh": "A seven-figure prize purse and slots at The Open and The Masters are on the line at Kingston Heath Golf Club",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-06",
+      "url": "https://www.golfmonthly.com/news/australian-open-full-prize-money-payout-2026",
+      "tags": [
+        "PGA 巡回赛",
+        "Golf Monthly"
+      ]
+    },
     {
       "id": "rss-6389de3f8d1b",
       "category": "PLAYERS",
@@ -19,51 +34,18 @@
       ]
     },
     {
-      "id": "rss-a48c35cc4884",
-      "category": "PLAYERS",
-      "titleZh": "老虎归来：2026 英雄世界挑战赛首轮表现回顾",
-      "titleEn": "Highlights from Tiger Wood's first-round struggles at the Hero World Challenge",
-      "summaryZh": "老虎伍兹已重返巴哈马赛场，备战 2026 年英雄世界挑战赛。媒体回顾了他在该赛事首轮比赛中的具体表现与关键瞬间。此次回归标志着这位传奇球手在休整后重新踏上职业巡回赛舞台。",
-      "keyTakeaway": "无论过往战绩如何，每一轮都是新的起点，专注当下击球的稳定性比纠结历史包袱更重要。",
-      "source": "ESPN Golf",
+      "id": "rss-62730a60e364",
+      "category": "GEAR",
+      "titleZh": "[球具新品与评测] My senses are starting to come back - Woods",
+      "titleEn": "My senses are starting to come back - Woods",
+      "summaryZh": "He may still be propping up the leaderboard after the third day of the Hero World Challenge in the Bahamas but Tiger Woods sees the positives.",
+      "keyTakeaway": "速报提示：来自 BBC Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "BBC Golf",
       "publishedAt": "2026-12-05",
-      "url": "https://www.espn.com/golf/story/_/id/50664053/tiger-woods-tracker-2026-hero-world-challenge",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/cmge388p13ngo?at_medium=RSS&at_campaign=rss",
       "tags": [
-        "老虎伍兹",
-        "英雄世界挑战赛",
-        "赛事回顾"
-      ]
-    },
-    {
-      "id": "rss-ab9a804f9b57",
-      "category": "DP_WORLD",
-      "titleZh": "戴维斯·布莱恩特罚杆后仍领跑南非挑战赛，德尚博落后五杆",
-      "titleEn": "Bryant retains Nedbank lead despite 1-shot penalty; DeChambeau 5 shots back",
-      "summaryZh": "在欧巡赛南非挑战赛的最后一轮开赛前，戴维斯·布莱恩特尽管因违规被处以一杆罚杆，依然成功保住了领先位置。美国名将布鲁克斯·德尚博目前落后五杆，比赛悬念犹存。",
-      "keyTakeaway": "球友启示：业余打球时心态比技术更关键，哪怕开局失误也要稳住节奏，把每一洞都当成重新洗牌的机会。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-05",
-      "url": "https://www.espn.com/golf/story/_/id/50693188/davis-bryant-retains-nedbank-lead-1-shot-penalty",
-      "tags": [
-        "DP World Tour",
-        "南非挑战赛",
-        "戴维斯·布莱恩特"
-      ]
-    },
-    {
-      "id": "rss-5c4787a57f6d",
-      "category": "PLAYERS",
-      "titleZh": "尼曼扩大澳网领先优势至四杆，麦吉罗落后差距拉大",
-      "titleEn": "Niemann stretches Australian Open lead to 4 shots as McIlroy falls further back",
-      "summaryZh": "乔阿金·尼曼在澳大利亚公开赛上射出一杆低于标准杆的 66 杆，以四杆的优势领跑赛事。与此同时，罗里·麦克伊洛伊在进入最后一轮前已落后九杆，形势不容乐观。",
-      "keyTakeaway": "业余球友切记：当领先优势扩大到四杆以上时，心态要稳如老狗，切勿因对手起伏而盲目加力或改变击球节奏。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-05",
-      "url": "https://www.espn.com/golf/story/_/id/50690264/joaquin-niemann-stretches-australian-open-lead-rory-mcilroy-9-back",
-      "tags": [
-        "PGA",
-        "澳大利亚公开赛",
-        "尼曼"
+        "球具新品与评测",
+        "BBC Golf"
       ]
     },
     {
@@ -83,6 +65,51 @@
       ]
     },
     {
+      "id": "rss-f4ec68c22e8e",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] McIlroy falls further behind leader at Australian Open",
+      "titleEn": "McIlroy falls further behind leader at Australian Open",
+      "summaryZh": "Former LIV Golf standout Joaquin Niemann increased his Australian Open lead on Saturday with a five-under 66, while Rory McIlroy shot 69 and fell further behind on the leaderboard.",
+      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-05",
+      "url": "https://www.skysports.com/golf/news/12176/13620156/rory-mcilroy-shoots-round-of-69-at-australian-open-but-falls-further-behind-leader-joaquin-niemann",
+      "tags": [
+        "球星动态",
+        "Sky Sports Golf"
+      ]
+    },
+    {
+      "id": "rss-bbacc05dbc9d",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] Gil Hanse resigns from $40 million restoration of Top 100 course",
+      "titleEn": "Gil Hanse resigns from $40 million restoration of Top 100 course",
+      "summaryZh": "Turmoil at Mid Ocean, a fabled century-old course, led to the resignation of the architect hired to restore it. The post Gil Hanse resigns from $40 million restoration of Top 100 course appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-05",
+      "url": "https://golf.com/travel/gil-hanse-resigns-40-million-restoration-mid-ocean/",
+      "tags": [
+        "PGA 巡回赛",
+        "Golf.com"
+      ]
+    },
+    {
+      "id": "rss-3ca6e501692d",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] Tiger Woods sees Hero return as a 'success.' Next he must answer 1 critical question",
+      "titleEn": "Tiger Woods sees Hero return as a 'success.' Next he must answer 1 critical question",
+      "summaryZh": "Tiger Woods is in last place at the Hero World Challenge. Despite that, he sees this week as a \"success.\" But one crucial question looms. The post Tiger Woods sees Hero return as a ‘success.’ Next he must answer 1 critical question appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-05",
+      "url": "https://golf.com/news/tiger-woods-return-success-question-schedule/",
+      "tags": [
+        "球星动态",
+        "Golf.com"
+      ]
+    },
+    {
       "id": "rss-d6137c706630",
       "category": "GEAR",
       "titleZh": "卡拉威 Quantum 2 一号木在首轮周末迎来关键采用",
@@ -96,38 +123,6 @@
         "卡拉威",
         "一号木",
         "新品评测"
-      ]
-    },
-    {
-      "id": "rss-d7131971675c",
-      "category": "PGA",
-      "titleZh": "排名192的“草根”选手自我判罚后死守领先，周日决战Nedbank Challenge",
-      "titleEn": "Underdog Tour pro clings to tournament lead after calling penalty on himself",
-      "summaryZh": "世界排名第192位的戴维斯·布莱恩特（Davis Bryant）在 Nedbank Challenge 中上演了惊人逆转。这位来自挑战巡回赛的业余高手在赛后主动承认并接受了违规处罚，尽管此举可能影响其最终成绩，但他仍试图凭借顽强的意志力守住领先优势。周日比赛进入最后决战阶段，他需要顶住众多名将对他的围剿，以争取最终的胜利或更好的名次。",
-      "keyTakeaway": "球友启示：真正的职业精神不在于从不犯错，而在于敢于直面错误、主动承担责任，这种心态在业余赛场同样能赢得尊重与转机。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-05",
-      "url": "https://golf.com/news/underdog-tour-pro-clings-tournament-lead-penalty/",
-      "tags": [
-        "Nedbank Challenge",
-        "挑战巡回赛",
-        "戴维斯·布莱恩特"
-      ]
-    },
-    {
-      "id": "rss-01d080a542cc",
-      "category": "PGA",
-      "titleZh": "澳网周日：三位前 LIV 旗手为未见的职业未来而战",
-      "titleEn": "On Australian Open Sunday, 3 LIV Golf returnees will battle for an unseen prize",
-      "summaryZh": "在澳大利亚举行的周日赛事中，三位曾代表 LIV 高尔夫的昔日旗手将展开激烈角逐。他们争夺的并非传统奖杯，而是一条通往稳定职业未来的关键路径。这场对决不仅是技术的比拼，更是对选手职业生涯走向的重要考验。",
-      "keyTakeaway": "球友启示：无论身处何种平台，真正的稳定源于自身实力的持续积累与对职业道路的清醒规划。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-05",
-      "url": "https://golf.com/news/liv-golf-returnees-australian-open-joaquin-niemann/",
-      "tags": [
-        "LIV 高尔夫",
-        "澳网",
-        "职业未来"
       ]
     },
     {
