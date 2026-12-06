@@ -24,6 +24,12 @@ import {
   fetchLiveTourLeaderboards,
   type EventDetailFetchResult,
 } from '../services/liveGolfLeaderboard';
+import {
+  resolvePlayerProfile,
+  type PlayerLookupInput,
+  type ResolvedPlayerProfile,
+} from '../services/playerProfileService';
+import { PlayerProfileModal } from './PlayerProfileModal';
 
 interface RankingsSectionProps {
   data: RankingsData;
@@ -132,6 +138,28 @@ export function RankingsSection({ data }: RankingsSectionProps) {
   const [eventDetailResult, setEventDetailResult] = useState<EventDetailFetchResult | null>(null);
   const [modalSearch, setModalSearch] = useState('');
 
+  // Interactive Player Profile Modal (click ANY player across World Rankings, Tour Standings, Live & Full Leaderboards!)
+  const [playerModalOpen, setPlayerModalOpen] = useState(false);
+  const [playerModalLoading, setPlayerModalLoading] = useState(false);
+  const [activePlayerProfile, setActivePlayerProfile] = useState<ResolvedPlayerProfile | null>(null);
+  const [activePlayerFlag, setActivePlayerFlag] = useState('⛳');
+
+  const handleOpenPlayerProfile = useCallback(async (input: PlayerLookupInput) => {
+    setPlayerModalOpen(true);
+    setPlayerModalLoading(true);
+    setActivePlayerFlag(COUNTRY_FLAG[(input.country || '').toUpperCase()] || '⛳');
+    setActivePlayerProfile(null);
+    try {
+      const resolved = await resolvePlayerProfile(input);
+      setActivePlayerProfile(resolved);
+      if (resolved.country) {
+        setActivePlayerFlag(COUNTRY_FLAG[resolved.country] || '⛳');
+      }
+    } finally {
+      setPlayerModalLoading(false);
+    }
+  }, []);
+
   const activeTour = globalTours.find((t) => t.id === selectedTourId) || globalTours[0];
 
   const refreshLiveBoard = useCallback(async (tour: typeof activeTour) => {
@@ -222,14 +250,14 @@ export function RankingsSection({ data }: RankingsSectionProps) {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedEventModal(null);
+      if (e.key === 'Escape' && !playerModalOpen) setSelectedEventModal(null);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [selectedEventModal]);
+  }, [selectedEventModal, playerModalOpen]);
 
   const filteredModalLeaders = useMemo(() => {
     const list = eventDetailResult?.board?.leaders ?? [];
@@ -452,7 +480,15 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                 {visibleLeaders.map((row, idx) => (
                   <tr
                     key={`${activeBoard.id}-${row.player}-${idx}`}
-                    className={`border-b border-[#14533C]/8 transition hover:bg-[#FAF7EE] ${
+                    onClick={() =>
+                      void handleOpenPlayerProfile({
+                        name: row.player,
+                        country: row.country,
+                        tourLabel: activeTour.nameEn,
+                        rankBadge: `${activeBoard.nameZh} · ${row.pos} (${row.total})`,
+                      })
+                    }
+                    className={`cursor-pointer border-b border-[#14533C]/8 transition hover:bg-[#FAF7EE] ${
                       idx === 0 ? 'bg-[#FAF7EE]/75' : ''
                     }`}
                   >
@@ -702,13 +738,25 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                 {activeTour.standingsTitle}
               </h3>
             </div>
-            <p className="mt-1 text-[11px] text-[#64786D]">{activeTour.seasonLabel}</p>
+            <p className="mt-1 text-[11px] text-[#64786D]">
+              {activeTour.seasonLabel} · 点击球员查看照片与介绍
+            </p>
 
             <div className="mt-4 space-y-2.5">
               {activeTour.standings.map((row) => (
-                <div
+                <button
                   key={`${activeTour.id}-${row.rank}`}
-                  className={`flex items-center justify-between gap-2 rounded-xl border p-3 ${
+                  type="button"
+                  onClick={() =>
+                    void handleOpenPlayerProfile({
+                      name: row.player,
+                      country: row.country,
+                      tourLabel: activeTour.nameEn,
+                      rankBadge: `${activeTour.nameZh} 赛季榜 #${row.rank}`,
+                      extraNote: row.note,
+                    })
+                  }
+                  className={`cursor-pointer flex w-full items-center justify-between gap-2 rounded-xl border p-3 text-left transition hover:border-[#C59B42] hover:bg-[#FAF7EE] ${
                     row.rank === 1
                       ? 'border-[#C59B42] bg-[#FAF7EE]'
                       : 'border-[#14533C]/10 bg-[#FCFBF8]'
@@ -736,7 +784,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                   <div className="font-mono-num shrink-0 text-right text-[11px] font-bold text-[#0E3B2B]">
                     {row.points}
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -754,7 +802,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                 男子世界排名 Top 15（OWGR）
               </h3>
               <p className="mt-0.5 text-[11px] text-[#64786D]">
-                Official World Golf Ranking · {data.menRankingAsOf}
+                Official World Golf Ranking · {data.menRankingAsOf} · 点击球员查看照片与介绍
               </p>
             </div>
             <span className="rounded-full bg-[#0E3B2B] px-2.5 py-1 text-[10px] font-bold text-[#E5C16C]">
@@ -766,9 +814,19 @@ export function RankingsSection({ data }: RankingsSectionProps) {
             {data.menWorldRanking.map((item) => {
               const isTop3 = item.rank <= 3;
               return (
-                <div
+                <button
                   key={`men-${item.rank}`}
-                  className={`flex items-center justify-between gap-2 px-2 py-2.5 text-xs ${
+                  type="button"
+                  onClick={() =>
+                    void handleOpenPlayerProfile({
+                      name: item.player,
+                      nameZh: item.playerZh,
+                      country: item.country,
+                      tourLabel: 'PGA Tour',
+                      rankBadge: `男子世界排名 OWGR #${item.rank}`,
+                    })
+                  }
+                  className={`cursor-pointer flex w-full items-center justify-between gap-2 px-2 py-2.5 text-left text-xs transition hover:rounded-xl hover:bg-[#FAF7EE] ${
                     item.rank === 1 ? 'rounded-xl bg-[#FAF7EE]' : ''
                   }`}
                 >
@@ -793,10 +851,13 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                       )}
                     </div>
                   </div>
-                  <span className="font-mono-num shrink-0 rounded bg-[#F5F7F5] px-2 py-0.5 text-[11px] font-semibold text-[#475E52]">
-                    {item.country}
-                  </span>
-                </div>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <span className="font-mono-num rounded bg-[#F5F7F5] px-2 py-0.5 text-[11px] font-semibold text-[#475E52]">
+                      {item.country}
+                    </span>
+                    <ChevronRight className="h-3.5 w-3.5 text-[#9BB0A5]" />
+                  </div>
+                </button>
               );
             })}
           </div>
@@ -811,7 +872,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                 女子世界排名 Top 15（Rolex Rankings）
               </h3>
               <p className="mt-0.5 text-[11px] text-[#64786D]">
-                Rolex Women&apos;s World Golf Rankings · {data.womenRankingAsOf}
+                Rolex Women&apos;s World Golf Rankings · {data.womenRankingAsOf} · 点击球员查看照片与介绍
               </p>
             </div>
             <span className="rounded-full bg-[#C59B42] px-2.5 py-1 text-[10px] font-bold text-[#0E3B2B]">
@@ -824,9 +885,19 @@ export function RankingsSection({ data }: RankingsSectionProps) {
               const isTop3 = item.rank <= 3;
               const isChina = item.country === 'CHN';
               return (
-                <div
+                <button
                   key={`women-${item.rank}`}
-                  className={`flex items-center justify-between gap-2 px-2 py-2.5 text-xs ${
+                  type="button"
+                  onClick={() =>
+                    void handleOpenPlayerProfile({
+                      name: item.player,
+                      nameZh: item.playerZh,
+                      country: item.country,
+                      tourLabel: 'LPGA Tour',
+                      rankBadge: `女子世界排名 Rolex #${item.rank}`,
+                    })
+                  }
+                  className={`cursor-pointer flex w-full items-center justify-between gap-2 px-2 py-2.5 text-left text-xs transition hover:rounded-xl hover:bg-[#FAF7EE] ${
                     item.rank === 1
                       ? 'rounded-xl bg-[#FAF7EE]'
                       : isChina
@@ -860,7 +931,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                       )}
                     </div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-1.5">
+                  <div className="flex shrink-0 items-center gap-1">
                     {item.points && (
                       <span className="font-mono-num text-[11px] font-bold text-[#0E3B2B]">
                         {item.points} 分
@@ -869,8 +940,9 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                     <span className="font-mono-num rounded bg-[#F5F7F5] px-2 py-0.5 text-[11px] font-semibold text-[#475E52]">
                       {item.country}
                     </span>
+                    <ChevronRight className="h-3.5 w-3.5 text-[#9BB0A5]" />
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -970,9 +1042,18 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                       </div>
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {filteredModalLeaders.map((row, idx) => (
-                          <div
+                          <button
                             key={`field-${row.player}-${idx}`}
-                            className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[#14533C]/12 bg-[#FCFBF8] px-3 py-2 text-xs"
+                            type="button"
+                            onClick={() =>
+                              void handleOpenPlayerProfile({
+                                name: row.player,
+                                country: row.country,
+                                tourLabel: selectedEventModal.tourNameZh,
+                                rankBadge: `${selectedEventModal.event.nameZh} · 参赛选手`,
+                              })
+                            }
+                            className="cursor-pointer flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[#14533C]/12 bg-[#FCFBF8] px-3 py-2 text-left text-xs transition hover:border-[#C59B42] hover:bg-[#FAF7EE]"
                           >
                             <div className="flex min-w-0 items-center gap-2">
                               <span className="font-mono-num w-6 shrink-0 text-[10px] font-bold text-[#7A5913]">
@@ -988,7 +1069,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                                 {row.country}
                               </span>
                             )}
-                          </div>
+                          </button>
                         ))}
                       </div>
                     </div>
@@ -1018,8 +1099,16 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                         {filteredModalLeaders.map((row, idx) => (
                           <tr
                             key={`modal-${row.player}-${idx}`}
-                            className={`border-b border-[#14533C]/8 ${
-                              idx === 0 ? 'bg-[#FAF7EE]/80' : 'hover:bg-[#FAF7EE]/40'
+                            onClick={() =>
+                              void handleOpenPlayerProfile({
+                                name: row.player,
+                                country: row.country,
+                                tourLabel: selectedEventModal.tourNameZh,
+                                rankBadge: `${selectedEventModal.event.nameZh} · ${row.pos} (${row.total})`,
+                              })
+                            }
+                            className={`cursor-pointer border-b border-[#14533C]/8 ${
+                              idx === 0 ? 'bg-[#FAF7EE]/80' : 'hover:bg-[#FAF7EE]/60'
                             }`}
                           >
                             <td className="font-mono-num px-2 py-2 text-[11px] font-extrabold text-[#0E3B2B] sm:px-4 sm:text-xs">
@@ -1097,12 +1186,21 @@ export function RankingsSection({ data }: RankingsSectionProps) {
 
               {/* Modal Footer (clean data source note only; close button is at top-right) */}
               <div className="border-t border-[#14533C]/12 bg-[#FCFBF8] px-4 py-2 text-center text-[11px] text-[#64786D]">
-                数据来源：ESPN 巡回赛官方实时接口
+                数据来源：ESPN 巡回赛官方实时接口 · 点击任意球员可查看照片与档案
               </div>
             </div>
           </div>,
           document.body,
         )}
+
+      {/* Player Photo & Bio Modal */}
+      <PlayerProfileModal
+        isOpen={playerModalOpen}
+        loading={playerModalLoading}
+        profile={activePlayerProfile}
+        countryFlag={activePlayerFlag}
+        onClose={() => setPlayerModalOpen(false)}
+      />
     </section>
   );
 }

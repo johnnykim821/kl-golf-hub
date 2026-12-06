@@ -1,0 +1,254 @@
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Award, Briefcase, Loader2, Sparkles, Trophy, User } from 'lucide-react';
+import type { ResolvedPlayerProfile } from '../services/playerProfileService';
+
+interface PlayerProfileModalProps {
+  isOpen: boolean;
+  loading: boolean;
+  profile: ResolvedPlayerProfile | null;
+  countryFlag: string;
+  onClose: () => void;
+}
+
+export function PlayerProfileModal({
+  isOpen,
+  loading,
+  profile,
+  countryFlag,
+  onClose,
+}: PlayerProfileModalProps) {
+  const [imgStage, setImgStage] = useState<'primary' | 'fallback' | 'none'>('primary');
+
+  useEffect(() => {
+    setImgStage('primary');
+  }, [profile?.nameEn, profile?.photoUrl]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen, onClose]);
+
+  if (!isOpen || typeof document === 'undefined') return null;
+
+  const activePhotoSrc =
+    imgStage === 'primary'
+      ? profile?.photoUrl || null
+      : imgStage === 'fallback'
+        ? profile?.fallbackPhotoUrl || null
+        : null;
+
+  const initials = (profile?.nameEn || 'G')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() || '')
+    .join('');
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[60] box-border flex w-full items-center justify-center bg-black/65 p-3 backdrop-blur-[2px] sm:p-4"
+      onClick={onClose}
+    >
+      <div
+        className="flex max-h-[86dvh] w-full max-w-xl min-w-0 flex-col overflow-hidden rounded-2xl border border-[#C59B42]/60 bg-white shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Top Augusta Broadcast Banner */}
+        <div className="relative bg-gradient-to-br from-[#0E3B2B] via-[#14533C] to-[#082218] px-4 pt-4 pb-5 text-white sm:px-5">
+          {/* Top bar with Rank Badge & Top-Right Close Button (no X icon) */}
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#C59B42] px-2.5 py-0.5 text-[10px] font-extrabold text-[#0E3B2B]">
+              <User className="h-3 w-3" />
+              {profile?.rankBadge || '职业球星档案'}
+            </span>
+            <button
+              type="button"
+              onClick={onClose}
+              className="cursor-pointer shrink-0 rounded-lg bg-[#C59B42] px-3.5 py-1.5 text-xs font-extrabold text-[#0E3B2B] shadow-xs transition hover:bg-[#D8B25C]"
+            >
+              关闭
+            </button>
+          </div>
+
+          {loading ? (
+            <div className="flex flex-col items-center justify-center gap-2.5 py-10 text-xs text-[#CFE2D7]">
+              <Loader2 className="h-6 w-6 animate-spin text-[#E5C16C]" />
+              <span>正在拉取球星头像与官方档案...</span>
+            </div>
+          ) : profile ? (
+            <div className="mt-4 flex items-end gap-4">
+              {/* Player Portrait Photo Pedestal */}
+              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-2 border-[#E5C16C]/75 bg-gradient-to-b from-[#1B6649] via-[#114431] to-[#0A2B1F] shadow-lg sm:h-28 sm:w-28">
+                {activePhotoSrc ? (
+                  <img
+                    src={activePhotoSrc}
+                    alt={profile.nameEn}
+                    onError={() => {
+                      if (imgStage === 'primary' && profile.fallbackPhotoUrl) {
+                        setImgStage('fallback');
+                      } else {
+                        setImgStage('none');
+                      }
+                    }}
+                    className="h-full w-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#14533C] to-[#0A291E] text-center">
+                    <span className="text-2xl leading-none">{countryFlag}</span>
+                    <span className="font-mono-num mt-1 text-base font-extrabold text-[#E5C16C]">
+                      {initials}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {/* Player Identity */}
+              <div className="min-w-0 flex-1 pb-0.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-lg leading-none">{countryFlag}</span>
+                  <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-bold text-[#FDE68A]">
+                    {profile.countryZh}
+                  </span>
+                  <span className="rounded bg-black/25 px-1.5 py-0.5 text-[10px] font-semibold text-[#CBE0D4]">
+                    {profile.tour}
+                  </span>
+                </div>
+                <h3 className="mt-1.5 truncate text-lg font-extrabold text-white sm:text-xl">
+                  {profile.nameZh ? `${profile.nameZh}` : profile.nameEn}
+                </h3>
+                {profile.nameZh && (
+                  <div className="truncate text-xs font-semibold text-[#CFE2D7]">
+                    {profile.nameEn}
+                  </div>
+                )}
+                {profile.tags.length > 0 && (
+                  <div className="mt-2 flex flex-wrap gap-1">
+                    {profile.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-[#E5C16C]/35 bg-black/25 px-2 py-0.5 text-[10px] font-bold text-[#FDE68A]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          ) : null}
+        </div>
+
+        {/* Scrollable Details Body */}
+        {!loading && profile && (
+          <div className="min-w-0 flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
+            {/* Quick Bio Fact Grid */}
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <div className="rounded-xl border border-[#14533C]/12 bg-[#FAF8F2] p-2.5 text-center">
+                <div className="text-[10px] font-semibold text-[#64786D]">年龄 / 生日</div>
+                <div className="font-mono-num mt-0.5 text-xs font-extrabold text-[#0E3B2B]">
+                  {profile.age ? `${profile.age} 岁` : '—'}
+                </div>
+                {profile.dob && (
+                  <div className="font-mono-num text-[10px] text-[#7A5913]">{profile.dob}</div>
+                )}
+              </div>
+
+              <div className="rounded-xl border border-[#14533C]/12 bg-[#FAF8F2] p-2.5 text-center">
+                <div className="text-[10px] font-semibold text-[#64786D]">身高</div>
+                <div className="font-mono-num mt-0.5 text-xs font-extrabold text-[#0E3B2B]">
+                  {profile.heightCm || '—'}
+                </div>
+                <div className="text-[10px] text-[#64786D]">官方档案</div>
+              </div>
+
+              <div className="rounded-xl border border-[#14533C]/12 bg-[#FAF8F2] p-2.5 text-center">
+                <div className="text-[10px] font-semibold text-[#64786D]">转职业年份</div>
+                <div className="font-mono-num mt-0.5 text-xs font-extrabold text-[#0E3B2B]">
+                  {profile.turnedPro || '职业球员'}
+                </div>
+                <div className="text-[10px] text-[#64786D]">Turned Pro</div>
+              </div>
+
+              <div className="rounded-xl border border-[#14533C]/12 bg-[#FAF8F2] p-2.5 text-center">
+                <div className="text-[10px] font-semibold text-[#64786D]">所属巡回赛</div>
+                <div className="mt-0.5 truncate text-xs font-extrabold text-[#0E3B2B]">
+                  {profile.tour.split('/')[0].trim()}
+                </div>
+                <div className="text-[10px] text-[#64786D]">{profile.country || 'PRO'}</div>
+              </div>
+            </div>
+
+            {/* Majors & Career Highlights */}
+            {(profile.majors || profile.careerHighlight) && (
+              <div className="rounded-xl border border-[#C59B42]/40 bg-[#FAF7EE] p-3.5">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0E3B2B]">
+                  <Trophy className="h-3.5 w-3.5 text-[#C59B42]" />
+                  <span>大满贯与生涯高光荣誉</span>
+                </div>
+                {profile.majors && (
+                  <div className="mt-1.5 text-xs font-bold text-[#7A5913]">{profile.majors}</div>
+                )}
+                {profile.careerHighlight && (
+                  <div className="mt-1 text-xs leading-relaxed text-[#354B40]">
+                    {profile.careerHighlight}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Bio */}
+            <div className="rounded-xl border border-[#14533C]/12 bg-[#FCFBF8] p-3.5">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0E3B2B]">
+                <Sparkles className="h-3.5 w-3.5 text-[#14533C]" />
+                <span>球星个人简介</span>
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#2C4035]">{profile.bioZh}</p>
+            </div>
+
+            {/* Play Style & Equipment (WITB) */}
+            {(profile.playStyle || profile.witbHighlight) && (
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {profile.playStyle && (
+                  <div className="rounded-xl border border-[#14533C]/12 bg-white p-3">
+                    <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#0E3B2B]">
+                      <Award className="h-3.5 w-3.5 text-[#C59B42]" />
+                      <span>技术特点与球风</span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#4A5E53]">{profile.playStyle}</p>
+                  </div>
+                )}
+                {profile.witbHighlight && (
+                  <div className="rounded-xl border border-[#14533C]/12 bg-white p-3">
+                    <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#0E3B2B]">
+                      <Briefcase className="h-3.5 w-3.5 text-[#14533C]" />
+                      <span>代表球具看点 (WITB)</span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#4A5E53]">
+                      {profile.witbHighlight}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Footer Caption */}
+        <div className="border-t border-[#14533C]/10 bg-[#FCFBF8] px-4 py-2 text-center text-[10.5px] text-[#64786D]">
+          KL Fairway 球星档案库 · 本地高清肖像 + 官方巡回赛资料
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
