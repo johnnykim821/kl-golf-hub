@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Award, Briefcase, Loader2, Sparkles, Trophy, User } from 'lucide-react';
-import type { ResolvedPlayerProfile } from '../services/playerProfileService';
+import { Award, Briefcase, Flame, Loader2, Sparkles, Trophy, User } from 'lucide-react';
+import {
+  PLAYER_PROFILES_UPDATED_AT,
+  type ResolvedPlayerProfile,
+} from '../services/playerProfileService';
 
 interface PlayerProfileModalProps {
   isOpen: boolean;
@@ -188,6 +191,19 @@ export function PlayerProfileModal({
               </div>
             </div>
 
+            {/* Auto-Synced Recent Form & Live Ranking Context */}
+            {profile.recentFormZh && (
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/75 px-3.5 py-2.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-900">
+                  <Flame className="h-3.5 w-3.5 text-orange-500" />
+                  <span>最新排名与近期赛况（自动同步）</span>
+                </div>
+                <div className="mt-1 text-xs font-semibold text-emerald-950">
+                  {profile.recentFormZh}
+                </div>
+              </div>
+            )}
+
             {/* Majors & Career Highlights */}
             {(profile.majors || profile.careerHighlight) && (
               <div className="rounded-xl border border-[#C59B42]/40 bg-[#FAF7EE] p-3.5">
@@ -245,7 +261,8 @@ export function PlayerProfileModal({
 
         {/* Footer Caption */}
         <div className="border-t border-[#14533C]/10 bg-[#FCFBF8] px-4 py-2 text-center text-[10.5px] text-[#64786D]">
-          KL Fairway 球星档案库 · 本地高清肖像 + 官方巡回赛资料
+          KL Fairway 球星档案库 · 本地高清肖像 + 官方资料自动定期同步
+          {PLAYER_PROFILES_UPDATED_AT ? `（更新于 ${PLAYER_PROFILES_UPDATED_AT}）` : ''}
         </div>
       </div>
     </div>,

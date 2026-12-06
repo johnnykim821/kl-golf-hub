@@ -19,10 +19,11 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Fetch latest golf RSS feeds & tour schedules
+      - name: Fetch latest golf RSS feeds, tour schedules & player profiles
         run: |
           python3 scripts/update_news.py --max-items 12
           python3 scripts/update_rankings.py
+          python3 scripts/update_player_profiles.py || true
       - name: Keep Supabase Free Tier active (prevent 7-day inactivity pause)
         env:
           SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
@@ -41,14 +42,14 @@ jobs:
           else
             echo "[Keep-Alive] Supabase secrets not configured; skipping ping."
           fi
-      - name: Commit and push updated news & rankings
+      - name: Commit and push updated news, rankings & player profiles
         run: |
           git config user.name "KL Fairway Bot"
           git config user.email "bot@kl-golf-hub.local"
-          if ! git diff --quiet src/data/news.json src/data/rankings.json; then
-            git add src/data/news.json src/data/rankings.json
-            git commit -m "chore(data): scheduled daily golf news & rankings update"
+          if [ -n "$(git status --porcelain src/data/news.json src/data/rankings.json src/data/playerProfilesDynamic.json public/players)" ]; then
+            git add src/data/news.json src/data/rankings.json src/data/playerProfilesDynamic.json public/players
+            git commit -m "chore(data): scheduled daily golf news, rankings & player profiles update"
             git push
           else
-            echo "No news or rankings updates."
+            echo "No news, rankings, or player profile updates."
           fi

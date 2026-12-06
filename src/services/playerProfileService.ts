@@ -3,6 +3,34 @@ import {
   getLocalPlayerPhotoUrl,
   type CuratedPlayerProfile,
 } from '../data/playerProfiles';
+import playerProfilesDynamicJson from '../data/playerProfilesDynamic.json';
+
+interface DynamicPlayerEntry {
+  slug: string;
+  nameEn: string;
+  nameZh?: string;
+  country?: string;
+  countryZh?: string;
+  tour?: string;
+  dob?: string;
+  heightCm?: string;
+  turnedPro?: string;
+  recentFormZh?: string;
+  bioZh?: string;
+  playStyle?: string;
+  tags?: string[];
+  hasLocalPhoto?: boolean;
+  espnId?: string;
+  lastSynced?: string;
+}
+
+interface DynamicPlayerProfilesDoc {
+  updatedAt: string;
+  profiles: Record<string, DynamicPlayerEntry>;
+}
+
+const dynamicDoc = playerProfilesDynamicJson as DynamicPlayerProfilesDoc;
+export const PLAYER_PROFILES_UPDATED_AT = dynamicDoc.updatedAt || '';
 
 export interface ResolvedPlayerProfile {
   nameEn: string;
@@ -18,11 +46,13 @@ export interface ResolvedPlayerProfile {
   turnedPro?: string;
   majors?: string;
   careerHighlight?: string;
+  recentFormZh?: string;
   playStyle?: string;
   witbHighlight?: string;
   bioZh: string;
   tags: string[];
   rankBadge?: string;
+  lastSynced?: string;
   isCurated: boolean;
 }
 
@@ -96,14 +126,38 @@ function cleanDisplayName(raw: string): string {
   return raw.replace(/\([^)]*\)/g, '').replace(/（[^）]*）/g, '').trim();
 }
 
+function normalizeNameKey(raw: string): string {
+  return cleanDisplayName(raw)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function findDynamicPlayerEntry(rawName: string, knownSlug?: string): DynamicPlayerEntry | null {
+  const map = dynamicDoc.profiles || {};
+  if (knownSlug && map[knownSlug]) return map[knownSlug];
+  const target = normalizeNameKey(rawName);
+  if (!target) return null;
+  const slugGuess = target.replace(/\s+/g, '-');
+  if (map[slugGuess]) return map[slugGuess];
+  for (const entry of Object.values(map)) {
+    if (normalizeNameKey(entry.nameEn) === target) return entry;
+  }
+  return null;
+}
+
 function buildFromCurated(
   curated: CuratedPlayerProfile,
+  dynamicEntry: DynamicPlayerEntry | null,
   rankBadge?: string,
 ): ResolvedPlayerProfile {
-  const localPhoto = curated.hasLocalPhoto ? getLocalPlayerPhotoUrl(curated.slug) : null;
-  const espnPhoto = curated.espnId
-    ? `https://a.espncdn.com/i/headshots/golf/players/full/${curated.espnId}.png`
+  const hasLocal = Boolean(curated.hasLocalPhoto || dynamicEntry?.hasLocalPhoto);
+  const localPhoto = hasLocal ? getLocalPlayerPhotoUrl(curated.slug) : null;
+  const espnId = dynamicEntry?.espnId || curated.espnId;
+  const espnPhoto = espnId
+    ? `https://a.espncdn.com/i/headshots/golf/players/full/${espnId}.png`
     : null;
+  const dob = dynamicEntry?.dob || curated.dob;
 
   return {
     nameEn: curated.nameEn,
@@ -113,18 +167,55 @@ function buildFromCurated(
     tour: curated.tour,
     photoUrl: localPhoto ?? espnPhoto,
     fallbackPhotoUrl: localPhoto ? espnPhoto : null,
-    dob: curated.dob,
-    age: computeAgeFromDob(curated.dob),
-    heightCm: curated.heightCm,
-    turnedPro: curated.turnedPro,
+    dob,
+    age: computeAgeFromDob(dob),
+    heightCm: dynamicEntry?.heightCm || curated.heightCm,
+    turnedPro: dynamicEntry?.turnedPro || curated.turnedPro,
     majors: curated.majors,
     careerHighlight: curated.careerHighlight,
+    recentFormZh: dynamicEntry?.recentFormZh || undefined,
     playStyle: curated.playStyle,
     witbHighlight: curated.witbHighlight,
     bioZh: curated.bioZh,
     tags: curated.tags,
     rankBadge,
+    lastSynced: dynamicEntry?.lastSynced || undefined,
     isCurated: true,
+  };
+}
+
+function buildFromDynamic(
+  entry: DynamicPlayerEntry,
+  rankBadge?: string,
+): ResolvedPlayerProfile {
+  const localPhoto = entry.hasLocalPhoto ? getLocalPlayerPhotoUrl(entry.slug) : null;
+  const espnPhoto = entry.espnId
+    ? `https://a.espncdn.com/i/headshots/golf/players/full/${entry.espnId}.png`
+    : null;
+  const countryCode = (entry.country || '').toUpperCase();
+  const countryZh = entry.countryZh || COUNTRY_CODE_TO_ZH[countryCode] || countryCode || '国际球手';
+
+  return {
+    nameEn: entry.nameEn,
+    nameZh: entry.nameZh || '',
+    country: countryCode,
+    countryZh,
+    tour: entry.tour || '国际职业巡回赛',
+    photoUrl: localPhoto ?? espnPhoto,
+    fallbackPhotoUrl: localPhoto ? espnPhoto : null,
+    dob: entry.dob || undefined,
+    age: computeAgeFromDob(entry.dob),
+    heightCm: entry.heightCm || undefined,
+    turnedPro: entry.turnedPro || undefined,
+    recentFormZh: entry.recentFormZh || undefined,
+    playStyle: entry.playStyle || undefined,
+    bioZh:
+      entry.bioZh ||
+      `${entry.nameEn} 是来自${countryZh}的职业高尔夫球手，现征战 ${entry.tour || '国际职业巡回赛'}。`,
+    tags: entry.tags && entry.tags.length > 0 ? entry.tags : [countryZh, '榜单球星'],
+    rankBadge,
+    lastSynced: entry.lastSynced || undefined,
+    isCurated: false,
   };
 }
 
@@ -163,7 +254,13 @@ export async function resolvePlayerProfile(
 ): Promise<ResolvedPlayerProfile> {
   const curated = findCuratedPlayerProfile(input.name);
   if (curated) {
-    return buildFromCurated(curated, input.rankBadge);
+    const dyn = findDynamicPlayerEntry(curated.nameEn, curated.slug);
+    return buildFromCurated(curated, dyn, input.rankBadge);
+  }
+
+  const dynOnly = findDynamicPlayerEntry(input.name);
+  if (dynOnly) {
+    return buildFromDynamic(dynOnly, input.rankBadge);
   }
 
   const cleanName = cleanDisplayName(input.name);
