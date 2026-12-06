@@ -1,5 +1,6 @@
 import type {
   AuthUser,
+  BookingRsvpStatus,
   ClubSyncState,
   CoreMemberId,
   GamePbEntry,
@@ -7,7 +8,21 @@ import type {
   MemberStatOverride,
   RoundRecord,
   StorageMode,
+  WeeklyBookingRecord,
 } from '../types';
+
+export const SHARED_MEMBERSHIP_GROUPS: readonly [CoreMemberId, CoreMemberId][] = [
+  ['clt', 'csl'],
+  ['lmz', 'lj'],
+];
+
+export function getSharedMembershipPeer(memberId: CoreMemberId): CoreMemberId | null {
+  for (const [a, b] of SHARED_MEMBERSHIP_GROUPS) {
+    if (memberId === a) return b;
+    if (memberId === b) return a;
+  }
+  return null;
+}
 
 export const CORE_SQUAD_OPTIONS: { id: CoreMemberId; label: string; subtitle: string }[] = [
   { id: 'adx', label: 'ADX', subtitle: '头号大神 · 实力榜 #1' },
@@ -33,6 +48,7 @@ const LOCAL_ROUNDS_KEY = 'kl_golf_local_rounds_v2';
 const LOCAL_AVATARS_KEY = 'kl_golf_local_avatars_v1';
 const LOCAL_BAGS_KEY = 'kl_golf_local_bags_v1';
 const LOCAL_GAME_PBS_KEY = 'kl_golf_local_game_pbs_v1';
+const LOCAL_BOOKINGS_KEY = 'kl_golf_local_bookings_v1';
 const LOCAL_GUEST_ID_KEY = 'kl_golf_guest_browser_id_v1';
 const LOCAL_GUEST_MAP_KEY = 'kl_golf_local_guest_nums_v1';
 
@@ -186,6 +202,7 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
   const localAvatars = readJson<Record<string, Record<string, string>>>(LOCAL_AVATARS_KEY, {});
   const localBags = readJson<Record<string, Record<string, unknown>>>(LOCAL_BAGS_KEY, {});
   const localGamePbs = readJson<GamePbEntry[]>(LOCAL_GAME_PBS_KEY, []);
+  const localBookings = readJson<WeeklyBookingRecord[]>(LOCAL_BOOKINGS_KEY, []);
 
   if (STORAGE_MODE === 'supabase') {
     const cloud = await supabaseRpc<ClubSyncState>('kl_get_state');
@@ -197,6 +214,7 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
       avatars: { ...localAvatars, ...cloudAvatars },
       bags: { ...localBags, ...cloudBags },
       gamePbs: mergeGamePbLists(localGamePbs, cloud.gamePbs ?? []),
+      weeklyBookings: cloud.weeklyBookings ?? localBookings,
     };
   }
 
@@ -213,6 +231,7 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
     avatars: localAvatars,
     bags: localBags,
     gamePbs: localGamePbs,
+    weeklyBookings: localBookings,
   };
 }
 
@@ -751,4 +770,179 @@ export async function adminResetUserPassword(userId: string, newPassword: string
     LOCAL_USERS_KEY,
     users.map((u) => (u.id === userId ? { ...u, passwordHash: hash } : u)),
   );
+}
+
+// ============================================================================
+// Weekly Saturday Booking RSVP & JMH Auto-Edit Queue
+// ============================================================================
+
+function upsertLocalBooking(
+  playDate: string,
+  updater: (prev: WeeklyBookingRecord) => WeeklyBookingRecord,
+): WeeklyBookingRecord {
+  const list = readJson<WeeklyBookingRecord[]>(LOCAL_BOOKINGS_KEY, []);
+  const existing = list.find((item) => item.playDate === playDate);
+  const baseline: WeeklyBookingRecord = existing ?? {
+    playDate,
+    courseName: 'Bukit Jalil',
+    bookingId: '',
+    teeTime: '',
+    teeBox: '',
+    sessionName: 'Morning',
+    pax: 3,
+    requireBuggy: false,
+    signups: {},
+    selectedPartners: [],
+    editStatus: 'idle',
+    editMessage: '',
+    syncedPlayers: [],
+  };
+  const nextItem = updater(baseline);
+  const nextList = [nextItem, ...list.filter((item) => item.playDate !== playDate)].sort((a, b) =>
+    b.playDate.localeCompare(a.playDate),
+  );
+  writeJson(LOCAL_BOOKINGS_KEY, nextList);
+  return nextItem;
+}
+
+export async function saveBookingRsvp(
+  playDate: string,
+  status: BookingRsvpStatus,
+  note = '',
+  targetMemberId?: CoreMemberId,
+): Promise<void> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先使用 7 位核心球友账号登录');
+
+  if (STORAGE_MODE === 'supabase') {
+    await supabaseRpc('kl_booking_rsvp', {
+      p_token: token,
+      p_play_date: playDate,
+      p_status: status,
+      p_note: note.trim(),
+      p_target_member_id: targetMemberId ?? null,
+    });
+    return;
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const caller = users.find((u) => u.id === token)?.squadMemberId ?? null;
+  if (!caller) throw new Error('仅 7 位核心球友登录后可报名');
+  const target = targetMemberId ?? caller;
+  if (target !== caller && caller !== 'jmh') {
+    throw new Error('只能修改自己的报名状态');
+  }
+  upsertLocalBooking(playDate, (prev) => ({
+    ...prev,
+    signups: {
+      ...prev.signups,
+      [target]: {
+        status,
+        note: note.trim().slice(0, 60),
+        updatedAt: new Date().toISOString(),
+      },
+    },
+    updatedAt: new Date().toISOString(),
+  }));
+}
+
+export async function adminSubmitBookingEdit(params: {
+  playDate: string;
+  selectedPartners: CoreMemberId[];
+  bookingId?: string;
+  requireBuggy?: boolean;
+}): Promise<void> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先登录');
+
+  const uniquePartners = Array.from(new Set(params.selectedPartners)).filter((id) => id !== 'jmh');
+  if (uniquePartners.length < 1 || uniquePartners.length > 3) {
+    throw new Error('请勾选 1 到 3 位同组球友（不含主订人 JMH）');
+  }
+  if (uniquePartners.includes('clt') && uniquePartners.includes('csl')) {
+    throw new Error('CLT 与 CSL 共用同一球场会员号，不能同时选入同一订单');
+  }
+  if (uniquePartners.includes('lmz') && uniquePartners.includes('lj')) {
+    throw new Error('LMZ 与 LJ 共用同一球场会员号，不能同时选入同一订单');
+  }
+
+  if (STORAGE_MODE === 'supabase') {
+    await supabaseRpc('kl_admin_submit_booking_edit', {
+      p_token: token,
+      p_play_date: params.playDate,
+      p_selected_partners: uniquePartners,
+      p_booking_id: params.bookingId?.trim() || null,
+      p_require_buggy: Boolean(params.requireBuggy),
+    });
+    return;
+  }
+
+  upsertLocalBooking(params.playDate, (prev) => ({
+    ...prev,
+    bookingId: params.bookingId?.trim() || prev.bookingId,
+    requireBuggy: Boolean(params.requireBuggy),
+    selectedPartners: uniquePartners,
+    editStatus: 'pending',
+    editRequestedAt: new Date().toISOString(),
+    editMessage: '已保存待改单任务（当前为本机演示模式；配置 Supabase 后本机脚本将自动执行）',
+    updatedAt: new Date().toISOString(),
+  }));
+}
+
+export async function adminUpdateBookingMeta(params: {
+  playDate: string;
+  bookingId: string;
+  teeTime: string;
+  teeBox: string;
+  sessionName?: string;
+  courseName?: string;
+  requireBuggy?: boolean;
+}): Promise<void> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先登录');
+
+  if (STORAGE_MODE === 'supabase') {
+    await supabaseRpc('kl_admin_update_booking_meta', {
+      p_token: token,
+      p_play_date: params.playDate,
+      p_booking_id: params.bookingId.trim(),
+      p_tee_time: params.teeTime.trim(),
+      p_tee_box: params.teeBox.trim(),
+      p_session_name: params.sessionName?.trim() || 'Morning',
+      p_course_name: params.courseName?.trim() || 'Bukit Jalil',
+      p_require_buggy: Boolean(params.requireBuggy),
+    });
+    return;
+  }
+
+  upsertLocalBooking(params.playDate, (prev) => ({
+    ...prev,
+    bookingId: params.bookingId.trim(),
+    teeTime: params.teeTime.trim(),
+    teeBox: params.teeBox.trim(),
+    sessionName: params.sessionName?.trim() || 'Morning',
+    courseName: params.courseName?.trim() || 'Bukit Jalil',
+    requireBuggy: Boolean(params.requireBuggy),
+    updatedAt: new Date().toISOString(),
+  }));
+}
+
+export async function adminCancelBookingEdit(playDate: string): Promise<void> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先登录');
+
+  if (STORAGE_MODE === 'supabase') {
+    await supabaseRpc('kl_admin_cancel_booking_edit', {
+      p_token: token,
+      p_play_date: playDate,
+    });
+    return;
+  }
+
+  upsertLocalBooking(playDate, (prev) => ({
+    ...prev,
+    editStatus: 'idle',
+    editMessage: '',
+    updatedAt: new Date().toISOString(),
+  }));
 }

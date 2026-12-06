@@ -169,6 +169,42 @@ export interface GamePbEntry {
   updatedAt: string;
 }
 
+export type BookingRsvpStatus = 'in' | 'maybe' | 'out';
+
+export type BookingEditStatus = 'idle' | 'pending' | 'running' | 'synced' | 'failed';
+
+export interface BookingSignupEntry {
+  status: BookingRsvpStatus;
+  note?: string;
+  updatedAt?: string;
+}
+
+export interface BookingSyncedPlayer {
+  counter: number;
+  guestType: string;
+  name: string;
+  squadMemberId?: CoreMemberId | null;
+}
+
+export interface WeeklyBookingRecord {
+  playDate: string; // YYYY-MM-DD
+  courseName: string;
+  bookingId: string;
+  teeTime: string;
+  teeBox: string;
+  sessionName: string;
+  pax: number;
+  requireBuggy: boolean;
+  signups: Partial<Record<CoreMemberId, BookingSignupEntry>>;
+  selectedPartners: CoreMemberId[];
+  editStatus: BookingEditStatus;
+  editRequestedAt?: string | null;
+  editCompletedAt?: string | null;
+  editMessage?: string;
+  syncedPlayers?: BookingSyncedPlayer[];
+  updatedAt?: string;
+}
+
 export interface ClubSyncState {
   claimedMemberIds: CoreMemberId[];
   memberStats: Record<string, MemberStatOverride>;
@@ -176,6 +212,7 @@ export interface ClubSyncState {
   avatars?: Record<string, Record<string, string>>;
   bags?: Record<string, Record<string, unknown>>;
   gamePbs?: GamePbEntry[];
+  weeklyBookings?: WeeklyBookingRecord[];
 }
 
 export type StorageMode = 'supabase' | 'local';

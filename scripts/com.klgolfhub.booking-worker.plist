@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.klgolfhub.booking-worker</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/python3</string>
+    <string>-u</string>
+    <string>/Users/minhao/AI projects/Antigravity/kl-golf-hub/scripts/booking_sync_worker.py</string>
+    <string>--once</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/minhao/AI projects/Antigravity/kl-golf-hub</string>
+  <key>StartInterval</key>
+  <integer>25</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/tmp/kl-golf-hub-booking-worker.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/kl-golf-hub-booking-worker.err.log</string>
+</dict>
+</plist>

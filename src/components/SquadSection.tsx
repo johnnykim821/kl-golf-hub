@@ -25,6 +25,7 @@ import {
   type MemberBagConfig,
 } from '../data/equipmentCatalog';
 import { EquipmentBagModal } from './EquipmentBagModal';
+import { SquadBookingPanel } from './SquadBookingPanel';
 import type {
   AuthUser,
   ClubSyncState,
@@ -292,6 +293,30 @@ export function SquadSection({
     setPutts('33');
     setNote('');
     setShowRoundForm(true);
+  };
+
+  const openPrefilledRoundForm = (prefill: { date: string; course: string; note: string }) => {
+    if (!myMemberId) {
+      onOpenAuth('login');
+      return;
+    }
+    const defaultTarget: CoreMemberId = isAdmin
+      ? !isAllView
+        ? (selectedMember.id as CoreMemberId)
+        : 'jmh'
+      : myMemberId;
+    setRoundTargetMemberId(defaultTarget);
+    setEditingRoundId(null);
+    setRoundDate(prefill.date || new Date().toISOString().slice(0, 10));
+    setCourse(prefill.course || 'Bukit Jalil');
+    setFront9('46');
+    setBack9('46');
+    setPars('5');
+    setBirdies('0');
+    setPutts('33');
+    setNote(prefill.note || '');
+    setShowRoundForm(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const openEditRoundForm = (r: RoundRecord) => {
@@ -880,6 +905,18 @@ export function SquadSection({
           </form>
         )}
       </div>
+
+      {/* Weekly 18-Hole Booking Roster & Automated Club Edit Panel */}
+      <SquadBookingPanel
+        members={mergedMembers}
+        weeklyBookings={syncState.weeklyBookings ?? []}
+        currentUser={currentUser}
+        storageMode={storageMode}
+        onOpenAuth={onOpenAuth}
+        onRefreshState={onRefreshState}
+        onFlash={flash}
+        onPrefillRound={openPrefilledRoundForm}
+      />
 
       {/* Main Analytics + Leaderboard */}
       <div className="grid gap-6 lg:grid-cols-12">
