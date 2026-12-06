@@ -11,7 +11,6 @@ import {
   Send,
   Settings2,
   ShieldCheck,
-  Terminal,
   UserCheck,
   Users,
   AlertTriangle,
@@ -212,8 +211,6 @@ export function SquadBookingPanel({
   const [savingMeta, setSavingMeta] = useState(false);
 
   const [copiedRecap, setCopiedRecap] = useState(false);
-  const [copiedCli, setCopiedCli] = useState(false);
-  const [showCliFallback, setShowCliFallback] = useState(false);
 
   const openMetaEditor = () => {
     setMetaBookingId(activeRecord.bookingId || '');
@@ -360,17 +357,6 @@ export function SquadBookingPanel({
   const isSynced = activeRecord.editStatus === 'synced';
   const stepIndex = isSynced ? 4 : hasRoster ? 3 : hasBooking ? 2 : 1;
 
-  const cliCommand = useMemo(() => {
-    const memberArg = pickedPartners.length > 0 ? pickedPartners.join(',') : 'jhm,adx,clt';
-    const parts = [
-      '/opt/homebrew/bin/python3 scripts/golf_edit_booking.py',
-      activeRecord.bookingId ? `--booking-id ${activeRecord.bookingId}` : `--date ${selectedDate}`,
-      `--members ${memberArg}`,
-      requireBuggy ? '--buggy' : '',
-    ].filter(Boolean);
-    return parts.join(' ');
-  }, [pickedPartners, activeRecord.bookingId, selectedDate, requireBuggy]);
-
   const handleCopyRecap = async () => {
     const lineupStr = activeFlightIds.map((id, i) => `${i + 1}. ${id.toUpperCase()}`).join('\n');
     const lines = [
@@ -391,16 +377,6 @@ export function SquadBookingPanel({
       onFlash('📋 已复制微信约球接龙文案！');
     } catch {
       onFlash('复制失败，请手动复制');
-    }
-  };
-
-  const handleCopyCli = async () => {
-    try {
-      await navigator.clipboard.writeText(cliCommand);
-      setCopiedCli(true);
-      setTimeout(() => setCopiedCli(false), 2000);
-    } catch {
-      // ignore
     }
   };
 
@@ -960,30 +936,7 @@ export function SquadBookingPanel({
                     取消排队
                   </button>
                 )}
-
-                <button
-                  type="button"
-                  onClick={() => setShowCliFallback((v) => !v)}
-                  title="查看/复制本机命令"
-                  className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-[#14533C]/20 bg-white px-2.5 py-2 text-[11px] font-semibold text-[#3C5045] hover:bg-[#E8F0EC]"
-                >
-                  <Terminal className="h-3.5 w-3.5" />
-                  命令
-                </button>
               </div>
-
-              {showCliFallback && (
-                <div className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-[#0E3B2B]/5 px-2.5 py-1.5">
-                  <code className="overflow-x-auto text-[10px] text-[#0E3B2B]">{cliCommand}</code>
-                  <button
-                    type="button"
-                    onClick={handleCopyCli}
-                    className="cursor-pointer shrink-0 rounded border border-[#14533C]/20 bg-white px-2 py-0.5 text-[10px] font-bold text-[#0E3B2B]"
-                  >
-                    {copiedCli ? '已复制' : '复制'}
-                  </button>
-                </div>
-              )}
             </div>
           ) : (
             <div className="mt-3 rounded-xl border border-[#14533C]/12 bg-[#FAF9F4] px-3 py-2.5 text-[11px] text-[#5B6E64]">
