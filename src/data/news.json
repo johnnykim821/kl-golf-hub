@@ -1,7 +1,52 @@
 {
-  "updatedAt": "2026-12-07 06:31 MYT",
-  "updatedBy": "本地 Ollama (qwen3.5:9b)",
+  "updatedAt": "2026-12-07 10:57 MYT",
+  "updatedBy": "GitHub Actions RSS 自动同步",
   "items": [
+    {
+      "id": "rss-099ad772bd2e",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] Tour Confidential: Tiger Woods takeaways and lingering questions after latest return",
+      "titleEn": "Tour Confidential: Tiger Woods takeaways and lingering questions after latest return",
+      "summaryZh": "In the latest Tour Confidential, GOLF's writers discuss their biggest takeaways from Tiger Woods' return at the Hero World Challenge. The post Tour Confidential: Tiger Woods takeaways and lingering questions after latest return appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-07",
+      "url": "https://golf.com/news/tiger-woods-return-takeaways-tour-confidential/",
+      "tags": [
+        "球星动态",
+        "Golf.com"
+      ]
+    },
+    {
+      "id": "rss-a57c64debbf0",
+      "category": "GEAR",
+      "titleZh": "[球具新品与评测] Bryson DeChambeau's eventful return includes wild run-ins, woeful iron play",
+      "titleEn": "Bryson DeChambeau's eventful return includes wild run-ins, woeful iron play",
+      "summaryZh": "In his first tournament since August, Bryson DeChambeau didn't snag a trophy but he came away with stories to tell. The post Bryson DeChambeau’s eventful return includes wild run-ins, woeful iron play appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-07",
+      "url": "https://golf.com/news/bryson-dechambeau-monkeys-snakes-errant-iron-shots/",
+      "tags": [
+        "球具新品与评测",
+        "Golf.com"
+      ]
+    },
+    {
+      "id": "rss-411975cf1ed0",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] 34 shots back, Tiger Woods still taught Scottie Scheffler a lesson",
+      "titleEn": "34 shots back, Tiger Woods still taught Scottie Scheffler a lesson",
+      "summaryZh": "Scottie Scheffler beat Tiger Woods by 34 shots at the Hero World Challenge. There was still a lesson for World No. 1 to relearn. The post 34 shots back, Tiger Woods still taught Scottie Scheffler a lesson appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-07",
+      "url": "https://golf.com/news/tiger-woods-scottie-scheffler-lesson/",
+      "tags": [
+        "PGA 巡回赛",
+        "Golf.com"
+      ]
+    },
     {
       "id": "rss-f53a2fb8ed21",
       "category": "PLAYERS",
@@ -51,51 +96,18 @@
       ]
     },
     {
-      "id": "rss-1f8538654325",
+      "id": "rss-e7361798406b",
       "category": "PLAYERS",
-      "titleZh": "伍兹回归首战交出 75 杆：投球速仍在，只需打磨细节",
-      "titleEn": "Tiger sums up return after 75: 'Still have a fastball,' just need to hone it",
-      "summaryZh": "老虎·伍兹在英雄世界挑战赛（PLAYERS）的复出之战中交出了 3 杆高于标准杆的 75 杆成绩。尽管开局并不完美，但伍兹表示自己的击球速度依然在线，目前正处于调整与磨练的关键阶段。这场高杆数比赛被视为他重返顶级赛场后的重要适应过程。",
-      "keyTakeaway": "业余球友别被单轮高杆吓退，只要核心发力机制（ fastball）还在，通过针对性练习打磨短铁和果岭边就是最快的进步路径。",
-      "source": "ESPN Golf",
+      "titleZh": "[球星动态] Woods 'wants to climb again' but has lots to improve after golf return",
+      "titleEn": "Woods 'wants to climb again' but has lots to improve after golf return",
+      "summaryZh": "Tiger Woods says he \"wants to climb again\" after returning to professional golf for the first time in over two years - but knows there are plenty of areas he needs to improve after finishing last at the Hero World Challenge.",
+      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Sky Sports Golf",
       "publishedAt": "2026-12-06",
-      "url": "https://www.espn.com/golf/story/_/id/50706758/tiger-woods-finishes-last-return-hero-world-challenge",
+      "url": "https://www.skysports.com/golf/news/12176/13621014/tiger-woods-wants-to-climb-again-but-knows-there-is-lots-of-work-to-do-after-finishing-last-on-pga-tour-golf-return",
       "tags": [
-        "伍兹",
-        "英雄世界挑战赛",
-        "复出"
-      ]
-    },
-    {
-      "id": "rss-9c8c96d3d40c",
-      "category": "DP_WORLD",
-      "titleZh": "普伊格力克罗斯逆转夺魁，助前 LIV 球员包揽欧巡赛",
-      "titleEn": "Puig wins Nedbank Challenge, gives ex-LIV players sweep of European tour events",
-      "summaryZh": "大卫·普伊格在南非内德班克高尔夫挑战赛最后一轮打出 3 杆低于标准杆的 69 杆，成功抵挡住贾斯汀·罗斯的挑战并锁定一杆优势夺冠。这场胜利标志着前 LIV 巡回赛球员再次联手包揽了欧洲巡回赛的赛事冠军。",
-      "keyTakeaway": "球友启示：心态比技术更重要，只要稳住最后一轮的节奏，哪怕落后也能创造奇迹。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-06",
-      "url": "https://www.espn.com/golf/story/_/id/50702356/david-puig-wins-nedbank-challenge-liv-sweep-euro-tour",
-      "tags": [
-        "DP World Tour",
-        "Nedbank Challenge",
-        "David Puig"
-      ]
-    },
-    {
-      "id": "rss-f9e7df1714d1",
-      "category": "DP_WORLD",
-      "titleZh": "麦吉罗赛后考虑休赛数月，坦言暂别赛场是个不错的主意",
-      "titleEn": "McIlroy already eyeing post-Ryder break, 'disappearing' for a few months",
-      "summaryZh": "北爱尔兰名将罗里·麦克伊罗伊透露，他正在认真考虑在明年莱德杯之后暂停高尔夫运动一段时间。这位世界顶尖选手表示，暂时放下球杆休息几个月听起来是一件令人惬意的事情。",
-      "keyTakeaway": "职业巅峰期适时休整并非退缩，而是为了长远保持对这项运动的热爱与专注。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-06",
-      "url": "https://www.espn.com/golf/story/_/id/50701631/rory-mcilroy-ponders-lengthy-break-2027-ryder-cup",
-      "tags": [
-        "DP World Tour",
-        "莱德杯",
-        "罗里·麦克伊罗伊"
+        "球星动态",
+        "Sky Sports Golf"
       ]
     },
     {
@@ -131,51 +143,33 @@
       ]
     },
     {
-      "id": "rss-395a6221feeb",
-      "category": "LPGA",
-      "titleZh": "澳网首日激战：麦吉罗领衔 LPGA 与欧巡赛场最新战报",
-      "titleEn": "Golf leaderboards: McIlroy in action overnight at Australian Open",
-      "summaryZh": "来自全球高尔夫赛场的最新积分与成绩已出炉，涵盖 DP World Tour、PGA Tour 及 LPGA Tour 的多项赛事。其中，澳大利亚公开赛在隔夜比赛中迎来焦点人物，北爱尔兰名将麦吉罗（McIlroy）亲临现场并展开精彩角逐。本报为您同步整理各巡回赛的实时排名与关键数据。",
-      "keyTakeaway": "球友启示：无论职业赛场风云如何变幻，业余球友更应专注当下每一杆的稳定性，心态平稳方能享受高尔夫纯粹乐趣。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-03",
-      "url": "https://www.skysports.com/golf/news/12176/12950625/golf-leaderboards-pga-tour-lpga-tour-liv-golf-dp-world-tour-ladies-european-tour-major-championships-and-more",
+      "id": "rss-bf893ccd9362",
+      "category": "DP_WORLD",
+      "titleZh": "[DP 欧巡赛] Former LIV Golfers Dominate On DP World Tour With Two Wins In One Day",
+      "titleEn": "Former LIV Golfers Dominate On DP World Tour With Two Wins In One Day",
+      "summaryZh": "Joaquin Niemann and David Puig claimed DP World Tour wins, while there were good finishes for several more former LIV Golfers",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-06",
+      "url": "https://www.golfmonthly.com/news/former-liv-golfers-dominate-on-dp-world-tour-with-two-wins-in-one-day",
       "tags": [
-        "LPGA",
-        "DP World Tour",
-        "麦吉罗"
+        "DP 欧巡赛",
+        "Golf Monthly"
       ]
     },
     {
-      "id": "rss-9a99524739b2",
-      "category": "PLAYERS",
-      "titleZh": "伍兹迈复出第一步：巴哈马之旅虽垫底，但他已看清前路",
-      "titleEn": "Tiger Woods took the first step in his latest comeback. Now comes the hard part",
-      "summaryZh": "老虎伍兹在英雄世界挑战赛中以最后一名的成绩结束比赛，尽管未能取得理想名次，但他对未来的前进道路充满热情。这次在巴哈马的尝试标志着他最新一次复出的重要开端，但真正的挑战才刚刚开始。接下来他将面临如何将这些积极心态转化为稳定竞技状态的艰难考验。",
-      "keyTakeaway": "球友启示：复出之路往往始于心理重建而非成绩突破，保持对未来的热情比单场胜负更能决定长远发展。",
-      "source": "Golf.com",
+      "id": "rss-075310ae7149",
+      "category": "DP_WORLD",
+      "titleZh": "[DP 欧巡赛] Rory McIlroy Considering Extended Break From Golf After 2027 Ryder Cup",
+      "titleEn": "Rory McIlroy Considering Extended Break From Golf After 2027 Ryder Cup",
+      "summaryZh": "The six-time Major winner has revealed he is considering taking several months off after September's Ryder Cup at Adare Manor",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
       "publishedAt": "2026-12-06",
-      "url": "https://golf.com/news/tiger-woods-comeback-hero-hard-part/",
+      "url": "https://www.golfmonthly.com/news/rory-mcilroy-considering-extended-break-from-golf-after-2027-ryder-cup",
       "tags": [
-        "伍兹",
-        "英雄世界挑战赛",
-        "复出"
-      ]
-    },
-    {
-      "id": "rss-57aab29a96d1",
-      "category": "GEAR",
-      "titleZh": "为何重新审视一号木与球道木配置？长铁杆的替代方案值得深思",
-      "titleEn": "Why I'm reconsidering the long irons in my golf bag | Fully Equipped",
-      "summaryZh": "文章探讨了是否应使用高 loft 值的球道木取代传统的长铁杆。作者分享了重新评估现有装备配置的考量，并分析了这种调整如何具体提升业余球友的开球距离、飞行稳定性及整体击球信心。",
-      "keyTakeaway": "选杆不必盲目追求低 loft，找到适合自己挥速与击球习惯的高 loft 球道木，往往比死守长铁杆更能兼顾距离与控制。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-06",
-      "url": "https://golf.com/gear/fairway-woods/should-you-replace-long-irons-high-lofted-fairway-woods/",
-      "tags": [
-        "装备评测",
-        "球道木",
-        "业余提升"
+        "DP 欧巡赛",
+        "Golf Monthly"
       ]
     },
     {
