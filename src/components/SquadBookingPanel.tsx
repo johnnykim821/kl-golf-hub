@@ -342,11 +342,13 @@ export function SquadBookingPanel({
     return ['jmh', ...partners];
   }, [activeRecord.editStatus, activeRecord.selectedPartners, pickedPartners]);
 
-  // Stepper progress (1..4)
+  // Independent status flags for the 4-step workflow (selecting players must NOT mark step 1 as booked!)
   const hasBooking = Boolean(activeRecord.bookingId || activeRecord.teeTime);
-  const hasRoster = activeFlightIds.length >= 2;
+  const isRosterFull = pickedPartners.length === 3;
+  const hasAnyPartner = pickedPartners.length > 0;
   const isSynced = activeRecord.editStatus === 'synced';
-  const stepIndex = isSynced ? 4 : hasRoster ? 3 : hasBooking ? 2 : 1;
+  const isEditInFlight =
+    activeRecord.editStatus === 'pending' || activeRecord.editStatus === 'running';
 
   const handleCopyRecap = async () => {
     const lineupStr = activeFlightIds.map((id, i) => `${i + 1}. ${id.toUpperCase()}`).join('\n');
@@ -417,10 +419,17 @@ export function SquadBookingPanel({
               </span>
             )}
             {activeRecord.editStatus === 'idle' && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#14533C]/20 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#3C5045]">
-                <Clock className="h-3.5 w-3.5 text-[#C59B42]" />
-                {hasBooking ? '已占坑 · 待提交会员号' : '报名收集中'}
-              </span>
+              hasBooking ? (
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                  <Clock className="h-3.5 w-3.5 text-emerald-600" />
+                  已占坑 · 待提交会员号
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+                  <Clock className="h-3.5 w-3.5 text-amber-600" />
+                  待抢坑 · 尚未出订单
+                </span>
+              )
             )}
           </div>
 
@@ -428,15 +437,23 @@ export function SquadBookingPanel({
             <h3 className="text-lg font-bold text-[#0E3B2B]">
               {activeRecord.courseName || 'Bukit Jalil'} · {formatDateShort(selectedDate)}
             </h3>
-            {activeRecord.teeTime && (
-              <span className="font-mono-num rounded-lg bg-[#E8F0EC] px-2 py-0.5 text-xs font-extrabold text-[#0E3B2B]">
-                {activeRecord.teeTime}
-                {activeRecord.teeBox ? ` · Tee ${activeRecord.teeBox}` : ''}
-              </span>
-            )}
-            {activeRecord.bookingId && (
-              <span className="font-mono-num rounded-lg border border-[#C59B42]/50 bg-[#FAF7EE] px-2 py-0.5 text-[11px] font-bold text-[#7A5913]">
-                订单 #{activeRecord.bookingId}
+            {hasBooking ? (
+              <>
+                {activeRecord.teeTime && (
+                  <span className="font-mono-num rounded-lg bg-[#E8F0EC] px-2 py-0.5 text-xs font-extrabold text-[#0E3B2B]">
+                    {activeRecord.teeTime}
+                    {activeRecord.teeBox ? ` · Tee ${activeRecord.teeBox}` : ''}
+                  </span>
+                )}
+                {activeRecord.bookingId && (
+                  <span className="font-mono-num rounded-lg border border-[#C59B42]/50 bg-[#FAF7EE] px-2 py-0.5 text-[11px] font-bold text-[#7A5913]">
+                    订单 #{activeRecord.bookingId}
+                  </span>
+                )}
+              </>
+            ) : (
+              <span className="rounded-lg border border-dashed border-amber-400 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-800">
+                ⏳ 待抢坑（等待周三 00:00 出订单）
               </span>
             )}
           </div>
@@ -501,46 +518,104 @@ export function SquadBookingPanel({
       {/* 4-Step Weekly Workflow Progress Strip */}
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {[
-          { n: 1, title: '周三零点抢坑', desc: hasBooking ? `${activeRecord.teeTime || '已登记'} 订单` : '读抢坑日志自动上墙' },
-          { n: 2, title: '确定上场人选', desc: signedInIds.length > 0 ? `已报名 ${signedInIds.length} 人 · 队长可直接勾选` : '队长可直接勾选 1~3 人' },
+          {
+            n: 1,
+            title: '周三零点抢坑',
+            badge: hasBooking ? '已抢到' : '待抢坑',
+            desc: hasBooking
+              ? `${activeRecord.teeTime || '已出单'}${activeRecord.teeBox ? ` · Tee ${activeRecord.teeBox}` : ''}`
+              : '尚未抢到坑 · 等待周三 00:00',
+            state: (hasBooking ? 'done' : 'waiting') as 'done' | 'waiting' | 'current' | 'idle',
+          },
+          {
+            n: 2,
+            title: '确定上场人选',
+            badge: isRosterFull || isSynced ? '已选齐' : undefined,
+            desc:
+              isRosterFull || isSynced
+                ? `已选定 4 人阵容`
+                : hasAnyPartner
+                  ? `已勾选 ${pickedPartners.length}/3 位球友`
+                  : signedInIds.length > 0
+                    ? `已报名 ${signedInIds.length} 人 · 待队长勾选`
+                    : '队长可直接勾选 1~3 人',
+            state: (isRosterFull || isSynced ? 'done' : hasAnyPartner || hasBooking ? 'current' : 'idle') as
+              | 'done'
+              | 'waiting'
+              | 'current'
+              | 'idle',
+          },
           {
             n: 3,
             title: '提交自动改单',
-            desc:
-              activeRecord.editStatus === 'pending' || activeRecord.editStatus === 'running'
-                ? '本机脚本执行中'
-                : isSynced
-                  ? '已删 2 Guest 写会员号'
-                  : `已勾选 ${pickedPartners.length}/3 位`,
+            badge: isEditInFlight ? '执行中' : undefined,
+            desc: isEditInFlight
+              ? '本机脚本执行中'
+              : isSynced
+                ? '已删 2 Guest 写会员号'
+                : !hasBooking
+                  ? '需先抢到坑后再提交改单'
+                  : `已勾选 ${pickedPartners.length}/3 位 · 可提交`,
+            state: (isSynced
+              ? 'done'
+              : isEditInFlight || (hasBooking && hasAnyPartner)
+                ? 'current'
+                : 'idle') as 'done' | 'waiting' | 'current' | 'idle',
           },
-          { n: 4, title: '正式开球', desc: isSynced ? '4 人会员已锁定' : '等待提交确认' },
+          {
+            n: 4,
+            title: '正式开球',
+            badge: isSynced && hasBooking ? '已锁定' : undefined,
+            desc: isSynced && hasBooking ? '4 人会员已锁定' : !hasBooking ? '等待抢坑并改单' : '等待提交确认',
+            state: (isSynced && hasBooking ? 'done' : 'idle') as 'done' | 'waiting' | 'current' | 'idle',
+          },
         ].map((step) => {
-          const done = step.n < stepIndex || (step.n === 4 && isSynced);
-          const current = step.n === stepIndex && !done;
+          const isDone = step.state === 'done';
+          const isWaiting = step.state === 'waiting';
+          const isCurrent = step.state === 'current';
           return (
             <div
               key={step.n}
               className={`rounded-xl border px-3 py-2 text-xs transition ${
-                done
+                isDone
                   ? 'border-emerald-200 bg-emerald-50/80 text-emerald-900'
-                  : current
-                    ? 'border-[#C59B42] bg-[#FAF7EE] text-[#0E3B2B]'
-                    : 'border-[#14533C]/10 bg-white/80 text-[#64786D]'
+                  : isWaiting
+                    ? 'border-amber-300 bg-amber-50/90 text-amber-950'
+                    : isCurrent
+                      ? 'border-[#C59B42] bg-[#FAF7EE] text-[#0E3B2B]'
+                      : 'border-[#14533C]/10 bg-white/80 text-[#64786D]'
               }`}
             >
-              <div className="flex items-center gap-1.5 font-bold">
-                <span
-                  className={`font-mono-num flex h-4 w-4 items-center justify-center rounded-full text-[10px] ${
-                    done
-                      ? 'bg-emerald-600 text-white'
-                      : current
-                        ? 'bg-[#0E3B2B] text-[#E5C16C]'
-                        : 'bg-[#E5ECE7] text-[#5B6E64]'
-                  }`}
-                >
-                  {done ? '✓' : step.n}
-                </span>
-                <span>{step.title}</span>
+              <div className="flex items-center justify-between gap-1 font-bold">
+                <div className="flex items-center gap-1.5">
+                  <span
+                    className={`font-mono-num flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] ${
+                      isDone
+                        ? 'bg-emerald-600 text-white'
+                        : isWaiting
+                          ? 'bg-amber-500 text-white'
+                          : isCurrent
+                            ? 'bg-[#0E3B2B] text-[#E5C16C]'
+                            : 'bg-[#E5ECE7] text-[#5B6E64]'
+                    }`}
+                  >
+                    {isDone ? '✓' : step.n}
+                  </span>
+                  <span>{step.title}</span>
+                </div>
+                {step.badge && (
+                  <span
+                    className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                      isDone
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : isWaiting
+                          ? 'bg-amber-200/80 text-amber-950'
+                          : 'bg-[#E8F0EC] text-[#0E3B2B]'
+                    }`}
+                  >
+                    {step.badge}
+                  </span>
+                )}
               </div>
               <div className="mt-0.5 truncate text-[11px] opacity-85">{step.desc}</div>
             </div>
