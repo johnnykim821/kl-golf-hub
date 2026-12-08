@@ -11,6 +11,8 @@ import {
   Send,
   Settings2,
   ShieldCheck,
+  Sparkles,
+  Flame,
   UserCheck,
   Users,
   AlertTriangle,
@@ -30,6 +32,7 @@ import {
   adminUpdateBookingMeta,
   saveBookingRsvp,
 } from '../services/golfBackend';
+import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
 
 interface SquadBookingPanelProps {
   members: (SquadMember & { isClaimed: boolean; roundCount: number })[];
@@ -348,6 +351,9 @@ export function SquadBookingPanel({
     return ['jmh', ...partners];
   }, [activeRecord.editStatus, activeRecord.selectedPartners, pickedPartners]);
 
+  // Weekly rotating golf quote & squad banter (updates once per week based on selectedDate)
+  const weeklyQuote = useMemo(() => getWeeklyGolfMotivation(selectedDate), [selectedDate]);
+
   // Independent status flags for the 4-step workflow (selecting players must NOT mark step 1 as booked!)
   const hasBooking = Boolean(activeRecord.bookingId || activeRecord.teeTime);
   const isRosterFull = pickedPartners.length === 3;
@@ -398,9 +404,9 @@ export function SquadBookingPanel({
 
   return (
     <div className="overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-gradient-to-br from-white via-[#FCFBF7] to-[#F4F8F5] p-4 shadow-sm sm:p-5">
-      {/* Top Header + Date Switcher + Actions */}
+      {/* Top Header + Weekly Motivation Ribbon + Date Switcher & Actions */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div>
+        <div className="shrink-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E3B2B] px-3 py-1 text-xs font-bold text-[#E5C16C]">
               <Flag className="h-3.5 w-3.5" />
@@ -472,8 +478,22 @@ export function SquadBookingPanel({
           </div>
         </div>
 
+        {/* Center: Weekly Golf Motivation Headline (fills the top-center open area!) */}
+        <div className="min-w-0 flex-1 rounded-xl border border-[#C59B42]/35 bg-[#FAF7EE]/85 px-3.5 py-2 lg:mx-2">
+          <div className="flex items-center gap-1.5 text-[10px] font-bold text-[#8E640C]">
+            <Sparkles className="h-3 w-3 shrink-0 text-[#C59B42]" />
+            <span>每周出征金句 · 第 {weeklyQuote.week} 周</span>
+            <span className="rounded bg-[#F2E9CF] px-1.5 py-0.5 text-[9px] text-[#6E4F0E]">
+              {weeklyQuote.theme}
+            </span>
+          </div>
+          <p className="mt-0.5 text-xs font-semibold leading-snug text-[#0E3B2B]">
+            “{weeklyQuote.headline}”
+          </p>
+        </div>
+
         {/* Right Controls */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           {/* Date Pills */}
           <div className="flex items-center gap-1 rounded-xl border border-[#14533C]/15 bg-white p-1">
             {dateOptions.map((d) => {
@@ -853,8 +873,8 @@ export function SquadBookingPanel({
           </div>
         </div>
 
-        {/* Right: 4-Slot Flight Roster + JMH Automated Club Edit Trigger */}
-        <div className="rounded-xl border border-[#14533C]/12 bg-white p-3.5 lg:col-span-6">
+        {/* Right: 4-Slot Flight Roster + JMH Picker + Weekly Motivation & Banter */}
+        <div className="flex flex-col rounded-xl border border-[#14533C]/12 bg-white p-3.5 lg:col-span-6">
           <div className="flex items-center justify-between gap-2">
             <h4 className="flex items-center gap-1.5 text-xs font-bold text-[#0E3B2B]">
               <UserCheck className="h-3.5 w-3.5 text-[#14533C]" />
@@ -1011,6 +1031,32 @@ export function SquadBookingPanel({
               {activeRecord.editMessage}
             </div>
           )}
+
+          {/* Bottom-Right Weekly Motivation + Squad Banter Card (fills bottom-right space!) */}
+          <div className="mt-auto pt-3">
+            <div className="rounded-xl border border-[#C59B42]/35 bg-gradient-to-br from-[#FAF7EE] via-[#FCFBF7] to-[#F4F8F5] p-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#0E3B2B]">
+                  <Sparkles className="h-3.5 w-3.5 text-[#C59B42]" />
+                  本周实战激励 · {weeklyQuote.title}
+                </span>
+                <span className="font-mono-num rounded-full bg-[#E8F0EC] px-2 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
+                  W{weeklyQuote.week}
+                </span>
+              </div>
+              <p className="mt-1 text-[11px] leading-relaxed text-[#3C5045]">
+                {weeklyQuote.body}
+              </p>
+
+              <div className="mt-2.5 flex items-start gap-1.5 rounded-lg border border-orange-200/80 bg-orange-50/75 px-2.5 py-2 text-[11px] leading-relaxed text-orange-950">
+                <Flame className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-500" />
+                <div>
+                  <span className="font-bold text-orange-800">本周调侃督战：</span>
+                  <span>{weeklyQuote.banter}</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
