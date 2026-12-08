@@ -222,6 +222,15 @@ export const REQUIRED_MASTERS_HANDICAP_IDS: CoreMemberId[] = [
   'lj',
 ];
 
+export const MASTERS_TEAM_FORMAT_IDS = new Set([
+  'scramble-2',
+  'best-ball-2',
+  'combo-dual',
+  'vegas-wolf',
+]);
+
+export const MASTERS_MAX_PREFERRED_PAIRS = 3;
+
 export function countFilledMastersHandicaps(ballot: MastersBallot | null | undefined): number {
   if (!ballot?.handicaps) return 0;
   return REQUIRED_MASTERS_HANDICAP_IDS.filter(
@@ -229,12 +238,47 @@ export function countFilledMastersHandicaps(ballot: MastersBallot | null | undef
   ).length;
 }
 
+export function ballotNeedsPairingStrategy(ballot: MastersBallot | null | undefined): boolean {
+  if (!ballot?.formats?.length) return false;
+  return ballot.formats.some((f) => MASTERS_TEAM_FORMAT_IDS.has(f));
+}
+
+export function getMastersBallotMissingSummary(ballot: MastersBallot | null | undefined): {
+  missingDate: boolean;
+  missingFormat: boolean;
+  missingHandicapsCount: number;
+  missingPairingStrategy: boolean;
+} {
+  if (!ballot) {
+    return {
+      missingDate: true,
+      missingFormat: true,
+      missingHandicapsCount: REQUIRED_MASTERS_HANDICAP_IDS.length,
+      missingPairingStrategy: false,
+    };
+  }
+  const missingDate = (ballot.dates?.length ?? 0) < 1;
+  const missingFormat = (ballot.formats?.length ?? 0) < 1;
+  const missingHandicapsCount =
+    REQUIRED_MASTERS_HANDICAP_IDS.length - countFilledMastersHandicaps(ballot);
+  const missingPairingStrategy =
+    ballotNeedsPairingStrategy(ballot) && !(ballot.pairingStrategy ?? '').trim();
+  return {
+    missingDate,
+    missingFormat,
+    missingHandicapsCount,
+    missingPairingStrategy,
+  };
+}
+
 export function isMastersBallotComplete(ballot: MastersBallot | null | undefined): boolean {
   if (!ballot) return false;
+  const m = getMastersBallotMissingSummary(ballot);
   return (
-    (ballot.dates?.length ?? 0) >= 1 &&
-    (ballot.formats?.length ?? 0) >= 1 &&
-    countFilledMastersHandicaps(ballot) === REQUIRED_MASTERS_HANDICAP_IDS.length
+    !m.missingDate &&
+    !m.missingFormat &&
+    m.missingHandicapsCount === 0 &&
+    !m.missingPairingStrategy
   );
 }
 
@@ -1115,7 +1159,16 @@ export async function submitMastersBallot(ballot: MastersBallot): Promise<Master
     throw new Error('请先点击「确认参赛」报名后，再参与匿名投票');
   }
   if (!isMastersBallotComplete(ballot)) {
-    throw new Error('「个人赛 7 人让杆」为必投项，请投满全部 6 位待投球友（JHM/JMH/CSL/CLT/LMZ/LJ）后再提交');
+    const missing = getMastersBallotMissingSummary(ballot);
+    if (missing.missingHandicapsCount > 0) {
+      throw new Error(
+        '「个人赛 7 人让杆」为必投项，请投满全部 6 位待投球友（JHM/JMH/CSL/CLT/LMZ/LJ）后再提交',
+      );
+    }
+    if (missing.missingPairingStrategy) {
+      throw new Error('「分组赛分队方式」为必投项，请先选择分队方式（不能只投热门两两搭档）');
+    }
+    throw new Error('请完成全部必投项后再提交选票');
   }
   const ballots = readJson<Record<string, MastersBallot>>(LOCAL_MASTERS_BALLOTS_KEY, {});
   const saved: MastersBallot = {

@@ -49,6 +49,7 @@ import {
   countFilledMastersHandicaps,
   fetchClubSyncState,
   fetchMyMastersBallot,
+  getMastersBallotMissingSummary,
   isMastersBallotComplete,
   logoutUser,
   restoreSession,
@@ -180,9 +181,10 @@ export default function App() {
     };
   }, [currentUser?.squadMemberId]);
 
-  const needsMastersHandicapCompletion = Boolean(
+  const needsMastersCompletion = Boolean(
     currentUser?.squadMemberId && myMastersBallot && !isMastersBallotComplete(myMastersBallot),
   );
+  const myMastersMissing = getMastersBallotMissingSummary(myMastersBallot);
   const myFilledHandicaps = countFilledMastersHandicaps(myMastersBallot);
 
   const handleJumpToMastersVote = () => {
@@ -336,17 +338,24 @@ export default function App() {
         </div>
       </header>
 
-      {/* Site-wide reminder banner for core members who submitted Masters vote without mandatory 7-player handicaps */}
-      {needsMastersHandicapCompletion && (
+      {/* Site-wide reminder banner for core members who submitted an incomplete Masters ballot */}
+      {needsMastersCompletion && (
         <div className="border-b-2 border-amber-400 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 px-4 py-2.5 shadow-sm">
           <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:px-2">
             <div className="flex items-start gap-2 text-xs text-amber-950">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <span>
                 <strong>Bukit Jalil Masters 2026 投票未完成提醒：</strong>
-                「个人赛 7 人让杆」现为全员必投项，你目前仅投了{' '}
-                <strong className="font-mono-num">{myFilledHandicaps}/6</strong>{' '}
-                位球友（未投满暂不计入有效投票），请尽快补投并提交！
+                {myMastersMissing.missingHandicapsCount > 0 && (
+                  <>
+                    「个人赛 7 人让杆」仅投了{' '}
+                    <strong className="font-mono-num">{myFilledHandicaps}/6</strong> 位；
+                  </>
+                )}
+                {myMastersMissing.missingPairingStrategy && (
+                  <>「分组赛分队方式」尚未选择（不能只投热门两两搭档）；</>
+                )}
+                未补投完暂不计入有效投票，请尽快补投并提交！
               </span>
             </div>
             <button
@@ -354,7 +363,7 @@ export default function App() {
               onClick={handleJumpToMastersVote}
               className="cursor-pointer inline-flex shrink-0 items-center justify-center gap-1 self-start rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-amber-700 sm:self-auto"
             >
-              立即去补投 7 人让杆
+              立即去补投
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>

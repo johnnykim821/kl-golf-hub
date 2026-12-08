@@ -108,14 +108,18 @@ BEGIN
   FROM public.kl_masters_signups
   WHERE event_id = p_event_id;
 
-  -- 仅统计已完成全部必选项（日期 + 赛制 + 个人赛全部 6 位待投球友让杆）的有效选票
+  -- 仅统计已完成全部必选项（日期 + 赛制 + 6人让杆 + 若为分组赛则必投分队方式）的有效选票
   SELECT count(*)::int
   INTO v_total_voters
   FROM public.kl_masters_ballots b
   WHERE b.event_id = p_event_id
     AND jsonb_array_length(coalesce(b.dates, '[]'::jsonb)) >= 1
     AND jsonb_array_length(coalesce(b.formats, '[]'::jsonb)) >= 1
-    AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj'];
+    AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj']
+    AND (
+      NOT (coalesce(b.formats, '[]'::jsonb) ?| array['scramble-2', 'best-ball-2', 'combo-dual', 'vegas-wolf'])
+      OR btrim(coalesce(b.pairing_strategy, '')) <> ''
+    );
 
   SELECT count(*)::int
   INTO v_incomplete_voters
@@ -125,6 +129,10 @@ BEGIN
       jsonb_array_length(coalesce(b.dates, '[]'::jsonb)) >= 1
       AND jsonb_array_length(coalesce(b.formats, '[]'::jsonb)) >= 1
       AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj']
+      AND (
+        NOT (coalesce(b.formats, '[]'::jsonb) ?| array['scramble-2', 'best-ball-2', 'combo-dual', 'vegas-wolf'])
+        OR btrim(coalesce(b.pairing_strategy, '')) <> ''
+      )
     );
 
   SELECT coalesce(jsonb_object_agg(dt, cnt), '{}'::jsonb)
@@ -137,6 +145,10 @@ BEGIN
       AND jsonb_array_length(coalesce(b.dates, '[]'::jsonb)) >= 1
       AND jsonb_array_length(coalesce(b.formats, '[]'::jsonb)) >= 1
       AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj']
+      AND (
+        NOT (coalesce(b.formats, '[]'::jsonb) ?| array['scramble-2', 'best-ball-2', 'combo-dual', 'vegas-wolf'])
+        OR btrim(coalesce(b.pairing_strategy, '')) <> ''
+      )
     GROUP BY d
   ) t;
 
@@ -150,6 +162,10 @@ BEGIN
       AND jsonb_array_length(coalesce(b.dates, '[]'::jsonb)) >= 1
       AND jsonb_array_length(coalesce(b.formats, '[]'::jsonb)) >= 1
       AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj']
+      AND (
+        NOT (coalesce(b.formats, '[]'::jsonb) ?| array['scramble-2', 'best-ball-2', 'combo-dual', 'vegas-wolf'])
+        OR btrim(coalesce(b.pairing_strategy, '')) <> ''
+      )
     GROUP BY f
   ) t;
 
@@ -165,6 +181,10 @@ BEGIN
         AND jsonb_array_length(coalesce(b.dates, '[]'::jsonb)) >= 1
         AND jsonb_array_length(coalesce(b.formats, '[]'::jsonb)) >= 1
         AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj']
+        AND (
+          NOT (coalesce(b.formats, '[]'::jsonb) ?| array['scramble-2', 'best-ball-2', 'combo-dual', 'vegas-wolf'])
+          OR btrim(coalesce(b.pairing_strategy, '')) <> ''
+        )
       GROUP BY kv.key, kv.value
     ) inner_t
     GROUP BY target_member
@@ -180,6 +200,10 @@ BEGIN
       AND jsonb_array_length(coalesce(b.dates, '[]'::jsonb)) >= 1
       AND jsonb_array_length(coalesce(b.formats, '[]'::jsonb)) >= 1
       AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj']
+      AND (
+        NOT (coalesce(b.formats, '[]'::jsonb) ?| array['scramble-2', 'best-ball-2', 'combo-dual', 'vegas-wolf'])
+        OR btrim(coalesce(b.pairing_strategy, '')) <> ''
+      )
     GROUP BY pairing_strategy
   ) t;
 
@@ -193,6 +217,10 @@ BEGIN
       AND jsonb_array_length(coalesce(b.dates, '[]'::jsonb)) >= 1
       AND jsonb_array_length(coalesce(b.formats, '[]'::jsonb)) >= 1
       AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj']
+      AND (
+        NOT (coalesce(b.formats, '[]'::jsonb) ?| array['scramble-2', 'best-ball-2', 'combo-dual', 'vegas-wolf'])
+        OR btrim(coalesce(b.pairing_strategy, '')) <> ''
+      )
     GROUP BY p
   ) t;
 
@@ -596,6 +624,11 @@ BEGIN
     v_clean_strategy := '';
   END IF;
 
+  IF (v_clean_formats ?| array['scramble-2', 'best-ball-2', 'combo-dual', 'vegas-wolf'])
+     AND v_clean_strategy = '' THEN
+    RAISE EXCEPTION '「分组赛分队方式」为必投项，请先选择分队方式（不能只投热门两两搭档）';
+  END IF;
+
   FOR v_val IN
     SELECT value
     FROM jsonb_array_elements_text(coalesce(p_preferred_pairs, '[]'::jsonb))
@@ -607,7 +640,7 @@ BEGIN
        AND v_p2 IN ('adx','jhm','jmh','csl','clt','lmz','lj')
        AND v_p1 <> v_p2 THEN
       v_canon_pair := CASE WHEN v_p1 < v_p2 THEN v_p1 || '+' || v_p2 ELSE v_p2 || '+' || v_p1 END;
-      IF NOT (v_clean_pairs ? v_canon_pair) AND jsonb_array_length(v_clean_pairs) < 1 THEN
+      IF NOT (v_clean_pairs ? v_canon_pair) AND jsonb_array_length(v_clean_pairs) < 3 THEN
         v_clean_pairs := v_clean_pairs || to_jsonb(v_canon_pair);
       END IF;
     END IF;
