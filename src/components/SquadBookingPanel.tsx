@@ -734,8 +734,8 @@ export function SquadBookingPanel({
 
       {/* Main 2-Column Body: Left = 7-Member RSVP | Right = 4-Slot Lineup + JMH Auto-Edit Submit */}
       <div className="mt-4 grid gap-4 lg:grid-cols-12">
-        {/* Left: RSVP Signup Board */}
-        <div className="rounded-xl border border-[#14533C]/12 bg-white p-3.5 lg:col-span-6">
+        {/* Left: RSVP Signup Board + Weekly Squad Banter */}
+        <div className="flex flex-col rounded-xl border border-[#14533C]/12 bg-white p-3.5 lg:col-span-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h4 className="flex items-center gap-1.5 text-xs font-bold text-[#0E3B2B]">
               <Users className="h-3.5 w-3.5 text-[#C59B42]" />
@@ -870,6 +870,17 @@ export function SquadBookingPanel({
                 </div>
               );
             })}
+          </div>
+
+          {/* Bottom-Left Weekly Squad Banter (balances the 7-member grid cleanly!) */}
+          <div className="mt-auto pt-3">
+            <div className="flex items-start gap-2 rounded-xl border border-orange-200/80 bg-orange-50/75 px-3 py-2.5 text-[11px] leading-relaxed text-orange-950">
+              <Flame className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-500" />
+              <div>
+                <span className="font-bold text-orange-800">本周调侃督战：</span>
+                <span>{weeklyQuote.banter}</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1032,7 +1043,7 @@ export function SquadBookingPanel({
             </div>
           )}
 
-          {/* Bottom-Right Weekly Motivation + Squad Banter Card (fills bottom-right space!) */}
+          {/* Bottom-Right Weekly Motivation Card (fills bottom-right space!) */}
           <div className="mt-auto pt-3">
             <div className="rounded-xl border border-[#C59B42]/35 bg-gradient-to-br from-[#FAF7EE] via-[#FCFBF7] to-[#F4F8F5] p-3">
               <div className="flex items-center justify-between gap-2">
@@ -1047,14 +1058,6 @@ export function SquadBookingPanel({
               <p className="mt-1 text-[11px] leading-relaxed text-[#3C5045]">
                 {weeklyQuote.body}
               </p>
-
-              <div className="mt-2.5 flex items-start gap-1.5 rounded-lg border border-orange-200/80 bg-orange-50/75 px-2.5 py-2 text-[11px] leading-relaxed text-orange-950">
-                <Flame className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-500" />
-                <div>
-                  <span className="font-bold text-orange-800">本周调侃督战：</span>
-                  <span>{weeklyQuote.banter}</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
