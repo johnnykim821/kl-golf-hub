@@ -443,7 +443,7 @@ BEGIN
     SELECT lower(btrim(key)) AS m_id, btrim(value) AS stroke_txt
     FROM jsonb_each_text(coalesce(p_handicaps, '{}'::jsonb))
   LOOP
-    IF v_kv.m_id = 'jhm' AND v_kv.stroke_txt IN ('1', '2', '3') THEN
+    IF v_kv.m_id = 'jhm' AND v_kv.stroke_txt IN ('0', '1', '2') THEN
       v_clean_handicaps := v_clean_handicaps || jsonb_build_object('jhm', v_kv.stroke_txt::int);
     ELSIF v_kv.m_id IN ('jmh', 'csl', 'clt') AND v_kv.stroke_txt IN ('5', '10', '15') THEN
       v_clean_handicaps := v_clean_handicaps || jsonb_build_object(v_kv.m_id, v_kv.stroke_txt::int);

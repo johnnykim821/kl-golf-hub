@@ -117,7 +117,7 @@ const HANDICAP_CONFIG: {
   note: string;
 }[] = [
   { memberId: 'adx', fixed: 0, options: [0], note: '实力榜头号种子 · 基准 0 杆' },
-  { memberId: 'jhm', options: [1, 2, 3], note: '二当家微调档（1 / 2 / 3 杆）' },
+  { memberId: 'jhm', options: [0, 1, 2], note: '二当家微调档（0 / 1 / 2 杆）' },
   { memberId: 'jmh', options: [5, 10, 15], note: '破九冲刺档（5 / 10 / 15 杆）' },
   { memberId: 'csl', options: [5, 10, 15], note: '中坚战将档（5 / 10 / 15 杆）' },
   { memberId: 'clt', options: [5, 10, 15], note: '短杆奇兵档（5 / 10 / 15 杆）' },
@@ -878,7 +878,7 @@ export function MastersTournamentPanel({
                         ) : topOption !== null ? (
                           <div className="text-right">
                             <div className="font-mono-num text-xs font-extrabold text-[#8E640C]">
-                              票王 +{topOption}杆
+                              票王 {topOption === 0 ? '0杆' : `+${topOption}杆`}
                             </div>
                             {avgStroke && (
                               <div className="font-mono-num text-[10px] text-[#64786D]">
@@ -912,7 +912,7 @@ export function MastersTournamentPanel({
                                 }`}
                               >
                                 <div className="font-mono-num text-sm font-extrabold">
-                                  +{stroke}
+                                  {stroke === 0 ? '0' : `+${stroke}`}
                                 </div>
                                 <div
                                   className={`font-mono-num mt-0.5 text-[10px] font-semibold ${
