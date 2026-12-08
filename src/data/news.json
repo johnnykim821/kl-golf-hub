@@ -1,20 +1,165 @@
 {
-  "updatedAt": "2026-12-08 15:22 MYT",
-  "updatedBy": "GitHub Actions RSS 自动同步",
+  "updatedAt": "2026-12-09 06:31 MYT",
+  "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-d291da22dda2",
-      "category": "GEAR",
-      "titleZh": "[球具新品与评测] TaylorMade Reportedly Sold for $2.85 Billion",
-      "titleEn": "TaylorMade Reportedly Sold for $2.85 Billion",
-      "summaryZh": "It’s not a done deal yet. The post TaylorMade Reportedly Sold for $2.85 Billion appeared first on MyGolfSpy .",
-      "keyTakeaway": "速报提示：来自 MyGolfSpy 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "MyGolfSpy",
+      "id": "rss-17ceb84988ca",
+      "category": "DP_WORLD",
+      "titleZh": "欧巡杯 2027 阵容揭晓：洛瑞与莫利纳里集结莱德杯名将",
+      "titleEn": "Lowry, Molinari name Ryder Cup heroes in 2027 Team Cup squads",
+      "summaryZh": "扮演队长角色的肖恩·洛瑞和弗朗切斯科·莫利纳里已正式公布 2027 年欧巡杯（Team Cup）参赛名单。欧洲莱德杯传奇名将汤米·弗利特伍德、泰雷尔·哈顿以及维克托·霍夫兰均确认入选该阵容。",
+      "keyTakeaway": "球友启示：业余球手组建四人队时，别只盯着开球距离，像霍夫兰那样把攻守平衡和果岭读线能力放在选人首位。",
+      "source": "Sky Sports Golf",
       "publishedAt": "2026-12-08",
-      "url": "https://mygolfspy.com/news-opinion/taylormade-reportedly-sold-for-2-85-billion/",
+      "url": "https://www.skysports.com/golf/news/12176/13621625/ryder-cup-stars-named-in-2027-team-cup-squad-as-shane-lowry-and-francesco-molinari-captain-europe-vs-gbi-warm-up-event",
       "tags": [
-        "球具新品与评测",
-        "MyGolfSpy"
+        "欧巡杯",
+        "莱德杯",
+        "阵容揭晓"
+      ]
+    },
+    {
+      "id": "rss-98652e525c49",
+      "category": "DP_WORLD",
+      "titleZh": "卢克·唐纳德获国王授勋后，誓言在阿德阿曼庄园续写莱德杯传奇",
+      "titleEn": "Donald targets Ryder Cup history after 'surreal' OBE from King",
+      "summaryZh": "卢克·唐纳德在经历获得大英帝国勋章（OBE）这一“超现实”时刻后，再次重申了代表欧洲队出战明年莱德杯的雄心壮志。这位前世界排名第一的球员表示，将在爱尔兰阿德阿曼庄园为欧洲队创造历史。",
+      "keyTakeaway": "球友启示：荣誉是锦上添花，真正的传奇永远建立在每一次挥杆的专注与对目标的执着追求之上。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-08",
+      "url": "https://www.skysports.com/golf/news/12176/13621544/luke-donald-team-europe-captain-targets-ryder-cup-history-at-adare-manor-after-receiving-obe-from-king-charles",
+      "tags": [
+        "DP World Tour",
+        "莱德杯",
+        "卢克·唐纳德"
+      ]
+    },
+    {
+      "id": "rss-1ee68929e9fc",
+      "category": "GEAR",
+      "titleZh": "卡莱威推出限量版圣诞日历高尔夫球，为节日季增添专属仪式感",
+      "titleEn": "Get in the holiday spirit with Callaway's limited-edition Advent calendar golf balls",
+      "summaryZh": "卡莱威（Callaway）发布了一款以圣诞日历为主题的限量版高尔夫球，专为即将到来的节日季打造。这款特别版球旨在为球迷和爱好者提供一份充满节日氛围的完美礼物。产品首发于 Golf.com 平台，体现了品牌在节日营销上的创意尝试。",
+      "keyTakeaway": "球友启示：选杆不必只看参数，像收藏圣诞日历球这样有趣的设计感也能提升球场乐趣与送礼心意。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-08",
+      "url": "https://golf.com/gear/golf-balls/holiday-spirit-callaway-limited-edition-advent-calendar-golf-balls/",
+      "tags": [
+        "卡莱威",
+        "限量版",
+        "节日营销"
+      ]
+    },
+    {
+      "id": "rss-d451f7a7c168",
+      "category": "PGA",
+      "titleZh": "2026 格兰特桑顿邀请赛观赛指南：电视转播、流媒体平台及开球时间表全解析",
+      "titleEn": "2026 Grant Thornton Invitational: TV schedule, streaming, how to watch, tee times",
+      "summaryZh": "本周举行的 2026 年格兰特桑顿邀请赛（Grant Thornton Invitational）即将拉开帷幕，官方已公布详细的电视转播与流媒体观看安排。球迷可通过指定频道和在线平台全程追踪赛事进程，并参考最新发布的开球时间规划观赛行程。",
+      "keyTakeaway": "球友启示：即便无法亲临现场，善用流媒体也能不错过每一杆精彩对决，提前锁定开球时间是享受比赛的关键。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-08",
+      "url": "https://golf.com/news/2026-grant-thornton-invitational-tv-schedule-watch/",
+      "tags": [
+        "PGA 赛事",
+        "转播指南",
+        "格兰特桑顿邀请赛"
+      ]
+    },
+    {
+      "id": "rss-1f61f18608e0",
+      "category": "PGA",
+      "titleZh": "除草剂灾难催生奇迹：一场价值千万美元的失误竟拯救了黄金时代的瑰宝球场",
+      "titleEn": "'All hell broke loose': How a multimillion-dollar mistake saved a Golden Age gem",
+      "summaryZh": "一家经营困难的俱乐部遭遇除草剂泄漏事故，导致数千棵树木死亡。然而随后发生的一系列意外事件不仅修复了球场生态，更使其重获新生。这场由巨大错误引发的故事，最终让这座具有历史价值的球场焕发出新的活力。",
+      "keyTakeaway": "球友启示：哪怕开局再糟糕，只要保持韧性并抓住转机，逆境往往能孕育出意想不到的重生机会。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-08",
+      "url": "https://golf.com/news/multimillion-dollar-mistake-saved-rochester/",
+      "tags": [
+        "PGA",
+        "球场复兴",
+        "赛事背景"
+      ]
+    },
+    {
+      "id": "rss-cb4f9f173854",
+      "category": "PGA",
+      "titleZh": "2026 PNC 冠军赛阵容揭晓：老虎缺席，多位 PGA 名将加盟",
+      "titleEn": "PNC Championship Field 2026: Which Teams Are Playing And Who Is Missing Out This Year?",
+      "summaryZh": "2026 年 PNC 冠军赛最终确定的 20 人参赛名单已公布，比赛将于佛罗里达举行。今年赛事最大的看点是泰格·伍兹缺席，但多位重量级 PGA 巡回赛选手将加入这场为期 36 洞的团队 scramble 对决。",
+      "keyTakeaway": "球友启示：业余组别选杆不必盲目追求顶级品牌，适合自己挥杆节奏的中等长度木杆往往比长一号木更实用。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-08",
+      "url": "https://www.golfmonthly.com/news/pnc-championship-field-2026-which-teams-are-playing-and-who-is-missing-out-this-year",
+      "tags": [
+        "赛事前瞻",
+        "PGA",
+        "PNC 冠军赛"
+      ]
+    },
+    {
+      "id": "rss-0066911fa7ec",
+      "category": "PLAYERS",
+      "titleZh": "每年超 350 人在球场离世不可接受：遇见“除颤者戴夫”的救命使命",
+      "titleEn": "'More Than 350 People Die On Our Golf Courses Every Year, And That Is Unacceptable' – Meet 'Defib Dave', A Man On A Life-Saving Mission",
+      "summaryZh": "非院外心脏骤停的生存率数据令人触目惊心，但戴维·沙利安决心改变这一现状。这位被称为“除颤者戴夫”的高尔夫爱好者正投身于一项拯救生命的行动，致力于提升球场上的急救响应能力。他的努力旨在让每一位在球场上遭遇突发心脏问题的球员都能获得及时的救助。",
+      "keyTakeaway": "球友启示：无论技术多精湛，球场安全与急救准备才是守护我们热爱这项运动的最坚实防线。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-08",
+      "url": "https://www.golfmonthly.com/features/more-than-350-people-die-on-our-golf-courses-every-year-and-that-is-unacceptable-meet-defib-dave-a-man-on-a-life-saving-mission",
+      "tags": [
+        "PLAYERS",
+        "球场安全",
+        "急救意识"
+      ]
+    },
+    {
+      "id": "rss-3190e7dc63ef",
+      "category": "GEAR",
+      "titleZh": "Tour Edge Exotics LS 2.0 一号木评测：以不到五百美元的价格提供顶级球速与中性飞行",
+      "titleEn": "Tour Edge Exotics LS 2.0 Driver Review: Tour-Level Speed Without The Eye-Watering Price Tag",
+      "summaryZh": "这款 Tour Edge Exotics LS 2.0 采用紧凑的 450cc 低旋转设计，在保持出色击球速度和锐利外观的同时，提供了较为罕见的中性飞行特性。其售价仅为 499.99 美元，显著低于主要竞争对手，为预算有限的球友提供了极具性价比的选择。",
+      "keyTakeaway": "业余球友不必盲目追求顶级品牌的高价型号，这款球道木级别的性能表现证明，合理控制预算同样能买到具备职业水准的实战利器。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-08",
+      "url": "https://www.golfmonthly.com/reviews/drivers/tour-edge-exotics-ls-2-0-driver-review",
+      "tags": [
+        "球具评测",
+        "一号木",
+        "高性价比"
+      ]
+    },
+    {
+      "id": "rss-2a1e6b0a25ca",
+      "category": "GEAR",
+      "titleZh": "Tour Edge 推出 Exotics 2.0 系列金属木杆，升级面材科技与重心分布",
+      "titleEn": "Tour Edge Golf introduces the Exotics 2.0 line of metalwoods",
+      "summaryZh": "Tour Edge Golf 正式宣布推出 Exotics 2.0 系列金属木杆，涵盖一号木、球道木及混合杆。该系列新增 LS 和 Max 两种型号，旨在通过优化面材技术、重量分配及能量传递效率来提升表现。此次发布标志着品牌在高端球具领域的持续创新与品质升级。",
+      "keyTakeaway": "业余球友选杆时不必盲目追求高价，关注面材科技与重心分布等核心参数同样能显著提升击球稳定性。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-08",
+      "url": "https://golfwrx.com/790938/tour-edge-golf-introduces-the-exotics-2-0-line-of-metalwoods/",
+      "tags": [
+        "球具评测",
+        "Tour Edge",
+        "一号木"
+      ]
+    },
+    {
+      "id": "rss-f8f13c65ee22",
+      "category": "GEAR",
+      "titleZh": "GolfWRX 分类区特辑：TaylorMade 300 Mini Driver 登场",
+      "titleEn": "From the GolfWRX Classifieds: TaylorMade 300 Mini Driver",
+      "summaryZh": "GolfWRX 社区成员围绕球具体验展开热烈讨论，涵盖从最佳一号木选择到球场标记习惯等多元话题。此次焦点转向 TaylorMade 推出的 300 Mini Driver，旨在满足特定击球需求与偏好。该系列内容深入探讨了不同杆头设计对业余球员实战表现的影响。",
+      "keyTakeaway": "对于追求精准控制而非极致距离的业余球友，小尺寸大杆头（Mini Driver）或许是缩小甜蜜点、提升短草区起球稳定性的务实之选。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-08",
+      "url": "https://golfwrx.com/790416/from-the-golfwrx-classifieds-taylormade-300-mini-driver/",
+      "tags": [
+        "球具评测",
+        "一号木",
+        "TaylorMade"
       ]
     },
     {
@@ -47,146 +192,6 @@
         "PGA",
         "泰格·伍兹",
         "英雄世界挑战赛"
-      ]
-    },
-    {
-      "id": "rss-20143b3e2713",
-      "category": "PGA",
-      "titleZh": "[PGA 巡回赛] David Puig's South Africa win made Rickie Fowler's Masters path clear",
-      "titleEn": "David Puig's South Africa win made Rickie Fowler's Masters path clear",
-      "summaryZh": "Rickie Fowler arrived in the Bahamas chasing the Masters. David Puig's Nedbank win derailed that plan but a path to Augusta remains. The post David Puig’s South Africa win made Rickie Fowler’s Masters path clear appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-07",
-      "url": "https://golf.com/news/rickie-fowler-masters-owgr-david-puig/",
-      "tags": [
-        "PGA 巡回赛",
-        "Golf.com"
-      ]
-    },
-    {
-      "id": "rss-2a3862aafec8",
-      "category": "GEAR",
-      "titleZh": "[球具新品与评测] What we can learn from Tiger Woods’ golf ball fitting",
-      "titleEn": "What we can learn from Tiger Woods’ golf ball fitting",
-      "summaryZh": "Tiger Woods’ Bridgestone golf ball fitting reveals why he prioritizes spin, shot selection and versatility alongside distance off the tee. The post What we can learn from Tiger Woods’ golf ball fitting appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-07",
-      "url": "https://golf.com/gear/golf-balls/tiger-woods-golf-ball-fitting-philosophies/",
-      "tags": [
-        "球具新品与评测",
-        "Golf.com"
-      ]
-    },
-    {
-      "id": "rss-d8ccff35c3d0",
-      "category": "PLAYERS",
-      "titleZh": "[球星动态] Tiger Woods became emotional at Hero. His old highlights were being played",
-      "titleEn": "Tiger Woods became emotional at Hero. His old highlights were being played",
-      "summaryZh": "Tiger Woods became emotional on Sunday at the Hero World Challenge. Why? His old highlights were being played. The post Tiger Woods became emotional at Hero. His old highlights were being played appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-07",
-      "url": "https://golf.com/news/tiger-woods-emotional-hero-highlights/",
-      "tags": [
-        "球星动态",
-        "Golf.com"
-      ]
-    },
-    {
-      "id": "rss-1b26527b5815",
-      "category": "PLAYERS",
-      "titleZh": "球包之争：巡回赛选手为何仍需手提箱？",
-      "titleEn": "'Why Do They Need A Suitcase On The Course?' - Should Tour Bags Become A Thing Of The Past?",
-      "summaryZh": "Golf Monthly 的 Kick Point 栏目邀请了乔·弗格森和丹·帕克，共同探讨巡回赛选手使用大型球包这一引发争议的话题。两位嘉宾分享了各自观点，指出尽管部分团队成员对此持有不同意见，但专业球包在赛事中的必要性依然存在。",
-      "keyTakeaway": "球友启示：别被装备党带偏节奏，适合自己的才是最好的，毕竟球场上的表现远比背包大小重要。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-07",
-      "url": "https://www.golfmonthly.com/features/why-do-they-need-a-suitcase-on-the-course-should-tour-bags-become-a-thing-of-the-past",
-      "tags": [
-        "PLAYERS",
-        "球具评测",
-        "职业巡回赛"
-      ]
-    },
-    {
-      "id": "rss-cc9765794a9c",
-      "category": "PLAYERS",
-      "titleZh": "把球技带回家：冬季高尔夫室内练习终极指南",
-      "titleEn": "Bring Your Game Home: The Ultimate Guide to Winter Golf Practice",
-      "summaryZh": "在无法前往户外场地的冬日，Golf Monthly 发布了详尽的室内训练指南，帮助球友在家维持手感与体能。文章涵盖了从推杆、短铁到一号木等全套球具的居家练习方法，并提供了具体的训练计划建议。该指南旨在解决冬季缺乏实战机会的痛点，确保球员在赛季重启时保持竞技状态。",
-      "keyTakeaway": "球友启示：别等春天再练，利用碎片时间在客厅模拟击球节奏，比盲目等待更能防止技术生疏。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-07",
-      "url": "https://www.golfmonthly.com/features/bring-your-game-home-the-ultimate-guide-to-winter-golf-practice",
-      "tags": [
-        "室内训练",
-        "冬季备战",
-        "Golf Monthly"
-      ]
-    },
-    {
-      "id": "rss-5c869ebf471c",
-      "category": "GEAR",
-      "titleZh": "斯科特·谢弗勒夺冠利器揭秘：TaylorMade Qi4D 一号木与定制杆身详解",
-      "titleEn": "BK’s Breakdowns: Scottie Scheffler’s winning WITB, 2026 Hero World Challenge",
-      "summaryZh": "GolfWRX 深入剖析了斯科特·谢弗勒在 2026 英雄世界挑战赛中的制胜球包配置。其核心武器为 TaylorMade Qi4D 一号木，实际 loft 设定为 7.8 度，并采用了独特的重心前移设计， toe 部重 13 克而 heel 部仅 10 克。此外，他搭配了 Fujikura Ventus Black 7X 杆身，展现了极具个性的职业巡回赛定制调整风格。",
-      "keyTakeaway": "球友启示：别只盯着 loft 度数，像谢弗勒这样通过重心偏移和杆身匹配来优化弹道和稳定性，才是高手选杆的精髓。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-07",
-      "url": "https://golfwrx.com/790918/bks-breakdowns-scottie-schefflers-winning-witb-2026-hero-world-challenge/",
-      "tags": [
-        "装备评测",
-        "斯科特·谢弗勒",
-        "泰勒梅"
-      ]
-    },
-    {
-      "id": "rss-7dd8d4f6b106",
-      "category": "GEAR",
-      "titleZh": "传闻成真？温德姆·克拉克疑似签约 Ping，球友热议其新装备配置",
-      "titleEn": "Wyndham Clark as a Ping staffer? — GolfWRXers discuss",
-      "summaryZh": "在 GolfWRX 论坛中，用户针对温德姆·克拉克近期可能已签署 Ping 设备赞助协议的消息展开热烈讨论。有球友指出，克拉克目前使用的 G450 一号木及球包均带有明显的 Ping 员工标识，暗示其正式合作身份。尽管官方尚未发布最终声明，但这一装备细节的变化引发了社区对其未来职业赛场的广泛猜测。",
-      "keyTakeaway": "球友启示：顶级选手的装备迭代往往先于官宣落地，业余球友在选杆时可多关注职业球员的实际下场配置而非仅看品牌广告。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-07",
-      "url": "https://golfwrx.com/790816/wyndham-clark-as-a-ping-staffer-golfwrxers-discuss/",
-      "tags": [
-        "赛事",
-        "球星",
-        "球具"
-      ]
-    },
-    {
-      "id": "rss-b57e5d9828fb",
-      "category": "DP_WORLD",
-      "titleZh": "罗里·麦克罗伊：若欧巡顺利，2027 莱德杯后考虑休赛数月",
-      "titleEn": "McIlroy considers taking break after 2027 Ryder Cup",
-      "summaryZh": "北爱尔兰名将罗里·麦克罗伊表示，在 2027 年 9 月举行的莱德杯之后，如果当年表现顺利，他可能会选择暂时隐退球坛几个月。他认为这种短暂消失的方式听起来非常惬意，有助于调整状态。",
-      "keyTakeaway": "职业球员懂得适时‘充电’，业余球友在赛季中段若感疲惫，不妨主动放个短假找回击球手感。",
-      "source": "BBC Golf",
-      "publishedAt": "2026-12-06",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/cxyvd9zp5eqyo?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "DP World Tour",
-        "莱德杯",
-        "麦克罗伊"
-      ]
-    },
-    {
-      "id": "rss-8285265e5eb1",
-      "category": "DP_WORLD",
-      "titleZh": "[DP 欧巡赛] Puig pips Rose to win Nedbank Golf Challenge",
-      "titleEn": "Puig pips Rose to win Nedbank Golf Challenge",
-      "summaryZh": "Spain's David Puig pips Justin Rose to win the Nedbank Golf Challenge and finish one shot in front of the Briton.",
-      "keyTakeaway": "速报提示：来自 BBC Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "BBC Golf",
-      "publishedAt": "2026-12-06",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/cmy0x1rd2yr4o?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "DP 欧巡赛",
-        "BBC Golf"
       ]
     }
   ]

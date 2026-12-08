@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07 06:31 MYT",
+  "updatedAt": "2026-12-09 06:31 MYT",
   "profiles": {
     "aaron-rai": {
       "slug": "aaron-rai",
@@ -31,6 +31,28 @@
       "espnId": "5129950",
       "lastSynced": "2026-12-07"
     },
+    "alejandro-tosti": {
+      "slug": "alejandro-tosti",
+      "nameEn": "Alejandro Tosti",
+      "nameZh": "阿莱汉德罗·托斯蒂",
+      "country": "ARG",
+      "countryZh": "阿根廷",
+      "tour": "PGA TOUR",
+      "dob": "1996-05-30",
+      "heightCm": "168 cm",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T1 (E)",
+      "hasLocalPhoto": true,
+      "espnId": "4358081",
+      "lastSynced": "2026-12-09",
+      "bioZh": "阿根廷职业高尔夫球手阿莱汉德罗·托斯蒂活跃于 PGA TOUR 巡回赛。凭借扎实的击球功底和稳定的心理素质，他在 Korn Ferry 资格赛中暂列第一，正逐步向更高排名迈进。",
+      "playStyle": "擅长长距离开球与精准果岭攻果，挥杆流畅稳定，具备出色的高空弹道控制能力。",
+      "tags": [
+        "PGA TOUR",
+        "阿根廷",
+        "长距离开球"
+      ]
+    },
     "alex-noren": {
       "slug": "alex-noren",
       "nameEn": "Alex Noren",
@@ -45,6 +67,28 @@
       "hasLocalPhoto": true,
       "espnId": "3832",
       "lastSynced": "2026-12-07"
+    },
+    "allen-john": {
+      "slug": "allen-john",
+      "nameEn": "Allen John",
+      "nameZh": "艾伦·约翰",
+      "country": "GER",
+      "countryZh": "德国",
+      "tour": "DP World Tour",
+      "dob": "",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "毛里求斯公开赛 暂列 T1 (E)",
+      "hasLocalPhoto": false,
+      "espnId": "10776",
+      "lastSynced": "2026-12-09",
+      "bioZh": "德国职业高尔夫球手艾伦·约翰活跃于 DP World Tour。他凭借稳健的长距离开球和精准的短杆技术闻名，曾在欧洲巡回赛表现优异，近期在毛里求斯公开赛暂列榜首，展现强劲竞技状态。",
+      "playStyle": "擅长精准推杆与果岭攻果，击球稳定，在长草区救球能力出色，具备大满贯决赛经验。",
+      "tags": [
+        "DP World Tour",
+        "德国选手",
+        "精准推杆"
+      ]
     },
     "ben-griffin": {
       "slug": "ben-griffin",
@@ -152,6 +196,28 @@
         "榜单球星"
       ]
     },
+    "cameron-john": {
+      "slug": "cameron-john",
+      "nameEn": "Cameron John",
+      "nameZh": "卡梅伦·约翰",
+      "country": "AUS",
+      "countryZh": "澳大利亚",
+      "tour": "DP World Tour",
+      "dob": "1999-04-27",
+      "heightCm": "190 cm",
+      "turnedPro": "",
+      "recentFormZh": "毛里求斯公开赛 暂列 T1 (E)",
+      "hasLocalPhoto": false,
+      "espnId": "4368981",
+      "lastSynced": "2026-12-09",
+      "bioZh": "澳大利亚职业高尔夫球手，活跃于 DP World Tour 巡回赛。凭借稳健的长铁杆与敏锐的读线能力著称。刚在毛里求斯公开赛暂列第一（E），展现出色竞技状态，是巡回赛中备受瞩目的新星之一。",
+      "playStyle": "擅长精准推杆与果岭边救球，进攻型打法，近期状态火热。",
+      "tags": [
+        "DP World Tour",
+        "澳大利亚",
+        "推杆高手"
+      ]
+    },
     "cameron-young": {
       "slug": "cameron-young",
       "nameEn": "Cameron Young",
@@ -162,7 +228,7 @@
       "dob": "1997-05-07",
       "heightCm": "180 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #3 · PGA 美巡赛 积分榜 #6（世界 #4） · Hero World Challenge 完赛 2 (-20)",
+      "recentFormZh": "男子世界排名 OWGR #3 · PGA 美巡赛 积分榜 #6（世界 #4）",
       "hasLocalPhoto": true,
       "espnId": "4425906",
       "lastSynced": "2026-12-07"
@@ -177,7 +243,7 @@
       "dob": "2003-07-28",
       "heightCm": "185 cm",
       "turnedPro": "",
-      "recentFormZh": "DP World 欧巡赛 积分榜 #5（2,956.58 pts） · Nedbank Golf Challenge 完赛 T5 (-4)",
+      "recentFormZh": "DP World 欧巡赛 积分榜 #5（2,956.58 pts）",
       "hasLocalPhoto": true,
       "espnId": "4610056",
       "lastSynced": "2026-12-07"
@@ -395,6 +461,28 @@
       "espnId": "7913",
       "lastSynced": "2026-12-07"
     },
+    "jaco-prinsloo": {
+      "slug": "jaco-prinsloo",
+      "nameEn": "Jaco Prinsloo",
+      "nameZh": "雅各·普林斯卢",
+      "country": "RSA",
+      "countryZh": "南非",
+      "tour": "DP World Tour",
+      "dob": "1989-08-23",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "毛里求斯公开赛 暂列 T1 (E)",
+      "hasLocalPhoto": false,
+      "espnId": "9915",
+      "lastSynced": "2026-12-09",
+      "bioZh": "南非职业高尔夫球手雅各·普林斯卢活跃于 DP World Tour。他凭借稳健的长铁杆和出色的短杆技术闻名，近期在毛里求斯公开赛暂列第一（E），展现了强劲的上扬势头。",
+      "playStyle": "擅长长杆进攻，果岭边救球精准，近年在欧巡赛上展现稳定推杆与抗压能力。",
+      "tags": [
+        "DP World Tour",
+        "南非选手",
+        "长杆进攻型"
+      ]
+    },
     "jacob-bridgeman": {
       "slug": "jacob-bridgeman",
       "nameEn": "Jacob Bridgeman",
@@ -471,7 +559,7 @@
       "dob": "1998-11-07",
       "heightCm": "183 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #25 · Capital.com Australian Open 完赛 T1 (-14)",
+      "recentFormZh": "男子世界排名 OWGR #25",
       "hasLocalPhoto": true,
       "espnId": "11099",
       "lastSynced": "2026-12-07",
@@ -575,10 +663,32 @@
       "dob": "1980-07-30",
       "heightCm": "190 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #18 · Nedbank Golf Challenge 完赛 2 (-7)",
+      "recentFormZh": "男子世界排名 OWGR #18",
       "hasLocalPhoto": true,
       "espnId": "569",
       "lastSynced": "2026-12-07"
+    },
+    "kevin-tway": {
+      "slug": "kevin-tway",
+      "nameEn": "Kevin Tway",
+      "nameZh": "凯文·特韦",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA TOUR",
+      "dob": "1988-07-23",
+      "heightCm": "190 cm",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T1 (E)",
+      "hasLocalPhoto": true,
+      "espnId": "3793",
+      "lastSynced": "2026-12-09",
+      "bioZh": "美国职业高尔夫球手凯文·特韦，效力于 PGA 巡回赛。他以极具侵略性的长打和精准的短杆著称，在 Korn Ferry 资格赛中暂列第一，展现出重返顶级赛事的强劲势头。",
+      "playStyle": "擅长长杆进攻，铁杆精准度极高，果岭边救球能力强，具备稳定的推杆手感。",
+      "tags": [
+        "进攻型球员",
+        "铁杆大师",
+        "资格赛新星"
+      ]
     },
     "kiradech-aphibarnrat": {
       "slug": "kiradech-aphibarnrat",
@@ -780,7 +890,7 @@
       "dob": "1998-07-27",
       "heightCm": "183 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #27 · Capital.com Australian Open 完赛 3 (-13)",
+      "recentFormZh": "男子世界排名 OWGR #27",
       "hasLocalPhoto": true,
       "espnId": "4410932",
       "lastSynced": "2026-12-07"
@@ -814,6 +924,28 @@
       "hasLocalPhoto": true,
       "espnId": "9012",
       "lastSynced": "2026-12-07"
+    },
+    "pablo-ereno": {
+      "slug": "pablo-ereno",
+      "nameEn": "Pablo Ereño",
+      "nameZh": "巴勃罗·埃雷尼奥",
+      "country": "ESP",
+      "countryZh": "西班牙",
+      "tour": "DP World Tour",
+      "dob": "",
+      "heightCm": "178 cm",
+      "turnedPro": "",
+      "recentFormZh": "毛里求斯公开赛 暂列 T1 (E)",
+      "hasLocalPhoto": false,
+      "espnId": "5291011",
+      "lastSynced": "2026-12-09",
+      "bioZh": "西班牙职业高尔夫球手，效力于 DP World Tour。近期在毛里求斯公开赛暂列 T1(E)，展现稳定竞技状态。以细腻技术著称，是欧洲巡回赛中备受关注的年轻选手之一。",
+      "playStyle": "擅长精准推杆与果岭读线，进攻性稳健，在毛里求斯等短草场表现尤为出色。",
+      "tags": [
+        "DP World Tour",
+        "西班牙",
+        "推杆高手"
+      ]
     },
     "pajaree-anannarukarn": {
       "slug": "pajaree-anannarukarn",
@@ -865,6 +997,97 @@
       "hasLocalPhoto": true,
       "espnId": "5579",
       "lastSynced": "2026-12-07"
+    },
+    "peter-malnati": {
+      "slug": "peter-malnati",
+      "nameEn": "Peter Malnati",
+      "nameZh": "彼得·马尔纳蒂",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA TOUR",
+      "dob": "1987-06-13",
+      "heightCm": "178 cm",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T1 (E)",
+      "hasLocalPhoto": true,
+      "espnId": "5692",
+      "lastSynced": "2026-12-09",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Titleist TSR3 (10 °)",
+          "shaft": "True Temper Project X Denali Blue 60 TX"
+        },
+        {
+          "category": "3号木",
+          "club": "Titleist TSi3 (15 °)",
+          "shaft": "Fujikura Ventus TR Blue 70 X"
+        },
+        {
+          "category": "铁木杆",
+          "club": "Titleist 818 H2 (19 °)",
+          "shaft": "Graphite Design Tour AD DI 95 X"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist T200 (4)",
+          "shaft": "True Temper AMT Tour White S400"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist T150 (5)",
+          "shaft": "True Temper AMT Tour White S400"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist T100 (6-9)",
+          "shaft": "True Temper AMT Tour White S400"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM10 (48-10F, 52-12F, 56-08M, 60-04T @62)",
+          "shaft": "True Temper Dynamic Gold Tour Issue S400"
+        },
+        {
+          "category": "推杆",
+          "club": "Titleist Scotty Cameron TourType Special Select Masterful Tour Prototype"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1x Yellow"
+        }
+      ],
+      "witbAsOf": "2024-03-24",
+      "bioZh": "彼得·马尔纳蒂是美国职业高尔夫球手，现征战 PGA TOUR。他凭借扎实的基本功和稳定的心理素质在巡回赛中崭露头角。近期在 Korn Ferry 资格赛中暂列第一，展现了强劲的竞技状态与潜力。",
+      "playStyle": "擅长精准推杆与果岭攻果，进攻风格稳健，具备良好长草救球能力，适合挑战高难度球场。",
+      "tags": [
+        "美国选手",
+        "推杆高手",
+        "Korn Ferry 资格赛"
+      ]
+    },
+    "renato-paratore": {
+      "slug": "renato-paratore",
+      "nameEn": "Renato Paratore",
+      "nameZh": "雷纳托·帕拉托雷",
+      "country": "ITA",
+      "countryZh": "意大利",
+      "tour": "DP World Tour",
+      "dob": "1996-12-14",
+      "heightCm": "190 cm",
+      "turnedPro": "",
+      "recentFormZh": "毛里求斯公开赛 暂列 T1 (E)",
+      "hasLocalPhoto": true,
+      "espnId": "6979",
+      "lastSynced": "2026-12-09",
+      "bioZh": "意大利职业高尔夫球手雷纳托·帕拉托雷活跃于 DP World Tour。他凭借扎实的长距离击球和敏锐的果岭判断力，在多项国际赛事中崭露头角。近期在毛里求斯公开赛暂列第一（E），展现了强劲的上行势头。",
+      "playStyle": "擅长长杆精准度与果岭读线，进攻风格稳健，近年在欧巡赛表现持续上升。",
+      "tags": [
+        "DP World Tour",
+        "意大利选手",
+        "长杆精准",
+        "上升期球员"
+      ]
     },
     "robert-macintyre": {
       "slug": "robert-macintyre",
@@ -988,7 +1211,7 @@
       "dob": "1996-07-23",
       "heightCm": "185 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #8 · Hero World Challenge 完赛 T3 (-14)",
+      "recentFormZh": "男子世界排名 OWGR #8",
       "hasLocalPhoto": true,
       "espnId": "9938",
       "lastSynced": "2026-12-07"
@@ -1003,7 +1226,7 @@
       "dob": "1996-06-21",
       "heightCm": "190 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #1 · PGA 美巡赛 积分榜 #1（2026 联邦杯总冠军） · Hero World Challenge 完赛 1 (-22)",
+      "recentFormZh": "男子世界排名 OWGR #1 · PGA 美巡赛 积分榜 #1（2026 联邦杯总冠军）",
       "hasLocalPhoto": true,
       "espnId": "9478",
       "lastSynced": "2026-12-07"
@@ -1048,7 +1271,7 @@
       "dob": "1995-06-28",
       "heightCm": "180 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #13 · Hero World Challenge 完赛 T3 (-14)",
+      "recentFormZh": "男子世界排名 OWGR #13",
       "hasLocalPhoto": true,
       "espnId": "7081",
       "lastSynced": "2026-12-07"
@@ -1067,6 +1290,28 @@
       "hasLocalPhoto": true,
       "espnId": "4602673",
       "lastSynced": "2026-12-07"
+    },
+    "tommy-cocha": {
+      "slug": "tommy-cocha",
+      "nameEn": "Tommy Cocha",
+      "nameZh": "汤米·科查",
+      "country": "ARG",
+      "countryZh": "阿根廷",
+      "tour": "PGA TOUR",
+      "dob": "1991-04-26",
+      "heightCm": "168 cm",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T1 (E)",
+      "hasLocalPhoto": true,
+      "espnId": "5878",
+      "lastSynced": "2026-12-09",
+      "bioZh": "阿根廷职业高尔夫球手汤米·科查征战 PGA 巡回赛。他凭借扎实的基本功和坚韧的斗志在赛场崭露头角。近期他在 Korn Ferry 毕业赛中暂列 T1(E)，展现了冲击更高排名赛事的实力，是备受关注的潜力新星。",
+      "playStyle": "擅长长打与果岭攻果，挥杆流畅稳定，具备强劲的下盘力量与精准推杆手感。",
+      "tags": [
+        "阿根廷",
+        "PGA TOUR",
+        "长打型选手"
+      ]
     },
     "tommy-fleetwood": {
       "slug": "tommy-fleetwood",
@@ -1138,7 +1383,7 @@
       "dob": "1993-10-25",
       "heightCm": "178 cm",
       "turnedPro": "",
-      "recentFormZh": "男子世界排名 OWGR #7 · PGA 美巡赛 积分榜 #4（世界 #8） · Hero World Challenge 完赛 T3 (-14)",
+      "recentFormZh": "男子世界排名 OWGR #7 · PGA 美巡赛 积分榜 #4（世界 #8）",
       "hasLocalPhoto": true,
       "espnId": "10140",
       "lastSynced": "2026-12-07"
@@ -1162,6 +1407,28 @@
         "中国",
         "LPGA Tour",
         "榜单球星"
+      ]
+    },
+    "zack-fischer": {
+      "slug": "zack-fischer",
+      "nameEn": "Zack Fischer",
+      "nameZh": "扎克·费舍尔",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA TOUR",
+      "dob": "1989-08-09",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T1 (E)",
+      "hasLocalPhoto": true,
+      "espnId": "7158",
+      "lastSynced": "2026-12-09",
+      "bioZh": "美国职业高尔夫球手，现征战 PGA TOUR。近期在 Korn Ferry 资格赛中暂列第一（E），展现强劲复苏势头。费舍尔以稳健的击球和出色的心理素质著称，是巡回赛上备受关注的潜力新星，正逐步向顶级赛事冠军发起冲击。",
+      "playStyle": "擅长长杆进攻，果岭边推杆精准，具备稳定的高开球率与中距离控球能力。",
+      "tags": [
+        "PGA TOUR",
+        "美国球手",
+        "资格赛冠军"
       ]
     }
   }
