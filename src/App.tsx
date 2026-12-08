@@ -13,6 +13,7 @@ import {
   UserCheck,
   Shield,
   BarChart3,
+  RefreshCw,
 } from 'lucide-react';
 import newsJson from './data/news.json';
 import coursesJson from './data/courses.json';
@@ -100,6 +101,12 @@ export default function App() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
   const [sessionReady, setSessionReady] = useState(false);
+  const [reloadingSite, setReloadingSite] = useState(false);
+
+  const handleGlobalReload = () => {
+    setReloadingSite(true);
+    window.location.reload();
+  };
 
   const setActiveTab = useCallback((nextTab: TabId) => {
     setActiveTabState(nextTab);
@@ -204,8 +211,18 @@ export default function App() {
               </div>
             </div>
 
-            {/* User Login / Registration Controls */}
-            <div className="flex shrink-0 items-center gap-2">
+            {/* Global Site Reload (essential for iPhone Home Screen App) + User Auth Controls */}
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={handleGlobalReload}
+                title="刷新整个网站"
+                aria-label="刷新整个网站"
+                className="cursor-pointer inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-[#E5C16C] transition hover:bg-white/20 active:scale-95"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${reloadingSite ? 'animate-spin' : ''}`} />
+                <span className="hidden xs:inline sm:inline">刷新</span>
+              </button>
               {currentUser ? (
                 <div className="flex items-center gap-1.5 rounded-full border border-[#C59B42]/45 bg-[#14533C] px-3 py-1.5 text-xs">
                   <UserCheck className="h-3.5 w-3.5 text-[#E5C16C]" />

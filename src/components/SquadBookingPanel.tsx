@@ -213,6 +213,17 @@ export function SquadBookingPanel({
   const [savingMeta, setSavingMeta] = useState(false);
 
   const [copiedRecap, setCopiedRecap] = useState(false);
+  const [refreshingBooking, setRefreshingBooking] = useState(false);
+
+  const handleManualRefresh = async () => {
+    setRefreshingBooking(true);
+    try {
+      await onRefreshState();
+      onFlash('✅ 已刷新最新约球与报名数据');
+    } finally {
+      setRefreshingBooking(false);
+    }
+  };
 
   const openMetaEditor = () => {
     setMetaBookingId(activeRecord.bookingId || '');
@@ -743,11 +754,12 @@ export function SquadBookingPanel({
             </h4>
             <button
               type="button"
-              onClick={() => void onRefreshState()}
-              className="cursor-pointer inline-flex items-center gap-1 text-[11px] font-semibold text-[#4B6156] hover:text-[#0E3B2B]"
+              disabled={refreshingBooking}
+              onClick={() => void handleManualRefresh()}
+              className="cursor-pointer inline-flex items-center gap-1 text-[11px] font-semibold text-[#4B6156] hover:text-[#0E3B2B] disabled:opacity-60"
             >
-              <RefreshCw className="h-3 w-3" />
-              刷新
+              <RefreshCw className={`h-3 w-3 ${refreshingBooking ? 'animate-spin' : ''}`} />
+              {refreshingBooking ? '刷新中...' : '刷新'}
             </button>
           </div>
 

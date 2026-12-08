@@ -7,7 +7,9 @@ import type {
   GamePbPlayerType,
   MastersAnonymousTally,
   MastersBallot,
+  MastersConfig,
   MastersPublicState,
+  MastersScoreEntry,
   MemberStatOverride,
   RoundRecord,
   SiteAnalyticsSummary,
@@ -42,6 +44,8 @@ const LOCAL_GAME_PBS_KEY = 'kl_golf_local_game_pbs_v1';
 const LOCAL_BOOKINGS_KEY = 'kl_golf_local_bookings_v1';
 const LOCAL_MASTERS_SIGNUPS_KEY = 'kl_golf_local_masters_signups_v1';
 const LOCAL_MASTERS_BALLOTS_KEY = 'kl_golf_local_masters_ballots_v1';
+const LOCAL_MASTERS_CONFIG_KEY = 'kl_golf_local_masters_config_v1';
+const LOCAL_MASTERS_SCORES_KEY = 'kl_golf_local_masters_scores_v1';
 const LOCAL_PAGE_VIEWS_KEY = 'kl_golf_local_page_views_v1';
 const LOCAL_GUEST_ID_KEY = 'kl_golf_guest_browser_id_v1';
 const LOCAL_GUEST_MAP_KEY = 'kl_golf_local_guest_nums_v1';
@@ -192,9 +196,28 @@ function mergeGamePbLists(localList: GamePbEntry[], cloudList: GamePbEntry[]): G
   );
 }
 
+const DEFAULT_MASTERS_CONFIG: MastersConfig = {
+  finalDate: '',
+  finalFormat: 'net-stroke',
+  finalHandicaps: {
+    adx: 0,
+    jhm: 1,
+    jmh: 10,
+    csl: 10,
+    clt: 15,
+    lmz: 20,
+    lj: 30,
+  },
+  teams: [],
+  rulesLocked: false,
+  updatedAt: null,
+};
+
 function buildLocalMastersState(): MastersPublicState {
   const signups = readJson<MastersPublicState['signups']>(LOCAL_MASTERS_SIGNUPS_KEY, {});
   const ballots = readJson<Record<string, MastersBallot>>(LOCAL_MASTERS_BALLOTS_KEY, {});
+  const config = readJson<MastersConfig>(LOCAL_MASTERS_CONFIG_KEY, DEFAULT_MASTERS_CONFIG);
+  const scores = readJson<MastersScoreEntry[]>(LOCAL_MASTERS_SCORES_KEY, []);
   const tally: MastersAnonymousTally = {
     totalVoters: Object.keys(ballots).length,
     dateCounts: {},
@@ -230,6 +253,8 @@ function buildLocalMastersState(): MastersPublicState {
     eventId: 'masters-2026',
     signups,
     tally,
+    config,
+    scores: [...scores].sort((a, b) => a.gross - b.gross),
   };
 }
 
@@ -1057,6 +1082,10 @@ export async function submitMastersBallot(ballot: MastersBallot): Promise<Master
   const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
   const caller = users.find((u) => u.id === token)?.squadMemberId ?? null;
   if (!caller) throw new Error('仅 7 位核心球友登录后可投票');
+  const signups = readJson<MastersPublicState['signups']>(LOCAL_MASTERS_SIGNUPS_KEY, {});
+  if (signups[caller]?.status !== 'in') {
+    throw new Error('请先点击「确认参赛」报名后，再参与匿名投票');
+  }
   const ballots = readJson<Record<string, MastersBallot>>(LOCAL_MASTERS_BALLOTS_KEY, {});
   const saved: MastersBallot = {
     ...ballot,
@@ -1065,6 +1094,119 @@ export async function submitMastersBallot(ballot: MastersBallot): Promise<Master
   ballots[caller] = saved;
   writeJson(LOCAL_MASTERS_BALLOTS_KEY, ballots);
   return saved;
+}
+
+export async function saveMastersConfig(
+  config: Omit<MastersConfig, 'updatedAt'>,
+): Promise<MastersPublicState | void> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先使用 JMH 队长账号登录');
+
+  if (STORAGE_MODE === 'supabase') {
+    return supabaseRpc<MastersPublicState>('kl_masters_save_config', {
+      p_token: token,
+      p_final_date: config.finalDate,
+      p_final_format: config.finalFormat,
+      p_final_handicaps: { ...config.finalHandicaps, adx: 0 },
+      p_teams: config.teams,
+      p_rules_locked: config.rulesLocked,
+    });
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const caller = users.find((u) => u.id === token)?.squadMemberId ?? null;
+  if (caller !== 'jmh') throw new Error('仅 JMH 队长可维护决赛规则与分组');
+  const saved: MastersConfig = {
+    ...config,
+    finalHandicaps: { ...config.finalHandicaps, adx: 0 },
+    updatedAt: new Date().toISOString(),
+  };
+  writeJson(LOCAL_MASTERS_CONFIG_KEY, saved);
+  return buildLocalMastersState();
+}
+
+export async function upsertMastersScore(input: {
+  front9: number;
+  back9: number;
+  pars?: number;
+  birdies?: number;
+  bonusPoints?: number;
+  note?: string;
+  targetMemberId?: CoreMemberId;
+}): Promise<MastersPublicState | void> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先使用 7 位核心球友账号登录');
+
+  const f9 = Math.max(25, Math.min(95, Math.round(input.front9)));
+  const b9 = Math.max(25, Math.min(95, Math.round(input.back9)));
+  const pars = Math.max(0, Math.min(18, Math.round(input.pars ?? 0)));
+  const birdies = Math.max(0, Math.min(18, Math.round(input.birdies ?? 0)));
+  const bonusPoints = Number.isFinite(input.bonusPoints) ? Number(input.bonusPoints) : 0;
+  const note = (input.note ?? '').trim().slice(0, 80);
+
+  if (STORAGE_MODE === 'supabase') {
+    return supabaseRpc<MastersPublicState>('kl_masters_upsert_score', {
+      p_token: token,
+      p_front9: f9,
+      p_back9: b9,
+      p_pars: pars,
+      p_birdies: birdies,
+      p_bonus_points: bonusPoints,
+      p_note: note,
+      p_target_member_id: input.targetMemberId ?? null,
+    });
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const caller = users.find((u) => u.id === token)?.squadMemberId ?? null;
+  if (!caller) throw new Error('仅 7 位核心球友登录后可录入成绩');
+  const target = input.targetMemberId ?? caller;
+  if (target !== caller && caller !== 'jmh') {
+    throw new Error('只能录入自己的成绩（仅 JMH 队长可代录其他人）');
+  }
+  const scores = readJson<MastersScoreEntry[]>(LOCAL_MASTERS_SCORES_KEY, []);
+  const nextEntry: MastersScoreEntry = {
+    memberId: target,
+    front9: f9,
+    back9: b9,
+    gross: f9 + b9,
+    pars,
+    birdies,
+    bonusPoints,
+    note,
+    updatedAt: new Date().toISOString(),
+  };
+  const nextList = [nextEntry, ...scores.filter((s) => s.memberId !== target)];
+  writeJson(LOCAL_MASTERS_SCORES_KEY, nextList);
+  return buildLocalMastersState();
+}
+
+export async function deleteMastersScore(
+  targetMemberId?: CoreMemberId,
+): Promise<MastersPublicState | void> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先登录');
+
+  if (STORAGE_MODE === 'supabase') {
+    return supabaseRpc<MastersPublicState>('kl_masters_delete_score', {
+      p_token: token,
+      p_target_member_id: targetMemberId ?? null,
+    });
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const caller = users.find((u) => u.id === token)?.squadMemberId ?? null;
+  if (!caller) throw new Error('仅 7 位核心球友可管理成绩');
+  const target = targetMemberId ?? caller;
+  if (target !== caller && caller !== 'jmh') {
+    throw new Error('无权删除其他球友成绩');
+  }
+  const scores = readJson<MastersScoreEntry[]>(LOCAL_MASTERS_SCORES_KEY, []);
+  writeJson(
+    LOCAL_MASTERS_SCORES_KEY,
+    scores.filter((s) => s.memberId !== target),
+  );
+  return buildLocalMastersState();
 }
 
 // ============================================================================

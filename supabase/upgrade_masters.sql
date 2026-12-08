@@ -1,14 +1,16 @@
 -- ============================================================================
--- KL Fairway · 升级脚本：2026 年终总决赛「Bukit Jalil Masters」报名与匿名投票
+-- KL Fairway · 升级脚本：2026 年终总决赛「Bukit Jalil Masters」报名、匿名投票与多赛制成绩榜
 -- 特性：
---   1. 7 位核心球友 (ADX/JHM/JMH/CSL/CLT/LMZ/LJ) 登录后可报名参赛并参与全部匿名投票
+--   1. 7 位核心球友 (ADX/JHM/JMH/CSL/CLT/LMZ/LJ) 需先点「确认参赛 (in)」才可参与匿名投票
 --   2. 真正数据库级匿名：公共接口 kl_get_state() 只返回汇总票数 (tally)，绝不返回谁投了什么
---   3. 每人 1 张选票（可随时修改更新），登录者仅可通过 kl_masters_get_my_ballot() 查看自己的选票
---   4. 涵盖：日期投票（可多选）、赛制投票（8种）、个人赛让杆投票、分组赛两两搭伙投票
+--   3. 每项均为单选（1 人 1 票，可重新投票更新），登录者仅可回显本人选票
+--   4. 新增决赛官方规则表 (kl_masters_config) 与成绩表 (kl_masters_scores)：
+--      - JMH 队长可一键采用投票结果并敲定最终赛制、7 人让杆及分组队伍
+--      - 赛后录入 18 洞成绩，自动按最终让杆计算净杆排名，支持个人赛 / 两人分组赛 / 双轨赛 / 抓皮 / 积分 / 比洞赛
 -- 用法：登录 Supabase → SQL Editor → New query → 粘贴全部内容 → Run
 -- ============================================================================
 
--- 1. 年终总决赛报名表（实名展示谁报名参赛）
+-- 1. 年终总决赛报名表
 CREATE TABLE IF NOT EXISTS public.kl_masters_signups (
   event_id text NOT NULL DEFAULT 'masters-2026',
   member_id text NOT NULL CHECK (
@@ -20,7 +22,7 @@ CREATE TABLE IF NOT EXISTS public.kl_masters_signups (
   PRIMARY KEY (event_id, member_id)
 );
 
--- 2. 年终总决赛匿名选票表（开启 RLS，禁止直接查询，公共接口仅输出聚合计数）
+-- 2. 年终总决赛匿名选票表（开启 RLS，公共接口仅输出聚合计数）
 CREATE TABLE IF NOT EXISTS public.kl_masters_ballots (
   event_id text NOT NULL DEFAULT 'masters-2026',
   voter_member_id text NOT NULL CHECK (
@@ -35,11 +37,41 @@ CREATE TABLE IF NOT EXISTS public.kl_masters_ballots (
   PRIMARY KEY (event_id, voter_member_id)
 );
 
+-- 3. 年终总决赛最终规则与分组表（JMH 队长维护：敲定日期、赛制、最终让杆、双人搭档与团队杆数）
+CREATE TABLE IF NOT EXISTS public.kl_masters_config (
+  event_id text PRIMARY KEY DEFAULT 'masters-2026',
+  final_date text NOT NULL DEFAULT '',
+  final_format text NOT NULL DEFAULT 'net-stroke',
+  final_handicaps jsonb NOT NULL DEFAULT '{"adx":0,"jhm":1,"jmh":10,"csl":10,"clt":15,"lmz":20,"lj":30}'::jsonb,
+  teams jsonb NOT NULL DEFAULT '[]'::jsonb,
+  rules_locked boolean NOT NULL DEFAULT false,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- 4. 年终总决赛个人成绩表（核心成员可录自己，JMH 队长可代录全部 7 人）
+CREATE TABLE IF NOT EXISTS public.kl_masters_scores (
+  event_id text NOT NULL DEFAULT 'masters-2026',
+  member_id text NOT NULL CHECK (
+    member_id IN ('adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj')
+  ),
+  front9 int NOT NULL CHECK (front9 >= 25 AND front9 <= 95),
+  back9 int NOT NULL CHECK (back9 >= 25 AND back9 <= 95),
+  gross int NOT NULL CHECK (gross >= 50 AND gross <= 190),
+  pars int NOT NULL DEFAULT 0,
+  birdies int NOT NULL DEFAULT 0,
+  bonus_points numeric NOT NULL DEFAULT 0,
+  note text NOT NULL DEFAULT '',
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (event_id, member_id)
+);
+
 ALTER TABLE public.kl_masters_signups ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.kl_masters_ballots ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.kl_masters_config ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.kl_masters_scores ENABLE ROW LEVEL SECURITY;
 
 -- ============================================================================
--- 内部辅助函数：聚合 Bukit Jalil Masters 2026 报名与纯匿名投票统计
+-- 内部辅助函数：聚合 Bukit Jalil Masters 2026 报名、纯匿名投票、规则与成绩榜
 -- ============================================================================
 CREATE OR REPLACE FUNCTION public.kl_build_masters_public_state(
   p_event_id text DEFAULT 'masters-2026'
@@ -57,6 +89,8 @@ DECLARE
   v_handicap_counts jsonb;
   v_strategy_counts jsonb;
   v_pair_counts jsonb;
+  v_config jsonb;
+  v_scores jsonb;
 BEGIN
   SELECT coalesce(
     jsonb_object_agg(
@@ -132,6 +166,50 @@ BEGIN
     GROUP BY p
   ) t;
 
+  SELECT jsonb_build_object(
+    'finalDate', final_date,
+    'finalFormat', final_format,
+    'finalHandicaps', final_handicaps,
+    'teams', teams,
+    'rulesLocked', rules_locked,
+    'updatedAt', updated_at
+  )
+  INTO v_config
+  FROM public.kl_masters_config
+  WHERE event_id = p_event_id;
+
+  IF v_config IS NULL THEN
+    v_config := jsonb_build_object(
+      'finalDate', '',
+      'finalFormat', 'net-stroke',
+      'finalHandicaps', '{"adx":0,"jhm":1,"jmh":10,"csl":10,"clt":15,"lmz":20,"lj":30}'::jsonb,
+      'teams', '[]'::jsonb,
+      'rulesLocked', false,
+      'updatedAt', NULL
+    );
+  END IF;
+
+  SELECT coalesce(
+    jsonb_agg(
+      jsonb_build_object(
+        'memberId', member_id,
+        'front9', front9,
+        'back9', back9,
+        'gross', gross,
+        'pars', pars,
+        'birdies', birdies,
+        'bonusPoints', bonus_points,
+        'note', note,
+        'updatedAt', updated_at
+      )
+      ORDER BY gross ASC, updated_at ASC
+    ),
+    '[]'::jsonb
+  )
+  INTO v_scores
+  FROM public.kl_masters_scores
+  WHERE event_id = p_event_id;
+
   RETURN jsonb_build_object(
     'eventId', p_event_id,
     'signups', v_signups,
@@ -142,13 +220,15 @@ BEGIN
       'handicapCounts', v_handicap_counts,
       'pairingStrategyCounts', v_strategy_counts,
       'pairCounts', v_pair_counts
-    )
+    ),
+    'config', v_config,
+    'scores', v_scores
   );
 END;
 $$;
 
 -- ============================================================================
--- 更新公共状态 RPC：保留原有全部字段 + 新增 masters2026（纯聚合匿名票数）
+-- 更新公共状态 RPC：保留原有全部字段 + masters2026（含规则与成绩榜）
 -- ============================================================================
 CREATE OR REPLACE FUNCTION public.kl_get_state()
 RETURNS jsonb
@@ -379,7 +459,7 @@ END;
 $$;
 
 -- ============================================================================
--- RPC: 提交/更新当前球友的匿名选票（1 人 1 票，绝不对外公开投票人身份）
+-- RPC: 提交/更新当前球友的匿名选票（需先确认参赛 status='in'，每项严格单选）
 -- ============================================================================
 CREATE OR REPLACE FUNCTION public.kl_masters_submit_ballot(
   p_token text,
@@ -417,7 +497,16 @@ BEGIN
     RAISE EXCEPTION '请先使用 7 位核心球友账号登录后再进行匿名投票';
   END IF;
 
-  -- 1. 过滤合法日期选项（单选，仅保留 1 项）
+  IF NOT EXISTS (
+    SELECT 1
+    FROM public.kl_masters_signups
+    WHERE event_id = 'masters-2026'
+      AND member_id = v_caller
+      AND status = 'in'
+  ) THEN
+    RAISE EXCEPTION '请先点击「确认参赛」报名后，再参与匿名投票';
+  END IF;
+
   SELECT coalesce(jsonb_agg(d), '[]'::jsonb)
   INTO v_clean_dates
   FROM (
@@ -427,7 +516,6 @@ BEGIN
     LIMIT 1
   ) sub_d;
 
-  -- 2. 过滤合法赛制选项（单选，仅保留 1 项）
   SELECT coalesce(jsonb_agg(f), '[]'::jsonb)
   INTO v_clean_formats
   FROM (
@@ -446,7 +534,6 @@ BEGIN
     LIMIT 1
   ) sub_f;
 
-  -- 3. 校验每位球友的让杆档位（ADX 固定 0 杆无需投票）
   FOR v_kv IN
     SELECT lower(btrim(key)) AS m_id, btrim(value) AS stroke_txt
     FROM jsonb_each_text(coalesce(p_handicaps, '{}'::jsonb))
@@ -462,12 +549,10 @@ BEGIN
     END IF;
   END LOOP;
 
-  -- 4. 校验分组策略
   IF v_clean_strategy NOT IN ('', 'snake-balanced', 'live-draw', 'rivalry-fun', 'tier-matched') THEN
     v_clean_strategy := '';
   END IF;
 
-  -- 5. 校验自定义推荐两两搭档（最多 3 对，标准化为 a+b 顺序去重）
   FOR v_val IN
     SELECT value
     FROM jsonb_array_elements_text(coalesce(p_preferred_pairs, '[]'::jsonb))
@@ -513,7 +598,181 @@ BEGIN
 END;
 $$;
 
+-- ============================================================================
+-- RPC: JMH 队长保存/锁定决赛最终规则（日期 / 赛制 / 7人最终让杆 / 分组队伍成绩）
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.kl_masters_save_config(
+  p_token text,
+  p_final_date text DEFAULT '',
+  p_final_format text DEFAULT 'net-stroke',
+  p_final_handicaps jsonb DEFAULT '{}'::jsonb,
+  p_teams jsonb DEFAULT '[]'::jsonb,
+  p_rules_locked boolean DEFAULT false
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, extensions
+AS $$
+DECLARE
+  v_caller text;
+  v_clean_format text := coalesce(NULLIF(btrim(p_final_format), ''), 'net-stroke');
+BEGIN
+  SELECT u.squad_member_id
+  INTO v_caller
+  FROM public.kl_sessions s
+  JOIN public.kl_users u ON u.id = s.user_id
+  WHERE s.token = p_token;
+
+  IF v_caller IS DISTINCT FROM 'jmh' THEN
+    RAISE EXCEPTION '仅 JMH 队长可维护年终总决赛官方规则与分组';
+  END IF;
+
+  IF v_clean_format NOT IN (
+    'net-stroke', 'scramble-2', 'best-ball-2', 'skins', 'stableford', 'match-play', 'vegas-wolf', 'combo-dual'
+  ) THEN
+    RAISE EXCEPTION '无效的比赛方式';
+  END IF;
+
+  INSERT INTO public.kl_masters_config (
+    event_id, final_date, final_format, final_handicaps, teams, rules_locked, updated_at
+  )
+  VALUES (
+    'masters-2026',
+    btrim(coalesce(p_final_date, '')),
+    v_clean_format,
+    coalesce(p_final_handicaps, '{}'::jsonb) || jsonb_build_object('adx', 0),
+    coalesce(p_teams, '[]'::jsonb),
+    coalesce(p_rules_locked, false),
+    now()
+  )
+  ON CONFLICT (event_id) DO UPDATE SET
+    final_date = EXCLUDED.final_date,
+    final_format = EXCLUDED.final_format,
+    final_handicaps = EXCLUDED.final_handicaps,
+    teams = EXCLUDED.teams,
+    rules_locked = EXCLUDED.rules_locked,
+    updated_at = now();
+
+  RETURN public.kl_build_masters_public_state('masters-2026');
+END;
+$$;
+
+-- ============================================================================
+-- RPC: 录入/更新年终总决赛个人成绩（核心成员录自己，JMH 队长可代录全部 7 人）
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.kl_masters_upsert_score(
+  p_token text,
+  p_front9 int,
+  p_back9 int,
+  p_pars int DEFAULT 0,
+  p_birdies int DEFAULT 0,
+  p_bonus_points numeric DEFAULT 0,
+  p_note text DEFAULT '',
+  p_target_member_id text DEFAULT NULL
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, extensions
+AS $$
+DECLARE
+  v_caller text;
+  v_target text;
+  v_f9 int := greatest(25, least(95, coalesce(p_front9, 45)));
+  v_b9 int := greatest(25, least(95, coalesce(p_back9, 45)));
+BEGIN
+  SELECT u.squad_member_id
+  INTO v_caller
+  FROM public.kl_sessions s
+  JOIN public.kl_users u ON u.id = s.user_id
+  WHERE s.token = p_token;
+
+  IF v_caller IS NULL THEN
+    RAISE EXCEPTION '仅 7 位核心球友登录后可录入总决赛成绩';
+  END IF;
+
+  v_target := coalesce(NULLIF(lower(btrim(coalesce(p_target_member_id, ''))), ''), v_caller);
+  IF v_target NOT IN ('adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj') THEN
+    RAISE EXCEPTION '无效的球友 ID';
+  END IF;
+
+  IF v_target <> v_caller AND v_caller <> 'jmh' THEN
+    RAISE EXCEPTION '只能录入或修改自己的总决赛成绩（仅 JMH 队长可代录其他人）';
+  END IF;
+
+  INSERT INTO public.kl_masters_scores (
+    event_id, member_id, front9, back9, gross, pars, birdies, bonus_points, note, updated_at
+  )
+  VALUES (
+    'masters-2026',
+    v_target,
+    v_f9,
+    v_b9,
+    v_f9 + v_b9,
+    greatest(0, least(18, coalesce(p_pars, 0))),
+    greatest(0, least(18, coalesce(p_birdies, 0))),
+    coalesce(p_bonus_points, 0),
+    left(btrim(coalesce(p_note, '')), 80),
+    now()
+  )
+  ON CONFLICT (event_id, member_id) DO UPDATE SET
+    front9 = EXCLUDED.front9,
+    back9 = EXCLUDED.back9,
+    gross = EXCLUDED.gross,
+    pars = EXCLUDED.pars,
+    birdies = EXCLUDED.birdies,
+    bonus_points = EXCLUDED.bonus_points,
+    note = EXCLUDED.note,
+    updated_at = now();
+
+  RETURN public.kl_build_masters_public_state('masters-2026');
+END;
+$$;
+
+-- ============================================================================
+-- RPC: 删除年终总决赛某位球友成绩
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.kl_masters_delete_score(
+  p_token text,
+  p_target_member_id text DEFAULT NULL
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, extensions
+AS $$
+DECLARE
+  v_caller text;
+  v_target text;
+BEGIN
+  SELECT u.squad_member_id
+  INTO v_caller
+  FROM public.kl_sessions s
+  JOIN public.kl_users u ON u.id = s.user_id
+  WHERE s.token = p_token;
+
+  IF v_caller IS NULL THEN
+    RAISE EXCEPTION '仅 7 位核心球友登录后可管理总决赛成绩';
+  END IF;
+
+  v_target := coalesce(NULLIF(lower(btrim(coalesce(p_target_member_id, ''))), ''), v_caller);
+  IF v_target <> v_caller AND v_caller <> 'jmh' THEN
+    RAISE EXCEPTION '无权删除其他球友成绩';
+  END IF;
+
+  DELETE FROM public.kl_masters_scores
+  WHERE event_id = 'masters-2026'
+    AND member_id = v_target;
+
+  RETURN public.kl_build_masters_public_state('masters-2026');
+END;
+$$;
+
 GRANT EXECUTE ON FUNCTION public.kl_get_state() TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.kl_masters_rsvp(text, text, text, text) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.kl_masters_get_my_ballot(text) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.kl_masters_submit_ballot(text, jsonb, jsonb, jsonb, text, jsonb) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.kl_masters_save_config(text, text, text, jsonb, jsonb, boolean) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.kl_masters_upsert_score(text, int, int, int, int, numeric, text, text) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.kl_masters_delete_score(text, text) TO anon, authenticated;

@@ -223,10 +223,43 @@ export interface MastersAnonymousTally {
   pairCounts: Record<string, number>;
 }
 
+export interface MastersTeamEntry {
+  id: string;
+  name: string;
+  members: CoreMemberId[];
+  teamHandicap: number;
+  front9?: number | null;
+  back9?: number | null;
+  note?: string;
+}
+
+export interface MastersConfig {
+  finalDate: string;
+  finalFormat: string;
+  finalHandicaps: Partial<Record<CoreMemberId, number>>;
+  teams: MastersTeamEntry[];
+  rulesLocked: boolean;
+  updatedAt?: string | null;
+}
+
+export interface MastersScoreEntry {
+  memberId: CoreMemberId;
+  front9: number;
+  back9: number;
+  gross: number;
+  pars: number;
+  birdies: number;
+  bonusPoints: number;
+  note: string;
+  updatedAt?: string;
+}
+
 export interface MastersPublicState {
   eventId: string;
   signups: Partial<Record<CoreMemberId, BookingSignupEntry>>;
   tally: MastersAnonymousTally;
+  config?: MastersConfig;
+  scores?: MastersScoreEntry[];
 }
 
 export interface AnalyticsDailyPoint {

@@ -13,8 +13,10 @@ import {
   Handshake,
   Loader2,
   Lock,
+  Medal,
   Plus,
   RefreshCw,
+  RotateCcw,
   Scale,
   Sparkles,
   Trophy,
@@ -35,6 +37,7 @@ import {
   saveMastersRsvp,
   submitMastersBallot,
 } from '../services/golfBackend';
+import { MastersScoreboardPanel } from './MastersScoreboardPanel';
 
 interface MastersTournamentPanelProps {
   members: (SquadMember & { isClaimed: boolean; roundCount: number })[];
@@ -45,7 +48,7 @@ interface MastersTournamentPanelProps {
   onFlash: (msg: string) => void;
 }
 
-type VoteTabId = 'dates' | 'formats' | 'handicaps' | 'pairings' | 'summary';
+type VoteTabId = 'dates' | 'formats' | 'handicaps' | 'pairings' | 'summary' | 'scores';
 
 const MASTERS_DATE_OPTIONS = [
   { id: '2026-12-25', label: '12/25', full: '2026-12-25', day: '周五', tag: '圣诞节' },
@@ -239,14 +242,18 @@ export function MastersTournamentPanel({
   const state = mastersState ?? EMPTY_MASTERS_STATE;
   const myMemberId = currentUser?.squadMemberId ?? null;
   const isAdmin = myMemberId === 'jmh';
+  const mySignupStatus = myMemberId ? state.signups[myMemberId]?.status ?? null : null;
+  const isParticipant = mySignupStatus === 'in';
 
-  const [activeTab, setActiveTab] = useState<VoteTabId>('dates');
+  const [activeTab, setActiveTab] = useState<VoteTabId>('summary');
   const [savingRsvpKey, setSavingRsvpKey] = useState<string | null>(null);
+  const [refreshingMasters, setRefreshingMasters] = useState(false);
   const [copiedSummary, setCopiedSummary] = useState(false);
 
   // My anonymous ballot draft (only loaded for self; nobody else can read it)
   const [draft, setDraft] = useState<MastersBallot>(EMPTY_BALLOT);
   const [loadedBallot, setLoadedBallot] = useState<MastersBallot | null>(null);
+  const [isEditingVote, setIsEditingVote] = useState(false);
   const [hasUnsavedVote, setHasUnsavedVote] = useState(false);
   const [submittingVote, setSubmittingVote] = useState(false);
 
@@ -259,7 +266,9 @@ export function MastersTournamentPanel({
     if (!myMemberId) {
       setDraft(EMPTY_BALLOT);
       setLoadedBallot(null);
+      setIsEditingVote(false);
       setHasUnsavedVote(false);
+      setActiveTab((prev) => (prev === 'scores' ? 'scores' : 'summary'));
       return;
     }
     void fetchMyMastersBallot().then((ballot) => {
@@ -274,9 +283,13 @@ export function MastersTournamentPanel({
           updatedAt: ballot.updatedAt,
         });
         setLoadedBallot(ballot);
+        setIsEditingVote(false);
+        setActiveTab((prev) => (prev === 'scores' ? 'scores' : 'summary'));
       } else {
         setDraft(EMPTY_BALLOT);
         setLoadedBallot(null);
+        setIsEditingVote(false);
+        setActiveTab((prev) => (prev === 'scores' ? 'scores' : 'dates'));
       }
       setHasUnsavedVote(false);
     });
@@ -284,6 +297,32 @@ export function MastersTournamentPanel({
       active = false;
     };
   }, [myMemberId]);
+
+  const handleRefreshMasters = async () => {
+    setRefreshingMasters(true);
+    try {
+      await onRefreshState();
+      if (myMemberId && !hasUnsavedVote) {
+        const ballot = await fetchMyMastersBallot();
+        if (ballot) {
+          setDraft({
+            dates: (ballot.dates ?? []).slice(0, 1),
+            formats: (ballot.formats ?? []).slice(0, 1),
+            handicaps: ballot.handicaps ?? {},
+            pairingStrategy: ballot.pairingStrategy ?? '',
+            preferredPairs: (ballot.preferredPairs ?? []).slice(0, 1),
+            updatedAt: ballot.updatedAt,
+          });
+          setLoadedBallot(ballot);
+        }
+      }
+      onFlash('✅ 已刷新年终总决赛最新报名、投票与成绩数据');
+    } catch {
+      onFlash('刷新失败，请稍后重试');
+    } finally {
+      setRefreshingMasters(false);
+    }
+  };
 
   const memberById = useMemo(() => {
     const map = new Map<string, (typeof members)[number]>();
@@ -447,7 +486,21 @@ export function MastersTournamentPanel({
     }
   };
 
-  const handleRsvp = async (status: BookingRsvpStatus, targetId?: CoreMemberId) => {
+  const topVotedDateId = useMemo(
+    () => (rankedDates[0]?.votes ? rankedDates[0].id : ''),
+    [rankedDates],
+  );
+
+  const topVotedFormatId = useMemo(
+    () => (rankedFormats[0]?.votes ? rankedFormats[0].id : ''),
+    [rankedFormats],
+  );
+
+  const handleRsvp = async (
+    status: BookingRsvpStatus,
+    targetId?: CoreMemberId,
+    startVotingAfter = false,
+  ) => {
     if (!myMemberId) {
       onOpenAuth('login');
       return;
@@ -457,9 +510,15 @@ export function MastersTournamentPanel({
     try {
       await saveMastersRsvp(status, '', effectiveTarget);
       await onRefreshState();
-      onFlash(
-        `🏆 已更新 ${effectiveTarget.toUpperCase()} 的 Bukit Jalil Masters 参赛状态：${RSVP_STYLE[status].short}`,
-      );
+      if (startVotingAfter && effectiveTarget === myMemberId && status === 'in') {
+        setIsEditingVote(true);
+        setActiveTab('dates');
+        onFlash('🏆 报名成功！现在可以按 ①→④ 顺序开始匿名投票了');
+      } else {
+        onFlash(
+          `🏆 已更新 ${effectiveTarget.toUpperCase()} 的 Bukit Jalil Masters 参赛状态：${RSVP_STYLE[status].short}`,
+        );
+      }
     } catch (err) {
       onFlash(err instanceof Error ? err.message : '报名失败');
     } finally {
@@ -467,16 +526,20 @@ export function MastersTournamentPanel({
     }
   };
 
-  const requireVoterLogin = (): boolean => {
+  const requireVoterEligible = (): boolean => {
     if (!myMemberId) {
       onOpenAuth('login');
+      return false;
+    }
+    if (!isParticipant) {
+      onFlash('请先点击上方「🏆 确认参赛」报名，再开始匿名投票');
       return false;
     }
     return true;
   };
 
   const toggleDate = (dateId: string) => {
-    if (!requireVoterLogin()) return;
+    if (!requireVoterEligible()) return;
     setDraft((prev) => ({
       ...prev,
       dates: prev.dates[0] === dateId ? [] : [dateId],
@@ -485,7 +548,7 @@ export function MastersTournamentPanel({
   };
 
   const toggleFormat = (formatId: string) => {
-    if (!requireVoterLogin()) return;
+    if (!requireVoterEligible()) return;
     setDraft((prev) => ({
       ...prev,
       formats: prev.formats[0] === formatId ? [] : [formatId],
@@ -494,7 +557,7 @@ export function MastersTournamentPanel({
   };
 
   const pickHandicap = (memberId: CoreMemberId, strokes: number) => {
-    if (!requireVoterLogin()) return;
+    if (!requireVoterEligible()) return;
     setDraft((prev) => ({
       ...prev,
       handicaps: {
@@ -506,7 +569,7 @@ export function MastersTournamentPanel({
   };
 
   const pickStrategy = (strategyId: string) => {
-    if (!requireVoterLogin()) return;
+    if (!requireVoterEligible()) return;
     setDraft((prev) => ({
       ...prev,
       pairingStrategy: prev.pairingStrategy === strategyId ? '' : strategyId,
@@ -515,7 +578,7 @@ export function MastersTournamentPanel({
   };
 
   const addPreferredPair = () => {
-    if (!requireVoterLogin()) return;
+    if (!requireVoterEligible()) return;
     if (!pairPickA || !pairPickB || pairPickA === pairPickB) {
       onFlash('请选择两位不同的球友组成搭档');
       return;
@@ -531,12 +594,48 @@ export function MastersTournamentPanel({
   };
 
   const removePreferredPair = (pairKey: string) => {
-    if (!requireVoterLogin()) return;
+    if (!requireVoterEligible()) return;
     setDraft((prev) => ({
       ...prev,
       preferredPairs: prev.preferredPairs.filter((p) => p !== pairKey),
     }));
     setHasUnsavedVote(true);
+  };
+
+  const showVotingWizard = !loadedBallot || isEditingVote;
+  const isWizardTab =
+    activeTab === 'dates' ||
+    activeTab === 'formats' ||
+    activeTab === 'handicaps' ||
+    activeTab === 'pairings';
+
+  const handleStartRevote = () => {
+    if (!myMemberId) {
+      onOpenAuth('login');
+      return;
+    }
+    if (!isParticipant) {
+      onFlash('请先点击「🏆 确认参赛」后才能重新投票');
+      return;
+    }
+    setIsEditingVote(true);
+    setActiveTab('dates');
+  };
+
+  const handleCancelRevote = () => {
+    if (loadedBallot) {
+      setDraft({
+        dates: (loadedBallot.dates ?? []).slice(0, 1),
+        formats: (loadedBallot.formats ?? []).slice(0, 1),
+        handicaps: loadedBallot.handicaps ?? {},
+        pairingStrategy: loadedBallot.pairingStrategy ?? '',
+        preferredPairs: (loadedBallot.preferredPairs ?? []).slice(0, 1),
+        updatedAt: loadedBallot.updatedAt,
+      });
+    }
+    setHasUnsavedVote(false);
+    setIsEditingVote(false);
+    setActiveTab('summary');
   };
 
   const hasDateSelected = draft.dates.length > 0;
@@ -568,13 +667,26 @@ export function MastersTournamentPanel({
   }, [activeTab, canOpenFormats, canOpenHandicaps, canOpenPairings]);
 
   const handleSelectTab = (tabId: VoteTabId) => {
-    if (tabId === 'summary' || tabId === 'dates') {
+    if (tabId === 'summary' || tabId === 'scores') {
       setActiveTab(tabId);
+      return;
+    }
+    if (!isParticipant) {
+      setActiveTab('dates');
+      if (!myMemberId) {
+        onFlash('请先登录并点击「🏆 确认参赛」，再开始匿名投票');
+      } else {
+        onFlash('请先点击「🏆 确认参赛」报名后，即可开启匿名投票');
+      }
+      return;
+    }
+    if (tabId === 'dates') {
+      setActiveTab('dates');
       return;
     }
     if (tabId === 'formats') {
       if (!canOpenFormats) {
-        onFlash('请先在第 1 步选择至少 1 个比赛日期，再进入下一步');
+        onFlash('请先在第 1 步选择 1 个比赛日期，再进入下一步');
         return;
       }
       setActiveTab('formats');
@@ -627,20 +739,20 @@ export function MastersTournamentPanel({
     (activeTab === 'handicaps' && nextWizardStep !== null);
 
   const isOnFinalVoteStep =
-    activeTab !== 'summary' &&
+    isWizardTab &&
     hasDateSelected &&
     hasFormatSelected &&
     nextWizardStep === null;
 
   const handleSubmitBallot = async () => {
-    if (!requireVoterLogin()) return;
+    if (!requireVoterEligible()) return;
     if (!hasDateSelected) {
-      onFlash('请先在第 1 步至少选择 1 个比赛日期');
+      onFlash('请先在第 1 步选择 1 个比赛日期');
       setActiveTab('dates');
       return;
     }
     if (!hasFormatSelected) {
-      onFlash('请先在第 2 步至少选择 1 种比赛方式');
+      onFlash('请先在第 2 步选择 1 种比赛方式');
       setActiveTab('formats');
       return;
     }
@@ -670,6 +782,7 @@ export function MastersTournamentPanel({
         updatedAt: saved.updatedAt,
       });
       setLoadedBallot(saved);
+      setIsEditingVote(false);
       setHasUnsavedVote(false);
       await onRefreshState();
       setActiveTab('summary');
@@ -792,12 +905,13 @@ export function MastersTournamentPanel({
               )}
               <button
                 type="button"
-                onClick={() => void onRefreshState()}
-                title="刷新票数"
-                className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#14533C]/15 bg-white px-2 py-1 text-[11px] font-semibold text-[#4B6156] hover:text-[#0E3B2B]"
+                disabled={refreshingMasters}
+                onClick={() => void handleRefreshMasters()}
+                title="刷新年终总决赛最新报名、投票与成绩"
+                className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#14533C]/15 bg-white px-2 py-1 text-[11px] font-semibold text-[#4B6156] hover:text-[#0E3B2B] disabled:opacity-60"
               >
-                <RefreshCw className="h-3 w-3" />
-                刷新
+                <RefreshCw className={`h-3 w-3 ${refreshingMasters ? 'animate-spin' : ''}`} />
+                {refreshingMasters ? '刷新中' : '刷新'}
               </button>
             </div>
           </div>
@@ -856,99 +970,250 @@ export function MastersTournamentPanel({
           </div>
         </div>
 
-        {/* Section 2: 4-Tab Anonymous Voting Workbench */}
+        {/* Section 2: Masters Voting, Summary & Official Scoreboard Workbench */}
         <div>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-1.5">
-              {[
-                {
-                  id: 'dates' as VoteTabId,
-                  icon: Calendar,
-                  label: '① 日期投票',
-                  locked: false,
-                  skippedLabel: undefined as string | undefined,
-                  badge: draft.dates.length > 0 ? '✓ 已选' : undefined,
-                },
-                {
-                  id: 'formats' as VoteTabId,
-                  icon: Trophy,
-                  label: '② 比赛方式',
-                  locked: !canOpenFormats,
-                  skippedLabel: undefined as string | undefined,
-                  badge: draft.formats.length > 0 ? '✓ 已选' : undefined,
-                },
-                {
-                  id: 'handicaps' as VoteTabId,
-                  icon: Scale,
-                  label: '③ 个人让杆',
-                  locked: !canOpenHandicaps,
-                  skippedLabel: hasDateSelected && hasFormatSelected && !needsHandicapStep ? '免选' : undefined,
-                  badge: canOpenHandicaps && filledHandicapCount > 0 ? `${filledHandicapCount}/6` : undefined,
-                },
-                {
-                  id: 'pairings' as VoteTabId,
-                  icon: Handshake,
-                  label: '④ 分组搭伙',
-                  locked: !canOpenPairings,
-                  skippedLabel: hasDateSelected && hasFormatSelected && !needsPairingStep ? '个人赛免选' : undefined,
-                  badge:
-                    canOpenPairings && (draft.pairingStrategy || draft.preferredPairs.length > 0)
-                      ? `${(draft.pairingStrategy ? 1 : 0) + draft.preferredPairs.length}`
-                      : undefined,
-                },
-                {
-                  id: 'summary' as VoteTabId,
-                  icon: BarChart3,
-                  label: '投票结果总览',
-                  locked: false,
-                  skippedLabel: undefined as string | undefined,
-                  badge: `${state.tally.totalVoters}/7`,
-                },
-              ].map((tab) => {
-                const Icon = tab.icon;
-                const active = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => handleSelectTab(tab.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
-                      active
-                        ? 'cursor-pointer bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
-                        : tab.locked
-                          ? 'cursor-not-allowed border border-dashed border-[#14533C]/15 bg-[#F5F4EE] text-[#9AA8A0] opacity-75'
-                          : 'cursor-pointer border border-[#14533C]/15 bg-[#FAF8F2] text-[#354B40] hover:border-[#C59B42]'
-                    }`}
-                  >
-                    {tab.locked ? <Lock className="h-3 w-3" /> : <Icon className="h-3.5 w-3.5" />}
-                    <span>{tab.label}</span>
-                    {tab.skippedLabel && (
-                      <span className="rounded bg-stone-200/80 px-1.5 py-0.5 text-[9px] font-semibold text-stone-500">
-                        {tab.skippedLabel}
-                      </span>
-                    )}
-                    {!tab.skippedLabel && tab.badge && (
-                      <span
-                        className={`font-mono-num rounded px-1.5 py-0.5 text-[10px] ${
-                          active ? 'bg-white/15 text-white' : 'bg-[#E8F0EC] text-[#0E3B2B]'
+              {/* Show sequential ①-④ voting tabs ONLY when user is participating and has not submitted (or clicked 重新投票) */}
+              {showVotingWizard && isParticipant && (
+                <>
+                  {[
+                    {
+                      id: 'dates' as VoteTabId,
+                      icon: Calendar,
+                      label: '① 日期投票',
+                      locked: false,
+                      skippedLabel: undefined as string | undefined,
+                      badge: draft.dates.length > 0 ? '✓ 已选' : undefined,
+                    },
+                    {
+                      id: 'formats' as VoteTabId,
+                      icon: Trophy,
+                      label: '② 比赛方式',
+                      locked: !canOpenFormats,
+                      skippedLabel: undefined as string | undefined,
+                      badge: draft.formats.length > 0 ? '✓ 已选' : undefined,
+                    },
+                    {
+                      id: 'handicaps' as VoteTabId,
+                      icon: Scale,
+                      label: '③ 个人让杆',
+                      locked: !canOpenHandicaps,
+                      skippedLabel:
+                        hasDateSelected && hasFormatSelected && !needsHandicapStep ? '免选' : undefined,
+                      badge:
+                        canOpenHandicaps && filledHandicapCount > 0
+                          ? `${filledHandicapCount}/6`
+                          : undefined,
+                    },
+                    {
+                      id: 'pairings' as VoteTabId,
+                      icon: Handshake,
+                      label: '④ 分组搭伙',
+                      locked: !canOpenPairings,
+                      skippedLabel:
+                        hasDateSelected && hasFormatSelected && !needsPairingStep
+                          ? '个人赛免选'
+                          : undefined,
+                      badge:
+                        canOpenPairings &&
+                        (draft.pairingStrategy || draft.preferredPairs.length > 0)
+                          ? `${(draft.pairingStrategy ? 1 : 0) + draft.preferredPairs.length}`
+                          : undefined,
+                    },
+                  ].map((tab) => {
+                    const Icon = tab.icon;
+                    const active = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => handleSelectTab(tab.id)}
+                        className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+                          active
+                            ? 'cursor-pointer bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
+                            : tab.locked
+                              ? 'cursor-not-allowed border border-dashed border-[#14533C]/15 bg-[#F5F4EE] text-[#9AA8A0] opacity-75'
+                              : 'cursor-pointer border border-[#14533C]/15 bg-[#FAF8F2] text-[#354B40] hover:border-[#C59B42]'
                         }`}
                       >
-                        {tab.badge}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
+                        {tab.locked ? <Lock className="h-3 w-3" /> : <Icon className="h-3.5 w-3.5" />}
+                        <span>{tab.label}</span>
+                        {tab.skippedLabel && (
+                          <span className="rounded bg-stone-200/80 px-1.5 py-0.5 text-[9px] font-semibold text-stone-500">
+                            {tab.skippedLabel}
+                          </span>
+                        )}
+                        {!tab.skippedLabel && tab.badge && (
+                          <span
+                            className={`font-mono-num rounded px-1.5 py-0.5 text-[10px] ${
+                              active ? 'bg-white/15 text-white' : 'bg-[#E8F0EC] text-[#0E3B2B]'
+                            }`}
+                          >
+                            {tab.badge}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </>
+              )}
+
+              {/* When not yet a participant (and hasn't voted), show single locked entry tab */}
+              {!isParticipant && !loadedBallot && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('dates')}
+                  className={`cursor-pointer inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+                    isWizardTab
+                      ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
+                      : 'border border-[#C59B42]/45 bg-[#FAF7EE] text-[#6E4F0E] hover:border-[#C59B42]'
+                  }`}
+                >
+                  <Vote className="h-3.5 w-3.5" />
+                  <span>参与匿名投票</span>
+                  <span
+                    className={`rounded px-1.5 py-0.5 text-[9px] font-bold ${
+                      isWizardTab ? 'bg-white/15 text-white' : 'bg-[#FAF2DC] text-[#8E640C]'
+                    }`}
+                  >
+                    需先参赛
+                  </span>
+                </button>
+              )}
+
+              {/* Summary & Official Scoreboard Tabs (always visible) */}
+              <button
+                type="button"
+                onClick={() => handleSelectTab('summary')}
+                className={`cursor-pointer inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+                  activeTab === 'summary'
+                    ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
+                    : 'border border-[#14533C]/15 bg-[#FAF8F2] text-[#354B40] hover:border-[#C59B42]'
+                }`}
+              >
+                <BarChart3 className="h-3.5 w-3.5" />
+                <span>投票结果总览</span>
+                <span
+                  className={`font-mono-num rounded px-1.5 py-0.5 text-[10px] ${
+                    activeTab === 'summary' ? 'bg-white/15 text-white' : 'bg-[#E8F0EC] text-[#0E3B2B]'
+                  }`}
+                >
+                  {state.tally.totalVoters}/7
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleSelectTab('scores')}
+                className={`cursor-pointer inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+                  activeTab === 'scores'
+                    ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
+                    : 'border border-[#C59B42]/45 bg-[#FAF7EE] text-[#6E4F0E] hover:border-[#C59B42]'
+                }`}
+              >
+                <Medal className="h-3.5 w-3.5" />
+                <span>决赛成绩榜</span>
+                <span
+                  className={`font-mono-num rounded px-1.5 py-0.5 text-[10px] ${
+                    activeTab === 'scores' ? 'bg-white/15 text-white' : 'bg-[#FAF2DC] text-[#8E640C]'
+                  }`}
+                >
+                  {(state.scores ?? []).length}/7
+                </span>
+              </button>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5B6E64]">
-              <Lock className="h-3.5 w-3.5 text-[#C59B42]" />
-              <span>按 ①→④ 顺序匿名投票，随时可修改重投</span>
+            {/* Right status & Re-vote action */}
+            <div className="flex flex-wrap items-center gap-2">
+              {loadedBallot && !isEditingVote ? (
+                <>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
+                    <Check className="h-3.5 w-3.5" />
+                    你已完成匿名投票
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleStartRevote}
+                    className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-[#0E3B2B]/25 bg-white px-3 py-1.5 text-xs font-bold text-[#0E3B2B] hover:border-[#C59B42] hover:bg-[#FAF7EE]"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5 text-[#8E640C]" />
+                    重新投票
+                  </button>
+                </>
+              ) : loadedBallot && isEditingVote ? (
+                <button
+                  type="button"
+                  onClick={handleCancelRevote}
+                  className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold text-stone-600 hover:bg-stone-50"
+                >
+                  <X className="h-3.5 w-3.5" />
+                  取消重投
+                </button>
+              ) : (
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5B6E64]">
+                  <Lock className="h-3.5 w-3.5 text-[#C59B42]" />
+                  <span>先确认参赛，再按 ①→④ 顺序匿名投票</span>
+                </div>
+              )}
             </div>
           </div>
 
+          {/* Participation Gate Card: Must RSVP "确认参赛" before starting to vote */}
+          {isWizardTab && !isParticipant && (
+            <div className="mt-3 rounded-xl border-2 border-dashed border-[#C59B42]/60 bg-gradient-to-r from-[#FAF7EE] via-[#FCFBF8] to-[#F4F8F5] px-4 py-6 text-center">
+              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#0E3B2B] text-[#E5C16C] shadow-sm">
+                <Trophy className="h-5 w-5" />
+              </div>
+              <h4 className="mt-2.5 text-sm font-extrabold text-[#0E3B2B]">
+                {myMemberId
+                  ? '请先确认参赛，再开始匿名投票'
+                  : '请先登录核心球友账号并确认参赛'}
+              </h4>
+              <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-[#5B6E64]">
+                {myMemberId
+                  ? '为了保证决赛日期、赛制与让杆投票代表真实参赛球友意愿，点击「确认参赛」后即可立即开启 ①→④ 匿名投票流程。'
+                  : '仅 7 位核心球友（ADX / JHM / JMH / CSL / CLT / LMZ / LJ）登录并确认参赛后可参与匿名投票；未登录可先查看「投票结果总览」与「决赛成绩榜」。'}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                {myMemberId ? (
+                  <button
+                    type="button"
+                    disabled={Boolean(savingRsvpKey)}
+                    onClick={() => void handleRsvp('in', myMemberId, true)}
+                    className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-5 py-2.5 text-xs font-extrabold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C] disabled:opacity-60"
+                  >
+                    {savingRsvpKey ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Award className="h-4 w-4" />
+                    )}
+                    🏆 确认参赛并开始投票
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onOpenAuth('login')}
+                    className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-5 py-2.5 text-xs font-extrabold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C]"
+                  >
+                    <Users className="h-4 w-4" />
+                    立即登录球友账号
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('summary')}
+                  className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-[#14533C]/20 bg-white px-4 py-2.5 text-xs font-bold text-[#0E3B2B] hover:bg-[#E8F0EC]"
+                >
+                  <BarChart3 className="h-3.5 w-3.5" />
+                  先看投票结果总览
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* TAB 1: Date Voting */}
-          {activeTab === 'dates' && (
+          {showVotingWizard && isParticipant && activeTab === 'dates' && (
             <div className="mt-3 space-y-2.5">
               <p className="text-xs text-[#5B6E64]">
                 选择你最想参赛的 <strong>1 个日期（单选）</strong>，得票最多的日期将作为 Bukit Jalil Masters 2026 决赛日：
@@ -1010,7 +1275,7 @@ export function MastersTournamentPanel({
           )}
 
           {/* TAB 2: Tournament Format Voting */}
-          {activeTab === 'formats' && (
+          {showVotingWizard && isParticipant && activeTab === 'formats' && (
             <div className="mt-3 space-y-2.5">
               <p className="text-xs text-[#5B6E64]">
                 选择你最想玩的 <strong>1 种赛制（单选）</strong>，包含个人赛、分组赛及各大巡回赛经典玩法：
@@ -1079,7 +1344,7 @@ export function MastersTournamentPanel({
           )}
 
           {/* TAB 3: Individual Handicap Voting */}
-          {activeTab === 'handicaps' && (
+          {showVotingWizard && isParticipant && activeTab === 'handicaps' && (
             <div className="mt-3 space-y-2.5">
               <p className="text-xs text-[#5B6E64]">
                 如果采用个人让杆赛，<strong>所有人都可以匿名给每位球友投票</strong>（ADX 固定 0 杆为基准；例如你认为 CSL 应让 10 杆就点 10，别人可以投 5）：
@@ -1189,7 +1454,7 @@ export function MastersTournamentPanel({
           )}
 
           {/* TAB 4: Team Pairing Voting */}
-          {activeTab === 'pairings' && (
+          {showVotingWizard && isParticipant && activeTab === 'pairings' && (
             <div className="mt-3 grid gap-4 lg:grid-cols-12">
               {/* Left: Overall Pairing Strategy */}
               <div className="space-y-2 lg:col-span-6">
@@ -1353,11 +1618,12 @@ export function MastersTournamentPanel({
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={() => void onRefreshState()}
-                    className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1 text-[11px] font-bold text-[#0E3B2B] hover:bg-[#E8F0EC]"
+                    disabled={refreshingMasters}
+                    onClick={() => void handleRefreshMasters()}
+                    className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1 text-[11px] font-bold text-[#0E3B2B] hover:bg-[#E8F0EC] disabled:opacity-60"
                   >
-                    <RefreshCw className="h-3 w-3" />
-                    刷新结果
+                    <RefreshCw className={`h-3 w-3 ${refreshingMasters ? 'animate-spin' : ''}`} />
+                    {refreshingMasters ? '刷新中' : '刷新结果'}
                   </button>
                   <button
                     type="button"
@@ -1573,112 +1839,117 @@ export function MastersTournamentPanel({
             </div>
           )}
 
-          {/* Persistent Sequential Navigation & Anonymous Submit Bar */}
+          {/* TAB 6: Official Multi-Format Scoreboard & Auto-Handicap Ranking */}
+          {activeTab === 'scores' && (
+            <MastersScoreboardPanel
+              members={members}
+              state={state}
+              myMemberId={myMemberId}
+              isAdmin={isAdmin}
+              dateOptions={MASTERS_DATE_OPTIONS}
+              formatOptions={MASTERS_FORMAT_OPTIONS}
+              handicapSummaryRows={handicapSummaryRows}
+              topVotedDateId={topVotedDateId}
+              topVotedFormatId={topVotedFormatId}
+              onOpenAuth={onOpenAuth}
+              onRefreshState={onRefreshState}
+              onFlash={onFlash}
+            />
+          )}
+
+          {/* Persistent Sequential Navigation & Anonymous Submit Bar (only while actively voting) */}
+          {showVotingWizard && isParticipant && activeTab !== 'scores' && (
           <div className="mt-4 flex flex-col gap-2.5 rounded-xl border border-[#C59B42]/45 bg-gradient-to-r from-[#FAF7EE] via-[#FCFBF7] to-[#F4F8F5] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#3C5045]">
               <Vote className="h-4 w-4 shrink-0 text-[#0E3B2B]" />
-              {myMemberId ? (
-                <span>
-                  我的匿名选票：日期 <strong>{draft.dates.length}</strong> 项 · 赛制{' '}
-                  <strong>{draft.formats.length}</strong> 项
-                  {needsHandicapStep && (
-                    <>
-                      {' '}· 让杆 <strong>{filledHandicapCount}/6</strong> 人
-                    </>
-                  )}
-                  {needsPairingStep ? (
-                    <>
-                      {' '}· 搭伙{' '}
-                      <strong>{(draft.pairingStrategy ? 1 : 0) + draft.preferredPairs.length}</strong>{' '}
-                      项
-                    </>
-                  ) : hasFormatSelected ? (
-                    <span className="ml-1 text-[11px] text-[#64786D]">（纯个人赛 · 无需搭伙）</span>
-                  ) : null}
-                  {hasUnsavedVote && (
-                    <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">
-                      有未提交更改
-                    </span>
-                  )}
-                </span>
-              ) : (
-                <span>请使用 7 位核心球友账号登录后按步骤完成匿名投票（每人 1 票，可随时修改）</span>
-              )}
+              <span>
+                我的匿名选票：日期 <strong>{draft.dates.length}</strong> 项 · 赛制{' '}
+                <strong>{draft.formats.length}</strong> 项
+                {needsHandicapStep && (
+                  <>
+                    {' '}· 让杆 <strong>{filledHandicapCount}/6</strong> 人
+                  </>
+                )}
+                {needsPairingStep ? (
+                  <>
+                    {' '}· 搭伙{' '}
+                    <strong>{(draft.pairingStrategy ? 1 : 0) + draft.preferredPairs.length}</strong>{' '}
+                    项
+                  </>
+                ) : hasFormatSelected ? (
+                  <span className="ml-1 text-[11px] text-[#64786D]">（纯个人赛 · 无需搭伙）</span>
+                ) : null}
+                {hasUnsavedVote && (
+                  <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">
+                    有未提交更改
+                  </span>
+                )}
+              </span>
             </div>
 
-            {myMemberId ? (
-              <div className="flex shrink-0 flex-wrap items-center gap-2">
-                {activeTab !== 'summary' && prevWizardStep && (
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab(prevWizardStep)}
-                    className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-[#14533C]/20 bg-white px-3 py-2 text-xs font-bold text-[#0E3B2B] hover:bg-[#E8F0EC]"
-                  >
-                    <ChevronLeft className="h-3.5 w-3.5" />
-                    上一步
-                  </button>
-                )}
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              {isWizardTab && prevWizardStep && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab(prevWizardStep)}
+                  className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-[#14533C]/20 bg-white px-3 py-2 text-xs font-bold text-[#0E3B2B] hover:bg-[#E8F0EC]"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                  上一步
+                </button>
+              )}
 
-                {activeTab !== 'summary' && nextWizardStep && (
-                  <button
-                    type="button"
-                    disabled={!canGoNext}
-                    onClick={() => handleSelectTab(nextWizardStep)}
-                    className="cursor-pointer inline-flex items-center gap-1 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-extrabold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C] disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    <span>
-                      下一步：
-                      {nextWizardStep === 'formats'
-                        ? '选比赛方式'
-                        : nextWizardStep === 'handicaps'
-                          ? '个人赛让杆'
-                          : '分组赛搭伙'}
-                    </span>
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </button>
-                )}
+              {isWizardTab && nextWizardStep && (
+                <button
+                  type="button"
+                  disabled={!canGoNext}
+                  onClick={() => handleSelectTab(nextWizardStep)}
+                  className="cursor-pointer inline-flex items-center gap-1 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-extrabold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C] disabled:cursor-not-allowed disabled:opacity-45"
+                >
+                  <span>
+                    下一步：
+                    {nextWizardStep === 'formats'
+                      ? '选比赛方式'
+                      : nextWizardStep === 'handicaps'
+                        ? '个人赛让杆'
+                        : '分组赛搭伙'}
+                  </span>
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              )}
 
-                {(isOnFinalVoteStep || (activeTab === 'summary' && hasUnsavedVote)) && (
-                  <button
-                    type="button"
-                    disabled={submittingVote || !hasDateSelected || !hasFormatSelected}
-                    onClick={() => void handleSubmitBallot()}
-                    className="cursor-pointer inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-extrabold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C] disabled:cursor-not-allowed disabled:opacity-55"
-                  >
-                    {submittingVote ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    ) : (
-                      <Lock className="h-3.5 w-3.5" />
-                    )}
-                    {submittingVote
-                      ? '提交中...'
-                      : loadedBallot
-                        ? '更新我的匿名选票'
-                        : '提交我的匿名选票'}
-                  </button>
-                )}
+              {(isOnFinalVoteStep || (activeTab === 'summary' && hasUnsavedVote)) && (
+                <button
+                  type="button"
+                  disabled={submittingVote || !hasDateSelected || !hasFormatSelected}
+                  onClick={() => void handleSubmitBallot()}
+                  className="cursor-pointer inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-extrabold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C] disabled:cursor-not-allowed disabled:opacity-55"
+                >
+                  {submittingVote ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Lock className="h-3.5 w-3.5" />
+                  )}
+                  {submittingVote
+                    ? '提交中...'
+                    : loadedBallot
+                      ? '更新我的匿名选票'
+                      : '提交我的匿名选票'}
+                </button>
+              )}
 
-                {activeTab === 'summary' && !hasUnsavedVote && (
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('dates')}
-                    className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-[#0E3B2B]/25 bg-white px-3.5 py-2 text-xs font-bold text-[#0E3B2B] hover:bg-[#E8F0EC]"
-                  >
-                    {loadedBallot ? '修改我的投票' : '开始匿名投票'}
-                  </button>
-                )}
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => onOpenAuth('login')}
-                className="cursor-pointer inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-extrabold text-[#E5C16C] hover:bg-[#14533C]"
-              >
-                <Users className="h-3.5 w-3.5" />
-                登录参与匿名投票
-              </button>
-            )}
+              {activeTab === 'summary' && !hasUnsavedVote && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('dates')}
+                  className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-[#0E3B2B]/25 bg-white px-3.5 py-2 text-xs font-bold text-[#0E3B2B] hover:bg-[#E8F0EC]"
+                >
+                  {loadedBallot ? '继续修改投票' : '开始匿名投票'}
+                </button>
+              )}
+            </div>
           </div>
+          )}
         </div>
       </div>
     </div>
