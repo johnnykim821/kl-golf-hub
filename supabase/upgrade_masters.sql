@@ -417,26 +417,34 @@ BEGIN
     RAISE EXCEPTION '请先使用 7 位核心球友账号登录后再进行匿名投票';
   END IF;
 
-  -- 1. 过滤合法日期选项（去重）
-  SELECT coalesce(jsonb_agg(DISTINCT d), '[]'::jsonb)
+  -- 1. 过滤合法日期选项（单选，仅保留 1 项）
+  SELECT coalesce(jsonb_agg(d), '[]'::jsonb)
   INTO v_clean_dates
-  FROM jsonb_array_elements_text(coalesce(p_dates, '[]'::jsonb)) AS d
-  WHERE d IN ('2026-12-25', '2026-12-26', '2027-01-01', '2027-01-02', '2027-01-09');
+  FROM (
+    SELECT DISTINCT d
+    FROM jsonb_array_elements_text(coalesce(p_dates, '[]'::jsonb)) AS d
+    WHERE d IN ('2026-12-25', '2026-12-26', '2027-01-01', '2027-01-02', '2027-01-09')
+    LIMIT 1
+  ) sub_d;
 
-  -- 2. 过滤合法赛制选项（去重）
-  SELECT coalesce(jsonb_agg(DISTINCT f), '[]'::jsonb)
+  -- 2. 过滤合法赛制选项（单选，仅保留 1 项）
+  SELECT coalesce(jsonb_agg(f), '[]'::jsonb)
   INTO v_clean_formats
-  FROM jsonb_array_elements_text(coalesce(p_formats, '[]'::jsonb)) AS f
-  WHERE f IN (
-    'net-stroke',
-    'scramble-2',
-    'best-ball-2',
-    'skins',
-    'stableford',
-    'match-play',
-    'vegas-wolf',
-    'combo-dual'
-  );
+  FROM (
+    SELECT DISTINCT f
+    FROM jsonb_array_elements_text(coalesce(p_formats, '[]'::jsonb)) AS f
+    WHERE f IN (
+      'net-stroke',
+      'scramble-2',
+      'best-ball-2',
+      'skins',
+      'stableford',
+      'match-play',
+      'vegas-wolf',
+      'combo-dual'
+    )
+    LIMIT 1
+  ) sub_f;
 
   -- 3. 校验每位球友的让杆档位（ADX 固定 0 杆无需投票）
   FOR v_kv IN
@@ -471,7 +479,7 @@ BEGIN
        AND v_p2 IN ('adx','jhm','jmh','csl','clt','lmz','lj')
        AND v_p1 <> v_p2 THEN
       v_canon_pair := CASE WHEN v_p1 < v_p2 THEN v_p1 || '+' || v_p2 ELSE v_p2 || '+' || v_p1 END;
-      IF NOT (v_clean_pairs ? v_canon_pair) AND jsonb_array_length(v_clean_pairs) < 3 THEN
+      IF NOT (v_clean_pairs ? v_canon_pair) AND jsonb_array_length(v_clean_pairs) < 1 THEN
         v_clean_pairs := v_clean_pairs || to_jsonb(v_canon_pair);
       END IF;
     END IF;

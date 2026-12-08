@@ -266,11 +266,11 @@ export function MastersTournamentPanel({
       if (!active) return;
       if (ballot) {
         setDraft({
-          dates: ballot.dates ?? [],
-          formats: ballot.formats ?? [],
+          dates: (ballot.dates ?? []).slice(0, 1),
+          formats: (ballot.formats ?? []).slice(0, 1),
           handicaps: ballot.handicaps ?? {},
           pairingStrategy: ballot.pairingStrategy ?? '',
-          preferredPairs: ballot.preferredPairs ?? [],
+          preferredPairs: (ballot.preferredPairs ?? []).slice(0, 1),
           updatedAt: ballot.updatedAt,
         });
         setLoadedBallot(ballot);
@@ -479,9 +479,7 @@ export function MastersTournamentPanel({
     if (!requireVoterLogin()) return;
     setDraft((prev) => ({
       ...prev,
-      dates: prev.dates.includes(dateId)
-        ? prev.dates.filter((d) => d !== dateId)
-        : [...prev.dates, dateId],
+      dates: prev.dates[0] === dateId ? [] : [dateId],
     }));
     setHasUnsavedVote(true);
   };
@@ -490,9 +488,7 @@ export function MastersTournamentPanel({
     if (!requireVoterLogin()) return;
     setDraft((prev) => ({
       ...prev,
-      formats: prev.formats.includes(formatId)
-        ? prev.formats.filter((f) => f !== formatId)
-        : [...prev.formats, formatId],
+      formats: prev.formats[0] === formatId ? [] : [formatId],
     }));
     setHasUnsavedVote(true);
   };
@@ -525,17 +521,9 @@ export function MastersTournamentPanel({
       return;
     }
     const key = canonicalPair(pairPickA, pairPickB);
-    if (draft.preferredPairs.includes(key)) {
-      onFlash('这组搭档已在你的推荐列表中');
-      return;
-    }
-    if (draft.preferredPairs.length >= 3) {
-      onFlash('每人最多匿名推荐 3 对心仪搭档（可先删除一对再添加）');
-      return;
-    }
     setDraft((prev) => ({
       ...prev,
-      preferredPairs: [...prev.preferredPairs, key],
+      preferredPairs: [key],
     }));
     setPairPickA('');
     setPairPickB('');
@@ -674,11 +662,11 @@ export function MastersTournamentPanel({
         preferredPairs: needsPairingStep ? draft.preferredPairs : [],
       });
       setDraft({
-        dates: saved.dates ?? [],
-        formats: saved.formats ?? [],
+        dates: (saved.dates ?? []).slice(0, 1),
+        formats: (saved.formats ?? []).slice(0, 1),
         handicaps: saved.handicaps ?? {},
         pairingStrategy: saved.pairingStrategy ?? '',
-        preferredPairs: saved.preferredPairs ?? [],
+        preferredPairs: (saved.preferredPairs ?? []).slice(0, 1),
         updatedAt: saved.updatedAt,
       });
       setLoadedBallot(saved);
@@ -879,7 +867,7 @@ export function MastersTournamentPanel({
                   label: '① 日期投票',
                   locked: false,
                   skippedLabel: undefined as string | undefined,
-                  badge: draft.dates.length > 0 ? `✓ ${draft.dates.length}` : undefined,
+                  badge: draft.dates.length > 0 ? '✓ 已选' : undefined,
                 },
                 {
                   id: 'formats' as VoteTabId,
@@ -887,7 +875,7 @@ export function MastersTournamentPanel({
                   label: '② 比赛方式',
                   locked: !canOpenFormats,
                   skippedLabel: undefined as string | undefined,
-                  badge: draft.formats.length > 0 ? `✓ ${draft.formats.length}` : undefined,
+                  badge: draft.formats.length > 0 ? '✓ 已选' : undefined,
                 },
                 {
                   id: 'handicaps' as VoteTabId,
@@ -963,7 +951,7 @@ export function MastersTournamentPanel({
           {activeTab === 'dates' && (
             <div className="mt-3 space-y-2.5">
               <p className="text-xs text-[#5B6E64]">
-                勾选你方便参赛的日期（<strong>可多选</strong>），得票最多的日期将作为 Bukit Jalil Masters 2026 决赛日：
+                选择你最想参赛的 <strong>1 个日期（单选）</strong>，得票最多的日期将作为 Bukit Jalil Masters 2026 决赛日：
               </p>
               <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
                 {MASTERS_DATE_OPTIONS.map((opt) => {
@@ -1025,7 +1013,7 @@ export function MastersTournamentPanel({
           {activeTab === 'formats' && (
             <div className="mt-3 space-y-2.5">
               <p className="text-xs text-[#5B6E64]">
-                选择你最想玩的年终总决赛赛制（<strong>可多选</strong>，包含个人赛、分组赛及各大巡回赛经典玩法）：
+                选择你最想玩的 <strong>1 种赛制（单选）</strong>，包含个人赛、分组赛及各大巡回赛经典玩法：
               </p>
               <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                 {MASTERS_FORMAT_OPTIONS.map((opt) => {
@@ -1246,10 +1234,10 @@ export function MastersTournamentPanel({
               <div className="rounded-xl border border-[#14533C]/15 bg-[#FAF9F4] p-3.5 lg:col-span-6">
                 <div className="flex items-center justify-between gap-2">
                   <div className="text-xs font-bold text-[#0E3B2B]">
-                    ② 你最想看哪两人一伙？（最多匿名投 3 对搭档）
+                    ② 你最想看哪两人一伙？（单选 1 对心仪搭档）
                   </div>
                   <span className="font-mono-num rounded-full bg-[#E8F0EC] px-2 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
-                    我已选 {draft.preferredPairs.length}/3
+                    {draft.preferredPairs.length > 0 ? '已选 1 对' : '未选'}
                   </span>
                 </div>
 
@@ -1286,7 +1274,7 @@ export function MastersTournamentPanel({
                     className="cursor-pointer inline-flex items-center gap-1 rounded-lg bg-[#0E3B2B] px-3 py-1.5 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C]"
                   >
                     <Plus className="h-3.5 w-3.5" />
-                    加入投票
+                    {draft.preferredPairs.length > 0 ? '替换为这组' : '选定这组'}
                   </button>
                 </div>
 
