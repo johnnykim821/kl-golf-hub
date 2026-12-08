@@ -10,6 +10,7 @@ import type {
   MastersPublicState,
   MemberStatOverride,
   RoundRecord,
+  SiteAnalyticsSummary,
   StorageMode,
   WeeklyBookingRecord,
 } from '../types';
@@ -41,6 +42,7 @@ const LOCAL_GAME_PBS_KEY = 'kl_golf_local_game_pbs_v1';
 const LOCAL_BOOKINGS_KEY = 'kl_golf_local_bookings_v1';
 const LOCAL_MASTERS_SIGNUPS_KEY = 'kl_golf_local_masters_signups_v1';
 const LOCAL_MASTERS_BALLOTS_KEY = 'kl_golf_local_masters_ballots_v1';
+const LOCAL_PAGE_VIEWS_KEY = 'kl_golf_local_page_views_v1';
 const LOCAL_GUEST_ID_KEY = 'kl_golf_guest_browser_id_v1';
 const LOCAL_GUEST_MAP_KEY = 'kl_golf_local_guest_nums_v1';
 
@@ -1063,4 +1065,208 @@ export async function submitMastersBallot(ballot: MastersBallot): Promise<Master
   ballots[caller] = saved;
   writeJson(LOCAL_MASTERS_BALLOTS_KEY, ballots);
   return saved;
+}
+
+// ============================================================================
+// Site Page View Tracking & JMH-Only Analytics
+// ============================================================================
+
+const TRACKABLE_TABS = new Set([
+  'news',
+  'rankings',
+  'gtour',
+  'courses',
+  'bukit-jalil',
+  'squad',
+  'game',
+]);
+
+let lastTrackedTab = '';
+let lastTrackedTs = 0;
+
+function detectDeviceType(): 'mobile' | 'tablet' | 'desktop' {
+  if (typeof window === 'undefined') return 'desktop';
+  const ua = navigator.userAgent || '';
+  if (/iPad|Tablet/i.test(ua) || (window.innerWidth >= 768 && window.innerWidth < 1024)) {
+    return 'tablet';
+  }
+  if (/Mobi|Android|iPhone|iPod|MicroMessenger/i.test(ua) || window.innerWidth < 768) {
+    return 'mobile';
+  }
+  return 'desktop';
+}
+
+function detectReferrerSource(): string {
+  if (typeof window === 'undefined') return 'direct';
+  const ua = navigator.userAgent || '';
+  if (/MicroMessenger/i.test(ua)) return 'wechat';
+  const ref = document.referrer?.trim();
+  if (!ref) return 'direct';
+  try {
+    const url = new URL(ref);
+    if (url.hostname === window.location.hostname) return 'direct';
+    return url.hostname.slice(0, 60);
+  } catch {
+    return 'direct';
+  }
+}
+
+interface LocalPageViewRow {
+  id: string;
+  tabId: string;
+  visitorId: string;
+  viewerType: 'squad' | 'registered' | 'guest';
+  squadMemberId: CoreMemberId | null;
+  viewerLabel: string;
+  deviceType: 'mobile' | 'tablet' | 'desktop';
+  referrer: string;
+  createdAt: string;
+}
+
+export async function trackPageView(tabId: string, currentUser: AuthUser | null): Promise<void> {
+  if (!TRACKABLE_TABS.has(tabId)) return;
+  const now = Date.now();
+  if (tabId === lastTrackedTab && now - lastTrackedTs < 4000) return;
+  lastTrackedTab = tabId;
+  lastTrackedTs = now;
+
+  const visitorId = getOrCreateGuestBrowserId();
+  const deviceType = detectDeviceType();
+  const referrer = detectReferrerSource();
+  const token = getStoredToken();
+
+  if (STORAGE_MODE === 'supabase') {
+    try {
+      await supabaseRpc('kl_track_page_view', {
+        p_tab_id: tabId,
+        p_visitor_id: visitorId,
+        p_token: token ?? null,
+        p_device_type: deviceType,
+        p_referrer: referrer,
+      });
+    } catch {
+      // Analytics tracking must never disrupt normal browsing
+    }
+    return;
+  }
+
+  const list = readJson<LocalPageViewRow[]>(LOCAL_PAGE_VIEWS_KEY, []);
+  const row: LocalPageViewRow = {
+    id: `pv-${now}-${Math.random().toString(36).slice(2, 6)}`,
+    tabId,
+    visitorId,
+    viewerType: currentUser?.squadMemberId
+      ? 'squad'
+      : currentUser
+        ? 'registered'
+        : 'guest',
+    squadMemberId: currentUser?.squadMemberId ?? null,
+    viewerLabel: currentUser?.squadMemberId
+      ? currentUser.squadMemberId.toUpperCase()
+      : currentUser
+        ? `@${currentUser.username}`
+        : '访客',
+    deviceType,
+    referrer,
+    createdAt: new Date(now).toISOString(),
+  };
+  writeJson(LOCAL_PAGE_VIEWS_KEY, [row, ...list].slice(0, 500));
+}
+
+export async function adminGetAnalytics(
+  days = 14,
+  excludeJmh = false,
+): Promise<SiteAnalyticsSummary> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先登录 JMH 管理员账号');
+
+  if (STORAGE_MODE === 'supabase') {
+    return supabaseRpc<SiteAnalyticsSummary>('kl_admin_get_analytics', {
+      p_token: token,
+      p_days: days,
+      p_exclude_jmh: excludeJmh,
+    });
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const caller = users.find((u) => u.id === token);
+  if (caller?.squadMemberId !== 'jmh') {
+    throw new Error('无权访问浏览统计（仅 JMH 队长管理员可查看）');
+  }
+
+  const allRows = readJson<LocalPageViewRow[]>(LOCAL_PAGE_VIEWS_KEY, []).filter(
+    (r) => !excludeJmh || r.squadMemberId !== 'jmh',
+  );
+  const now = new Date();
+  const todayIso = now.toISOString().slice(0, 10);
+  const sinceDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (days - 1));
+  const sinceIso = sinceDate.toISOString().slice(0, 10);
+
+  const rangeRows = allRows.filter((r) => r.createdAt.slice(0, 10) >= sinceIso);
+  const todayRows = allRows.filter((r) => r.createdAt.slice(0, 10) === todayIso);
+
+  const dailyMap = new Map<string, { pv: number; uvs: Set<string> }>();
+  for (let i = 0; i < days; i++) {
+    const d = new Date(sinceDate.getFullYear(), sinceDate.getMonth(), sinceDate.getDate() + i);
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    dailyMap.set(iso, { pv: 0, uvs: new Set() });
+  }
+  const tabMap = new Map<string, { pv: number; uvs: Set<string> }>();
+  const byDevice: Record<string, number> = {};
+  const byViewerType: Record<string, number> = {};
+  const squadMap = new Map<CoreMemberId, { pv: number; days: Set<string>; lastSeenAt: string }>();
+
+  for (const r of rangeRows) {
+    const dayKey = r.createdAt.slice(0, 10);
+    const dayBucket = dailyMap.get(dayKey);
+    if (dayBucket) {
+      dayBucket.pv += 1;
+      dayBucket.uvs.add(r.visitorId);
+    }
+    const tb = tabMap.get(r.tabId) ?? { pv: 0, uvs: new Set() };
+    tb.pv += 1;
+    tb.uvs.add(r.visitorId);
+    tabMap.set(r.tabId, tb);
+
+    byDevice[r.deviceType] = (byDevice[r.deviceType] ?? 0) + 1;
+    byViewerType[r.viewerType] = (byViewerType[r.viewerType] ?? 0) + 1;
+
+    if (r.squadMemberId) {
+      const sb = squadMap.get(r.squadMemberId) ?? { pv: 0, days: new Set(), lastSeenAt: r.createdAt };
+      sb.pv += 1;
+      sb.days.add(dayKey);
+      if (r.createdAt > sb.lastSeenAt) sb.lastSeenAt = r.createdAt;
+      squadMap.set(r.squadMemberId, sb);
+    }
+  }
+
+  return {
+    days,
+    excludeJmh,
+    todayPv: todayRows.length,
+    todayUv: new Set(todayRows.map((r) => r.visitorId)).size,
+    rangePv: rangeRows.length,
+    rangeUv: new Set(rangeRows.map((r) => r.visitorId)).size,
+    allTimePv: allRows.length,
+    allTimeUv: new Set(allRows.map((r) => r.visitorId)).size,
+    daily: Array.from(dailyMap.entries()).map(([date, v]) => ({
+      date,
+      pv: v.pv,
+      uv: v.uvs.size,
+    })),
+    byTab: Array.from(tabMap.entries())
+      .map(([tabId, v]) => ({ tabId, pv: v.pv, uv: v.uvs.size }))
+      .sort((a, b) => b.pv - a.pv),
+    byDevice,
+    byViewerType,
+    squadActivity: Array.from(squadMap.entries())
+      .map(([memberId, v]) => ({
+        memberId,
+        pv: v.pv,
+        daysActive: v.days.size,
+        lastSeenAt: v.lastSeenAt,
+      }))
+      .sort((a, b) => b.pv - a.pv),
+    recent: rangeRows.slice(0, 40),
+  };
 }

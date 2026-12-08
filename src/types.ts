@@ -229,6 +229,53 @@ export interface MastersPublicState {
   tally: MastersAnonymousTally;
 }
 
+export interface AnalyticsDailyPoint {
+  date: string;
+  pv: number;
+  uv: number;
+}
+
+export interface AnalyticsTabStat {
+  tabId: string;
+  pv: number;
+  uv: number;
+}
+
+export interface AnalyticsSquadActivity {
+  memberId: CoreMemberId;
+  pv: number;
+  daysActive: number;
+  lastSeenAt: string;
+}
+
+export interface AnalyticsRecentView {
+  id: number | string;
+  tabId: string;
+  viewerType: 'squad' | 'registered' | 'guest';
+  squadMemberId?: CoreMemberId | null;
+  viewerLabel: string;
+  deviceType: 'mobile' | 'tablet' | 'desktop';
+  referrer: string;
+  createdAt: string;
+}
+
+export interface SiteAnalyticsSummary {
+  days: number;
+  excludeJmh: boolean;
+  todayPv: number;
+  todayUv: number;
+  rangePv: number;
+  rangeUv: number;
+  allTimePv: number;
+  allTimeUv: number;
+  daily: AnalyticsDailyPoint[];
+  byTab: AnalyticsTabStat[];
+  byDevice: Record<string, number>;
+  byViewerType: Record<string, number>;
+  squadActivity: AnalyticsSquadActivity[];
+  recent: AnalyticsRecentView[];
+}
+
 export interface ClubSyncState {
   claimedMemberIds: CoreMemberId[];
   memberStats: Record<string, MemberStatOverride>;

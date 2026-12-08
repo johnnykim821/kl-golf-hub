@@ -12,6 +12,7 @@ import {
   LogOut,
   UserCheck,
   Shield,
+  BarChart3,
 } from 'lucide-react';
 import newsJson from './data/news.json';
 import coursesJson from './data/courses.json';
@@ -37,12 +38,14 @@ import { GolfGameSection } from './components/GolfGameSection';
 import { RankingsSection } from './components/RankingsSection';
 import { GTourSection } from './components/GTourSection';
 import { AdminUsersSection } from './components/AdminUsersSection';
+import { AdminAnalyticsSection } from './components/AdminAnalyticsSection';
 import { AuthModal } from './components/AuthModal';
 import {
   STORAGE_MODE,
   fetchClubSyncState,
   logoutUser,
   restoreSession,
+  trackPageView,
 } from './services/golfBackend';
 
 type TabId =
@@ -53,7 +56,8 @@ type TabId =
   | 'bukit-jalil'
   | 'squad'
   | 'game'
-  | 'admin-users';
+  | 'admin-users'
+  | 'admin-analytics';
 
 const VALID_TABS: readonly TabId[] = [
   'news',
@@ -64,6 +68,7 @@ const VALID_TABS: readonly TabId[] = [
   'squad',
   'game',
   'admin-users',
+  'admin-analytics',
 ];
 
 function getInitialTabFromHash(): TabId {
@@ -94,6 +99,7 @@ export default function App() {
   const [syncState, setSyncState] = useState<ClubSyncState>(EMPTY_SYNC_STATE);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
+  const [sessionReady, setSessionReady] = useState(false);
 
   const setActiveTab = useCallback((nextTab: TabId) => {
     setActiveTabState(nextTab);
@@ -130,10 +136,20 @@ export default function App() {
 
   useEffect(() => {
     void refreshClubState();
-    void restoreSession().then((u) => {
-      if (u) setCurrentUser(u);
-    });
+    void restoreSession()
+      .then((u) => {
+        if (u) setCurrentUser(u);
+      })
+      .finally(() => {
+        setSessionReady(true);
+      });
   }, [refreshClubState]);
+
+  // Silently record page views once initial session restoration finishes
+  useEffect(() => {
+    if (!sessionReady) return;
+    void trackPageView(activeTab, currentUser);
+  }, [sessionReady, activeTab, currentUser]);
 
   const handleOpenAuth = (mode: 'login' | 'register') => {
     void refreshClubState();
@@ -149,7 +165,7 @@ export default function App() {
   const handleLogout = async () => {
     await logoutUser();
     setCurrentUser(null);
-    if (activeTab === 'admin-users') {
+    if (activeTab === 'admin-users' || activeTab === 'admin-analytics') {
       setActiveTab('news');
     }
   };
@@ -159,6 +175,7 @@ export default function App() {
     ? [
         ...BASE_NAV_TABS,
         { id: 'admin-users' as TabId, label: '用户管理', shortLabel: '用户管理', icon: Shield },
+        { id: 'admin-analytics' as TabId, label: '访问统计', shortLabel: '统计', icon: BarChart3 },
       ]
     : BASE_NAV_TABS;
 
@@ -302,6 +319,12 @@ export default function App() {
             currentUser={currentUser}
             storageMode={STORAGE_MODE}
             onRefreshState={refreshClubState}
+          />
+        )}
+        {activeTab === 'admin-analytics' && isAdmin && (
+          <AdminAnalyticsSection
+            currentUser={currentUser}
+            storageMode={STORAGE_MODE}
           />
         )}
       </main>
