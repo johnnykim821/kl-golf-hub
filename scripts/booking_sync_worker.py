@@ -313,8 +313,8 @@ def sync_from_booking_log(
 
         placeholder_players = [
             {"counter": 1, "guestType": "MEMBER", "name": "JMH", "squadMemberId": "jmh"},
-            {"counter": 2, "guestType": "Guest", "name": "Member Guest", "squadMemberId": None},
-            {"counter": 3, "guestType": "Guest", "name": "Member Guest", "squadMemberId": None},
+            {"counter": 2, "guestType": "待定", "name": "空位", "squadMemberId": None},
+            {"counter": 3, "guestType": "待定", "name": "空位", "squadMemberId": None},
         ]
         sb.report_sync(
             play_date=rec["playDate"],
@@ -364,7 +364,7 @@ def execute_edit_task(
             sb.report_sync(
                 play_date=play_date,
                 edit_status="pending",
-                edit_message="已预约自动改单：待周三凌晨抢到坑并同步订单号后自动执行（期间不会登录球场 App）。",
+                edit_message="已预留本场阵容，待订场确认后同步。",
             )
         except Exception as revert_err:
             log(f"⚠️ 恢复 pending 状态失败: {revert_err}")
@@ -451,17 +451,16 @@ def execute_edit_task(
             except Exception as unlock_err:
                 log(f"⚠️ 解锁异常（订单已提交）: {unlock_err}")
 
-        # 二次回查并脱敏回写 Supabase
+        # 二次回查并脱敏回写 Supabase（网页文案不暴露共号/借号或脚本细节）
         after_header, after_players = client.get_booking_detail(booking_id)
         web_players = sanitize_players_for_web(
             after_players, alias_map, selected_partners, assignments=assignments
         )
         lineup_str = " / ".join(["JMH"] + [p.upper() for p in selected_partners])
-        borrow_suffix = f"（{'，'.join(borrowed_notes)}）" if borrowed_notes else ""
         msg = (
-            f"🎉 已自动同步到 Bukit Jalil 订单 #{booking_id}（"
+            f"✅ 已确认 Bukit Jalil 订单 #{booking_id}（"
             f"{format_tee_time(str(after_header.get('TeeTime') or tee_time))} · "
-            f"Tee {after_header.get('TeeBox') or tee_box}）：{lineup_str}{borrow_suffix}"
+            f"Tee {after_header.get('TeeBox') or tee_box}）：{lineup_str}"
         )
 
         sb.report_sync(
@@ -479,7 +478,7 @@ def execute_edit_task(
         log(msg)
 
     except Exception as exc:
-        err_msg = f"自动改单失败：{exc}"
+        err_msg = f"名单更新未完成：{exc}"
         log(f"❌ {err_msg}")
         try:
             sb.report_sync(

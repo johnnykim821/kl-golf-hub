@@ -326,9 +326,9 @@ BEGIN
   INTO v_effective_booking_id;
 
   IF v_effective_booking_id <> '' THEN
-    v_pending_msg := '已提交改单任务，等待本机脚本 25 秒内自动同步到球场系统...';
+    v_pending_msg := '名单提交处理中，请稍候...';
   ELSE
-    v_pending_msg := '已预约自动改单：待周三凌晨抢到坑并同步订单号后自动执行（期间不会登录球场 App）。';
+    v_pending_msg := '已预留本场阵容，待订场确认后同步。';
   END IF;
 
   INSERT INTO public.kl_weekly_bookings (
@@ -511,7 +511,7 @@ BEGIN
   WITH claimed AS (
     UPDATE public.kl_weekly_bookings
     SET edit_status = 'running',
-        edit_message = '本机脚本已领单，正在调用球场系统更新会员名单...',
+        edit_message = '正在同步更新本场名单...',
         updated_at = now()
     WHERE edit_status = 'pending'
       AND btrim(coalesce(booking_id, '')) <> ''

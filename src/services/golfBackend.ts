@@ -11,19 +11,6 @@ import type {
   WeeklyBookingRecord,
 } from '../types';
 
-export const SHARED_MEMBERSHIP_GROUPS: readonly [CoreMemberId, CoreMemberId][] = [
-  ['clt', 'csl'],
-  ['lmz', 'lj'],
-];
-
-export function getSharedMembershipPeer(memberId: CoreMemberId): CoreMemberId | null {
-  for (const [a, b] of SHARED_MEMBERSHIP_GROUPS) {
-    if (memberId === a) return b;
-    if (memberId === b) return a;
-  }
-  return null;
-}
-
 export const CORE_SQUAD_OPTIONS: { id: CoreMemberId; label: string; subtitle: string }[] = [
   { id: 'adx', label: 'ADX', subtitle: '头号大神 · 实力榜 #1' },
   { id: 'jhm', label: 'JHM', subtitle: '稳健二当家 · 实力榜 #2' },
@@ -878,7 +865,7 @@ export async function adminSubmitBookingEdit(params: {
     selectedPartners: uniquePartners,
     editStatus: 'pending',
     editRequestedAt: new Date().toISOString(),
-    editMessage: '已保存待改单任务（当前为本机演示模式；配置 Supabase 后本机脚本将自动执行）',
+    editMessage: '已保存本场阵容（本机演示模式）',
     updatedAt: new Date().toISOString(),
   }));
 }

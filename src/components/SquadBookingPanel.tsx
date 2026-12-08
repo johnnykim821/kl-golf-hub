@@ -28,7 +28,6 @@ import {
   adminCancelBookingEdit,
   adminSubmitBookingEdit,
   adminUpdateBookingMeta,
-  getSharedMembershipPeer,
   saveBookingRsvp,
 } from '../services/golfBackend';
 
@@ -276,8 +275,8 @@ export function SquadBookingPanel({
       const names = pickedPartners.map((p) => p.toUpperCase()).join(' / ');
       onFlash(
         hasBooking
-          ? `⚡ 已提交改单任务：JMH + ${names}，本机脚本 25 秒内自动更新球场订单！`
-          : `🕒 已预约自动改单：JMH + ${names}，周三抢到坑同步订单号后将自动执行（期间不会登录球场）`,
+          ? `✅ 已提交本场阵容：JMH + ${names}，正在同步更新`
+          : `✅ 已预留本场阵容：JMH + ${names}，待订场确认后同步`,
       );
     } catch (err) {
       onFlash(err instanceof Error ? err.message : '提交改单任务失败');
@@ -291,7 +290,7 @@ export function SquadBookingPanel({
     try {
       await adminCancelBookingEdit(selectedDate);
       await onRefreshState();
-      onFlash('已取消自动改单预约（不影响周三凌晨抢坑）');
+      onFlash('已撤回本次提交');
     } catch (err) {
       onFlash(err instanceof Error ? err.message : '取消失败');
     }
@@ -369,7 +368,7 @@ export function SquadBookingPanel({
       activeRecord.bookingId ? `🎫 订单号：${activeRecord.bookingId}` : '',
       `👥 阵容 (${activeFlightIds.length}/4)：`,
       lineupStr,
-      isSynced ? '✅ 球场 App 会员名单已提交确认' : '📝 阵容确认中',
+      isSynced ? '✅ 本场 4 人名单已确认' : '📝 阵容确认中',
     ].filter(Boolean);
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
@@ -405,43 +404,43 @@ export function SquadBookingPanel({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E3B2B] px-3 py-1 text-xs font-bold text-[#E5C16C]">
               <Flag className="h-3.5 w-3.5" />
-              18 洞下场报名 & 订单同步
+              周六 18 洞约球 & 阵容确认
             </span>
 
             {activeRecord.editStatus === 'synced' && (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                球场会员名单已同步
+                名单已确认
               </span>
             )}
             {isScheduledAutoEdit && (
               <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
                 <Clock className="h-3.5 w-3.5 text-amber-600" />
-                已预约 · 抢到坑后自动改单
+                阵容已预留 · 待订场
               </span>
             )}
             {isEditInFlight && (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                {activeRecord.editStatus === 'running' ? '本机脚本改单中...' : '排队等本机自动改单'}
+                {activeRecord.editStatus === 'running' ? '正在更新名单...' : '名单同步中...'}
               </span>
             )}
             {activeRecord.editStatus === 'failed' && (
               <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-bold text-rose-800">
                 <AlertTriangle className="h-3.5 w-3.5" />
-                改单失败 · 可重试
+                同步未完成 · 可重试
               </span>
             )}
             {activeRecord.editStatus === 'idle' && (
               hasBooking ? (
                 <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
                   <Clock className="h-3.5 w-3.5 text-emerald-600" />
-                  已占坑 · 待提交会员号
+                  已订场 · 待确认名单
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
                   <Clock className="h-3.5 w-3.5 text-amber-600" />
-                  待抢坑 · 尚未出订单
+                  待订场
                 </span>
               )
             )}
@@ -467,7 +466,7 @@ export function SquadBookingPanel({
               </>
             ) : (
               <span className="rounded-lg border border-dashed border-amber-400 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-800">
-                ⏳ 待抢坑（等待周三 00:00 出订单）
+                ⏳ 待订场（尚未出开球时间）
               </span>
             )}
           </div>
@@ -534,11 +533,11 @@ export function SquadBookingPanel({
         {[
           {
             n: 1,
-            title: '周三零点抢坑',
-            badge: hasBooking ? '已抢到' : '待抢坑',
+            title: '确认开球时间',
+            badge: hasBooking ? '已订场' : '待订场',
             desc: hasBooking
               ? `${activeRecord.teeTime || '已出单'}${activeRecord.teeBox ? ` · Tee ${activeRecord.teeBox}` : ''}`
-              : '尚未抢到坑 · 等待周三 00:00',
+              : '等待球场确认时间',
             state: (hasBooking ? 'done' : 'waiting') as 'done' | 'waiting' | 'current' | 'idle',
           },
           {
@@ -547,12 +546,12 @@ export function SquadBookingPanel({
             badge: isRosterFull || isSynced ? '已选齐' : undefined,
             desc:
               isRosterFull || isSynced
-                ? `已选定 4 人阵容`
+                ? '已选定 4 人阵容'
                 : hasAnyPartner
-                  ? `已勾选 ${pickedPartners.length}/3 位球友`
+                  ? `已选 ${pickedPartners.length}/3 位球友`
                   : signedInIds.length > 0
-                    ? `已报名 ${signedInIds.length} 人 · 待队长勾选`
-                    : '队长可直接勾选 1~3 人',
+                    ? `已报名 ${signedInIds.length} 人`
+                    : '待确认同组球友',
             state: (isRosterFull || isSynced ? 'done' : hasAnyPartner || hasBooking ? 'current' : 'idle') as
               | 'done'
               | 'waiting'
@@ -561,17 +560,17 @@ export function SquadBookingPanel({
           },
           {
             n: 3,
-            title: '提交自动改单',
-            badge: isEditInFlight ? '执行中' : isScheduledAutoEdit ? '已预约' : undefined,
+            title: '提交最终名单',
+            badge: isEditInFlight ? '同步中' : isScheduledAutoEdit ? '已预留' : undefined,
             desc: isEditInFlight
-              ? '本机脚本执行中'
+              ? '名单同步更新中'
               : isScheduledAutoEdit
-                ? '待周三出订单后自动执行'
+                ? '已预留，待订场后确认'
                 : isSynced
-                  ? '已删 2 Guest 写会员号'
+                  ? '名单已提交确认'
                   : !hasBooking
-                    ? '可提前保存，抢到坑自动改单'
-                    : `已勾选 ${pickedPartners.length}/3 位 · 可提交`,
+                    ? '可提前选定本场阵容'
+                    : `已选 ${pickedPartners.length}/3 位 · 待提交`,
             state: (isSynced
               ? 'done'
               : isEditInFlight || isScheduledAutoEdit || (hasBooking && hasAnyPartner)
@@ -580,9 +579,9 @@ export function SquadBookingPanel({
           },
           {
             n: 4,
-            title: '正式开球',
+            title: '准时开球',
             badge: isSynced && hasBooking ? '已锁定' : undefined,
-            desc: isSynced && hasBooking ? '4 人会员已锁定' : !hasBooking ? '等待抢坑并改单' : '等待提交确认',
+            desc: isSynced && hasBooking ? '4 人阵容已锁定' : '等待订场与确认',
             state: (isSynced && hasBooking ? 'done' : 'idle') as 'done' | 'waiting' | 'current' | 'idle',
           },
         ].map((step) => {
@@ -647,7 +646,7 @@ export function SquadBookingPanel({
         >
           <div className="mb-2.5 flex items-center justify-between">
             <span className="text-xs font-bold text-[#0E3B2B]">
-              维护 {formatDateShort(selectedDate)} 的球场订单信息（周三抢坑后本机也会自动读取日志同步）
+              维护 {formatDateShort(selectedDate)} 的订场信息
             </span>
             <button
               type="button"
@@ -787,7 +786,6 @@ export function SquadBookingPanel({
             {members.map((m) => {
               const id = m.id as CoreMemberId;
               const signup = activeRecord.signups[id];
-              const peer = getSharedMembershipPeer(id);
               const inFlight = activeFlightIds.includes(id);
               return (
                 <div
@@ -805,12 +803,7 @@ export function SquadBookingPanel({
                       </span>
                       {id === 'jmh' && (
                         <span className="rounded bg-[#0E3B2B] px-1 py-0.5 text-[9px] font-bold text-[#E5C16C]">
-                          主订
-                        </span>
-                      )}
-                      {peer && (
-                        <span className="rounded bg-[#F3F1E8] px-1 py-0.5 text-[9px] font-semibold text-[#64786D]">
-                          与{peer.toUpperCase()}共号
+                          队长
                         </span>
                       )}
                     </div>
@@ -865,7 +858,7 @@ export function SquadBookingPanel({
           <div className="flex items-center justify-between gap-2">
             <h4 className="flex items-center gap-1.5 text-xs font-bold text-[#0E3B2B]">
               <UserCheck className="h-3.5 w-3.5 text-[#14533C]" />
-              {isSynced ? '球场已锁定 4 人会员阵容' : '本组 Flight 1 阵容（1 主订 + 3 会员）'}
+              {isSynced ? '本场已确认 4 人阵容' : '本组 Flight 1 阵容'}
             </h4>
             <span className="font-mono-num rounded-full bg-[#E8F0EC] px-2 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
               {activeFlightIds.length} / 4 人
@@ -893,7 +886,7 @@ export function SquadBookingPanel({
                   }`}
                 >
                   <div className="font-mono-num text-[10px] font-bold text-[#7A5913]">
-                    #{slotIdx + 1} {slotIdx === 0 ? '主订人' : '球友位'}
+                    #{slotIdx + 1} {slotIdx === 0 ? '队长' : '球友位'}
                   </div>
                   {slotMemberId ? (
                     <>
@@ -920,7 +913,7 @@ export function SquadBookingPanel({
                   ) : (
                     <>
                       <div className="mt-1 text-xs font-semibold text-[#94A39A]">待选人</div>
-                      <div className="mt-0.5 text-[10px] text-[#A8B6AE]">Guest 占位</div>
+                      <div className="mt-0.5 text-[10px] text-[#A8B6AE]">空位</div>
                     </>
                   )}
                 </div>
@@ -928,16 +921,13 @@ export function SquadBookingPanel({
             })}
           </div>
 
-          {/* JMH Admin Picker + Auto-Submit to Golf Club Script */}
+          {/* JMH Admin Picker */}
           {isAdmin ? (
             <div className="mt-3 rounded-xl border border-[#0E3B2B]/15 bg-[#F4F8F5] p-3">
               <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0E3B2B]">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#C59B42]" />
-                <span>队长直接勾选本周上场球友（1~3 位）· 提交即触发自动改单</span>
+                <span>队长确认本场上场球友（选 1~3 位）</span>
               </div>
-              <p className="mt-1 text-[10px] text-[#5B6E64]">
-                球友不上网站点报名也没关系：直接勾选 1~3 人点击提交，本机 25 秒内自动删 2 Guest 并写入会员号（共号球友可同时上场，脚本会自动借用未上场球友的空闲会员号）。
-              </p>
 
               <div className="mt-2 grid grid-cols-3 gap-1.5">
                 {orderedCandidates.map((id) => {
@@ -983,27 +973,27 @@ export function SquadBookingPanel({
                   {submittingEdit
                     ? '保存中...'
                     : hasBooking
-                      ? `提交这 ${pickedPartners.length} 位球友到球场订单`
+                      ? `确认并提交这 ${pickedPartners.length} 位球友`
                       : isScheduledAutoEdit
-                        ? `更新预约阵容（${pickedPartners.length} 位 · 抢到坑自动改单）`
-                        : `保存这 ${pickedPartners.length} 位球友（抢到坑后自动改单）`}
+                        ? `更新预留的这 ${pickedPartners.length} 位球友`
+                        : `保存这 ${pickedPartners.length} 位球友阵容`}
                 </button>
 
                 {(activeRecord.editStatus === 'pending' || activeRecord.editStatus === 'failed') && (
                   <button
                     type="button"
-                    title="仅取消本次自动改单预约（不影响周三凌晨抢坑），改为之后手动提交"
+                    title="撤回当前待处理阵容，稍后可重新选择"
                     onClick={() => void handleCancelEdit()}
                     className="cursor-pointer rounded-xl border border-[#14533C]/20 bg-white px-2.5 py-2 text-[11px] font-semibold text-[#5B6E64] hover:bg-stone-50"
                   >
-                    取消自动改单
+                    撤回
                   </button>
                 )}
               </div>
             </div>
           ) : (
             <div className="mt-3 rounded-xl border border-[#14533C]/12 bg-[#FAF9F4] px-3 py-2.5 text-[11px] text-[#5B6E64]">
-              阵容由队长 <strong className="font-mono-num text-[#0E3B2B]">JMH</strong> 确认后一键同步到 Bukit Jalil 球场系统（不对外展示个人会员号）。
+              本周阵容由队长 <strong className="font-mono-num text-[#0E3B2B]">JMH</strong> 统一确认并登记开球名单。
             </div>
           )}
 
