@@ -26,6 +26,7 @@ import {
 } from '../data/equipmentCatalog';
 import { EquipmentBagModal } from './EquipmentBagModal';
 import { SquadBookingPanel } from './SquadBookingPanel';
+import { getMemberCultivation } from '../data/martialArts';
 import type {
   AuthUser,
   ClubSyncState,
@@ -1475,6 +1476,46 @@ export function SquadSection({
                           </div>
                         </div>
                       </div>
+
+                      {(() => {
+                        const cult = getMemberCultivation(m.id, m.pb);
+                        if (!cult) return null;
+                        return (
+                          <div className="mt-2.5 rounded-lg border border-[#C59B42]/30 bg-gradient-to-r from-[#FAF7EE] via-[#FCFBF7] to-[#F4F8F5] px-2.5 py-2">
+                            <div className="flex flex-wrap items-center justify-between gap-1 text-[11px]">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="font-bold text-[#0E3B2B]">
+                                  {cult.skill.icon} {cult.skill.skillName}
+                                </span>
+                                <span className="rounded bg-[#0E3B2B] px-1.5 py-0.5 text-[9px] font-bold text-[#E5C16C]">
+                                  {cult.stageLabel}
+                                </span>
+                              </div>
+                              <span className="font-mono-num text-[10px] font-extrabold text-[#8E640C]">
+                                功力 {cult.percent}%
+                              </span>
+                            </div>
+                            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E5ECE7]">
+                              <div
+                                className={`h-full rounded-full transition-all duration-500 ${
+                                  cult.stageNum >= 7
+                                    ? 'bg-gradient-to-r from-[#C59B42] to-[#E5B84B]'
+                                    : cult.stageNum >= 5
+                                      ? 'bg-gradient-to-r from-[#14533C] to-[#C59B42]'
+                                      : 'bg-[#14533C]'
+                                }`}
+                                style={{ width: `${cult.percent}%` }}
+                              />
+                            </div>
+                            <div className="mt-1 flex flex-wrap items-center justify-between gap-1 text-[10px]">
+                              <span className="text-[#4B6156]">{cult.skill.flavor}</span>
+                              <span className="shrink-0 font-semibold text-[#8E640C]">
+                                {cult.nextMilestoneText}
+                              </span>
+                            </div>
+                          </div>
+                        );
+                      })()}
                     </button>
                   );
                 })}
