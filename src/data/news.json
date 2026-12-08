@@ -1,7 +1,22 @@
 {
-  "updatedAt": "2026-12-08 06:31 MYT",
-  "updatedBy": "本地 Ollama (qwen3.5:9b)",
+  "updatedAt": "2026-12-08 15:22 MYT",
+  "updatedBy": "GitHub Actions RSS 自动同步",
   "items": [
+    {
+      "id": "rss-d291da22dda2",
+      "category": "GEAR",
+      "titleZh": "[球具新品与评测] TaylorMade Reportedly Sold for $2.85 Billion",
+      "titleEn": "TaylorMade Reportedly Sold for $2.85 Billion",
+      "summaryZh": "It’s not a done deal yet. The post TaylorMade Reportedly Sold for $2.85 Billion appeared first on MyGolfSpy .",
+      "keyTakeaway": "速报提示：来自 MyGolfSpy 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-08",
+      "url": "https://mygolfspy.com/news-opinion/taylormade-reportedly-sold-for-2-85-billion/",
+      "tags": [
+        "球具新品与评测",
+        "MyGolfSpy"
+      ]
+    },
     {
       "id": "rss-e1112891a463",
       "category": "LPGA",
@@ -35,51 +50,48 @@
       ]
     },
     {
-      "id": "rss-e2ae12d6027b",
+      "id": "rss-20143b3e2713",
       "category": "PGA",
-      "titleZh": "世界高尔夫名人堂新增六位传奇，布奇·哈蒙入选后难掩激动",
-      "titleEn": "Butch Harmon among 6 new World Golf Hall of Fame inductees — and he was speechless",
-      "summaryZh": "世界高尔夫名人堂近日正式公布六位新晋入选者，其中包括传奇教练但奇·哈蒙、前美巡赛球星吉姆·富里克以及韩国名将殷宝爱等。哈蒙在得知自己入选的消息后表示难以置信，坦言自己对此感到无比荣幸且激动不已。此次入选名单涵盖了不同时代的杰出人物，彰显了该荣誉殿堂对高尔夫运动历史贡献的高度认可。",
-      "keyTakeaway": "球友启示：无论职业还是业余，只要对这项运动倾注了足够的热爱与执着，终会被后人铭记。",
+      "titleZh": "[PGA 巡回赛] David Puig's South Africa win made Rickie Fowler's Masters path clear",
+      "titleEn": "David Puig's South Africa win made Rickie Fowler's Masters path clear",
+      "summaryZh": "Rickie Fowler arrived in the Bahamas chasing the Masters. David Puig's Nedbank win derailed that plan but a path to Augusta remains. The post David Puig’s South Africa win made Rickie Fowler’s Masters path clear appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
       "source": "Golf.com",
       "publishedAt": "2026-12-07",
-      "url": "https://golf.com/news/new-world-golf-hall-fame-inductees/",
+      "url": "https://golf.com/news/rickie-fowler-masters-owgr-david-puig/",
       "tags": [
-        "名人堂",
-        "布奇·哈蒙",
-        "吉姆·富里克"
-      ]
-    },
-    {
-      "id": "rss-9d0a2efbb211",
-      "category": "GEAR",
-      "titleZh": "史柯蒂·谢弗尔再夺冠军，泰勒梅 Qi4D 一号木成定装之选",
-      "titleEn": "Scottie Scheffler wins again — and still has TaylorMade Qi4D driver in bag",
-      "summaryZh": "尽管斯科蒂·谢弗尔此前常因更换球杆而引发话题，但此次夺冠后他似乎已正式确立对泰勒梅 Qi4D 一号木的长期承诺。这位世界排名第一的高尔夫球手在赢得比赛后，其装备包中依然保留着这款球杆，显示出他对该型号的高度信任与稳定性认可。",
-      "keyTakeaway": "业余球友不必盲目追逐最新科技，找到适合自己挥杆特性的稳定球杆并坚持使用，往往比频繁更换更能提升成绩。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-07",
-      "url": "https://golf.com/gear/scottie-scheffler-2026-hero-win-clubs/",
-      "tags": [
-        "装备评测",
         "PGA 巡回赛",
-        "泰勒梅"
+        "Golf.com"
       ]
     },
     {
-      "id": "rss-7f1cfbd4d07c",
-      "category": "DP_WORLD",
-      "titleZh": "前 LIV 球星尼曼澳网夺冠后遭欧巡赛停赛",
-      "titleEn": "Ex-LIV star suspended by DP World Tour following victory",
-      "summaryZh": "前 LIV 高尔夫明星豪尔赫·尼曼（Joaquin Niemann）在周日赢得 2026 年澳大利亚公开赛冠军后，随即被 DP World Tour（DP 世界巡回赛）宣布暂停参赛资格。这一决定发生在其夺冠消息公布之后，引发了关于赛事纪律与球员身份合规性的关注。",
-      "keyTakeaway": "球友启示：业余球友在追求成绩时更需明白，规则红线是职业生涯的底线，切勿因一时冲动触碰职业操守的禁区。",
+      "id": "rss-2a3862aafec8",
+      "category": "GEAR",
+      "titleZh": "[球具新品与评测] What we can learn from Tiger Woods’ golf ball fitting",
+      "titleEn": "What we can learn from Tiger Woods’ golf ball fitting",
+      "summaryZh": "Tiger Woods’ Bridgestone golf ball fitting reveals why he prioritizes spin, shot selection and versatility alongside distance off the tee. The post What we can learn from Tiger Woods’ golf ball fitting appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
       "source": "Golf.com",
       "publishedAt": "2026-12-07",
-      "url": "https://golf.com/news/ex-liv-star-suspended-dp-world-tour-victory/",
+      "url": "https://golf.com/gear/golf-balls/tiger-woods-golf-ball-fitting-philosophies/",
       "tags": [
-        "DP World Tour",
-        "LIV 高尔夫",
-        "赛事纪律"
+        "球具新品与评测",
+        "Golf.com"
+      ]
+    },
+    {
+      "id": "rss-d8ccff35c3d0",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] Tiger Woods became emotional at Hero. His old highlights were being played",
+      "titleEn": "Tiger Woods became emotional at Hero. His old highlights were being played",
+      "summaryZh": "Tiger Woods became emotional on Sunday at the Hero World Challenge. Why? His old highlights were being played. The post Tiger Woods became emotional at Hero. His old highlights were being played appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-07",
+      "url": "https://golf.com/news/tiger-woods-emotional-hero-highlights/",
+      "tags": [
+        "球星动态",
+        "Golf.com"
       ]
     },
     {
@@ -115,22 +127,6 @@
       ]
     },
     {
-      "id": "rss-e4ef21182fe1",
-      "category": "PLAYERS",
-      "titleZh": "皇家圣大卫球场焕新升级：威尔士传奇球道为何值得每位球手即刻造访",
-      "titleEn": "The Revered Yet Still Slightly Under-The-Radar Welsh Links I’d Urge Every Golfer To Visit (Especially Now)",
-      "summaryZh": "Golf Monthly 记者杰里米·埃卢伍德深入探访了位于哈雷奇的皇家圣大卫高尔夫俱乐部，详细报道了该球场近期为维持其卓越状态所进行的关键维护工程。作为威尔士备受推崇却仍稍显低调的 Links 风格球道，皇家圣大卫在保留传统风貌的同时，通过最新修缮确保了每一洞的高水准体验。文章特别强调了在当前赛季背景下，亲临此地感受其独特地形与草皮质感的必要性。",
-      "keyTakeaway": "球友启示：与其追逐热门锦标赛，不如趁球场刚完成维护、状态巅峰时去皇家圣大卫这类经典 Links 球场，找回最纯粹的高尔夫乐趣。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-07",
-      "url": "https://www.golfmonthly.com/courses/uk-and-ireland/the-revered-yet-still-slightly-under-the-radar-welsh-links-id-urge-every-golfer-to-visit-especially-now",
-      "tags": [
-        "Royal St David's",
-        "Links 风格",
-        "球场维护"
-      ]
-    },
-    {
       "id": "rss-5c869ebf471c",
       "category": "GEAR",
       "titleZh": "斯科特·谢弗勒夺冠利器揭秘：TaylorMade Qi4D 一号木与定制杆身详解",
@@ -163,22 +159,6 @@
       ]
     },
     {
-      "id": "rss-0c1d79f94588",
-      "category": "GEAR",
-      "titleZh": "好市多 Kirkland 四片式高尔夫球即将上市，正式通过 USGA 认证",
-      "titleEn": "Attention Costco Shoppers! A new Kirkland 4-piece golf ball is coming",
-      "summaryZh": "Kirkland Signature Tour Performance 四片式高尔夫球已正式登陆美国高尔夫协会（USGA）合规清单。这是 Costco 继多次尝试后推出的第三款四片式高尔夫球。若十二月的合规名单是可靠预测，该公司即将推出这款新球的消息属实。",
-      "keyTakeaway": "对于追求极致性价比的业余球友，关注大卖场品牌的合规新品往往是打破高端球垄断、提升实战体验的低成本捷径。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-07",
-      "url": "https://mygolfspy.com/news-opinion/attention-costco-shoppers-a-new-kirkland-4-piece-golf-ball-is-coming/",
-      "tags": [
-        "球具评测",
-        "好市多",
-        "四片式高尔夫球"
-      ]
-    },
-    {
       "id": "rss-b57e5d9828fb",
       "category": "DP_WORLD",
       "titleZh": "罗里·麦克罗伊：若欧巡顺利，2027 莱德杯后考虑休赛数月",
@@ -192,6 +172,21 @@
         "DP World Tour",
         "莱德杯",
         "麦克罗伊"
+      ]
+    },
+    {
+      "id": "rss-8285265e5eb1",
+      "category": "DP_WORLD",
+      "titleZh": "[DP 欧巡赛] Puig pips Rose to win Nedbank Golf Challenge",
+      "titleEn": "Puig pips Rose to win Nedbank Golf Challenge",
+      "summaryZh": "Spain's David Puig pips Justin Rose to win the Nedbank Golf Challenge and finish one shot in front of the Briton.",
+      "keyTakeaway": "速报提示：来自 BBC Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "BBC Golf",
+      "publishedAt": "2026-12-06",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/cmy0x1rd2yr4o?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "DP 欧巡赛",
+        "BBC Golf"
       ]
     }
   ]
