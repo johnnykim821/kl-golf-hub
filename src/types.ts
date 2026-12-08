@@ -205,6 +205,30 @@ export interface WeeklyBookingRecord {
   updatedAt?: string;
 }
 
+export interface MastersBallot {
+  dates: string[];
+  formats: string[];
+  handicaps: Partial<Record<CoreMemberId, number>>;
+  pairingStrategy: string;
+  preferredPairs: string[];
+  updatedAt?: string;
+}
+
+export interface MastersAnonymousTally {
+  totalVoters: number;
+  dateCounts: Record<string, number>;
+  formatCounts: Record<string, number>;
+  handicapCounts: Record<string, Record<string, number>>;
+  pairingStrategyCounts: Record<string, number>;
+  pairCounts: Record<string, number>;
+}
+
+export interface MastersPublicState {
+  eventId: string;
+  signups: Partial<Record<CoreMemberId, BookingSignupEntry>>;
+  tally: MastersAnonymousTally;
+}
+
 export interface ClubSyncState {
   claimedMemberIds: CoreMemberId[];
   memberStats: Record<string, MemberStatOverride>;
@@ -213,6 +237,7 @@ export interface ClubSyncState {
   bags?: Record<string, Record<string, unknown>>;
   gamePbs?: GamePbEntry[];
   weeklyBookings?: WeeklyBookingRecord[];
+  masters2026?: MastersPublicState;
 }
 
 export type StorageMode = 'supabase' | 'local';

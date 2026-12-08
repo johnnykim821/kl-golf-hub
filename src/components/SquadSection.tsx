@@ -26,6 +26,7 @@ import {
 } from '../data/equipmentCatalog';
 import { EquipmentBagModal } from './EquipmentBagModal';
 import { SquadBookingPanel } from './SquadBookingPanel';
+import { MastersTournamentPanel } from './MastersTournamentPanel';
 import { getMemberCultivation } from '../data/martialArts';
 import type {
   AuthUser,
@@ -917,6 +918,16 @@ export function SquadSection({
         onRefreshState={onRefreshState}
         onFlash={flash}
         onPrefillRound={openPrefilledRoundForm}
+      />
+
+      {/* 2026 Year-End Championship: Bukit Jalil Masters */}
+      <MastersTournamentPanel
+        members={mergedMembers}
+        mastersState={syncState.masters2026}
+        currentUser={currentUser}
+        onOpenAuth={onOpenAuth}
+        onRefreshState={onRefreshState}
+        onFlash={flash}
       />
 
       {/* Main Analytics + Leaderboard */}

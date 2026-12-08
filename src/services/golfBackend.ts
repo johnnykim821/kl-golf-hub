@@ -5,6 +5,9 @@ import type {
   CoreMemberId,
   GamePbEntry,
   GamePbPlayerType,
+  MastersAnonymousTally,
+  MastersBallot,
+  MastersPublicState,
   MemberStatOverride,
   RoundRecord,
   StorageMode,
@@ -36,6 +39,8 @@ const LOCAL_AVATARS_KEY = 'kl_golf_local_avatars_v1';
 const LOCAL_BAGS_KEY = 'kl_golf_local_bags_v1';
 const LOCAL_GAME_PBS_KEY = 'kl_golf_local_game_pbs_v1';
 const LOCAL_BOOKINGS_KEY = 'kl_golf_local_bookings_v1';
+const LOCAL_MASTERS_SIGNUPS_KEY = 'kl_golf_local_masters_signups_v1';
+const LOCAL_MASTERS_BALLOTS_KEY = 'kl_golf_local_masters_ballots_v1';
 const LOCAL_GUEST_ID_KEY = 'kl_golf_guest_browser_id_v1';
 const LOCAL_GUEST_MAP_KEY = 'kl_golf_local_guest_nums_v1';
 
@@ -185,11 +190,53 @@ function mergeGamePbLists(localList: GamePbEntry[], cloudList: GamePbEntry[]): G
   );
 }
 
+function buildLocalMastersState(): MastersPublicState {
+  const signups = readJson<MastersPublicState['signups']>(LOCAL_MASTERS_SIGNUPS_KEY, {});
+  const ballots = readJson<Record<string, MastersBallot>>(LOCAL_MASTERS_BALLOTS_KEY, {});
+  const tally: MastersAnonymousTally = {
+    totalVoters: Object.keys(ballots).length,
+    dateCounts: {},
+    formatCounts: {},
+    handicapCounts: {},
+    pairingStrategyCounts: {},
+    pairCounts: {},
+  };
+
+  for (const b of Object.values(ballots)) {
+    for (const d of b.dates ?? []) {
+      tally.dateCounts[d] = (tally.dateCounts[d] ?? 0) + 1;
+    }
+    for (const f of b.formats ?? []) {
+      tally.formatCounts[f] = (tally.formatCounts[f] ?? 0) + 1;
+    }
+    for (const [mId, strokes] of Object.entries(b.handicaps ?? {})) {
+      if (strokes === undefined || strokes === null) continue;
+      if (!tally.handicapCounts[mId]) tally.handicapCounts[mId] = {};
+      const key = String(strokes);
+      tally.handicapCounts[mId][key] = (tally.handicapCounts[mId][key] ?? 0) + 1;
+    }
+    if (b.pairingStrategy) {
+      tally.pairingStrategyCounts[b.pairingStrategy] =
+        (tally.pairingStrategyCounts[b.pairingStrategy] ?? 0) + 1;
+    }
+    for (const pair of b.preferredPairs ?? []) {
+      tally.pairCounts[pair] = (tally.pairCounts[pair] ?? 0) + 1;
+    }
+  }
+
+  return {
+    eventId: 'masters-2026',
+    signups,
+    tally,
+  };
+}
+
 export async function fetchClubSyncState(): Promise<ClubSyncState> {
   const localAvatars = readJson<Record<string, Record<string, string>>>(LOCAL_AVATARS_KEY, {});
   const localBags = readJson<Record<string, Record<string, unknown>>>(LOCAL_BAGS_KEY, {});
   const localGamePbs = readJson<GamePbEntry[]>(LOCAL_GAME_PBS_KEY, []);
   const localBookings = readJson<WeeklyBookingRecord[]>(LOCAL_BOOKINGS_KEY, []);
+  const localMasters = buildLocalMastersState();
 
   if (STORAGE_MODE === 'supabase') {
     const cloud = await supabaseRpc<ClubSyncState>('kl_get_state');
@@ -202,6 +249,7 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
       bags: { ...localBags, ...cloudBags },
       gamePbs: mergeGamePbLists(localGamePbs, cloud.gamePbs ?? []),
       weeklyBookings: cloud.weeklyBookings ?? localBookings,
+      masters2026: cloud.masters2026 ?? localMasters,
     };
   }
 
@@ -219,6 +267,7 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
     bags: localBags,
     gamePbs: localGamePbs,
     weeklyBookings: localBookings,
+    masters2026: localMasters,
   };
 }
 
@@ -926,4 +975,92 @@ export async function adminCancelBookingEdit(playDate: string): Promise<void> {
     editMessage: '',
     updatedAt: new Date().toISOString(),
   }));
+}
+
+// ============================================================================
+// Bukit Jalil Masters 2026 — Registration & Anonymous Voting
+// ============================================================================
+
+export async function saveMastersRsvp(
+  status: BookingRsvpStatus,
+  note = '',
+  targetMemberId?: CoreMemberId,
+): Promise<void> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先使用 7 位核心球友账号登录');
+
+  if (STORAGE_MODE === 'supabase') {
+    await supabaseRpc('kl_masters_rsvp', {
+      p_token: token,
+      p_status: status,
+      p_note: note.trim(),
+      p_target_member_id: targetMemberId ?? null,
+    });
+    return;
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const caller = users.find((u) => u.id === token)?.squadMemberId ?? null;
+  if (!caller) throw new Error('仅 7 位核心球友登录后可报名');
+  const target = targetMemberId ?? caller;
+  if (target !== caller && caller !== 'jmh') {
+    throw new Error('只能修改自己的参赛状态');
+  }
+  const signups = readJson<MastersPublicState['signups']>(LOCAL_MASTERS_SIGNUPS_KEY, {});
+  signups[target] = {
+    status,
+    note: note.trim().slice(0, 60),
+    updatedAt: new Date().toISOString(),
+  };
+  writeJson(LOCAL_MASTERS_SIGNUPS_KEY, signups);
+}
+
+export async function fetchMyMastersBallot(): Promise<MastersBallot | null> {
+  const token = getStoredToken();
+  if (!token) return null;
+
+  if (STORAGE_MODE === 'supabase') {
+    try {
+      return await supabaseRpc<MastersBallot | null>('kl_masters_get_my_ballot', {
+        p_token: token,
+      });
+    } catch {
+      return null;
+    }
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const caller = users.find((u) => u.id === token)?.squadMemberId ?? null;
+  if (!caller) return null;
+  const ballots = readJson<Record<string, MastersBallot>>(LOCAL_MASTERS_BALLOTS_KEY, {});
+  return ballots[caller] ?? null;
+}
+
+export async function submitMastersBallot(ballot: MastersBallot): Promise<MastersBallot> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请先使用 7 位核心球友账号登录后再投票');
+
+  if (STORAGE_MODE === 'supabase') {
+    const res = await supabaseRpc<{ myBallot: MastersBallot }>('kl_masters_submit_ballot', {
+      p_token: token,
+      p_dates: ballot.dates,
+      p_formats: ballot.formats,
+      p_handicaps: ballot.handicaps,
+      p_pairing_strategy: ballot.pairingStrategy,
+      p_preferred_pairs: ballot.preferredPairs,
+    });
+    return res.myBallot;
+  }
+
+  const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
+  const caller = users.find((u) => u.id === token)?.squadMemberId ?? null;
+  if (!caller) throw new Error('仅 7 位核心球友登录后可投票');
+  const ballots = readJson<Record<string, MastersBallot>>(LOCAL_MASTERS_BALLOTS_KEY, {});
+  const saved: MastersBallot = {
+    ...ballot,
+    updatedAt: new Date().toISOString(),
+  };
+  ballots[caller] = saved;
+  writeJson(LOCAL_MASTERS_BALLOTS_KEY, ballots);
+  return saved;
 }
