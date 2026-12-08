@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   Award,
+  BarChart3,
   Calendar,
   Check,
+  Copy,
   Crown,
   EyeOff,
   Flame,
@@ -41,7 +43,7 @@ interface MastersTournamentPanelProps {
   onFlash: (msg: string) => void;
 }
 
-type VoteTabId = 'dates' | 'formats' | 'handicaps' | 'pairings';
+type VoteTabId = 'dates' | 'formats' | 'handicaps' | 'pairings' | 'summary';
 
 const MASTERS_DATE_OPTIONS = [
   { id: '2026-12-25', label: '12/25', full: '2026-12-25', day: '周五', tag: '圣诞节' },
@@ -219,6 +221,7 @@ export function MastersTournamentPanel({
 
   const [activeTab, setActiveTab] = useState<VoteTabId>('dates');
   const [savingRsvpKey, setSavingRsvpKey] = useState<string | null>(null);
+  const [copiedSummary, setCopiedSummary] = useState(false);
 
   // My anonymous ballot draft (only loaded for self; nobody else can read it)
   const [draft, setDraft] = useState<MastersBallot>(EMPTY_BALLOT);
@@ -319,6 +322,109 @@ export function MastersTournamentPanel({
         .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])),
     [state.tally.pairCounts],
   );
+
+  const rankedDates = useMemo(
+    () =>
+      [...MASTERS_DATE_OPTIONS]
+        .map((opt) => ({ ...opt, votes: state.tally.dateCounts[opt.id] ?? 0 }))
+        .sort((a, b) => b.votes - a.votes || a.id.localeCompare(b.id)),
+    [state.tally.dateCounts],
+  );
+
+  const rankedFormats = useMemo(
+    () =>
+      [...MASTERS_FORMAT_OPTIONS]
+        .map((opt) => ({ ...opt, votes: state.tally.formatCounts[opt.id] ?? 0 }))
+        .sort((a, b) => b.votes - a.votes),
+    [state.tally.formatCounts],
+  );
+
+  const rankedStrategies = useMemo(
+    () =>
+      [...PAIRING_STRATEGY_OPTIONS]
+        .map((opt) => ({ ...opt, votes: state.tally.pairingStrategyCounts[opt.id] ?? 0 }))
+        .sort((a, b) => b.votes - a.votes),
+    [state.tally.pairingStrategyCounts],
+  );
+
+  const handicapSummaryRows = useMemo(
+    () =>
+      HANDICAP_CONFIG.map((cfg) => {
+        const counts = state.tally.handicapCounts[cfg.memberId] ?? {};
+        const total = Object.values(counts).reduce((a, b) => a + b, 0);
+        let sum = 0;
+        let topOption: number | null = cfg.fixed === 0 ? 0 : null;
+        let topVotes = 0;
+        for (const s of cfg.options) {
+          const c = counts[String(s)] ?? 0;
+          sum += s * c;
+          if (c > topVotes) {
+            topVotes = c;
+            topOption = s;
+          }
+        }
+        return {
+          ...cfg,
+          pb: memberById.get(cfg.memberId)?.pb,
+          totalVotes: total,
+          topOption,
+          topVotes,
+          avg: total > 0 ? (sum / total).toFixed(1) : null,
+          breakdown: cfg.options.map((s) => ({ stroke: s, votes: counts[String(s)] ?? 0 })),
+        };
+      }),
+    [state.tally.handicapCounts, memberById],
+  );
+
+  const handleCopySummary = async () => {
+    const dateLine =
+      rankedDates
+        .filter((d) => d.votes > 0)
+        .slice(0, 3)
+        .map((d) => `${d.full}(${d.votes}票)`)
+        .join(' / ') || '暂无投票';
+    const formatLine =
+      rankedFormats
+        .filter((f) => f.votes > 0)
+        .slice(0, 3)
+        .map((f) => `${f.name}(${f.votes}票)`)
+        .join(' / ') || '暂无投票';
+    const hcpLines = handicapSummaryRows.map((row) => {
+      if (row.fixed === 0) return `  · ${row.memberId.toUpperCase()}: 固定 0 杆`;
+      if (row.topOption === null) return `  · ${row.memberId.toUpperCase()}: 待投票`;
+      const topLabel = row.topOption === 0 ? '0杆' : `+${row.topOption}杆`;
+      return `  · ${row.memberId.toUpperCase()}: 票王 ${topLabel}（均值 ${row.avg}）`;
+    });
+    const strategyTop = rankedStrategies[0]?.votes
+      ? `${rankedStrategies[0].name}(${rankedStrategies[0].votes}票)`
+      : '暂无投票';
+    const pairsLine =
+      rankedPairs
+        .slice(0, 4)
+        .map(([k, cnt]) => `${formatPairLabel(k)}(${cnt}票)`)
+        .join(' / ') || '暂无推荐';
+
+    const text = [
+      '🏆 Bukit Jalil Masters 2026 · 匿名投票实时战报',
+      `👥 参赛报名：${confirmedCount}/7 人 | 已投票：${state.tally.totalVoters}/7 人`,
+      `📅 领先日期：${dateLine}`,
+      `⛳ 领先赛制：${formatLine}`,
+      '⚖️ 个人赛让杆参考：',
+      ...hcpLines,
+      `🤝 分组方式领先：${strategyTop}`,
+      `🔥 热门搭伙组合：${pairsLine}`,
+      '👉 还没投票的球友快上网站投出你的匿名一票！',
+    ].join('\n');
+
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedSummary(true);
+      setTimeout(() => setCopiedSummary(false), 2000);
+      onFlash('📋 已复制 Bukit Jalil Masters 投票战报，可直接粘贴到球友群！');
+    } catch {
+      onFlash('复制失败，请手动复制');
+    }
+  };
 
   const handleRsvp = async (status: BookingRsvpStatus, targetId?: CoreMemberId) => {
     if (!myMemberId) {
@@ -655,6 +761,12 @@ export function MastersTournamentPanel({
                     draft.pairingStrategy || draft.preferredPairs.length > 0
                       ? `${(draft.pairingStrategy ? 1 : 0) + draft.preferredPairs.length}`
                       : undefined,
+                },
+                {
+                  id: 'summary' as VoteTabId,
+                  icon: BarChart3,
+                  label: '投票结果总览',
+                  badge: `${state.tally.totalVoters}/7`,
                 },
               ].map((tab) => {
                 const Icon = tab.icon;
@@ -1076,6 +1188,243 @@ export function MastersTournamentPanel({
                       还没有人推荐两两组合，快选一对你最想看的梦幻搭档投出第一票！
                     </p>
                   )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 5: Anonymous Voting Summary Dashboard */}
+          {activeTab === 'summary' && (
+            <div className="mt-3 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#C59B42]/35 bg-[#FAF8F1] px-3.5 py-2.5">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#0E3B2B]">
+                  <BarChart3 className="h-4 w-4 text-[#C59B42]" />
+                  <span>实时匿名汇总看板</span>
+                  <span className="font-mono-num rounded-full bg-[#0E3B2B] px-2 py-0.5 text-[10px] text-[#E5C16C]">
+                    已投票 {state.tally.totalVoters} / 7 人
+                  </span>
+                  <span className="text-[11px] font-normal text-[#5B6E64]">
+                    （仅展示汇总票数，不公开任何个人选择）
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => void onRefreshState()}
+                    className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1 text-[11px] font-bold text-[#0E3B2B] hover:bg-[#E8F0EC]"
+                  >
+                    <RefreshCw className="h-3 w-3" />
+                    刷新结果
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopySummary()}
+                    className="cursor-pointer inline-flex items-center gap-1 rounded-lg bg-[#0E3B2B] px-3 py-1 text-[11px] font-bold text-[#E5C16C] hover:bg-[#14533C]"
+                  >
+                    {copiedSummary ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                    {copiedSummary ? '已复制战报' : '复制战报发群'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid gap-3 lg:grid-cols-2">
+                {/* 1. Date Leaderboard */}
+                <div className="rounded-xl border border-[#14533C]/15 bg-[#FCFBF8] p-3.5">
+                  <h4 className="flex items-center gap-1.5 text-xs font-extrabold text-[#0E3B2B]">
+                    <Calendar className="h-3.5 w-3.5 text-[#C59B42]" />
+                    ① 决赛日期得票排行
+                  </h4>
+                  <div className="mt-2.5 space-y-2">
+                    {rankedDates.map((d, idx) => {
+                      const pct = d.votes > 0 ? Math.max(10, Math.round((d.votes / maxDateVotes) * 100)) : 0;
+                      const isLeader = idx === 0 && d.votes > 0;
+                      return (
+                        <div key={d.id} className="space-y-1">
+                          <div className="flex items-center justify-between text-xs">
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-mono-num text-[10px] font-bold text-[#8E640C]">
+                                #{idx + 1}
+                              </span>
+                              <span className="font-mono-num font-bold text-[#0E3B2B]">
+                                {d.full}
+                              </span>
+                              <span className="text-[11px] text-[#5B6E64]">
+                                {d.day} · {d.tag}
+                              </span>
+                              {isLeader && (
+                                <span className="rounded bg-[#FAF2DC] px-1.5 py-0.5 text-[9px] font-extrabold text-[#8E640C]">
+                                  领先
+                                </span>
+                              )}
+                            </div>
+                            <span className="font-mono-num font-extrabold text-[#0E3B2B]">
+                              {d.votes} 票
+                            </span>
+                          </div>
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E5ECE7]">
+                            <div
+                              className={`h-full rounded-full ${
+                                isLeader
+                                  ? 'bg-gradient-to-r from-[#C59B42] to-[#E5B84B]'
+                                  : 'bg-[#14533C]'
+                              }`}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 2. Format Leaderboard */}
+                <div className="rounded-xl border border-[#14533C]/15 bg-[#FCFBF8] p-3.5">
+                  <h4 className="flex items-center gap-1.5 text-xs font-extrabold text-[#0E3B2B]">
+                    <Trophy className="h-3.5 w-3.5 text-[#C59B42]" />
+                    ② 比赛方式得票排行
+                  </h4>
+                  <div className="mt-2.5 space-y-2">
+                    {rankedFormats.slice(0, 6).map((f, idx) => {
+                      const pct = f.votes > 0 ? Math.max(10, Math.round((f.votes / maxFormatVotes) * 100)) : 0;
+                      const isLeader = idx === 0 && f.votes > 0;
+                      return (
+                        <div key={f.id} className="space-y-1">
+                          <div className="flex items-center justify-between text-xs">
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-mono-num text-[10px] font-bold text-[#8E640C]">
+                                #{idx + 1}
+                              </span>
+                              <span className="font-bold text-[#0E3B2B]">{f.name}</span>
+                              <span className="rounded bg-[#E8F0EC] px-1.5 py-0.5 text-[9px] font-semibold text-[#3C5045]">
+                                {f.category}
+                              </span>
+                              {isLeader && (
+                                <span className="rounded bg-[#FAF2DC] px-1.5 py-0.5 text-[9px] font-extrabold text-[#8E640C]">
+                                  领先
+                                </span>
+                              )}
+                            </div>
+                            <span className="font-mono-num font-extrabold text-[#0E3B2B]">
+                              {f.votes} 票
+                            </span>
+                          </div>
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E5ECE7]">
+                            <div
+                              className={`h-full rounded-full ${
+                                isLeader
+                                  ? 'bg-gradient-to-r from-[#C59B42] to-[#E5B84B]'
+                                  : 'bg-[#14533C]'
+                              }`}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 3. Handicap Consensus Table */}
+                <div className="rounded-xl border border-[#14533C]/15 bg-[#FCFBF8] p-3.5">
+                  <h4 className="flex items-center gap-1.5 text-xs font-extrabold text-[#0E3B2B]">
+                    <Scale className="h-3.5 w-3.5 text-[#C59B42]" />
+                    ③ 个人赛 7 人让杆参考表（票王 & 均值）
+                  </h4>
+                  <div className="mt-2.5 space-y-1.5">
+                    {handicapSummaryRows.map((row) => (
+                      <div
+                        key={row.memberId}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#14533C]/10 bg-white px-2.5 py-1.5 text-xs"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono-num w-9 font-extrabold text-[#0E3B2B]">
+                            {row.memberId.toUpperCase()}
+                          </span>
+                          <span className="font-mono-num text-[10px] text-[#64786D]">
+                            PB {row.pb ?? '-'}
+                          </span>
+                          {row.fixed !== 0 && (
+                            <div className="hidden items-center gap-1 sm:flex">
+                              {row.breakdown.map((b) => (
+                                <span
+                                  key={b.stroke}
+                                  className="font-mono-num rounded bg-[#F5F3EC] px-1.5 py-0.5 text-[10px] text-[#4B6156]"
+                                >
+                                  {b.stroke === 0 ? '0' : `+${b.stroke}`}:{b.votes}票
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                        <div className="font-mono-num text-right">
+                          {row.fixed === 0 ? (
+                            <span className="rounded bg-[#0E3B2B] px-2 py-0.5 text-[10px] font-bold text-[#E5C16C]">
+                              固定 0 杆
+                            </span>
+                          ) : row.topOption !== null ? (
+                            <span className="text-[11px] font-extrabold text-[#8E640C]">
+                              票王 {row.topOption === 0 ? '0杆' : `+${row.topOption}杆`}
+                              <span className="ml-1.5 font-normal text-[#5B6E64]">
+                                (均值 {row.avg})
+                              </span>
+                            </span>
+                          ) : (
+                            <span className="text-[10px] text-[#94A39A]">暂无票数</span>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 4. Pairing Strategy + Top Pairs */}
+                <div className="rounded-xl border border-[#14533C]/15 bg-[#FCFBF8] p-3.5">
+                  <h4 className="flex items-center gap-1.5 text-xs font-extrabold text-[#0E3B2B]">
+                    <Handshake className="h-3.5 w-3.5 text-[#C59B42]" />
+                    ④ 分组赛分队方式 & 热门两两搭档
+                  </h4>
+
+                  <div className="mt-2.5 space-y-1.5">
+                    {rankedStrategies.map((st, idx) => (
+                      <div
+                        key={st.id}
+                        className="flex items-center justify-between rounded-lg border border-[#14533C]/10 bg-white px-2.5 py-1.5 text-xs"
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-mono-num text-[10px] font-bold text-[#8E640C]">
+                            #{idx + 1}
+                          </span>
+                          <span className="font-bold text-[#0E3B2B]">{st.name}</span>
+                        </div>
+                        <span className="font-mono-num font-extrabold text-[#0E3B2B]">
+                          {st.votes} 票
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-3 border-t border-[#14533C]/10 pt-2.5">
+                    <div className="text-[11px] font-bold text-[#3C5045]">🔥 匿名热门搭伙 CP Top 6</div>
+                    {rankedPairs.length > 0 ? (
+                      <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+                        {rankedPairs.slice(0, 6).map(([pairKey, cnt], idx) => (
+                          <div
+                            key={pairKey}
+                            className="flex items-center justify-between rounded-lg border border-[#C59B42]/30 bg-[#FAF7EE] px-2.5 py-1 text-xs"
+                          >
+                            <span className="font-mono-num font-extrabold text-[#0E3B2B]">
+                              #{idx + 1} {formatPairLabel(pairKey)}
+                            </span>
+                            <span className="font-mono-num text-[10px] font-bold text-[#8E640C]">
+                              {cnt} 票
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="mt-1 text-[11px] text-[#7A8D82]">暂无搭伙组合投票。</p>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
