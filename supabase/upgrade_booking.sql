@@ -199,6 +199,8 @@ DECLARE
   v_clean_date text := btrim(coalesce(p_play_date, ''));
   v_clean_status text := lower(btrim(coalesce(p_status, '')));
   v_entry jsonb;
+  v_effective_booking_id text;
+  v_pending_msg text;
   v_saved public.kl_weekly_bookings%ROWTYPE;
 BEGIN
   SELECT u.squad_member_id
@@ -270,6 +272,8 @@ DECLARE
   v_partners text[];
   v_partner text;
   v_clean_partners text[] := ARRAY[]::text[];
+  v_effective_booking_id text;
+  v_pending_msg text;
   v_saved public.kl_weekly_bookings%ROWTYPE;
 BEGIN
   SELECT u.squad_member_id
@@ -314,6 +318,19 @@ BEGIN
 
   -- 共用会员号球友允许同时上场；由本机脚本自动从未上场球友中借用空闲会员号补齐
 
+  SELECT coalesce(
+    NULLIF(btrim(coalesce(p_booking_id, '')), ''),
+    (SELECT NULLIF(btrim(booking_id), '') FROM public.kl_weekly_bookings WHERE play_date = v_clean_date),
+    ''
+  )
+  INTO v_effective_booking_id;
+
+  IF v_effective_booking_id <> '' THEN
+    v_pending_msg := '已提交改单任务，等待本机脚本 25 秒内自动同步到球场系统...';
+  ELSE
+    v_pending_msg := '已预约自动改单：待周三凌晨抢到坑并同步订单号后自动执行（期间不会登录球场 App）。';
+  END IF;
+
   INSERT INTO public.kl_weekly_bookings (
     play_date,
     booking_id,
@@ -326,12 +343,12 @@ BEGIN
   )
   VALUES (
     v_clean_date,
-    btrim(coalesce(p_booking_id, '')),
+    v_effective_booking_id,
     coalesce(p_require_buggy, false),
     to_jsonb(v_clean_partners),
     'pending',
     now(),
-    '已提交改单任务，等待本机脚本自动同步到球场系统...',
+    v_pending_msg,
     now()
   )
   ON CONFLICT (play_date) DO UPDATE SET
@@ -344,7 +361,7 @@ BEGIN
     edit_status = 'pending',
     edit_requested_at = now(),
     edit_completed_at = NULL,
-    edit_message = '已提交改单任务，等待本机脚本自动同步到球场系统...',
+    edit_message = v_pending_msg,
     updated_at = now()
   RETURNING * INTO v_saved;
 
@@ -381,6 +398,8 @@ AS $$
 DECLARE
   v_caller text;
   v_clean_date text := btrim(coalesce(p_play_date, ''));
+  v_effective_booking_id text;
+  v_pending_msg text;
   v_saved public.kl_weekly_bookings%ROWTYPE;
 BEGIN
   SELECT u.squad_member_id
@@ -495,6 +514,7 @@ BEGIN
         edit_message = '本机脚本已领单，正在调用球场系统更新会员名单...',
         updated_at = now()
     WHERE edit_status = 'pending'
+      AND btrim(coalesce(booking_id, '')) <> ''
     RETURNING *
   )
   SELECT coalesce(
@@ -540,6 +560,8 @@ AS $$
 DECLARE
   v_expected text;
   v_clean_date text := btrim(coalesce(p_play_date, ''));
+  v_effective_booking_id text;
+  v_pending_msg text;
   v_saved public.kl_weekly_bookings%ROWTYPE;
 BEGIN
   SELECT secret_value INTO v_expected

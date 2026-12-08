@@ -154,15 +154,19 @@ export function SquadBookingPanel({
     );
   }, [weeklyBookings, selectedDate]);
 
-  // Auto-poll Supabase while edit task is pending or running so user watches live completion
+  // Auto-poll Supabase ONLY when booking exists and worker is actively running/claiming the edit
+  const hasBookingForPoll = Boolean(activeRecord.bookingId || activeRecord.teeTime);
   useEffect(() => {
     if (storageMode !== 'supabase') return;
-    if (activeRecord.editStatus !== 'pending' && activeRecord.editStatus !== 'running') return;
+    const activelyExecuting =
+      activeRecord.editStatus === 'running' ||
+      (activeRecord.editStatus === 'pending' && hasBookingForPoll);
+    if (!activelyExecuting) return;
     const timer = window.setInterval(() => {
       void onRefreshState();
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [activeRecord.editStatus, storageMode, onRefreshState]);
+  }, [activeRecord.editStatus, hasBookingForPoll, storageMode, onRefreshState]);
 
   const memberById = useMemo(() => {
     const map = new Map<string, (typeof members)[number]>();
@@ -269,8 +273,11 @@ export function SquadBookingPanel({
         requireBuggy: false,
       });
       await onRefreshState();
+      const names = pickedPartners.map((p) => p.toUpperCase()).join(' / ');
       onFlash(
-        `⚡ 已提交改单任务：JMH + ${pickedPartners.map((p) => p.toUpperCase()).join(' / ')}，本机脚本将自动更新球场订单！`,
+        hasBooking
+          ? `⚡ 已提交改单任务：JMH + ${names}，本机脚本 25 秒内自动更新球场订单！`
+          : `🕒 已预约自动改单：JMH + ${names}，周三抢到坑同步订单号后将自动执行（期间不会登录球场）`,
       );
     } catch (err) {
       onFlash(err instanceof Error ? err.message : '提交改单任务失败');
@@ -284,7 +291,7 @@ export function SquadBookingPanel({
     try {
       await adminCancelBookingEdit(selectedDate);
       await onRefreshState();
-      onFlash('已取消排队中的改单任务');
+      onFlash('已取消自动改单预约（不影响周三凌晨抢坑）');
     } catch (err) {
       onFlash(err instanceof Error ? err.message : '取消失败');
     }
@@ -347,8 +354,9 @@ export function SquadBookingPanel({
   const isRosterFull = pickedPartners.length === 3;
   const hasAnyPartner = pickedPartners.length > 0;
   const isSynced = activeRecord.editStatus === 'synced';
+  const isScheduledAutoEdit = activeRecord.editStatus === 'pending' && !hasBooking;
   const isEditInFlight =
-    activeRecord.editStatus === 'pending' || activeRecord.editStatus === 'running';
+    activeRecord.editStatus === 'running' || (activeRecord.editStatus === 'pending' && hasBooking);
 
   const handleCopyRecap = async () => {
     const lineupStr = activeFlightIds.map((id, i) => `${i + 1}. ${id.toUpperCase()}`).join('\n');
@@ -406,7 +414,13 @@ export function SquadBookingPanel({
                 球场会员名单已同步
               </span>
             )}
-            {(activeRecord.editStatus === 'pending' || activeRecord.editStatus === 'running') && (
+            {isScheduledAutoEdit && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+                <Clock className="h-3.5 w-3.5 text-amber-600" />
+                已预约 · 抢到坑后自动改单
+              </span>
+            )}
+            {isEditInFlight && (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 {activeRecord.editStatus === 'running' ? '本机脚本改单中...' : '排队等本机自动改单'}
@@ -548,17 +562,19 @@ export function SquadBookingPanel({
           {
             n: 3,
             title: '提交自动改单',
-            badge: isEditInFlight ? '执行中' : undefined,
+            badge: isEditInFlight ? '执行中' : isScheduledAutoEdit ? '已预约' : undefined,
             desc: isEditInFlight
               ? '本机脚本执行中'
-              : isSynced
-                ? '已删 2 Guest 写会员号'
-                : !hasBooking
-                  ? '需先抢到坑后再提交改单'
-                  : `已勾选 ${pickedPartners.length}/3 位 · 可提交`,
+              : isScheduledAutoEdit
+                ? '待周三出订单后自动执行'
+                : isSynced
+                  ? '已删 2 Guest 写会员号'
+                  : !hasBooking
+                    ? '可提前保存，抢到坑自动改单'
+                    : `已勾选 ${pickedPartners.length}/3 位 · 可提交`,
             state: (isSynced
               ? 'done'
-              : isEditInFlight || (hasBooking && hasAnyPartner)
+              : isEditInFlight || isScheduledAutoEdit || (hasBooking && hasAnyPartner)
                 ? 'current'
                 : 'idle') as 'done' | 'waiting' | 'current' | 'idle',
           },
@@ -965,17 +981,22 @@ export function SquadBookingPanel({
                     <Send className="h-3.5 w-3.5" />
                   )}
                   {submittingEdit
-                    ? '提交中...'
-                    : `提交这 ${pickedPartners.length} 位球友到球场订单`}
+                    ? '保存中...'
+                    : hasBooking
+                      ? `提交这 ${pickedPartners.length} 位球友到球场订单`
+                      : isScheduledAutoEdit
+                        ? `更新预约阵容（${pickedPartners.length} 位 · 抢到坑自动改单）`
+                        : `保存这 ${pickedPartners.length} 位球友（抢到坑后自动改单）`}
                 </button>
 
                 {(activeRecord.editStatus === 'pending' || activeRecord.editStatus === 'failed') && (
                   <button
                     type="button"
+                    title="仅取消本次自动改单预约（不影响周三凌晨抢坑），改为之后手动提交"
                     onClick={() => void handleCancelEdit()}
                     className="cursor-pointer rounded-xl border border-[#14533C]/20 bg-white px-2.5 py-2 text-[11px] font-semibold text-[#5B6E64] hover:bg-stone-50"
                   >
-                    取消排队
+                    取消自动改单
                   </button>
                 )}
               </div>

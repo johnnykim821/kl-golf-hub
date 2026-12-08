@@ -357,8 +357,21 @@ def execute_edit_task(
     selected_partners = [str(x).strip().lower() for x in (task.get("selectedPartners") or []) if str(x).strip()]
     require_buggy = bool(task.get("requireBuggy", False))
 
+    if not requested_booking_id:
+        # 兜底防护：若数据库尚未同步到订单号，绝不提前登录球场 App，保持 pending 等周三出单
+        log(f"跳过待改单任务 {play_date}：尚未同步到订单号，恢复 pending 等抢到坑后再执行。")
+        try:
+            sb.report_sync(
+                play_date=play_date,
+                edit_status="pending",
+                edit_message="已预约自动改单：待周三凌晨抢到坑并同步订单号后自动执行（期间不会登录球场 App）。",
+            )
+        except Exception as revert_err:
+            log(f"⚠️ 恢复 pending 状态失败: {revert_err}")
+        return
+
     log(
-        f"收到网页改单触发: playDate={play_date}, bookingId={requested_booking_id or '自动匹配'}, "
+        f"收到网页改单触发: playDate={play_date}, bookingId={requested_booking_id}, "
         f"partners={selected_partners}"
     )
 
