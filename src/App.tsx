@@ -14,6 +14,8 @@ import {
   Shield,
   BarChart3,
   RefreshCw,
+  AlertTriangle,
+  ArrowRight,
 } from 'lucide-react';
 import newsJson from './data/news.json';
 import coursesJson from './data/courses.json';
@@ -25,6 +27,7 @@ import type {
   BukitJalilData,
   ClubSyncState,
   CoursesData,
+  MastersBallot,
   NewsData,
   RankingsData,
   SquadData,
@@ -43,7 +46,10 @@ import { AdminAnalyticsSection } from './components/AdminAnalyticsSection';
 import { AuthModal } from './components/AuthModal';
 import {
   STORAGE_MODE,
+  countFilledMastersHandicaps,
   fetchClubSyncState,
+  fetchMyMastersBallot,
+  isMastersBallotComplete,
   logoutUser,
   restoreSession,
   trackPageView,
@@ -102,6 +108,7 @@ export default function App() {
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
   const [sessionReady, setSessionReady] = useState(false);
   const [reloadingSite, setReloadingSite] = useState(false);
+  const [myMastersBallot, setMyMastersBallot] = useState<MastersBallot | null>(null);
 
   const handleGlobalReload = () => {
     setReloadingSite(true);
@@ -157,6 +164,38 @@ export default function App() {
     if (!sessionReady) return;
     void trackPageView(activeTab, currentUser);
   }, [sessionReady, activeTab, currentUser]);
+
+  // Check if logged-in core member has an incomplete Masters ballot (missing mandatory 7-player handicaps)
+  useEffect(() => {
+    let active = true;
+    if (!currentUser?.squadMemberId) {
+      setMyMastersBallot(null);
+      return;
+    }
+    void fetchMyMastersBallot().then((ballot) => {
+      if (active) setMyMastersBallot(ballot);
+    });
+    return () => {
+      active = false;
+    };
+  }, [currentUser?.squadMemberId]);
+
+  const needsMastersHandicapCompletion = Boolean(
+    currentUser?.squadMemberId && myMastersBallot && !isMastersBallotComplete(myMastersBallot),
+  );
+  const myFilledHandicaps = countFilledMastersHandicaps(myMastersBallot);
+
+  const handleJumpToMastersVote = () => {
+    setActiveTab('squad');
+    if (typeof window !== 'undefined') {
+      window.setTimeout(() => {
+        document.getElementById('masters-2026-panel')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      }, 120);
+    }
+  };
 
   const handleOpenAuth = (mode: 'login' | 'register') => {
     void refreshClubState();
@@ -297,6 +336,31 @@ export default function App() {
         </div>
       </header>
 
+      {/* Site-wide reminder banner for core members who submitted Masters vote without mandatory 7-player handicaps */}
+      {needsMastersHandicapCompletion && (
+        <div className="border-b-2 border-amber-400 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 px-4 py-2.5 shadow-sm">
+          <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:px-2">
+            <div className="flex items-start gap-2 text-xs text-amber-950">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+              <span>
+                <strong>Bukit Jalil Masters 2026 投票未完成提醒：</strong>
+                「个人赛 7 人让杆」现为全员必投项，你目前仅投了{' '}
+                <strong className="font-mono-num">{myFilledHandicaps}/6</strong>{' '}
+                位球友（未投满暂不计入有效投票），请尽快补投并提交！
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleJumpToMastersVote}
+              className="cursor-pointer inline-flex shrink-0 items-center justify-center gap-1 self-start rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-amber-700 sm:self-auto"
+            >
+              立即去补投 7 人让杆
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Main Content */}
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         {activeTab === 'news' && <NewsSection data={newsData} />}
@@ -317,6 +381,7 @@ export default function App() {
             storageMode={STORAGE_MODE}
             onOpenAuth={handleOpenAuth}
             onRefreshState={refreshClubState}
+            onMastersBallotUpdated={setMyMastersBallot}
           />
         )}
         {activeTab === 'game' && (

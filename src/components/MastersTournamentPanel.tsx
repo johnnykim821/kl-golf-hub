@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   Award,
   BarChart3,
   Calendar,
@@ -33,7 +34,10 @@ import type {
   SquadMember,
 } from '../types';
 import {
+  REQUIRED_MASTERS_HANDICAP_IDS,
+  countFilledMastersHandicaps,
   fetchMyMastersBallot,
+  isMastersBallotComplete,
   saveMastersRsvp,
   submitMastersBallot,
 } from '../services/golfBackend';
@@ -46,6 +50,7 @@ interface MastersTournamentPanelProps {
   onOpenAuth: (mode: 'login' | 'register') => void;
   onRefreshState: () => Promise<void>;
   onFlash: (msg: string) => void;
+  onBallotUpdated?: (ballot: MastersBallot | null) => void;
 }
 
 type VoteTabId = 'dates' | 'formats' | 'handicaps' | 'pairings' | 'summary' | 'scores';
@@ -238,6 +243,7 @@ export function MastersTournamentPanel({
   onOpenAuth,
   onRefreshState,
   onFlash,
+  onBallotUpdated,
 }: MastersTournamentPanelProps) {
   const state = mastersState ?? EMPTY_MASTERS_STATE;
   const myMemberId = currentUser?.squadMemberId ?? null;
@@ -269,22 +275,36 @@ export function MastersTournamentPanel({
       setIsEditingVote(false);
       setHasUnsavedVote(false);
       setActiveTab((prev) => (prev === 'scores' ? 'scores' : 'summary'));
+      onBallotUpdated?.(null);
       return;
     }
     void fetchMyMastersBallot().then((ballot) => {
       if (!active) return;
+      onBallotUpdated?.(ballot);
       if (ballot) {
-        setDraft({
+        const normalized: MastersBallot = {
           dates: (ballot.dates ?? []).slice(0, 1),
           formats: (ballot.formats ?? []).slice(0, 1),
           handicaps: ballot.handicaps ?? {},
           pairingStrategy: ballot.pairingStrategy ?? '',
           preferredPairs: (ballot.preferredPairs ?? []).slice(0, 1),
           updatedAt: ballot.updatedAt,
-        });
+        };
+        setDraft(normalized);
         setLoadedBallot(ballot);
-        setIsEditingVote(false);
-        setActiveTab((prev) => (prev === 'scores' ? 'scores' : 'summary'));
+        if (isMastersBallotComplete(normalized)) {
+          setIsEditingVote(false);
+          setActiveTab((prev) => (prev === 'scores' ? 'scores' : 'summary'));
+        } else {
+          // Previously submitted without completing all 6 mandatory handicaps — force reopen & jump straight to handicaps!
+          setIsEditingVote(true);
+          const nextTab: VoteTabId =
+            normalized.dates.length > 0 && normalized.formats.length > 0 ? 'handicaps' : 'dates';
+          setActiveTab((prev) => (prev === 'scores' ? 'scores' : nextTab));
+          onFlash(
+            '⚠️ 你的总决赛投票尚未完成：还差「③ 个人赛 7 人让杆」未投满，请补投后重新提交才算完成！',
+          );
+        }
       } else {
         setDraft(EMPTY_BALLOT);
         setLoadedBallot(null);
@@ -304,16 +324,26 @@ export function MastersTournamentPanel({
       await onRefreshState();
       if (myMemberId && !hasUnsavedVote) {
         const ballot = await fetchMyMastersBallot();
+        onBallotUpdated?.(ballot);
         if (ballot) {
-          setDraft({
+          const normalized: MastersBallot = {
             dates: (ballot.dates ?? []).slice(0, 1),
             formats: (ballot.formats ?? []).slice(0, 1),
             handicaps: ballot.handicaps ?? {},
             pairingStrategy: ballot.pairingStrategy ?? '',
             preferredPairs: (ballot.preferredPairs ?? []).slice(0, 1),
             updatedAt: ballot.updatedAt,
-          });
+          };
+          setDraft(normalized);
           setLoadedBallot(ballot);
+          if (!isMastersBallotComplete(normalized)) {
+            setIsEditingVote(true);
+            setActiveTab(
+              normalized.dates.length > 0 && normalized.formats.length > 0 ? 'handicaps' : 'dates',
+            );
+            onFlash('⚠️ 检测到你还未投满「③ 个人赛 7 人让杆」，请补投并提交才算完成投票！');
+            return;
+          }
         }
       }
       onFlash('✅ 已刷新年终总决赛最新报名、投票与成绩数据');
@@ -512,8 +542,13 @@ export function MastersTournamentPanel({
       await onRefreshState();
       if (startVotingAfter && effectiveTarget === myMemberId && status === 'in') {
         setIsEditingVote(true);
-        setActiveTab('dates');
-        onFlash('🏆 报名成功！现在可以按 ①→④ 顺序开始匿名投票了');
+        const resumeHandicaps = draft.dates.length > 0 && draft.formats.length > 0;
+        setActiveTab(resumeHandicaps ? 'handicaps' : 'dates');
+        onFlash(
+          resumeHandicaps
+            ? '🏆 报名成功！请直接补投「③ 个人赛 7 人让杆」并提交即可完成投票'
+            : '🏆 报名成功！现在可以按 ①→④ 顺序开始匿名投票了',
+        );
       } else {
         onFlash(
           `🏆 已更新 ${effectiveTarget.toUpperCase()} 的 Bukit Jalil Masters 参赛状态：${RSVP_STYLE[status].short}`,
@@ -602,7 +637,9 @@ export function MastersTournamentPanel({
     setHasUnsavedVote(true);
   };
 
-  const showVotingWizard = !loadedBallot || isEditingVote;
+  const isLoadedBallotComplete = isMastersBallotComplete(loadedBallot);
+  const isIncompleteLegacyVote = Boolean(loadedBallot && !isLoadedBallotComplete);
+  const showVotingWizard = !isLoadedBallotComplete || isEditingVote;
   const isWizardTab =
     activeTab === 'dates' ||
     activeTab === 'formats' ||
@@ -623,6 +660,7 @@ export function MastersTournamentPanel({
   };
 
   const handleCancelRevote = () => {
+    if (!isLoadedBallotComplete) return;
     if (loadedBallot) {
       setDraft({
         dates: (loadedBallot.dates ?? []).slice(0, 1),
@@ -640,20 +678,29 @@ export function MastersTournamentPanel({
 
   const hasDateSelected = draft.dates.length > 0;
   const hasFormatSelected = draft.formats.length > 0;
-  const needsHandicapStep = draft.formats.some((id) => FORMAT_META_BY_ID[id]?.needsHandicap);
+  const filledHandicapCount = countFilledMastersHandicaps(draft);
+  const missingHandicapIds = useMemo(
+    () =>
+      REQUIRED_MASTERS_HANDICAP_IDS.filter(
+        (id) => typeof draft.handicaps[id] !== 'number' || !Number.isFinite(draft.handicaps[id]),
+      ),
+    [draft.handicaps],
+  );
+  const hasAllHandicaps = missingHandicapIds.length === 0;
+  // Every voter MUST vote on all 7 members' handicaps (ADX fixed 0 + 6 votable) regardless of chosen format
+  const needsHandicapStep = true;
   const needsPairingStep = draft.formats.some((id) => FORMAT_META_BY_ID[id]?.needsPairing);
 
   const canOpenFormats = hasDateSelected;
-  const canOpenHandicaps = hasDateSelected && hasFormatSelected && needsHandicapStep;
-  const canOpenPairings = hasDateSelected && hasFormatSelected && needsPairingStep;
+  const canOpenHandicaps = hasDateSelected && hasFormatSelected;
+  const canOpenPairings = hasDateSelected && hasFormatSelected && hasAllHandicaps && needsPairingStep;
 
-  // Ordered sequence of active wizard steps based on chosen formats
+  // Ordered sequence of active wizard steps: ①日期 → ②赛制 → ③个人让杆(必投) → ④分组搭伙(仅分组赛)
   const activeWizardSteps: VoteTabId[] = useMemo(() => {
-    const steps: VoteTabId[] = ['dates', 'formats'];
-    if (needsHandicapStep) steps.push('handicaps');
+    const steps: VoteTabId[] = ['dates', 'formats', 'handicaps'];
     if (needsPairingStep) steps.push('pairings');
     return steps;
-  }, [needsHandicapStep, needsPairingStep]);
+  }, [needsPairingStep]);
 
   // If user unchecks formats/dates while viewing a now-disabled step, step back cleanly
   useEffect(() => {
@@ -701,10 +748,6 @@ export function MastersTournamentPanel({
         onFlash('请先在第 2 步选择比赛方式');
         return;
       }
-      if (!needsHandicapStep) {
-        onFlash('当前所选赛制无需个人让杆投票，可直接进入分组搭伙');
-        return;
-      }
       setActiveTab('handicaps');
       return;
     }
@@ -719,6 +762,13 @@ export function MastersTournamentPanel({
       }
       if (!needsPairingStep) {
         onFlash('当前只选了个人赛制，无需分组搭伙（如需分组请在「② 比赛方式」勾选分组赛）');
+        return;
+      }
+      if (!hasAllHandicaps) {
+        onFlash(
+          `请先在「③ 个人让杆」投满全部 6 位待投球友（还差：${missingHandicapIds.map((id) => id.toUpperCase()).join('、')}）`,
+        );
+        setActiveTab('handicaps');
         return;
       }
       setActiveTab('pairings');
@@ -736,7 +786,7 @@ export function MastersTournamentPanel({
   const canGoNext =
     (activeTab === 'dates' && hasDateSelected) ||
     (activeTab === 'formats' && hasFormatSelected && nextWizardStep !== null) ||
-    (activeTab === 'handicaps' && nextWizardStep !== null);
+    (activeTab === 'handicaps' && hasAllHandicaps && nextWizardStep !== null);
 
   const isOnFinalVoteStep =
     isWizardTab &&
@@ -756,14 +806,20 @@ export function MastersTournamentPanel({
       setActiveTab('formats');
       return;
     }
+    if (!hasAllHandicaps) {
+      onFlash(
+        `「③ 个人让杆」为必投项，请先投满全部 6 位待投球友（还差：${missingHandicapIds.map((id) => id.toUpperCase()).join('、')}）`,
+      );
+      setActiveTab('handicaps');
+      return;
+    }
     setSubmittingVote(true);
     try {
       const cleanedHandicaps: Partial<Record<CoreMemberId, number>> = {};
-      if (needsHandicapStep) {
-        for (const [k, v] of Object.entries(draft.handicaps)) {
-          if (typeof v === 'number') {
-            cleanedHandicaps[k as CoreMemberId] = v;
-          }
+      for (const id of REQUIRED_MASTERS_HANDICAP_IDS) {
+        const v = draft.handicaps[id];
+        if (typeof v === 'number') {
+          cleanedHandicaps[id] = v;
         }
       }
       const saved = await submitMastersBallot({
@@ -782,11 +838,12 @@ export function MastersTournamentPanel({
         updatedAt: saved.updatedAt,
       });
       setLoadedBallot(saved);
+      onBallotUpdated?.(saved);
       setIsEditingVote(false);
       setHasUnsavedVote(false);
       await onRefreshState();
       setActiveTab('summary');
-      onFlash('🔒 你的 Bukit Jalil Masters 匿名选票已提交成功，已为你展示最新投票结果总览！');
+      onFlash('🔒 你的 Bukit Jalil Masters 匿名选票已完成提交，已为你展示最新投票结果总览！');
     } catch (err) {
       onFlash(err instanceof Error ? err.message : '提交投票失败');
     } finally {
@@ -794,12 +851,11 @@ export function MastersTournamentPanel({
     }
   };
 
-  const filledHandicapCount = Object.values(draft.handicaps).filter(
-    (v) => typeof v === 'number',
-  ).length;
-
   return (
-    <div className="overflow-hidden rounded-2xl border-2 border-[#C59B42]/60 bg-white shadow-md">
+    <div
+      id="masters-2026-panel"
+      className="scroll-mt-24 overflow-hidden rounded-2xl border-2 border-[#C59B42]/60 bg-white shadow-md"
+    >
       {/* Augusta Masters Championship Hero Banner */}
       <div className="relative overflow-hidden bg-gradient-to-r from-[#0A2E21] via-[#0E3B2B] to-[#14533C] px-4 py-5 text-white sm:px-6">
         <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#E5C16C]/10 blur-2xl" />
@@ -840,10 +896,15 @@ export function MastersTournamentPanel({
               </div>
             </div>
             <div className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 backdrop-blur-sm">
-              <div className="text-[10px] text-[#BFD8CA]">已参与匿名投票</div>
+              <div className="text-[10px] text-[#BFD8CA]">已完成有效投票</div>
               <div className="font-mono-num mt-0.5 text-base font-extrabold text-white">
                 {state.tally.totalVoters} / 7 人
               </div>
+              {(state.tally.incompleteVoters ?? 0) > 0 && (
+                <div className="mt-0.5 text-[10px] font-semibold text-amber-300">
+                  另有 {state.tally.incompleteVoters} 人待补投让杆
+                </div>
+              )}
             </div>
             <div className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 backdrop-blur-sm">
               <div className="text-[10px] text-[#BFD8CA]">当前领先日期</div>
@@ -999,12 +1060,12 @@ export function MastersTournamentPanel({
                       icon: Scale,
                       label: '③ 个人让杆',
                       locked: !canOpenHandicaps,
-                      skippedLabel:
-                        hasDateSelected && hasFormatSelected && !needsHandicapStep ? '免选' : undefined,
-                      badge:
-                        canOpenHandicaps && filledHandicapCount > 0
-                          ? `${filledHandicapCount}/6`
-                          : undefined,
+                      skippedLabel: undefined as string | undefined,
+                      badge: canOpenHandicaps
+                        ? hasAllHandicaps
+                          ? '✓ 6/6'
+                          : `${filledHandicapCount}/6 必投`
+                        : undefined,
                     },
                     {
                       id: 'pairings' as VoteTabId,
@@ -1059,8 +1120,8 @@ export function MastersTournamentPanel({
                 </>
               )}
 
-              {/* When not yet a participant (and hasn't voted), show single locked entry tab */}
-              {!isParticipant && !loadedBallot && (
+              {/* When not yet a participant (and hasn't completed vote), show single locked entry tab */}
+              {!isParticipant && !isLoadedBallotComplete && (
                 <button
                   type="button"
                   onClick={() => setActiveTab('dates')}
@@ -1126,7 +1187,7 @@ export function MastersTournamentPanel({
 
             {/* Right status & Re-vote action */}
             <div className="flex flex-wrap items-center gap-2">
-              {loadedBallot && !isEditingVote ? (
+              {isLoadedBallotComplete && !isEditingVote ? (
                 <>
                   <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
                     <Check className="h-3.5 w-3.5" />
@@ -1141,7 +1202,7 @@ export function MastersTournamentPanel({
                     重新投票
                   </button>
                 </>
-              ) : loadedBallot && isEditingVote ? (
+              ) : isLoadedBallotComplete && isEditingVote ? (
                 <button
                   type="button"
                   onClick={handleCancelRevote}
@@ -1150,14 +1211,51 @@ export function MastersTournamentPanel({
                   <X className="h-3.5 w-3.5" />
                   取消重投
                 </button>
+              ) : isIncompleteLegacyVote ? (
+                <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-extrabold text-amber-900">
+                  <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
+                  投票未完成（缺 7 人让杆）
+                </span>
               ) : (
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5B6E64]">
                   <Lock className="h-3.5 w-3.5 text-[#C59B42]" />
-                  <span>先确认参赛，再按 ①→④ 顺序匿名投票</span>
+                  <span>先确认参赛，再完成 ①→③ 必投（含 7 人让杆）</span>
                 </div>
               )}
             </div>
           </div>
+
+          {/* Urgent Reminder Banner for Voters Who Previously Submitted Without All 6 Handicaps */}
+          {isIncompleteLegacyVote && (
+            <div className="mt-3 flex flex-col gap-2.5 rounded-xl border-2 border-amber-400 bg-gradient-to-r from-amber-50 via-orange-50/70 to-amber-50 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-2.5">
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+                <div>
+                  <div className="text-xs font-extrabold text-amber-950 sm:text-sm">
+                    ⚠️ 你的总决赛匿名投票尚未完成（暂不计入有效票数）
+                  </div>
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-amber-900">
+                    「③ 个人赛 7 人让杆」已升级为<strong>全员必投项</strong>。你目前还差{' '}
+                    <strong className="font-mono-num">
+                      {missingHandicapIds.length > 0
+                        ? missingHandicapIds.map((id) => id.toUpperCase()).join('、')
+                        : '确认提交'}
+                    </strong>{' '}
+                    未完成让杆投票（已选 {filledHandicapCount}/6 人），补投并点击下方「提交我的匿名选票」后才算正式完成投票！
+                  </p>
+                </div>
+              </div>
+              {activeTab !== 'handicaps' && isParticipant && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab(canOpenHandicaps ? 'handicaps' : 'dates')}
+                  className="cursor-pointer shrink-0 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-amber-700"
+                >
+                  立即补投 7 人让杆
+                </button>
+              )}
+            </div>
+          )}
 
           {/* Participation Gate Card: Must RSVP "确认参赛" before starting to vote */}
           {isWizardTab && !isParticipant && (
@@ -1343,12 +1441,24 @@ export function MastersTournamentPanel({
             </div>
           )}
 
-          {/* TAB 3: Individual Handicap Voting */}
+          {/* TAB 3: Individual Handicap Voting (MANDATORY for all voters) */}
           {showVotingWizard && isParticipant && activeTab === 'handicaps' && (
             <div className="mt-3 space-y-2.5">
-              <p className="text-xs text-[#5B6E64]">
-                如果采用个人让杆赛，<strong>所有人都可以匿名给每位球友投票</strong>（ADX 固定 0 杆为基准；例如你认为 CSL 应让 10 杆就点 10，别人可以投 5）：
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#C59B42]/40 bg-[#FAF7EE] px-3 py-2 text-xs text-[#3C5045]">
+                <span>
+                  <strong className="text-[#0E3B2B]">必投项：</strong>
+                  无论你偏好哪种赛制，<strong>每位球友都必须匿名给全部 6 位待投球友选定让杆</strong>（ADX 固定 0 杆基准），投满 6/6 人并提交后才算完成投票！
+                </span>
+                <span
+                  className={`font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                    hasAllHandicaps
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : 'bg-amber-100 text-amber-900'
+                  }`}
+                >
+                  {hasAllHandicaps ? '✓ 已投满 6/6' : `进度 ${filledHandicapCount}/6（还差 ${6 - filledHandicapCount} 人）`}
+                </span>
+              </div>
               <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                 {HANDICAP_CONFIG.map((cfg) => {
                   const m = memberById.get(cfg.memberId);
@@ -1367,14 +1477,18 @@ export function MastersTournamentPanel({
                   }
                   const avgStroke =
                     totalForMember > 0 ? (weightedSum / totalForMember).toFixed(1) : null;
+                  const isMissingThis =
+                    cfg.fixed !== 0 && typeof draft.handicaps[cfg.memberId] !== 'number';
 
                   return (
                     <div
                       key={cfg.memberId}
-                      className={`rounded-xl border p-3 ${
+                      className={`rounded-xl border p-3 transition ${
                         cfg.fixed === 0
                           ? 'border-[#C59B42]/60 bg-[#FAF7EE]'
-                          : 'border-[#14533C]/15 bg-[#FCFBF8]'
+                          : isMissingThis
+                            ? 'border-amber-400 bg-amber-50/40 ring-1 ring-amber-300/60'
+                            : 'border-emerald-300/80 bg-[#F4F8F5]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -1386,6 +1500,11 @@ export function MastersTournamentPanel({
                             {m && (
                               <span className="font-mono-num rounded bg-[#E8F0EC] px-1.5 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
                                 PB {m.pb}
+                              </span>
+                            )}
+                            {isMissingThis && (
+                              <span className="rounded bg-amber-200/90 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-950">
+                                必投
                               </span>
                             )}
                           </div>
@@ -1609,8 +1728,13 @@ export function MastersTournamentPanel({
                   <BarChart3 className="h-4 w-4 text-[#C59B42]" />
                   <span>实时匿名汇总看板</span>
                   <span className="font-mono-num rounded-full bg-[#0E3B2B] px-2 py-0.5 text-[10px] text-[#E5C16C]">
-                    已投票 {state.tally.totalVoters} / 7 人
+                    已完投 {state.tally.totalVoters} / 7 人
                   </span>
+                  {(state.tally.incompleteVoters ?? 0) > 0 && (
+                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                      另有 {state.tally.incompleteVoters} 人待补投让杆（未计入）
+                    </span>
+                  )}
                   <span className="text-[11px] font-normal text-[#5B6E64]">
                     （仅展示汇总票数，不公开任何个人选择）
                   </span>
@@ -1867,7 +1991,11 @@ export function MastersTournamentPanel({
                 <strong>{draft.formats.length}</strong> 项
                 {needsHandicapStep && (
                   <>
-                    {' '}· 让杆 <strong>{filledHandicapCount}/6</strong> 人
+                    {' '}· 让杆{' '}
+                    <strong className={hasAllHandicaps ? 'text-emerald-700' : 'text-amber-700'}>
+                      {filledHandicapCount}/6
+                    </strong>{' '}
+                    人{!hasAllHandicaps && <span className="text-[11px] text-amber-700">（必投）</span>}
                   </>
                 )}
                 {needsPairingStep ? (
@@ -1918,10 +2046,10 @@ export function MastersTournamentPanel({
                 </button>
               )}
 
-              {(isOnFinalVoteStep || (activeTab === 'summary' && hasUnsavedVote)) && (
+              {(isOnFinalVoteStep || (activeTab === 'summary' && (hasUnsavedVote || isIncompleteLegacyVote))) && (
                 <button
                   type="button"
-                  disabled={submittingVote || !hasDateSelected || !hasFormatSelected}
+                  disabled={submittingVote || !hasDateSelected || !hasFormatSelected || !hasAllHandicaps}
                   onClick={() => void handleSubmitBallot()}
                   className="cursor-pointer inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-extrabold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C] disabled:cursor-not-allowed disabled:opacity-55"
                 >
@@ -1932,19 +2060,21 @@ export function MastersTournamentPanel({
                   )}
                   {submittingVote
                     ? '提交中...'
-                    : loadedBallot
-                      ? '更新我的匿名选票'
-                      : '提交我的匿名选票'}
+                    : !hasAllHandicaps
+                      ? `还差 ${6 - filledHandicapCount} 人让杆待选`
+                      : isLoadedBallotComplete
+                        ? '更新我的匿名选票'
+                        : '提交我的匿名选票'}
                 </button>
               )}
 
-              {activeTab === 'summary' && !hasUnsavedVote && (
+              {activeTab === 'summary' && !hasUnsavedVote && !isIncompleteLegacyVote && (
                 <button
                   type="button"
                   onClick={() => setActiveTab('dates')}
                   className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-[#0E3B2B]/25 bg-white px-3.5 py-2 text-xs font-bold text-[#0E3B2B] hover:bg-[#E8F0EC]"
                 >
-                  {loadedBallot ? '继续修改投票' : '开始匿名投票'}
+                  {isLoadedBallotComplete ? '继续修改投票' : '开始匿名投票'}
                 </button>
               )}
             </div>

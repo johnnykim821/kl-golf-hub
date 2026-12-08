@@ -213,13 +213,41 @@ const DEFAULT_MASTERS_CONFIG: MastersConfig = {
   updatedAt: null,
 };
 
+export const REQUIRED_MASTERS_HANDICAP_IDS: CoreMemberId[] = [
+  'jhm',
+  'jmh',
+  'csl',
+  'clt',
+  'lmz',
+  'lj',
+];
+
+export function countFilledMastersHandicaps(ballot: MastersBallot | null | undefined): number {
+  if (!ballot?.handicaps) return 0;
+  return REQUIRED_MASTERS_HANDICAP_IDS.filter(
+    (id) => typeof ballot.handicaps[id] === 'number' && Number.isFinite(ballot.handicaps[id]),
+  ).length;
+}
+
+export function isMastersBallotComplete(ballot: MastersBallot | null | undefined): boolean {
+  if (!ballot) return false;
+  return (
+    (ballot.dates?.length ?? 0) >= 1 &&
+    (ballot.formats?.length ?? 0) >= 1 &&
+    countFilledMastersHandicaps(ballot) === REQUIRED_MASTERS_HANDICAP_IDS.length
+  );
+}
+
 function buildLocalMastersState(): MastersPublicState {
   const signups = readJson<MastersPublicState['signups']>(LOCAL_MASTERS_SIGNUPS_KEY, {});
   const ballots = readJson<Record<string, MastersBallot>>(LOCAL_MASTERS_BALLOTS_KEY, {});
   const config = readJson<MastersConfig>(LOCAL_MASTERS_CONFIG_KEY, DEFAULT_MASTERS_CONFIG);
   const scores = readJson<MastersScoreEntry[]>(LOCAL_MASTERS_SCORES_KEY, []);
+  const allBallots = Object.values(ballots);
+  const completeBallots = allBallots.filter((b) => isMastersBallotComplete(b));
   const tally: MastersAnonymousTally = {
-    totalVoters: Object.keys(ballots).length,
+    totalVoters: completeBallots.length,
+    incompleteVoters: allBallots.length - completeBallots.length,
     dateCounts: {},
     formatCounts: {},
     handicapCounts: {},
@@ -227,7 +255,7 @@ function buildLocalMastersState(): MastersPublicState {
     pairCounts: {},
   };
 
-  for (const b of Object.values(ballots)) {
+  for (const b of completeBallots) {
     for (const d of b.dates ?? []) {
       tally.dateCounts[d] = (tally.dateCounts[d] ?? 0) + 1;
     }
@@ -1085,6 +1113,9 @@ export async function submitMastersBallot(ballot: MastersBallot): Promise<Master
   const signups = readJson<MastersPublicState['signups']>(LOCAL_MASTERS_SIGNUPS_KEY, {});
   if (signups[caller]?.status !== 'in') {
     throw new Error('请先点击「确认参赛」报名后，再参与匿名投票');
+  }
+  if (!isMastersBallotComplete(ballot)) {
+    throw new Error('「个人赛 7 人让杆」为必投项，请投满全部 6 位待投球友（JHM/JMH/CSL/CLT/LMZ/LJ）后再提交');
   }
   const ballots = readJson<Record<string, MastersBallot>>(LOCAL_MASTERS_BALLOTS_KEY, {});
   const saved: MastersBallot = {

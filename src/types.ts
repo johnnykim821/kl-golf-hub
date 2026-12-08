@@ -216,6 +216,7 @@ export interface MastersBallot {
 
 export interface MastersAnonymousTally {
   totalVoters: number;
+  incompleteVoters?: number;
   dateCounts: Record<string, number>;
   formatCounts: Record<string, number>;
   handicapCounts: Record<string, Record<string, number>>;

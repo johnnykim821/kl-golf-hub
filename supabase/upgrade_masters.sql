@@ -84,6 +84,7 @@ AS $$
 DECLARE
   v_signups jsonb;
   v_total_voters int := 0;
+  v_incomplete_voters int := 0;
   v_date_counts jsonb;
   v_format_counts jsonb;
   v_handicap_counts jsonb;
@@ -107,10 +108,24 @@ BEGIN
   FROM public.kl_masters_signups
   WHERE event_id = p_event_id;
 
+  -- 仅统计已完成全部必选项（日期 + 赛制 + 个人赛全部 6 位待投球友让杆）的有效选票
   SELECT count(*)::int
   INTO v_total_voters
-  FROM public.kl_masters_ballots
-  WHERE event_id = p_event_id;
+  FROM public.kl_masters_ballots b
+  WHERE b.event_id = p_event_id
+    AND jsonb_array_length(coalesce(b.dates, '[]'::jsonb)) >= 1
+    AND jsonb_array_length(coalesce(b.formats, '[]'::jsonb)) >= 1
+    AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj'];
+
+  SELECT count(*)::int
+  INTO v_incomplete_voters
+  FROM public.kl_masters_ballots b
+  WHERE b.event_id = p_event_id
+    AND NOT (
+      jsonb_array_length(coalesce(b.dates, '[]'::jsonb)) >= 1
+      AND jsonb_array_length(coalesce(b.formats, '[]'::jsonb)) >= 1
+      AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj']
+    );
 
   SELECT coalesce(jsonb_object_agg(dt, cnt), '{}'::jsonb)
   INTO v_date_counts
@@ -119,6 +134,9 @@ BEGIN
     FROM public.kl_masters_ballots b,
          jsonb_array_elements_text(coalesce(b.dates, '[]'::jsonb)) AS d
     WHERE b.event_id = p_event_id
+      AND jsonb_array_length(coalesce(b.dates, '[]'::jsonb)) >= 1
+      AND jsonb_array_length(coalesce(b.formats, '[]'::jsonb)) >= 1
+      AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj']
     GROUP BY d
   ) t;
 
@@ -129,6 +147,9 @@ BEGIN
     FROM public.kl_masters_ballots b,
          jsonb_array_elements_text(coalesce(b.formats, '[]'::jsonb)) AS f
     WHERE b.event_id = p_event_id
+      AND jsonb_array_length(coalesce(b.dates, '[]'::jsonb)) >= 1
+      AND jsonb_array_length(coalesce(b.formats, '[]'::jsonb)) >= 1
+      AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj']
     GROUP BY f
   ) t;
 
@@ -141,6 +162,9 @@ BEGIN
       FROM public.kl_masters_ballots b,
            jsonb_each_text(coalesce(b.handicaps, '{}'::jsonb)) AS kv
       WHERE b.event_id = p_event_id
+        AND jsonb_array_length(coalesce(b.dates, '[]'::jsonb)) >= 1
+        AND jsonb_array_length(coalesce(b.formats, '[]'::jsonb)) >= 1
+        AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj']
       GROUP BY kv.key, kv.value
     ) inner_t
     GROUP BY target_member
@@ -150,9 +174,12 @@ BEGIN
   INTO v_strategy_counts
   FROM (
     SELECT pairing_strategy, count(*)::int AS cnt
-    FROM public.kl_masters_ballots
-    WHERE event_id = p_event_id
-      AND btrim(coalesce(pairing_strategy, '')) <> ''
+    FROM public.kl_masters_ballots b
+    WHERE b.event_id = p_event_id
+      AND btrim(coalesce(b.pairing_strategy, '')) <> ''
+      AND jsonb_array_length(coalesce(b.dates, '[]'::jsonb)) >= 1
+      AND jsonb_array_length(coalesce(b.formats, '[]'::jsonb)) >= 1
+      AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj']
     GROUP BY pairing_strategy
   ) t;
 
@@ -163,6 +190,9 @@ BEGIN
     FROM public.kl_masters_ballots b,
          jsonb_array_elements_text(coalesce(b.preferred_pairs, '[]'::jsonb)) AS p
     WHERE b.event_id = p_event_id
+      AND jsonb_array_length(coalesce(b.dates, '[]'::jsonb)) >= 1
+      AND jsonb_array_length(coalesce(b.formats, '[]'::jsonb)) >= 1
+      AND coalesce(b.handicaps, '{}'::jsonb) ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj']
     GROUP BY p
   ) t;
 
@@ -215,6 +245,7 @@ BEGIN
     'signups', v_signups,
     'tally', jsonb_build_object(
       'totalVoters', v_total_voters,
+      'incompleteVoters', v_incomplete_voters,
       'dateCounts', v_date_counts,
       'formatCounts', v_format_counts,
       'handicapCounts', v_handicap_counts,
@@ -548,6 +579,18 @@ BEGIN
       v_clean_handicaps := v_clean_handicaps || jsonb_build_object('lj', v_kv.stroke_txt::int);
     END IF;
   END LOOP;
+
+  IF jsonb_array_length(v_clean_dates) < 1 THEN
+    RAISE EXCEPTION '请先在第 1 步选择 1 个比赛日期';
+  END IF;
+
+  IF jsonb_array_length(v_clean_formats) < 1 THEN
+    RAISE EXCEPTION '请先在第 2 步选择 1 种比赛方式';
+  END IF;
+
+  IF NOT (v_clean_handicaps ?& array['jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj']) THEN
+    RAISE EXCEPTION '「个人赛 7 人让杆」为必投项，请投满全部 6 位待投球友（JHM/JMH/CSL/CLT/LMZ/LJ）后再提交';
+  END IF;
 
   IF v_clean_strategy NOT IN ('', 'snake-balanced', 'live-draw', 'rivalry-fun', 'tier-matched') THEN
     v_clean_strategy := '';
