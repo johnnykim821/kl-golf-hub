@@ -1,20 +1,181 @@
 {
-  "updatedAt": "2026-12-09 14:18 MYT",
-  "updatedBy": "GitHub Actions RSS 自动同步",
+  "updatedAt": "2026-12-10 06:31 MYT",
+  "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-1957669e8cf5",
+      "id": "rss-16485101b6bc",
       "category": "PGA",
-      "titleZh": "[PGA 巡回赛] Prize Money Goes Over $572m - But How Much Did The Average PGA Tour Pro Make In 2026?",
-      "titleEn": "Prize Money Goes Over $572m - But How Much Did The Average PGA Tour Pro Make In 2026?",
-      "summaryZh": "Prize money on the PGA Tour rose to over $572m in 2026, but what did the average player take home after another long, hard season at the pinnacle of men's pro golf?",
-      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "titleZh": "贾斯汀·托马斯因背部伤势持续缺席 PNC 锦标赛",
+      "titleEn": "Thomas withdraws from PNC as back injury persists",
+      "summaryZh": "Justin Thomas 因背部伤势未能从上周的 Hero World Challenge 中及时恢复，被迫宣布退出即将举行的 PNC Championship。这一伤病问题导致他无法以最佳状态迎接本周的比赛挑战。",
+      "keyTakeaway": "球友启示：职业选手的退赛提醒我们，身体管理在高尔夫这项运动中永远排在技术之上，切勿带伤硬撑。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-09",
+      "url": "https://www.espn.com/golf/story/_/id/50733430/justin-thomas-back-withdraws-pnc-championship",
+      "tags": [
+        "PGA",
+        "伤病",
+        "PNC Championship"
+      ]
+    },
+    {
+      "id": "rss-e1112891a463",
+      "category": "LPGA",
+      "titleZh": "富瑞克、哈蒙与佩珀入选世界高尔夫名人堂",
+      "titleEn": "Furyk, Harmon, Pepper among 6 elected to World Golf Hall of Fame",
+      "summaryZh": "莱德杯队长吉姆·富瑞克、挥杆教练布奇·哈蒙以及 LPGA 大满贯冠军兼解说员多蒂·佩珀，与其他四位人士一同当选为将于明年在圣安德鲁斯举行的世界高尔夫名人堂新成员。此次共有六人被选入该荣誉殿堂，以表彰他们在高尔夫运动领域的卓越贡献与深远影响。",
+      "keyTakeaway": "球友启示：无论职业成就多么辉煌，对这项运动的热爱与传承才是通往不朽的真正捷径。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-09",
+      "url": "https://www.espn.com/golf/story/_/id/50714912/jim-furyk-butch-harmon-dottie-pepper-6-elected-world-golf-hall-fame",
+      "tags": [
+        "名人堂",
+        "LPGA",
+        "莱德杯"
+      ]
+    },
+    {
+      "id": "rss-2da1bfb726ed",
+      "category": "DP_WORLD",
+      "titleZh": "亚特兰大驱动队豪取十一连分，助查莉·赫尔锁定 WTGL 季后赛席位",
+      "titleEn": "Hull's Atlanta produce win over New York to make it into TGL play-offs",
+      "summaryZh": "在 DP World Tour 旗下 TGL 的激烈对决中，亚特兰大驱动队（Atlanta Drive GC）以压倒性优势击败纽约队。查莉·赫尔领衔的球队连续拿下 11 个未失分，成功晋级 WTGL 季后赛。这场胜利不仅展现了球队的整体实力，也标志着他们在赛季末段确立了稳固的领先位置。",
+      "keyTakeaway": "球友启示：业余推杆训练时，与其纠结单次失误，不如像职业队那样专注连续稳定得分的节奏感。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-09",
+      "url": "https://www.skysports.com/golf/news/12176/13621771/wtgl-charley-hulls-atlanta-drive-produce-11-2-win-over-new-york-golf-club-to-reach-play-offs",
+      "tags": [
+        "TGL",
+        "查莉·赫尔",
+        "季后赛"
+      ]
+    },
+    {
+      "id": "rss-cd0c6127b7eb",
+      "category": "GEAR",
+      "titleZh": "出行必备清单：GOLF 旅行编辑本季最渴望的六款装备",
+      "titleEn": "Holiday wish list: What GOLF's travel editor is hoping for this season",
+      "summaryZh": "作为一名经常奔波的高尔夫球手，虽然追求轻量化出行，但仍有几件装备是绝对不可或缺的。GOLF 杂志旅行编辑分享了其本季的购物愿望清单，列出了六样希望获得的新品或升级装备。这些选择兼顾了便携性与实战需求，旨在提升旅途中的打球体验。",
+      "keyTakeaway": "球友启示：出门打球不必盲目堆砌器材，选对那几件能解决痛点、真正提升稳定性的‘核心装备’才是轻装上阵的关键。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-09",
+      "url": "https://golf.com/lifestyle/holiday-wish-list-what-golf-travel-editor-wants/",
+      "tags": [
+        "球具评测",
+        "旅行装备",
+        "GOLF 杂志"
+      ]
+    },
+    {
+      "id": "rss-05adf089f1ca",
+      "category": "PGA",
+      "titleZh": "PGA 冠军米克尔·索尔比约恩森揭秘：一个简单站位调整助其释放开球威力",
+      "titleEn": "The simple setup move that helps Michael Thorbjornsen unleash his drives",
+      "summaryZh": "PGA 巡回赛冠军米克尔·索尔比约恩森分享了他用于提升开球力量与稳定性的关键准备动作。该调整旨在帮助球员在发球台建立更理想的击球姿态，从而优化挥杆轨迹。此技巧为寻求提升一木表现的职业及业余选手提供了实用参考。",
+      "keyTakeaway": "球友启示：别只盯着挥杆速度，微调站位细节往往能带来立竿见影的开球距离与方向控制提升。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-09",
+      "url": "https://golf.com/instruction/driving/michael-thorbjornsen-simple-driver-tip/",
+      "tags": [
+        "PGA",
+        "一号木",
+        "击球准备"
+      ]
+    },
+    {
+      "id": "rss-e830dcdff25c",
+      "category": "GEAR",
+      "titleZh": "阔别七年，Costco Kirkland Signature 四球回归",
+      "titleEn": "New Kirkland Signature 4-piece golf ball is Costco’s first in 7 years",
+      "summaryZh": "根据美国高尔夫协会（USGA）合规名单显示，Costco 旗下的 Kirkland Signature Tour Performance 四球系列有望结束长达七年的 hiatus 并重新上架。这是该零售商自 2016 年以来首次推出新款签名款高尔夫球。此次回归标志着 Costco 在平价高性能球具领域的布局再次迈出重要一步。",
+      "keyTakeaway": "对于追求极致性价比的业余球友，关注此类官方合规名单更新是捡漏高性价比实战装备的最佳时机。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-09",
+      "url": "https://golf.com/gear/golf-balls/new-kirkland-signature-4-piece-golf-ball-costcos-first-7-years/",
+      "tags": [
+        "球具评测",
+        "Costco",
+        "Kirkland Signature"
+      ]
+    },
+    {
+      "id": "rss-8e7484741440",
+      "category": "DP_WORLD",
+      "titleZh": "彭吉解释缺席莱德杯热身赛：经历情感过山车后决定暂别赛场",
+      "titleEn": "Marco Penge Explains Absence From Ryder Cup Warm-Up After Year Of 'Emotional Rollercoasters'",
+      "summaryZh": "意大利球员马可·彭吉（Marco Penge）解释了其缺席今年一月莱德杯热身赛的原因。这位欧巡赛选手表示，在经历了充满情绪起伏的一年后，他选择跳过团队杯比赛，暂时远离高尔夫球坛以寻求休息与调整。",
+      "keyTakeaway": "球友启示：当竞技压力或赛场经历带来持续的情绪消耗时，主动按下暂停键往往比硬撑更能保护对这项运动的热爱。",
       "source": "Golf Monthly",
       "publishedAt": "2026-12-09",
-      "url": "https://www.golfmonthly.com/news/how-much-did-the-average-pga-tour-pro-make-in-2026",
+      "url": "https://www.golfmonthly.com/news/marco-penge-takes-break-from-golf-misses-ryder-cup-warm-up",
+      "tags": [
+        "欧巡赛",
+        "莱德杯",
+        "球员动态"
+      ]
+    },
+    {
+      "id": "rss-e97e1e2b8c1f",
+      "category": "DP_WORLD",
+      "titleZh": "莫里斯公开赛收官战：前冠军与欧巡回归名将领衔投注焦点",
+      "titleEn": "Mauritius Open Betting Tips: Course Specialist To Shine In DP World Tour Finale",
+      "summaryZh": "2026 年 AfrAsia 莫里斯公开赛进入 DP World Tour 赛季收官阶段，赛事专家约翰·帕里有望凭借其对球场的熟悉度再次闪耀。此外，前 LIV 球员布兰登·格雷茨也将重返赛场，成为本次赛事的另一大看点。",
+      "keyTakeaway": "业余球友在挑战陌生球场时，应像约翰·帕里一样提前研究场地特征，将“主场优势”转化为击球信心。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-09",
+      "url": "https://www.golfmonthly.com/betting/mauritius-open-golf-betting-tips-preview-prediction-best-bets",
+      "tags": [
+        "DP World Tour",
+        "莫里斯公开赛",
+        "布兰登·格雷茨"
+      ]
+    },
+    {
+      "id": "rss-a7489392aaa1",
+      "category": "PGA",
+      "titleZh": "2026 美巡资格赛阵容揭晓：前 LIV 球员、多届冠军与近 50 名 2026 会员齐聚佛州",
+      "titleEn": "A Dumped LIV Golfer, Multiple Winners, Ex-Amateur Stars And Almost 50 Members From 2026 - PGA Tour Q-School Full Field And Notables",
+      "summaryZh": "本周六至周日，2026 年 PGA 巡回赛资格赛将在佛罗里达举行，共有五张参赛卡可供争夺。参赛阵容星光熠熠，不仅包括被 LIV 高尔夫解约的选手和多位过往冠军得主，还有近 50 名来自 2026 年的会员以及前业余明星球员加入角逐。",
+      "keyTakeaway": "球友启示：无论职业赛场风云如何变幻，扎实的基本功与稳定的心态永远是通往更高舞台的硬通货。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-09",
+      "url": "https://www.golfmonthly.com/news/a-dumped-liv-golfer-multiple-winners-ex-amateur-stars-and-almost-50-members-from-2026-pga-tour-q-school-full-field-and-notables",
       "tags": [
         "PGA 巡回赛",
-        "Golf Monthly"
+        "资格赛",
+        "LIV 高尔夫"
+      ]
+    },
+    {
+      "id": "rss-35dfadddb45b",
+      "category": "GEAR",
+      "titleZh": "泰勒梅拟以28.5亿美元出售，美资财团达成收购协议",
+      "titleEn": "TaylorMade nears sale reportedly worth $2.85 billion",
+      "summaryZh": "韩国媒体《亚洲商业日报》报道，泰勒梅（TaylorMade）的出售进程持续推进。目前持有该品牌的 Centroid Investment Partners 已与由美国投资者组成的财团达成协议，后者将以 28.5 亿美元的价格收购这家球具制造商。具体接盘方身份尚未完全披露，交易细节仍在进一步落实中。",
+      "keyTakeaway": "球友启示：品牌易主未必影响杆面性能，但关注后续供应链与研发方向对选杆更有利。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-09",
+      "url": "https://golfwrx.com/791011/taylormade-nears-sale-reportedly-worth-2-85-billion/",
+      "tags": [
+        "泰勒梅",
+        "球具收购",
+        "行业动态"
+      ]
+    },
+    {
+      "id": "rss-327c572f5e63",
+      "category": "GEAR",
+      "titleZh": "为何泰勒梅蜘蛛杆助施拉夫尔称霸：揭秘其设计核心优势",
+      "titleEn": "Why the TaylorMade Spider works so well for Scottie Scheffler (and other pros)",
+      "summaryZh": "回顾斯科蒂·谢弗尔近几个赛季的统治级表现，2024 年 3 月他切换至泰勒梅 Spider Tour X 被视为高尔夫装备领域的重要转折点。本期视频深入拆解了该挖起杆在结构设计上的关键要素，解析其为何能如此契合职业球员的需求并提升击球稳定性。",
+      "keyTakeaway": "球友启示：选杆不必盲目追新，找到与自身挥杆轨迹和击球习惯完美契合的‘舒适区’才是提升成绩的关键。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-09",
+      "url": "https://golfwrx.com/791000/why-the-taylormade-spider-works-so-well-for-scottie-scheffler-and-other-pros/",
+      "tags": [
+        "泰勒梅",
+        "挖起杆评测",
+        "斯科蒂·谢弗尔"
       ]
     },
     {
@@ -31,162 +192,6 @@
         "欧巡杯",
         "莱德杯",
         "阵容揭晓"
-      ]
-    },
-    {
-      "id": "rss-98652e525c49",
-      "category": "DP_WORLD",
-      "titleZh": "卢克·唐纳德获国王授勋后，誓言在阿德阿曼庄园续写莱德杯传奇",
-      "titleEn": "Donald targets Ryder Cup history after 'surreal' OBE from King",
-      "summaryZh": "卢克·唐纳德在经历获得大英帝国勋章（OBE）这一“超现实”时刻后，再次重申了代表欧洲队出战明年莱德杯的雄心壮志。这位前世界排名第一的球员表示，将在爱尔兰阿德阿曼庄园为欧洲队创造历史。",
-      "keyTakeaway": "球友启示：荣誉是锦上添花，真正的传奇永远建立在每一次挥杆的专注与对目标的执着追求之上。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-08",
-      "url": "https://www.skysports.com/golf/news/12176/13621544/luke-donald-team-europe-captain-targets-ryder-cup-history-at-adare-manor-after-receiving-obe-from-king-charles",
-      "tags": [
-        "DP World Tour",
-        "莱德杯",
-        "卢克·唐纳德"
-      ]
-    },
-    {
-      "id": "rss-5c27ebba17fa",
-      "category": "PGA",
-      "titleZh": "[PGA 巡回赛] Arccos Pro personalizes stat and course management on a whole new level",
-      "titleEn": "Arccos Pro personalizes stat and course management on a whole new level",
-      "summaryZh": "Arccos Pro, the company's new subscription tier, was built by Edoardo Molinari and gives elite amateurs pro-grade analysis. The post Arccos Pro personalizes stat and course management on a whole new level appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-08",
-      "url": "https://golf.com/gear/golf-accessories/arccos-pro-new-analytics-platform/",
-      "tags": [
-        "PGA 巡回赛",
-        "Golf.com"
-      ]
-    },
-    {
-      "id": "rss-d1511442e15e",
-      "category": "PGA",
-      "titleZh": "[PGA 巡回赛] Why Cabot Highlands is a must-play on your Scottish golf adventure",
-      "titleEn": "Why Cabot Highlands is a must-play on your Scottish golf adventure",
-      "summaryZh": "At Cabot Highlands, world-class courses and accommodations stand at the gateway to unforgettable golf adventures. The post Why Cabot Highlands is a must-play on your Scottish golf adventure appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-08",
-      "url": "https://golf.com/travel/cabot-highlands-must-getaway-scotland-castle-stuart/",
-      "tags": [
-        "PGA 巡回赛",
-        "Golf.com"
-      ]
-    },
-    {
-      "id": "rss-1ee68929e9fc",
-      "category": "GEAR",
-      "titleZh": "卡莱威推出限量版圣诞日历高尔夫球，为节日季增添专属仪式感",
-      "titleEn": "Get in the holiday spirit with Callaway's limited-edition Advent calendar golf balls",
-      "summaryZh": "卡莱威（Callaway）发布了一款以圣诞日历为主题的限量版高尔夫球，专为即将到来的节日季打造。这款特别版球旨在为球迷和爱好者提供一份充满节日氛围的完美礼物。产品首发于 Golf.com 平台，体现了品牌在节日营销上的创意尝试。",
-      "keyTakeaway": "球友启示：选杆不必只看参数，像收藏圣诞日历球这样有趣的设计感也能提升球场乐趣与送礼心意。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-08",
-      "url": "https://golf.com/gear/golf-balls/holiday-spirit-callaway-limited-edition-advent-calendar-golf-balls/",
-      "tags": [
-        "卡莱威",
-        "限量版",
-        "节日营销"
-      ]
-    },
-    {
-      "id": "rss-df6eed39f827",
-      "category": "LPGA",
-      "titleZh": "[LPGA 女子美巡] Grant Thornton Invitational 2026 Field: New Partner For Nelly Korda And Four Eye-Catching Debutants",
-      "titleEn": "Grant Thornton Invitational 2026 Field: New Partner For Nelly Korda And Four Eye-Catching Debutants",
-      "summaryZh": "The full field of the 2026 Grant Thornton Invitational is set with some eye-catching partnerships in the 16 mixed teams from the PGA Tour and LPGA Tour",
-      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-08",
-      "url": "https://www.golfmonthly.com/news/grant-thornton-invitational-2026-full-field-list-pga-tour-lpga",
-      "tags": [
-        "LPGA 女子美巡",
-        "Golf Monthly"
-      ]
-    },
-    {
-      "id": "rss-cb4f9f173854",
-      "category": "PGA",
-      "titleZh": "2026 PNC 冠军赛阵容揭晓：老虎缺席，多位 PGA 名将加盟",
-      "titleEn": "PNC Championship Field 2026: Which Teams Are Playing And Who Is Missing Out This Year?",
-      "summaryZh": "2026 年 PNC 冠军赛最终确定的 20 人参赛名单已公布，比赛将于佛罗里达举行。今年赛事最大的看点是泰格·伍兹缺席，但多位重量级 PGA 巡回赛选手将加入这场为期 36 洞的团队 scramble 对决。",
-      "keyTakeaway": "球友启示：业余组别选杆不必盲目追求顶级品牌，适合自己挥杆节奏的中等长度木杆往往比长一号木更实用。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-08",
-      "url": "https://www.golfmonthly.com/news/pnc-championship-field-2026-which-teams-are-playing-and-who-is-missing-out-this-year",
-      "tags": [
-        "赛事前瞻",
-        "PGA",
-        "PNC 冠军赛"
-      ]
-    },
-    {
-      "id": "rss-2a1e6b0a25ca",
-      "category": "GEAR",
-      "titleZh": "Tour Edge 推出 Exotics 2.0 系列金属木杆，升级面材科技与重心分布",
-      "titleEn": "Tour Edge Golf introduces the Exotics 2.0 line of metalwoods",
-      "summaryZh": "Tour Edge Golf 正式宣布推出 Exotics 2.0 系列金属木杆，涵盖一号木、球道木及混合杆。该系列新增 LS 和 Max 两种型号，旨在通过优化面材技术、重量分配及能量传递效率来提升表现。此次发布标志着品牌在高端球具领域的持续创新与品质升级。",
-      "keyTakeaway": "业余球友选杆时不必盲目追求高价，关注面材科技与重心分布等核心参数同样能显著提升击球稳定性。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-08",
-      "url": "https://golfwrx.com/790938/tour-edge-golf-introduces-the-exotics-2-0-line-of-metalwoods/",
-      "tags": [
-        "球具评测",
-        "Tour Edge",
-        "一号木"
-      ]
-    },
-    {
-      "id": "rss-f8f13c65ee22",
-      "category": "GEAR",
-      "titleZh": "GolfWRX 分类区特辑：TaylorMade 300 Mini Driver 登场",
-      "titleEn": "From the GolfWRX Classifieds: TaylorMade 300 Mini Driver",
-      "summaryZh": "GolfWRX 社区成员围绕球具体验展开热烈讨论，涵盖从最佳一号木选择到球场标记习惯等多元话题。此次焦点转向 TaylorMade 推出的 300 Mini Driver，旨在满足特定击球需求与偏好。该系列内容深入探讨了不同杆头设计对业余球员实战表现的影响。",
-      "keyTakeaway": "对于追求精准控制而非极致距离的业余球友，小尺寸大杆头（Mini Driver）或许是缩小甜蜜点、提升短草区起球稳定性的务实之选。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-08",
-      "url": "https://golfwrx.com/790416/from-the-golfwrx-classifieds-taylormade-300-mini-driver/",
-      "tags": [
-        "球具评测",
-        "一号木",
-        "TaylorMade"
-      ]
-    },
-    {
-      "id": "rss-c76cb388f91d",
-      "category": "GEAR",
-      "titleZh": "[球具新品与评测] It’s Not Easy Following Up A Smash Hit But Don’t Tour Edge That",
-      "titleEn": "It’s Not Easy Following Up A Smash Hit But Don’t Tour Edge That",
-      "summaryZh": "Meet the 2027 Exotics 2.0 drivers The post It’s Not Easy Following Up A Smash Hit But Don’t Tour Edge That appeared first on MyGolfSpy .",
-      "keyTakeaway": "速报提示：来自 MyGolfSpy 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-08",
-      "url": "https://mygolfspy.com/news-opinion/its-not-easy-following-up-a-smash-hit-but-dont-tour-edge-that/",
-      "tags": [
-        "球具新品与评测",
-        "MyGolfSpy"
-      ]
-    },
-    {
-      "id": "rss-c4c3abf514a6",
-      "category": "PLAYERS",
-      "titleZh": "泰格·伍兹惊喜回归：2027 年能否开启新篇章",
-      "titleEn": "What's next for Tiger? How Woods' comeback could set up big 2027",
-      "summaryZh": "泰格·伍兹在英雄世界挑战赛上的竞技状态令其本人感到“惊喜”，这为其未来更频繁地出现在赛场上带来了希望。此次复出表现不仅提振了球迷信心，也引发了关于老虎如何在 2027 年重新确立顶级地位的广泛讨论。",
-      "keyTakeaway": "球友启示：真正的王者归来不在于一次完美的击球，而在于敢于在恢复期重新站上舞台的勇气与节奏掌控力。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-07",
-      "url": "https://www.skysports.com/golf/news/12176/13621233/where-will-tiger-woods-play-in-2027-how-pga-tour-return-and-pga-tour-champions-debut-could-follow-after-fresh-comeback",
-      "tags": [
-        "PGA",
-        "泰格·伍兹",
-        "英雄世界挑战赛"
       ]
     }
   ]
