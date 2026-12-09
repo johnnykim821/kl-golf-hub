@@ -1,7 +1,22 @@
 {
-  "updatedAt": "2026-12-09 06:31 MYT",
-  "updatedBy": "本地 Ollama (qwen3.5:9b)",
+  "updatedAt": "2026-12-09 14:18 MYT",
+  "updatedBy": "GitHub Actions RSS 自动同步",
   "items": [
+    {
+      "id": "rss-1957669e8cf5",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] Prize Money Goes Over $572m - But How Much Did The Average PGA Tour Pro Make In 2026?",
+      "titleEn": "Prize Money Goes Over $572m - But How Much Did The Average PGA Tour Pro Make In 2026?",
+      "summaryZh": "Prize money on the PGA Tour rose to over $572m in 2026, but what did the average player take home after another long, hard season at the pinnacle of men's pro golf?",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-09",
+      "url": "https://www.golfmonthly.com/news/how-much-did-the-average-pga-tour-pro-make-in-2026",
+      "tags": [
+        "PGA 巡回赛",
+        "Golf Monthly"
+      ]
+    },
     {
       "id": "rss-17ceb84988ca",
       "category": "DP_WORLD",
@@ -35,6 +50,36 @@
       ]
     },
     {
+      "id": "rss-5c27ebba17fa",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] Arccos Pro personalizes stat and course management on a whole new level",
+      "titleEn": "Arccos Pro personalizes stat and course management on a whole new level",
+      "summaryZh": "Arccos Pro, the company's new subscription tier, was built by Edoardo Molinari and gives elite amateurs pro-grade analysis. The post Arccos Pro personalizes stat and course management on a whole new level appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-08",
+      "url": "https://golf.com/gear/golf-accessories/arccos-pro-new-analytics-platform/",
+      "tags": [
+        "PGA 巡回赛",
+        "Golf.com"
+      ]
+    },
+    {
+      "id": "rss-d1511442e15e",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] Why Cabot Highlands is a must-play on your Scottish golf adventure",
+      "titleEn": "Why Cabot Highlands is a must-play on your Scottish golf adventure",
+      "summaryZh": "At Cabot Highlands, world-class courses and accommodations stand at the gateway to unforgettable golf adventures. The post Why Cabot Highlands is a must-play on your Scottish golf adventure appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-08",
+      "url": "https://golf.com/travel/cabot-highlands-must-getaway-scotland-castle-stuart/",
+      "tags": [
+        "PGA 巡回赛",
+        "Golf.com"
+      ]
+    },
+    {
       "id": "rss-1ee68929e9fc",
       "category": "GEAR",
       "titleZh": "卡莱威推出限量版圣诞日历高尔夫球，为节日季增添专属仪式感",
@@ -51,35 +96,18 @@
       ]
     },
     {
-      "id": "rss-d451f7a7c168",
-      "category": "PGA",
-      "titleZh": "2026 格兰特桑顿邀请赛观赛指南：电视转播、流媒体平台及开球时间表全解析",
-      "titleEn": "2026 Grant Thornton Invitational: TV schedule, streaming, how to watch, tee times",
-      "summaryZh": "本周举行的 2026 年格兰特桑顿邀请赛（Grant Thornton Invitational）即将拉开帷幕，官方已公布详细的电视转播与流媒体观看安排。球迷可通过指定频道和在线平台全程追踪赛事进程，并参考最新发布的开球时间规划观赛行程。",
-      "keyTakeaway": "球友启示：即便无法亲临现场，善用流媒体也能不错过每一杆精彩对决，提前锁定开球时间是享受比赛的关键。",
-      "source": "Golf.com",
+      "id": "rss-df6eed39f827",
+      "category": "LPGA",
+      "titleZh": "[LPGA 女子美巡] Grant Thornton Invitational 2026 Field: New Partner For Nelly Korda And Four Eye-Catching Debutants",
+      "titleEn": "Grant Thornton Invitational 2026 Field: New Partner For Nelly Korda And Four Eye-Catching Debutants",
+      "summaryZh": "The full field of the 2026 Grant Thornton Invitational is set with some eye-catching partnerships in the 16 mixed teams from the PGA Tour and LPGA Tour",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
       "publishedAt": "2026-12-08",
-      "url": "https://golf.com/news/2026-grant-thornton-invitational-tv-schedule-watch/",
+      "url": "https://www.golfmonthly.com/news/grant-thornton-invitational-2026-full-field-list-pga-tour-lpga",
       "tags": [
-        "PGA 赛事",
-        "转播指南",
-        "格兰特桑顿邀请赛"
-      ]
-    },
-    {
-      "id": "rss-1f61f18608e0",
-      "category": "PGA",
-      "titleZh": "除草剂灾难催生奇迹：一场价值千万美元的失误竟拯救了黄金时代的瑰宝球场",
-      "titleEn": "'All hell broke loose': How a multimillion-dollar mistake saved a Golden Age gem",
-      "summaryZh": "一家经营困难的俱乐部遭遇除草剂泄漏事故，导致数千棵树木死亡。然而随后发生的一系列意外事件不仅修复了球场生态，更使其重获新生。这场由巨大错误引发的故事，最终让这座具有历史价值的球场焕发出新的活力。",
-      "keyTakeaway": "球友启示：哪怕开局再糟糕，只要保持韧性并抓住转机，逆境往往能孕育出意想不到的重生机会。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-08",
-      "url": "https://golf.com/news/multimillion-dollar-mistake-saved-rochester/",
-      "tags": [
-        "PGA",
-        "球场复兴",
-        "赛事背景"
+        "LPGA 女子美巡",
+        "Golf Monthly"
       ]
     },
     {
@@ -96,38 +124,6 @@
         "赛事前瞻",
         "PGA",
         "PNC 冠军赛"
-      ]
-    },
-    {
-      "id": "rss-0066911fa7ec",
-      "category": "PLAYERS",
-      "titleZh": "每年超 350 人在球场离世不可接受：遇见“除颤者戴夫”的救命使命",
-      "titleEn": "'More Than 350 People Die On Our Golf Courses Every Year, And That Is Unacceptable' – Meet 'Defib Dave', A Man On A Life-Saving Mission",
-      "summaryZh": "非院外心脏骤停的生存率数据令人触目惊心，但戴维·沙利安决心改变这一现状。这位被称为“除颤者戴夫”的高尔夫爱好者正投身于一项拯救生命的行动，致力于提升球场上的急救响应能力。他的努力旨在让每一位在球场上遭遇突发心脏问题的球员都能获得及时的救助。",
-      "keyTakeaway": "球友启示：无论技术多精湛，球场安全与急救准备才是守护我们热爱这项运动的最坚实防线。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-08",
-      "url": "https://www.golfmonthly.com/features/more-than-350-people-die-on-our-golf-courses-every-year-and-that-is-unacceptable-meet-defib-dave-a-man-on-a-life-saving-mission",
-      "tags": [
-        "PLAYERS",
-        "球场安全",
-        "急救意识"
-      ]
-    },
-    {
-      "id": "rss-3190e7dc63ef",
-      "category": "GEAR",
-      "titleZh": "Tour Edge Exotics LS 2.0 一号木评测：以不到五百美元的价格提供顶级球速与中性飞行",
-      "titleEn": "Tour Edge Exotics LS 2.0 Driver Review: Tour-Level Speed Without The Eye-Watering Price Tag",
-      "summaryZh": "这款 Tour Edge Exotics LS 2.0 采用紧凑的 450cc 低旋转设计，在保持出色击球速度和锐利外观的同时，提供了较为罕见的中性飞行特性。其售价仅为 499.99 美元，显著低于主要竞争对手，为预算有限的球友提供了极具性价比的选择。",
-      "keyTakeaway": "业余球友不必盲目追求顶级品牌的高价型号，这款球道木级别的性能表现证明，合理控制预算同样能买到具备职业水准的实战利器。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-08",
-      "url": "https://www.golfmonthly.com/reviews/drivers/tour-edge-exotics-ls-2-0-driver-review",
-      "tags": [
-        "球具评测",
-        "一号木",
-        "高性价比"
       ]
     },
     {
@@ -163,19 +159,18 @@
       ]
     },
     {
-      "id": "rss-e1112891a463",
-      "category": "LPGA",
-      "titleZh": "富瑞克、哈蒙与佩珀入选世界高尔夫名人堂",
-      "titleEn": "Furyk, Harmon, Pepper among 6 elected to the World Golf Hall of Fame",
-      "summaryZh": "莱德杯队长吉姆·富瑞克、挥杆教练布奇·哈蒙以及 LPGA 大满贯冠军兼解说员多蒂·佩珀，均入选将于明年在圣安德鲁斯举行的世界高尔夫名人堂。此次共有六人获此殊荣，其中包括多位在职业赛场与媒体领域贡献卓著的高尔夫传奇人物。",
-      "keyTakeaway": "球友启示：无论身处台前还是幕后，对这项运动的热爱与专业贡献终将被铭记。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-07",
-      "url": "https://www.espn.com/golf/story/_/id/50714912/jim-furyk-butch-harmon-dottie-pepper-6-elected-world-golf-hall-fame",
+      "id": "rss-c76cb388f91d",
+      "category": "GEAR",
+      "titleZh": "[球具新品与评测] It’s Not Easy Following Up A Smash Hit But Don’t Tour Edge That",
+      "titleEn": "It’s Not Easy Following Up A Smash Hit But Don’t Tour Edge That",
+      "summaryZh": "Meet the 2027 Exotics 2.0 drivers The post It’s Not Easy Following Up A Smash Hit But Don’t Tour Edge That appeared first on MyGolfSpy .",
+      "keyTakeaway": "速报提示：来自 MyGolfSpy 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-08",
+      "url": "https://mygolfspy.com/news-opinion/its-not-easy-following-up-a-smash-hit-but-dont-tour-edge-that/",
       "tags": [
-        "名人堂",
-        "LPGA",
-        "传奇"
+        "球具新品与评测",
+        "MyGolfSpy"
       ]
     },
     {
