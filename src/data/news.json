@@ -1,189 +1,197 @@
 {
-  "updatedAt": "2026-12-10 18:06 MYT",
-  "updatedBy": "GitHub Actions RSS 自动同步",
+  "updatedAt": "2026-12-11 06:31 MYT",
+  "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-4718f2c151a0",
-      "category": "GEAR",
-      "titleZh": "[球具新品与评测] Win A Set Of Limited Edition Srixon x Manors ZXi5+ Irons Worth £1,500/$1,949!",
-      "titleEn": "Win A Set Of Limited Edition Srixon x Manors ZXi5+ Irons Worth £1,500/$1,949!",
-      "summaryZh": "Enter below for your chance to win this incredible prize",
-      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-10",
-      "url": "https://www.golfmonthly.com/news/win-srixon-manors-irons-1911-club-competition",
-      "tags": [
-        "球具新品与评测",
-        "Golf Monthly"
-      ]
-    },
-    {
-      "id": "rss-2e6d0dda007e",
-      "category": "PLAYERS",
-      "titleZh": "[球星动态] Justin Thomas Withdraws From PNC Championship, Major Champion Named As Replacement",
-      "titleEn": "Justin Thomas Withdraws From PNC Championship, Major Champion Named As Replacement",
-      "summaryZh": "The back injury that forced Justin Thomas out of the Hero World Challenge has also cost him his spot at the PNC Championship alongside his father Mike",
-      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-10",
-      "url": "https://www.golfmonthly.com/news/justin-thomas-withdraws-from-pnc-championship-henrik-stenson-replacement",
-      "tags": [
-        "球星动态",
-        "Golf Monthly"
-      ]
-    },
-    {
-      "id": "rss-2da1bfb726ed",
+      "id": "rss-d951e140a325",
       "category": "DP_WORLD",
-      "titleZh": "亚特兰大驱动队豪取十一连分，助查莉·赫尔锁定 WTGL 季后赛席位",
-      "titleEn": "Hull's Atlanta produce win over New York to make it into TGL play-offs",
-      "summaryZh": "在 DP World Tour 旗下 TGL 的激烈对决中，亚特兰大驱动队（Atlanta Drive GC）以压倒性优势击败纽约队。查莉·赫尔领衔的球队连续拿下 11 个未失分，成功晋级 WTGL 季后赛。这场胜利不仅展现了球队的整体实力，也标志着他们在赛季末段确立了稳固的领先位置。",
-      "keyTakeaway": "球友启示：业余推杆训练时，与其纠结单次失误，不如像职业队那样专注连续稳定得分的节奏感。",
+      "titleZh": "YouTube 网红芬奇欧巡首秀噩梦开局，毛里求斯公开赛首轮交出 75 杆",
+      "titleEn": "YouTube content creator Finch opens with 75 at Mauritius Open",
+      "summaryZh": "拥有超过 85 万粉丝的 YouTube 高尔夫内容创作者芬奇在毛里求斯公开赛迎来其 DP World Tour（欧巡赛）生涯首秀。这位博主首轮比赛开局不利，遭遇了一场噩梦般的表现，最终打出 3 杆超标准杆的 75 杆成绩。尽管开局艰难，他随后调整状态完成了整轮比赛。",
+      "keyTakeaway": "业余球友在重要场合或新球场若开局失误，切勿慌乱放弃，保持专注、逐洞修正的心态往往能像芬奇一样从烂牌中杀出重围。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-10",
+      "url": "https://www.espn.com/golf/story/_/id/50740599/youtube-content-creator-finch-opens-75-mauritius-open",
+      "tags": [
+        "DP World Tour",
+        "网红球员",
+        "毛里求斯公开赛"
+      ]
+    },
+    {
+      "id": "rss-c0ce543b998a",
+      "category": "DP_WORLD",
+      "titleZh": "初登欧巡便坦言“如履薄冰”：YouTuber Peter Finch 在毛里求斯公开赛遭遇艰难开局",
+      "titleEn": "'Basically playing scared' – YouTuber struggles on DP World Tour debut",
+      "summaryZh": "内容创作者彼得·芬奇（Peter Finch）在非洲亚洲银行毛里求斯公开赛的首秀中表现挣扎，形容这是自己在高尔夫球场上感到最不适的一次经历。他在比赛初期成绩惨淡，坦言自己基本是在“带着恐惧打球”。这位网络红人的首次欧巡之旅因开局不利而显得尤为艰难。",
+      "keyTakeaway": "业余球友在挑战新级别赛事时，心态调整往往比技术发挥更关键，切勿因开局不顺而陷入自我怀疑的恶性循环。",
       "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-09",
-      "url": "https://www.skysports.com/golf/news/12176/13621771/wtgl-charley-hulls-atlanta-drive-produce-11-2-win-over-new-york-golf-club-to-reach-play-offs",
+      "publishedAt": "2026-12-10",
+      "url": "https://www.skysports.com/golf/news/12176/13622263/dp-world-tour-youtube-content-creator-peter-finch-struggles-on-debut-at-mauritius-open-after-diabolical-putting",
       "tags": [
-        "TGL",
-        "查莉·赫尔",
-        "季后赛"
+        "DP World Tour",
+        "Peter Finch",
+        "Mauritius Open"
       ]
     },
     {
-      "id": "rss-bab9feefad0f",
-      "category": "PLAYERS",
-      "titleZh": "[球星动态] 12 golf (and life) lessons, after a daylong visit with Dr. Bob Rotella",
-      "titleEn": "12 golf (and life) lessons, after a daylong visit with Dr. Bob Rotella",
-      "summaryZh": "Dr. Bob Rotella, the famed sports psychologist to Rory McIlroy and other major winners, gave the author 12 lessons over a daylong visit. The post 12 golf (and life) lessons, after a daylong visit with Dr. Bob Rotella appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-09",
-      "url": "https://golf.com/news/12-lessons-visit-bob-rotella/",
-      "tags": [
-        "球星动态",
-        "Golf.com"
-      ]
-    },
-    {
-      "id": "rss-b1b8a55902fc",
-      "category": "PGA",
-      "titleZh": "[PGA 巡回赛] Troon's $2 billion private-equity takeover sounds unusual. It isn't",
-      "titleEn": "Troon's $2 billion private-equity takeover sounds unusual. It isn't",
-      "summaryZh": "Troon's $2 billion private-equity takeover might sound ominous, but the firm behind the acquisition is no stranger to golf. The post Troon’s $2 billion private-equity takeover sounds unusual. It isn’t appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-09",
-      "url": "https://golf.com/news/troon-2-billion-private-equity-acquisition-unusual/",
-      "tags": [
-        "PGA 巡回赛",
-        "Golf.com"
-      ]
-    },
-    {
-      "id": "rss-44acf7909cbb",
-      "category": "DP_WORLD",
-      "titleZh": "[DP 欧巡赛] What does golf look like after the war? The DP World Tour gave us a glimpse of 2027",
-      "titleEn": "What does golf look like after the war? The DP World Tour gave us a glimpse of 2027",
-      "summaryZh": "The DP World Tour survived an onslaught from LIV Golf. Now that the war is over, the European circuit is offering a glimpse at the future. The post What does golf look like after the war? The DP World Tour gave us a glimpse of 2027 appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-09",
-      "url": "https://golf.com/news/dp-world-tour-liv-golf/",
-      "tags": [
-        "DP 欧巡赛",
-        "Golf.com"
-      ]
-    },
-    {
-      "id": "rss-55e8cf451e98",
-      "category": "PLAYERS",
-      "titleZh": "[球星动态] Judge Continues To Block Donald Trump's Plans To Redevelop Historic DC Golf Course",
-      "titleEn": "Judge Continues To Block Donald Trump's Plans To Redevelop Historic DC Golf Course",
-      "summaryZh": "President Donald Trump's plans to turn East Potomac Golf Links into a championship standard golf course are still being held up by a federal judge",
-      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-09",
-      "url": "https://www.golfmonthly.com/news/judge-continues-to-block-donald-trumps-plans-to-redevelop-historic-dc-golf-course",
-      "tags": [
-        "球星动态",
-        "Golf Monthly"
-      ]
-    },
-    {
-      "id": "rss-35dfadddb45b",
-      "category": "GEAR",
-      "titleZh": "泰勒梅拟以28.5亿美元出售，美资财团达成收购协议",
-      "titleEn": "TaylorMade nears sale reportedly worth $2.85 billion",
-      "summaryZh": "韩国媒体《亚洲商业日报》报道，泰勒梅（TaylorMade）的出售进程持续推进。目前持有该品牌的 Centroid Investment Partners 已与由美国投资者组成的财团达成协议，后者将以 28.5 亿美元的价格收购这家球具制造商。具体接盘方身份尚未完全披露，交易细节仍在进一步落实中。",
-      "keyTakeaway": "球友启示：品牌易主未必影响杆面性能，但关注后续供应链与研发方向对选杆更有利。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-09",
-      "url": "https://golfwrx.com/791011/taylormade-nears-sale-reportedly-worth-2-85-billion/",
-      "tags": [
-        "泰勒梅",
-        "球具收购",
-        "行业动态"
-      ]
-    },
-    {
-      "id": "rss-327c572f5e63",
-      "category": "GEAR",
-      "titleZh": "为何泰勒梅蜘蛛杆助施拉夫尔称霸：揭秘其设计核心优势",
-      "titleEn": "Why the TaylorMade Spider works so well for Scottie Scheffler (and other pros)",
-      "summaryZh": "回顾斯科蒂·谢弗尔近几个赛季的统治级表现，2024 年 3 月他切换至泰勒梅 Spider Tour X 被视为高尔夫装备领域的重要转折点。本期视频深入拆解了该挖起杆在结构设计上的关键要素，解析其为何能如此契合职业球员的需求并提升击球稳定性。",
-      "keyTakeaway": "球友启示：选杆不必盲目追新，找到与自身挥杆轨迹和击球习惯完美契合的‘舒适区’才是提升成绩的关键。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-09",
-      "url": "https://golfwrx.com/791000/why-the-taylormade-spider-works-so-well-for-scottie-scheffler-and-other-pros/",
-      "tags": [
-        "泰勒梅",
-        "挖起杆评测",
-        "斯科蒂·谢弗尔"
-      ]
-    },
-    {
-      "id": "rss-37619728675e",
-      "category": "GEAR",
-      "titleZh": "[球具新品与评测] Clearlake Buys Troon Golf for $2 Billion, Golf’s PE Merry-Go-Round Keeps Spinning",
-      "titleEn": "Clearlake Buys Troon Golf for $2 Billion, Golf’s PE Merry-Go-Round Keeps Spinning",
-      "summaryZh": "Deal includes some familiar names. The post Clearlake Buys Troon Golf for $2 Billion, Golf’s PE Merry-Go-Round Keeps Spinning appeared first on MyGolfSpy .",
-      "keyTakeaway": "速报提示：来自 MyGolfSpy 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-09",
-      "url": "https://mygolfspy.com/news-opinion/clearlake-buys-troon-golf-for-2-billion-golfs-pe-merry-go-round-keeps-spinning/",
-      "tags": [
-        "球具新品与评测",
-        "MyGolfSpy"
-      ]
-    },
-    {
-      "id": "rss-395a6221feeb",
+      "id": "rss-0765d5046058",
       "category": "LPGA",
-      "titleZh": "[LPGA 女子美巡] Golf leaderboards: AfrAsia Bank Mauritius Open and more",
-      "titleEn": "Golf leaderboards: AfrAsia Bank Mauritius Open and more",
-      "summaryZh": "Latest golf scores and results from around the world, including the DP World Tour, PGA Tour and LPGA Tour.",
-      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "titleZh": "格兰桑顿邀请赛回归：科达携手布伦南，LPGA与PGA球星联袂出战",
+      "titleEn": "Korda partners Brennan in Grant Thornton mixed team event: Who else is playing?",
+      "summaryZh": "本周格兰桑顿邀请赛将在 Sky Sports 直播回归，由 PGA 巡回赛和 LPGA 巡回赛的顶尖选手组成独特的男女混合队伍参赛。赛事将展示全新的比赛形式、参赛阵容及赛程安排，为观众呈现一场别开生面的职业高尔夫对决。",
+      "keyTakeaway": "球友启示：打破性别界限的组队模式提醒业余球友，在实战中多与不同水平或性别的伙伴交流，往往能碰撞出意想不到的击球灵感。",
       "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-08",
-      "url": "https://www.skysports.com/golf/news/12176/12950625/golf-leaderboards-pga-tour-lpga-tour-liv-golf-dp-world-tour-ladies-european-tour-major-championships-and-more",
+      "publishedAt": "2026-12-10",
+      "url": "https://www.skysports.com/golf/news/12176/13622311/grant-thornton-invitational-format-field-schedule-as-nelly-korda-again-headlines-mixed-lpga-tour-and-pga-tour-team-event",
       "tags": [
-        "LPGA 女子美巡",
-        "Sky Sports Golf"
+        "LPGA",
+        "格兰桑顿邀请赛",
+        "混合队"
       ]
     },
     {
-      "id": "rss-17ceb84988ca",
-      "category": "DP_WORLD",
-      "titleZh": "欧巡杯 2027 阵容揭晓：洛瑞与莫利纳里集结莱德杯名将",
-      "titleEn": "Lowry, Molinari name Ryder Cup heroes in 2027 Team Cup squads",
-      "summaryZh": "扮演队长角色的肖恩·洛瑞和弗朗切斯科·莫利纳里已正式公布 2027 年欧巡杯（Team Cup）参赛名单。欧洲莱德杯传奇名将汤米·弗利特伍德、泰雷尔·哈顿以及维克托·霍夫兰均确认入选该阵容。",
-      "keyTakeaway": "球友启示：业余球手组建四人队时，别只盯着开球距离，像霍夫兰那样把攻守平衡和果岭读线能力放在选人首位。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-08",
-      "url": "https://www.skysports.com/golf/news/12176/13621625/ryder-cup-stars-named-in-2027-team-cup-squad-as-shane-lowry-and-francesco-molinari-captain-europe-vs-gbi-warm-up-event",
+      "id": "rss-6125e5de659d",
+      "category": "PGA",
+      "titleZh": "Mileseey 高尔夫 GPS 音箱：为何它迅速成为球友最爱配件",
+      "titleEn": "This powerful GPS golf speaker has quickly become my favorite accessory",
+      "summaryZh": "在 Golf.com 最新的《I Tried It》栏目中，Jessica Marksbury 详细评测了 Mileseey Golf 推出的新款 GPS 音箱。她指出该设备不仅功能全面，更凭借出色的音质和精准的球场数据，迅速赢得了众多高尔夫爱好者的青睐。这款配件成功解决了传统音箱缺乏实用数据的问题，成为提升观赛体验与练习效率的理想选择。",
+      "keyTakeaway": "球友启示：选配件别只看颜值，能实时播报距离的 GPS 音箱才是下场时最实用的‘智能教练’。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-10",
+      "url": "https://golf.com/gear/golf-accessories/powerful-gps-golf-speaker-favorite-accessory/",
       "tags": [
-        "欧巡杯",
-        "莱德杯",
-        "阵容揭晓"
+        "Mileseey",
+        "高尔夫配件",
+        "GPS 技术"
+      ]
+    },
+    {
+      "id": "rss-1bd222af1bb4",
+      "category": "PGA",
+      "titleZh": "迈克·亚当斯解析生物挥杆动力学：为何你的挥杆不该模仿他人",
+      "titleEn": "Your golf swing *shouldn't* look like everyone else's. Here's why",
+      "summaryZh": "在《Top 100 Teacher Sessions》系列第二集中，名师迈克·亚当斯深入阐述了 BioSwing Dynamics（生物挥杆动力学）理论及其对优化挥杆的助益。他指出，每位球手的身体结构与运动模式存在差异，盲目复制他人的挥杆轨迹往往适得其反。该课程旨在帮助球员理解自身独特的生物力学特征，从而构建更高效的个人挥杆系统。",
+      "keyTakeaway": "球友启示：别盯着别人的动作练，先摸清自己身体的“出厂设置”，找到最适合你骨骼与肌肉的发力节奏才是王道。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-10",
+      "url": "https://golf.com/instruction/golf-swing-shouldnt-look-like-everyone-else-mike-adams/",
+      "tags": [
+        "技术解析",
+        "迈克·亚当斯",
+        "生物力学"
+      ]
+    },
+    {
+      "id": "rss-6183d60588ab",
+      "category": "PGA",
+      "titleZh": "凯西·贾维斯：周末大师赛资格赛仅他一人有望突围",
+      "titleEn": "1 man can crash the Masters qualifying party this weekend",
+      "summaryZh": "在即将到来的大师赛资格赛中，凯西·贾维斯是全场唯一具备冲击 Augusta National 邀请资格的选手。这位球员正面临严峻考验，唯有成功晋级才能受邀参加本周的盛会。",
+      "keyTakeaway": "球友启示：当场上只剩你一人时，心态比技术更关键，别让孤独感干扰了击球节奏。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-10",
+      "url": "https://golf.com/news/can-casey-jarvis-qualify-for-masters-this-weekend/",
+      "tags": [
+        "大师赛",
+        "资格赛",
+        "凯西·贾维斯"
+      ]
+    },
+    {
+      "id": "rss-10f526ef1609",
+      "category": "DP_WORLD",
+      "titleZh": "拉姆确认重返欧巡：2027 年首战锁定迪拜英雄沙漠经典赛",
+      "titleEn": "Jon Rahm Reveals First Start Of His DP World Tour Return Season",
+      "summaryZh": "乔恩·拉姆正式宣布将于 2027 年全职回归 DP World Tour（DP 世界巡回赛）。这位前美巡赛冠军透露，他将在今年 1 月的英雄迪拜沙漠经典赛打响复出后的首个回合。",
+      "keyTakeaway": "球友启示：顶级选手的复出节奏提醒我们，职业赛场上的每一次亮相都是长期规划的结果，业余球友在选杆或制定赛季计划时也应预留足够的磨合与调整时间。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-10",
+      "url": "https://www.golfmonthly.com/news/jon-rahm-reveals-first-start-of-his-dp-world-tour-return-season",
+      "tags": [
+        "DP 世界巡回赛",
+        "乔恩·拉姆",
+        "迪拜英雄沙漠经典赛"
+      ]
+    },
+    {
+      "id": "rss-f942c6b91a70",
+      "category": "LPGA",
+      "titleZh": "格兰桑顿邀请赛前瞻：别忽视卫冕冠军的混合双打价值",
+      "titleEn": "Grant Thornton Invitational Betting Tips: Don't Ignore Defending Champions",
+      "summaryZh": "2026 年格兰桑顿邀请赛将在佛罗里达举行，由 PGA 巡回赛与 LPGA 巡回赛联手打造的混合双打赛事备受瞩目。博彩专家建议关注被市场低估的卫冕冠军组合，认为他们在混双项目中具备极高的获胜潜力。",
+      "keyTakeaway": "球友启示：在业余混合搭档赛中，过往夺冠经验往往比单纯的高杆均值得更受信赖，切勿因对手名气大而轻视卫冕阵容。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-10",
+      "url": "https://www.golfmonthly.com/betting/grant-thornton-invitational-golf-betting-tips-preview-predictions-best-bets-latest-odds",
+      "tags": [
+        "赛事前瞻",
+        "LPGA",
+        "混双策略"
+      ]
+    },
+    {
+      "id": "rss-cf8d791f6a56",
+      "category": "PLAYERS",
+      "titleZh": "圣安德鲁斯大学女学员占比六成：低压力社交与自主体验如何重塑高尔夫未来",
+      "titleEn": "Why Are 60% Of St Andrews University’s Beginner Golfers Women?... And What Clubs Can Learn",
+      "summaryZh": "圣安德鲁斯大学的一项学生主导联赛及低压力的社交活动显示，当年轻女性能够塑造自身的高尔夫体验时，她们的留存率显著提升。这种由学生自发组织的模式证明了在轻松友好的环境中，初学者更容易建立对这项运动的长期热情。该案例为职业俱乐部提供了重要启示：通过优化入门体验与社群氛围，可以有效提升女性及新手的参与度。",
+      "keyTakeaway": "球友启示：想留住新手？别急着推杆，先让他们在轻松的氛围里找到属于自己的打球乐趣。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-10",
+      "url": "https://www.golfmonthly.com/features/why-are-60-percent-of-st-andrews-universitys-beginner-golfers-women-and-what-clubs-can-learn",
+      "tags": [
+        "赛事",
+        "LPGA",
+        "俱乐部运营"
+      ]
+    },
+    {
+      "id": "rss-6b4a8f952c9e",
+      "category": "GEAR",
+      "titleZh": "AVL 球员日志：2026 年草屑联盟冠军赛在 LA Roses 落幕",
+      "titleEn": "AVL’s Players Journal: ’26 Grass League GL Championship",
+      "summaryZh": "随着上周赛事的结束，2026 赛季草屑联盟（Grass League）正式收官。本次 GL 冠军赛由我与南卡罗来纳州希尔顿黑德的马克·格林搭档，在 LA Roses 旗下的草屑滚动山丘球场进行。比赛采用两人轮流推杆（scramble）形式，在果岭修剪区（par-3 layout）进行了为期 54 洞的激烈角逐。",
+      "keyTakeaway": "球友启示：短洞比杆赛里，选对搭档和保持冷静的心态往往比单纯追求极致距离更能决定胜负。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-10",
+      "url": "https://golfwrx.com/790991/avls-players-journal-grass-league-gl-championship-2026/",
+      "tags": [
+        "草屑联盟",
+        "赛事回顾",
+        "双人轮流推杆"
+      ]
+    },
+    {
+      "id": "rss-186cb93e1045",
+      "category": "GEAR",
+      "titleZh": "WTGL 成新品首发地：索非中心见证女子测试高尔夫联赛首季装备秀",
+      "titleEn": "WTGL is the place to be for new and intriguing gear",
+      "summaryZh": "在 WTGL（Women's Testing Golf League）首届赛季进行之际，索非中心（SoFi Center）正成为专业选手展示最新且引人入胜的高尔夫装备的首选之地。随着新年临近，该赛事平台为各类创新球具提供了绝佳的实战测试与曝光机会。",
+      "keyTakeaway": "球友启示：关注女子职业赛场的新品实测，往往能比传统评测更早发现适合业余进阶的实用装备。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-10",
+      "url": "https://golfwrx.com/791002/wtgl-is-the-place-to-be-for-new-and-intriguing-gear/",
+      "tags": [
+        "WTGL",
+        "球具评测",
+        "索非中心"
+      ]
+    },
+    {
+      "id": "rss-9839ad048063",
+      "category": "GEAR",
+      "titleZh": "泰勒梅易主：韩国服装企业接盘，非私募股权基金",
+      "titleEn": "TaylorMade Has A New Owner",
+      "summaryZh": "知名球具品牌泰勒梅（TaylorMade）正式宣布更换所有者，新东家为一家韩国服装公司。此次收购标志着该品牌将脱离私募股权基金的掌控，迎来新的战略发展方向。相关消息首发于 MyGolfSpy 网站。",
+      "keyTakeaway": "球友启示：品牌背后的资本变动虽不直接影响现有杆面性能，但长期看可能影响研发方向与性价比策略，值得关注后续新品动向。",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-10",
+      "url": "https://mygolfspy.com/news-opinion/ff-exercises-its-right-taylormade-has-a-new-owner/",
+      "tags": [
+        "泰勒梅",
+        "品牌收购",
+        "球具市场"
       ]
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 06:31 MYT",
+  "updatedAt": "2026-12-11 06:31 MYT",
   "profiles": {
     "aaron-rai": {
       "slug": "aaron-rai",
@@ -15,6 +15,28 @@
       "hasLocalPhoto": true,
       "espnId": "10906",
       "lastSynced": "2026-12-07"
+    },
+    "adrien-dumont-de-chassart": {
+      "slug": "adrien-dumont-de-chassart",
+      "nameEn": "Adrien Dumont de Chassart",
+      "nameZh": "阿德里安·杜蒙特德夏萨尔",
+      "country": "BEL",
+      "countryZh": "比利时",
+      "tour": "PGA TOUR",
+      "dob": "2000-03-01",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T1 (-6)",
+      "hasLocalPhoto": true,
+      "espnId": "5076011",
+      "lastSynced": "2026-12-11",
+      "bioZh": "比利时职业高尔夫球手，现征战 PGA 巡回赛。近期在 Korn Ferry 资格赛中暂列 T1，表现亮眼。以稳健的技术和冷静的比赛心态著称，是欧洲新生代选手中的佼佼者。",
+      "playStyle": "挥杆流畅稳定，擅长长草救球与精准推杆，具备高水平果岭读线能力。",
+      "tags": [
+        "PGA Tour",
+        "比利时",
+        "资格赛"
+      ]
     },
     "aki-iwai": {
       "slug": "aki-iwai",
@@ -104,6 +126,28 @@
       "hasLocalPhoto": true,
       "espnId": "4404992",
       "lastSynced": "2026-12-07"
+    },
+    "brandon-stone": {
+      "slug": "brandon-stone",
+      "nameEn": "Brandon Stone",
+      "nameZh": "布兰登·斯通",
+      "country": "RSA",
+      "countryZh": "南非",
+      "tour": "DP World Tour",
+      "dob": "1993-04-20",
+      "heightCm": "180 cm",
+      "turnedPro": "",
+      "recentFormZh": "毛里求斯公开赛 暂列 T4 (-7)",
+      "hasLocalPhoto": false,
+      "espnId": "6280",
+      "lastSynced": "2026-12-11",
+      "bioZh": "布兰登·斯通是南非职业高尔夫球手，效力于 DP World Tour。他技术全面，尤其以精准的长距离击球著称。近期在毛里求斯公开赛暂列第四名，展现了强劲的竞技状态和稳定的心理素质，是非洲巡回赛上的常客与有力竞争者。",
+      "playStyle": "擅长长铁杆攻果岭，推杆稳健，在南非及非洲巡回赛中表现稳定，具备良好的高空球飞行控制能力。",
+      "tags": [
+        "南非选手",
+        "DP 世界巡回赛",
+        "长铁杆专家"
+      ]
     },
     "brooke-henderson": {
       "slug": "brooke-henderson",
@@ -262,6 +306,28 @@
       "hasLocalPhoto": true,
       "espnId": "7774",
       "lastSynced": "2026-12-07"
+    },
+    "charlie-crockett": {
+      "slug": "charlie-crockett",
+      "nameEn": "Charlie Crockett",
+      "nameZh": "查理·克罗基特",
+      "country": "ENG",
+      "countryZh": "英格兰",
+      "tour": "PGA TOUR",
+      "dob": "",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T4 (-5)",
+      "hasLocalPhoto": true,
+      "espnId": "5317179",
+      "lastSynced": "2026-12-11",
+      "bioZh": "英格兰职业高尔夫球手，效力于 PGA TOUR。近期在 Korn Ferry 资格赛中表现亮眼暂列第四，展现强劲竞技状态，期待未来更多突破。",
+      "playStyle": "擅长长距离开球与精准铁杆攻果岭，推杆稳定。",
+      "tags": [
+        "PGA TOUR",
+        "英格兰",
+        "长距离开球"
+      ]
     },
     "chris-gotterup": {
       "slug": "chris-gotterup",
@@ -461,6 +527,28 @@
       "espnId": "7913",
       "lastSynced": "2026-12-07"
     },
+    "jaco-ahlers": {
+      "slug": "jaco-ahlers",
+      "nameEn": "Jaco Ahlers",
+      "nameZh": "雅各·阿勒斯",
+      "country": "RSA",
+      "countryZh": "南非",
+      "tour": "DP World Tour",
+      "dob": "1982-11-19",
+      "heightCm": "183 cm",
+      "turnedPro": "",
+      "recentFormZh": "毛里求斯公开赛 暂列 T4 (-7)",
+      "hasLocalPhoto": false,
+      "espnId": "4632",
+      "lastSynced": "2026-12-11",
+      "bioZh": "南非职业高尔夫球手雅各·阿勒斯效力于 DP World Tour。他以稳健的击球和出色的长草区处理著称。近期在毛里求斯公开赛暂列第四名，展现了强劲竞技状态。",
+      "playStyle": "擅长长距离开球与精准果岭攻占，挥杆流畅稳定，近年在欧巡赛表现亮眼。",
+      "tags": [
+        "DP World Tour",
+        "南非球员",
+        "长距离开球"
+      ]
+    },
     "jaco-prinsloo": {
       "slug": "jaco-prinsloo",
       "nameEn": "Jaco Prinsloo",
@@ -616,6 +704,28 @@
         "榜单球星"
       ]
     },
+    "john-pak": {
+      "slug": "john-pak",
+      "nameEn": "John Pak",
+      "nameZh": "朴约翰",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA TOUR",
+      "dob": "1998-12-18",
+      "heightCm": "175 cm",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T1 (-6)",
+      "hasLocalPhoto": true,
+      "espnId": "4691933",
+      "lastSynced": "2026-12-11",
+      "bioZh": "朴约翰是美国职业高尔夫球手，效力于 PGA TOUR。他在 Korn Ferry 资格赛中暂列第一，展现了出色的竞技状态和稳定的发挥，备受球迷关注。",
+      "playStyle": "擅长长杆攻击型打法，果岭边控制精准，近期在资格赛中表现稳定。",
+      "tags": [
+        "美国选手",
+        "长杆攻击型",
+        "资格赛新星"
+      ]
+    },
     "jon-rahm": {
       "slug": "jon-rahm",
       "nameEn": "Jon Rahm",
@@ -651,6 +761,28 @@
         "DP World Tour",
         "荷兰选手",
         "Nedbank Golf Challenge"
+      ]
+    },
+    "julien-sale": {
+      "slug": "julien-sale",
+      "nameEn": "Julien Sale",
+      "nameZh": "朱利安·萨尔",
+      "country": "FRA",
+      "countryZh": "法国",
+      "tour": "DP World Tour",
+      "dob": "1997-09-26",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "毛里求斯公开赛 暂列 T1 (-9)",
+      "hasLocalPhoto": false,
+      "espnId": "5102623",
+      "lastSynced": "2026-12-11",
+      "bioZh": "法国职业高尔夫球手朱利安·萨尔活跃于 DP World Tour 巡回赛。他以稳健的推杆和出色的攻果岭能力著称。近期在毛里求斯公开赛暂列 T1，展现了顶尖竞技状态，是欧洲赛场备受瞩目的新星之一。",
+      "playStyle": "擅长长铁杆精准度与果岭边救球，进攻型打法在毛里求斯等短草场极具威胁。",
+      "tags": [
+        "DP World Tour",
+        "法国选手",
+        "进攻型"
       ]
     },
     "justin-rose": {
@@ -865,6 +997,28 @@
       "espnId": "9037",
       "lastSynced": "2026-12-07"
     },
+    "maxence-giboudot": {
+      "slug": "maxence-giboudot",
+      "nameEn": "Maxence Giboudot",
+      "nameZh": "马克桑斯·吉布多",
+      "country": "FRA",
+      "countryZh": "法国",
+      "tour": "DP World Tour",
+      "dob": "",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "毛里求斯公开赛 暂列 3 (-8)",
+      "hasLocalPhoto": false,
+      "espnId": "5240166",
+      "lastSynced": "2026-12-11",
+      "bioZh": "马克桑斯·吉布多是法国职业高尔夫球手，效力于 DP World Tour。他凭借稳健的击球和顽强的斗志在巡回赛中崭露头角。近期在毛里求斯公开赛上表现抢眼，暂列第三，展现了其作为欧洲新锐选手的巨大潜力与实力。",
+      "playStyle": "擅长长铁杆精准度与果岭短打，挥杆流畅稳定，具备出色的高海拔适应能力。",
+      "tags": [
+        "DP World Tour",
+        "法国球员",
+        "长铁杆高手"
+      ]
+    },
     "michael-brennan": {
       "slug": "michael-brennan",
       "nameEn": "Michael Brennan",
@@ -924,6 +1078,50 @@
       "hasLocalPhoto": true,
       "espnId": "9012",
       "lastSynced": "2026-12-07"
+    },
+    "noah-goodwin": {
+      "slug": "noah-goodwin",
+      "nameEn": "Noah Goodwin",
+      "nameZh": "诺亚·古德温",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA TOUR",
+      "dob": "2000-06-20",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T4 (-5)",
+      "hasLocalPhoto": true,
+      "espnId": "4339409",
+      "lastSynced": "2026-12-11",
+      "bioZh": "美国职业高尔夫球手诺亚·古德温在 PGA TOUR Q-School 中表现抢眼，暂列 T4 位（-5）。他技术全面，尤其以精准的长铁杆和果岭边控制著称，正逐步成为巡回赛新生代中的佼佼者。",
+      "playStyle": "擅长长距离进攻，挥杆流畅稳定，推杆手感细腻，具备出色的高难度击球能力。",
+      "tags": [
+        "PGA TOUR",
+        "美国球手",
+        "Q-School 新星"
+      ]
+    },
+    "oihan-guillamoundeguy": {
+      "slug": "oihan-guillamoundeguy",
+      "nameEn": "Oihan Guillamoundeguy",
+      "nameZh": "奥伊安·吉拉蒙德盖伊",
+      "country": "FRA",
+      "countryZh": "法国",
+      "tour": "DP World Tour",
+      "dob": "2004-11-19",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "毛里求斯公开赛 暂列 T1 (-9)",
+      "hasLocalPhoto": true,
+      "espnId": "4966085",
+      "lastSynced": "2026-12-11",
+      "bioZh": "法国职业高尔夫球手，效力于 DP World Tour。近期在毛里求斯公开赛表现抢眼，暂列榜首。以稳健的长距离开球和敏锐的读线著称，是欧洲巡回赛新生代中的佼佼者，正逐步确立其世界排名地位。",
+      "playStyle": "擅长精准推杆与果岭边救球，进攻型打法在长草区展现出色控球能力。",
+      "tags": [
+        "DP World Tour",
+        "法国选手",
+        "推杆高手"
+      ]
     },
     "pablo-ereno": {
       "slug": "pablo-ereno",
@@ -1327,6 +1525,28 @@
       "hasLocalPhoto": true,
       "espnId": "5539",
       "lastSynced": "2026-12-07"
+    },
+    "travis-trace": {
+      "slug": "travis-trace",
+      "nameEn": "Travis Trace",
+      "nameZh": "特拉维斯·特雷思",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA TOUR",
+      "dob": "1996-06-12",
+      "heightCm": "185 cm",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T1 (-6)",
+      "hasLocalPhoto": true,
+      "espnId": "4683965",
+      "lastSynced": "2026-12-11",
+      "bioZh": "特拉维斯·特雷思是美国职业高尔夫球手，目前征战 PGA TOUR。近期他在 Korn Ferry 资格赛中表现抢眼暂列第一，展现了强劲的上坡势头，期待其正式重返顶级巡回赛赛场。",
+      "playStyle": "擅长长铁杆攻果岭，推杆稳健，具备强硬的进攻型球风，是典型的现代全能型选手。",
+      "tags": [
+        "PGA TOUR",
+        "美国",
+        "进攻型"
+      ]
     },
     "tyrrell-hatton": {
       "slug": "tyrrell-hatton",
