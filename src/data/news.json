@@ -1,37 +1,35 @@
 {
-  "updatedAt": "2026-12-10 06:31 MYT",
-  "updatedBy": "本地 Ollama (qwen3.5:9b)",
+  "updatedAt": "2026-12-10 18:06 MYT",
+  "updatedBy": "GitHub Actions RSS 自动同步",
   "items": [
     {
-      "id": "rss-16485101b6bc",
-      "category": "PGA",
-      "titleZh": "贾斯汀·托马斯因背部伤势持续缺席 PNC 锦标赛",
-      "titleEn": "Thomas withdraws from PNC as back injury persists",
-      "summaryZh": "Justin Thomas 因背部伤势未能从上周的 Hero World Challenge 中及时恢复，被迫宣布退出即将举行的 PNC Championship。这一伤病问题导致他无法以最佳状态迎接本周的比赛挑战。",
-      "keyTakeaway": "球友启示：职业选手的退赛提醒我们，身体管理在高尔夫这项运动中永远排在技术之上，切勿带伤硬撑。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-09",
-      "url": "https://www.espn.com/golf/story/_/id/50733430/justin-thomas-back-withdraws-pnc-championship",
+      "id": "rss-4718f2c151a0",
+      "category": "GEAR",
+      "titleZh": "[球具新品与评测] Win A Set Of Limited Edition Srixon x Manors ZXi5+ Irons Worth £1,500/$1,949!",
+      "titleEn": "Win A Set Of Limited Edition Srixon x Manors ZXi5+ Irons Worth £1,500/$1,949!",
+      "summaryZh": "Enter below for your chance to win this incredible prize",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-10",
+      "url": "https://www.golfmonthly.com/news/win-srixon-manors-irons-1911-club-competition",
       "tags": [
-        "PGA",
-        "伤病",
-        "PNC Championship"
+        "球具新品与评测",
+        "Golf Monthly"
       ]
     },
     {
-      "id": "rss-e1112891a463",
-      "category": "LPGA",
-      "titleZh": "富瑞克、哈蒙与佩珀入选世界高尔夫名人堂",
-      "titleEn": "Furyk, Harmon, Pepper among 6 elected to World Golf Hall of Fame",
-      "summaryZh": "莱德杯队长吉姆·富瑞克、挥杆教练布奇·哈蒙以及 LPGA 大满贯冠军兼解说员多蒂·佩珀，与其他四位人士一同当选为将于明年在圣安德鲁斯举行的世界高尔夫名人堂新成员。此次共有六人被选入该荣誉殿堂，以表彰他们在高尔夫运动领域的卓越贡献与深远影响。",
-      "keyTakeaway": "球友启示：无论职业成就多么辉煌，对这项运动的热爱与传承才是通往不朽的真正捷径。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-09",
-      "url": "https://www.espn.com/golf/story/_/id/50714912/jim-furyk-butch-harmon-dottie-pepper-6-elected-world-golf-hall-fame",
+      "id": "rss-2e6d0dda007e",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] Justin Thomas Withdraws From PNC Championship, Major Champion Named As Replacement",
+      "titleEn": "Justin Thomas Withdraws From PNC Championship, Major Champion Named As Replacement",
+      "summaryZh": "The back injury that forced Justin Thomas out of the Hero World Challenge has also cost him his spot at the PNC Championship alongside his father Mike",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-10",
+      "url": "https://www.golfmonthly.com/news/justin-thomas-withdraws-from-pnc-championship-henrik-stenson-replacement",
       "tags": [
-        "名人堂",
-        "LPGA",
-        "莱德杯"
+        "球星动态",
+        "Golf Monthly"
       ]
     },
     {
@@ -51,99 +49,63 @@
       ]
     },
     {
-      "id": "rss-cd0c6127b7eb",
-      "category": "GEAR",
-      "titleZh": "出行必备清单：GOLF 旅行编辑本季最渴望的六款装备",
-      "titleEn": "Holiday wish list: What GOLF's travel editor is hoping for this season",
-      "summaryZh": "作为一名经常奔波的高尔夫球手，虽然追求轻量化出行，但仍有几件装备是绝对不可或缺的。GOLF 杂志旅行编辑分享了其本季的购物愿望清单，列出了六样希望获得的新品或升级装备。这些选择兼顾了便携性与实战需求，旨在提升旅途中的打球体验。",
-      "keyTakeaway": "球友启示：出门打球不必盲目堆砌器材，选对那几件能解决痛点、真正提升稳定性的‘核心装备’才是轻装上阵的关键。",
+      "id": "rss-bab9feefad0f",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] 12 golf (and life) lessons, after a daylong visit with Dr. Bob Rotella",
+      "titleEn": "12 golf (and life) lessons, after a daylong visit with Dr. Bob Rotella",
+      "summaryZh": "Dr. Bob Rotella, the famed sports psychologist to Rory McIlroy and other major winners, gave the author 12 lessons over a daylong visit. The post 12 golf (and life) lessons, after a daylong visit with Dr. Bob Rotella appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
       "source": "Golf.com",
       "publishedAt": "2026-12-09",
-      "url": "https://golf.com/lifestyle/holiday-wish-list-what-golf-travel-editor-wants/",
+      "url": "https://golf.com/news/12-lessons-visit-bob-rotella/",
       "tags": [
-        "球具评测",
-        "旅行装备",
-        "GOLF 杂志"
+        "球星动态",
+        "Golf.com"
       ]
     },
     {
-      "id": "rss-05adf089f1ca",
+      "id": "rss-b1b8a55902fc",
       "category": "PGA",
-      "titleZh": "PGA 冠军米克尔·索尔比约恩森揭秘：一个简单站位调整助其释放开球威力",
-      "titleEn": "The simple setup move that helps Michael Thorbjornsen unleash his drives",
-      "summaryZh": "PGA 巡回赛冠军米克尔·索尔比约恩森分享了他用于提升开球力量与稳定性的关键准备动作。该调整旨在帮助球员在发球台建立更理想的击球姿态，从而优化挥杆轨迹。此技巧为寻求提升一木表现的职业及业余选手提供了实用参考。",
-      "keyTakeaway": "球友启示：别只盯着挥杆速度，微调站位细节往往能带来立竿见影的开球距离与方向控制提升。",
+      "titleZh": "[PGA 巡回赛] Troon's $2 billion private-equity takeover sounds unusual. It isn't",
+      "titleEn": "Troon's $2 billion private-equity takeover sounds unusual. It isn't",
+      "summaryZh": "Troon's $2 billion private-equity takeover might sound ominous, but the firm behind the acquisition is no stranger to golf. The post Troon’s $2 billion private-equity takeover sounds unusual. It isn’t appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
       "source": "Golf.com",
       "publishedAt": "2026-12-09",
-      "url": "https://golf.com/instruction/driving/michael-thorbjornsen-simple-driver-tip/",
-      "tags": [
-        "PGA",
-        "一号木",
-        "击球准备"
-      ]
-    },
-    {
-      "id": "rss-e830dcdff25c",
-      "category": "GEAR",
-      "titleZh": "阔别七年，Costco Kirkland Signature 四球回归",
-      "titleEn": "New Kirkland Signature 4-piece golf ball is Costco’s first in 7 years",
-      "summaryZh": "根据美国高尔夫协会（USGA）合规名单显示，Costco 旗下的 Kirkland Signature Tour Performance 四球系列有望结束长达七年的 hiatus 并重新上架。这是该零售商自 2016 年以来首次推出新款签名款高尔夫球。此次回归标志着 Costco 在平价高性能球具领域的布局再次迈出重要一步。",
-      "keyTakeaway": "对于追求极致性价比的业余球友，关注此类官方合规名单更新是捡漏高性价比实战装备的最佳时机。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-09",
-      "url": "https://golf.com/gear/golf-balls/new-kirkland-signature-4-piece-golf-ball-costcos-first-7-years/",
-      "tags": [
-        "球具评测",
-        "Costco",
-        "Kirkland Signature"
-      ]
-    },
-    {
-      "id": "rss-8e7484741440",
-      "category": "DP_WORLD",
-      "titleZh": "彭吉解释缺席莱德杯热身赛：经历情感过山车后决定暂别赛场",
-      "titleEn": "Marco Penge Explains Absence From Ryder Cup Warm-Up After Year Of 'Emotional Rollercoasters'",
-      "summaryZh": "意大利球员马可·彭吉（Marco Penge）解释了其缺席今年一月莱德杯热身赛的原因。这位欧巡赛选手表示，在经历了充满情绪起伏的一年后，他选择跳过团队杯比赛，暂时远离高尔夫球坛以寻求休息与调整。",
-      "keyTakeaway": "球友启示：当竞技压力或赛场经历带来持续的情绪消耗时，主动按下暂停键往往比硬撑更能保护对这项运动的热爱。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-09",
-      "url": "https://www.golfmonthly.com/news/marco-penge-takes-break-from-golf-misses-ryder-cup-warm-up",
-      "tags": [
-        "欧巡赛",
-        "莱德杯",
-        "球员动态"
-      ]
-    },
-    {
-      "id": "rss-e97e1e2b8c1f",
-      "category": "DP_WORLD",
-      "titleZh": "莫里斯公开赛收官战：前冠军与欧巡回归名将领衔投注焦点",
-      "titleEn": "Mauritius Open Betting Tips: Course Specialist To Shine In DP World Tour Finale",
-      "summaryZh": "2026 年 AfrAsia 莫里斯公开赛进入 DP World Tour 赛季收官阶段，赛事专家约翰·帕里有望凭借其对球场的熟悉度再次闪耀。此外，前 LIV 球员布兰登·格雷茨也将重返赛场，成为本次赛事的另一大看点。",
-      "keyTakeaway": "业余球友在挑战陌生球场时，应像约翰·帕里一样提前研究场地特征，将“主场优势”转化为击球信心。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-09",
-      "url": "https://www.golfmonthly.com/betting/mauritius-open-golf-betting-tips-preview-prediction-best-bets",
-      "tags": [
-        "DP World Tour",
-        "莫里斯公开赛",
-        "布兰登·格雷茨"
-      ]
-    },
-    {
-      "id": "rss-a7489392aaa1",
-      "category": "PGA",
-      "titleZh": "2026 美巡资格赛阵容揭晓：前 LIV 球员、多届冠军与近 50 名 2026 会员齐聚佛州",
-      "titleEn": "A Dumped LIV Golfer, Multiple Winners, Ex-Amateur Stars And Almost 50 Members From 2026 - PGA Tour Q-School Full Field And Notables",
-      "summaryZh": "本周六至周日，2026 年 PGA 巡回赛资格赛将在佛罗里达举行，共有五张参赛卡可供争夺。参赛阵容星光熠熠，不仅包括被 LIV 高尔夫解约的选手和多位过往冠军得主，还有近 50 名来自 2026 年的会员以及前业余明星球员加入角逐。",
-      "keyTakeaway": "球友启示：无论职业赛场风云如何变幻，扎实的基本功与稳定的心态永远是通往更高舞台的硬通货。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-09",
-      "url": "https://www.golfmonthly.com/news/a-dumped-liv-golfer-multiple-winners-ex-amateur-stars-and-almost-50-members-from-2026-pga-tour-q-school-full-field-and-notables",
+      "url": "https://golf.com/news/troon-2-billion-private-equity-acquisition-unusual/",
       "tags": [
         "PGA 巡回赛",
-        "资格赛",
-        "LIV 高尔夫"
+        "Golf.com"
+      ]
+    },
+    {
+      "id": "rss-44acf7909cbb",
+      "category": "DP_WORLD",
+      "titleZh": "[DP 欧巡赛] What does golf look like after the war? The DP World Tour gave us a glimpse of 2027",
+      "titleEn": "What does golf look like after the war? The DP World Tour gave us a glimpse of 2027",
+      "summaryZh": "The DP World Tour survived an onslaught from LIV Golf. Now that the war is over, the European circuit is offering a glimpse at the future. The post What does golf look like after the war? The DP World Tour gave us a glimpse of 2027 appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-09",
+      "url": "https://golf.com/news/dp-world-tour-liv-golf/",
+      "tags": [
+        "DP 欧巡赛",
+        "Golf.com"
+      ]
+    },
+    {
+      "id": "rss-55e8cf451e98",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] Judge Continues To Block Donald Trump's Plans To Redevelop Historic DC Golf Course",
+      "titleEn": "Judge Continues To Block Donald Trump's Plans To Redevelop Historic DC Golf Course",
+      "summaryZh": "President Donald Trump's plans to turn East Potomac Golf Links into a championship standard golf course are still being held up by a federal judge",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-09",
+      "url": "https://www.golfmonthly.com/news/judge-continues-to-block-donald-trumps-plans-to-redevelop-historic-dc-golf-course",
+      "tags": [
+        "球星动态",
+        "Golf Monthly"
       ]
     },
     {
@@ -176,6 +138,36 @@
         "泰勒梅",
         "挖起杆评测",
         "斯科蒂·谢弗尔"
+      ]
+    },
+    {
+      "id": "rss-37619728675e",
+      "category": "GEAR",
+      "titleZh": "[球具新品与评测] Clearlake Buys Troon Golf for $2 Billion, Golf’s PE Merry-Go-Round Keeps Spinning",
+      "titleEn": "Clearlake Buys Troon Golf for $2 Billion, Golf’s PE Merry-Go-Round Keeps Spinning",
+      "summaryZh": "Deal includes some familiar names. The post Clearlake Buys Troon Golf for $2 Billion, Golf’s PE Merry-Go-Round Keeps Spinning appeared first on MyGolfSpy .",
+      "keyTakeaway": "速报提示：来自 MyGolfSpy 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-09",
+      "url": "https://mygolfspy.com/news-opinion/clearlake-buys-troon-golf-for-2-billion-golfs-pe-merry-go-round-keeps-spinning/",
+      "tags": [
+        "球具新品与评测",
+        "MyGolfSpy"
+      ]
+    },
+    {
+      "id": "rss-395a6221feeb",
+      "category": "LPGA",
+      "titleZh": "[LPGA 女子美巡] Golf leaderboards: AfrAsia Bank Mauritius Open and more",
+      "titleEn": "Golf leaderboards: AfrAsia Bank Mauritius Open and more",
+      "summaryZh": "Latest golf scores and results from around the world, including the DP World Tour, PGA Tour and LPGA Tour.",
+      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-08",
+      "url": "https://www.skysports.com/golf/news/12176/12950625/golf-leaderboards-pga-tour-lpga-tour-liv-golf-dp-world-tour-ladies-european-tour-major-championships-and-more",
+      "tags": [
+        "LPGA 女子美巡",
+        "Sky Sports Golf"
       ]
     },
     {
