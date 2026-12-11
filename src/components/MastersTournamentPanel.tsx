@@ -37,6 +37,7 @@ import type {
 import {
   MASTERS_MAX_PREFERRED_PAIRS,
   REQUIRED_MASTERS_HANDICAP_IDS,
+  computeMastersLockInfo,
   countFilledMastersHandicaps,
   fetchMyMastersBallot,
   getMastersBallotMissingSummary,
@@ -45,6 +46,7 @@ import {
   submitMastersBallot,
 } from '../services/golfBackend';
 import { MastersScoreboardPanel } from './MastersScoreboardPanel';
+import { MastersBettingPanel } from './MastersBettingPanel';
 import {
   EventCheersPanel,
   type CheerParticipantStatus,
@@ -259,6 +261,12 @@ export function MastersTournamentPanel({
   const isAdmin = myMemberId === 'jmh';
   const mySignupStatus = myMemberId ? state.signups[myMemberId]?.status ?? null : null;
   const isParticipant = mySignupStatus === 'in';
+  const isCoreAbsent = Boolean(myMemberId && mySignupStatus === 'out');
+  const lockInfo = useMemo(
+    () => state.lockInfo ?? computeMastersLockInfo(state),
+    [state],
+  );
+  const isVotingLocked = lockInfo.isLocked;
 
   const [activeTab, setActiveTab] = useState<VoteTabId>('summary');
   const [savingRsvpKey, setSavingRsvpKey] = useState<string | null>(null);
@@ -602,6 +610,12 @@ export function MastersTournamentPanel({
   };
 
   const requireVoterEligible = (): boolean => {
+    if (isVotingLocked) {
+      onFlash(
+        `🔒 年终大赛各项选项投票已于开赛前 2 天（${lockInfo.lockDate?.slice(5).replace('-', '/') ?? ''} 00:00 MYT）自动锁定停止！`,
+      );
+      return false;
+    }
     if (!myMemberId) {
       onOpenAuth('login');
       return false;
@@ -687,14 +701,27 @@ export function MastersTournamentPanel({
 
   const isLoadedBallotComplete = isMastersBallotComplete(loadedBallot);
   const isIncompleteLegacyVote = Boolean(loadedBallot && !isLoadedBallotComplete);
-  const showVotingWizard = !isLoadedBallotComplete || isEditingVote;
+  const showVotingWizard = !isVotingLocked && (!isLoadedBallotComplete || isEditingVote);
   const isWizardTab =
     activeTab === 'dates' ||
     activeTab === 'formats' ||
     activeTab === 'handicaps' ||
     activeTab === 'pairings';
 
+  useEffect(() => {
+    if (isVotingLocked && isWizardTab) {
+      setIsEditingVote(false);
+      setActiveTab('summary');
+    }
+  }, [isVotingLocked, isWizardTab]);
+
   const handleStartRevote = () => {
+    if (isVotingLocked) {
+      onFlash(
+        `🔒 年终大赛各项投票已于开赛前 2 天（${lockInfo.lockDate?.slice(5).replace('-', '/') ?? ''} 00:00 MYT）锁定停止！`,
+      );
+      return;
+    }
     if (!myMemberId) {
       onOpenAuth('login');
       return;
@@ -770,6 +797,13 @@ export function MastersTournamentPanel({
   const handleSelectTab = (tabId: VoteTabId) => {
     if (tabId === 'summary' || tabId === 'scores') {
       setActiveTab(tabId);
+      return;
+    }
+    if (isVotingLocked) {
+      setActiveTab('summary');
+      onFlash(
+        `🔒 年终大赛各项选项投票已于开赛前 2 天（${lockInfo.lockDate?.slice(5).replace('-', '/') ?? ''} 00:00 MYT）锁定停止！`,
+      );
       return;
     }
     if (!isParticipant) {
@@ -946,6 +980,30 @@ export function MastersTournamentPanel({
                 一年挥汗，决战年终绿夹克！无论平时谁是头号大神、谁在暗中憋大招，站上 Bukit Jalil Masters 的第一洞发球台，一切重新洗牌——用 18 洞加冕 2026 年度总冠军！
               </span>
             </p>
+
+            {/* 2-Day Pre-Match Auto-Lock Status Pill */}
+            <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]">
+              {isVotingLocked ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-300/60 bg-rose-500/20 px-3 py-1 font-bold text-rose-100">
+                  <Lock className="h-3.5 w-3.5 text-rose-200" />
+                  各项投票与押注已于开赛前 2 天（{lockInfo.lockDate?.slice(5).replace('-', '/')} 00:00 MYT）锁定停止
+                </span>
+              ) : lockInfo.lockDate ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5C16C]/45 bg-white/10 px-3 py-1 font-semibold text-[#F4E3B2]">
+                  <Lock className="h-3.5 w-3.5 text-[#E5C16C]" />
+                  投票与押注将于开赛前 2 天（{lockInfo.lockDate.slice(5).replace('-', '/')} 00:00 MYT）自动锁定
+                  {typeof lockInfo.daysUntilLock === 'number' && lockInfo.daysUntilLock >= 0
+                    ? ` · 剩 ${lockInfo.daysUntilLock} 天`
+                    : ''}
+                  {lockInfo.dateSource === 'leading_vote' ? '（暂按领先投票日）' : ''}
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-medium text-[#CFE2D7]">
+                  <Lock className="h-3.5 w-3.5 text-[#E5C16C]" />
+                  大赛各项选项投票与押注均在开赛前 2 天自动锁定停止
+                </span>
+              )}
+            </div>
           </div>
 
           {/* Live Tournament Summary Stats */}
@@ -1181,8 +1239,8 @@ export function MastersTournamentPanel({
                 </>
               )}
 
-              {/* When not yet a participant (and hasn't completed vote), show single locked entry tab */}
-              {!isParticipant && !isLoadedBallotComplete && (
+              {/* When not yet a participant (and hasn't completed vote, and not locked), show single locked entry tab */}
+              {!isVotingLocked && !isParticipant && !isLoadedBallotComplete && (
                 <button
                   type="button"
                   onClick={() => setActiveTab('dates')}
@@ -1248,7 +1306,12 @@ export function MastersTournamentPanel({
 
             {/* Right status & Re-vote action */}
             <div className="flex flex-wrap items-center gap-2">
-              {isLoadedBallotComplete && !isEditingVote ? (
+              {isVotingLocked ? (
+                <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-extrabold text-rose-700">
+                  <Lock className="h-3.5 w-3.5" />
+                  投票已于开赛前 2 天锁定停止
+                </span>
+              ) : isLoadedBallotComplete && !isEditingVote ? (
                 <>
                   <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
                     <Check className="h-3.5 w-3.5" />
@@ -1287,7 +1350,7 @@ export function MastersTournamentPanel({
           </div>
 
           {/* Urgent Reminder Banner for Voters Who Previously Submitted Without All Mandatory Parts */}
-          {isIncompleteLegacyVote && (
+          {!isVotingLocked && isIncompleteLegacyVote && (
             <div className="mt-3 flex flex-col gap-2.5 rounded-xl border-2 border-amber-400 bg-gradient-to-r from-amber-50 via-orange-50/70 to-amber-50 p-3.5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-2.5">
                 <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
@@ -2194,7 +2257,18 @@ export function MastersTournamentPanel({
             </div>
           </div>
           )}
-          {/* Non-7 Registered Fans Cheering Section for Year-End Masters */}
+          {/* 1-on-1 Exclusive Betting & Dinner Party Section */}
+          <MastersBettingPanel
+            members={members}
+            mastersState={state}
+            lockInfo={lockInfo}
+            currentUser={currentUser}
+            onOpenAuth={onOpenAuth}
+            onRefreshState={onRefreshState}
+            onFlash={onFlash}
+          />
+
+          {/* Fan & Absent Core Member Cheering Section for Year-End Masters */}
           <EventCheersPanel
             eventKey={state.eventId || 'masters-2026'}
             eventLabel="2026 年终总决赛 · Bukit Jalil Masters"
@@ -2209,6 +2283,8 @@ export function MastersTournamentPanel({
             }
             eventCheers={eventCheers}
             currentUser={currentUser}
+            isCoreNonParticipant={isCoreAbsent}
+            coreNeedRsvpOutHint="如你本次年终大赛不参加，先在上方点击「🙅 遗憾缺席」，即可解锁点赞助威与晚饭局独家押注！"
             onOpenAuth={onOpenAuth}
             onRefreshState={onRefreshState}
             onFlash={onFlash}

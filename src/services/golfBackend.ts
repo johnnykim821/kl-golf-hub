@@ -8,7 +8,9 @@ import type {
   GamePbPlayerType,
   MastersAnonymousTally,
   MastersBallot,
+  MastersBetEntry,
   MastersConfig,
+  MastersLockInfo,
   MastersPublicState,
   MastersScoreEntry,
   MemberStatOverride,
@@ -47,6 +49,7 @@ const LOCAL_MASTERS_SIGNUPS_KEY = 'kl_golf_local_masters_signups_v1';
 const LOCAL_MASTERS_BALLOTS_KEY = 'kl_golf_local_masters_ballots_v1';
 const LOCAL_MASTERS_CONFIG_KEY = 'kl_golf_local_masters_config_v1';
 const LOCAL_MASTERS_SCORES_KEY = 'kl_golf_local_masters_scores_v1';
+const LOCAL_MASTERS_BETS_KEY = 'kl_golf_local_masters_bets_v1';
 const LOCAL_PAGE_VIEWS_KEY = 'kl_golf_local_page_views_v1';
 const LOCAL_EVENT_CHEERS_KEY = 'kl_golf_local_event_cheers_v1';
 const LOCAL_GUEST_ID_KEY = 'kl_golf_guest_browser_id_v1';
@@ -284,11 +287,74 @@ export function isMastersBallotComplete(ballot: MastersBallot | null | undefined
   );
 }
 
+function getTodayMytIso(): string {
+  const mytNow = new Date(Date.now() + 8 * 60 * 60 * 1000);
+  return mytNow.toISOString().slice(0, 10);
+}
+
+function addDaysToIso(isoDate: string, deltaDays: number): string {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+  return dt.toISOString().slice(0, 10);
+}
+
+function diffDaysIso(fromIso: string, toIso: string): number {
+  const [y1, m1, d1] = fromIso.split('-').map(Number);
+  const [y2, m2, d2] = toIso.split('-').map(Number);
+  const t1 = Date.UTC(y1, m1 - 1, d1);
+  const t2 = Date.UTC(y2, m2 - 1, d2);
+  return Math.round((t2 - t1) / (24 * 60 * 60 * 1000));
+}
+
+export function computeMastersLockInfo(
+  mastersState?: Pick<MastersPublicState, 'config' | 'tally'> | null,
+): MastersLockInfo {
+  const isoPattern = /^\d{4}-\d{2}-\d{2}$/;
+  const finalDate = (mastersState?.config?.finalDate ?? '').trim();
+  let effectiveDate: string | null = null;
+  let dateSource: MastersLockInfo['dateSource'] = 'none';
+
+  if (isoPattern.test(finalDate)) {
+    effectiveDate = finalDate;
+    dateSource = 'official';
+  } else {
+    const entries = Object.entries(mastersState?.tally?.dateCounts ?? {})
+      .filter(([d, cnt]) => isoPattern.test(d) && cnt > 0)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    if (entries.length > 0) {
+      effectiveDate = entries[0][0];
+      dateSource = 'leading_vote';
+    }
+  }
+
+  if (!effectiveDate) {
+    return {
+      effectiveDate: null,
+      dateSource: 'none',
+      lockDate: null,
+      isLocked: false,
+      daysUntilLock: null,
+    };
+  }
+
+  const lockDate = addDaysToIso(effectiveDate, -2);
+  const todayMyt = getTodayMytIso();
+  const daysUntilLock = diffDaysIso(todayMyt, lockDate);
+  return {
+    effectiveDate,
+    dateSource,
+    lockDate,
+    isLocked: todayMyt >= lockDate,
+    daysUntilLock,
+  };
+}
+
 function buildLocalMastersState(): MastersPublicState {
   const signups = readJson<MastersPublicState['signups']>(LOCAL_MASTERS_SIGNUPS_KEY, {});
   const ballots = readJson<Record<string, MastersBallot>>(LOCAL_MASTERS_BALLOTS_KEY, {});
   const config = readJson<MastersConfig>(LOCAL_MASTERS_CONFIG_KEY, DEFAULT_MASTERS_CONFIG);
   const scores = readJson<MastersScoreEntry[]>(LOCAL_MASTERS_SCORES_KEY, []);
+  const bets = readJson<MastersBetEntry[]>(LOCAL_MASTERS_BETS_KEY, []);
   const allBallots = Object.values(ballots);
   const completeBallots = allBallots.filter((b) => isMastersBallotComplete(b));
   const tally: MastersAnonymousTally = {
@@ -323,12 +389,17 @@ function buildLocalMastersState(): MastersPublicState {
     }
   }
 
-  return {
+  const partial: MastersPublicState = {
     eventId: 'masters-2026',
     signups,
     tally,
     config,
     scores: [...scores].sort((a, b) => a.gross - b.gross),
+    bets,
+  };
+  return {
+    ...partial,
+    lockInfo: computeMastersLockInfo(partial),
   };
 }
 
@@ -345,13 +416,22 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
     const rawCloudBlobs = (cloud.avatars ?? {}) as unknown as Record<string, Record<string, unknown>>;
     cachedMemberBlobs = { ...rawCloudBlobs };
     const { avatars: cloudAvatars, bags: cloudBags } = splitMemberBlobs(rawCloudBlobs);
+    const mergedMasters = cloud.masters2026
+      ? {
+          ...cloud.masters2026,
+          bets: Array.isArray(cloud.masters2026.bets)
+            ? cloud.masters2026.bets
+            : localMasters.bets ?? [],
+          lockInfo: cloud.masters2026.lockInfo ?? computeMastersLockInfo(cloud.masters2026),
+        }
+      : localMasters;
     return {
       ...cloud,
       avatars: { ...localAvatars, ...cloudAvatars },
       bags: { ...localBags, ...cloudBags },
       gamePbs: mergeGamePbLists(localGamePbs, cloud.gamePbs ?? []),
       weeklyBookings: cloud.weeklyBookings ?? localBookings,
-      masters2026: cloud.masters2026 ?? localMasters,
+      masters2026: mergedMasters,
       eventCheers: Array.isArray(cloud.eventCheers) ? cloud.eventCheers : localCheers,
     };
   }
@@ -1117,6 +1197,29 @@ export async function saveMastersRsvp(
     updatedAt: new Date().toISOString(),
   };
   writeJson(LOCAL_MASTERS_SIGNUPS_KEY, signups);
+
+  // Keep local bets & cheers consistent when switching participation status
+  const bets = readJson<MastersBetEntry[]>(LOCAL_MASTERS_BETS_KEY, []);
+  const nextBets = bets.filter((b) => {
+    if (status !== 'out' && b.bettorMemberId === target) return false;
+    if (status === 'out' && b.targetMemberId === target) return false;
+    return true;
+  });
+  if (nextBets.length !== bets.length) {
+    writeJson(LOCAL_MASTERS_BETS_KEY, nextBets);
+  }
+  if (status !== 'out') {
+    const cheers = readJson<EventCheerEntry[]>(LOCAL_EVENT_CHEERS_KEY, []);
+    const targetUserIds = new Set(
+      users.filter((u) => u.squadMemberId === target).map((u) => u.id),
+    );
+    const nextCheers = cheers.filter(
+      (c) => !(c.eventKey === 'masters-2026' && targetUserIds.has(c.userId)),
+    );
+    if (nextCheers.length !== cheers.length) {
+      writeJson(LOCAL_EVENT_CHEERS_KEY, nextCheers);
+    }
+  }
 }
 
 export async function fetchMyMastersBallot(): Promise<MastersBallot | null> {
@@ -1159,6 +1262,12 @@ export async function submitMastersBallot(ballot: MastersBallot): Promise<Master
   const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
   const caller = users.find((u) => u.id === token)?.squadMemberId ?? null;
   if (!caller) throw new Error('仅 7 位核心球友登录后可投票');
+  const lockInfo = computeMastersLockInfo(buildLocalMastersState());
+  if (lockInfo.isLocked) {
+    throw new Error(
+      `年终大赛各项选项投票已于开赛前 2 天（${lockInfo.lockDate ?? ''} 00:00 MYT）自动锁定停止！`,
+    );
+  }
   const signups = readJson<MastersPublicState['signups']>(LOCAL_MASTERS_SIGNUPS_KEY, {});
   if (signups[caller]?.status !== 'in') {
     throw new Error('请先点击「确认参赛」报名后，再参与匿名投票');
@@ -1555,7 +1664,7 @@ function toggleEventCheerLocal(params: {
 }
 
 /**
- * 赛事应援点赞助威（严格仅限非 7 位核心球友的已注册登录用户）
+ * 赛事应援点赞助威（允许：非 7 位核心球友注册账号 + 本场不参加的核心球友）
  * - message 未传 / null：已赞则取消，未赞则新增
  * - message 传入字符串：已赞则更新加油口号，未赞则点赞并附带加油口号
  */
@@ -1564,16 +1673,22 @@ export async function toggleEventCheer(params: {
   eventKey: string;
   targetMemberId: CoreMemberId;
   message?: string | null;
+  allowCoreNonParticipant?: boolean;
 }): Promise<{
   action: 'added' | 'updated' | 'removed';
   eventCheers: EventCheerEntry[];
   scope: 'cloud' | 'local';
 }> {
   if (!params.currentUser) {
-    throw new Error('请先登录普通球友账号后再为参赛球友点赞助威');
+    throw new Error('请先登录后再为参赛球友点赞助威');
   }
   if (params.currentUser.squadMemberId !== null) {
-    throw new Error('点赞助威专供非 7 位核心球友的注册账号使用，核心球友请安心备战！');
+    if (params.currentUser.squadMemberId === params.targetMemberId) {
+      throw new Error('不能给自己点赞助威，把加油送给参赛队友吧！');
+    }
+    if (!params.allowCoreNonParticipant) {
+      throw new Error('点赞助威仅限非 7 位核心球友，或本场不参加的球友使用！');
+    }
   }
 
   const cleanEventKey = params.eventKey.trim().slice(0, 64);
@@ -1619,4 +1734,188 @@ export async function toggleEventCheer(params: {
     targetMemberId: params.targetMemberId,
     message: params.message,
   });
+}
+
+function placeMastersBetLocal(params: {
+  currentUser: AuthUser;
+  targetMemberId: CoreMemberId;
+  joinDinner: boolean;
+  note: string;
+  mastersState?: MastersPublicState;
+}): { bets: MastersBetEntry[]; scope: 'local' } {
+  const lockInfo = computeMastersLockInfo(params.mastersState ?? buildLocalMastersState());
+  if (lockInfo.isLocked) {
+    throw new Error(
+      `年终大赛押注已于开赛前 2 天（${lockInfo.lockDate ?? ''} 00:00 MYT）自动锁定停止！`,
+    );
+  }
+  const signups =
+    params.mastersState?.signups ??
+    readJson<MastersPublicState['signups']>(LOCAL_MASTERS_SIGNUPS_KEY, {});
+  if (params.currentUser.squadMemberId !== null) {
+    if (params.currentUser.squadMemberId === params.targetMemberId) {
+      throw new Error('不能押注自己！');
+    }
+    if (signups[params.currentUser.squadMemberId]?.status !== 'out') {
+      throw new Error('年终大赛押注仅限非 7 位核心球友，或已选择「遗憾缺席」不参赛的核心球友参与');
+    }
+  }
+  if (signups[params.targetMemberId]?.status !== 'in') {
+    throw new Error('只能押注已「确认参赛」的年终大赛球友');
+  }
+
+  const bets = readJson<MastersBetEntry[]>(LOCAL_MASTERS_BETS_KEY, []);
+  const targetTaken = bets.find(
+    (b) => b.targetMemberId === params.targetMemberId && b.bettorUserId !== params.currentUser.id,
+  );
+  if (targetTaken) {
+    const label = targetTaken.bettorMemberId
+      ? targetTaken.bettorMemberId.toUpperCase()
+      : `@${targetTaken.bettorUsername}`;
+    throw new Error(
+      `${params.targetMemberId.toUpperCase()} 已被 ${label} 抢先押注（每位参赛球友只能被押注 1 次）`,
+    );
+  }
+
+  const myExisting = bets.find((b) => b.bettorUserId === params.currentUser.id);
+  if (myExisting && myExisting.targetMemberId !== params.targetMemberId) {
+    throw new Error(
+      `你已经押注了 ${myExisting.targetMemberId.toUpperCase()}（每位球友只能押注 1 位参赛球友，如需更换请先取消当前押注）`,
+    );
+  }
+
+  const nowIso = new Date().toISOString();
+  const cleanNote = params.note.trim().slice(0, 40);
+  let nextBets: MastersBetEntry[];
+  if (myExisting) {
+    nextBets = bets.map((b) =>
+      b.id === myExisting.id
+        ? {
+            ...b,
+            bettorUsername: params.currentUser.username,
+            joinDinner: params.joinDinner,
+            note: cleanNote,
+            updatedAt: nowIso,
+          }
+        : b,
+    );
+  } else {
+    nextBets = [
+      ...bets,
+      {
+        id: `bet-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        eventId: 'masters-2026',
+        bettorUserId: params.currentUser.id,
+        bettorUsername: params.currentUser.username,
+        bettorMemberId: params.currentUser.squadMemberId,
+        targetMemberId: params.targetMemberId,
+        joinDinner: params.joinDinner,
+        note: cleanNote,
+        updatedAt: nowIso,
+      },
+    ];
+  }
+  writeJson(LOCAL_MASTERS_BETS_KEY, nextBets);
+  return { bets: nextBets, scope: 'local' };
+}
+
+export async function placeMastersBet(params: {
+  currentUser: AuthUser | null;
+  targetMemberId: CoreMemberId;
+  joinDinner?: boolean;
+  note?: string;
+  mastersState?: MastersPublicState;
+}): Promise<{ bets: MastersBetEntry[]; scope: 'cloud' | 'local' }> {
+  if (!params.currentUser) {
+    throw new Error('请先登录后再参与年终大赛押注');
+  }
+  const joinDinner = params.joinDinner ?? true;
+  const note = (params.note ?? '').trim().slice(0, 40);
+
+  if (STORAGE_MODE === 'supabase') {
+    const token = getStoredToken();
+    if (!token) throw new Error('登录状态已失效，请重新登录');
+    try {
+      const updated = await supabaseRpc<MastersPublicState>('kl_masters_place_bet', {
+        p_token: token,
+        p_target_member_id: params.targetMemberId,
+        p_join_dinner: joinDinner,
+        p_note: note,
+      });
+      return { bets: updated.bets ?? [], scope: 'cloud' };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (
+        msg.includes('kl_masters_place_bet') &&
+        (msg.includes('Could not find') || msg.includes('does not exist') || msg.includes('PGRST202'))
+      ) {
+        return placeMastersBetLocal({
+          currentUser: params.currentUser,
+          targetMemberId: params.targetMemberId,
+          joinDinner,
+          note,
+          mastersState: params.mastersState,
+        });
+      }
+      throw err;
+    }
+  }
+
+  return placeMastersBetLocal({
+    currentUser: params.currentUser,
+    targetMemberId: params.targetMemberId,
+    joinDinner,
+    note,
+    mastersState: params.mastersState,
+  });
+}
+
+export async function cancelMastersBet(params: {
+  currentUser: AuthUser | null;
+  mastersState?: MastersPublicState;
+}): Promise<{ bets: MastersBetEntry[]; scope: 'cloud' | 'local' }> {
+  if (!params.currentUser) {
+    throw new Error('请先登录');
+  }
+
+  if (STORAGE_MODE === 'supabase') {
+    const token = getStoredToken();
+    if (!token) throw new Error('登录状态已失效，请重新登录');
+    try {
+      const updated = await supabaseRpc<MastersPublicState>('kl_masters_cancel_bet', {
+        p_token: token,
+      });
+      return { bets: updated.bets ?? [], scope: 'cloud' };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (
+        msg.includes('kl_masters_cancel_bet') &&
+        (msg.includes('Could not find') || msg.includes('does not exist') || msg.includes('PGRST202'))
+      ) {
+        const lockInfo = computeMastersLockInfo(params.mastersState ?? buildLocalMastersState());
+        if (lockInfo.isLocked) {
+          throw new Error(
+            `年终大赛押注已于开赛前 2 天（${lockInfo.lockDate ?? ''} 00:00 MYT）自动锁定，无法再取消！`,
+          );
+        }
+        const bets = readJson<MastersBetEntry[]>(LOCAL_MASTERS_BETS_KEY, []);
+        const nextBets = bets.filter((b) => b.bettorUserId !== params.currentUser!.id);
+        writeJson(LOCAL_MASTERS_BETS_KEY, nextBets);
+        return { bets: nextBets, scope: 'local' };
+      }
+      throw err;
+    }
+  }
+
+  const lockInfo = computeMastersLockInfo(params.mastersState ?? buildLocalMastersState());
+  if (lockInfo.isLocked) {
+    throw new Error(
+      `年终大赛押注已于开赛前 2 天（${lockInfo.lockDate ?? ''} 00:00 MYT）自动锁定，无法再取消！`,
+    );
+  }
+  const userId = params.currentUser.id;
+  const bets = readJson<MastersBetEntry[]>(LOCAL_MASTERS_BETS_KEY, []);
+  const nextBets = bets.filter((b) => b.bettorUserId !== userId);
+  writeJson(LOCAL_MASTERS_BETS_KEY, nextBets);
+  return { bets: nextBets, scope: 'local' };
 }

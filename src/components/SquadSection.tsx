@@ -592,14 +592,14 @@ export function SquadSection({
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
               <span>
-                已登录普通球友账号 <strong>@{currentUser.username}</strong> — 你可以在下方<strong>「周六球赛」</strong>和<strong>「2026 年终总决赛」</strong>应援席为参赛球友点赞助威、发送加油口号！（PB 与下场流水仅限 7 位核心球友维护）
+                已登录普通球友账号 <strong>@{currentUser.username}</strong> — 你可以在下方<strong>「周六球赛」</strong>和<strong>「2026 年终总决赛」</strong>为参赛球友点赞助威，还可以参与年终大赛 <strong>1对1 独家押注 & 晚饭局</strong>！（PB 与下场流水仅限 7 位核心球友维护）
               </span>
             </div>
           ) : (
             <div className="flex items-center gap-2">
               <Lock className="h-4 w-4 shrink-0 text-[#64786D]" />
               <span>
-                7 位核心球友可认领维护 PB 与下场战绩；非 7 位核心球友注册普通账号后，可为周六球赛与年终总决赛的参赛球友点赞助威！
+                7 位核心球友可认领维护 PB 与下场战绩；非 7 位核心球友注册普通账号后，可为周六球赛与年终总决赛点赞助威，并参与年终大赛独家押注与赛后晚饭局！
               </span>
             </div>
           )}

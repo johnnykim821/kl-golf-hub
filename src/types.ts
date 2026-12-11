@@ -255,12 +255,34 @@ export interface MastersScoreEntry {
   updatedAt?: string;
 }
 
+export interface MastersBetEntry {
+  id: string;
+  eventId: string;
+  bettorUserId: string;
+  bettorUsername: string;
+  bettorMemberId: CoreMemberId | null;
+  targetMemberId: CoreMemberId;
+  joinDinner: boolean;
+  note: string;
+  updatedAt: string;
+}
+
+export interface MastersLockInfo {
+  effectiveDate: string | null;
+  dateSource: 'official' | 'leading_vote' | 'none';
+  lockDate: string | null;
+  isLocked: boolean;
+  daysUntilLock: number | null;
+}
+
 export interface MastersPublicState {
   eventId: string;
   signups: Partial<Record<CoreMemberId, BookingSignupEntry>>;
   tally: MastersAnonymousTally;
   config?: MastersConfig;
   scores?: MastersScoreEntry[];
+  bets?: MastersBetEntry[];
+  lockInfo?: MastersLockInfo;
 }
 
 export interface AnalyticsDailyPoint {

@@ -31,6 +31,10 @@ interface EventCheersPanelProps {
   participantStatusMap: Partial<Record<CoreMemberId, CheerParticipantStatus>>;
   eventCheers: EventCheerEntry[];
   currentUser: AuthUser | null;
+  /** Whether the current logged-in core squad member is a non-participant in this event */
+  isCoreNonParticipant: boolean;
+  /** Helpful hint shown when a core squad member hasn't marked 'out' yet (e.g. 'maybe' or 'none') */
+  coreNeedRsvpOutHint?: string;
   onOpenAuth: (mode: 'login' | 'register') => void;
   onRefreshState: () => Promise<void>;
   onFlash: (msg: string) => void;
@@ -73,7 +77,7 @@ const STATUS_BADGE: Record<
     className: 'bg-amber-50 text-amber-800 border-amber-200',
   },
   out: {
-    text: '暂未参赛',
+    text: '不参加',
     className: 'bg-stone-100 text-stone-500 border-stone-200',
   },
   none: null,
@@ -100,14 +104,25 @@ export function EventCheersPanel({
   participantStatusMap,
   eventCheers,
   currentUser,
+  isCoreNonParticipant,
+  coreNeedRsvpOutHint,
   onOpenAuth,
   onRefreshState,
   onFlash,
   variant = 'saturday',
 }: EventCheersPanelProps) {
-  // Strictly ONLY registered logged-in users who are NOT one of the 7 core squad members can cheer
-  const isCoreSquadMember = Boolean(currentUser?.squadMemberId);
-  const canCheer = Boolean(currentUser && !currentUser.squadMemberId);
+  const myMemberId = currentUser?.squadMemberId ?? null;
+  const isCoreSquadMember = Boolean(myMemberId);
+  const myParticipantStatus: CheerParticipantStatus = myMemberId
+    ? participantStatusMap[myMemberId] ?? 'none'
+    : 'none';
+  const isMyCorePlaying =
+    isCoreSquadMember && (myParticipantStatus === 'playing' || myParticipantStatus === 'in');
+
+  // Allowed: non-7 registered user OR core squad member who is NOT participating in this event
+  const canCheer = Boolean(
+    currentUser && (!isCoreSquadMember || isCoreNonParticipant),
+  );
 
   const [localCheers, setLocalCheers] = useState<EventCheerEntry[]>(eventCheers);
   const [busyMemberId, setBusyMemberId] = useState<CoreMemberId | null>(null);
@@ -120,7 +135,6 @@ export function EventCheersPanel({
     setLocalCheers(eventCheers);
   }, [eventCheers]);
 
-  // Filter cheers belonging to this exact event
   const cheersForEvent = useMemo(
     () =>
       localCheers
@@ -129,7 +143,6 @@ export function EventCheersPanel({
     [localCheers, eventKey],
   );
 
-  // Aggregate by target member
   const cheersByMember = useMemo(() => {
     const map = new Map<CoreMemberId, EventCheerEntry[]>();
     for (const c of cheersForEvent) {
@@ -144,7 +157,6 @@ export function EventCheersPanel({
     return new Set(cheersForEvent.map((c) => c.userId)).size;
   }, [cheersForEvent]);
 
-  // Find popularity leader(s) for this event
   const topCheerCount = useMemo(() => {
     let max = 0;
     cheersByMember.forEach((arr) => {
@@ -162,7 +174,6 @@ export function EventCheersPanel({
     return ids;
   }, [cheersByMember, topCheerCount]);
 
-  // Determine confirmed participants vs remaining squad members
   const { activeMembers, otherMembers } = useMemo(() => {
     const active: typeof members = [];
     const other: typeof members = [];
@@ -202,7 +213,6 @@ export function EventCheersPanel({
     return { activeMembers: active, otherMembers: other };
   }, [members, participantStatusMap, cheersByMember]);
 
-  // If nobody has confirmed yet, display all 7 members directly so fans can cheer right away
   const hasConfirmedParticipants = activeMembers.length > 0;
   const displayedMembers =
     !hasConfirmedParticipants || showAllMembers ? [...activeMembers, ...otherMembers] : activeMembers;
@@ -215,8 +225,16 @@ export function EventCheersPanel({
       onOpenAuth('register');
       return;
     }
-    if (isCoreSquadMember) {
-      onFlash('⛳ 点赞助威专供非 7 位核心球友的注册账号使用，核心球友请安心备战！');
+    if (isCoreSquadMember && myMemberId === targetMemberId) {
+      onFlash('不能给自己点赞助威，把加油送给参赛队友吧！');
+      return;
+    }
+    if (!canCheer) {
+      onFlash(
+        isMyCorePlaying
+          ? '⛳ 你是本场参赛球友，安心冲刺好成绩！点赞助威由场外球友与不参赛队友为你打 Call！'
+          : coreNeedRsvpOutHint || '如本场不参加，先在上方标记不参加即可解锁点赞助威！',
+      );
       return;
     }
 
@@ -226,6 +244,7 @@ export function EventCheersPanel({
         currentUser,
         eventKey,
         targetMemberId,
+        allowCoreNonParticipant: isCoreNonParticipant,
       });
       setLocalCheers(res.eventCheers);
       const code = targetMemberId.toUpperCase();
@@ -235,7 +254,6 @@ export function EventCheersPanel({
             ? `❤️ 已为 ${code} 点赞助威！（本地生效，云端同步请先在 Supabase 执行 upgrade_cheers.sql）`
             : `❤️ 已为 ${code} 点赞助威！可点击「喊口号」留下专属加油话语`,
         );
-        // Open slogan composer conveniently for the player just cheered
         setSloganTargetId(targetMemberId);
         setSloganDraft('');
       } else {
@@ -256,7 +274,7 @@ export function EventCheersPanel({
   };
 
   const handleOpenSlogan = (targetMemberId: CoreMemberId) => {
-    if (!canCheer) return;
+    if (!canCheer || myMemberId === targetMemberId) return;
     if (sloganTargetId === targetMemberId) {
       setSloganTargetId(null);
       return;
@@ -269,7 +287,7 @@ export function EventCheersPanel({
   };
 
   const handleSubmitSlogan = async (targetMemberId: CoreMemberId, messageText: string) => {
-    if (!canCheer || !currentUser) return;
+    if (!canCheer || !currentUser || myMemberId === targetMemberId) return;
     const clean = messageText.trim().slice(0, 40);
     setBusyMemberId(targetMemberId);
     try {
@@ -278,6 +296,7 @@ export function EventCheersPanel({
         eventKey,
         targetMemberId,
         message: clean,
+        allowCoreNonParticipant: isCoreNonParticipant,
       });
       setLocalCheers(res.eventCheers);
       setSloganTargetId(null);
@@ -320,14 +339,14 @@ export function EventCheersPanel({
               }`}
             >
               <Megaphone className="h-3 w-3" />
-              场外球友应援席
+              场外应援席
             </span>
             <h4 className="text-xs font-extrabold text-[#0E3B2B] sm:text-sm">
               为「{eventLabel}」参赛球友点赞助威
             </h4>
           </div>
           <p className="mt-0.5 text-[11px] text-[#5B6E64]">
-            专供非 7 位核心球友的注册账号点赞打 Call · 全员实时可见应援人气与加油口号
+            开放给<strong>非 7 位核心球友注册账号</strong>及<strong>本场不参加的核心球友</strong>点赞打 Call · 全员实时可见
           </p>
         </div>
 
@@ -339,7 +358,7 @@ export function EventCheersPanel({
           </span>
           {uniqueSupporterCount > 0 && (
             <span className="font-mono-num rounded-full border border-[#14533C]/15 bg-white px-2.5 py-0.5 font-semibold text-[#3C5045]">
-              {uniqueSupporterCount} 位球友打 Call
+              {uniqueSupporterCount} 人打 Call
             </span>
           )}
           {popularityLeaders.length > 0 && (
@@ -365,16 +384,33 @@ export function EventCheersPanel({
           <div className="flex items-center gap-2">
             <Sparkles className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
             <span>
-              你已登录普通球友账号 <strong className="text-[#0E3B2B]">@{currentUser?.username}</strong> —
-              快为看好的参赛球友点击「点赞助威」并送上专属加油口号吧！（支持同时为多位球友打 Call）
+              {isCoreSquadMember ? (
+                <>
+                  本场场外队友 <strong className="font-mono-num text-[#0E3B2B]">{myMemberId?.toUpperCase()}</strong>（不参赛）—
+                  快为上场拼杀的队友点击「点赞助威」并送上加油口号吧！
+                </>
+              ) : (
+                <>
+                  你已登录普通球友账号 <strong className="text-[#0E3B2B]">@{currentUser?.username}</strong> —
+                  快为看好的参赛球友点击「点赞助威」并送上专属加油口号吧！
+                </>
+              )}
+            </span>
+          </div>
+        ) : isMyCorePlaying ? (
+          <div className="flex items-center gap-2">
+            <MessageCircleHeart className="h-3.5 w-3.5 shrink-0 text-[#C59B42]" />
+            <span>
+              你是本场参赛选手 <strong className="font-mono-num">{myMemberId?.toUpperCase()}</strong>：
+              专心备战冲刺好成绩！场外注册球友与本场不参赛的队友正在这里为你打 Call！
             </span>
           </div>
         ) : isCoreSquadMember ? (
           <div className="flex items-center gap-2">
             <MessageCircleHeart className="h-3.5 w-3.5 shrink-0 text-[#C59B42]" />
             <span>
-              你是核心参赛成员 <strong className="font-mono-num">{currentUser?.squadMemberId?.toUpperCase()}</strong>：
-              点赞助威专供<strong>非 7 位核心球友</strong>的注册账号使用，快来看看场外球友都在给谁打 Call 吧！
+              {coreNeedRsvpOutHint ||
+                '如你本场不参加，请先在上方点击「请假 / 遗憾缺席」，即可解锁为参赛队友点赞助威！'}
             </span>
           </div>
         ) : (
@@ -382,7 +418,7 @@ export function EventCheersPanel({
             <div className="flex items-center gap-2">
               <ThumbsUp className="h-3.5 w-3.5 shrink-0 text-[#0E3B2B]" />
               <span>
-                注册一个<strong>普通球友账号</strong>（非 7 人核心小分队），登录后即可为周六球赛与年终大赛的参赛球友点赞助威、喊加油口号！
+                注册<strong>普通球友账号</strong>（或本场不参赛的核心球友）登录后，即可为周六球赛与年终大赛的参赛球友点赞助威、喊口号！
               </span>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
@@ -407,7 +443,6 @@ export function EventCheersPanel({
         )}
       </div>
 
-      {/* Participant Context Hint */}
       {!hasConfirmedParticipants && (
         <p className="mt-2.5 text-[11px] text-[#64786D]">
           本场暂未有人确认出战，已先展示全部 7 位核心球友，场外球友可提前为心仪选手点赞预热！
@@ -429,6 +464,8 @@ export function EventCheersPanel({
           const isCheeredByMe = Boolean(myCheer);
           const isBusy = busyMemberId === memberId;
           const isComposing = sloganTargetId === memberId;
+          const isSelfCard = myMemberId === memberId;
+          const canCheerThisCard = canCheer && !isSelfCard;
 
           const supporterNames = list.slice(0, 2).map((c) => `@${c.username}`);
           const supporterText =
@@ -473,7 +510,6 @@ export function EventCheersPanel({
                   </div>
                 </div>
 
-                {/* Live Count Pill */}
                 <div
                   className={`font-mono-num inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-extrabold ${
                     count > 0
@@ -488,7 +524,6 @@ export function EventCheersPanel({
                 </div>
               </div>
 
-              {/* Latest Cheer Slogan Preview for this player */}
               {myCheer?.message ? (
                 <div className="mt-1.5 truncate rounded-lg bg-white/90 px-2 py-1 text-[10px] font-medium text-rose-800 border border-rose-200/70">
                   我的口号：「{myCheer.message}」
@@ -499,9 +534,8 @@ export function EventCheersPanel({
                 </div>
               ) : null}
 
-              {/* Action Buttons */}
               <div className="mt-2 flex items-center gap-1.5">
-                {canCheer ? (
+                {canCheerThisCard ? (
                   <>
                     <button
                       type="button"
@@ -539,16 +573,15 @@ export function EventCheersPanel({
                   </>
                 ) : isCoreSquadMember ? (
                   <div
-                    title="专供非 7 位核心球友的注册账号点赞助威"
                     className="flex w-full items-center justify-center gap-1 rounded-lg border border-dashed border-[#14533C]/18 bg-[#FAF9F4] px-2 py-1.5 text-[10px] font-semibold text-[#6A7D72]"
                   >
-                    {currentUser?.squadMemberId === memberId
+                    {isSelfCard
                       ? count > 0
-                        ? `🎉 收到 ${count} 位场外球友助威`
-                        : '⛳ 等待场外球友为你打 Call'
+                        ? `🎉 收到 ${count} 次场外助威`
+                        : '⛳ 本人不可给自己点赞'
                       : count > 0
                         ? `已获 ${count} 次场外助威`
-                        : '专供场外注册球友助威'}
+                        : '场外/不参赛球友可点赞'}
                   </div>
                 ) : (
                   <button
@@ -582,14 +615,14 @@ export function EventCheersPanel({
             ) : (
               <>
                 <ChevronDown className="h-3.5 w-3.5" />
-                展开其他 {otherMembers.length} 位球友（可提前预热打 Call）
+                展开其他 {otherMembers.length} 位球友
               </>
             )}
           </button>
         </div>
       )}
 
-      {/* Inline Quick Slogan Composer (only for non-7 registered users) */}
+      {/* Inline Quick Slogan Composer */}
       {canCheer && sloganTargetId && (
         <div className="mt-3 rounded-xl border border-[#C59B42]/55 bg-[#FAF7EE] p-3">
           <div className="flex items-center justify-between gap-2">

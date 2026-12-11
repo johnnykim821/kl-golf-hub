@@ -184,10 +184,12 @@ export function SquadBookingPanel({
   }, [members]);
 
   // Build participant status map for the Fan Cheering bar
-  const cheerParticipantStatusMap = useMemo(() => {
+  const { cheerParticipantStatusMap, isCoreNonParticipant } = useMemo(() => {
     const map: Partial<Record<CoreMemberId, CheerParticipantStatus>> = {};
-    const lockedSet = new Set<CoreMemberId>(activeRecord.selectedPartners ?? []);
-    if (lockedSet.size > 0 || activeRecord.bookingId || activeRecord.teeTime) {
+    const selectedPartners = activeRecord.selectedPartners ?? [];
+    const hasLockedLineup = selectedPartners.length > 0;
+    const lockedSet = new Set<CoreMemberId>(selectedPartners);
+    if (hasLockedLineup || activeRecord.bookingId || activeRecord.teeTime) {
       lockedSet.add('jmh');
     }
     for (const m of members) {
@@ -201,8 +203,23 @@ export function SquadBookingPanel({
         map[id] = 'none';
       }
     }
-    return map;
-  }, [members, activeRecord.selectedPartners, activeRecord.signups, activeRecord.bookingId, activeRecord.teeTime]);
+
+    let nonParticipant = false;
+    if (myMemberId) {
+      const myRsvp = activeRecord.signups[myMemberId]?.status;
+      const inLockedLineup = hasLockedLineup && lockedSet.has(myMemberId);
+      nonParticipant =
+        myRsvp === 'out' || (hasLockedLineup && !inLockedLineup && myRsvp !== 'in');
+    }
+    return { cheerParticipantStatusMap: map, isCoreNonParticipant: nonParticipant };
+  }, [
+    members,
+    myMemberId,
+    activeRecord.selectedPartners,
+    activeRecord.signups,
+    activeRecord.bookingId,
+    activeRecord.teeTime,
+  ]);
 
   // Local RSVP note state
   const myExistingSignup = myMemberId ? activeRecord.signups[myMemberId] : undefined;
@@ -1103,7 +1120,7 @@ export function SquadBookingPanel({
         </div>
       </div>
 
-      {/* Non-7 Registered Fans Cheering Section for this Saturday Match */}
+      {/* Fan & Non-Participant Cheering Section for this Saturday Match */}
       <div className="px-4 pb-4 sm:px-5 sm:pb-5">
         <EventCheersPanel
           eventKey={`booking:${activeRecord.playDate}`}
@@ -1112,6 +1129,8 @@ export function SquadBookingPanel({
           participantStatusMap={cheerParticipantStatusMap}
           eventCheers={eventCheers}
           currentUser={currentUser}
+          isCoreNonParticipant={isCoreNonParticipant}
+          coreNeedRsvpOutHint="如你本周六不参加，先在上方点击「🙅 请假」即可解锁为参赛队友点赞助威！"
           onOpenAuth={onOpenAuth}
           onRefreshState={onRefreshState}
           onFlash={onFlash}
