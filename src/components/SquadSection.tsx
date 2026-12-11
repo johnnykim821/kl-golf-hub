@@ -590,16 +590,16 @@ export function SquadSection({
             </div>
           ) : currentUser ? (
             <div className="flex items-center gap-2">
-              <Lock className="h-4 w-4 shrink-0 text-[#64786D]" />
+              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
               <span>
-                当前以普通球友 <strong>@{currentUser.username}</strong> 身份浏览（仅 7 位核心球友 ADX/JHM/JMH/CSL/CLT/LMZ/LJ 可编辑 PB 与下场流水）。
+                已登录普通球友账号 <strong>@{currentUser.username}</strong> — 你可以在下方<strong>「周六球赛」</strong>和<strong>「2026 年终总决赛」</strong>应援席为参赛球友点赞助威、发送加油口号！（PB 与下场流水仅限 7 位核心球友维护）
               </span>
             </div>
           ) : (
             <div className="flex items-center gap-2">
               <Lock className="h-4 w-4 shrink-0 text-[#64786D]" />
               <span>
-                你是 ADX / JHM / JMH / CSL / CLT / LMZ / LJ 之一？注册认领专属身份后即可在线维护个人 PB 与每次下场记录！
+                7 位核心球友可认领维护 PB 与下场战绩；非 7 位核心球友注册普通账号后，可为周六球赛与年终总决赛的参赛球友点赞助威！
               </span>
             </div>
           )}
@@ -915,6 +915,7 @@ export function SquadSection({
       <SquadBookingPanel
         members={mergedMembers}
         weeklyBookings={syncState.weeklyBookings ?? []}
+        eventCheers={syncState.eventCheers ?? []}
         currentUser={currentUser}
         storageMode={storageMode}
         onOpenAuth={onOpenAuth}
@@ -927,6 +928,7 @@ export function SquadSection({
       <MastersTournamentPanel
         members={mergedMembers}
         mastersState={syncState.masters2026}
+        eventCheers={syncState.eventCheers ?? []}
         currentUser={currentUser}
         onOpenAuth={onOpenAuth}
         onRefreshState={onRefreshState}

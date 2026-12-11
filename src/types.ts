@@ -310,6 +310,16 @@ export interface SiteAnalyticsSummary {
   recent: AnalyticsRecentView[];
 }
 
+export interface EventCheerEntry {
+  id: string;
+  eventKey: string;
+  targetMemberId: CoreMemberId;
+  userId: string;
+  username: string;
+  message: string;
+  updatedAt: string;
+}
+
 export interface ClubSyncState {
   claimedMemberIds: CoreMemberId[];
   memberStats: Record<string, MemberStatOverride>;
@@ -319,6 +329,7 @@ export interface ClubSyncState {
   gamePbs?: GamePbEntry[];
   weeklyBookings?: WeeklyBookingRecord[];
   masters2026?: MastersPublicState;
+  eventCheers?: EventCheerEntry[];
 }
 
 export type StorageMode = 'supabase' | 'local';

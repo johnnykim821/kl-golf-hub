@@ -3,6 +3,7 @@ import type {
   BookingRsvpStatus,
   ClubSyncState,
   CoreMemberId,
+  EventCheerEntry,
   GamePbEntry,
   GamePbPlayerType,
   MastersAnonymousTally,
@@ -47,6 +48,7 @@ const LOCAL_MASTERS_BALLOTS_KEY = 'kl_golf_local_masters_ballots_v1';
 const LOCAL_MASTERS_CONFIG_KEY = 'kl_golf_local_masters_config_v1';
 const LOCAL_MASTERS_SCORES_KEY = 'kl_golf_local_masters_scores_v1';
 const LOCAL_PAGE_VIEWS_KEY = 'kl_golf_local_page_views_v1';
+const LOCAL_EVENT_CHEERS_KEY = 'kl_golf_local_event_cheers_v1';
 const LOCAL_GUEST_ID_KEY = 'kl_golf_guest_browser_id_v1';
 const LOCAL_GUEST_MAP_KEY = 'kl_golf_local_guest_nums_v1';
 
@@ -336,6 +338,7 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
   const localGamePbs = readJson<GamePbEntry[]>(LOCAL_GAME_PBS_KEY, []);
   const localBookings = readJson<WeeklyBookingRecord[]>(LOCAL_BOOKINGS_KEY, []);
   const localMasters = buildLocalMastersState();
+  const localCheers = readJson<EventCheerEntry[]>(LOCAL_EVENT_CHEERS_KEY, []);
 
   if (STORAGE_MODE === 'supabase') {
     const cloud = await supabaseRpc<ClubSyncState>('kl_get_state');
@@ -349,6 +352,7 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
       gamePbs: mergeGamePbLists(localGamePbs, cloud.gamePbs ?? []),
       weeklyBookings: cloud.weeklyBookings ?? localBookings,
       masters2026: cloud.masters2026 ?? localMasters,
+      eventCheers: Array.isArray(cloud.eventCheers) ? cloud.eventCheers : localCheers,
     };
   }
 
@@ -367,6 +371,7 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
     gamePbs: localGamePbs,
     weeklyBookings: localBookings,
     masters2026: localMasters,
+    eventCheers: localCheers,
   };
 }
 
@@ -1495,4 +1500,123 @@ export async function adminGetAnalytics(
       .sort((a, b) => b.pv - a.pv),
     recent: rangeRows.slice(0, 40),
   };
+}
+
+function toggleEventCheerLocal(params: {
+  currentUser: AuthUser;
+  eventKey: string;
+  targetMemberId: CoreMemberId;
+  message?: string | null;
+}): { action: 'added' | 'updated' | 'removed'; eventCheers: EventCheerEntry[]; scope: 'local' } {
+  const list = readJson<EventCheerEntry[]>(LOCAL_EVENT_CHEERS_KEY, []);
+  const cleanEventKey = params.eventKey.trim().slice(0, 64);
+  const existingIdx = list.findIndex(
+    (c) =>
+      c.eventKey === cleanEventKey &&
+      c.targetMemberId === params.targetMemberId &&
+      c.userId === params.currentUser.id,
+  );
+  const hasMessageParam = params.message !== undefined && params.message !== null;
+  const cleanMsg = hasMessageParam ? String(params.message).trim().slice(0, 40) : '';
+  const nowIso = new Date().toISOString();
+
+  let action: 'added' | 'updated' | 'removed';
+  if (existingIdx >= 0) {
+    if (!hasMessageParam) {
+      list.splice(existingIdx, 1);
+      action = 'removed';
+    } else {
+      list[existingIdx] = {
+        ...list[existingIdx],
+        username: params.currentUser.username,
+        message: cleanMsg,
+        updatedAt: nowIso,
+      };
+      action = 'updated';
+    }
+  } else {
+    list.unshift({
+      id: `cheer-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      eventKey: cleanEventKey,
+      targetMemberId: params.targetMemberId,
+      userId: params.currentUser.id,
+      username: params.currentUser.username,
+      message: cleanMsg,
+      updatedAt: nowIso,
+    });
+    action = 'added';
+  }
+
+  const sorted = [...list]
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+    .slice(0, 300);
+  writeJson(LOCAL_EVENT_CHEERS_KEY, sorted);
+  return { action, eventCheers: sorted, scope: 'local' };
+}
+
+/**
+ * 赛事应援点赞助威（严格仅限非 7 位核心球友的已注册登录用户）
+ * - message 未传 / null：已赞则取消，未赞则新增
+ * - message 传入字符串：已赞则更新加油口号，未赞则点赞并附带加油口号
+ */
+export async function toggleEventCheer(params: {
+  currentUser: AuthUser | null;
+  eventKey: string;
+  targetMemberId: CoreMemberId;
+  message?: string | null;
+}): Promise<{
+  action: 'added' | 'updated' | 'removed';
+  eventCheers: EventCheerEntry[];
+  scope: 'cloud' | 'local';
+}> {
+  if (!params.currentUser) {
+    throw new Error('请先登录普通球友账号后再为参赛球友点赞助威');
+  }
+  if (params.currentUser.squadMemberId !== null) {
+    throw new Error('点赞助威专供非 7 位核心球友的注册账号使用，核心球友请安心备战！');
+  }
+
+  const cleanEventKey = params.eventKey.trim().slice(0, 64);
+  if (cleanEventKey.length < 3) {
+    throw new Error('无效的赛事标识');
+  }
+
+  if (STORAGE_MODE === 'supabase') {
+    const token = getStoredToken();
+    if (!token) throw new Error('登录状态已失效，请重新登录');
+    try {
+      const res = await supabaseRpc<{
+        action: 'added' | 'updated' | 'removed';
+        eventCheers: EventCheerEntry[];
+      }>('kl_toggle_event_cheer', {
+        p_token: token,
+        p_event_key: cleanEventKey,
+        p_target_member_id: params.targetMemberId,
+        p_message: params.message === undefined ? null : params.message,
+      });
+      return { ...res, scope: 'cloud' };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      // If upgrade_cheers.sql has not been executed in Supabase yet, degrade gracefully to local demo storage
+      if (
+        msg.includes('kl_toggle_event_cheer') &&
+        (msg.includes('Could not find') || msg.includes('does not exist') || msg.includes('PGRST202'))
+      ) {
+        return toggleEventCheerLocal({
+          currentUser: params.currentUser,
+          eventKey: cleanEventKey,
+          targetMemberId: params.targetMemberId,
+          message: params.message,
+        });
+      }
+      throw err;
+    }
+  }
+
+  return toggleEventCheerLocal({
+    currentUser: params.currentUser,
+    eventKey: cleanEventKey,
+    targetMemberId: params.targetMemberId,
+    message: params.message,
+  });
 }

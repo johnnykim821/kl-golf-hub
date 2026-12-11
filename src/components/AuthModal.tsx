@@ -273,7 +273,7 @@ export function AuthModal({
                           selectedIdentity === NONE_OPTION ? 'text-[#D6E6DD]' : 'text-[#64786D]'
                         }`}
                       >
-                        普通球友 / 观战访客
+                        普通球友 · 可为周六球赛/年终大赛参赛球友点赞助威
                       </span>
                     </div>
                     {selectedIdentity === NONE_OPTION && (

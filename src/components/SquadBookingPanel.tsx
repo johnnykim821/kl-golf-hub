@@ -22,10 +22,15 @@ import type {
   AuthUser,
   BookingRsvpStatus,
   CoreMemberId,
+  EventCheerEntry,
   SquadMember,
   StorageMode,
   WeeklyBookingRecord,
 } from '../types';
+import {
+  EventCheersPanel,
+  type CheerParticipantStatus,
+} from './EventCheersPanel';
 import {
   adminCancelBookingEdit,
   adminSubmitBookingEdit,
@@ -37,6 +42,7 @@ import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
 interface SquadBookingPanelProps {
   members: (SquadMember & { isClaimed: boolean; roundCount: number })[];
   weeklyBookings: WeeklyBookingRecord[];
+  eventCheers: EventCheerEntry[];
   currentUser: AuthUser | null;
   storageMode: StorageMode;
   onOpenAuth: (mode: 'login' | 'register') => void;
@@ -98,6 +104,7 @@ const RSVP_META: Record<
 export function SquadBookingPanel({
   members,
   weeklyBookings,
+  eventCheers,
   currentUser,
   storageMode,
   onOpenAuth,
@@ -175,6 +182,27 @@ export function SquadBookingPanel({
     members.forEach((m) => map.set(m.id, m));
     return map;
   }, [members]);
+
+  // Build participant status map for the Fan Cheering bar
+  const cheerParticipantStatusMap = useMemo(() => {
+    const map: Partial<Record<CoreMemberId, CheerParticipantStatus>> = {};
+    const lockedSet = new Set<CoreMemberId>(activeRecord.selectedPartners ?? []);
+    if (lockedSet.size > 0 || activeRecord.bookingId || activeRecord.teeTime) {
+      lockedSet.add('jmh');
+    }
+    for (const m of members) {
+      const id = m.id as CoreMemberId;
+      const rsvp = activeRecord.signups[id]?.status;
+      if (lockedSet.has(id) && rsvp !== 'out') {
+        map[id] = 'playing';
+      } else if (rsvp) {
+        map[id] = rsvp;
+      } else {
+        map[id] = 'none';
+      }
+    }
+    return map;
+  }, [members, activeRecord.selectedPartners, activeRecord.signups, activeRecord.bookingId, activeRecord.teeTime]);
 
   // Local RSVP note state
   const myExistingSignup = myMemberId ? activeRecord.signups[myMemberId] : undefined;
@@ -1073,6 +1101,22 @@ export function SquadBookingPanel({
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Non-7 Registered Fans Cheering Section for this Saturday Match */}
+      <div className="px-4 pb-4 sm:px-5 sm:pb-5">
+        <EventCheersPanel
+          eventKey={`booking:${activeRecord.playDate}`}
+          eventLabel={`${formatDateShort(activeRecord.playDate)} 周六球赛`}
+          members={members}
+          participantStatusMap={cheerParticipantStatusMap}
+          eventCheers={eventCheers}
+          currentUser={currentUser}
+          onOpenAuth={onOpenAuth}
+          onRefreshState={onRefreshState}
+          onFlash={onFlash}
+          variant="saturday"
+        />
       </div>
     </div>
   );

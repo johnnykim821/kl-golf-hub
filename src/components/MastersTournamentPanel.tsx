@@ -29,6 +29,7 @@ import type {
   AuthUser,
   BookingRsvpStatus,
   CoreMemberId,
+  EventCheerEntry,
   MastersBallot,
   MastersPublicState,
   SquadMember,
@@ -44,10 +45,15 @@ import {
   submitMastersBallot,
 } from '../services/golfBackend';
 import { MastersScoreboardPanel } from './MastersScoreboardPanel';
+import {
+  EventCheersPanel,
+  type CheerParticipantStatus,
+} from './EventCheersPanel';
 
 interface MastersTournamentPanelProps {
   members: (SquadMember & { isClaimed: boolean; roundCount: number })[];
   mastersState?: MastersPublicState;
+  eventCheers: EventCheerEntry[];
   currentUser: AuthUser | null;
   onOpenAuth: (mode: 'login' | 'register') => void;
   onRefreshState: () => Promise<void>;
@@ -241,6 +247,7 @@ function formatPairLabel(pairKey: string): string {
 export function MastersTournamentPanel({
   members,
   mastersState,
+  eventCheers,
   currentUser,
   onOpenAuth,
   onRefreshState,
@@ -2187,6 +2194,26 @@ export function MastersTournamentPanel({
             </div>
           </div>
           )}
+          {/* Non-7 Registered Fans Cheering Section for Year-End Masters */}
+          <EventCheersPanel
+            eventKey={state.eventId || 'masters-2026'}
+            eventLabel="2026 年终总决赛 · Bukit Jalil Masters"
+            members={members}
+            participantStatusMap={
+              Object.fromEntries(
+                members.map((m) => [
+                  m.id,
+                  (state.signups[m.id as CoreMemberId]?.status ?? 'none') as CheerParticipantStatus,
+                ]),
+              ) as Partial<Record<CoreMemberId, CheerParticipantStatus>>
+            }
+            eventCheers={eventCheers}
+            currentUser={currentUser}
+            onOpenAuth={onOpenAuth}
+            onRefreshState={onRefreshState}
+            onFlash={onFlash}
+            variant="masters"
+          />
         </div>
       </div>
     </div>
