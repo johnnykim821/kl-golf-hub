@@ -450,7 +450,7 @@ export function EventCheersPanel({
       )}
 
       {/* Player Cheer Cards Grid */}
-      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-3 grid grid-cols-1 items-start gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {displayedMembers.map((member) => {
           const memberId = member.id as CoreMemberId;
           const status = participantStatusMap[memberId] ?? 'none';
@@ -476,16 +476,16 @@ export function EventCheersPanel({
                 : `${supporterNames.join('、')} 等 ${count} 人`;
 
           return (
-            <div
-              key={memberId}
-              className={`min-w-0 rounded-xl border p-2.5 transition ${
-                isCheeredByMe
-                  ? 'border-rose-300 bg-rose-50/55 shadow-xs'
-                  : isLeader
-                    ? 'border-[#C59B42]/70 bg-[#FAF7EE]'
-                    : 'border-[#14533C]/12 bg-white'
-              }`}
-            >
+            <div key={memberId} className="min-w-0">
+              <div
+                className={`min-w-0 rounded-xl border p-2.5 transition ${
+                  isCheeredByMe
+                    ? 'border-rose-300 bg-rose-50/55 shadow-xs'
+                    : isLeader
+                      ? 'border-[#C59B42]/70 bg-[#FAF7EE]'
+                      : 'border-[#14533C]/12 bg-white'
+                }`}
+              >
               <div className="flex items-start justify-between gap-1.5">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1">
@@ -594,6 +594,72 @@ export function EventCheersPanel({
                   </button>
                 )}
               </div>
+              </div>
+
+              {/* Inline Quick Slogan Composer — directly under this cheered player's box */}
+              {canCheerThisCard && isComposing && (
+                <div className="mt-1.5 rounded-xl border border-[#C59B42]/60 bg-[#FAF7EE] p-2.5 shadow-xs">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-[11px] font-extrabold text-[#0E3B2B]">
+                      📣 给 <span className="font-mono-num">{memberId.toUpperCase()}</span> 喊加油口号
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSloganTargetId(null);
+                        setSloganDraft('');
+                      }}
+                      className="cursor-pointer rounded-md p-0.5 text-[#64786D] hover:bg-white hover:text-[#0E3B2B]"
+                      aria-label="关闭口号编辑"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+
+                  <div className="mt-1.5 flex flex-wrap gap-1">
+                    {presetSlogans.map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => void handleSubmitSlogan(memberId, preset)}
+                        className="cursor-pointer rounded-full border border-[#C59B42]/45 bg-white px-2 py-0.5 text-[10px] font-bold text-[#0E3B2B] transition hover:bg-[#0E3B2B] hover:text-[#E5C16C] disabled:opacity-50"
+                      >
+                        {preset}
+                      </button>
+                    ))}
+                  </div>
+
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      void handleSubmitSlogan(memberId, sloganDraft);
+                    }}
+                    className="mt-2 flex items-center gap-1.5"
+                  >
+                    <input
+                      type="text"
+                      maxLength={40}
+                      value={sloganDraft}
+                      onChange={(e) => setSloganDraft(e.target.value)}
+                      placeholder="自定义口号（40字内）"
+                      className="min-w-0 flex-1 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1 text-base text-[#0E3B2B] sm:text-[11px] focus:border-[#0E3B2B] focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={isBusy}
+                      className="cursor-pointer inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-[11px] font-bold text-[#E5C16C] hover:bg-[#14533C] disabled:opacity-55"
+                    >
+                      {isBusy ? (
+                        <Loader2 className="h-3 w-3 animate-spin" />
+                      ) : (
+                        <Send className="h-3 w-3" />
+                      )}
+                      发送
+                    </button>
+                  </form>
+                </div>
+              )}
             </div>
           );
         })}
@@ -619,71 +685,6 @@ export function EventCheersPanel({
               </>
             )}
           </button>
-        </div>
-      )}
-
-      {/* Inline Quick Slogan Composer */}
-      {canCheer && sloganTargetId && (
-        <div className="mt-3 rounded-xl border border-[#C59B42]/55 bg-[#FAF7EE] p-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-extrabold text-[#0E3B2B]">
-              📣 为 <span className="font-mono-num">{sloganTargetId.toUpperCase()}</span> 送上加油口号
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                setSloganTargetId(null);
-                setSloganDraft('');
-              }}
-              className="cursor-pointer rounded-md p-1 text-[#64786D] hover:bg-white hover:text-[#0E3B2B]"
-              aria-label="关闭口号编辑"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          </div>
-
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {presetSlogans.map((preset) => (
-              <button
-                key={preset}
-                type="button"
-                disabled={busyMemberId === sloganTargetId}
-                onClick={() => void handleSubmitSlogan(sloganTargetId, preset)}
-                className="cursor-pointer rounded-full border border-[#C59B42]/45 bg-white px-2.5 py-1 text-[11px] font-bold text-[#0E3B2B] transition hover:bg-[#0E3B2B] hover:text-[#E5C16C] disabled:opacity-50"
-              >
-                {preset}
-              </button>
-            ))}
-          </div>
-
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              void handleSubmitSlogan(sloganTargetId, sloganDraft);
-            }}
-            className="mt-2.5 flex items-center gap-2"
-          >
-            <input
-              type="text"
-              maxLength={40}
-              value={sloganDraft}
-              onChange={(e) => setSloganDraft(e.target.value)}
-              placeholder={`自定义对 ${sloganTargetId.toUpperCase()} 的助威口号（最多40字）`}
-              className="min-w-0 flex-1 rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-base text-[#0E3B2B] sm:text-xs focus:border-[#0E3B2B] focus:outline-none"
-            />
-            <button
-              type="submit"
-              disabled={busyMemberId === sloganTargetId}
-              className="cursor-pointer inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#0E3B2B] px-3 py-1.5 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C] disabled:opacity-55"
-            >
-              {busyMemberId === sloganTargetId ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <Send className="h-3.5 w-3.5" />
-              )}
-              发送
-            </button>
-          </form>
         </div>
       )}
 
