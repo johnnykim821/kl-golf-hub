@@ -1,51 +1,165 @@
 {
-  "updatedAt": "2026-12-11 19:18 MYT",
-  "updatedBy": "GitHub Actions RSS 自动同步",
+  "updatedAt": "2026-12-12 06:31 MYT",
+  "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-e7c9447e33d6",
-      "category": "DP_WORLD",
-      "titleZh": "[DP 欧巡赛] YouTuber's controversial pro-golf invite opens in 'uncomfortable' fashion",
-      "titleEn": "YouTuber's controversial pro-golf invite opens in 'uncomfortable' fashion",
-      "summaryZh": "YouTube golfer Peter Finch is making his DP World Tour debut this week. It’s been an emotional rollercoaster. The post YouTuber’s controversial pro-golf invite opens in ‘uncomfortable’ fashion appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "id": "rss-2894338b621c",
+      "category": "LPGA",
+      "titleZh": "童年挚友携手领跑：科伊文与罗梅罗在格兰特桑顿邀请赛并列领先",
+      "titleEn": "Childhood friends Koivun, Romero tie for Grant Thornton lead",
+      "summaryZh": "在美国女子职业高尔夫协会（LPGA）与男子职业高尔夫协会（PGA）精英联袂出战的格兰特桑顿邀请赛中，童年好友杰克逊·科伊文与基亚拉·罗梅罗组成的双人组合目前暂列榜首。这项赛事采用独特的两人组队赛制，将男女选手的竞技水平深度融合。两位球手凭借默契配合在首轮比赛中脱颖而出，展现了超越单纯技术比拼的团队化学反应。",
+      "keyTakeaway": "球友启示：业余搭档不必追求绝对实力互补，像他们一样寻找能产生情感共鸣和信任的队友，往往比单纯凑齐好杆更能激发赛场灵光。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-11",
+      "url": "https://www.espn.com/golf/story/_/id/50754917/jackson-koivun-kiara-romero-team-share-grant-thornton-lead",
+      "tags": [
+        "LPGA",
+        "格兰特桑顿邀请赛",
+        "双人组队"
+      ]
+    },
+    {
+      "id": "rss-49c4770ff3ce",
+      "category": "GEAR",
+      "titleZh": "2026 格兰特桑顿邀请赛周六开球时间：第二轮分组出炉",
+      "titleEn": "2026 Grant Thornton Invitational Saturday tee times: Round 2 groupings",
+      "summaryZh": "2026 年格兰特桑顿邀请赛于周六在蒂布鲁恩高尔夫俱乐部继续角逐。赛事官方公布了第二轮完整的开球时间安排，供球员与观众参考。这是该赛事第二天的正式分组信息。",
+      "keyTakeaway": "业余球友观赛时可关注不同发球洞位对风向和果岭策略的影响，实战中灵活调整站位往往比盲目追求短距离更重要。",
       "source": "Golf.com",
       "publishedAt": "2026-12-11",
-      "url": "https://golf.com/news/youtuber-controversial-tour-invite-reality/",
+      "url": "https://golf.com/news/2026-grant-thornton-invitational-saturday-round-2-groupings/",
       "tags": [
-        "DP 欧巡赛",
-        "Golf.com"
+        "欧巡赛",
+        "赛事预告",
+        "球具策略"
       ]
     },
     {
-      "id": "rss-119f4bae4fe0",
-      "category": "GEAR",
-      "titleZh": "[球具新品与评测] I Tested A Mini Driver Against My Driver As A 20-Handicapper – Should You Try One?",
-      "titleEn": "I Tested A Mini Driver Against My Driver As A 20-Handicapper – Should You Try One?",
-      "summaryZh": "I tested my driver against a mini driver, hitting 20 balls with each. Despite the driver being longer and more consistent, the mini still surprised me",
-      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "id": "rss-5198210fddeb",
+      "category": "PGA",
+      "titleZh": "数据揭秘：职业球员提升劈起杆的三大关键要素",
+      "titleEn": "3 keys for hitting better pitch shots, according to pro-golfer data",
+      "summaryZh": "这项由教练乔恩·肖普夫（Jon Schoepf）主导的研究，深入分析了职业高尔夫球手的数据，旨在揭示如何打出更优质的劈起杆。文章提炼出三个核心要点，帮助球友理解从准备动作到击球瞬间的技术细节。通过遵循这些基于大数据的建议，业余爱好者也能显著改善短杆表现。",
+      "keyTakeaway": "别只盯着距离看，职业球员的数据告诉我们：精准的劈起杆往往藏在正确的握杆压力与挥杆平面控制里。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-11",
+      "url": "https://golf.com/instruction/short-game/three-keys-better-pitch-shots-according-data/",
+      "tags": [
+        "技术解析",
+        "职业数据",
+        "乔恩·肖普夫"
+      ]
+    },
+    {
+      "id": "rss-20641a8dfb10",
+      "category": "PGA",
+      "titleZh": "传奇球童多克·吉芬逝世：他服务阿诺德·帕尔默六十年，标志着一个时代的终结",
+      "titleEn": "He was Arnold Palmer’s inside man. His death marks end of an era",
+      "summaryZh": "唐纳德“多克”吉芬与阿诺德·帕尔默共同工作了 60 年，是这位高尔夫传奇人物生命中影响最深的人之一。作为帕尔默最亲密的助手和球童，吉芬见证了无数经典时刻并塑造了帕尔默的公众形象。他的离世不仅让高尔夫界失去了一位敬重的长者，也宣告了一段长达数十年的紧密合作关系的结束。",
+      "keyTakeaway": "真正的传奇不仅是球场上的挥杆，更是那些默默陪伴、见证辉煌岁月的幕后伙伴所铸就的时代记忆。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-11",
+      "url": "https://golf.com/news/features/doc-giffin-arnold-palmer-inside-man/",
+      "tags": [
+        "PGA",
+        "阿诺德·帕尔默",
+        "球童"
+      ]
+    },
+    {
+      "id": "rss-54088da337e9",
+      "category": "PLAYERS",
+      "titleZh": "Top 50 教练阿利斯泰尔·戴维斯三大练习法：助你在 150-200 码精准攻果岭",
+      "titleEn": "3 Key Drills To Help You Hit More Greens From 150-200 Yards",
+      "summaryZh": "被誉为 Top 50 的知名教练阿利斯泰尔·戴维斯对训练方法充满热情，他分享了三项关键练习技巧。这些建议旨在彻底提升业余球友在中长距离（150 至 200 码）的攻果岭击球表现。通过针对性训练，球员可显著优化从球道木或长铁杆开球的精准度与稳定性。",
+      "keyTakeaway": "球友启示：想练好中长铁杆攻果岭，别只盯着挥杆平面，多花时间在短草区模拟真实击球点与距离感。",
       "source": "Golf Monthly",
       "publishedAt": "2026-12-11",
-      "url": "https://www.golfmonthly.com/features/tested-mini-driver-against-driver-20-handicapper",
+      "url": "https://www.golfmonthly.com/tips/3-key-drills-to-help-you-hit-more-greens-from-150-200-yards",
       "tags": [
-        "球具新品与评测",
-        "Golf Monthly"
+        "教练技巧",
+        "攻果岭",
+        "练习方法"
       ]
     },
     {
-      "id": "rss-c0ce543b998a",
-      "category": "DP_WORLD",
-      "titleZh": "初登欧巡便坦言“如履薄冰”：YouTuber Peter Finch 在毛里求斯公开赛遭遇艰难开局",
-      "titleEn": "'Basically playing scared' – YouTuber struggles on DP World Tour debut",
-      "summaryZh": "内容创作者彼得·芬奇（Peter Finch）在非洲亚洲银行毛里求斯公开赛的首秀中表现挣扎，形容这是自己在高尔夫球场上感到最不适的一次经历。他在比赛初期成绩惨淡，坦言自己基本是在“带着恐惧打球”。这位网络红人的首次欧巡之旅因开局不利而显得尤为艰难。",
-      "keyTakeaway": "业余球友在挑战新级别赛事时，心态调整往往比技术发挥更关键，切勿因开局不顺而陷入自我怀疑的恶性循环。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-10",
-      "url": "https://www.skysports.com/golf/news/12176/13622263/dp-world-tour-youtube-content-creator-peter-finch-struggles-on-debut-at-mauritius-open-after-diabolical-putting",
+      "id": "rss-e5c571d220f4",
+      "category": "PLAYERS",
+      "titleZh": "2026 业余数据揭秘：短杆才是业余球手丢分重灾区",
+      "titleEn": "The Brutal Truth About Your Short Game – According To 2026 Amateur Data",
+      "summaryZh": "Shot Scope 发布的最新数据分析显示，业余球手在 50 码以内区域极易丢失分数。该报告通过详实的统计数据，揭示了短杆技术中的常见失误点，并强调了针对性练习对于提升成绩的关键作用。这份数据为业余爱好者提供了一次审视自身短杆水平的现实检验。",
+      "keyTakeaway": "别只顾着练开球距离，50 码内的推击与沙坑救球才是决定你能否从 B 组突围的胜负手。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-11",
+      "url": "https://www.golfmonthly.com/features/short-game-2026-amateur-data",
       "tags": [
-        "DP World Tour",
-        "Peter Finch",
-        "Mauritius Open"
+        "赛事/PLAYERS",
+        "数据洞察",
+        "短杆技术"
+      ]
+    },
+    {
+      "id": "rss-65bc925966ef",
+      "category": "GEAR",
+      "titleZh": "未挥杆即知终身热爱：乔治亚·鲍尔如何从爱好者蜕变为 PGA 职业球员与网红教练",
+      "titleEn": "'I Didn't Even Swing A Club That Day... Straight Away, I Knew It Was A Lifelong Thing' - How Georgia Ball Became A PGA Pro And Viral Coach",
+      "summaryZh": "知名高尔夫教练兼内容创作者乔治亚·鲍尔（Georgia Ball）近日分享了她对这项运动的深厚情感，坦言自己甚至未曾挥杆便已确定这是一生所爱。她强调执教应保持简单直接，并深入剖析了业余球友在实战中常犯的最典型错误。",
+      "keyTakeaway": "真正的热爱始于心而非技术，但想打好球必须警惕那些看似微小却反复出现的习惯动作。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-11",
+      "url": "https://www.golfmonthly.com/features/i-didnt-even-swing-a-club-that-day-straight-away-i-knew-it-was-a-lifelong-thing-how-georgia-ball-became-a-pga-pro-and-viral-coach",
+      "tags": [
+        "PGA",
+        "教练心得",
+        "选杆误区"
+      ]
+    },
+    {
+      "id": "rss-35924a45d9fa",
+      "category": "GEAR",
+      "titleZh": "黑五余温未散：PGA TOUR Superstore 开启新一轮周末特惠",
+      "titleEn": "PGA TOUR Superstore announces second Deal Weekend",
+      "summaryZh": "继黑色星期五之后，PGA TOUR Superstore 宣布于 12 月 11 日至 13 日开启第二轮 Deal Weekend 促销活动。此次优惠亮点包括 Titleist 高尔夫球每打立减 5 美元，其中 Pro V1 和 Pro V1x 降至 52.99 美元，AVX 型号售价亦为 44.99 美元。",
+      "keyTakeaway": "球友启示：趁大促囤货 Titleist 好球时，用省下的钱升级一支新挖起杆或更换更顺手的杆身也不迟。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-11",
+      "url": "https://golfwrx.com/791119/pga-tour-superstore-announces-second-deal-weekend/",
+      "tags": [
+        "赛事/促销",
+        "Titleist",
+        "球具评测"
+      ]
+    },
+    {
+      "id": "rss-54d6b79030e1",
+      "category": "GEAR",
+      "titleZh": "PGA TOUR Superstore 大促开启：Titleist、PING 及 Callaway 等顶级装备全线降价",
+      "titleEn": "New PGA TOUR Superstore Markdowns Just Dropped: Deep price cuts on Titleist, PING, Callaway & L.A.B. Golf",
+      "summaryZh": "假日高尔夫购物季全面打响，PGA TOUR Superstore 推出了针对 Titleist、PING、Callaway 以及 L.A.B. Golf 等品牌的深度折扣。球友们无论是想升级一号木、更换铁杆组，还是选购测距仪或寻找完美礼物，此刻都是入手优质装备与服饰配件的绝佳时机。",
+      "keyTakeaway": "“与其在球场挥杆练技术，不如趁大促把‘老伙计’换成更顺手的家伙。”",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-11",
+      "url": "https://golfwrx.com/790483/best-pga-tour-superstore-sales-deals/",
+      "tags": [
+        "球具评测",
+        "假日促销",
+        "品牌动态"
+      ]
+    },
+    {
+      "id": "rss-d951e140a325",
+      "category": "DP_WORLD",
+      "titleZh": "YouTube 网红 Finch 欧巡首秀惨烈开局，毛里求斯公开赛首轮交出 75 杆",
+      "titleEn": "YouTube content creator Finch opens with 75 at Mauritius Open",
+      "summaryZh": "拥有超过 85 万粉丝的 YouTube 高尔夫创作者 Finch 在 DP World Tour 迎来欧洲巡回赛首秀。他在毛里求斯公开赛的首轮比赛中遭遇了噩梦般的开局，最终打出 3 个标准杆以上的 75 杆成绩。尽管开局艰难，但他随后展现出复苏迹象，完成了首轮比赛。",
+      "keyTakeaway": "业余球友在重要赛事或新球场面对逆境时，心态崩盘往往比技术失误更致命，稳住呼吸、简化击球流程是走出低谷的关键。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-10",
+      "url": "https://www.espn.com/golf/story/_/id/50740599/youtube-content-creator-finch-opens-75-mauritius-open",
+      "tags": [
+        "欧巡赛",
+        "网红球员",
+        "心态调整"
       ]
     },
     {
@@ -65,130 +179,19 @@
       ]
     },
     {
-      "id": "rss-6125e5de659d",
-      "category": "PGA",
-      "titleZh": "Mileseey 高尔夫 GPS 音箱：为何它迅速成为球友最爱配件",
-      "titleEn": "This powerful GPS golf speaker has quickly become my favorite accessory",
-      "summaryZh": "在 Golf.com 最新的《I Tried It》栏目中，Jessica Marksbury 详细评测了 Mileseey Golf 推出的新款 GPS 音箱。她指出该设备不仅功能全面，更凭借出色的音质和精准的球场数据，迅速赢得了众多高尔夫爱好者的青睐。这款配件成功解决了传统音箱缺乏实用数据的问题，成为提升观赛体验与练习效率的理想选择。",
-      "keyTakeaway": "球友启示：选配件别只看颜值，能实时播报距离的 GPS 音箱才是下场时最实用的‘智能教练’。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-10",
-      "url": "https://golf.com/gear/golf-accessories/powerful-gps-golf-speaker-favorite-accessory/",
-      "tags": [
-        "Mileseey",
-        "高尔夫配件",
-        "GPS 技术"
-      ]
-    },
-    {
-      "id": "rss-1bd222af1bb4",
-      "category": "PGA",
-      "titleZh": "迈克·亚当斯解析生物挥杆动力学：为何你的挥杆不该模仿他人",
-      "titleEn": "Your golf swing *shouldn't* look like everyone else's. Here's why",
-      "summaryZh": "在《Top 100 Teacher Sessions》系列第二集中，名师迈克·亚当斯深入阐述了 BioSwing Dynamics（生物挥杆动力学）理论及其对优化挥杆的助益。他指出，每位球手的身体结构与运动模式存在差异，盲目复制他人的挥杆轨迹往往适得其反。该课程旨在帮助球员理解自身独特的生物力学特征，从而构建更高效的个人挥杆系统。",
-      "keyTakeaway": "球友启示：别盯着别人的动作练，先摸清自己身体的“出厂设置”，找到最适合你骨骼与肌肉的发力节奏才是王道。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-10",
-      "url": "https://golf.com/instruction/golf-swing-shouldnt-look-like-everyone-else-mike-adams/",
-      "tags": [
-        "技术解析",
-        "迈克·亚当斯",
-        "生物力学"
-      ]
-    },
-    {
-      "id": "rss-10f526ef1609",
+      "id": "rss-c0ce543b998a",
       "category": "DP_WORLD",
-      "titleZh": "拉姆确认重返欧巡：2027 年首战锁定迪拜英雄沙漠经典赛",
-      "titleEn": "Jon Rahm Reveals First Start Of His DP World Tour Return Season",
-      "summaryZh": "乔恩·拉姆正式宣布将于 2027 年全职回归 DP World Tour（DP 世界巡回赛）。这位前美巡赛冠军透露，他将在今年 1 月的英雄迪拜沙漠经典赛打响复出后的首个回合。",
-      "keyTakeaway": "球友启示：顶级选手的复出节奏提醒我们，职业赛场上的每一次亮相都是长期规划的结果，业余球友在选杆或制定赛季计划时也应预留足够的磨合与调整时间。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-10",
-      "url": "https://www.golfmonthly.com/news/jon-rahm-reveals-first-start-of-his-dp-world-tour-return-season",
-      "tags": [
-        "DP 世界巡回赛",
-        "乔恩·拉姆",
-        "迪拜英雄沙漠经典赛"
-      ]
-    },
-    {
-      "id": "rss-f942c6b91a70",
-      "category": "LPGA",
-      "titleZh": "格兰桑顿邀请赛前瞻：别忽视卫冕冠军的混合双打价值",
-      "titleEn": "Grant Thornton Invitational Betting Tips: Don't Ignore Defending Champions",
-      "summaryZh": "2026 年格兰桑顿邀请赛将在佛罗里达举行，由 PGA 巡回赛与 LPGA 巡回赛联手打造的混合双打赛事备受瞩目。博彩专家建议关注被市场低估的卫冕冠军组合，认为他们在混双项目中具备极高的获胜潜力。",
-      "keyTakeaway": "球友启示：在业余混合搭档赛中，过往夺冠经验往往比单纯的高杆均值得更受信赖，切勿因对手名气大而轻视卫冕阵容。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-10",
-      "url": "https://www.golfmonthly.com/betting/grant-thornton-invitational-golf-betting-tips-preview-predictions-best-bets-latest-odds",
-      "tags": [
-        "赛事前瞻",
-        "LPGA",
-        "混双策略"
-      ]
-    },
-    {
-      "id": "rss-6b4a8f952c9e",
-      "category": "GEAR",
-      "titleZh": "AVL 球员日志：2026 年草屑联盟冠军赛在 LA Roses 落幕",
-      "titleEn": "AVL’s Players Journal: ’26 Grass League GL Championship",
-      "summaryZh": "随着上周赛事的结束，2026 赛季草屑联盟（Grass League）正式收官。本次 GL 冠军赛由我与南卡罗来纳州希尔顿黑德的马克·格林搭档，在 LA Roses 旗下的草屑滚动山丘球场进行。比赛采用两人轮流推杆（scramble）形式，在果岭修剪区（par-3 layout）进行了为期 54 洞的激烈角逐。",
-      "keyTakeaway": "球友启示：短洞比杆赛里，选对搭档和保持冷静的心态往往比单纯追求极致距离更能决定胜负。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-10",
-      "url": "https://golfwrx.com/790991/avls-players-journal-grass-league-gl-championship-2026/",
-      "tags": [
-        "草屑联盟",
-        "赛事回顾",
-        "双人轮流推杆"
-      ]
-    },
-    {
-      "id": "rss-186cb93e1045",
-      "category": "GEAR",
-      "titleZh": "WTGL 成新品首发地：索非中心见证女子测试高尔夫联赛首季装备秀",
-      "titleEn": "WTGL is the place to be for new and intriguing gear",
-      "summaryZh": "在 WTGL（Women's Testing Golf League）首届赛季进行之际，索非中心（SoFi Center）正成为专业选手展示最新且引人入胜的高尔夫装备的首选之地。随着新年临近，该赛事平台为各类创新球具提供了绝佳的实战测试与曝光机会。",
-      "keyTakeaway": "球友启示：关注女子职业赛场的新品实测，往往能比传统评测更早发现适合业余进阶的实用装备。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-10",
-      "url": "https://golfwrx.com/791002/wtgl-is-the-place-to-be-for-new-and-intriguing-gear/",
-      "tags": [
-        "WTGL",
-        "球具评测",
-        "索非中心"
-      ]
-    },
-    {
-      "id": "rss-9839ad048063",
-      "category": "GEAR",
-      "titleZh": "泰勒梅易主：韩国服装企业接盘，非私募股权基金",
-      "titleEn": "TaylorMade Has A New Owner",
-      "summaryZh": "知名球具品牌泰勒梅（TaylorMade）正式宣布更换所有者，新东家为一家韩国服装公司。此次收购标志着该品牌将脱离私募股权基金的掌控，迎来新的战略发展方向。相关消息首发于 MyGolfSpy 网站。",
-      "keyTakeaway": "球友启示：品牌背后的资本变动虽不直接影响现有杆面性能，但长期看可能影响研发方向与性价比策略，值得关注后续新品动向。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-10",
-      "url": "https://mygolfspy.com/news-opinion/ff-exercises-its-right-taylormade-has-a-new-owner/",
-      "tags": [
-        "泰勒梅",
-        "品牌收购",
-        "球具市场"
-      ]
-    },
-    {
-      "id": "rss-395a6221feeb",
-      "category": "LPGA",
-      "titleZh": "[LPGA 女子美巡] Golf leaderboards: AfrAsia Bank Mauritius Open and more",
-      "titleEn": "Golf leaderboards: AfrAsia Bank Mauritius Open and more",
-      "summaryZh": "Latest golf scores and results from around the world, including the DP World Tour, PGA Tour and LPGA Tour.",
-      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "titleZh": "初登欧巡便坦言“如履薄冰”：YouTuber Peter Finch 在毛里求斯公开赛遭遇艰难开局",
+      "titleEn": "'Basically playing scared' – YouTuber struggles on DP World Tour debut",
+      "summaryZh": "内容创作者彼得·芬奇（Peter Finch）在非洲亚洲银行毛里求斯公开赛的首秀中表现挣扎，形容这是自己在高尔夫球场上感到最不适的一次经历。他在比赛初期成绩惨淡，坦言自己基本是在“带着恐惧打球”。这位网络红人的首次欧巡之旅因开局不利而显得尤为艰难。",
+      "keyTakeaway": "业余球友在挑战新级别赛事时，心态调整往往比技术发挥更关键，切勿因开局不顺而陷入自我怀疑的恶性循环。",
       "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-08",
-      "url": "https://www.skysports.com/golf/news/12176/12950625/golf-leaderboards-pga-tour-lpga-tour-liv-golf-dp-world-tour-ladies-european-tour-major-championships-and-more",
+      "publishedAt": "2026-12-10",
+      "url": "https://www.skysports.com/golf/news/12176/13622263/dp-world-tour-youtube-content-creator-peter-finch-struggles-on-debut-at-mauritius-open-after-diabolical-putting",
       "tags": [
-        "LPGA 女子美巡",
-        "Sky Sports Golf"
+        "DP World Tour",
+        "Peter Finch",
+        "Mauritius Open"
       ]
     }
   ]

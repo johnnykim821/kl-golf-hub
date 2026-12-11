@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11 19:18 MYT",
+  "updatedAt": "2026-12-12 06:31 MYT",
   "profiles": {
     "aaron-rai": {
       "slug": "aaron-rai",
@@ -401,6 +401,64 @@
         "榜单球星"
       ]
     },
+    "davis-riley": {
+      "slug": "davis-riley",
+      "nameEn": "Davis Riley",
+      "nameZh": "戴维斯·莱利",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA TOUR",
+      "dob": "1996-12-17",
+      "heightCm": "183 cm",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T1 (-8)",
+      "hasLocalPhoto": true,
+      "espnId": "10058",
+      "lastSynced": "2026-12-12",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Titleist GT2 (9 °)",
+          "shaft": "Fujikura Ventus Black VeloCore+ 6 X"
+        },
+        {
+          "category": "3号木",
+          "club": "Callaway Paradym Ai Smoke Max (15 °)",
+          "shaft": "Fujikura Ventus TR Black 8 X"
+        },
+        {
+          "category": "铁木杆",
+          "club": "Titleist TSR2 (18 °)",
+          "shaft": "Fujikura Ventus Black HB 9 TX"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist T100 (4-9)",
+          "shaft": "KBS Tour C-Taper 125 S+"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM10 (46-10F, 50-08F, 56-08M, 60-L)",
+          "shaft": "True Temper Dynamic Gold Tour Issue S400"
+        },
+        {
+          "category": "推杆",
+          "club": "Titleist Scotty Cameron Phantom 9.2R Tour Prototype"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1"
+        }
+      ],
+      "witbAsOf": "2026-01-18",
+      "bioZh": "美国职业高尔夫球手戴维斯·莱利活跃于 PGA TOUR 巡回赛。近期他在 Korn Ferry 资格赛中表现抢眼暂列第一，展现了卓越的技术实力与心理素质，是备受瞩目的新星选手。",
+      "playStyle": "擅长长距离开球与精准果岭攻占，挥杆流畅稳定，具备强劲的上坡击球能力。",
+      "tags": [
+        "PGA TOUR",
+        "长距离开球",
+        "资格赛冠军"
+      ]
+    },
     "elvis-smylie": {
       "slug": "elvis-smylie",
       "nameEn": "Elvis Smylie",
@@ -452,6 +510,28 @@
       "espnId": "8087",
       "lastSynced": "2026-12-06"
     },
+    "george-coetzee": {
+      "slug": "george-coetzee",
+      "nameEn": "George Coetzee",
+      "nameZh": "乔治·科茨",
+      "country": "RSA",
+      "countryZh": "南非",
+      "tour": "DP World Tour",
+      "dob": "1986-07-18",
+      "heightCm": "178 cm",
+      "turnedPro": "",
+      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 T2 (-13)",
+      "hasLocalPhoto": true,
+      "espnId": "5076",
+      "lastSynced": "2026-12-12",
+      "bioZh": "南非职业高尔夫球手乔治·科茨效力于 DP World Tour。他以扎实的基本功和稳定的中短洞表现著称，近期在 AfrAsia Bank Mauritius Open 暂列第二，展现了强劲的竞技状态，是非洲巡回赛上的重要力量。",
+      "playStyle": "擅长精准铁杆攻果岭，推杆稳健，在非洲巡回赛表现突出，具备强劲的下盘力量与长距离开球能力。",
+      "tags": [
+        "DP World Tour",
+        "南非选手",
+        "推杆稳健"
+      ]
+    },
     "haeran-ryu": {
       "slug": "haeran-ryu",
       "nameEn": "Haeran Ryu",
@@ -481,6 +561,28 @@
       "hasLocalPhoto": true,
       "espnId": "10429",
       "lastSynced": "2026-12-07"
+    },
+    "hennie-du-plessis": {
+      "slug": "hennie-du-plessis",
+      "nameEn": "Hennie Du Plessis",
+      "nameZh": "亨内·杜普莱西斯",
+      "country": "RSA",
+      "countryZh": "南非",
+      "tour": "DP World Tour",
+      "dob": "1996-10-14",
+      "heightCm": "183 cm",
+      "turnedPro": "",
+      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 T4 (-12)",
+      "hasLocalPhoto": true,
+      "espnId": "9899",
+      "lastSynced": "2026-12-12",
+      "bioZh": "南非职业高尔夫球手亨内·杜普莱西斯活跃于 DP World Tour 及欧洲 PGA 巡回赛。他凭借扎实的击球功底和稳定的心理素质，在非洲本土赛事中屡获佳绩，近期在毛里求斯公开赛暂列第四，展现了强劲的竞技状态。",
+      "playStyle": "擅长长铁杆攻果岭，推杆稳健，在非洲本土赛事及澳欧巡回赛中表现稳定且具竞争力。",
+      "tags": [
+        "南非球员",
+        "DP World Tour",
+        "推杆稳健"
+      ]
     },
     "hideki-matsuyama": {
       "slug": "hideki-matsuyama",
@@ -704,6 +806,28 @@
         "榜单球星"
       ]
     },
+    "john-marshall-butler": {
+      "slug": "john-marshall-butler",
+      "nameEn": "John Marshall Butler",
+      "nameZh": "约翰·马歇尔·巴特勒",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA TOUR",
+      "dob": "",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T4 (-6)",
+      "hasLocalPhoto": true,
+      "espnId": "5218150",
+      "lastSynced": "2026-12-12",
+      "bioZh": "约翰·马歇尔·巴特勒是美国职业高尔夫球手，目前活跃于 PGA TOUR。他在 Korn Ferry 资格赛中表现优异暂列第四，展现了强劲竞争力。其技术全面且心理素质过硬，是巡回赛中有潜力的新星选手。",
+      "playStyle": "擅长精准推杆与果岭攻果岭，击球稳定，具备良好长距离控制力。",
+      "tags": [
+        "美国球员",
+        "PGA TOUR",
+        "推杆高手"
+      ]
+    },
     "john-pak": {
       "slug": "john-pak",
       "nameEn": "John Pak",
@@ -773,7 +897,7 @@
       "dob": "1997-09-26",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 T1 (-9)",
+      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 T2 (-13)",
       "hasLocalPhoto": false,
       "espnId": "5102623",
       "lastSynced": "2026-12-11",
@@ -1007,7 +1131,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 3 (-8)",
+      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 T4 (-12)",
       "hasLocalPhoto": false,
       "espnId": "5240166",
       "lastSynced": "2026-12-11",
@@ -1111,7 +1235,7 @@
       "dob": "2004-11-19",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 T1 (-9)",
+      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 1 (-15)",
       "hasLocalPhoto": true,
       "espnId": "4966085",
       "lastSynced": "2026-12-11",
@@ -1285,6 +1409,28 @@
         "意大利选手",
         "长杆精准",
         "上升期球员"
+      ]
+    },
+    "rico-hoey": {
+      "slug": "rico-hoey",
+      "nameEn": "Rico Hoey",
+      "nameZh": "里科·霍伊",
+      "country": "PHI",
+      "countryZh": "菲律宾",
+      "tour": "PGA TOUR",
+      "dob": "1995-09-19",
+      "heightCm": "178 cm",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 3 (-7)",
+      "hasLocalPhoto": true,
+      "espnId": "11385",
+      "lastSynced": "2026-12-12",
+      "bioZh": "里科·霍伊是菲律宾职业高尔夫球手，目前征战 PGA 巡回赛。他在 Korn Ferry 资格赛中暂列第三位，展现了强劲竞技状态，有望重返顶级赛场挑战冠军荣耀。",
+      "playStyle": "擅长长距离开球与精准推杆，挥杆流畅稳定，具备在高压赛事中保持冷静心态的出色心理素质。",
+      "tags": [
+        "菲律宾选手",
+        "长距离开球",
+        "推杆高手"
       ]
     },
     "robert-macintyre": {
@@ -1474,6 +1620,28 @@
       "espnId": "7081",
       "lastSynced": "2026-12-07"
     },
+    "thomas-ponder": {
+      "slug": "thomas-ponder",
+      "nameEn": "Thomas Ponder",
+      "nameZh": "托马斯·庞德",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA TOUR",
+      "dob": "",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T4 (-6)",
+      "hasLocalPhoto": true,
+      "espnId": "5234018",
+      "lastSynced": "2026-12-12",
+      "bioZh": "美国职业高尔夫球手托马斯·庞德近年来进步显著。他在 Korn Ferry 资格赛中暂列第四位，展现了强劲的上坡势头。作为 PGA TOUR 新星，他凭借扎实的长距离击球和稳定的短杆技术，正逐步跻身巡回赛主力行列，备受期待。",
+      "playStyle": "擅长长铁杆精准度与果岭边救球，进攻型风格鲜明，近年在短杆区域表现尤为出色。",
+      "tags": [
+        "美国选手",
+        "进攻型风格",
+        "Korn Ferry 资格赛"
+      ]
+    },
     "tom-kim": {
       "slug": "tom-kim",
       "nameEn": "Tom Kim",
@@ -1536,7 +1704,7 @@
       "dob": "1996-06-12",
       "heightCm": "185 cm",
       "turnedPro": "",
-      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T1 (-6)",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T1 (-8)",
       "hasLocalPhoto": true,
       "espnId": "4683965",
       "lastSynced": "2026-12-11",
