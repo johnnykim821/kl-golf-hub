@@ -244,17 +244,25 @@ export function RankingsSection({ data }: RankingsSectionProps) {
     [activeTour.id, activeTour.nameZh, activeBoards],
   );
 
-  // Close modal on Escape key & lock background scroll on mobile
+  // Close modal on Escape key & iOS-safe background scroll lock
   useEffect(() => {
     if (!selectedEventModal) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const isDesktop =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(pointer: fine)').matches;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    if (isDesktop) {
+      document.documentElement.style.overflow = 'hidden';
+    }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !playerModalOpen) setSelectedEventModal(null);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      if (isDesktop) {
+        document.documentElement.style.overflow = prevHtmlOverflow;
+      }
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [selectedEventModal, playerModalOpen]);
@@ -954,7 +962,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
         typeof document !== 'undefined' &&
         createPortal(
           <div
-            className="fixed inset-0 z-50 box-border flex w-full items-center justify-center bg-black/60 p-3 backdrop-blur-[2px] sm:p-4"
+            className="fixed top-0 left-0 z-50 box-border flex h-[100dvh] w-full items-center justify-center overscroll-contain bg-black/60 p-3 sm:p-4 sm:backdrop-blur-[2px]"
             onClick={() => setSelectedEventModal(null)}
           >
             <div
@@ -1018,7 +1026,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
               )}
 
               {/* Modal Scrollable Body */}
-              <div className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
+              <div className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
                 {eventDetailLoading ? (
                   <div className="flex flex-col items-center justify-center gap-2.5 py-14 text-xs text-[#5B6E64]">
                     <Loader2 className="h-6 w-6 animate-spin text-[#14533C]" />

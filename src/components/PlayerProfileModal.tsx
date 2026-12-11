@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Award, Briefcase, Flame, Loader2, Sparkles, Trophy, User } from 'lucide-react';
 import {
@@ -22,22 +22,49 @@ export function PlayerProfileModal({
   onClose,
 }: PlayerProfileModalProps) {
   const [imgStage, setImgStage] = useState<'primary' | 'fallback' | 'none'>('primary');
+  const backdropRef = useRef<HTMLDivElement | null>(null);
+  const scrollBodyRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setImgStage('primary');
-  }, [profile?.nameEn, profile?.photoUrl]);
+    if (scrollBodyRef.current) {
+      scrollBodyRef.current.scrollTop = 0;
+    }
+  }, [profile?.nameEn, profile?.photoUrl, isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    // Only lock html overflow on fine-pointer desktops; mutating body.overflow on iOS Safari
+    // while scrolled far down desyncs `position: fixed` overlays above the current viewport.
+    const isDesktop =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(pointer: fine)').matches;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    if (isDesktop) {
+      document.documentElement.style.overflow = 'hidden';
+    }
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
+    const onBackdropTouchMove = (e: TouchEvent) => {
+      // Block background scroll on iOS only when dragging outside the scrollable card body
+      if (scrollBodyRef.current && scrollBodyRef.current.contains(e.target as Node)) {
+        return;
+      }
+      e.preventDefault();
+    };
+
+    const backdropEl = backdropRef.current;
     window.addEventListener('keydown', onKeyDown);
+    backdropEl?.addEventListener('touchmove', onBackdropTouchMove, { passive: false });
     return () => {
-      document.body.style.overflow = prevOverflow;
+      if (isDesktop) {
+        document.documentElement.style.overflow = prevHtmlOverflow;
+      }
       window.removeEventListener('keydown', onKeyDown);
+      backdropEl?.removeEventListener('touchmove', onBackdropTouchMove);
     };
   }, [isOpen, onClose]);
 
@@ -59,7 +86,8 @@ export function PlayerProfileModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[60] box-border flex w-full items-center justify-center bg-black/65 p-3 backdrop-blur-[2px] sm:p-4"
+      ref={backdropRef}
+      className="fixed top-0 left-0 z-[60] box-border flex h-[100dvh] w-full items-center justify-center overscroll-contain bg-black/65 p-3 sm:p-4 sm:backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
@@ -153,7 +181,10 @@ export function PlayerProfileModal({
 
         {/* Scrollable Details Body */}
         {!loading && profile && (
-          <div className="min-w-0 flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
+          <div
+            ref={scrollBodyRef}
+            className="min-w-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-5"
+          >
             {/* Quick Bio Fact Grid */}
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               <div className="rounded-xl border border-[#14533C]/12 bg-[#FAF8F2] p-2.5 text-center">
