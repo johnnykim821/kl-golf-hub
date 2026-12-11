@@ -1,21 +1,35 @@
 {
-  "updatedAt": "2026-12-11 06:31 MYT",
-  "updatedBy": "本地 Ollama (qwen3.5:9b)",
+  "updatedAt": "2026-12-11 19:18 MYT",
+  "updatedBy": "GitHub Actions RSS 自动同步",
   "items": [
     {
-      "id": "rss-d951e140a325",
+      "id": "rss-e7c9447e33d6",
       "category": "DP_WORLD",
-      "titleZh": "YouTube 网红芬奇欧巡首秀噩梦开局，毛里求斯公开赛首轮交出 75 杆",
-      "titleEn": "YouTube content creator Finch opens with 75 at Mauritius Open",
-      "summaryZh": "拥有超过 85 万粉丝的 YouTube 高尔夫内容创作者芬奇在毛里求斯公开赛迎来其 DP World Tour（欧巡赛）生涯首秀。这位博主首轮比赛开局不利，遭遇了一场噩梦般的表现，最终打出 3 杆超标准杆的 75 杆成绩。尽管开局艰难，他随后调整状态完成了整轮比赛。",
-      "keyTakeaway": "业余球友在重要场合或新球场若开局失误，切勿慌乱放弃，保持专注、逐洞修正的心态往往能像芬奇一样从烂牌中杀出重围。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-10",
-      "url": "https://www.espn.com/golf/story/_/id/50740599/youtube-content-creator-finch-opens-75-mauritius-open",
+      "titleZh": "[DP 欧巡赛] YouTuber's controversial pro-golf invite opens in 'uncomfortable' fashion",
+      "titleEn": "YouTuber's controversial pro-golf invite opens in 'uncomfortable' fashion",
+      "summaryZh": "YouTube golfer Peter Finch is making his DP World Tour debut this week. It’s been an emotional rollercoaster. The post YouTuber’s controversial pro-golf invite opens in ‘uncomfortable’ fashion appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-11",
+      "url": "https://golf.com/news/youtuber-controversial-tour-invite-reality/",
       "tags": [
-        "DP World Tour",
-        "网红球员",
-        "毛里求斯公开赛"
+        "DP 欧巡赛",
+        "Golf.com"
+      ]
+    },
+    {
+      "id": "rss-119f4bae4fe0",
+      "category": "GEAR",
+      "titleZh": "[球具新品与评测] I Tested A Mini Driver Against My Driver As A 20-Handicapper – Should You Try One?",
+      "titleEn": "I Tested A Mini Driver Against My Driver As A 20-Handicapper – Should You Try One?",
+      "summaryZh": "I tested my driver against a mini driver, hitting 20 balls with each. Despite the driver being longer and more consistent, the mini still surprised me",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-11",
+      "url": "https://www.golfmonthly.com/features/tested-mini-driver-against-driver-20-handicapper",
+      "tags": [
+        "球具新品与评测",
+        "Golf Monthly"
       ]
     },
     {
@@ -83,22 +97,6 @@
       ]
     },
     {
-      "id": "rss-6183d60588ab",
-      "category": "PGA",
-      "titleZh": "凯西·贾维斯：周末大师赛资格赛仅他一人有望突围",
-      "titleEn": "1 man can crash the Masters qualifying party this weekend",
-      "summaryZh": "在即将到来的大师赛资格赛中，凯西·贾维斯是全场唯一具备冲击 Augusta National 邀请资格的选手。这位球员正面临严峻考验，唯有成功晋级才能受邀参加本周的盛会。",
-      "keyTakeaway": "球友启示：当场上只剩你一人时，心态比技术更关键，别让孤独感干扰了击球节奏。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-10",
-      "url": "https://golf.com/news/can-casey-jarvis-qualify-for-masters-this-weekend/",
-      "tags": [
-        "大师赛",
-        "资格赛",
-        "凯西·贾维斯"
-      ]
-    },
-    {
       "id": "rss-10f526ef1609",
       "category": "DP_WORLD",
       "titleZh": "拉姆确认重返欧巡：2027 年首战锁定迪拜英雄沙漠经典赛",
@@ -128,22 +126,6 @@
         "赛事前瞻",
         "LPGA",
         "混双策略"
-      ]
-    },
-    {
-      "id": "rss-cf8d791f6a56",
-      "category": "PLAYERS",
-      "titleZh": "圣安德鲁斯大学女学员占比六成：低压力社交与自主体验如何重塑高尔夫未来",
-      "titleEn": "Why Are 60% Of St Andrews University’s Beginner Golfers Women?... And What Clubs Can Learn",
-      "summaryZh": "圣安德鲁斯大学的一项学生主导联赛及低压力的社交活动显示，当年轻女性能够塑造自身的高尔夫体验时，她们的留存率显著提升。这种由学生自发组织的模式证明了在轻松友好的环境中，初学者更容易建立对这项运动的长期热情。该案例为职业俱乐部提供了重要启示：通过优化入门体验与社群氛围，可以有效提升女性及新手的参与度。",
-      "keyTakeaway": "球友启示：想留住新手？别急着推杆，先让他们在轻松的氛围里找到属于自己的打球乐趣。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-10",
-      "url": "https://www.golfmonthly.com/features/why-are-60-percent-of-st-andrews-universitys-beginner-golfers-women-and-what-clubs-can-learn",
-      "tags": [
-        "赛事",
-        "LPGA",
-        "俱乐部运营"
       ]
     },
     {
@@ -192,6 +174,21 @@
         "泰勒梅",
         "品牌收购",
         "球具市场"
+      ]
+    },
+    {
+      "id": "rss-395a6221feeb",
+      "category": "LPGA",
+      "titleZh": "[LPGA 女子美巡] Golf leaderboards: AfrAsia Bank Mauritius Open and more",
+      "titleEn": "Golf leaderboards: AfrAsia Bank Mauritius Open and more",
+      "summaryZh": "Latest golf scores and results from around the world, including the DP World Tour, PGA Tour and LPGA Tour.",
+      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-08",
+      "url": "https://www.skysports.com/golf/news/12176/12950625/golf-leaderboards-pga-tour-lpga-tour-liv-golf-dp-world-tour-ladies-european-tour-major-championships-and-more",
+      "tags": [
+        "LPGA 女子美巡",
+        "Sky Sports Golf"
       ]
     }
   ]
