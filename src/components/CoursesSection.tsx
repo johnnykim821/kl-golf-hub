@@ -85,6 +85,7 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
 
   // Leaflet map refs
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const topShowcaseRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const tileLayerRef = useRef<L.TileLayer | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
@@ -202,8 +203,8 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
     });
   }, [sortedCourses, selectedCourse, data.origin]);
 
-  // Smooth pan when user selects a course
-  const handleSelectCourse = (course: GolfCourseWithDistance) => {
+  // Smooth pan when user selects a course (optionally scroll back up to map & detail card)
+  const handleSelectCourse = (course: GolfCourseWithDistance, scrollToTop = false) => {
     setSelectedId(course.id);
     if (mapRef.current) {
       const bounds = L.latLngBounds(
@@ -211,6 +212,10 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
         [course.lat, course.lng],
       );
       mapRef.current.fitBounds(bounds, { padding: [55, 55], maxZoom: 14 });
+    }
+    if (scrollToTop && typeof window !== 'undefined' && topShowcaseRef.current) {
+      const top = topShowcaseRef.current.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
   };
 
@@ -256,7 +261,7 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
       </div>
 
       {/* Interactive Map + Active Course Detail Side-by-Side */}
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div ref={topShowcaseRef} className="grid scroll-mt-24 gap-6 lg:grid-cols-12">
         {/* Left: Leaflet Interactive Map */}
         <div className="flex flex-col overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white shadow-sm lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#14533C]/10 bg-[#FAF9F4] px-4 py-3">
@@ -436,7 +441,7 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
               距离排行榜（起点：The Tropika Bukit Jalil）
             </h3>
             <p className="text-xs text-[#64786D]">
-              点击任意球场，上方地图会自动定位并拉出从你家到该球场的距离连线
+              点击任意球场，自动跳回上方地图定位并拉出从你家到该球场的距离连线与攻略详情
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -470,7 +475,7 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
             return (
               <button
                 key={course.id}
-                onClick={() => handleSelectCourse(course)}
+                onClick={() => handleSelectCourse(course, true)}
                 className={`cursor-pointer text-left rounded-xl border p-4 transition ${
                   active
                     ? 'border-[#C59B42] bg-[#FAF7EE] ring-2 ring-[#C59B42]/25'

@@ -477,8 +477,43 @@ export function SquadSection({
     .map((r, idx) => `${xPos(idx, selectedRounds.length)},${yPos(r.score)}`)
     .join(' ');
 
+  const scrollToSquadSection = (elementId: string) => {
+    if (typeof window === 'undefined') return;
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    const targetTop = el.getBoundingClientRect().top + window.scrollY - 104;
+    window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+  };
+
   return (
     <section className="space-y-6">
+      {/* Top Quick-Jump Section Bar (instant navigation on mobile without long scrolling) */}
+      <div className="rounded-2xl border border-[#C59B42]/45 bg-gradient-to-r from-[#FAF7EE] via-white to-[#F4F8F5] px-3.5 py-3 shadow-xs sm:px-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <span className="shrink-0 text-[11px] font-extrabold text-[#0E3B2B]">
+            ⚡ 快速直达板块
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: 'squad-sec-booking', label: '📅 周六球赛' },
+              { id: 'masters-2026-panel', label: '🏆 年终大赛' },
+              { id: 'squad-sec-analytics', label: '📈 战绩趋势' },
+              { id: 'squad-sec-leaderboard', label: '🥇 7人排行榜' },
+              { id: 'squad-sec-range', label: '🔥 练习场打卡' },
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSquadSection(item.id)}
+                className="cursor-pointer rounded-xl border border-[#14533C]/18 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0E3B2B] shadow-2xs transition hover:border-[#C59B42] hover:bg-[#0E3B2B] hover:text-[#E5C16C] active:scale-95"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Feedback Toast */}
       {feedback && (
         <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-900 shadow-sm">
@@ -912,17 +947,19 @@ export function SquadSection({
       </div>
 
       {/* Weekly 18-Hole Booking Roster & Automated Club Edit Panel */}
-      <SquadBookingPanel
-        members={mergedMembers}
-        weeklyBookings={syncState.weeklyBookings ?? []}
-        eventCheers={syncState.eventCheers ?? []}
-        currentUser={currentUser}
-        storageMode={storageMode}
-        onOpenAuth={onOpenAuth}
-        onRefreshState={onRefreshState}
-        onFlash={flash}
-        onPrefillRound={openPrefilledRoundForm}
-      />
+      <div id="squad-sec-booking" className="scroll-mt-28">
+        <SquadBookingPanel
+          members={mergedMembers}
+          weeklyBookings={syncState.weeklyBookings ?? []}
+          eventCheers={syncState.eventCheers ?? []}
+          currentUser={currentUser}
+          storageMode={storageMode}
+          onOpenAuth={onOpenAuth}
+          onRefreshState={onRefreshState}
+          onFlash={flash}
+          onPrefillRound={openPrefilledRoundForm}
+        />
+      </div>
 
       {/* 2026 Year-End Championship: Bukit Jalil Masters */}
       <MastersTournamentPanel
@@ -939,7 +976,10 @@ export function SquadSection({
       {/* Main Analytics + Leaderboard */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: One-Tap 7-Member Switcher + All-Squad Feed / Individual Trend Chart */}
-        <div className="min-w-0 overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5 lg:col-span-7">
+        <div
+          id="squad-sec-analytics"
+          className="min-w-0 scroll-mt-28 overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5 lg:col-span-7"
+        >
           {/* One-Tap Quick Switcher Bar */}
           <div className="mb-4 flex max-w-full gap-1.5 overflow-x-auto pb-1">
             <button
@@ -1398,7 +1438,10 @@ export function SquadSection({
         {/* Right: Squad Leaderboard (Clickable!) + 150-Ball Driving Range Log */}
         <div className="min-w-0 space-y-6 lg:col-span-5">
           {/* Squad Members */}
-          <div className="overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
+          <div
+            id="squad-sec-leaderboard"
+            className="scroll-mt-28 overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
+          >
             <div className="flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                 <Trophy className="h-4 w-4 text-[#C59B42]" />
@@ -1540,7 +1583,10 @@ export function SquadSection({
           </div>
 
           {/* 150-Ball Driving Range Log */}
-          <div className="overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
+          <div
+            id="squad-sec-range"
+            className="scroll-mt-28 overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
+          >
             <div className="flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                 <Calendar className="h-4 w-4 text-[#14533C]" />
