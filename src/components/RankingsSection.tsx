@@ -100,6 +100,8 @@ function eventNamesOverlap(a: string, b: string): boolean {
   return na === nb || na.includes(nb) || nb.includes(na);
 }
 
+type RankingsSubTab = TourId | 'MEN_WORLD' | 'WOMEN_WORLD';
+
 export function RankingsSection({ data }: RankingsSectionProps) {
   // Only global tours (PGA / DP World Tour / LPGA); GTOUR & WGTOUR live in their own dedicated tab!
   const globalTours = useMemo(
@@ -107,7 +109,8 @@ export function RankingsSection({ data }: RankingsSectionProps) {
     [data.tours],
   );
 
-  const [selectedTourId, setSelectedTourId] = useState<TourId>('PGA');
+  const [activeSubTab, setActiveSubTab] = useState<RankingsSubTab>('PGA');
+  const isWorldTab = activeSubTab === 'MEN_WORLD' || activeSubTab === 'WOMEN_WORLD';
   const [eventView, setEventView] = useState<'ALL' | 'PAST' | 'UPCOMING'>('ALL');
 
   // Real-time tournament leaderboard state (auto-polls every 60s, backed by synced snapshot)
@@ -160,7 +163,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
     }
   }, []);
 
-  const activeTour = globalTours.find((t) => t.id === selectedTourId) || globalTours[0];
+  const activeTour = globalTours.find((t) => t.id === activeSubTab) || globalTours[0];
 
   const refreshLiveBoard = useCallback(async (tour: typeof activeTour) => {
     if (!tour) return;
@@ -177,7 +180,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
   }, []);
 
   useEffect(() => {
-    if (!activeTour) return;
+    if (isWorldTab || !activeTour) return;
     setSelectedBoardIdx(0);
     setShowAllLeaders(false);
     void refreshLiveBoard(activeTour);
@@ -185,7 +188,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
       void refreshLiveBoard(activeTour);
     }, 60000);
     return () => window.clearInterval(intervalId);
-  }, [activeTour, refreshLiveBoard]);
+  }, [isWorldTab, activeTour, refreshLiveBoard]);
 
   const activeBoards = liveBoardsByTour[activeTour.id] ?? activeTour.liveTournaments ?? [];
   const activeBoard = activeBoards[selectedBoardIdx] ?? activeBoards[0] ?? null;
@@ -303,16 +306,16 @@ export function RankingsSection({ data }: RankingsSectionProps) {
           </div>
         </div>
 
-        {/* Tour Switcher + Past/Upcoming Filter */}
+        {/* Tour & World Ranking Switcher + Past/Upcoming Filter */}
         <div className="mt-5 flex flex-col gap-3 border-t border-[#14533C]/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
             {globalTours.map((tour) => {
-              const active = tour.id === activeTour.id;
+              const active = activeSubTab === tour.id;
               return (
                 <button
                   key={tour.id}
                   type="button"
-                  onClick={() => setSelectedTourId(tour.id)}
+                  onClick={() => setActiveSubTab(tour.id)}
                   className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-bold transition sm:px-4 ${
                     active
                       ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
@@ -337,34 +340,78 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                 </button>
               );
             })}
-          </div>
 
-          <div className="inline-flex self-start rounded-xl border border-[#14533C]/15 bg-[#FAF8F2] p-1 text-xs sm:self-auto">
-            {(
-              [
-                { id: 'ALL', label: '全部赛事' },
-                { id: 'PAST', label: '近期完赛' },
-                { id: 'UPCOMING', label: '未来赛程' },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setEventView(opt.id)}
-                className={`cursor-pointer rounded-lg px-3 py-1 font-semibold transition ${
-                  eventView === opt.id
-                    ? 'bg-white text-[#0E3B2B] shadow-sm'
-                    : 'text-[#5B6E64] hover:text-[#0E3B2B]'
+            {/* Dedicated Men's & Women's World Ranking Tabs */}
+            <button
+              type="button"
+              onClick={() => setActiveSubTab('MEN_WORLD')}
+              className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-bold transition sm:px-4 ${
+                activeSubTab === 'MEN_WORLD'
+                  ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
+                  : 'border border-[#14533C]/15 bg-[#FAF8F2] text-[#354B40] hover:border-[#C59B42]'
+              }`}
+            >
+              男子世界排名
+              <span
+                className={`ml-1.5 hidden text-[10px] font-medium sm:inline ${
+                  activeSubTab === 'MEN_WORLD' ? 'text-[#BFD8CA]' : 'text-[#6A7D72]'
                 }`}
               >
-                {opt.label}
-              </button>
-            ))}
+                OWGR Top 30
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveSubTab('WOMEN_WORLD')}
+              className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-bold transition sm:px-4 ${
+                activeSubTab === 'WOMEN_WORLD'
+                  ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
+                  : 'border border-[#14533C]/15 bg-[#FAF8F2] text-[#354B40] hover:border-[#C59B42]'
+              }`}
+            >
+              女子世界排名
+              <span
+                className={`ml-1.5 hidden text-[10px] font-medium sm:inline ${
+                  activeSubTab === 'WOMEN_WORLD' ? 'text-[#BFD8CA]' : 'text-[#6A7D72]'
+                }`}
+              >
+                Rolex Top 15
+              </span>
+            </button>
           </div>
+
+          {!isWorldTab && (
+            <div className="inline-flex self-start rounded-xl border border-[#14533C]/15 bg-[#FAF8F2] p-1 text-xs sm:self-auto">
+              {(
+                [
+                  { id: 'ALL', label: '全部赛事' },
+                  { id: 'PAST', label: '近期完赛' },
+                  { id: 'UPCOMING', label: '未来赛程' },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setEventView(opt.id)}
+                  className={`cursor-pointer rounded-lg px-3 py-1 font-semibold transition ${
+                    eventView === opt.id
+                      ? 'bg-white text-[#0E3B2B] shadow-sm'
+                      : 'text-[#5B6E64] hover:text-[#0E3B2B]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Live / Active Tournament Broadcast Leaderboard Card */}
+      {/* Tour Live Leaderboard + Events + Tour Standings (only when a Tour tab is active) */}
+      {!isWorldTab && (
+        <>
+          {/* Live / Active Tournament Broadcast Leaderboard Card */}
       {activeBoard && (
         <div className="overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-white shadow-md">
           {/* Top Broadcast Dark-Green Banner */}
@@ -798,10 +845,11 @@ export function RankingsSection({ data }: RankingsSectionProps) {
           </div>
         </div>
       </div>
+        </>
+      )}
 
-      {/* World Rankings: Men Top 30 (OWGR) + Women Top 15 (Rolex) */}
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        {/* Men's OWGR Top 30 */}
+      {/* Dedicated Men's OWGR Top 30 Tab */}
+      {activeSubTab === 'MEN_WORLD' && (
         <div className="min-w-0 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#14533C]/10 pb-3">
             <div>
@@ -818,7 +866,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
             </span>
           </div>
 
-          <div className="mt-3 divide-y divide-[#14533C]/8">
+          <div className="mt-3 grid grid-cols-1 gap-x-6 divide-y divide-[#14533C]/8 lg:grid-cols-2 lg:divide-y-0">
             {data.menWorldRanking.map((item) => {
               const isTop3 = item.rank <= 3;
               return (
@@ -834,7 +882,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                       rankBadge: `男子世界排名 OWGR #${item.rank}`,
                     })
                   }
-                  className={`cursor-pointer flex w-full items-center justify-between gap-2 px-2 py-2.5 text-left text-xs transition hover:rounded-xl hover:bg-[#FAF7EE] ${
+                  className={`cursor-pointer flex w-full items-center justify-between gap-2 px-2 py-2.5 text-left text-xs transition hover:rounded-xl hover:bg-[#FAF7EE] lg:border-b lg:border-[#14533C]/8 ${
                     item.rank === 1 ? 'rounded-xl bg-[#FAF7EE]' : ''
                   }`}
                 >
@@ -870,8 +918,10 @@ export function RankingsSection({ data }: RankingsSectionProps) {
             })}
           </div>
         </div>
+      )}
 
-        {/* Women's Rolex World Rankings Top 15 */}
+      {/* Dedicated Women's Rolex World Rankings Top 15 Tab */}
+      {activeSubTab === 'WOMEN_WORLD' && (
         <div className="min-w-0 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#14533C]/10 pb-3">
             <div>
@@ -888,7 +938,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
             </span>
           </div>
 
-          <div className="mt-3 divide-y divide-[#14533C]/8">
+          <div className="mt-3 grid grid-cols-1 gap-x-6 divide-y divide-[#14533C]/8 lg:grid-cols-2 lg:divide-y-0">
             {data.womenWorldRanking.map((item) => {
               const isTop3 = item.rank <= 3;
               const isChina = item.country === 'CHN';
@@ -905,7 +955,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                       rankBadge: `女子世界排名 Rolex #${item.rank}`,
                     })
                   }
-                  className={`cursor-pointer flex w-full items-center justify-between gap-2 px-2 py-2.5 text-left text-xs transition hover:rounded-xl hover:bg-[#FAF7EE] ${
+                  className={`cursor-pointer flex w-full items-center justify-between gap-2 px-2 py-2.5 text-left text-xs transition hover:rounded-xl hover:bg-[#FAF7EE] lg:border-b lg:border-[#14533C]/8 ${
                     item.rank === 1
                       ? 'rounded-xl bg-[#FAF7EE]'
                       : isChina
@@ -955,7 +1005,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
             })}
           </div>
         </div>
-      </div>
+      )}
 
       {/* Clickable Event Detail Modal (Portaled to document.body so iPhone edges align 100% cleanly!) */}
       {selectedEventModal &&
