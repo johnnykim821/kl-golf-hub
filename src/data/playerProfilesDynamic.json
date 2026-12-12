@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 16:25 MYT",
+  "updatedAt": "2026-12-13 06:31 MYT",
   "profiles": {
     "a-lim-kim": {
       "slug": "a-lim-kim",
@@ -136,6 +136,28 @@
         "澳大利亚",
         "PGA Tour",
         "榜单球星"
+      ]
+    },
+    "adam-svensson": {
+      "slug": "adam-svensson",
+      "nameEn": "Adam Svensson",
+      "nameZh": "亚当·斯文森",
+      "country": "CAN",
+      "countryZh": "加拿大",
+      "tour": "PGA TOUR",
+      "dob": "1993-12-31",
+      "heightCm": "183 cm",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T3 (-9)",
+      "hasLocalPhoto": true,
+      "espnId": "9127",
+      "lastSynced": "2026-12-13",
+      "bioZh": "加拿大职业高尔夫球手亚当·斯文森征战 PGA 巡回赛。近期在 Korn Ferry 资格赛中表现抢眼暂列第三，展现强劲复苏势头，期待重返顶级赛场。",
+      "playStyle": "擅长精准攻果岭与短杆控制，击球风格稳健细腻。",
+      "tags": [
+        "加拿大",
+        "PGA TOUR",
+        "短杆专家"
       ]
     },
     "adrian-meronk": {
@@ -846,6 +868,28 @@
         "泰国",
         "LPGA Tour",
         "榜单球星"
+      ]
+    },
+    "austin-bautista": {
+      "slug": "austin-bautista",
+      "nameEn": "Austin Bautista",
+      "nameZh": "奥斯汀·包蒂斯塔",
+      "country": "AUS",
+      "countryZh": "澳大利亚",
+      "tour": "DP World Tour",
+      "dob": "1996-12-13",
+      "heightCm": "173 cm",
+      "turnedPro": "",
+      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 4 (-15)",
+      "hasLocalPhoto": false,
+      "espnId": "4693966",
+      "lastSynced": "2026-12-13",
+      "bioZh": "澳大利亚职业高尔夫球手奥斯汀·包蒂斯塔活跃于 DP World Tour 及非洲巡回赛。他以稳健的推杆和出色的长距离击球著称。近期在毛里求斯公开赛暂列第四，展现了强劲竞技状态，是值得关注的新锐力量。",
+      "playStyle": "擅长长杆进攻，果岭边控制精准，近年在非洲巡回赛表现亮眼，具备冲击欧巡前列的实力。",
+      "tags": [
+        "DP World Tour",
+        "澳大利亚",
+        "进攻型"
       ]
     },
     "austin-smotherman": {
@@ -2054,6 +2098,28 @@
       "espnId": "4690755",
       "lastSynced": "2026-12-07"
     },
+    "cole-hammer": {
+      "slug": "cole-hammer",
+      "nameEn": "Cole Hammer",
+      "nameZh": "科尔·哈默",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA TOUR",
+      "dob": "1999-08-28",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 2 (-10)",
+      "hasLocalPhoto": true,
+      "espnId": "10047",
+      "lastSynced": "2026-12-13",
+      "bioZh": "美国职业高尔夫球手科尔·哈默凭借出色的长打能力崭露头角。他近期参加 Korn Ferry 资格赛暂列第二，展现出强劲竞争力。作为 PGA TOUR 新星，其稳健的挥杆与果岭阅读技巧备受瞩目，未来潜力巨大。",
+      "playStyle": "擅长长杆距离与精准攻果岭，击球轨迹平直，在高压赛事中展现稳定心态与技术实力。",
+      "tags": [
+        "PGA TOUR",
+        "美国选手",
+        "长距离攻击型"
+      ]
+    },
     "collin-morikawa": {
       "slug": "collin-morikawa",
       "nameEn": "Collin Morikawa",
@@ -3163,6 +3229,50 @@
         }
       ],
       "witbAsOf": "2026-02"
+    },
+    "grant-forrest": {
+      "slug": "grant-forrest",
+      "nameEn": "Grant Forrest",
+      "nameZh": "格兰特·福雷斯特",
+      "country": "SCO",
+      "countryZh": "苏格兰",
+      "tour": "DP World Tour",
+      "dob": "1993-06-19",
+      "heightCm": "180 cm",
+      "turnedPro": "",
+      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 1 (-17)",
+      "hasLocalPhoto": true,
+      "espnId": "6958",
+      "lastSynced": "2026-12-13",
+      "bioZh": "格兰特·福雷斯特来自苏格兰，长期征战 DP World Tour。他技术全面，尤以稳健的中远距离击球著称。近期在毛里求斯公开赛暂列第一，展现了强劲竞技状态，有望冲击更高排名。",
+      "playStyle": "擅长长铁杆精准度与果岭攻果速控，近年状态回升，是欧巡赛上极具威胁的苏格兰选手。",
+      "tags": [
+        "欧巡赛",
+        "苏格兰",
+        "长铁杆专家"
+      ]
+    },
+    "greyson-sigg": {
+      "slug": "greyson-sigg",
+      "nameEn": "Greyson Sigg",
+      "nameZh": "格雷森·西格",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA TOUR",
+      "dob": "1995-02-17",
+      "heightCm": "170 cm",
+      "turnedPro": "",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T3 (-9)",
+      "hasLocalPhoto": true,
+      "espnId": "11333",
+      "lastSynced": "2026-12-13",
+      "bioZh": "格雷森·西格是美国职业高尔夫球手，现征战 PGA 巡回赛。他在 Korn Ferry 资格赛中暂列第三，展现了强劲的竞技状态。作为新生代球员，他凭借扎实的基本功和稳定的心态，正逐步在顶级赛事中崭露头角，是未来值得关注的新星之一。",
+      "playStyle": "擅长长杆距离，果岭攻果率高，近年来在短铁杆和推杆稳定性上显著提升。",
+      "tags": [
+        "美国选手",
+        "长距离攻击型",
+        "Korn Ferry 新星"
+      ]
     },
     "gu-cui-lin": {
       "slug": "gu-cui-lin",
@@ -4962,7 +5072,7 @@
       "dob": "1998-12-18",
       "heightCm": "175 cm",
       "turnedPro": "",
-      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T1 (-6)",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 T3 (-9)",
       "hasLocalPhoto": true,
       "espnId": "4691933",
       "lastSynced": "2026-12-11",
@@ -5136,7 +5246,7 @@
       "dob": "1997-09-26",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 T2 (-13)",
+      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 5 (-14)",
       "hasLocalPhoto": false,
       "espnId": "5102623",
       "lastSynced": "2026-12-11",
@@ -6478,6 +6588,28 @@
         }
       ],
       "witbAsOf": "2026-02"
+    },
+    "malan-potgieter": {
+      "slug": "malan-potgieter",
+      "nameEn": "Malan Potgieter",
+      "nameZh": "马兰·波特吉特",
+      "country": "RSA",
+      "countryZh": "南非",
+      "tour": "DP World Tour",
+      "dob": "",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 T2 (-16)",
+      "hasLocalPhoto": false,
+      "espnId": "5482023",
+      "lastSynced": "2026-12-13",
+      "bioZh": "来自南非的职业高尔夫球手，长期征战 DP World Tour 及非洲巡回赛。以稳健的击球和顽强的斗志著称，近期在毛里求斯公开赛暂列第二，展现了顶尖竞技状态。",
+      "playStyle": "擅长长距离开球与精准铁杆攻果岭，推杆稳定，在非洲巡回赛中表现尤为出色。",
+      "tags": [
+        "南非选手",
+        "DP World Tour",
+        "长距离开球"
+      ]
     },
     "mao-saigo": {
       "slug": "mao-saigo",
@@ -7956,7 +8088,7 @@
       "dob": "2004-11-19",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 1 (-15)",
+      "recentFormZh": "AfrAsia Bank Mauritius Open 暂列 T2 (-16)",
       "hasLocalPhoto": true,
       "espnId": "4966085",
       "lastSynced": "2026-12-11",
@@ -8548,7 +8680,7 @@
       "dob": "1995-09-19",
       "heightCm": "178 cm",
       "turnedPro": "",
-      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 3 (-7)",
+      "recentFormZh": "PGA Tour Q-School presented by Korn Ferry 暂列 1 (-13)",
       "hasLocalPhoto": true,
       "espnId": "11385",
       "lastSynced": "2026-12-12",
