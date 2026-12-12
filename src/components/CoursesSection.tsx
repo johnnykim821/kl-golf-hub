@@ -366,47 +366,11 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
         </div>
       </div>
 
-      {/* Selected Course Info Card + Interactive Map Side-by-Side (Scroll Target When Picking a Course) */}
-      <div ref={courseDetailRef} className="grid scroll-mt-24 gap-6 lg:grid-cols-12">
-        {/* Left on Desktop / Second on Mobile: Leaflet Interactive Map */}
-        <div className="order-2 flex flex-col overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white shadow-sm lg:order-1 lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#14533C]/10 bg-[#FAF9F4] px-4 py-3">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#0E3B2B]">
-              <Layers className="h-4 w-4 text-[#C59B42]" />
-              <span>免梯直连底图切换：</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {(Object.keys(TILE_LAYERS) as MapStyle[]).map((style) => (
-                <button
-                  key={style}
-                  onClick={() => setMapStyle(style)}
-                  className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                    mapStyle === style
-                      ? 'bg-[#0E3B2B] text-white'
-                      : 'bg-white text-[#3F5348] border border-[#14533C]/15 hover:bg-[#E8F0EC]'
-                  }`}
-                >
-                  {TILE_LAYERS[style].label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div ref={mapContainerRef} className="h-[380px] w-full lg:h-[520px]" />
-
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#14533C]/10 bg-[#FAF9F4] px-4 py-2.5 text-xs text-[#54685D]">
-            <span>
-              金色「家」= The Tropika Bukit Jalil · 绿色数字标 = 按距离由近及远编号（点击编号查看详情）
-            </span>
-            <span className="font-mono-num text-[#0E3B2B]">
-              虚线显示当前选中球场直线距离
-            </span>
-          </div>
-        </div>
-
-        {/* Right on Desktop / First on Mobile: Selected Course In-Depth Guide Card */}
+      {/* Selected Course Info Card + 18-Hole Floor Plans (Scroll Target When Picking a Course) */}
+      <div ref={courseDetailRef} className="scroll-mt-24 space-y-6">
+        {/* Selected Course In-Depth Guide Card */}
         {selectedCourse && (
-          <div className="order-1 flex flex-col justify-between rounded-2xl border border-[#14533C]/20 bg-white p-5 shadow-sm lg:order-2 lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-2xl border border-[#14533C]/20 bg-white p-5 shadow-sm">
             <div className="space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -435,7 +399,7 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
               </div>
 
               {/* Key Specs Grid */}
-              <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-[#F6F4EC] p-3.5 text-xs">
+              <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-[#F6F4EC] p-3.5 text-xs lg:grid-cols-4">
                 <div>
                   <span className="text-[#64786D]">平日参考价</span>
                   <p className="mt-0.5 font-semibold text-[#18241E]">{selectedCourse.weekdayFee}</p>
@@ -458,43 +422,47 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
                 </div>
               </div>
 
-              {/* Highlights */}
-              <div>
-                <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0E3B2B]">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#14533C]" />
-                  球场亮点
-                </h4>
-                <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#32453B]">
-                  {selectedCourse.highlights.map((h, i) => (
-                    <li key={i} className="flex gap-2">
-                      <span className="text-[#C59B42]">•</span>
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <div className="grid gap-4 lg:grid-cols-2">
+                {/* Highlights */}
+                <div>
+                  <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0E3B2B]">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#14533C]" />
+                    球场亮点
+                  </h4>
+                  <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#32453B]">
+                    {selectedCourse.highlights.map((h, i) => (
+                      <li key={i} className="flex gap-2">
+                        <span className="text-[#C59B42]">•</span>
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              {/* Cautions & Weather */}
-              <div className="space-y-2 rounded-xl border border-amber-800/15 bg-[#FFFBF2] p-3.5 text-xs">
-                <div className="flex items-start gap-2 text-[#7A5311]">
-                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                  <div>
-                    <span className="font-bold">注意事项与避坑：</span>
-                    {selectedCourse.cautions.join(' ')}
+                {/* Cautions & Weather + Buggy */}
+                <div className="space-y-3">
+                  <div className="space-y-2 rounded-xl border border-amber-800/15 bg-[#FFFBF2] p-3.5 text-xs">
+                    <div className="flex items-start gap-2 text-[#7A5311]">
+                      <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                      <div>
+                        <span className="font-bold">注意事项与避坑：</span>
+                        {selectedCourse.cautions.join(' ')}
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-2 text-[#2E5947]">
+                      <CloudRain className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                      <div>
+                        <span className="font-bold">天气/排水提示：</span>
+                        {selectedCourse.weatherTip}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="text-xs leading-relaxed text-[#4C6156]">
+                    <span className="font-bold text-[#0E3B2B]">球车/球童与预约：</span>
+                    {selectedCourse.buggyCaddie}。{selectedCourse.bookingTip}
                   </div>
                 </div>
-                <div className="flex items-start gap-2 text-[#2E5947]">
-                  <CloudRain className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                  <div>
-                    <span className="font-bold">天气/排水提示：</span>
-                    {selectedCourse.weatherTip}
-                  </div>
-                </div>
-              </div>
-
-              <div className="text-xs leading-relaxed text-[#4C6156]">
-                <span className="font-bold text-[#0E3B2B]">球车/球童与预约：</span>
-                {selectedCourse.buggyCaddie}。{selectedCourse.bookingTip}
               </div>
             </div>
 
@@ -528,16 +496,52 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
             </div>
           </div>
         )}
+
+        {/* Selected Course Full 18-Hole Floor Plan Explorer (Now Above Interactive Map!) */}
+        {selectedCourse && (
+          <Course18HolePlansPanel
+            courseId={selectedCourse.id}
+            courseNameZh={selectedCourse.nameZh}
+            courseNameEn={selectedCourse.nameEn}
+          />
+        )}
       </div>
 
-      {/* Selected Course Full 18-Hole Floor Plan Explorer */}
-      {selectedCourse && (
-        <Course18HolePlansPanel
-          courseId={selectedCourse.id}
-          courseNameZh={selectedCourse.nameZh}
-          courseNameEn={selectedCourse.nameEn}
-        />
-      )}
+      {/* Interactive Map Section (Placed Below 18-Hole Floor Plan Explorer) */}
+      <div className="flex flex-col overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#14533C]/10 bg-[#FAF9F4] px-4 py-3">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#0E3B2B]">
+            <Layers className="h-4 w-4 text-[#C59B42]" />
+            <span>免梯直连底图切换：</span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {(Object.keys(TILE_LAYERS) as MapStyle[]).map((style) => (
+              <button
+                key={style}
+                onClick={() => setMapStyle(style)}
+                className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                  mapStyle === style
+                    ? 'bg-[#0E3B2B] text-white'
+                    : 'bg-white text-[#3F5348] border border-[#14533C]/15 hover:bg-[#E8F0EC]'
+                }`}
+              >
+                {TILE_LAYERS[style].label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div ref={mapContainerRef} className="h-[380px] w-full lg:h-[480px]" />
+
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#14533C]/10 bg-[#FAF9F4] px-4 py-2.5 text-xs text-[#54685D]">
+          <span>
+            金色「家」= The Tropika Bukit Jalil · 绿色数字标 = 按距离由近及远编号（点击编号查看详情）
+          </span>
+          <span className="font-mono-num text-[#0E3B2B]">
+            虚线显示当前选中球场直线距离
+          </span>
+        </div>
+      </div>
     </section>
   );
 }
