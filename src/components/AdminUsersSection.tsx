@@ -95,7 +95,7 @@ export function AdminUsersSection({
   if (!isAdmin) {
     return (
       <section className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-sm font-semibold text-rose-800">
-        无权访问该页面（仅 JMH 队长管理员可查看）。
+        无权访问该页面（仅 JMH 管理员可查看）。
       </section>
     );
   }
@@ -355,7 +355,7 @@ export function AdminUsersSection({
                         <span className="text-sm font-bold text-[#0E3B2B]">@{u.username}</span>
                         {isSelfAdmin && (
                           <span className="rounded bg-[#0E3B2B] px-1.5 py-0.5 text-[10px] font-bold text-[#E5C16C]">
-                            队长管理员（受保护）
+                            网站管理员（受保护）
                           </span>
                         )}
                       </div>

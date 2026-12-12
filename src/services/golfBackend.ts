@@ -21,7 +21,7 @@ import type {
 } from '../types';
 
 export const CORE_SQUAD_OPTIONS: { id: CoreMemberId; label: string; subtitle: string }[] = [
-  { id: 'adx', label: 'ADX', subtitle: '头号大神 · 实力榜 #1' },
+  { id: 'adx', label: 'ADX', subtitle: '队长 · 头号大神 · 实力榜 #1' },
   { id: 'jhm', label: 'JHM', subtitle: '稳健二当家 · 实力榜 #2' },
   { id: 'jmh', label: 'JMH', subtitle: '破 90 冲刺中 · 实力榜 #3' },
   { id: 'csl', label: 'CSL', subtitle: '中坚战将 · 实力榜 #4' },
@@ -1299,7 +1299,7 @@ export async function saveMastersConfig(
   config: Omit<MastersConfig, 'updatedAt'>,
 ): Promise<MastersPublicState | void> {
   const token = getStoredToken();
-  if (!token) throw new Error('请先使用 JMH 队长账号登录');
+  if (!token) throw new Error('请先使用 JMH 管理员账号登录');
 
   if (STORAGE_MODE === 'supabase') {
     return supabaseRpc<MastersPublicState>('kl_masters_save_config', {
@@ -1314,7 +1314,7 @@ export async function saveMastersConfig(
 
   const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
   const caller = users.find((u) => u.id === token)?.squadMemberId ?? null;
-  if (caller !== 'jmh') throw new Error('仅 JMH 队长可维护决赛规则与分组');
+  if (caller !== 'jmh') throw new Error('仅 JMH 管理员可维护决赛规则与分组');
   const saved: MastersConfig = {
     ...config,
     finalHandicaps: { ...config.finalHandicaps, adx: 0 },
@@ -1361,7 +1361,7 @@ export async function upsertMastersScore(input: {
   if (!caller) throw new Error('仅 7 位核心球友登录后可录入成绩');
   const target = input.targetMemberId ?? caller;
   if (target !== caller && caller !== 'jmh') {
-    throw new Error('只能录入自己的成绩（仅 JMH 队长可代录其他人）');
+    throw new Error('只能录入自己的成绩（仅 JMH 管理员可代录其他人）');
   }
   const scores = readJson<MastersScoreEntry[]>(LOCAL_MASTERS_SCORES_KEY, []);
   const nextEntry: MastersScoreEntry = {
@@ -1532,7 +1532,7 @@ export async function adminGetAnalytics(
   const users = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []);
   const caller = users.find((u) => u.id === token);
   if (caller?.squadMemberId !== 'jmh') {
-    throw new Error('无权访问浏览统计（仅 JMH 队长管理员可查看）');
+    throw new Error('无权访问浏览统计（仅 JMH 管理员可查看）');
   }
 
   const allRows = readJson<LocalPageViewRow[]>(LOCAL_PAGE_VIEWS_KEY, []).filter(

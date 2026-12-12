@@ -597,7 +597,7 @@ export function SquadBookingPanel({
                   }`}
                 >
                   <div className="font-mono-num text-[10px] font-bold text-[#7A5913]">
-                    #{slotIdx + 1} {slotIdx === 0 ? '队长' : '球友位'}
+                    #{slotIdx + 1} {slotIdx === 0 ? '订场人' : '球友位'}
                   </div>
                   {slotMemberId ? (
                     <>
@@ -1009,7 +1009,7 @@ export function SquadBookingPanel({
             </div>
           ) : (
             <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-dashed border-[#14533C]/20 bg-[#FAF9F4] px-3 py-2 text-[11px] text-[#5B6E64]">
-              <span>登录后一键报名本周六下场，方便队长选人提交球场</span>
+              <span>登录后一键报名本周六下场，方便管理员选人提交球场</span>
               <button
                 type="button"
                 onClick={() => onOpenAuth('login')}
@@ -1040,9 +1040,14 @@ export function SquadBookingPanel({
                       <span className="font-mono-num font-extrabold text-[#0E3B2B]">
                         {id.toUpperCase()}
                       </span>
+                      {id === 'adx' && (
+                        <span className="rounded bg-[#C59B42] px-1.5 py-0.5 text-[9px] font-extrabold text-[#0E3B2B]">
+                          队长
+                        </span>
+                      )}
                       {id === 'jmh' && (
                         <span className="rounded bg-[#0E3B2B] px-1 py-0.5 text-[9px] font-bold text-[#E5C16C]">
-                          队长
+                          管理
                         </span>
                       )}
                     </div>
@@ -1136,7 +1141,7 @@ export function SquadBookingPanel({
                   }`}
                 >
                   <div className="font-mono-num text-[10px] font-bold text-[#7A5913]">
-                    #{slotIdx + 1} {slotIdx === 0 ? '队长' : '球友位'}
+                    #{slotIdx + 1} {slotIdx === 0 ? '订场人' : '球友位'}
                   </div>
                   {slotMemberId ? (
                     <>
@@ -1176,7 +1181,7 @@ export function SquadBookingPanel({
             <div className="mt-3 rounded-xl border border-[#0E3B2B]/15 bg-[#F4F8F5] p-3">
               <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0E3B2B]">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#C59B42]" />
-                <span>队长确认本场上场球友（选 1~3 位）</span>
+                <span>管理员确认本场上场球友（选 1~3 位）</span>
               </div>
 
               <div className="mt-2 grid grid-cols-3 gap-1.5">
@@ -1243,7 +1248,7 @@ export function SquadBookingPanel({
             </div>
           ) : (
             <div className="mt-3 rounded-xl border border-[#14533C]/12 bg-[#FAF9F4] px-3 py-2.5 text-[11px] text-[#5B6E64]">
-              本周阵容由队长 <strong className="font-mono-num text-[#0E3B2B]">JMH</strong> 统一确认并登记开球名单。
+              本周阵容由管理员 <strong className="font-mono-num text-[#0E3B2B]">JMH</strong> 统一确认并登记开球名单。
             </div>
           )}
 

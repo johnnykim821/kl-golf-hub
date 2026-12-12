@@ -103,7 +103,7 @@ export function AdminAnalyticsSection({
   if (!isAdmin) {
     return (
       <section className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-sm font-semibold text-rose-800">
-        无权访问该页面（仅 JMH 队长管理员可查看网站浏览统计）。
+        无权访问该页面（仅 JMH 管理员可查看网站浏览统计）。
       </section>
     );
   }

@@ -609,7 +609,7 @@ export function SquadSection({
               <ShieldCheck className="h-4 w-4 shrink-0 text-[#C59B42]" />
               <span>
                 <strong className="rounded bg-[#0E3B2B] px-1.5 py-0.5 text-[10px] text-[#E5C16C]">
-                  队长管理员
+                  网站管理员
                 </strong>{' '}
                 已登录为 <strong className="font-mono-num">JMH</strong>（@{currentUser?.username}）—
                 你拥有全队专属管理权限，可编辑<strong>所有 7 位球友</strong>的 PB / 目标 / 签名，并代为录入、修改或删除任何人的每场下场记录。
@@ -1474,6 +1474,11 @@ export function SquadSection({
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-1.5 text-sm font-bold text-[#14251D]">
                               <span>{m.name}</span>
+                              {m.id === 'adx' && (
+                                <span className="rounded bg-[#C59B42] px-1.5 py-0.5 text-[10px] font-extrabold text-[#0E3B2B]">
+                                  👑 队长
+                                </span>
+                              )}
                               {isLoggedMe && (
                                 <span className="rounded bg-[#0E3B2B] px-1.5 py-0.5 text-[10px] font-bold text-[#E5C16C]">
                                   当前登录

@@ -167,7 +167,7 @@ export function AvatarCustomizerModal({
               {/* Target selector (JMH admin can customize all 7; others customize themselves or preview) */}
               <div className="mb-3">
                 <div className="mb-1.5 text-[11px] font-bold text-[#0E3B2B]">
-                  {isAdmin ? '👑 队长可切换定制全部 7 人形象：' : '当前编辑人物：'}
+                  {isAdmin ? '👑 管理员可切换定制全部 7 人形象：' : '当前编辑人物：'}
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {GAME_PLAYERS.map((p) => {

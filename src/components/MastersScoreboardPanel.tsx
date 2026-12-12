@@ -95,9 +95,9 @@ const FORMAT_SCORING_HINTS: Record<string, string> = {
   'net-stroke':
     '个人让杆比杆赛：录入个人前9/后9杆数，系统自动按「总杆 - 官方让杆 = 净杆」排定绿夹克名次（同净杆先比后9，再比低让杆）。',
   'scramble-2':
-    '两人最佳球位分组赛：每队共用一球完赛，队长在上方「敲定规则与分组」中填写每队的团队前9/后9及团队让杆，自动计算团队净杆排名。',
+    '两人最佳球位分组赛：每队共用一球完赛，管理员在上方「敲定规则与分组」中填写每队的团队前9/后9及团队让杆，自动计算团队净杆排名。',
   'best-ball-2':
-    '两人最佳成绩分组赛：录入个人 18 洞成绩后，系统同时展示个人净杆与队伍成绩；若现场记录了逐洞最佳杆数，队长也可在分组配置中直填团队前9/后9。',
+    '两人最佳成绩分组赛：录入个人 18 洞成绩后，系统同时展示个人净杆与队伍成绩；若现场记录了逐洞最佳杆数，管理员也可在分组配置中直填团队前9/后9。',
   'combo-dual':
     '个人 + 分组双轨赛：球友录入个人 18 洞成绩后，系统同时自动算出「个人净杆榜」与「双人搭档净杆榜」，一轮诞生两位/两项冠军！',
   skins:
@@ -644,7 +644,7 @@ export function MastersScoreboardPanel({
             <div>
               <h4 className="flex items-center gap-1.5 text-sm font-extrabold text-[#0E3B2B]">
                 <Crown className="h-4 w-4 text-[#C59B42]" />
-                JMH 队长控制台 · 敲定最终日期、赛制、让杆与分组
+                JMH 管理员控制台 · 敲定最终日期、赛制、让杆与分组
               </h4>
               <p className="mt-0.5 text-[11px] text-[#5B6E64]">
                 匿名投票结束后可一键采用投票结果，并自由微调最终让杆或配置双人搭档队伍。
@@ -1041,7 +1041,7 @@ export function MastersScoreboardPanel({
 
           {teamStandings.length === 0 ? (
             <p className="mt-2 text-xs text-[#64786D]">
-              当前赛制为分组赛，待 JMH 队长在「敲定规则 / 分组」中配置搭档队伍后，这里将自动呈现各组实时排名。
+              当前赛制为分组赛，待 JMH 管理员在「敲定规则 / 分组」中配置搭档队伍后，这里将自动呈现各组实时排名。
             </p>
           ) : (
             <div className="mt-2.5 overflow-x-auto">
@@ -1252,7 +1252,7 @@ export function MastersScoreboardPanel({
               <p className="mt-0.5 text-[11px] text-[#5B6E64]">
                 {myMemberId
                   ? isAdmin
-                    ? 'JMH 队长可为自己或任意 7 位核心球友录入/修正决赛成绩。'
+                    ? 'JMH 管理员可为自己或任意 7 位核心球友录入/修正决赛成绩。'
                     : `当前登录：${myMemberId.toUpperCase()}，填写你的 18 洞成绩后立即自动按让杆计入排行榜。`
                   : '请使用 7 位核心球友账号登录后填写自己的总决赛成绩。'}
               </p>

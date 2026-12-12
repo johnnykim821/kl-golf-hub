@@ -249,7 +249,7 @@ export function EquipmentBagModal({
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 font-bold text-emerald-800">
                   <Check className="h-3 w-3" />
                   {isAdmin && targetId !== 'jmh'
-                    ? 'JMH 队长权限 · 可帮其云端保存'
+                    ? 'JMH 管理员权限 · 可帮其云端保存'
                     : '可编辑并云端同步全队'}
                 </span>
               ) : isReadOnlyOther ? (
