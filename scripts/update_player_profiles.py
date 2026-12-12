@@ -276,6 +276,23 @@ def parse_human_date_to_iso(raw_date: str) -> str:
     return ""
 
 
+PGACLUBTRACKER_SLUG_ALIASES = {
+    "marty-dou-zecheng": "zecheng-dou",
+    "yechun-carl-yuan": "carl-yuan",
+    "wu-ashun": "ashun-wu",
+    "ding-wenyi": "wenyi-ding",
+    "zhou-yanhan": "yanhan-zhou",
+    "lin-yuxin": "yuxin-lin",
+    "zheng-sampson-yunhe": "sampson-zheng",
+    "brooke-m-henderson": "brooke-henderson",
+    "hyojoo-kim": "hyo-joo-kim",
+    "haeran-ryu": "hae-ran-ryu",
+    "aki-iwai": "akie-iwai",
+    "j-j-spaun": "jj-spaun",
+    "j-t-poston": "jt-poston",
+}
+
+
 def fetch_pgaclubtracker_witb(name_en: str) -> tuple[str, list[dict]] | None:
     """
     Fetches structured 5-column WITB table + official date from pgaclubtracker.com.
@@ -284,6 +301,7 @@ def fetch_pgaclubtracker_witb(name_en: str) -> tuple[str, list[dict]] | None:
     slug_part = re.sub(r"[^a-z0-9]+", "-", strip_accents(clean_player_name(name_en)).lower()).strip("-")
     if not slug_part:
         return None
+    slug_part = PGACLUBTRACKER_SLUG_ALIASES.get(slug_part, slug_part)
     url = f"https://www.pgaclubtracker.com/players/{slug_part}-witb-whats-in-the-bag"
     page = fetch_text(url, timeout=9)
     if not page:
@@ -508,11 +526,13 @@ def collect_ranked_players(rankings: dict) -> dict[str, dict]:
         p = ensure(row.get("player", ""), row.get("country", ""), "LPGA Tour", row.get("playerZh", ""))
         pts = f"（{row.get('points')}分）" if row.get("points") else ""
         p["formNotes"].append(f"女子世界排名 Rolex #{row.get('rank')}{pts}")
+        p["womenRank"] = int(row.get("rank") or 9999)
 
     for row in rankings.get("womenChinaOutsideTop100") or []:
         p = ensure(row.get("player", ""), row.get("country", "CHN"), "LPGA / 女子中巡", row.get("playerZh", ""))
         pts = f"（{row.get('points')}分）" if row.get("points") else ""
         p["formNotes"].append(f"女子世界排名 Rolex #{row.get('rank')}{pts}（中国球手）")
+        p["womenRank"] = int(row.get("rank") or 9999)
 
     for tour in rankings.get("tours") or []:
         tid = tour.get("id", "")
@@ -575,6 +595,41 @@ def main() -> int:
 
     # Pre-fetch ESPN bios & headshots concurrently for newly ranked players so 400+ players sync fast!
     espn_tasks: list[tuple[str, str, Path, bool]] = []
+    # Pre-fetch pgaclubtracker.com WITB concurrently for Men's Top 100, top China Men, & Women's Top 60
+    witb_tasks: list[tuple[str, str]] = []
+    for slug, info in ranked_players.items():
+        if not slug:
+            continue
+        existing = profiles_map.get(slug) or {}
+        is_curated = slug in curated_meta
+        men_rank = int(info.get("menRank") or 9999)
+        women_rank = int(info.get("womenRank") or 9999)
+        is_chn = (info.get("country") or "").upper() == "CHN"
+        is_witb_priority = (
+            (is_curated and women_rank > 1000)
+            or men_rank <= 100
+            or (is_chn and men_rank <= 800)
+        )
+        need_witb_check = is_witb_priority and ((not is_curated and not existing.get("witb")) or run_witb_sweep)
+        if need_witb_check:
+            witb_tasks.append((slug, info["nameEn"]))
+
+    tracker_results: dict[str, tuple[str, list[dict]] | None] = {}
+    if witb_tasks:
+        print(f"[INFO] Checking pgaclubtracker WITB for {len(witb_tasks)} priority players concurrently...")
+        def _fetch_witb(task: tuple[str, str]) -> tuple[str, tuple[str, list[dict]] | None]:
+            return task[0], fetch_pgaclubtracker_witb(task[1])
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            futs = [pool.submit(_fetch_witb, t) for t in witb_tasks]
+            for fut in as_completed(futs):
+                try:
+                    w_slug, w_res = fut.result()
+                    if w_res:
+                        tracker_results[w_slug] = w_res
+                except Exception:
+                    pass
+
     for slug, info in ranked_players.items():
         if not slug:
             continue
@@ -611,6 +666,41 @@ def main() -> int:
                     espn_results[r_slug] = (r_data, r_dl)
                     if r_dl:
                         downloaded_photos += 1
+                except Exception:
+                    pass
+
+    # Pre-fetch pgaclubtracker.com WITB concurrently for Men's Top 100, top China Men, & Women's Top 60
+    witb_tasks: list[tuple[str, str]] = []
+    for slug, info in ranked_players.items():
+        if not slug:
+            continue
+        existing = profiles_map.get(slug) or {}
+        is_curated = slug in curated_meta
+        men_rank = int(info.get("menRank") or 9999)
+        women_rank = int(info.get("womenRank") or 9999)
+        is_chn = (info.get("country") or "").upper() == "CHN"
+        is_witb_priority = (
+            (is_curated and women_rank > 1000)
+            or men_rank <= 100
+            or (is_chn and men_rank <= 800)
+        )
+        need_witb_check = is_witb_priority and ((not is_curated and not existing.get("witb")) or run_witb_sweep)
+        if need_witb_check:
+            witb_tasks.append((slug, info["nameEn"]))
+
+    tracker_results: dict[str, tuple[str, list[dict]] | None] = {}
+    if witb_tasks:
+        print(f"[INFO] Checking pgaclubtracker WITB for {len(witb_tasks)} priority players concurrently...")
+        def _fetch_witb(task: tuple[str, str]) -> tuple[str, tuple[str, list[dict]] | None]:
+            return task[0], fetch_pgaclubtracker_witb(task[1])
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            futs = [pool.submit(_fetch_witb, t) for t in witb_tasks]
+            for fut in as_completed(futs):
+                try:
+                    w_slug, w_res = fut.result()
+                    if w_res:
+                        tracker_results[w_slug] = w_res
                 except Exception:
                     pass
 
@@ -658,10 +748,16 @@ def main() -> int:
             entry["witb"] = existing["witb"]
             entry["witbAsOf"] = existing.get("witbAsOf") or ""
 
-        # Weekly WITB Sync (scoped to Men's Top 50 / curated players so 400+ player sync stays fast)
+        # Weekly WITB Sync (Men's Top 100, Women's Top 60, top China players & curated stars)
         baseline_witb_date = max(curated_witb_asof, entry.get("witbAsOf", ""))
         men_rank = int(info.get("menRank") or 9999)
-        is_witb_priority = is_curated or men_rank <= 50
+        women_rank = int(info.get("womenRank") or 9999)
+        is_chn = (info.get("country") or "").upper() == "CHN"
+        is_witb_priority = (
+            (is_curated and women_rank > 1000)
+            or men_rank <= 100
+            or (is_chn and men_rank <= 800)
+        )
         need_witb_check = is_witb_priority and ((not is_curated and not entry.get("witb")) or run_witb_sweep)
 
         if need_witb_check:
@@ -685,17 +781,16 @@ def main() -> int:
                     baseline_witb_date = entry["witbAsOf"]
                     witb_updated += 1
 
-            # 2) Check pgaclubtracker.com structured 5-column table (strict anti-downgrade date guard!)
-            if "LPGA" not in (entry["tour"] or "").upper():
-                tracker_res = fetch_pgaclubtracker_witb(info["nameEn"])
-                if tracker_res:
-                    tracker_date, tracker_items = tracker_res
-                    if (not is_curated and not entry.get("witb")) or (
-                        tracker_date and tracker_date > baseline_witb_date
-                    ):
-                        entry["witb"] = tracker_items
-                        entry["witbAsOf"] = tracker_date or today_iso
-                        witb_updated += 1
+            # 2) Use pre-fetched pgaclubtracker.com structured 5-column table (strict anti-downgrade date guard!)
+            tracker_res = tracker_results.get(slug)
+            if tracker_res:
+                tracker_date, tracker_items = tracker_res
+                if (not is_curated and not entry.get("witb")) or (
+                    tracker_date and tracker_date > baseline_witb_date
+                ):
+                    entry["witb"] = tracker_items
+                    entry["witbAsOf"] = tracker_date or today_iso
+                    witb_updated += 1
 
         if not is_curated:
             bio_zh = existing.get("bioZh") or ""
