@@ -1,21 +1,20 @@
 {
-  "updatedAt": "2026-12-12 06:31 MYT",
-  "updatedBy": "本地 Ollama (qwen3.5:9b)",
+  "updatedAt": "2026-12-12 19:40 MYT",
+  "updatedBy": "GitHub Actions RSS 自动同步",
   "items": [
     {
-      "id": "rss-2894338b621c",
-      "category": "LPGA",
-      "titleZh": "童年挚友携手领跑：科伊文与罗梅罗在格兰特桑顿邀请赛并列领先",
-      "titleEn": "Childhood friends Koivun, Romero tie for Grant Thornton lead",
-      "summaryZh": "在美国女子职业高尔夫协会（LPGA）与男子职业高尔夫协会（PGA）精英联袂出战的格兰特桑顿邀请赛中，童年好友杰克逊·科伊文与基亚拉·罗梅罗组成的双人组合目前暂列榜首。这项赛事采用独特的两人组队赛制，将男女选手的竞技水平深度融合。两位球手凭借默契配合在首轮比赛中脱颖而出，展现了超越单纯技术比拼的团队化学反应。",
-      "keyTakeaway": "球友启示：业余搭档不必追求绝对实力互补，像他们一样寻找能产生情感共鸣和信任的队友，往往比单纯凑齐好杆更能激发赛场灵光。",
-      "source": "ESPN Golf",
+      "id": "rss-a10c69640916",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] Fitzpatrick and Woad make fast start at PGA Tour's mixed team event",
+      "titleEn": "Fitzpatrick and Woad make fast start at PGA Tour's mixed team event",
+      "summaryZh": "Alex Fitzpatrick made a strong start in his bid to complete a sweep of team events after partnering Lottie Woad to an impressive opening round at the Grant Thornton Invitational.",
+      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Sky Sports Golf",
       "publishedAt": "2026-12-11",
-      "url": "https://www.espn.com/golf/story/_/id/50754917/jackson-koivun-kiara-romero-team-share-grant-thornton-lead",
+      "url": "https://www.skysports.com/golf/news/12176/13622872/grant-thornton-invitational-lottie-woad-alex-fitzpatrick-impress-on-debut-at-pga-tour-lpga-tour-mixed-team-event",
       "tags": [
-        "LPGA",
-        "格兰特桑顿邀请赛",
-        "双人组队"
+        "PGA 巡回赛",
+        "Sky Sports Golf"
       ]
     },
     {
@@ -147,38 +146,6 @@
       ]
     },
     {
-      "id": "rss-d951e140a325",
-      "category": "DP_WORLD",
-      "titleZh": "YouTube 网红 Finch 欧巡首秀惨烈开局，毛里求斯公开赛首轮交出 75 杆",
-      "titleEn": "YouTube content creator Finch opens with 75 at Mauritius Open",
-      "summaryZh": "拥有超过 85 万粉丝的 YouTube 高尔夫创作者 Finch 在 DP World Tour 迎来欧洲巡回赛首秀。他在毛里求斯公开赛的首轮比赛中遭遇了噩梦般的开局，最终打出 3 个标准杆以上的 75 杆成绩。尽管开局艰难，但他随后展现出复苏迹象，完成了首轮比赛。",
-      "keyTakeaway": "业余球友在重要赛事或新球场面对逆境时，心态崩盘往往比技术失误更致命，稳住呼吸、简化击球流程是走出低谷的关键。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-10",
-      "url": "https://www.espn.com/golf/story/_/id/50740599/youtube-content-creator-finch-opens-75-mauritius-open",
-      "tags": [
-        "欧巡赛",
-        "网红球员",
-        "心态调整"
-      ]
-    },
-    {
-      "id": "rss-0765d5046058",
-      "category": "LPGA",
-      "titleZh": "格兰桑顿邀请赛回归：科达携手布伦南，LPGA与PGA球星联袂出战",
-      "titleEn": "Korda partners Brennan in Grant Thornton mixed team event: Who else is playing?",
-      "summaryZh": "本周格兰桑顿邀请赛将在 Sky Sports 直播回归，由 PGA 巡回赛和 LPGA 巡回赛的顶尖选手组成独特的男女混合队伍参赛。赛事将展示全新的比赛形式、参赛阵容及赛程安排，为观众呈现一场别开生面的职业高尔夫对决。",
-      "keyTakeaway": "球友启示：打破性别界限的组队模式提醒业余球友，在实战中多与不同水平或性别的伙伴交流，往往能碰撞出意想不到的击球灵感。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-10",
-      "url": "https://www.skysports.com/golf/news/12176/13622311/grant-thornton-invitational-format-field-schedule-as-nelly-korda-again-headlines-mixed-lpga-tour-and-pga-tour-team-event",
-      "tags": [
-        "LPGA",
-        "格兰桑顿邀请赛",
-        "混合队"
-      ]
-    },
-    {
       "id": "rss-c0ce543b998a",
       "category": "DP_WORLD",
       "titleZh": "初登欧巡便坦言“如履薄冰”：YouTuber Peter Finch 在毛里求斯公开赛遭遇艰难开局",
@@ -192,6 +159,36 @@
         "DP World Tour",
         "Peter Finch",
         "Mauritius Open"
+      ]
+    },
+    {
+      "id": "rss-395a6221feeb",
+      "category": "LPGA",
+      "titleZh": "[LPGA 女子美巡] Golf leaderboards: AfrAsia Bank Mauritius Open and more",
+      "titleEn": "Golf leaderboards: AfrAsia Bank Mauritius Open and more",
+      "summaryZh": "Latest golf scores and results from around the world, including the DP World Tour, PGA Tour and LPGA Tour.",
+      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-08",
+      "url": "https://www.skysports.com/golf/news/12176/12950625/golf-leaderboards-pga-tour-lpga-tour-liv-golf-dp-world-tour-ladies-european-tour-major-championships-and-more",
+      "tags": [
+        "LPGA 女子美巡",
+        "Sky Sports Golf"
+      ]
+    },
+    {
+      "id": "rss-f53a2fb8ed21",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] 'It takes time' - Woods reflects after finishing last on return",
+      "titleEn": "'It takes time' - Woods reflects after finishing last on return",
+      "summaryZh": "Tiger Woods says he will need to be patient after finishing in last place at the Hero World Challenge on his return to competitive golf.",
+      "keyTakeaway": "速报提示：来自 BBC Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "BBC Golf",
+      "publishedAt": "2026-12-06",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/c6zjrw31nprgo?at_medium=RSS&at_campaign=rss",
+      "tags": [
+        "球星动态",
+        "BBC Golf"
       ]
     }
   ]
