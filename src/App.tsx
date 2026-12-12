@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Newspaper,
   Map,
@@ -16,6 +17,7 @@ import {
   RefreshCw,
   AlertTriangle,
   ArrowRight,
+  ArrowUp,
 } from 'lucide-react';
 import newsJson from './data/news.json';
 import coursesJson from './data/courses.json';
@@ -110,6 +112,20 @@ export default function App() {
   const [sessionReady, setSessionReady] = useState(false);
   const [reloadingSite, setReloadingSite] = useState(false);
   const [myMastersBallot, setMyMastersBallot] = useState<MastersBallot | null>(null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowScrollTop(window.scrollY > 240);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleScrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleGlobalReload = () => {
     setReloadingSite(true);
@@ -442,6 +458,27 @@ export default function App() {
         onClose={() => setAuthModalOpen(false)}
         onSuccess={handleAuthSuccess}
       />
+
+      {/* Global Floating Scroll-To-Top Button (Shown on Every Page While Scrolled Down) */}
+      {showScrollTop &&
+        typeof document !== 'undefined' &&
+        !authModalOpen &&
+        createPortal(
+          <button
+            type="button"
+            onClick={handleScrollToTop}
+            aria-label="返回顶部"
+            title="返回顶部"
+            className={`cursor-pointer fixed right-4 z-40 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#C59B42]/80 bg-[#0E3B2B]/95 text-[#E5C16C] shadow-lg transition hover:bg-[#14533C] active:scale-95 ${
+              activeTab === 'game'
+                ? 'bottom-[calc(4.85rem+env(safe-area-inset-bottom))]'
+                : 'bottom-[calc(1.25rem+env(safe-area-inset-bottom))]'
+            }`}
+          >
+            <ArrowUp className="h-4.5 w-4.5 stroke-[2.5]" />
+          </button>,
+          document.body,
+        )}
     </div>
   );
 }

@@ -85,7 +85,7 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
 
   // Leaflet map refs
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
-  const topShowcaseRef = useRef<HTMLDivElement | null>(null);
+  const courseDetailRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const tileLayerRef = useRef<L.TileLayer | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
@@ -203,8 +203,8 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
     });
   }, [sortedCourses, selectedCourse, data.origin]);
 
-  // Smooth pan when user selects a course (optionally scroll back up to map & detail card)
-  const handleSelectCourse = (course: GolfCourseWithDistance, scrollToTop = false) => {
+  // Smooth pan when user selects a course & scroll straight to the course info showcase below
+  const handleSelectCourse = (course: GolfCourseWithDistance, scrollToDetail = false) => {
     setSelectedId(course.id);
     if (mapRef.current) {
       const bounds = L.latLngBounds(
@@ -213,9 +213,12 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
       );
       mapRef.current.fitBounds(bounds, { padding: [55, 55], maxZoom: 14 });
     }
-    if (scrollToTop && typeof window !== 'undefined' && topShowcaseRef.current) {
-      const top = topShowcaseRef.current.getBoundingClientRect().top + window.scrollY - 96;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    if (scrollToDetail && typeof window !== 'undefined') {
+      window.setTimeout(() => {
+        const el = courseDetailRef.current;
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
     }
   };
 
@@ -239,7 +242,7 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
 
           <div className="flex flex-wrap gap-2">
             <button
-              onClick={() => handleSelectCourse(sortedCourses[0])}
+              onClick={() => handleSelectCourse(sortedCourses[0], true)}
               className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#14533C]"
             >
               <Flag className="h-3.5 w-3.5 text-[#E5C16C]" />
@@ -248,7 +251,7 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
             {sortedCourses.find((c) => c.id === 'klgcc') && (
               <button
                 onClick={() =>
-                  handleSelectCourse(sortedCourses.find((c) => c.id === 'klgcc')!)
+                  handleSelectCourse(sortedCourses.find((c) => c.id === 'klgcc')!, true)
                 }
                 className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#C59B42] bg-[#FAF7EE] px-3.5 py-2 text-xs font-bold text-[#6E4F0E] transition hover:bg-[#F3E9CE]"
               >
@@ -260,10 +263,113 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
         </div>
       </div>
 
-      {/* Interactive Map + Active Course Detail Side-by-Side */}
-      <div ref={topShowcaseRef} className="grid scroll-mt-24 gap-6 lg:grid-cols-12">
-        {/* Left: Leaflet Interactive Map */}
-        <div className="flex flex-col overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white shadow-sm lg:col-span-7">
+      {/* Full Ranked List from Nearest to Farthest (Placed First so User Picks a Course -> Auto-Jumps Below) */}
+      <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 className="text-lg font-bold text-[#0E3B2B]">
+              距离排行榜（起点：The Tropika Bukit Jalil）
+            </h3>
+            <p className="text-xs text-[#64786D]">
+              点击任意球场，自动跳转到下方查看该球场详细攻略、地图连线与 18 洞逐洞平面图
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                ['ALL', '全部球场'],
+                ['CHAMPIONSHIP', '锦标赛旗舰'],
+                ['VALUE', '高性价比'],
+                ['RESORT', '度假/夜场'],
+                ['CLASSIC', '经典名场'],
+              ] as [TierFilter, string][]
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                onClick={() => setTierFilter(id)}
+                className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition ${
+                  tierFilter === id
+                    ? 'bg-[#0E3B2B] text-white'
+                    : 'bg-[#F3F1E8] text-[#455A4F] hover:bg-[#E8F0EC]'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {filteredCourses.map((course) => {
+            const active = course.id === selectedCourse?.id;
+            return (
+              <button
+                key={course.id}
+                type="button"
+                onClick={() => handleSelectCourse(course, true)}
+                className={`cursor-pointer text-left rounded-xl border p-4 transition ${
+                  active
+                    ? 'border-[#C59B42] bg-[#FAF7EE] ring-2 ring-[#C59B42]/25'
+                    : 'border-[#14533C]/12 bg-[#FCFBF8] hover:border-[#14533C]/35 hover:bg-white'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                        course.isHome || course.id === 'klgcc'
+                          ? 'bg-[#0E3B2B] text-[#E5C16C]'
+                          : 'bg-[#E8F0EC] text-[#0E3B2B]'
+                      }`}
+                    >
+                      {course.rank}
+                    </span>
+                    <div>
+                      <div className="text-sm font-bold text-[#14251D] line-clamp-1">
+                        {course.nameZh}
+                      </div>
+                      <div className="text-[11px] text-[#6E8177] line-clamp-1">
+                        {course.area} · {course.holes}洞
+                      </div>
+                    </div>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <div className="font-mono-num text-sm font-bold text-[#0E3B2B]">
+                      {course.distanceKm} km
+                    </div>
+                    <div className="text-[10px] text-[#7B6024]">{course.driveMinutes}</div>
+                  </div>
+                </div>
+
+                <div className="mt-2.5 flex flex-wrap gap-1">
+                  {course.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className={`rounded px-2 py-0.5 text-[10px] font-medium ${
+                        tag.includes('KL必打卡') || tag.includes('楼下主场')
+                          ? 'bg-[#0E3B2B] text-[#F6F4EC]'
+                          : 'bg-[#EEF2EF] text-[#3E5549]'
+                      }`}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-2.5 flex items-center justify-between border-t border-[#14533C]/10 pt-2 text-[11px] text-[#51665B]">
+                  <span>周末 {course.weekendFee}</span>
+                  <span className="font-mono-num text-[#9B7218]">★ {course.difficulty}</span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Selected Course Info Card + Interactive Map Side-by-Side (Scroll Target When Picking a Course) */}
+      <div ref={courseDetailRef} className="grid scroll-mt-24 gap-6 lg:grid-cols-12">
+        {/* Left on Desktop / Second on Mobile: Leaflet Interactive Map */}
+        <div className="order-2 flex flex-col overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white shadow-sm lg:order-1 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#14533C]/10 bg-[#FAF9F4] px-4 py-3">
             <div className="flex items-center gap-2 text-xs font-semibold text-[#0E3B2B]">
               <Layers className="h-4 w-4 text-[#C59B42]" />
@@ -298,9 +404,9 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
           </div>
         </div>
 
-        {/* Right: Selected Course In-Depth Guide Card */}
+        {/* Right on Desktop / First on Mobile: Selected Course In-Depth Guide Card */}
         {selectedCourse && (
-          <div className="flex flex-col justify-between rounded-2xl border border-[#14533C]/20 bg-white p-5 shadow-sm lg:col-span-5">
+          <div className="order-1 flex flex-col justify-between rounded-2xl border border-[#14533C]/20 bg-white p-5 shadow-sm lg:order-2 lg:col-span-5">
             <div className="space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -432,108 +538,6 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
           courseNameEn={selectedCourse.nameEn}
         />
       )}
-
-      {/* Full Ranked List from Nearest to Farthest */}
-      <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h3 className="text-lg font-bold text-[#0E3B2B]">
-              距离排行榜（起点：The Tropika Bukit Jalil）
-            </h3>
-            <p className="text-xs text-[#64786D]">
-              点击任意球场，自动跳回上方地图定位并拉出从你家到该球场的距离连线与攻略详情
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {(
-              [
-                ['ALL', '全部球场'],
-                ['CHAMPIONSHIP', '锦标赛旗舰'],
-                ['VALUE', '高性价比'],
-                ['RESORT', '度假/夜场'],
-                ['CLASSIC', '经典名场'],
-              ] as [TierFilter, string][]
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                onClick={() => setTierFilter(id)}
-                className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition ${
-                  tierFilter === id
-                    ? 'bg-[#0E3B2B] text-white'
-                    : 'bg-[#F3F1E8] text-[#455A4F] hover:bg-[#E8F0EC]'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {filteredCourses.map((course) => {
-            const active = course.id === selectedCourse?.id;
-            return (
-              <button
-                key={course.id}
-                onClick={() => handleSelectCourse(course, true)}
-                className={`cursor-pointer text-left rounded-xl border p-4 transition ${
-                  active
-                    ? 'border-[#C59B42] bg-[#FAF7EE] ring-2 ring-[#C59B42]/25'
-                    : 'border-[#14533C]/12 bg-[#FCFBF8] hover:border-[#14533C]/35 hover:bg-white'
-                }`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                        course.isHome || course.id === 'klgcc'
-                          ? 'bg-[#0E3B2B] text-[#E5C16C]'
-                          : 'bg-[#E8F0EC] text-[#0E3B2B]'
-                      }`}
-                    >
-                      {course.rank}
-                    </span>
-                    <div>
-                      <div className="text-sm font-bold text-[#14251D] line-clamp-1">
-                        {course.nameZh}
-                      </div>
-                      <div className="text-[11px] text-[#6E8177] line-clamp-1">
-                        {course.area} · {course.holes}洞
-                      </div>
-                    </div>
-                  </div>
-                  <div className="shrink-0 text-right">
-                    <div className="font-mono-num text-sm font-bold text-[#0E3B2B]">
-                      {course.distanceKm} km
-                    </div>
-                    <div className="text-[10px] text-[#7B6024]">{course.driveMinutes}</div>
-                  </div>
-                </div>
-
-                <div className="mt-2.5 flex flex-wrap gap-1">
-                  {course.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className={`rounded px-2 py-0.5 text-[10px] font-medium ${
-                        tag.includes('KL必打卡') || tag.includes('楼下主场')
-                          ? 'bg-[#0E3B2B] text-[#F6F4EC]'
-                          : 'bg-[#EEF2EF] text-[#3E5549]'
-                      }`}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-2.5 flex items-center justify-between border-t border-[#14533C]/10 pt-2 text-[11px] text-[#51665B]">
-                  <span>周末 {course.weekendFee}</span>
-                  <span className="font-mono-num text-[#9B7218]">★ {course.difficulty}</span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
     </section>
   );
 }

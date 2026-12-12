@@ -1660,34 +1660,33 @@ export function GolfGameSection({
           onSaved={handleBagModalSaved}
         />
 
-        {/* Floating Scroll-Follow Start Game Bar (Portaled to document.body for rock-solid iOS fixed positioning) */}
+        {/* Floating Centered Oval Start Game Pill (Safe from iPhone rounded bottom corners) */}
         {typeof document !== 'undefined' &&
           !customizerOpen &&
           !bagModalOpen &&
           createPortal(
-            <div className="fixed right-0 bottom-0 left-0 z-40 border-t-2 border-[#C59B42]/65 bg-white/95 px-3 pt-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(14,59,43,0.16)] sm:px-6">
-              <div className="mx-auto flex max-w-5xl items-center justify-between gap-2.5">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0E3B2B]">
-                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0E3B2B] text-[9px] font-extrabold text-[#E5C16C]">
-                      {humanPlayer.code}
-                    </span>
-                    <span className="truncate">{course.nameZh}</span>
-                    <span className="shrink-0 rounded bg-[#FAF2DC] px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-[#7A5913]">
-                      {holeCount}洞
-                    </span>
-                  </div>
-                  <div className="mt-0.5 truncate text-[10px] text-[#5B6E64]">
-                    同组：{resolvedFlight.map((m) => m.code).join(' / ')} · 选完球场或球友直接开球
+            <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.9rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-5">
+              <div className="pointer-events-auto flex w-full max-w-sm items-center justify-between gap-2.5 rounded-full border-2 border-[#C59B42]/80 bg-[#0E3B2B] py-1.5 pr-1.5 pl-4 text-white shadow-[0_10px_28px_rgba(14,59,43,0.36)]">
+                <div className="flex min-w-0 flex-1 items-center gap-2">
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C59B42] text-[10px] font-extrabold text-[#0E3B2B]">
+                    {humanPlayer.code}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="truncate text-xs font-extrabold text-white">
+                      {course.nameZh}
+                    </div>
+                    <div className="font-mono-num text-[10px] font-semibold text-[#D6E6DD]">
+                      {holeCount} 洞 · 4 人同组
+                    </div>
                   </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={startNewRound}
-                  className="cursor-pointer inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#0E3B2B] px-4 py-2.5 text-xs font-extrabold text-[#E5C16C] shadow-md transition hover:bg-[#14533C] active:scale-95 sm:px-6 sm:py-3 sm:text-sm"
+                  className="cursor-pointer inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#C59B42] px-4 py-2 text-xs font-extrabold text-[#0E3B2B] shadow-sm transition hover:bg-[#D8B25C] active:scale-95"
                 >
-                  <Play className="h-4 w-4 fill-[#E5C16C]" />
+                  <Play className="h-3.5 w-3.5 fill-[#0E3B2B]" />
                   <span>开始游戏</span>
                 </button>
               </div>
