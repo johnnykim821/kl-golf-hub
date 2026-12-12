@@ -53,15 +53,46 @@ interface SquadBookingPanelProps {
 
 const PARTNER_CANDIDATE_IDS: CoreMemberId[] = ['adx', 'jhm', 'csl', 'clt', 'lmz', 'lj'];
 
-function getUpcomingSaturdayIso(): string {
-  const now = new Date();
-  const day = now.getDay(); // 0=Sun .. 6=Sat
-  const daysAhead = (6 - day + 7) % 7;
-  const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysAhead);
-  const y = target.getFullYear();
-  const m = String(target.getMonth() + 1).padStart(2, '0');
-  const d = String(target.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
+/**
+ * Returns current wall-clock date/time in Malaysia Time (MYT = UTC+8).
+ */
+function getMytClock(): { isoDate: string; dayOfWeek: number; hour: number } {
+  const myt = new Date(Date.now() + 8 * 60 * 60 * 1000);
+  const y = myt.getUTCFullYear();
+  const m = String(myt.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(myt.getUTCDate()).padStart(2, '0');
+  return {
+    isoDate: `${y}-${m}-${d}`,
+    dayOfWeek: myt.getUTCDay(), // 0=Sun, 1=Mon .. 6=Sat
+    hour: myt.getUTCHours(),
+  };
+}
+
+function addDaysIso(isoDate: string, delta: number): string {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + delta));
+  return dt.toISOString().slice(0, 10);
+}
+
+/**
+ * Weekly cycle anchor Saturday (rolls over to next Saturday at Monday 00:00 MYT):
+ * - Mon(1)..Sat(6): this week's Saturday (+(6 - day))
+ * - Sun(0): still yesterday's Saturday (-1), until Monday 00:00 MYT!
+ */
+function getActiveCycleSaturdayIso(): string {
+  const { isoDate, dayOfWeek } = getMytClock();
+  const delta = dayOfWeek === 0 ? -1 : 6 - dayOfWeek;
+  return addDaysIso(isoDate, delta);
+}
+
+/**
+ * A Saturday match becomes "Finished (已完赛)" starting at 15:00 MYT on that match day.
+ */
+function isBookingDateFinished(playDateIso: string): boolean {
+  const { isoDate, hour } = getMytClock();
+  if (isoDate > playDateIso) return true;
+  if (isoDate === playDateIso && hour >= 15) return true;
+  return false;
 }
 
 function getWeekdayLabel(isoDate: string): string {
@@ -115,25 +146,22 @@ export function SquadBookingPanel({
   const myMemberId = currentUser?.squadMemberId ?? null;
   const isAdmin = myMemberId === 'jmh';
 
-  const defaultSat = useMemo(() => getUpcomingSaturdayIso(), []);
+  const defaultSat = useMemo(() => getActiveCycleSaturdayIso(), []);
+  const nextCycleSat = useMemo(() => addDaysIso(defaultSat, 7), [defaultSat]);
 
-  // Build selectable date tabs: upcoming Saturday + any synced upcoming/recent bookings
+  // Build selectable date tabs: active cycle Saturday (flips Mon 00:00 MYT) + any synced future bookings
   const dateOptions = useMemo(() => {
-    const todayIso = new Date().toISOString().slice(0, 10);
     const set = new Set<string>([defaultSat]);
     for (const b of weeklyBookings) {
-      if (b.playDate >= todayIso || b.editStatus === 'pending' || b.editStatus === 'running') {
+      if (b.playDate >= defaultSat || b.editStatus === 'pending' || b.editStatus === 'running') {
         set.add(b.playDate);
       }
-    }
-    // Also show latest 1 past booking if no extra upcoming bookings exist
-    if (set.size === 1 && weeklyBookings.length > 0) {
-      set.add(weeklyBookings[0].playDate);
     }
     return Array.from(set).sort((a, b) => a.localeCompare(b));
   }, [defaultSat, weeklyBookings]);
 
   const [selectedDate, setSelectedDate] = useState<string>(defaultSat);
+  const isFinished = isBookingDateFinished(selectedDate);
 
   // If there is an active synced/pending booking and defaultSat has no bookingId yet, keep defaultSat selectable
   useEffect(() => {
@@ -457,6 +485,140 @@ export function SquadBookingPanel({
       note: slotNote,
     });
   };
+
+  if (isFinished) {
+    return (
+      <div className="overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-gradient-to-br from-white via-[#FCFBF7] to-[#F4F8F5] p-4 shadow-sm sm:p-5">
+        {/* Finished Header */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E3B2B] px-3 py-1 text-xs font-bold text-[#E5C16C]">
+                <Flag className="h-3.5 w-3.5" />
+                周六 18 洞 · 本周已完赛
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                已完赛 · 欢迎补录成绩
+              </span>
+            </div>
+
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <h3 className="text-lg font-bold text-[#0E3B2B]">
+                {activeRecord.courseName || 'Bukit Jalil'} · {formatDateShort(selectedDate)}
+              </h3>
+              {hasBooking && activeRecord.teeTime && (
+                <span className="font-mono-num rounded-lg bg-[#E8F0EC] px-2 py-0.5 text-xs font-extrabold text-[#0E3B2B]">
+                  {activeRecord.teeTime}
+                  {activeRecord.teeBox ? ` · Tee ${activeRecord.teeBox}` : ''}
+                </span>
+              )}
+              {hasBooking && activeRecord.bookingId && (
+                <span className="font-mono-num rounded-lg border border-[#C59B42]/50 bg-[#FAF7EE] px-2 py-0.5 text-[11px] font-bold text-[#7A5913]">
+                  订单 #{activeRecord.bookingId}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {dateOptions.length > 1 && (
+              <div className="flex items-center gap-1 rounded-xl border border-[#14533C]/15 bg-white p-1">
+                {dateOptions.map((d) => {
+                  const active = d === selectedDate;
+                  return (
+                    <button
+                      key={d}
+                      type="button"
+                      onClick={() => setSelectedDate(d)}
+                      className={`cursor-pointer font-mono-num rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                        active
+                          ? 'bg-[#0E3B2B] text-[#E5C16C]'
+                          : 'text-[#4B6156] hover:bg-[#F3F1E8]'
+                      }`}
+                    >
+                      {formatDateShort(d)}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {myMemberId ? (
+              <button
+                type="button"
+                onClick={handleJumpScorecard}
+                className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-extrabold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C] active:scale-95"
+              >
+                <Calendar className="h-4 w-4" />
+                完赛录成绩
+              </button>
+            ) : !currentUser ? (
+              <button
+                type="button"
+                onClick={() => onOpenAuth('login')}
+                className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-3.5 py-2 text-xs font-bold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C]"
+              >
+                <Calendar className="h-3.5 w-3.5" />
+                登录录入本场成绩
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        {/* Post-Round Lineup Recap + Next-Week Rollover Notice */}
+        <div className="mt-4 rounded-xl border border-[#14533C]/12 bg-white p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E3B2B]">
+              <UserCheck className="h-3.5 w-3.5 text-[#14533C]" />
+              本场完赛阵容回顾
+            </span>
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#64786D]">
+              <Clock className="h-3 w-3 text-[#C59B42]" />
+              下周六（{formatDateShort(nextCycleSat)}）约球将于周一 00:00 自动开启
+            </span>
+          </div>
+
+          <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {[0, 1, 2, 3].map((slotIdx) => {
+              const syncedPlayer = activeRecord.syncedPlayers?.[slotIdx];
+              const slotMemberId = activeFlightIds[slotIdx];
+              const m = slotMemberId ? memberById.get(slotMemberId) : undefined;
+              const isConfirmedMember =
+                syncedPlayer && syncedPlayer.guestType === 'Member' && syncedPlayer.name;
+
+              return (
+                <div
+                  key={`fin-slot-${slotIdx}`}
+                  className={`rounded-xl border px-3 py-2 text-center ${
+                    slotMemberId
+                      ? 'border-emerald-200 bg-emerald-50/50'
+                      : 'border-dashed border-[#14533C]/15 bg-[#FAF9F4]'
+                  }`}
+                >
+                  <div className="font-mono-num text-[10px] font-bold text-[#7A5913]">
+                    #{slotIdx + 1} {slotIdx === 0 ? '队长' : '球友位'}
+                  </div>
+                  {slotMemberId ? (
+                    <>
+                      <div className="font-mono-num mt-0.5 text-sm font-extrabold text-[#0E3B2B]">
+                        {slotMemberId.toUpperCase()}
+                      </div>
+                      <div className="truncate text-[10px] text-[#5B6E64]">
+                        {isConfirmedMember ? syncedPlayer.name : m ? `PB ${m.pb}` : '已出战'}
+                      </div>
+                    </>
+                  ) : (
+                    <div className="mt-1 text-xs font-medium text-[#94A39A]">—</div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-gradient-to-br from-white via-[#FCFBF7] to-[#F4F8F5] p-4 shadow-sm sm:p-5">
