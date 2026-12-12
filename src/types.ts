@@ -435,5 +435,7 @@ export interface RankingsData {
   womenRankingAsOf: string;
   tours: TourData[];
   menWorldRanking: WorldRankingEntry[];
+  menChinaOutsideTop100?: WorldRankingEntry[];
   womenWorldRanking: WorldRankingEntry[];
+  womenChinaOutsideTop100?: WorldRankingEntry[];
 }

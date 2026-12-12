@@ -389,7 +389,13 @@ export default function App() {
       {/* Main Content */}
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         {activeTab === 'news' && <NewsSection data={newsData} />}
-        {activeTab === 'rankings' && <RankingsSection data={rankingsData} />}
+        {activeTab === 'rankings' && (
+          <RankingsSection
+            data={rankingsData}
+            currentUser={currentUser}
+            onOpenAuth={handleOpenAuth}
+          />
+        )}
         {activeTab === 'gtour' && <GTourSection data={rankingsData} />}
         {activeTab === 'courses' && (
           <CoursesSection

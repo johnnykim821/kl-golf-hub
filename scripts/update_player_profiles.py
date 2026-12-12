@@ -16,6 +16,7 @@ KL Fairway Golf Player Profiles, Headshots & Weekly WITB Auto-Updater
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import datetime
 import email.utils
 import html
@@ -496,11 +497,22 @@ def collect_ranked_players(rankings: dict) -> dict[str, dict]:
     for row in rankings.get("menWorldRanking") or []:
         p = ensure(row.get("player", ""), row.get("country", ""), "PGA Tour", row.get("playerZh", ""))
         p["formNotes"].append(f"男子世界排名 OWGR #{row.get('rank')}")
+        p["menRank"] = int(row.get("rank") or 9999)
+
+    for row in rankings.get("menChinaOutsideTop100") or []:
+        p = ensure(row.get("player", ""), row.get("country", "CHN"), "国际职业巡回赛 / 中巡赛", row.get("playerZh", ""))
+        p["formNotes"].append(f"男子世界排名 OWGR #{row.get('rank')}（中国球手）")
+        p["menRank"] = int(row.get("rank") or 9999)
 
     for row in rankings.get("womenWorldRanking") or []:
         p = ensure(row.get("player", ""), row.get("country", ""), "LPGA Tour", row.get("playerZh", ""))
         pts = f"（{row.get('points')}分）" if row.get("points") else ""
         p["formNotes"].append(f"女子世界排名 Rolex #{row.get('rank')}{pts}")
+
+    for row in rankings.get("womenChinaOutsideTop100") or []:
+        p = ensure(row.get("player", ""), row.get("country", "CHN"), "LPGA / 女子中巡", row.get("playerZh", ""))
+        pts = f"（{row.get('points')}分）" if row.get("points") else ""
+        p["formNotes"].append(f"女子世界排名 Rolex #{row.get('rank')}{pts}（中国球手）")
 
     for tour in rankings.get("tours") or []:
         tid = tour.get("id", "")
@@ -561,6 +573,47 @@ def main() -> int:
     ollama_enriched = 0
     witb_updated = 0
 
+    # Pre-fetch ESPN bios & headshots concurrently for newly ranked players so 400+ players sync fast!
+    espn_tasks: list[tuple[str, str, Path, bool]] = []
+    for slug, info in ranked_players.items():
+        if not slug:
+            continue
+        existing = profiles_map.get(slug) or {}
+        is_curated = slug in curated_meta
+        local_img = PLAYERS_IMG_DIR / f"{slug}.png"
+        has_local = local_img.exists() and local_img.stat().st_size > 2000
+        already_synced_today = existing.get("lastSynced") == today_iso
+        need_espn = (
+            args.force
+            or (not is_curated and not existing)
+            or (not has_local and not already_synced_today and (is_monday or not existing))
+            or (is_monday and not already_synced_today)
+        )
+        if need_espn:
+            espn_tasks.append((slug, info["nameEn"], local_img, (not has_local or args.force)))
+
+    espn_results: dict[str, tuple[dict | None, bool]] = {}
+    if espn_tasks:
+        print(f"[INFO] Fetching ESPN profiles & headshots for {len(espn_tasks)} players concurrently...")
+        def _fetch_one(task: tuple[str, str, Path, bool]) -> tuple[str, dict | None, bool]:
+            t_slug, t_name, t_img, t_dl = task
+            data_out = lookup_espn_player(t_name)
+            dl_ok = False
+            if data_out and data_out.get("imageUrl") and t_dl:
+                dl_ok = download_headshot(data_out["imageUrl"], t_img)
+            return t_slug, data_out, dl_ok
+
+        with ThreadPoolExecutor(max_workers=10) as pool:
+            futs = [pool.submit(_fetch_one, t) for t in espn_tasks]
+            for fut in as_completed(futs):
+                try:
+                    r_slug, r_data, r_dl = fut.result()
+                    espn_results[r_slug] = (r_data, r_dl)
+                    if r_dl:
+                        downloaded_photos += 1
+                except Exception:
+                    pass
+
     for slug, info in ranked_players.items():
         if not slug:
             continue
@@ -576,21 +629,10 @@ def main() -> int:
                 dedup_notes.append(n)
         recent_form_zh = " · ".join(dedup_notes[:3])
 
-        already_synced_today = existing.get("lastSynced") == today_iso
-        need_espn = (
-            args.force
-            or (not is_curated and not existing)
-            or (not has_local and not already_synced_today and (is_monday or not existing))
-            or (is_monday and not already_synced_today)
-        )
-
-        espn_data = None
-        if need_espn:
-            espn_data = lookup_espn_player(info["nameEn"])
-            if espn_data and espn_data.get("imageUrl") and (not has_local or args.force):
-                if download_headshot(espn_data["imageUrl"], local_img):
-                    has_local = True
-                    downloaded_photos += 1
+        need_espn = slug in espn_results
+        espn_data = espn_results[slug][0] if need_espn else None
+        if need_espn and espn_results[slug][1]:
+            has_local = True
 
         country_code = info["country"] or existing.get("country") or ""
         country_zh = COUNTRY_CODE_TO_ZH.get(country_code, country_code or "国际球手")
@@ -616,9 +658,11 @@ def main() -> int:
             entry["witb"] = existing["witb"]
             entry["witbAsOf"] = existing.get("witbAsOf") or ""
 
-        # Weekly WITB Sync (or immediate backfill for uncurated players with no WITB yet!)
+        # Weekly WITB Sync (scoped to Men's Top 50 / curated players so 400+ player sync stays fast)
         baseline_witb_date = max(curated_witb_asof, entry.get("witbAsOf", ""))
-        need_witb_check = (not is_curated and not entry.get("witb")) or run_witb_sweep
+        men_rank = int(info.get("menRank") or 9999)
+        is_witb_priority = is_curated or men_rank <= 50
+        need_witb_check = is_witb_priority and ((not is_curated and not entry.get("witb")) or run_witb_sweep)
 
         if need_witb_check:
             # 1) Check fresh RSS WITB articles (especially with Ollama on M4 Pro)

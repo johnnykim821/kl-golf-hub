@@ -17,8 +17,21 @@ import {
   Users,
   Search,
   Loader2,
+  Heart,
 } from 'lucide-react';
-import type { LiveTournamentBoard, RankingsData, TourEvent, TourId } from '../types';
+import type {
+  AuthUser,
+  LiveTournamentBoard,
+  RankingsData,
+  TourEvent,
+  TourId,
+  WorldRankingEntry,
+} from '../types';
+import {
+  fetchMyFavoritePlayers,
+  normalizeFavoritePlayerKey,
+  toggleFavoritePlayer,
+} from '../services/golfBackend';
 import {
   fetchEventFullDetail,
   fetchLiveTourLeaderboards,
@@ -33,6 +46,8 @@ import { PlayerProfileModal } from './PlayerProfileModal';
 
 interface RankingsSectionProps {
   data: RankingsData;
+  currentUser: AuthUser | null;
+  onOpenAuth: (mode: 'login' | 'register') => void;
 }
 
 const COUNTRY_FLAG: Record<string, string> = {
@@ -102,7 +117,7 @@ function eventNamesOverlap(a: string, b: string): boolean {
 
 type RankingsSubTab = TourId | 'MEN_WORLD' | 'WOMEN_WORLD';
 
-export function RankingsSection({ data }: RankingsSectionProps) {
+export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSectionProps) {
   // Only global tours (PGA / DP World Tour / LPGA); GTOUR & WGTOUR live in their own dedicated tab!
   const globalTours = useMemo(
     () => data.tours.filter((t) => t.id !== 'GTOUR' && t.id !== 'WGTOUR'),
@@ -112,6 +127,79 @@ export function RankingsSection({ data }: RankingsSectionProps) {
   const [activeSubTab, setActiveSubTab] = useState<RankingsSubTab>('PGA');
   const isWorldTab = activeSubTab === 'MEN_WORLD' || activeSubTab === 'WOMEN_WORLD';
   const [eventView, setEventView] = useState<'ALL' | 'PAST' | 'UPCOMING'>('ALL');
+  const [worldFilter, setWorldFilter] = useState<'ALL' | 'FAVORITES' | 'CHINA'>('ALL');
+  const [worldSearch, setWorldSearch] = useState('');
+
+  // Account favorite pro players (unlimited per account, cloud-synced + local fallback)
+  const [favoriteKeys, setFavoriteKeys] = useState<Set<string>>(() => new Set());
+  const [favoriteBusyKey, setFavoriteBusyKey] = useState<string | null>(null);
+  const [favoriteToast, setFavoriteToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void fetchMyFavoritePlayers(currentUser).then((keys) => {
+      if (active) setFavoriteKeys(new Set(keys));
+    });
+    return () => {
+      active = false;
+    };
+  }, [currentUser]);
+
+  const flashFavoriteToast = useCallback((msg: string) => {
+    setFavoriteToast(msg);
+    window.setTimeout(() => {
+      setFavoriteToast((prev) => (prev === msg ? null : prev));
+    }, 2600);
+  }, []);
+
+  const handleToggleFavorite = useCallback(
+    async (playerName: string, displayLabel?: string, e?: React.MouseEvent) => {
+      e?.stopPropagation();
+      if (!currentUser) {
+        flashFavoriteToast('请先登录账号，即可不限个数关注喜欢的球星！');
+        onOpenAuth('login');
+        return;
+      }
+      const key = normalizeFavoritePlayerKey(playerName);
+      if (!key) return;
+
+      // Optimistic toggle for snappy feel
+      const wasFav = favoriteKeys.has(key);
+      setFavoriteKeys((prev) => {
+        const next = new Set(prev);
+        if (wasFav) next.delete(key);
+        else next.add(key);
+        return next;
+      });
+      setFavoriteBusyKey(key);
+      try {
+        const res = await toggleFavoritePlayer({ currentUser, playerName });
+        setFavoriteKeys(new Set(res.favorites));
+        const label = displayLabel || playerName;
+        if (res.action === 'added') {
+          flashFavoriteToast(
+            res.scope === 'local'
+              ? `❤️ 已关注 ${label}（本机已保存，多设备同步请执行 upgrade_favorites.sql）`
+              : `❤️ 已关注 ${label}！`,
+          );
+        } else {
+          flashFavoriteToast(`已取消关注 ${label}`);
+        }
+      } catch (err) {
+        // Revert optimistic toggle on error
+        setFavoriteKeys((prev) => {
+          const next = new Set(prev);
+          if (wasFav) next.add(key);
+          else next.delete(key);
+          return next;
+        });
+        flashFavoriteToast(`⚠️ ${err instanceof Error ? err.message : '关注操作失败'}`);
+      } finally {
+        setFavoriteBusyKey(null);
+      }
+    },
+    [currentUser, favoriteKeys, flashFavoriteToast, onOpenAuth],
+  );
 
   // Real-time tournament leaderboard state (auto-polls every 60s, backed by synced snapshot)
   const [liveBoardsByTour, setLiveBoardsByTour] = useState<
@@ -344,7 +432,11 @@ export function RankingsSection({ data }: RankingsSectionProps) {
             {/* Dedicated Men's & Women's World Ranking Tabs */}
             <button
               type="button"
-              onClick={() => setActiveSubTab('MEN_WORLD')}
+              onClick={() => {
+                setActiveSubTab('MEN_WORLD');
+                setWorldFilter('ALL');
+                setWorldSearch('');
+              }}
               className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-bold transition sm:px-4 ${
                 activeSubTab === 'MEN_WORLD'
                   ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
@@ -357,13 +449,17 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                   activeSubTab === 'MEN_WORLD' ? 'text-[#BFD8CA]' : 'text-[#6A7D72]'
                 }`}
               >
-                OWGR Top 30
+                OWGR Top 100
               </span>
             </button>
 
             <button
               type="button"
-              onClick={() => setActiveSubTab('WOMEN_WORLD')}
+              onClick={() => {
+                setActiveSubTab('WOMEN_WORLD');
+                setWorldFilter('ALL');
+                setWorldSearch('');
+              }}
               className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-bold transition sm:px-4 ${
                 activeSubTab === 'WOMEN_WORLD'
                   ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
@@ -376,7 +472,7 @@ export function RankingsSection({ data }: RankingsSectionProps) {
                   activeSubTab === 'WOMEN_WORLD' ? 'text-[#BFD8CA]' : 'text-[#6A7D72]'
                 }`}
               >
-                Rolex Top 15
+                Rolex Top 100
               </span>
             </button>
           </div>
@@ -848,164 +944,318 @@ export function RankingsSection({ data }: RankingsSectionProps) {
         </>
       )}
 
-      {/* Dedicated Men's OWGR Top 30 Tab */}
-      {activeSubTab === 'MEN_WORLD' && (
-        <div className="min-w-0 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#14533C]/10 pb-3">
-            <div>
-              <h3 className="flex items-center gap-2 text-lg font-bold text-[#0E3B2B]">
-                <Crown className="h-5 w-5 text-[#C59B42]" />
-                男子世界排名 Top 30（OWGR）
-              </h3>
-              <p className="mt-0.5 text-[11px] text-[#64786D]">
-                Official World Golf Ranking · {data.menRankingAsOf} · 点击球员查看照片与介绍
-              </p>
-            </div>
-            <span className="rounded-full bg-[#0E3B2B] px-2.5 py-1 text-[10px] font-bold text-[#E5C16C]">
-              MEN&apos;S OWGR
-            </span>
-          </div>
+      {/* Dedicated Men's or Women's World Ranking Top 100 + All Ranked China Players Beyond #100 */}
+      {isWorldTab &&
+        (() => {
+          const isMen = activeSubTab === 'MEN_WORLD';
+          const top100Raw = isMen ? data.menWorldRanking : data.womenWorldRanking;
+          const chinaOutsideRaw = isMen
+            ? data.menChinaOutsideTop100 ?? []
+            : data.womenChinaOutsideTop100 ?? [];
+          const allInList = [...top100Raw, ...chinaOutsideRaw];
+          const topChinaRank =
+            allInList.find((item) => item.country === 'CHN')?.rank ?? null;
 
-          <div className="mt-3 grid grid-cols-1 gap-x-6 divide-y divide-[#14533C]/8 lg:grid-cols-2 lg:divide-y-0">
-            {data.menWorldRanking.map((item) => {
-              const isTop3 = item.rank <= 3;
-              return (
-                <button
-                  key={`men-${item.rank}`}
-                  type="button"
-                  onClick={() =>
+          const totalChinaCount = allInList.filter((item) => item.country === 'CHN').length;
+          const totalFavInTab = allInList.filter((item) =>
+            favoriteKeys.has(normalizeFavoritePlayerKey(item.player)),
+          ).length;
+
+          const q = worldSearch.trim().toLowerCase();
+          const matchItem = (item: WorldRankingEntry) => {
+            const isChina = item.country === 'CHN';
+            const isFav = favoriteKeys.has(normalizeFavoritePlayerKey(item.player));
+            if (worldFilter === 'FAVORITES' && !isFav) return false;
+            if (worldFilter === 'CHINA' && !isChina) return false;
+            if (!q) return true;
+            return (
+              item.player.toLowerCase().includes(q) ||
+              (item.playerZh || '').toLowerCase().includes(q) ||
+              item.country.toLowerCase().includes(q) ||
+              String(item.rank) === q
+            );
+          };
+
+          const filteredTop100 = top100Raw.filter(matchItem);
+          const filteredChinaOutside = chinaOutsideRaw.filter(matchItem);
+
+          const renderPlayerRow = (item: WorldRankingEntry, keyPrefix: string) => {
+            const isTop3 = item.rank <= 3;
+            const isChina = item.country === 'CHN';
+            const isTopChina = isChina && topChinaRank === item.rank;
+            const favKey = normalizeFavoritePlayerKey(item.player);
+            const isFav = favoriteKeys.has(favKey);
+            const isBusy = favoriteBusyKey === favKey;
+
+            // Dual distinct highlight colors:
+            // - Favorite only: Golden Amber (amber-50 + gold left bar)
+            // - China only: China Red (rose-50 + rose-500 left bar)
+            // - Both China & Favorite: Red left bar + Gold border + subtle rose-to-amber blend
+            const rowStyleClass =
+              isFav && isChina
+                ? 'border border-[#C59B42]/80 border-l-4 border-l-rose-500 bg-gradient-to-r from-rose-50 via-amber-50/90 to-amber-100/75 shadow-2xs'
+                : isFav
+                  ? 'border border-[#C59B42]/75 border-l-4 border-l-[#C59B42] bg-amber-50/95 shadow-2xs'
+                  : isChina
+                    ? 'border border-rose-200 border-l-4 border-l-rose-500 bg-rose-50/85'
+                    : 'border border-[#14533C]/10 bg-white hover:border-[#14533C]/25 hover:bg-[#F7F9F8]';
+
+            return (
+              <div
+                key={`${keyPrefix}-${item.rank}-${item.player}`}
+                role="button"
+                tabIndex={0}
+                onClick={() =>
+                  void handleOpenPlayerProfile({
+                    name: item.player,
+                    nameZh: item.playerZh,
+                    country: item.country,
+                    tourLabel: isMen ? 'PGA Tour' : 'LPGA Tour',
+                    rankBadge: isMen
+                      ? `男子世界排名 OWGR #${item.rank}`
+                      : `女子世界排名 Rolex #${item.rank}`,
+                  })
+                }
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
                     void handleOpenPlayerProfile({
                       name: item.player,
                       nameZh: item.playerZh,
                       country: item.country,
-                      tourLabel: 'PGA Tour',
-                      rankBadge: `男子世界排名 OWGR #${item.rank}`,
-                    })
+                      tourLabel: isMen ? 'PGA Tour' : 'LPGA Tour',
+                      rankBadge: isMen
+                        ? `男子世界排名 OWGR #${item.rank}`
+                        : `女子世界排名 Rolex #${item.rank}`,
+                    });
                   }
-                  className={`cursor-pointer flex w-full items-center justify-between gap-2 px-2 py-2.5 text-left text-xs transition hover:rounded-xl hover:bg-[#FAF7EE] lg:border-b lg:border-[#14533C]/8 ${
-                    item.rank === 1 ? 'rounded-xl bg-[#FAF7EE]' : ''
-                  }`}
-                >
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <span
-                      className={`font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
-                        item.rank === 1
-                          ? 'bg-[#C59B42] text-[#0E3B2B]'
-                          : isTop3
-                            ? 'bg-[#0E3B2B] text-[#E5C16C]'
+                }}
+                className={`cursor-pointer flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-xs transition ${rowStyleClass}`}
+              >
+                <div className="flex min-w-0 items-center gap-2">
+                  <span
+                    className={`font-mono-num flex h-6 min-w-[26px] shrink-0 items-center justify-center rounded-full px-1 text-[11px] font-extrabold ${
+                      item.rank === 1
+                        ? 'bg-[#C59B42] text-[#0E3B2B]'
+                        : isTop3
+                          ? 'bg-[#0E3B2B] text-[#E5C16C]'
+                          : isChina
+                            ? 'bg-rose-600 text-white'
                             : 'bg-[#EEF3F0] text-[#3A5145]'
-                      }`}
-                    >
-                      {item.rank}
-                    </span>
-                    <div className="min-w-0 truncate">
-                      <span className="font-bold text-[#14251D]">
+                    }`}
+                  >
+                    {item.rank}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1">
+                      <span className="truncate font-bold text-[#14251D]">
                         {COUNTRY_FLAG[item.country] || '⛳'} {item.player}
                       </span>
                       {item.playerZh && (
-                        <span className="ml-1.5 text-[11px] text-[#5B6E64]">{item.playerZh}</span>
-                      )}
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-1">
-                    <span className="font-mono-num rounded bg-[#F5F7F5] px-2 py-0.5 text-[11px] font-semibold text-[#475E52]">
-                      {item.country}
-                    </span>
-                    <ChevronRight className="h-3.5 w-3.5 text-[#9BB0A5]" />
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* Dedicated Women's Rolex World Rankings Top 15 Tab */}
-      {activeSubTab === 'WOMEN_WORLD' && (
-        <div className="min-w-0 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#14533C]/10 pb-3">
-            <div>
-              <h3 className="flex items-center gap-2 text-lg font-bold text-[#0E3B2B]">
-                <Sparkles className="h-5 w-5 text-[#C59B42]" />
-                女子世界排名 Top 15（Rolex Rankings）
-              </h3>
-              <p className="mt-0.5 text-[11px] text-[#64786D]">
-                Rolex Women&apos;s World Golf Rankings · {data.womenRankingAsOf} · 点击球员查看照片与介绍
-              </p>
-            </div>
-            <span className="rounded-full bg-[#C59B42] px-2.5 py-1 text-[10px] font-bold text-[#0E3B2B]">
-              WOMEN&apos;S ROLEX
-            </span>
-          </div>
-
-          <div className="mt-3 grid grid-cols-1 gap-x-6 divide-y divide-[#14533C]/8 lg:grid-cols-2 lg:divide-y-0">
-            {data.womenWorldRanking.map((item) => {
-              const isTop3 = item.rank <= 3;
-              const isChina = item.country === 'CHN';
-              return (
-                <button
-                  key={`women-${item.rank}`}
-                  type="button"
-                  onClick={() =>
-                    void handleOpenPlayerProfile({
-                      name: item.player,
-                      nameZh: item.playerZh,
-                      country: item.country,
-                      tourLabel: 'LPGA Tour',
-                      rankBadge: `女子世界排名 Rolex #${item.rank}`,
-                    })
-                  }
-                  className={`cursor-pointer flex w-full items-center justify-between gap-2 px-2 py-2.5 text-left text-xs transition hover:rounded-xl hover:bg-[#FAF7EE] lg:border-b lg:border-[#14533C]/8 ${
-                    item.rank === 1
-                      ? 'rounded-xl bg-[#FAF7EE]'
-                      : isChina
-                        ? 'rounded-xl bg-rose-50/70'
-                        : ''
-                  }`}
-                >
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <span
-                      className={`font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
-                        item.rank === 1
-                          ? 'bg-[#C59B42] text-[#0E3B2B]'
-                          : isTop3
-                            ? 'bg-[#0E3B2B] text-[#E5C16C]'
-                            : 'bg-[#EEF3F0] text-[#3A5145]'
-                      }`}
-                    >
-                      {item.rank}
-                    </span>
-                    <div className="min-w-0 truncate">
-                      <span className="font-bold text-[#14251D]">
-                        {COUNTRY_FLAG[item.country] || '⛳'} {item.player}
-                      </span>
-                      {item.playerZh && (
-                        <span className="ml-1.5 text-[11px] text-[#5B6E64]">{item.playerZh}</span>
+                        <span className="text-[11px] font-medium text-[#5B6E64]">
+                          {item.playerZh}
+                        </span>
                       )}
                       {isChina && (
-                        <span className="ml-1.5 rounded bg-rose-600 px-1.5 py-0.5 text-[9px] font-bold text-white">
-                          中国一姐
+                        <span className="rounded bg-rose-600 px-1.5 py-0.5 text-[9px] font-extrabold text-white">
+                          {isTopChina ? (isMen ? '中国一哥' : '中国一姐') : '中国'}
+                        </span>
+                      )}
+                      {isFav && (
+                        <span className="rounded bg-[#C59B42] px-1.5 py-0.5 text-[9px] font-extrabold text-[#0E3B2B]">
+                          已关注
                         </span>
                       )}
                     </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-1">
                     {item.points && (
-                      <span className="font-mono-num text-[11px] font-bold text-[#0E3B2B]">
-                        {item.points} 分
-                      </span>
+                      <div className="font-mono-num mt-0.5 text-[10px] text-[#64786D]">
+                        均分 {item.points}
+                        {item.change && item.change !== '-' && (
+                          <span
+                            className={`ml-1.5 font-bold ${
+                              item.change.startsWith('▲') ? 'text-emerald-700' : 'text-rose-600'
+                            }`}
+                          >
+                            {item.change}
+                          </span>
+                        )}
+                      </div>
                     )}
-                    <span className="font-mono-num rounded bg-[#F5F7F5] px-2 py-0.5 text-[11px] font-semibold text-[#475E52]">
-                      {item.country}
-                    </span>
-                    <ChevronRight className="h-3.5 w-3.5 text-[#9BB0A5]" />
                   </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
+                </div>
+
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <span className="font-mono-num hidden rounded bg-[#F5F7F5] px-1.5 py-0.5 text-[10px] font-semibold text-[#475E52] sm:inline">
+                    {item.country}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={isBusy}
+                    aria-label={isFav ? `取消关注 ${item.player}` : `关注 ${item.player}`}
+                    title={isFav ? '取消关注' : '点击爱心关注球星'}
+                    onClick={(e) =>
+                      void handleToggleFavorite(
+                        item.player,
+                        item.playerZh ? `${item.playerZh} (${item.player})` : item.player,
+                        e,
+                      )
+                    }
+                    className={`cursor-pointer flex h-7 w-7 items-center justify-center rounded-full border transition active:scale-90 ${
+                      isFav
+                        ? 'border-[#C59B42] bg-white shadow-2xs'
+                        : 'border-[#14533C]/15 bg-white/80 hover:border-rose-300 hover:bg-rose-50'
+                    }`}
+                  >
+                    <Heart
+                      className={`h-3.5 w-3.5 transition ${
+                        isFav
+                          ? 'fill-rose-500 text-rose-500'
+                          : 'text-[#8FA398] hover:text-rose-500'
+                      }`}
+                    />
+                  </button>
+                  <ChevronRight className="h-3.5 w-3.5 text-[#9BB0A5]" />
+                </div>
+              </div>
+            );
+          };
+
+          return (
+            <div className="min-w-0 space-y-4">
+              {favoriteToast && (
+                <div className="rounded-xl border border-[#C59B42]/55 bg-[#FAF7EE] px-3.5 py-2 text-xs font-bold text-[#0E3B2B] shadow-xs">
+                  {favoriteToast}
+                </div>
+              )}
+
+              <div className="min-w-0 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
+                {/* Header */}
+                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#14533C]/10 pb-3">
+                  <div>
+                    <h3 className="flex items-center gap-2 text-lg font-bold text-[#0E3B2B]">
+                      {isMen ? (
+                        <Crown className="h-5 w-5 text-[#C59B42]" />
+                      ) : (
+                        <Sparkles className="h-5 w-5 text-[#C59B42]" />
+                      )}
+                      {isMen
+                        ? `男子世界排名 Top ${top100Raw.length}（OWGR）`
+                        : `女子世界排名 Top ${top100Raw.length}（Rolex Rankings）`}
+                    </h3>
+                    <p className="mt-0.5 text-[11px] text-[#64786D]">
+                      {isMen ? 'Official World Golf Ranking' : "Rolex Women's World Golf Rankings"} ·{' '}
+                      {isMen ? data.menRankingAsOf : data.womenRankingAsOf} · 点击球员查看照片与档案
+                    </p>
+                  </div>
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
+                      isMen ? 'bg-[#0E3B2B] text-[#E5C16C]' : 'bg-[#C59B42] text-[#0E3B2B]'
+                    }`}
+                  >
+                    {isMen ? "MEN'S OWGR TOP 100" : "WOMEN'S ROLEX TOP 100"}
+                  </span>
+                </div>
+
+                {/* Color Legend + Filter & Search Toolbar */}
+                <div className="mt-3 flex flex-col gap-2.5 rounded-xl border border-[#14533C]/10 bg-[#FAF9F4] p-3">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-[#465B50]">
+                    <span className="inline-flex items-center gap-1.5 font-semibold">
+                      <span className="h-3 w-3 rounded-sm border border-[#C59B42] bg-amber-100" />
+                      金色高亮 = 我关注的球星（点右侧爱心，不限个数）
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-semibold">
+                      <span className="h-3 w-3 rounded-sm border border-rose-400 bg-rose-100" />
+                      中国红高亮 = 中国球员（含 100 名以外全部上榜球员）
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-wrap gap-1.5">
+                      {(
+                        [
+                          { id: 'ALL', label: `全部 (${allInList.length})` },
+                          { id: 'FAVORITES', label: `❤️ 我关注的 (${totalFavInTab})` },
+                          { id: 'CHINA', label: `🇨🇳 中国球员 (${totalChinaCount})` },
+                        ] as const
+                      ).map((f) => (
+                        <button
+                          key={f.id}
+                          type="button"
+                          onClick={() => setWorldFilter(f.id)}
+                          className={`cursor-pointer rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition ${
+                            worldFilter === f.id
+                              ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-xs'
+                              : 'border border-[#14533C]/15 bg-white text-[#3C5045] hover:border-[#C59B42]'
+                          }`}
+                        >
+                          {f.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="relative w-full sm:w-64">
+                      <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#64786D]" />
+                      <input
+                        type="text"
+                        value={worldSearch}
+                        onChange={(e) => setWorldSearch(e.target.value)}
+                        placeholder="搜索姓名 / 中文名 / 国家 / 排名..."
+                        className="w-full rounded-lg border border-[#14533C]/20 bg-white py-1.5 pr-3 pl-8 text-base text-[#14251D] focus:border-[#C59B42] focus:outline-none sm:text-xs"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Top 100 Grid */}
+                {filteredTop100.length > 0 ? (
+                  <div className="mt-3 grid grid-cols-1 gap-2 lg:grid-cols-2">
+                    {filteredTop100.map((item) => renderPlayerRow(item, isMen ? 'men' : 'women'))}
+                  </div>
+                ) : (
+                  <div className="mt-4 rounded-xl border border-dashed border-[#14533C]/20 bg-[#FAF9F4] py-6 text-center text-xs text-[#64786D]">
+                    {worldFilter === 'FAVORITES'
+                      ? 'Top 100 中暂无你关注的球星，点击任意球员右侧爱心 ❤️ 即可关注！'
+                      : 'Top 100 中暂无匹配该筛选条件的球员。'}
+                  </div>
+                )}
+
+                {/* All Officially Ranked Chinese Players Beyond Top 100 */}
+                {chinaOutsideRaw.length > 0 && (
+                  <div className="mt-6 border-t-2 border-rose-200 pt-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h4 className="flex items-center gap-1.5 text-sm font-extrabold text-rose-800 sm:text-base">
+                          <span>🇨🇳</span>
+                          <span>
+                            100 名以外中国{isMen ? '男子' : '女子'}球员（共 {chinaOutsideRaw.length} 位）
+                          </span>
+                        </h4>
+                        <p className="mt-0.5 text-[11px] text-[#64786D]">
+                          收录官方世界排名第 100 位以外全部有积分中国球手，按实时世界排名由高到低排列 · 支持点击查看人物卡片与爱心关注
+                        </p>
+                      </div>
+                      <span className="rounded-full bg-rose-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white">
+                        CHINA BEYOND #100
+                      </span>
+                    </div>
+
+                    {filteredChinaOutside.length > 0 ? (
+                      <div className="mt-3 grid grid-cols-1 gap-2 lg:grid-cols-2">
+                        {filteredChinaOutside.map((item) =>
+                          renderPlayerRow(item, isMen ? 'men-chn-out' : 'women-chn-out'),
+                        )}
+                      </div>
+                    ) : (
+                      <div className="mt-3 rounded-xl border border-dashed border-rose-200 bg-rose-50/40 py-4 text-center text-xs text-rose-700">
+                        100 名以外中国球员中暂无匹配当前筛选条件的结果。
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })()}
 
       {/* Clickable Event Detail Modal (Portaled to document.body so iPhone edges align 100% cleanly!) */}
       {selectedEventModal &&
@@ -1257,6 +1507,22 @@ export function RankingsSection({ data }: RankingsSectionProps) {
         loading={playerModalLoading}
         profile={activePlayerProfile}
         countryFlag={activePlayerFlag}
+        isFavorited={
+          activePlayerProfile
+            ? favoriteKeys.has(normalizeFavoritePlayerKey(activePlayerProfile.nameEn))
+            : false
+        }
+        onToggleFavorite={
+          activePlayerProfile
+            ? () =>
+                void handleToggleFavorite(
+                  activePlayerProfile.nameEn,
+                  activePlayerProfile.nameZh
+                    ? `${activePlayerProfile.nameZh} (${activePlayerProfile.nameEn})`
+                    : activePlayerProfile.nameEn,
+                )
+            : undefined
+        }
         onClose={() => setPlayerModalOpen(false)}
       />
     </section>

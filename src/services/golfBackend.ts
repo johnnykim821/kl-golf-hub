@@ -52,6 +52,7 @@ const LOCAL_MASTERS_SCORES_KEY = 'kl_golf_local_masters_scores_v1';
 const LOCAL_MASTERS_BETS_KEY = 'kl_golf_local_masters_bets_v1';
 const LOCAL_PAGE_VIEWS_KEY = 'kl_golf_local_page_views_v1';
 const LOCAL_EVENT_CHEERS_KEY = 'kl_golf_local_event_cheers_v1';
+const LOCAL_FAVORITE_PLAYERS_KEY = 'kl_golf_local_favorite_players_v1';
 const LOCAL_GUEST_ID_KEY = 'kl_golf_guest_browser_id_v1';
 const LOCAL_GUEST_MAP_KEY = 'kl_golf_local_guest_nums_v1';
 
@@ -1918,4 +1919,113 @@ export async function cancelMastersBet(params: {
   const nextBets = bets.filter((b) => b.bettorUserId !== userId);
   writeJson(LOCAL_MASTERS_BETS_KEY, nextBets);
   return { bets: nextBets, scope: 'local' };
+}
+
+// ============================================================================
+// User Favorite Pro Golfers (Unlimited per Registered Account)
+// ============================================================================
+
+export function normalizeFavoritePlayerKey(playerName: string): string {
+  return playerName
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\([^)]*\)/g, '')
+    .replace(/（[^）]*）/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function readLocalFavoritesForUser(userId: string): string[] {
+  const map = readJson<Record<string, string[]>>(LOCAL_FAVORITE_PLAYERS_KEY, {});
+  return Array.isArray(map[userId]) ? map[userId] : [];
+}
+
+function writeLocalFavoritesForUser(userId: string, list: string[]): void {
+  const map = readJson<Record<string, string[]>>(LOCAL_FAVORITE_PLAYERS_KEY, {});
+  map[userId] = list;
+  writeJson(LOCAL_FAVORITE_PLAYERS_KEY, map);
+}
+
+export async function fetchMyFavoritePlayers(
+  currentUser: AuthUser | null,
+): Promise<string[]> {
+  if (!currentUser) return [];
+  const localList = readLocalFavoritesForUser(currentUser.id);
+
+  if (STORAGE_MODE === 'supabase') {
+    const token = getStoredToken();
+    if (!token) return localList;
+    try {
+      const cloudList = await supabaseRpc<string[]>('kl_get_my_favorite_players', {
+        p_token: token,
+      });
+      if (Array.isArray(cloudList)) {
+        writeLocalFavoritesForUser(currentUser.id, cloudList);
+        return cloudList;
+      }
+    } catch {
+      // Fall back gracefully if upgrade_favorites.sql has not been executed yet
+      return localList;
+    }
+  }
+  return localList;
+}
+
+export async function toggleFavoritePlayer(params: {
+  currentUser: AuthUser | null;
+  playerName: string;
+}): Promise<{
+  action: 'added' | 'removed';
+  favorites: string[];
+  scope: 'cloud' | 'local';
+}> {
+  if (!params.currentUser) {
+    throw new Error('请先登录后再关注喜欢的球星');
+  }
+  const key = normalizeFavoritePlayerKey(params.playerName);
+  if (!key) {
+    throw new Error('无效的球员名称');
+  }
+
+  const toggleLocal = () => {
+    const prev = readLocalFavoritesForUser(params.currentUser!.id);
+    const exists = prev.includes(key);
+    const next = exists ? prev.filter((k) => k !== key) : [key, ...prev];
+    writeLocalFavoritesForUser(params.currentUser!.id, next);
+    return {
+      action: (exists ? 'removed' : 'added') as 'added' | 'removed',
+      favorites: next,
+      scope: 'local' as const,
+    };
+  };
+
+  if (STORAGE_MODE === 'supabase') {
+    const token = getStoredToken();
+    if (!token) throw new Error('登录状态已失效，请重新登录');
+    try {
+      const res = await supabaseRpc<{
+        action: 'added' | 'removed';
+        favorites: string[];
+      }>('kl_toggle_favorite_player', {
+        p_token: token,
+        p_player_key: key,
+        p_player_name: params.playerName.trim().slice(0, 120),
+      });
+      const favs = Array.isArray(res.favorites) ? res.favorites : [];
+      writeLocalFavoritesForUser(params.currentUser.id, favs);
+      return { action: res.action, favorites: favs, scope: 'cloud' };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (
+        msg.includes('kl_toggle_favorite_player') &&
+        (msg.includes('Could not find') || msg.includes('does not exist') || msg.includes('PGRST202'))
+      ) {
+        return toggleLocal();
+      }
+      throw err;
+    }
+  }
+
+  return toggleLocal();
 }

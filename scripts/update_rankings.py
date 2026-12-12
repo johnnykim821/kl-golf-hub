@@ -9,8 +9,11 @@ KL Fairway Golf Tour, Live Leaderboard & World Rankings Auto-Updater
 - Zero third-party pip dependencies (pure Python stdlib).
 """
 
+import csv
 import datetime
+import io
 import json
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -28,8 +31,16 @@ TOUR_ENDPOINTS = {
 
 OWGR_API = (
     "https://apiweb.owgr.com/api/owgr/rankings/getRankings"
-    "?regionId=0&pageSize=30&pageNumber=1&countryId=0&sortString=Rank+ASC"
+    "?regionId=0&pageSize=100&pageNumber=1&countryId=0&sortString=Rank+ASC"
 )
+
+OWGR_CHINA_API = (
+    "https://apiweb.owgr.com/api/owgr/rankings/getRankings"
+    "?regionId=0&pageSize=200&pageNumber=1&countryId=45&sortString=Rank+ASC"
+)
+
+WWGR_RANKINGS_URL = "https://www.wwgr.net/rankings"
+WWGR_CSV_TEMPLATE = "https://www.wwgr.net/reports/weekrankings?weekId={week_id}&format=csv"
 
 KNOWN_ZH_NAMES = {
     "Scottie Scheffler": "斯科蒂·舍夫勒",
@@ -74,6 +85,110 @@ KNOWN_ZH_NAMES = {
     "Shane Lowry": "肖恩·劳瑞",
     "Jordan Spieth": "乔丹·斯皮思",
     "Akshay Bhatia": "阿克沙伊·巴蒂亚",
+    # Chinese Men's Golfers
+    "Haotong Li": "李昊桐",
+    "Marty Dou Zecheng": "窦泽成",
+    "Zecheng Dou": "窦泽成",
+    "Zhou Yanhan": "周彦含",
+    "Yanhan Zhou": "周彦含",
+    "Ding Wenyi": "丁文一",
+    "Wenyi Ding": "丁文一",
+    "Wu Ashun": "吴阿顺",
+    "Ashun Wu": "吴阿顺",
+    "Yechun Carl Yuan": "袁也淳",
+    "Carl Yuan": "袁也淳",
+    "Zheng Sampson Yunhe": "郑蕴和",
+    "Sampson Zheng": "郑蕴和",
+    "Bo Peng": "彭博",
+    "Peng Bo": "彭博",
+    "Bowen Chai": "柴博文",
+    "Zihao Jin": "金子豪",
+    "Jin Zihao": "金子豪",
+    "Andi Xu": "徐安迪",
+    "Charles Wang": "王首谦",
+    "Xiao Bowen": "肖博文",
+    "Cao Tommy Senshou": "曹一",
+    "Lin Yuxin": "林钰鑫",
+    "Yuxin Lin": "林钰鑫",
+    "Zhang Xinjun": "张新军",
+    "Xinjun Zhang": "张新军",
+    "Chen Guxin": "陈顾新",
+    "Guxin Chen": "陈顾新",
+    "Ye Wocheng": "叶沃诚",
+    "Bai Zhengkai": "白政恺",
+    "Liu Yanwei": "刘晏玮",
+    "Zhang Huilin": "张蕙麟",
+    "Luo Xuewen": "罗学文",
+    "Wu Hongfu": "吴红富",
+    "Zhou Guowu": "周国武",
+    "Chang Yike": "昌熙桓",
+    # Women's Global Stars & Chinese Women's Golfers
+    "Nelly Korda": "内莉·科达",
+    "Jeeno Thitikul": "阿塔雅·提提库",
+    "Atthaya Thitikul": "阿塔雅·提提库",
+    "Lydia Ko": "高宝璟",
+    "Ruoning Yin": "殷若宁",
+    "Haeran Ryu": "柳鲑澜",
+    "Hae Ran Ryu": "柳鲑澜",
+    "Hannah Green": "汉娜·格林",
+    "Ayaka Furue": "古江彩佳",
+    "Miyu Yamashita": "山下美梦有",
+    "Hyojoo Kim": "金孝周",
+    "Hyo Joo Kim": "金孝周",
+    "Jin Young Ko": "高真荣",
+    "Lilia Vu": "莉莉娅·乌",
+    "Celine Boutier": "席琳·波蒂尔",
+    "Charley Hull": "查莉·赫尔",
+    "Mao Saigo": "西乡真央",
+    "Minjee Lee": "李旻智",
+    "Rio Takeda": "竹田丽央",
+    "Angel Yin": "殷小雯/安吉尔·殷",
+    "Maja Stark": "玛雅·斯塔克",
+    "Lauren Coughlin": "劳伦·考夫林",
+    "Yuka Saso": "笹生优花",
+    "Brooke Henderson": "布鲁克·亨德森",
+    "Brooke M. Henderson": "布鲁克·亨德森",
+    "Hye-Jin Choi": "崔慧珍",
+    "Hye Jin Choi": "崔慧珍",
+    "Sei Young Kim": "金世煐",
+    "A Lim Kim": "金阿林",
+    "Ina Yoon": "尹伊娜",
+    "Nasa Hataoka": "畑冈奈纱",
+    "Chisato Iwai": "岩井千怜",
+    "Akie Iwai": "岩井明爱",
+    "Linn Grant": "林恩·格兰特",
+    "Esther Henseleit": "埃丝特·亨塞莱特",
+    "Yan Liu": "刘艳",
+    "Miranda Wang": "王馨迎",
+    "Ruixin Liu": "刘瑞欣",
+    "Mary Liu": "刘依一",
+    "Weiwei Zhang": "张维维",
+    "Yu Liu": "刘钰",
+    "Yujie Liu": "刘宇婕",
+    "Michelle Zhang": "张雅惠",
+    "Yijia Ren": "任怡嘉",
+    "Liqi Zeng": "曾莉棋",
+    "Ying Xu": "许赢",
+    "Shuying Li": "李淑瑛",
+    "Yuli Shi": "石昱莉",
+    "Zixuan Wang": "王子璇",
+    "Shiyuan Zhou": "周诗媛",
+    "Yuting Shi": "石昱婷",
+    "Yuai Ji": "纪钰爱",
+    "Haruka Morita": "鲁婉遥",
+    "Xiaowen Yin": "殷小雯",
+    "Xiang Sui": "隋响",
+    "Yahui Zhang": "张雅惠",
+    "Runzhi Pang": "庞润芝",
+    "Muni He": "何沐妮",
+    "Xiyu Lin": "林希妤",
+    "Jing Yan": "阎菁",
+    "Xinyu Liu": "刘心语",
+    "Yue Zhang": "张玥",
+    "Siyun Liu": "刘思芸",
+    "Wenbo Liu": "刘文博",
+    "Xinyi Wang": "王心怡",
+    "Zhiying Lin": "林芊惠",
 }
 
 COUNTRY_NAME_TO_CODE = {
@@ -366,6 +481,64 @@ def sync_tour_events(tour_obj: dict, espn_data: dict) -> bool:
     return changed
 
 
+def fetch_text(url: str) -> str | None:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return resp.read().decode("utf-8", errors="ignore")
+    except Exception as exc:
+        print(f"[WARN] Failed to fetch {url}: {exc}", file=sys.stderr)
+        return None
+
+
+def parse_owgr_row(row: dict, zh_map: dict[str, str]) -> dict | None:
+    rank = int(row.get("rank") or 0)
+    last_rank = int(row.get("lastWeekRank") or rank)
+    player_obj = row.get("player") or {}
+    full_name = (player_obj.get("fullName") or "").strip()
+    if not rank or not full_name:
+        return None
+
+    country_obj = player_obj.get("country") or {}
+    country_code = (
+        country_obj.get("iocCode")
+        or country_obj.get("code3")
+        or normalize_country(country_obj.get("name") or "")
+    )
+    c_name = (country_obj.get("name") or "").lower()
+    if c_name == "england":
+        country_code = "ENG"
+    elif c_name == "northern ireland":
+        country_code = "NIR"
+    elif c_name == "scotland":
+        country_code = "SCO"
+    elif c_name == "wales":
+        country_code = "WAL"
+
+    pts_avg = row.get("pointsAverage")
+    pts_str = f"{float(pts_avg):.2f}" if isinstance(pts_avg, (int, float)) else None
+
+    diff = last_rank - rank
+    if diff > 0:
+        change_str = f"▲{diff}"
+    elif diff < 0:
+        change_str = f"▼{abs(diff)}"
+    else:
+        change_str = "-"
+
+    entry: dict = {
+        "rank": rank,
+        "player": full_name,
+        "country": country_code,
+    }
+    if zh_map.get(full_name):
+        entry["playerZh"] = zh_map[full_name]
+    if pts_str:
+        entry["points"] = pts_str
+    entry["change"] = change_str
+    return entry
+
+
 def sync_owgr_men_rankings(data: dict) -> bool:
     owgr = fetch_json(OWGR_API)
     if not owgr or not owgr.get("rankingsList"):
@@ -373,60 +546,128 @@ def sync_owgr_men_rankings(data: dict) -> bool:
 
     existing_zh = {
         item.get("player", ""): item.get("playerZh", "")
-        for item in data.get("menWorldRanking", [])
+        for item in (data.get("menWorldRanking", []) + data.get("menChinaOutsideTop100", []))
         if item.get("playerZh")
     }
     zh_map = {**KNOWN_ZH_NAMES, **existing_zh}
 
     updated_list = []
-    for row in owgr["rankingsList"][:30]:
-        rank = int(row.get("rank") or 0)
-        last_rank = int(row.get("lastWeekRank") or rank)
-        player_obj = row.get("player") or {}
-        full_name = (player_obj.get("fullName") or "").strip()
-        if not rank or not full_name:
-            continue
+    top100_names = set()
+    for row in owgr["rankingsList"][:100]:
+        entry = parse_owgr_row(row, zh_map)
+        if entry:
+            updated_list.append(entry)
+            top100_names.add(entry["player"].lower())
 
-        country_obj = player_obj.get("country") or {}
-        country_code = (
-            country_obj.get("iocCode")
-            or country_obj.get("code3")
-            or normalize_country(country_obj.get("name") or "")
-        )
-        # Keep England / Northern Ireland crisp flags
-        if (country_obj.get("name") or "").lower() == "england":
-            country_code = "ENG"
-        elif (country_obj.get("name") or "").lower() == "northern ireland":
-            country_code = "NIR"
+    # Also pull ALL officially ranked Chinese men players beyond #100 (countryId=45, points > 0)
+    chn_outside = []
+    owgr_chn = fetch_json(OWGR_CHINA_API)
+    if owgr_chn and owgr_chn.get("rankingsList"):
+        for row in owgr_chn["rankingsList"]:
+            rank = int(row.get("rank") or 0)
+            pts = row.get("pointsAverage") or 0
+            if rank <= 100 or not isinstance(pts, (int, float)) or pts <= 0:
+                continue
+            entry = parse_owgr_row(row, zh_map)
+            if entry and entry["player"].lower() not in top100_names:
+                entry["country"] = "CHN"
+                chn_outside.append(entry)
 
-        pts_avg = row.get("pointsAverage")
-        pts_str = f"{float(pts_avg):.2f}" if isinstance(pts_avg, (int, float)) else None
-
-        diff = last_rank - rank
-        if diff > 0:
-            change_str = f"▲{diff}"
-        elif diff < 0:
-            change_str = f"▼{abs(diff)}"
-        else:
-            change_str = "-"
-
-        entry = {
-            "rank": rank,
-            "player": full_name,
-            "country": country_code,
-        }
-        if zh_map.get(full_name):
-            entry["playerZh"] = zh_map[full_name]
-        if pts_str:
-            entry["points"] = pts_str
-        entry["change"] = change_str
-        updated_list.append(entry)
-
-    if len(updated_list) >= 10:
+    if len(updated_list) >= 50:
         data["menWorldRanking"] = updated_list
+        if chn_outside:
+            data["menChinaOutsideTop100"] = chn_outside
         myt = datetime.timezone(datetime.timedelta(hours=8))
         today_str = datetime.datetime.now(myt).strftime("%Y-%m-%d")
         data["menRankingAsOf"] = f"{today_str} (OWGR 官方实时同步)"
+        print(f"[OK] OWGR Men synced: Top {len(updated_list)} + {len(chn_outside)} CHN outside Top 100")
+        return True
+    return False
+
+
+def sync_wwgr_women_rankings(data: dict) -> bool:
+    landing = fetch_text(WWGR_RANKINGS_URL)
+    if not landing:
+        return False
+    m = re.search(r"/reports/weekrankings\?weekId=(\d+)", landing)
+    if not m:
+        print("[WARN] Could not find WWGR weekId on wwgr.net", file=sys.stderr)
+        return False
+    week_id = m.group(1)
+    csv_txt = fetch_text(WWGR_CSV_TEMPLATE.format(week_id=week_id))
+    if not csv_txt:
+        return False
+
+    existing_zh = {
+        item.get("player", ""): item.get("playerZh", "")
+        for item in (data.get("womenWorldRanking", []) + data.get("womenChinaOutsideTop100", []))
+        if item.get("playerZh")
+    }
+    zh_map = {**KNOWN_ZH_NAMES, **existing_zh}
+
+    lines = csv_txt.splitlines()
+    as_of_date = ""
+    if lines:
+        dm = re.search(r"as of\s+(\d{1,2})/(\d{1,2})/(\d{4})", lines[0], re.I)
+        if dm:
+            as_of_date = f"{dm.group(3)}-{int(dm.group(1)):02d}-{int(dm.group(2)):02d}"
+
+    # Find CSV header line starting with Week,WwgrId,Rank
+    start_idx = 0
+    for idx, line in enumerate(lines[:5]):
+        if line.strip().lower().startswith("week,"):
+            start_idx = idx
+            break
+
+    reader = csv.DictReader(io.StringIO("\n".join(lines[start_idx:])))
+    top100 = []
+    chn_outside = []
+    for row in reader:
+        try:
+            rank = int((row.get("Rank") or "0").strip())
+        except ValueError:
+            continue
+        name = (row.get("Name") or "").strip()
+        country = normalize_country(row.get("Country") or "")
+        if not rank or not name:
+            continue
+
+        avg_raw = (row.get("AveragePoints") or "").strip()
+        try:
+            pts_str = f"{float(avg_raw):.2f}" if avg_raw else None
+        except ValueError:
+            pts_str = None
+
+        wc_raw = (row.get("WeekChange") or "0").strip()
+        try:
+            wc = int(wc_raw)
+        except ValueError:
+            wc = 0
+        change_str = f"▲{wc}" if wc > 0 else (f"▼{abs(wc)}" if wc < 0 else "-")
+
+        entry: dict = {
+            "rank": rank,
+            "player": name,
+            "country": country,
+        }
+        if zh_map.get(name):
+            entry["playerZh"] = zh_map[name]
+        if pts_str:
+            entry["points"] = pts_str
+        entry["change"] = change_str
+
+        if rank <= 100:
+            top100.append(entry)
+        elif country == "CHN":
+            chn_outside.append(entry)
+
+    if len(top100) >= 50:
+        data["womenWorldRanking"] = top100
+        data["womenChinaOutsideTop100"] = chn_outside
+        myt = datetime.timezone(datetime.timedelta(hours=8))
+        date_label = as_of_date or datetime.datetime.now(myt).strftime("%Y-%m-%d")
+        data["womenRankingAsOf"] = f"{date_label} (Rolex WWGR 官方实时同步)"
+        print(f"[OK] WWGR Women synced: Top {len(top100)} + {len(chn_outside)} CHN outside Top 100")
         return True
     return False
 
@@ -448,6 +689,9 @@ def main() -> int:
             any_updated = True
 
     if sync_owgr_men_rankings(data):
+        any_updated = True
+
+    if sync_wwgr_women_rankings(data):
         any_updated = True
 
     if any_updated:

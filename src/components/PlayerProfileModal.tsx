@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Award, Briefcase, Flame, Loader2, Sparkles, Trophy, User } from 'lucide-react';
+import { Award, Briefcase, Flame, Heart, Loader2, Sparkles, Trophy, User } from 'lucide-react';
 import {
   PLAYER_PROFILES_UPDATED_AT,
   type ResolvedPlayerProfile,
@@ -11,6 +11,8 @@ interface PlayerProfileModalProps {
   loading: boolean;
   profile: ResolvedPlayerProfile | null;
   countryFlag: string;
+  isFavorited?: boolean;
+  onToggleFavorite?: () => void;
   onClose: () => void;
 }
 
@@ -19,6 +21,8 @@ export function PlayerProfileModal({
   loading,
   profile,
   countryFlag,
+  isFavorited = false,
+  onToggleFavorite,
   onClose,
 }: PlayerProfileModalProps) {
   const [imgStage, setImgStage] = useState<'primary' | 'fallback' | 'none'>('primary');
@@ -102,13 +106,33 @@ export function PlayerProfileModal({
               <User className="h-3 w-3" />
               {profile?.rankBadge || '职业球星档案'}
             </span>
-            <button
-              type="button"
-              onClick={onClose}
-              className="cursor-pointer shrink-0 rounded-lg bg-[#C59B42] px-3.5 py-1.5 text-xs font-extrabold text-[#0E3B2B] shadow-xs transition hover:bg-[#D8B25C]"
-            >
-              关闭
-            </button>
+            <div className="flex shrink-0 items-center gap-2">
+              {onToggleFavorite && profile && (
+                <button
+                  type="button"
+                  onClick={onToggleFavorite}
+                  className={`cursor-pointer inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-extrabold transition ${
+                    isFavorited
+                      ? 'border-[#E5C16C] bg-[#FAF2DC] text-[#7A5913]'
+                      : 'border-white/25 bg-white/10 text-white hover:bg-white/20'
+                  }`}
+                >
+                  <Heart
+                    className={`h-3.5 w-3.5 ${
+                      isFavorited ? 'fill-rose-500 text-rose-500' : 'text-white'
+                    }`}
+                  />
+                  {isFavorited ? '已关注' : '关注'}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                className="cursor-pointer shrink-0 rounded-lg bg-[#C59B42] px-3.5 py-1.5 text-xs font-extrabold text-[#0E3B2B] shadow-xs transition hover:bg-[#D8B25C]"
+              >
+                关闭
+              </button>
+            </div>
           </div>
 
           {loading ? (
