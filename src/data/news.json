@@ -1,7 +1,52 @@
 {
-  "updatedAt": "2026-12-13 06:31 MYT",
-  "updatedBy": "本地 Ollama (qwen3.5:9b)",
+  "updatedAt": "2026-12-13 17:24 MYT",
+  "updatedBy": "GitHub Actions RSS 自动同步",
   "items": [
+    {
+      "id": "rss-bfc7354f979c",
+      "category": "PLAYERS",
+      "titleZh": "[球星动态] AfrAsia Bank Mauritius Open Prize Money Payout 2026",
+      "titleEn": "AfrAsia Bank Mauritius Open Prize Money Payout 2026",
+      "summaryZh": "There's more money on offer than a year ago at the AfrAsia Bank Mauritius Open. Here are all the details",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-13",
+      "url": "https://www.golfmonthly.com/news/afrasia-bank-mauritius-open-prize-money-payout-2026",
+      "tags": [
+        "球星动态",
+        "Golf Monthly"
+      ]
+    },
+    {
+      "id": "rss-02b3cb60a228",
+      "category": "DP_WORLD",
+      "titleZh": "[DP 欧巡赛] Woad and Fitzpatrick tie foursomes record for three-shot lead in mixed team event",
+      "titleEn": "Woad and Fitzpatrick tie foursomes record for three-shot lead in mixed team event",
+      "summaryZh": "English duo Alex Fitzpatrick and Lottie Woad finished their final seven holes in seven-under par to tie the foursomes record with an eight-under 64 and open up a three-shot lead at the Grant Thornton Invitational.",
+      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-12",
+      "url": "https://www.skysports.com/golf/news/12176/13623053/grant-thornton-invitational-lottie-woad-and-alex-fitzpatrick-tie-foursomes-record-to-take-three-shot-lead-in-mixed-team-event",
+      "tags": [
+        "DP 欧巡赛",
+        "Sky Sports Golf"
+      ]
+    },
+    {
+      "id": "rss-73143882c7bf",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] Ex-LIV star says bankrupt league owes him $25 million",
+      "titleEn": "Ex-LIV star says bankrupt league owes him $25 million",
+      "summaryZh": "Talor Gooch filed a claim for $25 million in unpaid wages against LIV shortly before a bankruptcy deadline. The post Ex-LIV star says bankrupt league owes him $25 million appeared first on Golf .",
+      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-12",
+      "url": "https://golf.com/news/talor-gooch-liv-owes-25-million/",
+      "tags": [
+        "PGA 巡回赛",
+        "Golf.com"
+      ]
+    },
     {
       "id": "rss-7863c46e0406",
       "category": "GEAR",
@@ -35,19 +80,18 @@
       ]
     },
     {
-      "id": "rss-fc29fb96e048",
-      "category": "LPGA",
-      "titleZh": "林希妤与布劳恩搭档出战格兰特桑顿邀请赛：盘点二人球包配置",
-      "titleEn": "Lydia Ko and Blades Brown team up: WITB at the Grant Thornton Invitational",
-      "summaryZh": "LPGA 球星林希妤（Lydia Ko）与教练布莱德斯·布劳恩（Blades Brown）将携手亮相本周的格兰特桑顿邀请赛。文章详细盘点了两人在周末赛事中携带的一号木、球道木、铁杆及挖起杆等全套装备配置。此次 WITB 展示为关注职业球员选杆策略的球友提供了宝贵的参考视角。",
-      "keyTakeaway": "球友启示：观察林希妤在长草区与短洞的实战选杆，能让我们更直观地理解顶级选手如何平衡攻守以应对不同果岭速度。",
-      "source": "Golf.com",
+      "id": "rss-1b00306dfbb5",
+      "category": "PGA",
+      "titleZh": "[PGA 巡回赛] Golfer Who Heckled Rory McIlroy In Contention At PGA Tour Q-School",
+      "titleEn": "Golfer Who Heckled Rory McIlroy In Contention At PGA Tour Q-School",
+      "summaryZh": "Luke Potter, who heckled Rory McIlroy at a practice round for the 2025 Players Championship, is just 18 holes away from a PGA Tour card",
+      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "source": "Golf Monthly",
       "publishedAt": "2026-12-12",
-      "url": "https://golf.com/gear/lydia-ko-blades-brown-witb-grant-thornton-invitational/",
+      "url": "https://www.golfmonthly.com/news/golfer-who-heckled-rory-mcilroy-in-contention-at-q-school",
       "tags": [
-        "LPGA",
-        "林希妤",
-        "格兰特桑顿邀请赛"
+        "PGA 巡回赛",
+        "Golf Monthly"
       ]
     },
     {
@@ -64,38 +108,6 @@
         "LPGA",
         "奖金分析",
         "职业球员收入"
-      ]
-    },
-    {
-      "id": "rss-2db0d36e4a5e",
-      "category": "PLAYERS",
-      "titleZh": "古奇赶在截止日前提交索赔，LIV 高尔夫破产程序持续中",
-      "titleEn": "Talor Gooch Beats Deadline To File $25m Claim Against LIV Golf",
-      "summaryZh": "美国球员泰勒·古奇（Talor Gooch）据报道已在债权人申报的最后一天提交了高达 2500 万美元的索赔申请。此举发生在 LIV 高尔夫破产程序持续推进的背景下，显示出该赛事在财务重组过程中的关键节点。作为 PGA Tour 与 LIV Golf 之间的法律博弈之一，此事件引发了业内外对球员权益保障及赛事稳定性的关注。",
-      "keyTakeaway": "球友启示：职业赛场的风暴虽远在天边，但选杆时更要像古奇一样，在规则截止线前果断锁定适合自己的装备，别让犹豫耽误了开球时机。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-12",
-      "url": "https://www.golfmonthly.com/news/talor-gooch-beats-deadline-to-file-usd25m-claim-against-liv-golf",
-      "tags": [
-        "LIV Golf",
-        "破产重组",
-        "球员索赔"
-      ]
-    },
-    {
-      "id": "rss-4db8842c1c00",
-      "category": "PLAYERS",
-      "titleZh": "圣安东尼奥废弃帕尔默球场会所遭火灾损毁",
-      "titleEn": "Fire Damages Clubhouse At Abandoned Arnold Palmer-Designed Golf Course",
-      "summaryZh": "位于德克萨斯州圣安东尼奥的拉坎特拉前阿诺德·帕尔默设计球场，其会所建筑近日遭受火灾严重破坏。该场地虽已废弃，但作为帕尔默大师的作品，此次事件再次引发了对高尔夫设施维护与遗产保护的讨论。",
-      "keyTakeaway": "球友启示：无论球场是否运营，热爱高尔夫的人都要时刻关注环境安全，毕竟一场意外可能让梦想中的练习场瞬间消失。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-12",
-      "url": "https://www.golfmonthly.com/news/fire-damages-clubhouse-at-abandoned-arnold-palmer-designed-golf-course",
-      "tags": [
-        "赛事",
-        "帕尔默",
-        "设施保护"
       ]
     },
     {
@@ -160,22 +172,6 @@
         "球具评测",
         "高尔夫球鞋",
         "圣诞促销"
-      ]
-    },
-    {
-      "id": "rss-2894338b621c",
-      "category": "LPGA",
-      "titleZh": "儿时好友携手领跑：Koivun 与 Romero 在格兰特桑顿邀请赛暂居榜首",
-      "titleEn": "Childhood friends Koivun, Romero tie for Grant Thornton lead",
-      "summaryZh": "童年挚友杰克逊·科伊文（Jackson Koivun）与基亚拉·罗梅罗（Kiara Romero）在格兰特桑顿邀请赛中并列领先。这项赛事采用独特的双人组队模式，由 PGA 巡回赛职业选手与 LPGA 职业选手搭档竞技。两位好友的默契配合成为本届比赛的一大看点。",
-      "keyTakeaway": "球友启示：业余组队的最大优势往往不在技术互补，而在于无需磨合的信任感——找个能聊家常的搭档，推杆时眼神交流都能减少失误。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-11",
-      "url": "https://www.espn.com/golf/story/_/id/50754917/jackson-koivun-kiara-romero-team-share-grant-thornton-lead",
-      "tags": [
-        "LPGA",
-        "格兰特桑顿邀请赛",
-        "双人组队"
       ]
     },
     {

@@ -1,7 +1,20 @@
 {
-  "updatedAt": "2026-12-13 11:24 MYT",
+  "updatedAt": "2026-12-13 17:24 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-7863c46e0406",
+      "brand": "FootJoy",
+      "category": "shoe",
+      "categoryLabel": "球鞋",
+      "titleZh": "【FootJoy · 球鞋】My first pair of Footjoys in 3 years didn't disappoint | Footjoy Hyperflex 2027",
+      "titleEn": "My first pair of Footjoys in 3 years didn't disappoint | Footjoy Hyperflex 2027",
+      "summaryZh": "The 2027 Footjoy Hyperflex was designed to provide athletic-minded golfers with a stable yet comfortable platform. The post My first pair of Footjoys in...",
+      "publishedAt": "2026-12-13",
+      "source": "Golf.com",
+      "url": "https://golf.com/gear/shoes/footjoy-2027-hyperflex-golf-shoes-jt/",
+      "image": "gear/7863c46e0406.webp"
+    },
     {
       "id": "gear-b815c685ee5b",
       "brand": "TaylorMade",
@@ -28,21 +41,8 @@
       "image": "gear/c15c8f13f64c.jpg"
     },
     {
-      "id": "gear-47f50c9c1d61",
-      "brand": "Callaway",
-      "category": "fairway",
-      "categoryLabel": "球道木",
-      "titleZh": "Callaway Quantum Mini Spinner 实测均分 92/100：6 名测试者全员留包",
-      "titleEn": "Callaway Quantum Mini Spinner Review: Why All Six Forum Testers Kept It",
-      "summaryZh": "MyGolfSpy 论坛 6 名实测球友全部决定将 Callaway 2026 新款 Quantum Mini Spinner 留入球包，平均评分高达 92/100，直接替代了他们原本的 4 号铁、小鸡腿或 5/7 号木。",
-      "publishedAt": "2026-12-11",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/callaway-quantum-mini-spinner-review-why-all-six-forum-testers-kept-it/",
-      "image": "gear/47f50c9c1d61.jpg"
-    },
-    {
       "id": "gear-40c8366ea4f7",
-      "brand": "综合实测",
+      "brand": "综合新品",
       "category": "wedge",
       "categoryLabel": "挖起杆",
       "titleZh": "2026 挖起杆与高尔夫球实测：选对球比换挖起杆更影响果岭边弹道",
@@ -54,17 +54,17 @@
       "image": "gear/40c8366ea4f7.jpg"
     },
     {
-      "id": "gear-327c572f5e63",
-      "brand": "TaylorMade",
-      "category": "putter",
-      "categoryLabel": "推杆",
-      "titleZh": "深度解析：为何 TaylorMade Spider Tour X 让舍夫勒彻底蜕变称霸",
-      "titleEn": "Why the TaylorMade Spider works so well for Scottie Scheffler (and other pros)",
-      "summaryZh": "回顾世界第一 Scottie Scheffler 自 2024 年 3 月换装 TaylorMade Spider Tour X L-Neck 推杆后的统治级表现，深度拆解高 MOI 槌型配重、True Path 瞄准线与 Pure Roll 镶面优势。",
-      "publishedAt": "2026-12-10",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/791000/why-the-taylormade-spider-works-so-well-for-scottie-scheffler-and-other-pros/",
-      "image": "gear/327c572f5e63.jpg"
+      "id": "gear-47f50c9c1d61",
+      "brand": "Callaway",
+      "category": "fairway",
+      "categoryLabel": "球道木",
+      "titleZh": "Callaway Quantum Mini Spinner 实测均分 92/100：6 名测试者全员留包",
+      "titleEn": "Callaway Quantum Mini Spinner Review: Why All Six Forum Testers Kept It",
+      "summaryZh": "MyGolfSpy 论坛 6 名实测球友全部决定将 Callaway 2026 新款 Quantum Mini Spinner 留入球包，平均评分高达 92/100，直接替代了他们原本的 4 号铁、小鸡腿或 5/7 号木。",
+      "publishedAt": "2026-12-11",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/callaway-quantum-mini-spinner-review-why-all-six-forum-testers-kept-it/",
+      "image": "gear/47f50c9c1d61.jpg"
     },
     {
       "id": "gear-ccf64fbbd191",
@@ -80,17 +80,17 @@
       "image": "gear/ccf64fbbd191.jpg"
     },
     {
-      "id": "gear-996f6f1bba8f",
-      "brand": "Srixon / Cleveland",
-      "category": "iron",
-      "categoryLabel": "铁杆",
-      "titleZh": "Cool Clubs 机器人实测口碑冠军铁杆 Srixon ZXi7：距离与离散圈表现亮眼",
-      "titleEn": "Check out Cool Clubs’ robot testing of the Members Choice-winning Srixon ZXi7 irons",
-      "summaryZh": "荣获 GolfWRX 球友之选大奖的 Srixon ZXi7 锻造铁杆接受 Cool Clubs 机械臂严苛测试，i-FORGED 软铁锻造手感搭配 Tour V.T. 杆底，落地一致性和倒旋控制表现顶级。",
-      "publishedAt": "2026-12-09",
+      "id": "gear-327c572f5e63",
+      "brand": "TaylorMade",
+      "category": "putter",
+      "categoryLabel": "推杆",
+      "titleZh": "深度解析：为何 TaylorMade Spider Tour X 让舍夫勒彻底蜕变称霸",
+      "titleEn": "Why the TaylorMade Spider works so well for Scottie Scheffler (and other pros)",
+      "summaryZh": "回顾世界第一 Scottie Scheffler 自 2024 年 3 月换装 TaylorMade Spider Tour X L-Neck 推杆后的统治级表现，深度拆解高 MOI 槌型配重、True Path 瞄准线与 Pure Roll 镶面优势。",
+      "publishedAt": "2026-12-10",
       "source": "GolfWRX",
-      "url": "https://golfwrx.com/790790/check-out-cool-clubs-robot-testing-of-the-members-choice-winning-srixon-zxi7-irons/",
-      "image": "gear/996f6f1bba8f.jpg"
+      "url": "https://golfwrx.com/791000/why-the-taylormade-spider-works-so-well-for-scottie-scheffler-and-other-pros/",
+      "image": "gear/327c572f5e63.jpg"
     },
     {
       "id": "gear-e89877c9d293",
@@ -105,8 +105,21 @@
       "url": "https://golfwrx.com/790894/ping-g425-fairway-wood-users-discuss-g430-g440-golfwrxers-discuss/"
     },
     {
+      "id": "gear-996f6f1bba8f",
+      "brand": "Srixon / Cleveland",
+      "category": "iron",
+      "categoryLabel": "铁杆",
+      "titleZh": "Cool Clubs 机器人实测口碑冠军铁杆 Srixon ZXi7：距离与离散圈表现亮眼",
+      "titleEn": "Check out Cool Clubs’ robot testing of the Members Choice-winning Srixon ZXi7 irons",
+      "summaryZh": "荣获 GolfWRX 球友之选大奖的 Srixon ZXi7 锻造铁杆接受 Cool Clubs 机械臂严苛测试，i-FORGED 软铁锻造手感搭配 Tour V.T. 杆底，落地一致性和倒旋控制表现顶级。",
+      "publishedAt": "2026-12-09",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/790790/check-out-cool-clubs-robot-testing-of-the-members-choice-winning-srixon-zxi7-irons/",
+      "image": "gear/996f6f1bba8f.jpg"
+    },
+    {
       "id": "gear-671f961a1019",
-      "brand": "选杆攻略",
+      "brand": "综合新品",
       "category": "iron",
       "categoryLabel": "铁杆",
       "titleZh": "花万元换整套铁杆前必查这 4 项：有时只需微调杆身或长铁配置",
@@ -118,22 +131,10 @@
       "image": "gear/671f961a1019.jpg"
     },
     {
-      "id": "gear-5c869ebf471c",
-      "brand": "TaylorMade",
-      "category": "driver",
-      "categoryLabel": "一号木",
-      "titleZh": "2026 英雄世界挑战赛冠军 WITB：舍夫勒 Qi4D 7.8° + Ventus Black 7X 拆解",
-      "titleEn": "BK’s Breakdowns: Scottie Scheffler’s winning WITB, 2026 Hero World Challenge",
-      "summaryZh": "详细拆解 Scottie Scheffler 2026 英雄世界挑战赛夺冠装备细节：TaylorMade Qi4D 一号木（8° 调至 7.8°）搭配经典藤仓 Ventus Black 7X 杆身，实现超高初速与压制左拉的穿透弹道。",
-      "publishedAt": "2026-12-08",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/790918/bks-breakdowns-scottie-schefflers-winning-witb-2026-hero-world-challenge/"
-    },
-    {
       "id": "gear-2a1e6b0a25ca",
       "brand": "Tour Edge",
-      "category": "driver",
-      "categoryLabel": "一号木",
+      "category": "hybrid",
+      "categoryLabel": "小鸡腿",
       "titleZh": "新品发布：Tour Edge 推出 Exotics 2.0 全新木杆家族（LS / Max）",
       "titleEn": "Tour Edge Golf introduces the Exotics 2.0 line of metalwoods",
       "summaryZh": "Tour Edge 正式发布全新 Exotics 2.0 木杆系列，涵盖 LS 低倒旋与 Max 高容错一号木、球道木及 Max 小鸡腿，主打高性价比巡回赛级碳纤复合杆头与 10K MOI 稳定性。",
@@ -169,19 +170,6 @@
       "image": "gear/e0deea23efaa.jpg"
     },
     {
-      "id": "gear-d982771fa996",
-      "brand": "Tour Edge",
-      "category": "fairway",
-      "categoryLabel": "球道木",
-      "titleZh": "Tour Edge Exotics Max 2.0 球道木下场实测：轻松起球抗右曲",
-      "titleEn": "Tour Edge Exotics Max 2.0 Fairway Wood Review: A Slice-Correcting, Budget-Friendly Option",
-      "summaryZh": "Golf Monthly 实地测试新款 Exotics Max 2.0 球道木，低重心宽底设计让球道直打轻松起球，兼具防右曲容错与亲民定价。",
-      "publishedAt": "2026-12-08",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/reviews/fairways/tour-edge-exotics-max-2-0-fairway-wood-review",
-      "image": "gear/d982771fa996.jpg"
-    },
-    {
       "id": "gear-4d66a168b528",
       "brand": "Srixon / Cleveland",
       "category": "iron",
@@ -192,6 +180,18 @@
       "publishedAt": "2026-12-08",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/790748/srixon-zxi-users-are-you-upgrading-golfwrxers-discuss/"
+    },
+    {
+      "id": "gear-5c869ebf471c",
+      "brand": "TaylorMade",
+      "category": "shaft",
+      "categoryLabel": "杆身",
+      "titleZh": "2026 英雄世界挑战赛冠军 WITB：舍夫勒 Qi4D 7.8° + Ventus Black 7X 拆解",
+      "titleEn": "BK’s Breakdowns: Scottie Scheffler’s winning WITB, 2026 Hero World Challenge",
+      "summaryZh": "详细拆解 Scottie Scheffler 2026 英雄世界挑战赛夺冠装备细节：TaylorMade Qi4D 一号木（8° 调至 7.8°）搭配经典藤仓 Ventus Black 7X 杆身，实现超高初速与压制左拉的穿透弹道。",
+      "publishedAt": "2026-12-08",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/790918/bks-breakdowns-scottie-schefflers-winning-witb-2026-hero-world-challenge/"
     }
   ]
 }
