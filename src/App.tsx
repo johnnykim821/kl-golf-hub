@@ -95,7 +95,7 @@ const BASE_NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeo
   { id: 'news', label: '每日高球速报', shortLabel: '每日速报', icon: Newspaper },
   { id: 'rankings', label: '赛事与世界排名', shortLabel: '赛事排名', icon: Globe },
   { id: 'gtour', label: '韩国 GTOUR', shortLabel: 'GTOUR', icon: MonitorPlay },
-  { id: 'gear', label: '球具与杆身百科', shortLabel: '球具百科', icon: Wrench },
+  { id: 'gear', label: '球具装备百科', shortLabel: '球具百科', icon: Wrench },
   { id: 'courses', label: '吉隆坡球场地图', shortLabel: 'KL球场', icon: Map },
   { id: 'bukit-jalil', label: 'Bukit Jalil 主场', shortLabel: '主场18洞', icon: Flag },
   { id: 'squad', label: '周六球友 & 破90', shortLabel: '球友战绩', icon: Trophy },

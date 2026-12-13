@@ -4,6 +4,7 @@ import {
   Clock,
   ExternalLink,
   Filter,
+  Footprints,
   Layers,
   Search,
   Sparkles,
@@ -27,11 +28,20 @@ import {
   type ShaftProductEntry,
   type ShaftUseId,
 } from '../data/gearEncyclopediaShafts';
+import {
+  SHOE_BRAND_LIST,
+  SHOE_PRODUCTS_2020_2026,
+  SHOE_SOLE_META,
+  type ShoeBrandId,
+  type ShoeProductEntry,
+  type ShoeSoleTypeId,
+} from '../data/gearEncyclopediaShoes';
 import gearReleasesJson from '../data/gearReleasesDynamic.json';
 import {
   ClubProductVisual,
   EiProfileBars,
   ShaftProductVisual,
+  ShoeProductVisual,
 } from './GearProductVisual';
 
 interface DynamicGearRelease {
@@ -66,6 +76,7 @@ const CLUB_CATEGORIES: ClubCategoryId[] = [
   'putter',
 ];
 const SHAFT_USES: ShaftUseId[] = ['wood', 'hybrid', 'iron', 'putter'];
+const SHOE_SOLE_TYPES: ShoeSoleTypeId[] = ['spiked', 'spikeless'];
 
 function resolveLocalAsset(path?: string): string | null {
   if (!path) return null;
@@ -89,7 +100,7 @@ function ForgivenessStars({ score }: { score: number }) {
 }
 
 export function GearEncyclopediaSection() {
-  const [sectionMode, setSectionMode] = useState<'clubs' | 'shafts'>('clubs');
+  const [sectionMode, setSectionMode] = useState<'clubs' | 'shafts' | 'shoes'>('clubs');
   const [clubBrand, setClubBrand] = useState<ClubBrandId | 'ALL'>('ALL');
   const [clubCategory, setClubCategory] = useState<ClubCategoryId | 'ALL'>('ALL');
   const [clubYear, setClubYear] = useState<number | 'ALL'>('ALL');
@@ -98,16 +109,21 @@ export function GearEncyclopediaSection() {
   const [shaftUse, setShaftUse] = useState<ShaftUseId | 'ALL'>('ALL');
   const [shaftYear, setShaftYear] = useState<number | 'ALL'>('ALL');
 
+  const [shoeBrand, setShoeBrand] = useState<ShoeBrandId | 'ALL'>('ALL');
+  const [shoeSole, setShoeSole] = useState<ShoeSoleTypeId | 'ALL'>('ALL');
+  const [shoeYear, setShoeYear] = useState<number | 'ALL'>('ALL');
+
   const [searchQuery, setSearchQuery] = useState('');
   const [showAllReleases, setShowAllReleases] = useState(false);
 
   const [activeClub, setActiveClub] = useState<ClubProductEntry | null>(null);
   const [activeShaft, setActiveShaft] = useState<ShaftProductEntry | null>(null);
+  const [activeShoe, setActiveShoe] = useState<ShoeProductEntry | null>(null);
   const [failedReleaseImgs, setFailedReleaseImgs] = useState<Record<string, boolean>>({});
 
   // Desktop-only scroll lock when detail modal is open (never touch body.style.overflow for iOS Safari safety)
   useEffect(() => {
-    const hasModal = Boolean(activeClub || activeShaft);
+    const hasModal = Boolean(activeClub || activeShaft || activeShoe);
     if (!hasModal) return;
     const isTouch =
       typeof window !== 'undefined' &&
@@ -120,6 +136,7 @@ export function GearEncyclopediaSection() {
       if (e.key === 'Escape') {
         setActiveClub(null);
         setActiveShaft(null);
+        setActiveShoe(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -129,7 +146,7 @@ export function GearEncyclopediaSection() {
       }
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [activeClub, activeShaft]);
+  }, [activeClub, activeShaft, activeShoe]);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -201,12 +218,47 @@ export function GearEncyclopediaSection() {
     ).sort((a, b) => b.year - a.year);
   }, [activeClub, activeClubLineage]);
 
+  const filteredShoes = useMemo(() => {
+    return SHOE_PRODUCTS_2020_2026.filter((item) => {
+      if (shoeBrand !== 'ALL' && item.brand !== shoeBrand) return false;
+      if (shoeSole !== 'ALL' && item.soleType !== shoeSole) return false;
+      if (shoeYear !== 'ALL' && item.year !== shoeYear) return false;
+      if (!normalizedQuery) return true;
+      const haystack = [
+        item.brand,
+        item.name,
+        item.nameEn,
+        item.models.join(' '),
+        item.tagline,
+        item.waterproof,
+        item.lacing,
+        item.midsoleTech,
+        item.outsoleTraction,
+        item.fitWidth,
+        item.proUsers,
+        item.techHighlights.join(' '),
+        SHOE_SOLE_META[item.soleType].label,
+        String(item.year),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(normalizedQuery);
+    }).sort((a, b) => b.year - a.year || a.brand.localeCompare(b.brand));
+  }, [shoeBrand, shoeSole, shoeYear, normalizedQuery]);
+
   const activeShaftSiblings = useMemo(() => {
     if (!activeShaft) return [];
     return SHAFT_PRODUCTS_2020_2026.filter((s) => s.brand === activeShaft.brand).sort(
       (a, b) => b.year - a.year
     );
   }, [activeShaft]);
+
+  const activeShoeSiblings = useMemo(() => {
+    if (!activeShoe) return [];
+    return SHOE_PRODUCTS_2020_2026.filter(
+      (s) => s.brand === activeShoe.brand && s.id !== activeShoe.id
+    ).sort((a, b) => b.year - a.year);
+  }, [activeShoe]);
 
   const visibleReleases = showAllReleases
     ? GEAR_RELEASES.items
@@ -231,10 +283,10 @@ export function GearEncyclopediaSection() {
               </span>
             </div>
             <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
-              高尔夫球具 & 杆身全系档案库
+              高尔夫球杆 · 杆身 · 球鞋全系档案库
             </h2>
             <p className="max-w-2xl text-xs leading-relaxed text-emerald-100/90 sm:text-sm">
-              完整收录 2020 年至今各大主流品牌的历代一号木、球道木、小鸡腿、铁杆、挖起杆、推杆及顶级杆身（Ventus / Tour AD / Diamana / Tensei / HZRDUS / Modus³ 等）的杆头重量、碳纤顶盖、配重结构、原厂 Stock 杆身与 EI 刚度剖面；每日自动监测全球新品发布，第一时间同步。
+              完整收录 2020 年至今各大主流品牌的独立型号与历代迭代——涵盖一号木、球道木、小鸡腿、铁杆、挖起杆、推杆、顶级杆身（Ventus / Tour AD / Diamana / Modus³ 等）与旗舰高尔夫球鞋（FJ / ECCO / adidas / Nike / G/FORE / PAYNTR 等），配备官方实拍产品图与每日全球新品自动追踪。
             </p>
           </div>
 
@@ -243,7 +295,7 @@ export function GearEncyclopediaSection() {
               <div className="text-lg font-black text-amber-300 sm:text-xl">
                 {CLUB_PRODUCTS_2020_2026.length}
               </div>
-              <div className="text-[11px] text-emerald-100/85">球杆产品系列</div>
+              <div className="text-[11px] text-emerald-100/85">独立球杆型号</div>
             </div>
             <div className="rounded-2xl bg-white/10 px-3 py-2.5 text-center backdrop-blur-sm">
               <div className="text-lg font-black text-sky-300 sm:text-xl">
@@ -253,9 +305,9 @@ export function GearEncyclopediaSection() {
             </div>
             <div className="rounded-2xl bg-white/10 px-3 py-2.5 text-center backdrop-blur-sm">
               <div className="text-lg font-black text-emerald-300 sm:text-xl">
-                {GEAR_RELEASES.items.length}
+                {SHOE_PRODUCTS_2020_2026.length}
               </div>
-              <div className="text-[11px] text-emerald-100/85">最新新品速递</div>
+              <div className="text-[11px] text-emerald-100/85">高球战靴档案</div>
             </div>
           </div>
         </div>
@@ -366,18 +418,18 @@ export function GearEncyclopediaSection() {
       {/* Primary Switcher: Clubs vs Shafts + Search */}
       <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="inline-flex rounded-xl bg-slate-100 p-1">
+          <div className="inline-flex flex-wrap rounded-xl bg-slate-100 p-1">
             <button
               type="button"
               onClick={() => setSectionMode('clubs')}
-              className={`flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
+              className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-extrabold transition sm:px-4 sm:text-sm ${
                 sectionMode === 'clubs'
                   ? 'bg-[#0E3B2B] text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <Layers className="h-4 w-4" />
-              球杆全系 (2020–2026)
+              球杆全系
               <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
                 {CLUB_PRODUCTS_2020_2026.length}
               </span>
@@ -385,16 +437,31 @@ export function GearEncyclopediaSection() {
             <button
               type="button"
               onClick={() => setSectionMode('shafts')}
-              className={`flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
+              className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-extrabold transition sm:px-4 sm:text-sm ${
                 sectionMode === 'shafts'
                   ? 'bg-[#0E3B2B] text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <Zap className="h-4 w-4" />
-              杆身全系 (2020–2026)
+              杆身全系
               <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
                 {SHAFT_PRODUCTS_2020_2026.length}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSectionMode('shoes')}
+              className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-extrabold transition sm:px-4 sm:text-sm ${
+                sectionMode === 'shoes'
+                  ? 'bg-[#0E3B2B] text-white shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <Footprints className="h-4 w-4" />
+              高球鞋
+              <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
+                {SHOE_PRODUCTS_2020_2026.length}
               </span>
             </button>
           </div>
@@ -407,8 +474,10 @@ export function GearEncyclopediaSection() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={
                 sectionMode === 'clubs'
-                  ? '搜型号/技术：Qi35、SIM2、GT3、碳纤维...'
-                  : '搜杆身/球星：Ventus、Tour AD VF、Modus...'
+                  ? '搜型号/技术：P790、Qi35、GT3、碳纤维...'
+                  : sectionMode === 'shafts'
+                  ? '搜杆身/球星：Ventus、Tour AD VF、Modus...'
+                  : '搜球鞋/特点：ECCO、防水、BOA、宽脚、无钉...'
               }
               className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-xs"
             />
@@ -510,7 +579,7 @@ export function GearEncyclopediaSection() {
               ))}
             </div>
           </div>
-        ) : (
+        ) : sectionMode === 'shafts' ? (
           <div className="mt-4 space-y-3 border-t border-slate-100 pt-3.5">
             {/* Shaft Brand Filter */}
             <div className="flex flex-wrap items-center gap-1.5">
@@ -595,6 +664,100 @@ export function GearEncyclopediaSection() {
                   onClick={() => setShaftYear(yr)}
                   className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
                     shaftYear === yr
+                      ? 'bg-slate-800 text-white'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {yr}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="mt-4 space-y-3 border-t border-slate-100 pt-3.5">
+            {/* Shoe Brand Filter */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500">
+                <Filter className="h-3 w-3" /> 球鞋品牌:
+              </span>
+              <button
+                type="button"
+                onClick={() => setShoeBrand('ALL')}
+                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                  shoeBrand === 'ALL'
+                    ? 'bg-emerald-800 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                全部品牌
+              </button>
+              {SHOE_BRAND_LIST.map((b) => (
+                <button
+                  key={b}
+                  type="button"
+                  onClick={() => setShoeBrand(b)}
+                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                    shoeBrand === b
+                      ? 'bg-emerald-800 text-white'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {b}
+                </button>
+              ))}
+            </div>
+
+            {/* Shoe Sole Type Filter */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[11px] font-bold text-slate-500">鞋底类型:</span>
+              <button
+                type="button"
+                onClick={() => setShoeSole('ALL')}
+                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                  shoeSole === 'ALL'
+                    ? 'bg-amber-600 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                全部 (有钉 + 无钉)
+              </button>
+              {SHOE_SOLE_TYPES.map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  onClick={() => setShoeSole(st)}
+                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                    shoeSole === st
+                      ? 'bg-amber-600 text-white'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {SHOE_SOLE_META[st].label}
+                </button>
+              ))}
+            </div>
+
+            {/* Shoe Year Filter */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[11px] font-bold text-slate-500">主推年份:</span>
+              <button
+                type="button"
+                onClick={() => setShoeYear('ALL')}
+                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                  shoeYear === 'ALL'
+                    ? 'bg-slate-800 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                2020–2026 全部
+              </button>
+              {[2025, 2024, 2023, 2022].map((yr) => (
+                <button
+                  key={yr}
+                  type="button"
+                  onClick={() => setShoeYear(yr)}
+                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                    shoeYear === yr
                       ? 'bg-slate-800 text-white'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
@@ -697,7 +860,7 @@ export function GearEncyclopediaSection() {
             </div>
           )}
         </section>
-      ) : (
+      ) : sectionMode === 'shafts' ? (
         <section className="space-y-3">
           <div className="flex items-center justify-between px-1 text-xs text-slate-500">
             <span>
@@ -768,6 +931,96 @@ export function GearEncyclopediaSection() {
                     </span>
                     <span className="shrink-0 font-bold text-emerald-700 group-hover:translate-x-0.5 transition">
                       完整参数 →
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+      ) : (
+        <section className="space-y-3">
+          <div className="flex items-center justify-between px-1 text-xs text-slate-500">
+            <span>
+              当前筛选显示 <strong className="text-slate-900">{filteredShoes.length}</strong> 款热门高尔夫球鞋（点击查看完整防水质保、缓震碳板、鞋楦宽窄与湿草抓地表现）
+            </span>
+            {(shoeBrand !== 'ALL' || shoeSole !== 'ALL' || shoeYear !== 'ALL' || searchQuery) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setShoeBrand('ALL');
+                  setShoeSole('ALL');
+                  setShoeYear('ALL');
+                  setSearchQuery('');
+                }}
+                className="shrink-0 font-bold text-emerald-700 hover:underline"
+              >
+                重置筛选
+              </button>
+            )}
+          </div>
+
+          {filteredShoes.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+              未找到匹配的高尔夫球鞋，试试切换筛选条件或清空关键词。
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredShoes.map((shoe) => (
+                <button
+                  key={shoe.id}
+                  type="button"
+                  onClick={() => setActiveShoe(shoe)}
+                  className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md"
+                >
+                  <ShoeProductVisual shoe={shoe} compact />
+
+                  <div className="mt-3 flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800">
+                        {shoe.brand}
+                      </span>
+                      <span
+                        className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                          shoe.soleType === 'spiked'
+                            ? 'bg-slate-900 text-white'
+                            : 'bg-amber-100 text-amber-900'
+                        }`}
+                      >
+                        {SHOE_SOLE_META[shoe.soleType].short}
+                      </span>
+                    </div>
+                    <ForgivenessStars score={shoe.comfortRating} />
+                  </div>
+
+                  <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-emerald-800">
+                    {shoe.name}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                    {shoe.tagline}
+                  </p>
+
+                  <div className="mt-3 space-y-1.5 rounded-xl bg-slate-50 p-2.5 text-[11px] text-slate-700">
+                    <div className="flex items-start gap-1.5">
+                      <span className="shrink-0 font-bold text-slate-500">防水保护:</span>
+                      <span className="line-clamp-1">{shoe.waterproof}</span>
+                    </div>
+                    <div className="flex items-start gap-1.5">
+                      <span className="shrink-0 font-bold text-slate-500">中底科技:</span>
+                      <span className="line-clamp-1">{shoe.midsoleTech}</span>
+                    </div>
+                    <div className="flex items-start gap-1.5">
+                      <span className="shrink-0 font-bold text-slate-500">鞋楦宽窄:</span>
+                      <span className="line-clamp-1">{shoe.fitWidth}</span>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs">
+                    <span className="truncate text-[11px] font-medium text-slate-500">
+                      抓地 {shoe.tractionRating}/5 · 舒适 {shoe.comfortRating}/5
+                    </span>
+                    <span className="shrink-0 font-bold text-emerald-700 group-hover:translate-x-0.5 transition">
+                      球鞋详情 →
                     </span>
                   </div>
                 </button>
@@ -1117,6 +1370,180 @@ export function GearEncyclopediaSection() {
                   <div className="text-[11px] font-bold text-amber-300">🎯 选配与下场建议</div>
                   <p className="mt-1 text-xs leading-relaxed text-emerald-50">
                     {activeShaft.targetPlayer}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {/* Shoe Detail Modal (Portaled to document.body, iOS Safari safe, top-right 关闭 button without X) */}
+      {activeShoe &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="fixed left-0 top-0 z-[60] flex h-[100dvh] w-full items-center justify-center bg-slate-950/65 p-2 backdrop-blur-xs sm:p-4"
+            onClick={() => setActiveShoe(null)}
+          >
+            <div
+              className="flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Header */}
+              <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3 sm:px-5">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-md bg-emerald-800 px-2 py-0.5 text-[11px] font-bold text-white">
+                      {activeShoe.brand}
+                    </span>
+                    <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">
+                      {SHOE_SOLE_META[activeShoe.soleType].label}
+                    </span>
+                    <span className="text-xs font-bold text-slate-500">
+                      {activeShoe.year} 主推款
+                    </span>
+                  </div>
+                  <h3 className="mt-1 truncate text-base font-black text-slate-900 sm:text-lg">
+                    {activeShoe.name}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveShoe(null)}
+                  className="shrink-0 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white transition hover:bg-slate-700"
+                >
+                  关闭
+                </button>
+              </div>
+
+              {/* Body */}
+              <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-5">
+                <ShoeProductVisual shoe={activeShoe} />
+
+                {activeShoeSiblings.length > 0 && (
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+                    <div className="mb-2 text-xs font-bold text-slate-700">
+                      👟 {activeShoe.brand} 同品牌其他球鞋快切：
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeShoeSiblings.map((sib) => (
+                        <button
+                          key={sib.id}
+                          type="button"
+                          onClick={() => setActiveShoe(sib)}
+                          className="rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-emerald-50 hover:text-emerald-800 hover:ring-emerald-300"
+                        >
+                          {sib.year} · {sib.name.replace(sib.brand.split(' ')[0], '').trim()}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <p className="text-xs font-semibold text-slate-400">{activeShoe.nameEn}</p>
+                  <p className="mt-1 text-sm font-bold text-emerald-900">{activeShoe.tagline}</p>
+                </div>
+
+                {/* Models */}
+                <div>
+                  <div className="mb-1.5 text-xs font-bold text-slate-500">同系可选版本</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeShoe.models.map((m) => (
+                      <span
+                        key={m}
+                        className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-800"
+                      >
+                        {m}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Spec Grid */}
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-3 sm:col-span-2">
+                    <div className="text-[11px] font-bold text-sky-900">💧 防水膜与质保标准</div>
+                    <div className="mt-1 text-xs font-semibold leading-relaxed text-sky-950">
+                      {activeShoe.waterproof}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+                    <div className="text-[11px] font-bold text-slate-500">🪢 系带 / BOA 系统</div>
+                    <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
+                      {activeShoe.lacing}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+                    <div className="text-[11px] font-bold text-slate-500">👣 鞋楦宽窄与尺码建议</div>
+                    <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
+                      {activeShoe.fitWidth}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 sm:col-span-2">
+                    <div className="text-[11px] font-bold text-slate-500">⚡ 中底缓震与抗扭碳板</div>
+                    <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
+                      {activeShoe.midsoleTech}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 sm:col-span-2">
+                    <div className="text-[11px] font-bold text-slate-500">🧲 鞋底抓地系统</div>
+                    <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
+                      {activeShoe.outsoleTraction}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+                    <div className="text-[11px] font-bold text-slate-500">☁️ 走场舒适评级</div>
+                    <div className="mt-1.5 flex items-center gap-2">
+                      <ForgivenessStars score={activeShoe.comfortRating} />
+                      <span className="text-xs font-bold text-slate-700">
+                        {activeShoe.comfortRating} / 5 星
+                      </span>
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+                    <div className="text-[11px] font-bold text-slate-500">⛰️ 湿草抓地评级</div>
+                    <div className="mt-1.5 flex items-center gap-2">
+                      <ForgivenessStars score={activeShoe.tractionRating} />
+                      <span className="text-xs font-bold text-slate-700">
+                        {activeShoe.tractionRating} / 5 星
+                      </span>
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 sm:col-span-2">
+                    <div className="text-[11px] font-bold text-amber-900">🏆 职业巡回赛同款球星</div>
+                    <div className="mt-1 text-xs font-semibold leading-relaxed text-amber-950">
+                      {activeShoe.proUsers}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Core Tech */}
+                <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
+                  <div className="mb-2 text-xs font-extrabold text-slate-900">
+                    🔬 核心鞋面与鞋底工艺拆解
+                  </div>
+                  <ul className="space-y-2">
+                    {activeShoe.techHighlights.map((point, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2 text-xs leading-relaxed text-slate-700"
+                      >
+                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-black text-emerald-800">
+                          {idx + 1}
+                        </span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Target Player */}
+                <div className="rounded-xl bg-[#0E3B2B] p-3.5 text-white">
+                  <div className="text-[11px] font-bold text-amber-300">🎯 选购与下场实穿建议</div>
+                  <p className="mt-1 text-xs leading-relaxed text-emerald-50">
+                    {activeShoe.targetPlayer}
                   </p>
                 </div>
               </div>

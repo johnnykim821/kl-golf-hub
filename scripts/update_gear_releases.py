@@ -62,11 +62,17 @@ BRAND_RULES: list[tuple[str, list[str]]] = [
     ("KBS", [r"\bkbs\b", "c-taper", "$-taper", "kbs td"]),
     ("UST Mamiya", ["ust mamiya", "lin-q", "recoil", "steelfiber", "aerotech"]),
     ("Tour Edge", ["tour edge", "exotics"]),
+    ("FootJoy", ["footjoy", "premiere series", "pro/slx", "hyperflex"]),
+    ("ECCO", ["ecco biom", "ecco lt1", "ecco golf"]),
+    ("adidas Golf", ["adidas tour360", "codechaos", "adizero zg", "adidas golf"]),
+    ("Nike / Jordan", ["nike golf", "victory tour", "infinity tour", "jordan 1 low g", "air jordan golf"]),
+    ("G/FORE / PAYNTR", ["g/fore", "gfore", "gallivanter", "payntr"]),
     ("Bettinardi / PXG / 其他名厂", ["pxg", "bettinardi", "wilson staff", "honma", "xxio", "yonex", "takomo", "sub 70"]),
 ]
 
 CATEGORY_RULES: list[tuple[str, str, list[str]]] = [
     ("shaft", "杆身", ["shaft", "ventus", "velocore", "tour ad", "diamana", "tensei", "hzrdus", "denali", "modus", "dynamic gold", "steelfiber", "lin-q", "recoil", "graphite design", "fujikura", "nippon", "axiom"]),
+    ("shoe", "球鞋", ["golf shoe", "golf shoes", "spikeless", "footjoy", "premiere series", "pro/slx", "tour360", "codechaos", "biom c4", "biom h5", "biom g5", "victory tour", "infinity tour", "gallivanter", "payntr"]),
     ("putter", "推杆", ["putter", "putters", "mallet", "zero torque", "zero-torque", "scotty cameron", "odyssey", "spider", "jailbird", "df3", "oz.1", "toulon", "studio style", "bettinardi"]),
     ("wedge", "挖起杆", ["wedge", "wedges", "vokey", "sm10", "sm11", "opus", "mg4", "mg5", "rtz", "s159", "s259"]),
     ("fairway", "球道木", ["fairway wood", "fairway woods", "3-wood", "5-wood", "7-wood", "mini spinner", "gt280", "ti 340"]),
@@ -88,7 +94,7 @@ GEAR_INCLUDE_KEYWORDS = [
 EXCLUDE_KEYWORDS = [
     "betting odds", "how to watch", "tv times", "tee times", "purse", "payout",
     "prize money", "fantasy picks", "best deals", "amazon prime", "black friday",
-    "cyber monday", "gift guide", "golf shoes", "golf bag", "rangefinder",
+    "cyber monday", "gift guide", "golf bag", "rangefinder",
     "push cart", "golf ball deal", "apparel", "polo", "hoodie", "sunglasses",
     "travel", "resort", "leaderboard", "giveaway", "advent calendar",
     "classifieds", "win a set", "competition", "viral coach", "nears sale",

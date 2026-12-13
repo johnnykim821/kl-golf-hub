@@ -1,6 +1,8 @@
 import { useId, useState } from 'react';
 import type { ClubProductEntry } from '../data/gearEncyclopediaClubs';
 import type { ShaftProductEntry } from '../data/gearEncyclopediaShafts';
+import type { ShoeProductEntry } from '../data/gearEncyclopediaShoes';
+import { SHOE_SOLE_META } from '../data/gearEncyclopediaShoes';
 import gearCatalogImagesJson from '../data/gearCatalogImages.json';
 
 const GEAR_CATALOG_IMAGES = gearCatalogImagesJson as Record<string, string>;
@@ -301,6 +303,61 @@ export function ShaftProductVisual({ shaft, compact = false }: ShaftVisualProps)
       <span className="absolute right-2.5 top-2.5 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-bold text-white backdrop-blur-sm">
         {shaft.year}
       </span>
+    </div>
+  );
+}
+
+interface ShoeVisualProps {
+  shoe: ShoeProductEntry;
+  compact?: boolean;
+}
+
+export function ShoeProductVisual({ shoe, compact = false }: ShoeVisualProps) {
+  const [failedId, setFailedId] = useState<string | null>(null);
+  const photoPath = shoe.imageUrl || GEAR_CATALOG_IMAGES[shoe.id];
+  const photoUrl = resolveAssetUrl(photoPath);
+  const soleLabel = SHOE_SOLE_META[shoe.soleType].short;
+
+  if (photoUrl && failedId !== shoe.id) {
+    return (
+      <div
+        className={`relative w-full overflow-hidden rounded-xl border border-slate-200/90 bg-gradient-to-b from-white via-white to-slate-50 ${
+          compact ? 'h-44' : 'h-60 sm:h-72'
+        }`}
+      >
+        <img
+          src={photoUrl}
+          alt={shoe.name}
+          loading="lazy"
+          onError={() => setFailedId(shoe.id)}
+          className="h-full w-full object-contain p-2.5 transition duration-300 group-hover:scale-[1.03]"
+        />
+        <span
+          className={`absolute left-2.5 top-2.5 rounded-md px-2 py-0.5 text-[10px] font-bold tracking-wide text-white backdrop-blur-xs ${
+            shoe.soleType === 'spiked' ? 'bg-slate-900/85' : 'bg-emerald-700/90'
+          }`}
+        >
+          {soleLabel}
+        </span>
+        <span className="absolute right-2.5 top-2.5 rounded-full bg-slate-900/80 px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-xs">
+          {shoe.year}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`relative flex w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 p-4 text-center text-white ${
+        compact ? 'h-44' : 'h-60 sm:h-72'
+      }`}
+      style={{
+        background: `linear-gradient(135deg, #0F172A 0%, ${shoe.accentColor} 100%)`,
+      }}
+    >
+      <span className="text-3xl">👟</span>
+      <span className="mt-2 text-xs font-black tracking-wider">{shoe.brand}</span>
+      <span className="mt-1 text-[11px] text-white/80">{soleLabel} · {shoe.year}</span>
     </div>
   );
 }
