@@ -181,13 +181,25 @@ export function GearEncyclopediaSection() {
     }).sort((a, b) => b.year - a.year || a.brand.localeCompare(b.brand));
   }, [shaftBrand, shaftUse, shaftYear, normalizedQuery]);
 
-  // Same-brand & same-category timeline for modal quick comparison (e.g. TaylorMade 2020 SIM -> 2026 Qi4D)
-  const activeClubTimeline = useMemo(() => {
-    if (!activeClub) return [];
+  // Exact same-model generation lineage (e.g. P·790 2021 Gen 3 -> 2023 Gen 4 -> 2025 Gen 5)
+  const activeClubLineage = useMemo(() => {
+    if (!activeClub?.seriesGroup) return [];
     return CLUB_PRODUCTS_2020_2026.filter(
-      (c) => c.brand === activeClub.brand && c.category === activeClub.category
+      (c) => c.seriesGroup === activeClub.seriesGroup
     ).sort((a, b) => a.year - b.year);
   }, [activeClub]);
+
+  // Other models in the same brand & category (e.g. P·770 / P·7CB / P·7MC / Qi alongside P·790)
+  const activeClubSiblings = useMemo(() => {
+    if (!activeClub) return [];
+    const lineageIds = new Set(activeClubLineage.map((c) => c.id));
+    return CLUB_PRODUCTS_2020_2026.filter(
+      (c) =>
+        c.brand === activeClub.brand &&
+        c.category === activeClub.category &&
+        !lineageIds.has(c.id)
+    ).sort((a, b) => b.year - a.year);
+  }, [activeClub, activeClubLineage]);
 
   const activeShaftSiblings = useMemo(() => {
     if (!activeShaft) return [];
@@ -808,31 +820,51 @@ export function GearEncyclopediaSection() {
               <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-5">
                 <ClubProductVisual club={activeClub} />
 
-                {/* Same-Brand Evolution Timeline Switcher */}
-                {activeClubTimeline.length > 1 && (
+                {/* Exact Same-Model Generation Lineage Switcher (e.g. P·790 Gen 3 -> Gen 4 -> Gen 5) */}
+                {activeClubLineage.length > 1 && (
                   <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-3">
                     <div className="mb-2 text-xs font-extrabold text-emerald-900">
-                      📅 {activeClub.brand}{' '}
-                      {CLUB_CATEGORY_META[activeClub.category].short} 历代演进（点按直接对比）：
+                      🔄 {activeClub.seriesGroup} 历代迭代对比（点按直接切换各代实拍与参数）：
                     </div>
                     <div className="flex flex-wrap gap-1.5">
-                      {activeClubTimeline.map((gen) => {
+                      {activeClubLineage.map((gen) => {
                         const isCurrent = gen.id === activeClub.id;
                         return (
                           <button
                             key={gen.id}
                             type="button"
                             onClick={() => setActiveClub(gen)}
-                            className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                            className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
                               isCurrent
                                 ? 'bg-[#0E3B2B] text-white shadow-xs'
                                 : 'bg-white text-slate-700 ring-1 ring-emerald-200 hover:bg-emerald-100'
                             }`}
                           >
-                            {gen.year} · {gen.name.replace(/系列.*|一号木|铁杆|球道木/g, '').trim()}
+                            {gen.generationLabel || `${gen.year} 款`}
                           </button>
                         );
                       })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Other Models in Same Brand & Category (e.g. P·770 / P·7CB / P·7MC / Qi) */}
+                {activeClubSiblings.length > 0 && (
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+                    <div className="mb-2 text-xs font-bold text-slate-700">
+                      🧩 同品牌其他 {CLUB_CATEGORY_META[activeClub.category].short} 型号快切：
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeClubSiblings.map((sib) => (
+                        <button
+                          key={sib.id}
+                          type="button"
+                          onClick={() => setActiveClub(sib)}
+                          className="rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-emerald-50 hover:text-emerald-800 hover:ring-emerald-300"
+                        >
+                          {sib.year} · {sib.name.replace(sib.brand, '').trim()}
+                        </button>
+                      ))}
                     </div>
                   </div>
                 )}
