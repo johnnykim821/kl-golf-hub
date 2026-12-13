@@ -1,7 +1,46 @@
 {
-  "updatedAt": "2026-12-13 18:08 MYT",
+  "updatedAt": "2026-12-14 06:36 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-429b2024b0c4",
+      "brand": "Titleist",
+      "category": "shaft",
+      "categoryLabel": "杆身",
+      "titleZh": "Titleist 2026冠军杆身配置：GTS3/GT3/GT2及Ventus/Tensei等",
+      "titleEn": "Team Woad-Fitzpatrick: Winning WITBs, 2026 Grant Thornton Invitational",
+      "summaryZh": "Titleist 2026冠军装备：GTS3驱动杆配Fujikura Ventus TR Red 6S碳纤杆身；GT3/2木杆采用Mitsubishi Tensei/Diamana BB系列，铁杆搭配Project X HZRDUS Smoke Black RDX 80 HY，精准控球与稳定性兼备。",
+      "publishedAt": "2026-12-14",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791143/team-woad-fitzpatrick-witbs/",
+      "image": "gear/429b2024b0c4.jpg"
+    },
+    {
+      "id": "gear-0a44d5c94bb3",
+      "brand": "FootJoy",
+      "category": "shoe",
+      "categoryLabel": "球鞋",
+      "titleZh": "【FootJoy · 球鞋】It was 40º on the course, but this new gear had me sweating | FootJoy Thermoseries",
+      "titleEn": "It was 40º on the course, but this new gear had me sweating | FootJoy Thermoseries",
+      "summaryZh": "The FootJoy Thermoseries promised to extend my golf season and has delivered on that promise with flying colors — but there's one problem. The post It w...",
+      "publishedAt": "2026-12-13",
+      "source": "Golf.com",
+      "url": "https://golf.com/gear/golf-apparel/footjoy-thermoseries-clothing-on-course/",
+      "image": "gear/0a44d5c94bb3.webp"
+    },
+    {
+      "id": "gear-0b49120c31ea",
+      "brand": "Cobra",
+      "category": "hybrid",
+      "categoryLabel": "小鸡腿",
+      "titleZh": "【Cobra · 小鸡腿】Worth It Used? COBRA DS-Adapt Hybrid At $75",
+      "titleEn": "Worth It Used? COBRA DS-Adapt Hybrid At $75",
+      "summaryZh": "Welcome back to Worth It Used?, our used-club edition of “Deal or No Deal.” Each week, we take one used club at a real asking price and ask whether it’s...",
+      "publishedAt": "2026-12-13",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/worth-it-used-cobra-ds-adapt-hybrid-at-75/",
+      "image": "gear/0b49120c31ea.jpg"
+    },
     {
       "id": "gear-7863c46e0406",
       "brand": "FootJoy",
@@ -144,32 +183,6 @@
       "image": "gear/2a1e6b0a25ca.jpg"
     },
     {
-      "id": "gear-3190e7dc63ef",
-      "brand": "Tour Edge",
-      "category": "driver",
-      "categoryLabel": "一号木",
-      "titleZh": "Tour Edge Exotics LS 2.0 一号木实测：450cc 紧凑低倒旋，性价比拉满",
-      "titleEn": "Tour Edge Exotics LS 2.0 Driver Review: Tour-Level Speed Without The Eye-Watering Price Tag",
-      "summaryZh": "450cc 紧凑低倒旋头型带来媲美一线大厂的巡回赛级球速与罕见的中性弹道偏向，售价大幅低于四大品牌旗舰，是高挥速球友极具性价比的实战黑马。",
-      "publishedAt": "2026-12-08",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/reviews/drivers/tour-edge-exotics-ls-2-0-driver-review",
-      "image": "gear/3190e7dc63ef.jpg"
-    },
-    {
-      "id": "gear-e0deea23efaa",
-      "brand": "Tour Edge",
-      "category": "driver",
-      "categoryLabel": "一号木",
-      "titleZh": "Tour Edge Exotics Max 2.0 一号木实测：10K MOI 专治大右曲",
-      "titleEn": "Tour Edge Exotics Max 2.0 Driver Review: A Slice-Busting Fairway Finder",
-      "summaryZh": "搭载 10K 超高 MOI 架构与内置防右曲左拉配重，Exotics Max 2.0 实测容错极佳、开球上球道率突出，专为想彻底消除大右曲的业余球友打造。",
-      "publishedAt": "2026-12-08",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/reviews/drivers/tour-edge-exotics-max-2-0-driver-review",
-      "image": "gear/e0deea23efaa.jpg"
-    },
-    {
       "id": "gear-4d66a168b528",
       "brand": "Srixon / Cleveland",
       "category": "iron",
@@ -180,18 +193,6 @@
       "publishedAt": "2026-12-08",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/790748/srixon-zxi-users-are-you-upgrading-golfwrxers-discuss/"
-    },
-    {
-      "id": "gear-5c869ebf471c",
-      "brand": "TaylorMade",
-      "category": "shaft",
-      "categoryLabel": "杆身",
-      "titleZh": "2026 英雄世界挑战赛冠军 WITB：舍夫勒 Qi4D 7.8° + Ventus Black 7X 拆解",
-      "titleEn": "BK’s Breakdowns: Scottie Scheffler’s winning WITB, 2026 Hero World Challenge",
-      "summaryZh": "详细拆解 Scottie Scheffler 2026 英雄世界挑战赛夺冠装备细节：TaylorMade Qi4D 一号木（8° 调至 7.8°）搭配经典藤仓 Ventus Black 7X 杆身，实现超高初速与压制左拉的穿透弹道。",
-      "publishedAt": "2026-12-08",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/790918/bks-breakdowns-scottie-schefflers-winning-witb-2026-hero-world-challenge/"
     }
   ]
 }

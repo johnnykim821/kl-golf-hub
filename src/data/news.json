@@ -1,197 +1,197 @@
 {
-  "updatedAt": "2026-12-13 18:06 MYT",
+  "updatedAt": "2026-12-14 06:31 MYT",
   "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-bfc7354f979c",
-      "category": "PLAYERS",
-      "titleZh": "奖金池扩容：2026 年毛里求斯公开赛赏金再创新高",
-      "titleEn": "AfrAsia Bank Mauritius Open Prize Money Payout 2026",
-      "summaryZh": "与去年相比，2026 年 AfrAsia Bank 毛里求斯公开赛为参赛球员提供了更为丰厚的奖金回报。赛事官方已公布最新的奖金分配详情，标志着该项赛事在财务吸引力上迈上了新台阶。",
-      "keyTakeaway": "球友启示：职业赛场奖金池的扩容往往意味着赛事关注度提升，业余球友在参加此类高规格邀请赛时，更应注重心态调整而非单纯追求名次回报。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-13",
-      "url": "https://www.golfmonthly.com/news/afrasia-bank-mauritius-open-prize-money-payout-2026",
-      "tags": [
-        "PLAYERS",
-        "AfrAsia Bank",
-        "毛里求斯公开赛"
-      ]
-    },
-    {
-      "id": "rss-7cec124393a1",
-      "category": "PGA",
-      "titleZh": "沃德与菲茨帕特里克锁定领先，携手创四球赛纪录",
-      "titleEn": "Woad, Fitzpatrick find groove, tie foursomes record at Grant Thornton",
-      "summaryZh": "在格兰特桑顿邀请赛中，亚历克斯·菲茨帕特里克与洛蒂·沃德在最后七个洞打出低于标准杆 7 杆的佳绩。两人以低于标准杆 8 杆的 64 杆成绩追平了四球赛的纪录，并建立起三杆领先优势。",
-      "keyTakeaway": "业余球友在高压末段若能保持专注、稳住节奏，往往能创造意想不到的逆转机会。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-12",
-      "url": "https://www.espn.com/golf/story/_/id/50764210/lottie-woad-alex-fitzpatrick-tie-grant-thornton-foursomes-mark",
-      "tags": [
-        "PGA",
-        "四球赛",
-        "格兰特桑顿邀请赛"
-      ]
-    },
-    {
-      "id": "rss-02b3cb60a228",
+      "id": "rss-1732e7d6e620",
       "category": "DP_WORLD",
-      "titleZh": "菲茨帕特里克与沃德七杆低于标准杆收官，携手领跑格兰特桑顿邀请赛",
-      "titleEn": "Woad and Fitzpatrick tie foursomes record for three-shot lead in mixed team event",
-      "summaryZh": "英国组合亚历克斯·菲茨帕特里克与洛蒂·沃德在格兰特桑顿邀请赛的最后一轮七个洞比赛中交出 64 杆的成绩，总杆数比标准杆低八杆。两人以七杆低于标准杆的战绩追平了四人四球赛的历史纪录，并成功拉开三杆领先优势。",
-      "keyTakeaway": "业余球友在混合搭档赛中，默契配合与稳定发挥往往比单兵作战更能创造惊喜成绩。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-12",
-      "url": "https://www.skysports.com/golf/news/12176/13623053/grant-thornton-invitational-lottie-woad-and-alex-fitzpatrick-tie-foursomes-record-to-take-three-shot-lead-in-mixed-team-event",
+      "titleZh": "欧巡与 LPGA 名将闪耀 BBC 年度体育人物颁奖礼",
+      "titleEn": "Europe's Solheim Cup team among winners at Sports Personality 2026",
+      "summaryZh": "在 2026 年 BBC 年度体育人物颁奖典礼上，欧洲女子高尔夫球队 Solheim Cup 代表队荣获殊荣。该奖项旨在表彰过去一年中在英国乃至全球体育领域表现杰出的运动员与团队。此次获奖彰显了女子高尔夫在欧洲及国际舞台上的卓越影响力。",
+      "keyTakeaway": "球友启示：无论职业赛场还是业余球场，荣誉往往属于那些在逆境中坚持追求完美的团队与个人。",
+      "source": "BBC Golf",
+      "publishedAt": "2026-12-13",
+      "url": "https://www.bbc.co.uk/sport/articles/cwp9dl3j21rjo?at_medium=RSS&at_campaign=rss",
       "tags": [
         "DP World Tour",
+        "LPGA",
+        "Solheim Cup"
+      ]
+    },
+    {
+      "id": "rss-e2b396d05218",
+      "category": "LPGA",
+      "titleZh": "菲茨帕特里克与沃德携手压轴连抓小鸟，两杆优势夺下格兰特桑顿邀请赛",
+      "titleEn": "Fitzpatrick, Woad ride late birdie run to win Grant Thornton Invitational",
+      "summaryZh": "在周日举行的格兰特桑顿邀请赛中，亚历克斯·菲茨帕特里克与洛蒂·沃德搭档以低于标准杆 7 杆的 65 杆成绩完赛。两人凭借比赛末段连续抓鸟的高光表现，最终以两杆优势击败对手夺冠。这是 PGA 巡回赛与 LPGA 巡回赛球员联袂出战的赛事中的一次精彩胜利。",
+      "keyTakeaway": "球友启示：业余四打或双人练习时，别只顾自己挥杆，学会像职业搭档那样互相补位抓鸟，往往能逆转局势。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-13",
+      "url": "https://www.espn.com/golf/story/_/id/50773505/fitzpatrick-lottie-woad-win-grant-thornton-invitational",
+      "tags": [
+        "LPGA",
         "格兰特桑顿邀请赛",
-        "四人四球"
+        "菲茨帕特里克"
       ]
     },
     {
-      "id": "rss-73143882c7bf",
+      "id": "rss-9b527e18e855",
       "category": "PGA",
-      "titleZh": "前 LIV 球星戈奇临破产截止日索赔 2500 万美元未付薪资",
-      "titleEn": "Ex-LIV star says bankrupt league owes him $25 million",
-      "summaryZh": "前 LIV 高尔夫明星泰勒·古奇在联赛申请破产保护的最后期限前，正式提出索赔要求，指控该联盟拖欠其高达 2500 万美元的薪资。古奇此举旨在确保这笔巨额款项能在破产清算程序中得到优先处理。此事件再次凸显了 LIV 高尔夫在财务动荡中与前球员关系的复杂性。",
-      "keyTakeaway": "球友启示：签长约时务必看清解约条款与薪资支付保障，别让俱乐部或联盟的‘资金链’断了你的血汗钱。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-12",
-      "url": "https://golf.com/news/talor-gooch-liv-owes-25-million/",
+      "titleZh": "西格18洞小鸟球制胜，五名选手锁定美巡卡",
+      "titleEn": "Sigg, thanks to birdie on 18th, among five to secure tour cards at Q-school",
+      "summaryZh": "周日在PGA巡回赛资格赛中，格雷森·西格凭借第18洞的小鸟球成功跻身最终五强。他与里科·霍伊、阿德里安·杜蒙特·德夏萨特、马修·沃特金斯以及托马斯·庞德一同锁定了宝贵的巡回路卡席位。这五位选手的晋级标志着他们正式获得参加下一赛季PGA巡回赛的资格。",
+      "keyTakeaway": "业余球友启示：最后一洞的小鸟球往往能扭转乾坤，心态稳得住才能抓住绝佳的晋级机会。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-13",
+      "url": "https://www.espn.com/golf/story/_/id/50773417/greyson-sigg-5-secure-pga-tour-cards-q-school",
       "tags": [
-        "LIV 高尔夫",
-        "破产危机",
-        "薪资纠纷"
+        "Q-School",
+        "美巡赛",
+        "路卡争夺"
       ]
     },
     {
-      "id": "rss-7863c46e0406",
-      "category": "GEAR",
-      "titleZh": "三年首试不失望：Footjoy Hyperflex 2027 为运动型球手打造稳定舒适平台",
-      "titleEn": "My first pair of Footjoys in 3 years didn't disappoint | Footjoy Hyperflex 2027",
-      "summaryZh": "Footjoy 推出的 Hyperflex 2027 鞋款专为追求运动表现的球手设计，旨在提供兼具稳定性与舒适性的穿着体验。这款新鞋在保持品牌一贯品质的同时，进一步优化了足部支撑感，适合需要灵活步伐的挥杆动作。",
-      "keyTakeaway": "选鞋别只看外观，脚底稳如磐石才能让你在长草区或果岭边更自信地做出关键一杆。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-12",
-      "url": "https://golf.com/gear/shoes/footjoy-2027-hyperflex-golf-shoes-jt/",
+      "id": "rss-5a3cfec5ae15",
+      "category": "DP_WORLD",
+      "titleZh": "萨勒凭第18洞老鹰球惊险夺首冠",
+      "titleEn": "Sale wins maiden DP World Tour title with dramatic eagle on 18th",
+      "summaryZh": "法国选手朱利安·萨勒在获得参赛资格仅一个多月后，于周日赢得非洲亚洲银行毛里求斯公开赛。他在决赛轮第18洞抓下罕见的老鹰球，最终以一杆优势险胜夺冠。这是萨勒职业生涯首个欧巡赛冠军头衔。",
+      "keyTakeaway": "业余球友启示：哪怕刚拿到入场券，只要保持专注、敢于在关键时刻搏杀，首冠的曙光就在眼前。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-13",
+      "url": "https://www.skysports.com/golf/news/12176/13623257/dp-world-tour-julien-sale-claims-maiden-title-with-dramatic-eagle-on-final-hole-at-afrasia-bank-mauritius-open",
       "tags": [
-        "球具评测",
-        "Footjoy",
-        "运动型球手"
+        "DP World Tour",
+        "赛事回顾",
+        "朱利安·萨勒"
       ]
     },
     {
-      "id": "rss-4e5764deaeaa",
-      "category": "PGA",
-      "titleZh": "球具适配频率够吗？PGA 播客嘉宾探讨当前配杆现状",
-      "titleEn": "Are you seeing your club fitter often enough? | Fully Equipped",
-      "summaryZh": "Ian Fraser 近期在《Fully Equipped》播客中与 Jake 深入讨论了当前的球具配杆行业现状。两人就业余球友是否应更频繁地寻求专业配杆服务交换了看法，引发了关于装备优化重要性的思考。该对话内容首发于 Golf.com 平台。",
-      "keyTakeaway": "球友启示：别等手感变差才去配杆，定期找专业人士调校能帮你用现有装备打出更好成绩。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-12",
-      "url": "https://golf.com/gear/club-fitting/are-you-seeing-your-club-fitter-often-enough-fully-equipped/",
-      "tags": [
-        "PGA",
-        "球具适配",
-        "播客访谈"
-      ]
-    },
-    {
-      "id": "rss-1b00306dfbb5",
-      "category": "PGA",
-      "titleZh": "曾嘲讽麦吉洛瑞的波特，PGA 巡回赛资格赛仅剩两洞即获参赛卡",
-      "titleEn": "Golfer Who Heckled Rory McIlroy In Contention At PGA Tour Q-School",
-      "summaryZh": "卢克·波特在 2025 年球员锦标赛练习轮上因嘲讽罗里·麦克罗伊而引发关注，如今他在 PGA 巡回赛资格赛中已行进至第 18 洞。这位此前备受争议的球手距离正式获得 PGA 巡回赛参赛卡仅一步之遥。",
-      "keyTakeaway": "心态崩了比技术失误更致命，业余球友在高压下更要学会屏蔽外界杂音专注击球。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-12",
-      "url": "https://www.golfmonthly.com/news/golfer-who-heckled-rory-mcilroy-in-contention-at-q-school",
-      "tags": [
-        "PGA",
-        "罗里·麦克罗伊",
-        "资格赛"
-      ]
-    },
-    {
-      "id": "rss-ba17bacbf23f",
+      "id": "rss-395a6221feeb",
       "category": "LPGA",
-      "titleZh": "2026 年 LPGA 巡回赛奖金池巨额膨胀，普通职业球员究竟能分得多少？",
-      "titleEn": "How Much The Average LPGA Tour Pro Earned In 2026",
-      "summaryZh": "2026 年 LPGA 巡回赛提供了极为丰厚的总奖金池，但具体到每位普通职业球员的实得收入仍有待统计。尽管赛事规模与奖金总额显著增长，行业焦点正转向探究在如此高额的奖池中，平均球员的实际获利水平究竟如何。",
-      "keyTakeaway": "球友启示：别光盯着冠军的百万大奖，业余选杆更要关注自己真实能驾驭的击球距离与稳定性，毕竟‘平均’才是大多数人的常态。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-12",
-      "url": "https://www.golfmonthly.com/news/how-much-the-average-lpga-tour-pro-earned-in-2026",
+      "titleZh": "全球记分牌速递：格兰特桑顿邀请赛及欧巡、美巡与LPGA最新战报",
+      "titleEn": "Golf leaderboards: Grant Thornton Invitational and more",
+      "summaryZh": "Sky Sports Golf 今日发布全球高尔夫最新成绩汇总，涵盖DP World Tour（欧巡赛）、PGA Tour（美巡赛）及LPGA巡回赛的赛场动态。其中，格兰特桑顿邀请赛作为本次报道焦点，呈现了赛事当前的领先梯队与关键轮次表现。此外，简报还同步更新了其他国际赛事的积分排名与精彩瞬间，为球友提供全面的资讯参考。",
+      "keyTakeaway": "业余球友在参加逐洞赛（skins game）时，切勿因单洞失误而心态失衡，保持每洞专注比盲目追求高分更能稳定发挥。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-13",
+      "url": "https://www.skysports.com/golf/news/12176/12950625/golf-leaderboards-pga-tour-lpga-tour-liv-golf-dp-world-tour-ladies-european-tour-major-championships-and-more",
       "tags": [
         "LPGA",
-        "奖金分析",
-        "职业球员收入"
+        "欧巡赛",
+        "赛事速递"
       ]
     },
     {
-      "id": "rss-b815c685ee5b",
-      "category": "LPGA",
-      "titleZh": "世界排名第一的奈丽·高尔达现身格兰特桑顿邀请赛，试打泰勒梅未发布的 Qi4D DRS 一号木",
-      "titleEn": "Nelly Korda spotted testing unreleased TaylorMade Qi4D DRS driver",
-      "summaryZh": "世界排名第一的高尔夫球手奈丽·高尔达本周在格兰特桑顿邀请赛期间，被目击正在测试泰勒梅最新推出的未发布型号 Qi4D DRS 一号木。该杆头近期意外出现在美国高尔夫协会（USGA）合规列表中，提供 8 度和 9 度两种 loft 规格，令装备观察人士感到意外。",
-      "keyTakeaway": "球友启示：当职业球员开始测试新杆时，往往意味着旧款即将退场或新款性能突破临界点，此时是更新装备的最佳时机。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-12",
-      "url": "https://golfwrx.com/791137/nelly-korda-spotted-testing-unreleased-taylormade-qi4d-drs-driver/",
+      "id": "rss-eebb6379f8b4",
+      "category": "PGA",
+      "titleZh": "复古训练神器：无需离家的短杆练功秘籍",
+      "titleEn": "This old-school gadget may be the first-ever training aid. Here's how it works",
+      "summaryZh": "这款源自旧时代的训练辅助工具，曾让孩子们像摇铃鼓一样玩耍，也被父亲们用来在家门外精进短杆技术。文章探讨了其作为史上首个训练辅具的可能性及其独特的工作原理。尽管具体起源尚存谜团，但该设备在提升击球手感方面的有效性已得到广泛认可。",
+      "keyTakeaway": "球友启示：与其盲目追求昂贵的新科技，不如回归基础，利用身边简单的工具在家反复打磨推杆与切杆的手感。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-13",
+      "url": "https://golf.com/instruction/old-school-gadget-training-aid/",
       "tags": [
-        "LPGA",
-        "泰勒梅",
-        "一号木评测"
+        "训练辅具",
+        "短杆技术",
+        "居家练习"
       ]
     },
     {
-      "id": "rss-a3fb81d7d896",
-      "category": "GEAR",
-      "titleZh": "GolfWRX 分类区特辑：Scotty Cameron Limited GoLo 6.2 XPerimental 限量挖起杆登场",
-      "titleEn": "From the GolfWRX Classifieds: Scotty Cameron Limited GoLo 6.2 XPerimental",
-      "summaryZh": "作为高尔夫爱好者社区，GolfWRX 成员热衷于分享从最佳一号木到球标选择等各式话题。此次分类区特别聚焦 Scotty Cameron 推出的限量版 GoLo 6.2 XPerimental 挖起杆。该系列旨在通过独特的设计实验，为球友提供兼具个性与性能的新选择。",
-      "keyTakeaway": "球友启示：不必盲目追求顶级参数，像这款 Experimental 系列一样，有时一点大胆的设计微调就能让推击手感焕然一新。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-12",
-      "url": "https://golfwrx.com/790820/from-the-golfwrx-classifieds-scotty-cameron-limited-golo-6-2-xperimental/",
+      "id": "rss-c12e06607f06",
+      "category": "PGA",
+      "titleZh": "五人成功晋级：Q 学校本周揭晓 2027 赛季美巡卡得主",
+      "titleEn": "These 5 pros just earned their PGA Tour cards at Q School",
+      "summaryZh": "在本周结束的 Q 学校选拔赛中，共有五名职业选手凭借出色表现赢得了 2027 赛季的美巡赛参赛资格。这五位新晋球员正式加入 PGA Tour 行列，将在接下来的赛季中展开激烈角逐。该消息由 Golf.com 第一时间报道，标志着他们职业生涯的重要里程碑。",
+      "keyTakeaway": "球友启示：业余球友在参加 Q 学校时往往面临巨大心理压力，但真正决定成败的不仅是技术稳定性，更是如何在连续多轮高压比赛中保持心态平稳、避免动作变形。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-13",
+      "url": "https://golf.com/news/these-five-pros-earned-pga-tour-cards-q-school/",
       "tags": [
+        "PGA Tour",
+        "Q School",
+        "职业晋升"
+      ]
+    },
+    {
+      "id": "rss-985dfff781b2",
+      "category": "PGA",
+      "titleZh": "Ian Fraser：当球具适配变得过于简单，行业变革迫在眉睫",
+      "titleEn": "Why Ian Fraser thinks it's too easy to be a club fitter | Fully Equipped",
+      "summaryZh": "Ian Fraser 与装备总监 Jake Morrow 深入探讨了球具适配行业的未来走向及其亟需做出的改变。两人指出当前球具适配流程存在门槛过低的问题，并分析了这一现状对专业领域带来的挑战。此次对话旨在重新定义未来的适配标准，以应对日益简化的市场趋势。",
+      "keyTakeaway": "球友启示：别指望随便找个地方就能配到完美杆组，真正的精准适配需要更深层的数据分析与专业解读。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-13",
+      "url": "https://golf.com/gear/club-fitting/why-ian-fraser-thinks-its-too-easy-to-be-a-club-fitter-2/",
+      "tags": [
+        "PGA",
         "球具评测",
-        "Scotty Cameron",
-        "挖起杆"
+        "Ian Fraser"
       ]
     },
     {
-      "id": "rss-2a576ae231f4",
-      "category": "GEAR",
-      "titleZh": "近四千名球友揭秘选球真相：除了果岭旋转与价格，2026 年调查揭示更多关键因素",
-      "titleEn": "How Do Golfers Choose A Golf Ball? What Nearly 4,000 Of Our Readers Said",
-      "summaryZh": "MyGolfSpy 发布的 2026 年高尔夫球调查结果显示，球员选择用球的理由远比单纯的果岭侧旋转和价格复杂。尽管编辑个人倾向于兼顾控旋能力与性价比，但近四千名读者的反馈表明，距离、手感及特定场景下的表现同样是核心考量。该调查深入探讨了业余球友在选球时真正关注的多元维度。",
-      "keyTakeaway": "别只盯着果岭旋转看，你的挥杆速度和击球习惯才是决定选球的根本依据。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-12",
-      "url": "https://mygolfspy.com/news-opinion/how-do-golfers-choose-a-golf-ball-what-nearly-4000-of-our-readers-said/",
+      "id": "rss-f20381dfbce9",
+      "category": "PLAYERS",
+      "titleZh": "2026 年格兰特桑顿邀请赛奖金全解析：团队赛事究竟有多少真金白银",
+      "titleEn": "Grant Thornton Invitational Full Prize Money Payout 2026",
+      "summaryZh": "作为 PGA 巡回赛中的独特团队赛事，格兰特桑顿邀请赛（Grant Thornton Invitational）即将迎来 2026 年的新赛制与奖金分配方案。本文详细披露了该赛事的完整奖金池构成及具体发放明细，旨在解答球友们关于此项团体对抗赛中“真金白银”究竟有多少的核心疑问。",
+      "keyTakeaway": "对于业余爱好者而言，理解团队赛的奖金分配逻辑有助于在双打或四人队比赛中更理性地看待个人贡献与团队荣誉的平衡。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-13",
+      "url": "https://www.golfmonthly.com/news/grant-thornton-invitational-full-prize-money-payout-2026",
       "tags": [
-        "装备评测",
-        "高尔夫球",
-        "MyGolfSpy"
+        "赛事",
+        "奖金",
+        "团队赛"
       ]
     },
     {
-      "id": "rss-0982dbf4ea94",
+      "id": "rss-429b2024b0c4",
       "category": "GEAR",
-      "titleZh": "圣诞购鞋指南：MyGolfSpy 盘点节前最值得入手的顶级高尔夫球鞋",
-      "titleEn": "The Best Golf Shoes On Sale Before Christmas",
-      "summaryZh": "圣诞节不仅是享受热可可、观看 NFL 和 NBA 比赛以及家庭聚会的温馨时刻，更是入手心仪高尔夫球鞋的最佳时机。文章重点梳理了当前市场上正在促销的优质球鞋，帮助球友在节日季前完成装备升级。尽管节日氛围浓厚，但拥有一双全新的爱用球鞋无疑能为接下来的赛季带来更佳表现。",
-      "keyTakeaway": "别只顾着享受节日大餐，趁现在把那双让你脚感更稳、挥杆更自信的圣诞限定款球鞋带回家吧！",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-12",
-      "url": "https://mygolfspy.com/news-opinion/the-best-golf-shoes-on-sale-before-christmas/",
+      "titleZh": "菲茨帕特里克战队公布 WITB：Titleist 全套装备领衔，2026 格兰特桑顿邀请赛备战就绪",
+      "titleEn": "Team Woad-Fitzpatrick: Winning WITBs, 2026 Grant Thornton Invitational",
+      "summaryZh": "Lottie Woad 与菲茨帕特里克战队正式揭晓其征战 2026 格兰特桑顿邀请赛的球杆配置（WITB）。整套装备以 Titleist 为主轴，从一号木到挖起杆均经过精心搭配，并融合了 Fujikura、Mitsubishi 及 Project X 等顶级杆身品牌。具体配置涵盖 GTS3 系列驱动与球道木、GT2 混合杆以及定制铁杆组，展现了职业选手对精准度与稳定性的极致追求。",
+      "keyTakeaway": "球友启示：别只盯着职业球员的高磅数铁杆，先检查自己的杆身是否匹配挥速——就像 Woad 用 Ventus TR Red 6 S 驾驭 GTS3 那样，合适的杆身能让普通球道木也能打出像一号木一样的距离。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-13",
+      "url": "https://golfwrx.com/791143/team-woad-fitzpatrick-witbs/",
       "tags": [
+        "Titleist",
+        "WITB",
+        "赛事备战"
+      ]
+    },
+    {
+      "id": "rss-0b49120c31ea",
+      "category": "GEAR",
+      "titleZh": "75 美元入手 Cobra DS-Adapt 混合杆：二手球具测评值不值得买",
+      "titleEn": "Worth It Used? COBRA DS-Adapt Hybrid At $75",
+      "summaryZh": "本期《Worth It Used?》栏目聚焦一款售价 75 美元的 Cobra DS-Adapt 混合杆，将其与全新替代品进行对比评估。编辑团队将深入分析该二手球具的性能表现、成色状况以及是否具备购买性价比。",
+      "keyTakeaway": "球友启示：百元内淘到适配性强的混合杆能显著提升长草救球信心，但务必检查杆面磨损程度再下手。",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-13",
+      "url": "https://mygolfspy.com/news-opinion/worth-it-used-cobra-ds-adapt-hybrid-at-75/",
+      "tags": [
+        "二手球具",
+        "Cobra",
+        "混合杆"
+      ]
+    },
+    {
+      "id": "rss-940064132d27",
+      "category": "GEAR",
+      "titleZh": "走出脚印困境：沙坑内不同落点如何精准救球",
+      "titleEn": "How to Hit a Bunker Shot Out of a Footprint",
+      "summaryZh": "在果岭边沙坑中，12 号码的脚印可能为球员提供理想的击球位。若球位于脚印前端，脚下通常留有充足的松散沙子；而稍向后方移动，同样的球则可能陷入较深的后跟印记中，改变击球策略。",
+      "keyTakeaway": "业余球友在沙坑救球时，切勿盲目挥杆，应先观察脚下沙质松紧度再决定是轻扫还是重切。",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-13",
+      "url": "https://mygolfspy.com/news-opinion/instruction/how-to-hit-a-bunker-shot-out-of-a-footprint/",
+      "tags": [
+        "沙坑技巧",
         "球具评测",
-        "高尔夫球鞋",
-        "圣诞促销"
+        "实战教学"
       ]
     }
   ]
