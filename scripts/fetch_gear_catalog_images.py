@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 CLUBS_DIR = ROOT_DIR / "src" / "data" / "clubs"
 SHAFTS_FILE = ROOT_DIR / "src" / "data" / "gearEncyclopediaShafts.ts"
+SHOES_FILE = ROOT_DIR / "src" / "data" / "gearEncyclopediaShoes.ts"
 OUT_IMG_DIR = ROOT_DIR / "public" / "gear" / "catalog"
 OUT_MAP_JSON = ROOT_DIR / "src" / "data" / "gearCatalogImages.json"
 
@@ -100,10 +101,10 @@ STOP_WORDS = {
 
 def parse_catalog_entries() -> list[dict]:
     entries: list[dict] = []
-    files = sorted(CLUBS_DIR.glob("*.ts")) + [SHAFTS_FILE]
+    files = sorted(CLUBS_DIR.glob("*.ts")) + [SHAFTS_FILE, SHOES_FILE]
     id_re = re.compile(r"\bid:\s*'([^']+)'")
     brand_re = re.compile(r"\bbrand:\s*'([^']+)'")
-    cat_re = re.compile(r"\b(?:category|clubUse):\s*'([^']+)'")
+    cat_re = re.compile(r"\b(?:category|clubUse|soleType):\s*'([^']+)'")
     year_re = re.compile(r"\byear:\s*(\d{4})")
     query_re = re.compile(r"\bimageQuery:\s*'([^']+)'")
 
@@ -111,6 +112,7 @@ def parse_catalog_entries() -> list[dict]:
         if not fp.exists():
             continue
         is_shaft = fp.name == SHAFTS_FILE.name
+        is_shoe = fp.name == SHOES_FILE.name
         text = fp.read_text(encoding="utf-8")
         # Split strictly at object starts containing `id: '`
         parts = re.split(r"\n\s*\{\s*\n\s*id:\s*'", text)
@@ -127,7 +129,7 @@ def parse_catalog_entries() -> list[dict]:
                 {
                     "id": m_id.group(1),
                     "brand": m_b.group(1) if m_b else "",
-                    "category": "shaft" if is_shaft else (m_c.group(1) if m_c else "club"),
+                    "category": "shaft" if is_shaft else ("shoe" if is_shoe else (m_c.group(1) if m_c else "club")),
                     "year": int(m_y.group(1)) if m_y else 2025,
                     "query": m_q.group(1),
                 }

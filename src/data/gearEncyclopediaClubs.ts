@@ -10,9 +10,11 @@ import type { ClubProductEntry } from './gearCatalogTypes';
 import { TAYLORMADE_TITLEIST_CLUBS } from './clubs/taylormadeTitleist';
 import { CALLAWAY_PING_CLUBS } from './clubs/callawayPing';
 import { MIZUNO_SRIXON_COBRA_PUTTER_CLUBS } from './clubs/mizunoSrixonCobraPutters';
+import { COMPLETE_ARCHIVE_2020_2026_CLUBS } from './clubs/completeArchive2020_2026';
 
 export const CLUB_PRODUCTS_2020_2026: ClubProductEntry[] = [
   ...TAYLORMADE_TITLEIST_CLUBS,
   ...CALLAWAY_PING_CLUBS,
   ...MIZUNO_SRIXON_COBRA_PUTTER_CLUBS,
+  ...COMPLETE_ARCHIVE_2020_2026_CLUBS,
 ];

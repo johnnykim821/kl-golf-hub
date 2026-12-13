@@ -23,6 +23,8 @@ export interface ClubVisualTheme {
 export interface ClubProductEntry {
   id: string;
   brand: ClubBrandId;
+  /** Optional parent brand so filtering by Titleist also shows Scotty Cameron, and Callaway also shows Odyssey */
+  parentBrand?: ClubBrandId;
   category: ClubCategoryId;
   year: number;
   /** Optional lineage group for exact generation-to-generation timeline (e.g. 'TaylorMade P·790') */

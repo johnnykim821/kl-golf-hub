@@ -416,6 +416,7 @@ export const MIZUNO_SRIXON_COBRA_PUTTER_CLUBS: ClubProductEntry[] = [
   {
     id: 'scotty-studio-style-2025',
     brand: 'Scotty Cameron',
+    parentBrand: 'Titleist',
     category: 'putter',
     year: 2025,
     seriesGroup: 'Scotty Cameron 推杆',
@@ -443,6 +444,7 @@ export const MIZUNO_SRIXON_COBRA_PUTTER_CLUBS: ClubProductEntry[] = [
   {
     id: 'scotty-phantom-2024',
     brand: 'Scotty Cameron',
+    parentBrand: 'Titleist',
     category: 'putter',
     year: 2024,
     seriesGroup: 'Scotty Cameron 推杆',
@@ -470,6 +472,7 @@ export const MIZUNO_SRIXON_COBRA_PUTTER_CLUBS: ClubProductEntry[] = [
   {
     id: 'scotty-super-select-2023',
     brand: 'Scotty Cameron',
+    parentBrand: 'Titleist',
     category: 'putter',
     year: 2023,
     seriesGroup: 'Scotty Cameron 推杆',
@@ -496,6 +499,7 @@ export const MIZUNO_SRIXON_COBRA_PUTTER_CLUBS: ClubProductEntry[] = [
   {
     id: 'odyssey-aione-2024',
     brand: 'Odyssey',
+    parentBrand: 'Callaway',
     category: 'putter',
     year: 2024,
     seriesGroup: 'Odyssey Ai-ONE 推杆',
@@ -523,6 +527,7 @@ export const MIZUNO_SRIXON_COBRA_PUTTER_CLUBS: ClubProductEntry[] = [
   {
     id: 'odyssey-s2s-2025',
     brand: 'Odyssey',
+    parentBrand: 'Callaway',
     category: 'putter',
     year: 2025,
     seriesGroup: 'Odyssey 零扭矩推杆',
@@ -550,6 +555,7 @@ export const MIZUNO_SRIXON_COBRA_PUTTER_CLUBS: ClubProductEntry[] = [
   {
     id: 'odyssey-toulon-2024',
     brand: 'Odyssey',
+    parentBrand: 'Callaway',
     category: 'putter',
     year: 2024,
     seriesGroup: 'Odyssey Toulon 精铣推杆',
