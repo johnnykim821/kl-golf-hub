@@ -373,6 +373,29 @@ export const SHAFT_PRODUCTS_2020_2026: ShaftProductEntry[] = [
     visualTheme: { base: '#EA580C', stripe: '#FFFFFF', accent: '#18181B', label: 'TOUR AD DI' },
     imageQuery: 'Graphite Design Tour AD DI orange golf shaft 2020',
   },
+  {
+    id: 'gd-tourad-vr-2019',
+    brand: 'Graphite Design (Tour AD)',
+    clubUse: 'wood',
+    year: 2019,
+    name: 'Tour AD VR（Vanquish all Rivals · 蓝白加速神杆）',
+    series: 'Tour AD 蓝白高初速经典',
+    tagline: '高人气蓝白涂装常青神杆！FTT 快速锥度加速技术 + T1100G 杆头抗扭，中高弹低旋好上手',
+    weightFlex: '40g (R2/R1/S) · 50g (R2/R1/S/X) · 60g (SR/S/X) · 70g (S/X) · 80g (S/X)',
+    launchSpin: '中高弹道 · 低至中低倒旋（40g 为高弹中旋）',
+    torque: '2.6° (80g) / 3.0° (70g) / 3.2° (60g) / 4.5° (50g) / 5.6° (40g)',
+    bendProfile: '中折点 (Mid Kick) · 握把端偏硬稳固 (Firm+) · 中段略柔顺滑蓄力 (Medium+) · 杆头端硬朗抗扭 (Firm)',
+    eiProfile: { butt: 4, mid: 3, tip: 4 },
+    techHighlights: [
+      '搭载 FTT（Fast Taper Technology）快速锥度设计：从握把下端至中下段加速收细，显著提升下杆鞭打加速感与杆头速度',
+      '杆头端全长嵌入东丽 Torayca T1100G + Nanoalloy 纳米合金碳布，在高弹性加速的同时死锁触球瞬间杆面扭转',
+      '相比 Tour AD IZ 手感更灵动、出球更易拉高；相比 Tour AD CQ 又更稳不易左钩，5S / 6S 在亚洲业余与球友圈口碑极高',
+    ],
+    proUsers: '高真荣 (Jin Young Ko) / 多位日巡、韩巡与 LPGA 精准型球手',
+    targetPlayer: '挥速 85–108 mph、想要蓝白高颜值、下杆好蓄力且兼顾高起飞与低倒旋的实战球友',
+    visualTheme: { base: '#1D4ED8', stripe: '#F8FAFC', accent: '#60A5FA', label: 'TOUR AD VR' },
+    imageQuery: 'Graphite Design Tour AD VR blue white golf shaft',
+  },
 
   // =========================================================================
   // MITSUBISHI CHEMICAL (2020 -> 2026 独立型号!)
