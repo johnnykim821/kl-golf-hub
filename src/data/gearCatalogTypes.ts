@@ -58,8 +58,6 @@ export const CLUB_BRAND_LIST: ClubBrandId[] = [
   'Mizuno',
   'Srixon / Cleveland',
   'Cobra',
-  'Scotty Cameron',
-  'Odyssey',
   'L.A.B. Golf',
 ];
 
