@@ -190,6 +190,16 @@ const PAIRING_STRATEGY_OPTIONS = [
 ] as const;
 
 const ALL_CORE_IDS: CoreMemberId[] = ['adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj'];
+const SNAKE_STRONG_IDS: CoreMemberId[] = ['adx', 'jhm', 'jmh'];
+const SNAKE_OTHER_IDS: CoreMemberId[] = ['csl', 'clt', 'lmz', 'lj'];
+
+function isValidSnakeBalancedPair(pairKey: string): boolean {
+  const [a, b] = pairKey.split('+') as [CoreMemberId | undefined, CoreMemberId | undefined];
+  if (!a || !b) return false;
+  const aStrong = SNAKE_STRONG_IDS.includes(a);
+  const bStrong = SNAKE_STRONG_IDS.includes(b);
+  return aStrong !== bStrong;
+}
 
 const EMPTY_BALLOT: MastersBallot = {
   dates: [],
@@ -657,12 +667,34 @@ export function MastersTournamentPanel({
     setHasUnsavedVote(true);
   };
 
+  const isSnakeBalancedStrategy = draft.pairingStrategy === 'snake-balanced';
+
   const pickStrategy = (strategyId: string) => {
     if (!requireVoterEligible()) return;
-    setDraft((prev) => ({
-      ...prev,
-      pairingStrategy: prev.pairingStrategy === strategyId ? '' : strategyId,
-    }));
+    const nextStrategy = draft.pairingStrategy === strategyId ? '' : strategyId;
+    let removedInvalid = 0;
+    setDraft((prev) => {
+      const nextPairs =
+        nextStrategy === 'snake-balanced'
+          ? prev.preferredPairs.filter((pk) => {
+              const ok = isValidSnakeBalancedPair(pk);
+              if (!ok) removedInvalid += 1;
+              return ok;
+            })
+          : prev.preferredPairs;
+      return {
+        ...prev,
+        pairingStrategy: nextStrategy,
+        preferredPairs: nextPairs,
+      };
+    });
+    if (nextStrategy === 'snake-balanced') {
+      if (pairPickA && !SNAKE_STRONG_IDS.includes(pairPickA)) setPairPickA('');
+      if (pairPickB && !SNAKE_OTHER_IDS.includes(pairPickB)) setPairPickB('');
+      if (removedInvalid > 0) {
+        onFlash(`⚖️ 已切换为蛇形强弱均衡配对，自动移除了 ${removedInvalid} 组非「强档+非强档」搭档`);
+      }
+    }
     setHasUnsavedVote(true);
   };
 
@@ -671,6 +703,14 @@ export function MastersTournamentPanel({
     if (!pairPickA || !pairPickB || pairPickA === pairPickB) {
       onFlash('请选择两位不同的球友组成搭档');
       return;
+    }
+    if (isSnakeBalancedStrategy) {
+      const valid =
+        SNAKE_STRONG_IDS.includes(pairPickA) && SNAKE_OTHER_IDS.includes(pairPickB);
+      if (!valid) {
+        onFlash('⚖️ 蛇形强弱均衡配对需从强档（ADX/JHM/JMH）选 1 位，再从其余 4 位中选 1 位');
+        return;
+      }
     }
     const key = canonicalPair(pairPickA, pairPickB);
     if (draft.preferredPairs.includes(key)) {
@@ -1789,15 +1829,28 @@ export function MastersTournamentPanel({
                   </span>
                 </div>
 
+                {/* Snake Balanced Tier Hint */}
+                {isSnakeBalancedStrategy && (
+                  <div className="mt-2 rounded-lg border border-[#C59B42]/45 bg-[#FAF7EE] px-2.5 py-1.5 text-[11px] font-medium text-[#6E4F0E]">
+                    ⚖️ <strong>蛇形强弱配对规则</strong>：强档（<span className="font-mono-num font-bold">ADX / JHM / JMH</span>）选 1 位 + 其余 4 位（<span className="font-mono-num font-bold">CSL / CLT / LMZ / LJ</span>）选 1 位。
+                  </div>
+                )}
+
                 {/* Pair Picker */}
                 <div className="mt-2.5 flex flex-wrap items-center gap-2">
                   <select
                     value={pairPickA}
-                    onChange={(e) => setPairPickA(e.target.value as CoreMemberId | '')}
+                    onChange={(e) => {
+                      const nextA = e.target.value as CoreMemberId | '';
+                      setPairPickA(nextA);
+                      if (nextA && pairPickB === nextA) setPairPickB('');
+                    }}
                     className="font-mono-num flex-1 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1.5 text-xs font-bold text-[#0E3B2B]"
                   >
-                    <option value="">选择球友 A</option>
-                    {ALL_CORE_IDS.map((id) => (
+                    <option value="">
+                      {isSnakeBalancedStrategy ? '选择强档 (ADX/JHM/JMH)' : '选择球友 A'}
+                    </option>
+                    {(isSnakeBalancedStrategy ? SNAKE_STRONG_IDS : ALL_CORE_IDS).map((id) => (
                       <option key={id} value={id}>
                         {id.toUpperCase()} (PB {memberById.get(id)?.pb ?? '-'})
                       </option>
@@ -1809,8 +1862,13 @@ export function MastersTournamentPanel({
                     onChange={(e) => setPairPickB(e.target.value as CoreMemberId | '')}
                     className="font-mono-num flex-1 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1.5 text-xs font-bold text-[#0E3B2B]"
                   >
-                    <option value="">选择球友 B</option>
-                    {ALL_CORE_IDS.filter((id) => id !== pairPickA).map((id) => (
+                    <option value="">
+                      {isSnakeBalancedStrategy ? '选择搭档 (CSL/CLT/LMZ/LJ)' : '选择球友 B'}
+                    </option>
+                    {(isSnakeBalancedStrategy
+                      ? SNAKE_OTHER_IDS
+                      : ALL_CORE_IDS.filter((id) => id !== pairPickA)
+                    ).map((id) => (
                       <option key={id} value={id}>
                         {id.toUpperCase()} (PB {memberById.get(id)?.pb ?? '-'})
                       </option>
