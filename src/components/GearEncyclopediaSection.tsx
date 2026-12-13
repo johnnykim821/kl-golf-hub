@@ -108,7 +108,7 @@ export function GearEncyclopediaSection() {
 
   const [shaftBrand, setShaftBrand] = useState<ShaftBrandId | 'ALL'>('ALL');
   const [shaftUse, setShaftUse] = useState<ShaftUseId | 'ALL'>('ALL');
-  const [shaftYear, setShaftYear] = useState<number | 'ALL'>('ALL');
+  const [shaftYear, setShaftYear] = useState<number | 'ALL' | 'CLASSIC'>('ALL');
 
   const [shoeBrand, setShoeBrand] = useState<ShoeBrandId | 'ALL'>('ALL');
   const [shoeSole, setShoeSole] = useState<ShoeSoleTypeId | 'ALL'>('ALL');
@@ -179,7 +179,8 @@ export function GearEncyclopediaSection() {
     return SHAFT_PRODUCTS_2020_2026.filter((item) => {
       if (shaftBrand !== 'ALL' && item.brand !== shaftBrand) return false;
       if (shaftUse !== 'ALL' && item.clubUse !== shaftUse) return false;
-      if (shaftYear !== 'ALL' && item.year !== shaftYear) return false;
+      if (shaftYear === 'CLASSIC' && item.year > 2019) return false;
+      if (typeof shaftYear === 'number' && item.year !== shaftYear) return false;
       if (!normalizedQuery) return true;
       const haystack = [
         item.brand,
@@ -325,7 +326,7 @@ export function GearEncyclopediaSection() {
               高尔夫球杆 · 杆身 · 球鞋全系档案库
             </h2>
             <p className="max-w-2xl text-xs leading-relaxed text-emerald-100/90 sm:text-sm">
-              完整收录 2020 年至今各大主流品牌的独立型号与历代迭代——涵盖一号木、球道木、小鸡腿、铁杆、挖起杆、推杆、顶级杆身（Ventus / Tour AD / Diamana / Modus³ 等）与旗舰高尔夫球鞋（FJ / ECCO / adidas / Nike / G/FORE / PAYNTR 等），配备官方实拍产品图与每日全球新品自动追踪。
+              完整收录 2020 年至今各大主流品牌球杆与球鞋的独立型号迭代，以及不限年限的全世代经典至最新木杆/铁杆杆身全库（Tour AD 全系 / Ventus / Speeder / Diamana / Tensei / HZRDUS / ATTAS / Aldila / AutoFlex / TPT 等），配备官方实拍产品图与每日全球新品自动追踪。
             </p>
           </div>
 
@@ -700,7 +701,7 @@ export function GearEncyclopediaSection() {
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
-                2020–2026 全部
+                全部年代（不限年限）
               </button>
               {YEAR_OPTIONS.map((yr) => (
                 <button
@@ -716,6 +717,17 @@ export function GearEncyclopediaSection() {
                   {yr}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => setShaftYear('CLASSIC')}
+                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                  shaftYear === 'CLASSIC'
+                    ? 'bg-slate-800 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                2019 及以前经典
+              </button>
             </div>
           </div>
         ) : (

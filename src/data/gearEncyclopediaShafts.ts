@@ -1,11 +1,15 @@
+import { SHAFTS_EXPANDED_WOOD } from './shaftsExpanded';
+
 export type ShaftBrandId =
   | 'Fujikura (藤仓)'
   | 'Graphite Design (Tour AD)'
   | 'Mitsubishi Chemical (三菱)'
   | 'Project X / True Temper'
+  | 'Aldila (阿迪拉)'
+  | 'UST Mamiya / AeroTech'
   | 'Nippon Shaft (N.S. Pro)'
   | 'KBS'
-  | 'UST Mamiya / AeroTech';
+  | 'AutoFlex / TPT / LA Golf';
 
 export type ShaftUseId = 'wood' | 'hybrid' | 'iron' | 'putter';
 
@@ -43,9 +47,11 @@ export const SHAFT_BRAND_LIST: ShaftBrandId[] = [
   'Graphite Design (Tour AD)',
   'Mitsubishi Chemical (三菱)',
   'Project X / True Temper',
+  'Aldila (阿迪拉)',
+  'UST Mamiya / AeroTech',
   'Nippon Shaft (N.S. Pro)',
   'KBS',
-  'UST Mamiya / AeroTech',
+  'AutoFlex / TPT / LA Golf',
 ];
 
 export const SHAFT_USE_META: Record<ShaftUseId, { label: string; short: string }> = {
@@ -691,4 +697,5 @@ export const SHAFT_PRODUCTS_2020_2026: ShaftProductEntry[] = [
     visualTheme: { base: '#94A3B8', stripe: '#0F172A', accent: '#38BDF8', label: 'STEELFIBER i / fc' },
     imageQuery: 'SteelFiber i95 iron shaft',
   },
+  ...SHAFTS_EXPANDED_WOOD,
 ];
