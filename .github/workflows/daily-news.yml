@@ -2,8 +2,8 @@ name: Daily Golf News Refresh
 
 on:
   schedule:
-    # 22:00 UTC = 06:00 MYT (Malaysia / China time) every morning
-    - cron: "0 22 * * *"
+    # 21:17 UTC = 05:17 MYT (off-peak minute to avoid GitHub Actions :00 queue delays)
+    - cron: "17 21 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,10 +21,42 @@ jobs:
           python-version: "3.12"
       - name: Fetch latest golf RSS feeds, tour schedules, player profiles & gear releases
         run: |
-          python3 scripts/update_news.py --max-items 12
+          TODAY_MYT=$(TZ=Asia/Kuala_Lumpur date '+%Y-%m-%d')
+          echo "[INFO] Today (MYT): ${TODAY_MYT}"
+
+          # Guard: never overwrite today's local Mac Ollama Chinese edition with English fallback
+          SKIP_NEWS=$(python3 -c "
+          import json, pathlib
+          p = pathlib.Path('src/data/news.json')
+          if p.exists():
+              d = json.loads(p.read_text(encoding='utf-8'))
+              if str(d.get('updatedAt','')).startswith('${TODAY_MYT}') and 'Ollama' in str(d.get('updatedBy','')):
+                  print('1')
+          ")
+          if [ "$SKIP_NEWS" = "1" ]; then
+            echo "[SKIP] news.json already updated today by local Ollama Chinese edition."
+          else
+            python3 scripts/update_news.py --max-items 12
+          fi
+
           python3 scripts/update_rankings.py
           python3 scripts/update_player_profiles.py || true
-          python3 scripts/update_gear_releases.py --max-items 15 || true
+
+          SKIP_GEAR=$(python3 -c "
+          import json, pathlib
+          p = pathlib.Path('src/data/gearReleasesDynamic.json')
+          if p.exists():
+              d = json.loads(p.read_text(encoding='utf-8'))
+              items = d.get('items', [])
+              has_en_fallback = any(str(i.get('titleZh','')).startswith('【') for i in items[:5])
+              if str(d.get('updatedAt','')).startswith('${TODAY_MYT}') and items and not has_en_fallback:
+                  print('1')
+          ")
+          if [ "$SKIP_GEAR" = "1" ]; then
+            echo "[SKIP] gearReleasesDynamic.json already updated today with Chinese summaries."
+          else
+            python3 scripts/update_gear_releases.py --max-items 15 || true
+          fi
       - name: Keep Supabase Free Tier active (prevent 7-day inactivity pause)
         env:
           SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}

@@ -1,50 +1,69 @@
 {
-  "updatedAt": "2026-12-13 17:24 MYT",
-  "updatedBy": "GitHub Actions RSS 自动同步",
+  "updatedAt": "2026-12-13 18:06 MYT",
+  "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
       "id": "rss-bfc7354f979c",
       "category": "PLAYERS",
-      "titleZh": "[球星动态] AfrAsia Bank Mauritius Open Prize Money Payout 2026",
+      "titleZh": "奖金池扩容：2026 年毛里求斯公开赛赏金再创新高",
       "titleEn": "AfrAsia Bank Mauritius Open Prize Money Payout 2026",
-      "summaryZh": "There's more money on offer than a year ago at the AfrAsia Bank Mauritius Open. Here are all the details",
-      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "summaryZh": "与去年相比，2026 年 AfrAsia Bank 毛里求斯公开赛为参赛球员提供了更为丰厚的奖金回报。赛事官方已公布最新的奖金分配详情，标志着该项赛事在财务吸引力上迈上了新台阶。",
+      "keyTakeaway": "球友启示：职业赛场奖金池的扩容往往意味着赛事关注度提升，业余球友在参加此类高规格邀请赛时，更应注重心态调整而非单纯追求名次回报。",
       "source": "Golf Monthly",
       "publishedAt": "2026-12-13",
       "url": "https://www.golfmonthly.com/news/afrasia-bank-mauritius-open-prize-money-payout-2026",
       "tags": [
-        "球星动态",
-        "Golf Monthly"
+        "PLAYERS",
+        "AfrAsia Bank",
+        "毛里求斯公开赛"
+      ]
+    },
+    {
+      "id": "rss-7cec124393a1",
+      "category": "PGA",
+      "titleZh": "沃德与菲茨帕特里克锁定领先，携手创四球赛纪录",
+      "titleEn": "Woad, Fitzpatrick find groove, tie foursomes record at Grant Thornton",
+      "summaryZh": "在格兰特桑顿邀请赛中，亚历克斯·菲茨帕特里克与洛蒂·沃德在最后七个洞打出低于标准杆 7 杆的佳绩。两人以低于标准杆 8 杆的 64 杆成绩追平了四球赛的纪录，并建立起三杆领先优势。",
+      "keyTakeaway": "业余球友在高压末段若能保持专注、稳住节奏，往往能创造意想不到的逆转机会。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-12",
+      "url": "https://www.espn.com/golf/story/_/id/50764210/lottie-woad-alex-fitzpatrick-tie-grant-thornton-foursomes-mark",
+      "tags": [
+        "PGA",
+        "四球赛",
+        "格兰特桑顿邀请赛"
       ]
     },
     {
       "id": "rss-02b3cb60a228",
       "category": "DP_WORLD",
-      "titleZh": "[DP 欧巡赛] Woad and Fitzpatrick tie foursomes record for three-shot lead in mixed team event",
+      "titleZh": "菲茨帕特里克与沃德七杆低于标准杆收官，携手领跑格兰特桑顿邀请赛",
       "titleEn": "Woad and Fitzpatrick tie foursomes record for three-shot lead in mixed team event",
-      "summaryZh": "English duo Alex Fitzpatrick and Lottie Woad finished their final seven holes in seven-under par to tie the foursomes record with an eight-under 64 and open up a three-shot lead at the Grant Thornton Invitational.",
-      "keyTakeaway": "速报提示：来自 Sky Sports Golf 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "summaryZh": "英国组合亚历克斯·菲茨帕特里克与洛蒂·沃德在格兰特桑顿邀请赛的最后一轮七个洞比赛中交出 64 杆的成绩，总杆数比标准杆低八杆。两人以七杆低于标准杆的战绩追平了四人四球赛的历史纪录，并成功拉开三杆领先优势。",
+      "keyTakeaway": "业余球友在混合搭档赛中，默契配合与稳定发挥往往比单兵作战更能创造惊喜成绩。",
       "source": "Sky Sports Golf",
       "publishedAt": "2026-12-12",
       "url": "https://www.skysports.com/golf/news/12176/13623053/grant-thornton-invitational-lottie-woad-and-alex-fitzpatrick-tie-foursomes-record-to-take-three-shot-lead-in-mixed-team-event",
       "tags": [
-        "DP 欧巡赛",
-        "Sky Sports Golf"
+        "DP World Tour",
+        "格兰特桑顿邀请赛",
+        "四人四球"
       ]
     },
     {
       "id": "rss-73143882c7bf",
       "category": "PGA",
-      "titleZh": "[PGA 巡回赛] Ex-LIV star says bankrupt league owes him $25 million",
+      "titleZh": "前 LIV 球星戈奇临破产截止日索赔 2500 万美元未付薪资",
       "titleEn": "Ex-LIV star says bankrupt league owes him $25 million",
-      "summaryZh": "Talor Gooch filed a claim for $25 million in unpaid wages against LIV shortly before a bankruptcy deadline. The post Ex-LIV star says bankrupt league owes him $25 million appeared first on Golf .",
-      "keyTakeaway": "速报提示：来自 Golf.com 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "summaryZh": "前 LIV 高尔夫明星泰勒·古奇在联赛申请破产保护的最后期限前，正式提出索赔要求，指控该联盟拖欠其高达 2500 万美元的薪资。古奇此举旨在确保这笔巨额款项能在破产清算程序中得到优先处理。此事件再次凸显了 LIV 高尔夫在财务动荡中与前球员关系的复杂性。",
+      "keyTakeaway": "球友启示：签长约时务必看清解约条款与薪资支付保障，别让俱乐部或联盟的‘资金链’断了你的血汗钱。",
       "source": "Golf.com",
       "publishedAt": "2026-12-12",
       "url": "https://golf.com/news/talor-gooch-liv-owes-25-million/",
       "tags": [
-        "PGA 巡回赛",
-        "Golf.com"
+        "LIV 高尔夫",
+        "破产危机",
+        "薪资纠纷"
       ]
     },
     {
@@ -82,16 +101,17 @@
     {
       "id": "rss-1b00306dfbb5",
       "category": "PGA",
-      "titleZh": "[PGA 巡回赛] Golfer Who Heckled Rory McIlroy In Contention At PGA Tour Q-School",
+      "titleZh": "曾嘲讽麦吉洛瑞的波特，PGA 巡回赛资格赛仅剩两洞即获参赛卡",
       "titleEn": "Golfer Who Heckled Rory McIlroy In Contention At PGA Tour Q-School",
-      "summaryZh": "Luke Potter, who heckled Rory McIlroy at a practice round for the 2025 Players Championship, is just 18 holes away from a PGA Tour card",
-      "keyTakeaway": "速报提示：来自 Golf Monthly 的每日自动同步资讯（在 Mac 运行 --use-ollama 可自动精译为中文点评）。",
+      "summaryZh": "卢克·波特在 2025 年球员锦标赛练习轮上因嘲讽罗里·麦克罗伊而引发关注，如今他在 PGA 巡回赛资格赛中已行进至第 18 洞。这位此前备受争议的球手距离正式获得 PGA 巡回赛参赛卡仅一步之遥。",
+      "keyTakeaway": "心态崩了比技术失误更致命，业余球友在高压下更要学会屏蔽外界杂音专注击球。",
       "source": "Golf Monthly",
       "publishedAt": "2026-12-12",
       "url": "https://www.golfmonthly.com/news/golfer-who-heckled-rory-mcilroy-in-contention-at-q-school",
       "tags": [
-        "PGA 巡回赛",
-        "Golf Monthly"
+        "PGA",
+        "罗里·麦克罗伊",
+        "资格赛"
       ]
     },
     {
@@ -172,22 +192,6 @@
         "球具评测",
         "高尔夫球鞋",
         "圣诞促销"
-      ]
-    },
-    {
-      "id": "rss-a10c69640916",
-      "category": "PGA",
-      "titleZh": "菲茨帕特里克与沃德携手开启格兰特桑顿邀请赛完美序幕",
-      "titleEn": "Fitzpatrick and Woad make fast start at PGA Tour's mixed team event",
-      "summaryZh": "亚历克斯·菲茨帕特里克在格兰特桑顿邀请赛中状态火热，成功开启其连续包揽团队赛事的征程。他与搭档洛蒂·沃德合作默契，在首轮比赛中交出了一份令人印象深刻的出色成绩。这场混合团体赛事展现了顶尖选手在开局阶段的强劲实力与战术配合。",
-      "keyTakeaway": "业余球友实战启示：面对混合配对时，与其纠结队友水平，不如像他们一样专注建立专属的击球节奏与信任感。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-11",
-      "url": "https://www.skysports.com/golf/news/12176/13622872/grant-thornton-invitational-lottie-woad-alex-fitzpatrick-impress-on-debut-at-pga-tour-lpga-tour-mixed-team-event",
-      "tags": [
-        "PGA",
-        "团队赛",
-        "格兰特桑顿邀请赛"
       ]
     }
   ]
