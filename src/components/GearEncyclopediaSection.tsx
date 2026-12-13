@@ -264,8 +264,139 @@ export function GearEncyclopediaSection() {
     ? GEAR_RELEASES.items
     : GEAR_RELEASES.items.slice(0, 6);
 
+  const jumpToElement = (elementId: string) => {
+    window.requestAnimationFrame(() => {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    });
+  };
+
+  const handleQuickJump = (
+    target:
+      | 'releases'
+      | 'clubs-all'
+      | 'shafts'
+      | 'shoes'
+      | ClubCategoryId
+  ) => {
+    if (target === 'releases') {
+      jumpToElement('gear-releases-section');
+      return;
+    }
+    if (target === 'clubs-all') {
+      setSectionMode('clubs');
+      setClubCategory('ALL');
+      jumpToElement('gear-catalog-section');
+      return;
+    }
+    if (target === 'shafts') {
+      setSectionMode('shafts');
+      jumpToElement('gear-catalog-section');
+      return;
+    }
+    if (target === 'shoes') {
+      setSectionMode('shoes');
+      jumpToElement('gear-catalog-section');
+      return;
+    }
+    setSectionMode('clubs');
+    setClubCategory(target);
+    jumpToElement('gear-catalog-section');
+  };
+
   return (
-    <div className="min-w-0 space-y-6">
+    <div className="min-w-0 space-y-5">
+      {/* Top Quick-Jump Bar to All Gear Encyclopedia Sections */}
+      <nav
+        aria-label="球具百科板块快速直达"
+        className="rounded-2xl border border-[#14533C]/15 bg-white/95 p-3 shadow-xs backdrop-blur-xs"
+      >
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <span className="text-xs font-extrabold text-[#0E3B2B]">
+            🧭 快速直达各板块
+          </span>
+          <span className="text-[11px] text-slate-400">
+            点按一键切换并跳转
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {GEAR_RELEASES.items.length > 0 && (
+            <button
+              type="button"
+              onClick={() => handleQuickJump('releases')}
+              className="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-100"
+            >
+              ✨ 最新新品速递
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => handleQuickJump('clubs-all')}
+            className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-900 ring-1 ring-emerald-200 transition hover:bg-emerald-100"
+          >
+            🪵 球杆全系 ({CLUB_PRODUCTS_2020_2026.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => handleQuickJump('driver')}
+            className="rounded-full bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-900"
+          >
+            一号木
+          </button>
+          <button
+            type="button"
+            onClick={() => handleQuickJump('fairway')}
+            className="rounded-full bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-900"
+          >
+            球道木
+          </button>
+          <button
+            type="button"
+            onClick={() => handleQuickJump('hybrid')}
+            className="rounded-full bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-900"
+          >
+            小鸡腿
+          </button>
+          <button
+            type="button"
+            onClick={() => handleQuickJump('iron')}
+            className="rounded-full bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-900"
+          >
+            铁杆
+          </button>
+          <button
+            type="button"
+            onClick={() => handleQuickJump('wedge')}
+            className="rounded-full bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-900"
+          >
+            挖起杆
+          </button>
+          <button
+            type="button"
+            onClick={() => handleQuickJump('putter')}
+            className="rounded-full bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-900"
+          >
+            推杆
+          </button>
+          <button
+            type="button"
+            onClick={() => handleQuickJump('shafts')}
+            className="rounded-full bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-900 ring-1 ring-sky-200 transition hover:bg-sky-100"
+          >
+            ⚡ 杆身全系 ({SHAFT_PRODUCTS_2020_2026.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => handleQuickJump('shoes')}
+            className="rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-900 ring-1 ring-indigo-200 transition hover:bg-indigo-100"
+          >
+            👟 高球鞋 ({SHOE_PRODUCTS_2020_2026.length})
+          </button>
+        </div>
+      </nav>
+
       {/* Hero Banner */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B2D20] via-[#12422F] to-[#1A365D] p-5 text-white shadow-lg sm:p-7">
         <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-amber-300/10 blur-3xl" />
@@ -315,7 +446,10 @@ export function GearEncyclopediaSection() {
 
       {/* Auto-tracked Latest Gear Releases Section */}
       {GEAR_RELEASES.items.length > 0 && (
-        <section className="rounded-2xl border border-amber-200/80 bg-gradient-to-b from-amber-50/60 to-white p-4 shadow-sm sm:p-5">
+        <section
+          id="gear-releases-section"
+          className="scroll-mt-20 rounded-2xl border border-amber-200/80 bg-gradient-to-b from-amber-50/60 to-white p-4 shadow-sm sm:p-5"
+        >
           <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500 text-white shadow-sm">
@@ -415,8 +549,11 @@ export function GearEncyclopediaSection() {
         </section>
       )}
 
-      {/* Primary Switcher: Clubs vs Shafts + Search */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      {/* Primary Switcher: Clubs vs Shafts vs Shoes + Search */}
+      <section
+        id="gear-catalog-section"
+        className="scroll-mt-20 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
+      >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="inline-flex flex-wrap rounded-xl bg-slate-100 p-1">
             <button

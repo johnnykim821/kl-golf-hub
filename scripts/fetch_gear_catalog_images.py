@@ -179,18 +179,21 @@ def score_product(prod: dict, entry: dict, search_q: str) -> float:
     else:
         if "shaft only" in title or (title.endswith("shaft") and cat != "shaft"):
             return -30.0
-        if cat == "driver" and any(x in title for x in ("iron set", "putter", "wedge")):
-            return -30.0
-        if cat == "iron" and any(x in title for x in ("driver", "putter", "fairway", "hybrid")):
-            return -30.0
+        if cat == "driver" and any(x in title for x in ("iron set", "putter", "wedge", "fairway", "hybrid", "rescue", "3 wood", "5 wood", "7 wood", "adapter", "sleeve")):
+            return -40.0
+        if cat == "iron" and any(x in title for x in ("driver", "putter", "fairway", "hybrid", "rescue")):
+            return -40.0
         if cat == "putter" and any(x in title for x in ("driver", "iron set", "wedge", "fairway")):
-            return -30.0
+            return -40.0
         if cat == "wedge" and any(x in title for x in ("driver", "putter", "fairway", "hybrid")):
-            return -30.0
-        if cat == "fairway" and any(x in title for x in ("iron set", "putter", "wedge")):
-            return -25.0
-        if cat == "hybrid" and any(x in title for x in ("driver", "putter", "wedge")):
-            return -25.0
+            return -40.0
+        if cat == "fairway" and any(x in title for x in ("iron set", "putter", "wedge", "driver", "hybrid", "rescue")) and "mini driver" not in search_q.lower():
+            return -35.0
+        if cat == "hybrid" and any(x in title for x in ("driver", "putter", "wedge", "fairway wood")):
+            return -35.0
+        # Prevent gen-2 from matching gen-1 (e.g. Stealth 2 matching Stealth 1)
+        if "stealth" in search_q.lower() and "stealth 2" not in search_q.lower() and ("stealth 2" in title or "stealth2" in title):
+            return -40.0
 
     # Extract meaningful tokens from search_q
     raw_tokens = re.findall(r"[a-z0-9]+", search_q.lower())
