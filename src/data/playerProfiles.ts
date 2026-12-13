@@ -1476,21 +1476,56 @@ function normalizeLookupName(raw: string): string {
     .replace(/（[^）]*）/g, '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ø/gi, 'o')
+    .replace(/æ/gi, 'ae')
+    .replace(/œ/gi, 'oe')
+    .replace(/ß/gi, 'ss')
+    .replace(/ł/gi, 'l')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
+}
+
+function getCompactRotations(normalized: string): string[] {
+  const parts = normalized.split(' ').filter(Boolean);
+  if (parts.length < 2) return [];
+  const joined = parts.join('');
+  if (joined.length < 6) return [];
+  const rotLeft = [...parts.slice(1), parts[0]].join('');
+  const rotRight = [parts[parts.length - 1], ...parts.slice(0, -1)].join('');
+  return Array.from(new Set([joined, rotLeft, rotRight]));
 }
 
 export function findCuratedPlayerProfile(rawName: string): CuratedPlayerProfile | null {
   const target = normalizeLookupName(rawName);
   if (!target) return null;
 
+  // 1) Exact normalized match on primary name or aliases
   for (const p of CURATED_PLAYER_PROFILES) {
     if (normalizeLookupName(p.nameEn) === target) return p;
     if (p.aliases?.some((a) => normalizeLookupName(a) === target)) return p;
   }
 
-  // Fallback: match by last name + first initial (e.g. "S. Scheffler" -> "Scottie Scheffler")
+  // 2) Token-order & hyphen/space-insensitive rotation match
+  //    e.g. "Wenyi Ding" <-> "Ding Wenyi", "Li Hao-Tong" <-> "Haotong Li"
+  const targetParts = target.split(' ').filter(Boolean);
+  if (targetParts.length >= 2) {
+    const targetSorted = [...targetParts].sort().join(' ');
+    const targetRotations = new Set(getCompactRotations(target));
+    for (const p of CURATED_PLAYER_PROFILES) {
+      const candidateNames = [p.nameEn, ...(p.aliases ?? [])];
+      for (const cand of candidateNames) {
+        const normCand = normalizeLookupName(cand);
+        const cParts = normCand.split(' ').filter(Boolean);
+        if (cParts.length < 2) continue;
+        if ([...cParts].sort().join(' ') === targetSorted) return p;
+        const cCompact = cParts.join('');
+        if (cCompact.length >= 6 && targetRotations.has(cCompact)) return p;
+      }
+    }
+  }
+
+  // 3) Fallback: match by last name + first initial (e.g. "S. Scheffler" -> "Scottie Scheffler")
   const parts = target.split(' ');
   if (parts.length >= 2) {
     const firstInitial = parts[0][0];

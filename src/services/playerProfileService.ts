@@ -132,21 +132,93 @@ function cleanDisplayName(raw: string): string {
 
 function normalizeNameKey(raw: string): string {
   return cleanDisplayName(raw)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ø/gi, 'o')
+    .replace(/æ/gi, 'ae')
+    .replace(/œ/gi, 'oe')
+    .replace(/ß/gi, 'ss')
+    .replace(/ł/gi, 'l')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }
 
-function findDynamicPlayerEntry(rawName: string, knownSlug?: string): DynamicPlayerEntry | null {
+function getCompactNameRotations(normalized: string): string[] {
+  const parts = normalized.split(' ').filter(Boolean);
+  if (parts.length < 2) return [];
+  const joined = parts.join('');
+  if (joined.length < 6) return [];
+  const rotLeft = [...parts.slice(1), parts[0]].join('');
+  const rotRight = [parts[parts.length - 1], ...parts.slice(0, -1)].join('');
+  return Array.from(new Set([joined, rotLeft, rotRight]));
+}
+
+function scoreDynamicEntryRichness(entry: DynamicPlayerEntry, countryHint?: string): number {
+  let score = 0;
+  if (countryHint && entry.country && entry.country.toUpperCase() === countryHint.toUpperCase()) {
+    score += 100;
+  }
+  if (entry.witb && entry.witb.length > 0) score += 20;
+  if (entry.hasLocalPhoto) score += 10;
+  if (entry.espnId) score += 8;
+  if (entry.dob) score += 5;
+  if (entry.nameZh) score += 4;
+  if (entry.heightCm) score += 2;
+  return score;
+}
+
+function pickBestDynamicCandidate(
+  candidates: DynamicPlayerEntry[],
+  countryHint?: string,
+): DynamicPlayerEntry | null {
+  if (candidates.length === 0) return null;
+  if (candidates.length === 1) return candidates[0];
+  return [...candidates].sort(
+    (a, b) => scoreDynamicEntryRichness(b, countryHint) - scoreDynamicEntryRichness(a, countryHint),
+  )[0];
+}
+
+function findDynamicPlayerEntry(
+  rawName: string,
+  knownSlug?: string,
+  countryHint?: string,
+): DynamicPlayerEntry | null {
   const map = dynamicDoc.profiles || {};
   if (knownSlug && map[knownSlug]) return map[knownSlug];
   const target = normalizeNameKey(rawName);
   if (!target) return null;
+
+  const entries = Object.values(map);
+
+  // 1) Exact normalized match (also handles diacritics like "López" -> "Lopez")
+  const exactMatches = entries.filter((entry) => normalizeNameKey(entry.nameEn) === target);
+  if (exactMatches.length > 0) {
+    return pickBestDynamicCandidate(exactMatches, countryHint);
+  }
+
   const slugGuess = target.replace(/\s+/g, '-');
   if (map[slugGuess]) return map[slugGuess];
-  for (const entry of Object.values(map)) {
-    if (normalizeNameKey(entry.nameEn) === target) return entry;
+
+  // 2) Reversed / rotated name tokens & hyphen/space variations
+  //    e.g. DP World Tour "Wenyi Ding" <-> OWGR "Ding Wenyi", "Yanhan Zhou" <-> "Zhou Yanhan"
+  const targetParts = target.split(' ').filter(Boolean);
+  if (targetParts.length >= 2) {
+    const targetSorted = [...targetParts].sort().join(' ');
+    const targetRotations = new Set(getCompactNameRotations(target));
+    const fuzzyMatches = entries.filter((entry) => {
+      const eNorm = normalizeNameKey(entry.nameEn);
+      const eParts = eNorm.split(' ').filter(Boolean);
+      if (eParts.length < 2) return false;
+      if ([...eParts].sort().join(' ') === targetSorted) return true;
+      const eCompact = eParts.join('');
+      return eCompact.length >= 6 && targetRotations.has(eCompact);
+    });
+    if (fuzzyMatches.length > 0) {
+      return pickBestDynamicCandidate(fuzzyMatches, countryHint);
+    }
   }
+
   return null;
 }
 
@@ -268,11 +340,11 @@ export async function resolvePlayerProfile(
 ): Promise<ResolvedPlayerProfile> {
   const curated = findCuratedPlayerProfile(input.name);
   if (curated) {
-    const dyn = findDynamicPlayerEntry(curated.nameEn, curated.slug);
+    const dyn = findDynamicPlayerEntry(curated.nameEn, curated.slug, input.country || curated.country);
     return buildFromCurated(curated, dyn, input.rankBadge);
   }
 
-  const dynOnly = findDynamicPlayerEntry(input.name);
+  const dynOnly = findDynamicPlayerEntry(input.name, undefined, input.country);
   if (dynOnly) {
     return buildFromDynamic(dynOnly, input.rankBadge);
   }

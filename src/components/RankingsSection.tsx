@@ -43,6 +43,7 @@ import {
   type ResolvedPlayerProfile,
 } from '../services/playerProfileService';
 import { PlayerProfileModal } from './PlayerProfileModal';
+import { acquireDesktopScrollLock } from '../utils/scrollLock';
 
 interface RankingsSectionProps {
   data: RankingsData;
@@ -335,28 +336,25 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
     [activeTour.id, activeTour.nameZh, activeBoards],
   );
 
-  // Close modal on Escape key & iOS-safe background scroll lock
+  const isEventModalOpen = Boolean(selectedEventModal);
+
+  // Reference-counted desktop scroll lock (safe even when PlayerProfileModal opens on top)
   useEffect(() => {
-    if (!selectedEventModal) return;
-    const isDesktop =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(pointer: fine)').matches;
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    if (isDesktop) {
-      document.documentElement.style.overflow = 'hidden';
-    }
+    if (!isEventModalOpen) return;
+    return acquireDesktopScrollLock();
+  }, [isEventModalOpen]);
+
+  // Close event modal on Escape key (only when nested player profile modal is closed)
+  useEffect(() => {
+    if (!isEventModalOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !playerModalOpen) setSelectedEventModal(null);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      if (isDesktop) {
-        document.documentElement.style.overflow = prevHtmlOverflow;
-      }
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [selectedEventModal, playerModalOpen]);
+  }, [isEventModalOpen, playerModalOpen]);
 
   const filteredModalLeaders = useMemo(() => {
     const list = eventDetailResult?.board?.leaders ?? [];

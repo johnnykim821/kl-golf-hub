@@ -43,6 +43,7 @@ import {
   ShaftProductVisual,
   ShoeProductVisual,
 } from './GearProductVisual';
+import { acquireDesktopScrollLock } from '../utils/scrollLock';
 
 interface DynamicGearRelease {
   id: string;
@@ -121,17 +122,12 @@ export function GearEncyclopediaSection() {
   const [activeShoe, setActiveShoe] = useState<ShoeProductEntry | null>(null);
   const [failedReleaseImgs, setFailedReleaseImgs] = useState<Record<string, boolean>>({});
 
-  // Desktop-only scroll lock when detail modal is open (never touch body.style.overflow for iOS Safari safety)
+  const hasDetailModal = Boolean(activeClub || activeShaft || activeShoe);
+
+  // Reference-counted desktop scroll lock when detail modal is open
   useEffect(() => {
-    const hasModal = Boolean(activeClub || activeShaft || activeShoe);
-    if (!hasModal) return;
-    const isTouch =
-      typeof window !== 'undefined' &&
-      ('ontouchstart' in window || navigator.maxTouchPoints > 0);
-    const prev = document.documentElement.style.overflow;
-    if (!isTouch) {
-      document.documentElement.style.overflow = 'hidden';
-    }
+    if (!hasDetailModal) return;
+    const releaseScrollLock = acquireDesktopScrollLock();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setActiveClub(null);
@@ -141,12 +137,10 @@ export function GearEncyclopediaSection() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      if (!isTouch) {
-        document.documentElement.style.overflow = prev;
-      }
+      releaseScrollLock();
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [activeClub, activeShaft, activeShoe]);
+  }, [hasDetailModal]);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 

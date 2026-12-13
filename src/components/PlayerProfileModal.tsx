@@ -5,6 +5,7 @@ import {
   PLAYER_PROFILES_UPDATED_AT,
   type ResolvedPlayerProfile,
 } from '../services/playerProfileService';
+import { acquireDesktopScrollLock } from '../utils/scrollLock';
 
 interface PlayerProfileModalProps {
   isOpen: boolean;
@@ -28,6 +29,8 @@ export function PlayerProfileModal({
   const [imgStage, setImgStage] = useState<'primary' | 'fallback' | 'none'>('primary');
   const backdropRef = useRef<HTMLDivElement | null>(null);
   const scrollBodyRef = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     setImgStage('primary');
@@ -38,19 +41,10 @@ export function PlayerProfileModal({
 
   useEffect(() => {
     if (!isOpen) return;
-    // Only lock html overflow on fine-pointer desktops; mutating body.overflow on iOS Safari
-    // while scrolled far down desyncs `position: fixed` overlays above the current viewport.
-    const isDesktop =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(pointer: fine)').matches;
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    if (isDesktop) {
-      document.documentElement.style.overflow = 'hidden';
-    }
+    const releaseScrollLock = acquireDesktopScrollLock();
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
     };
     const onBackdropTouchMove = (e: TouchEvent) => {
       // Block background scroll on iOS only when dragging outside the scrollable card body
@@ -64,13 +58,11 @@ export function PlayerProfileModal({
     window.addEventListener('keydown', onKeyDown);
     backdropEl?.addEventListener('touchmove', onBackdropTouchMove, { passive: false });
     return () => {
-      if (isDesktop) {
-        document.documentElement.style.overflow = prevHtmlOverflow;
-      }
+      releaseScrollLock();
       window.removeEventListener('keydown', onKeyDown);
       backdropEl?.removeEventListener('touchmove', onBackdropTouchMove);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen || typeof document === 'undefined') return null;
 
