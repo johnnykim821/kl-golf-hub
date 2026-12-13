@@ -18,6 +18,7 @@ import {
   AlertTriangle,
   ArrowRight,
   ArrowUp,
+  Wrench,
 } from 'lucide-react';
 import newsJson from './data/news.json';
 import coursesJson from './data/courses.json';
@@ -43,6 +44,7 @@ import { SquadSection } from './components/SquadSection';
 import { GolfGameSection } from './components/GolfGameSection';
 import { RankingsSection } from './components/RankingsSection';
 import { GTourSection } from './components/GTourSection';
+import { GearEncyclopediaSection } from './components/GearEncyclopediaSection';
 import { AdminUsersSection } from './components/AdminUsersSection';
 import { AdminAnalyticsSection } from './components/AdminAnalyticsSection';
 import { AuthModal } from './components/AuthModal';
@@ -62,6 +64,7 @@ type TabId =
   | 'news'
   | 'rankings'
   | 'gtour'
+  | 'gear'
   | 'courses'
   | 'bukit-jalil'
   | 'squad'
@@ -73,6 +76,7 @@ const VALID_TABS: readonly TabId[] = [
   'news',
   'rankings',
   'gtour',
+  'gear',
   'courses',
   'bukit-jalil',
   'squad',
@@ -91,6 +95,7 @@ const BASE_NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeo
   { id: 'news', label: '每日高球速报', shortLabel: '每日速报', icon: Newspaper },
   { id: 'rankings', label: '赛事与世界排名', shortLabel: '赛事排名', icon: Globe },
   { id: 'gtour', label: '韩国 GTOUR', shortLabel: 'GTOUR', icon: MonitorPlay },
+  { id: 'gear', label: '球具与杆身百科', shortLabel: '球具百科', icon: Wrench },
   { id: 'courses', label: '吉隆坡球场地图', shortLabel: 'KL球场', icon: Map },
   { id: 'bukit-jalil', label: 'Bukit Jalil 主场', shortLabel: '主场18洞', icon: Flag },
   { id: 'squad', label: '周六球友 & 破90', shortLabel: '球友战绩', icon: Trophy },
@@ -398,6 +403,7 @@ export default function App() {
           />
         )}
         {activeTab === 'gtour' && <GTourSection data={rankingsData} />}
+        {activeTab === 'gear' && <GearEncyclopediaSection />}
         {activeTab === 'courses' && (
           <CoursesSection
             data={coursesData}

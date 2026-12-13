@@ -17,15 +17,16 @@ if git remote get-url origin >/dev/null 2>&1; then
   fi
 fi
 
-# 2. Fetch RSS & summarize in Chinese with local Ollama qwen3.5:9b + refresh tour schedules & player profiles
+# 2. Fetch RSS & summarize in Chinese with local Ollama qwen3.5:9b + refresh tour schedules, player profiles & gear releases
 python3 scripts/update_news.py --use-ollama --model qwen3.5:9b --max-items 12
 python3 scripts/update_rankings.py || true
 python3 scripts/update_player_profiles.py --use-ollama --model qwen3.5:9b || true
+python3 scripts/update_gear_releases.py --use-ollama --model qwen3.5:9b --max-items 15 || true
 
-# 3. Commit & push if news.json, rankings.json, or player profiles/photos changed
-if [ -n "$(git status --porcelain src/data/news.json src/data/rankings.json src/data/playerProfilesDynamic.json public/players)" ]; then
-  git add src/data/news.json src/data/rankings.json src/data/playerProfilesDynamic.json public/players
-  git commit -m "chore(data): daily Ollama golf news, rankings & player profiles update $(date '+%Y-%m-%d')"
+# 3. Commit & push if news.json, rankings.json, player profiles, or gear releases changed
+if [ -n "$(git status --porcelain src/data/news.json src/data/rankings.json src/data/playerProfilesDynamic.json src/data/gearReleasesDynamic.json public/players public/gear)" ]; then
+  git add src/data/news.json src/data/rankings.json src/data/playerProfilesDynamic.json src/data/gearReleasesDynamic.json public/players public/gear
+  git commit -m "chore(data): daily Ollama golf news, rankings, profiles & gear update $(date '+%Y-%m-%d')"
   if git remote get-url origin >/dev/null 2>&1; then
     if ! git push origin main; then
       echo "[INFO] Remote advanced during Ollama run; rebasing while keeping local Ollama Chinese version..."

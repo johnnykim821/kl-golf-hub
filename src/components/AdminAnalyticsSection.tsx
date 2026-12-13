@@ -25,6 +25,7 @@ const TAB_LABELS: Record<string, string> = {
   news: '每日高球速报',
   rankings: '赛事与世界排名',
   gtour: '韩国 GTOUR',
+  gear: '球具与杆身百科',
   courses: '吉隆坡球场地图',
   'bukit-jalil': 'Bukit Jalil 主场',
   squad: '周六球友 & 破90',

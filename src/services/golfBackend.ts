@@ -1416,6 +1416,7 @@ const TRACKABLE_TABS = new Set([
   'news',
   'rankings',
   'gtour',
+  'gear',
   'courses',
   'bukit-jalil',
   'squad',
