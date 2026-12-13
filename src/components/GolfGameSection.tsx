@@ -1665,7 +1665,18 @@ export function GolfGameSection({
           !customizerOpen &&
           !bagModalOpen &&
           createPortal(
-            <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.9rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-5">
+            <div
+              style={{
+                position: 'fixed',
+                left: 0,
+                right: 0,
+                bottom: 'max(0.9rem, env(safe-area-inset-bottom, 0px))',
+                zIndex: 40,
+                WebkitTransform: 'translateZ(0)',
+                transform: 'translateZ(0)',
+              }}
+              className="pointer-events-none flex justify-center px-5"
+            >
               <div className="pointer-events-auto flex w-full max-w-sm items-center justify-between gap-2.5 rounded-full border-2 border-[#C59B42]/80 bg-[#0E3B2B] py-1.5 pr-1.5 pl-4 text-white shadow-[0_10px_28px_rgba(14,59,43,0.36)]">
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                   <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C59B42] text-[10px] font-extrabold text-[#0E3B2B]">

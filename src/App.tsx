@@ -116,7 +116,8 @@ export default function App() {
 
   useEffect(() => {
     const onScroll = () => {
-      setShowScrollTop(window.scrollY > 240);
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      setShowScrollTop(y > 240);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -465,20 +466,31 @@ export default function App() {
         onSuccess={handleAuthSuccess}
       />
 
-      {/* Global Floating Scroll-To-Top Button (Shown on Every Page While Scrolled Down) */}
-      {showScrollTop &&
-        typeof document !== 'undefined' &&
-        !authModalOpen &&
+      {/* Global Floating Scroll-To-Top Button (Always Mounted on body for Rock-Solid iOS Safari Fixed Positioning) */}
+      {typeof document !== 'undefined' &&
         createPortal(
           <button
             type="button"
             onClick={handleScrollToTop}
             aria-label="返回顶部"
             title="返回顶部"
-            className={`cursor-pointer fixed right-4 z-40 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#C59B42]/80 bg-[#0E3B2B]/95 text-[#E5C16C] shadow-lg transition hover:bg-[#14533C] active:scale-95 ${
-              activeTab === 'game'
-                ? 'bottom-[calc(4.85rem+env(safe-area-inset-bottom))]'
-                : 'bottom-[calc(1.25rem+env(safe-area-inset-bottom))]'
+            aria-hidden={!showScrollTop || authModalOpen}
+            tabIndex={showScrollTop && !authModalOpen ? 0 : -1}
+            style={{
+              position: 'fixed',
+              right: '16px',
+              bottom:
+                activeTab === 'game'
+                  ? 'calc(5rem + env(safe-area-inset-bottom, 0px))'
+                  : 'calc(1.25rem + env(safe-area-inset-bottom, 0px))',
+              zIndex: 45,
+              WebkitTransform: 'translateZ(0)',
+              transform: 'translateZ(0)',
+            }}
+            className={`cursor-pointer flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#C59B42]/85 bg-[#0E3B2B]/95 text-[#E5C16C] shadow-lg transition-opacity duration-200 hover:bg-[#14533C] ${
+              showScrollTop && !authModalOpen
+                ? 'pointer-events-auto opacity-100'
+                : 'pointer-events-none opacity-0'
             }`}
           >
             <ArrowUp className="h-4.5 w-4.5 stroke-[2.5]" />
