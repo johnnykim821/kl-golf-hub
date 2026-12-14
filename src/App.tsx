@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Newspaper,
@@ -18,6 +18,8 @@ import {
   AlertTriangle,
   ArrowRight,
   ArrowUp,
+  ChevronLeft,
+  ChevronsRight,
   Wrench,
   Sparkles,
 } from 'lucide-react';
@@ -89,19 +91,19 @@ const VALID_TABS: readonly TabId[] = [
 ];
 
 function getInitialTabFromHash(): TabId {
-  if (typeof window === 'undefined') return 'news';
+  if (typeof window === 'undefined') return 'squad';
   const raw = window.location.hash.replace(/^#/, '').trim() as TabId;
-  return VALID_TABS.includes(raw) ? raw : 'news';
+  return VALID_TABS.includes(raw) ? raw : 'squad';
 }
 
 const BASE_NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeof Newspaper }[] = [
+  { id: 'squad', label: '周六球友 & 破90', shortLabel: '球友战绩', icon: Trophy },
   { id: 'news', label: '每日高球速报', shortLabel: '每日速报', icon: Newspaper },
   { id: 'rankings', label: '赛事与世界排名', shortLabel: '赛事排名', icon: Globe },
   { id: 'gtour', label: '韩国 GTOUR', shortLabel: 'GTOUR', icon: MonitorPlay },
   { id: 'gear', label: '球具装备百科', shortLabel: '球具百科', icon: Wrench },
   { id: 'courses', label: '吉隆坡球场地图', shortLabel: 'KL球场', icon: Map },
   { id: 'bukit-jalil', label: 'Bukit Jalil 主场', shortLabel: '主场18洞', icon: Flag },
-  { id: 'squad', label: '周六球友 & 破90', shortLabel: '球友战绩', icon: Trophy },
   { id: 'game', label: '18洞高球小游戏', shortLabel: '打18洞', icon: Gamepad2 },
 ];
 
@@ -123,6 +125,9 @@ export default function App() {
   const [myMastersBallot, setMyMastersBallot] = useState<MastersBallot | null>(null);
   const [mastersBallotLoaded, setMastersBallotLoaded] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const navRef = useRef<HTMLElement | null>(null);
+  const [canScrollNavLeft, setCanScrollNavLeft] = useState(false);
+  const [canScrollNavRight, setCanScrollNavRight] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -282,7 +287,7 @@ export default function App() {
     await logoutUser();
     setCurrentUser(null);
     if (activeTab === 'admin-users' || activeTab === 'admin-analytics') {
-      setActiveTab('news');
+      setActiveTab('squad');
     }
   };
 
@@ -294,6 +299,40 @@ export default function App() {
         { id: 'admin-analytics' as TabId, label: '访问统计', shortLabel: '统计', icon: BarChart3 },
       ]
     : BASE_NAV_TABS;
+
+  const updateNavScrollHints = useCallback(() => {
+    const el = navRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    setCanScrollNavLeft(el.scrollLeft > 8);
+    setCanScrollNavRight(maxScroll - el.scrollLeft > 8);
+  }, []);
+
+  useEffect(() => {
+    updateNavScrollHints();
+    const el = navRef.current;
+    if (!el) return;
+    const onResize = () => updateNavScrollHints();
+    window.addEventListener('resize', onResize);
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => updateNavScrollHints());
+      ro.observe(el);
+    }
+    return () => {
+      window.removeEventListener('resize', onResize);
+      ro?.disconnect();
+    };
+  }, [updateNavScrollHints, navTabs.length]);
+
+  const handleScrollNav = (direction: 'left' | 'right') => {
+    const el = navRef.current;
+    if (!el) return;
+    el.scrollBy({
+      left: direction === 'right' ? 210 : -210,
+      behavior: 'smooth',
+    });
+  };
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#F6F4EC] text-[#18241E]">
@@ -381,28 +420,64 @@ export default function App() {
             </div>
           </div>
 
-          {/* Navigation Tabs */}
-          <nav className="-mb-px flex gap-1 overflow-x-auto pb-0.5">
-            {navTabs.map((tab) => {
-              const Icon = tab.icon;
-              const active = activeTab === tab.id;
-              return (
+          {/* Navigation Tabs (enlarged + dynamic horizontal scroll hints) */}
+          <div className="relative -mb-px">
+            <nav
+              ref={navRef}
+              onScroll={updateNavScrollHints}
+              className="flex items-end gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {navTabs.map((tab) => {
+                const Icon = tab.icon;
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`cursor-pointer inline-flex shrink-0 items-center gap-2 rounded-t-xl border-b-[3px] px-4 py-3 text-sm font-bold transition sm:px-5 sm:py-3.5 sm:text-[15px] ${
+                      active
+                        ? 'border-[#E5C16C] bg-white/12 text-[#F5D687] shadow-xs'
+                        : 'border-transparent text-[#D3E6DB] hover:border-white/30 hover:bg-white/8 hover:text-white'
+                    }`}
+                  >
+                    <Icon className="h-[18px] w-[18px] shrink-0 sm:h-5 sm:w-5" />
+                    <span className="hidden sm:inline">{tab.label}</span>
+                    <span className="sm:hidden">{tab.shortLabel}</span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Left scroll hint when user has scrolled right */}
+            {canScrollNavLeft && (
+              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center bg-gradient-to-r from-[#0E3B2B] via-[#0E3B2B]/90 to-transparent pr-5">
                 <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`cursor-pointer inline-flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-2.5 text-xs font-semibold transition sm:px-4 sm:text-sm ${
-                    active
-                      ? 'border-[#E5C16C] text-[#E5C16C]'
-                      : 'border-transparent text-[#BFD8CA] hover:border-white/25 hover:text-white'
-                  }`}
+                  type="button"
+                  onClick={() => handleScrollNav('left')}
+                  aria-label="向左滑动查看前面页面"
+                  className="pointer-events-auto cursor-pointer inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E5C16C]/55 bg-[#14533C] text-[#F5D687] shadow-md transition hover:bg-[#1B6649] active:scale-95"
                 >
-                  <Icon className="h-4 w-4" />
-                  <span className="hidden sm:inline">{tab.label}</span>
-                  <span className="sm:hidden">{tab.shortLabel}</span>
+                  <ChevronLeft className="h-4 w-4" />
                 </button>
-              );
-            })}
-          </nav>
+              </div>
+            )}
+
+            {/* Right scroll hint showing there are more tabs to the right */}
+            {canScrollNavRight && (
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center bg-gradient-to-l from-[#0E3B2B] via-[#0E3B2B]/95 to-transparent pl-9 pr-0.5">
+                <button
+                  type="button"
+                  onClick={() => handleScrollNav('right')}
+                  aria-label="向右滑动查看更多页面"
+                  className="pointer-events-auto cursor-pointer inline-flex items-center gap-0.5 rounded-full border border-[#E5C16C]/80 bg-[#14533C] px-2.5 py-1.5 text-xs font-extrabold text-[#F5D687] shadow-md transition hover:bg-[#1B6649] active:scale-95 sm:px-3"
+                >
+                  <span>右滑更多</span>
+                  <ChevronsRight className="h-4 w-4 animate-pulse" />
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
