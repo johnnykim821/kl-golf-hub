@@ -19,6 +19,7 @@ import {
   ArrowRight,
   ArrowUp,
   Wrench,
+  Sparkles,
 } from 'lucide-react';
 import newsJson from './data/news.json';
 import coursesJson from './data/courses.json';
@@ -50,6 +51,7 @@ import { AdminAnalyticsSection } from './components/AdminAnalyticsSection';
 import { AuthModal } from './components/AuthModal';
 import {
   STORAGE_MODE,
+  computeMastersLockInfo,
   countFilledMastersHandicaps,
   fetchClubSyncState,
   fetchMyMastersBallot,
@@ -59,6 +61,7 @@ import {
   restoreSession,
   trackPageView,
 } from './services/golfBackend';
+import { useAutoAppUpdate } from './hooks/useAutoAppUpdate';
 
 type TabId =
   | 'news'
@@ -116,7 +119,9 @@ export default function App() {
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
   const [sessionReady, setSessionReady] = useState(false);
   const [reloadingSite, setReloadingSite] = useState(false);
+  const [clubStateLoaded, setClubStateLoaded] = useState(false);
   const [myMastersBallot, setMyMastersBallot] = useState<MastersBallot | null>(null);
+  const [mastersBallotLoaded, setMastersBallotLoaded] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -166,10 +171,34 @@ export default function App() {
     try {
       const next = await fetchClubSyncState();
       setSyncState(next);
+      setClubStateLoaded(true);
     } catch {
       // keep existing state on transient error
     }
   }, []);
+
+  const refreshMyMastersBallot = useCallback(async () => {
+    if (!currentUser?.squadMemberId) {
+      setMyMastersBallot(null);
+      setMastersBallotLoaded(false);
+      return;
+    }
+    try {
+      const ballot = await fetchMyMastersBallot();
+      setMyMastersBallot(ballot);
+      setMastersBallotLoaded(true);
+    } catch {
+      // keep previous ballot state on transient error
+    }
+  }, [currentUser?.squadMemberId]);
+
+  const { updateAvailable, reloadNow } = useAutoAppUpdate({
+    isBusy: activeTab === 'game' || authModalOpen,
+    onTabResume: () => {
+      void refreshClubState();
+      void refreshMyMastersBallot();
+    },
+  });
 
   useEffect(() => {
     void refreshClubState();
@@ -188,24 +217,41 @@ export default function App() {
     void trackPageView(activeTab, currentUser);
   }, [sessionReady, activeTab, currentUser]);
 
-  // Check if logged-in core member has an incomplete Masters ballot (missing mandatory 7-player handicaps)
+  // Check logged-in core member's Masters ballot status (not voted yet OR incomplete)
   useEffect(() => {
-    let active = true;
-    if (!currentUser?.squadMemberId) {
-      setMyMastersBallot(null);
-      return;
-    }
-    void fetchMyMastersBallot().then((ballot) => {
-      if (active) setMyMastersBallot(ballot);
-    });
-    return () => {
-      active = false;
-    };
-  }, [currentUser?.squadMemberId]);
+    setMastersBallotLoaded(false);
+    void refreshMyMastersBallot();
+  }, [refreshMyMastersBallot]);
 
-  const needsMastersCompletion = Boolean(
-    currentUser?.squadMemberId && myMastersBallot && !isMastersBallotComplete(myMastersBallot),
+  const mastersState = syncState.masters2026;
+  const mastersLockInfo = mastersState
+    ? mastersState.lockInfo ?? computeMastersLockInfo(mastersState)
+    : null;
+  const isMastersVotingLocked = Boolean(mastersLockInfo?.isLocked);
+  const myMastersSignupStatus =
+    currentUser?.squadMemberId && mastersState
+      ? mastersState.signups[currentUser.squadMemberId]?.status ?? null
+      : null;
+  const isMastersAbsent = myMastersSignupStatus === 'out';
+
+  const hasIncompleteMastersBallot = Boolean(
+    currentUser?.squadMemberId &&
+      clubStateLoaded &&
+      mastersBallotLoaded &&
+      !isMastersVotingLocked &&
+      !isMastersAbsent &&
+      myMastersBallot &&
+      !isMastersBallotComplete(myMastersBallot),
   );
+  const hasNotVotedMastersYet = Boolean(
+    currentUser?.squadMemberId &&
+      clubStateLoaded &&
+      mastersBallotLoaded &&
+      !isMastersVotingLocked &&
+      !isMastersAbsent &&
+      !myMastersBallot,
+  );
+  const showMastersVoteReminder = hasIncompleteMastersBallot || hasNotVotedMastersYet;
   const myMastersMissing = getMastersBallotMissingSummary(myMastersBallot);
   const myFilledHandicaps = countFilledMastersHandicaps(myMastersBallot);
 
@@ -360,32 +406,71 @@ export default function App() {
         </div>
       </header>
 
-      {/* Site-wide reminder banner for core members who submitted an incomplete Masters ballot */}
-      {needsMastersCompletion && (
+      {/* Auto-detected new build banner (when mid-game, typing, or already auto-reloaded once) */}
+      {updateAvailable && (
+        <div className="border-b-2 border-[#C59B42] bg-gradient-to-r from-[#0E3B2B] via-[#14533C] to-[#0E3B2B] px-4 py-2 text-[#F6F4EC] shadow-sm">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 sm:px-2">
+            <div className="flex items-center gap-2 text-xs">
+              <Sparkles className="h-4 w-4 shrink-0 text-[#E5C16C]" />
+              <span>
+                <strong>发现网站新版本！</strong>
+                已同步最新每日速报、赛事排名或功能更新，点击立即刷新获取最新版。
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={reloadNow}
+              className="cursor-pointer inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#E5C16C] px-3 py-1 text-xs font-extrabold text-[#0B2D21] shadow-sm transition hover:bg-[#f0cf80]"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              立即刷新更新
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Site-wide reminder banner for core members who haven't voted or have an incomplete Masters ballot */}
+      {showMastersVoteReminder && (
         <div className="border-b-2 border-amber-400 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 px-4 py-2.5 shadow-sm">
           <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:px-2">
             <div className="flex items-start gap-2 text-xs text-amber-950">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-              <span>
-                <strong>Bukit Jalil Masters 2026 投票未完成提醒：</strong>
-                {myMastersMissing.missingHandicapsCount > 0 && (
-                  <>
-                    「个人赛 7 人让杆」仅投了{' '}
-                    <strong className="font-mono-num">{myFilledHandicaps}/6</strong> 位；
-                  </>
-                )}
-                {myMastersMissing.missingPairingStrategy && (
-                  <>「分组赛分队方式」尚未选择（不能只投热门两两搭档）；</>
-                )}
-                未补投完暂不计入有效投票，请尽快补投并提交！
-              </span>
+              {hasIncompleteMastersBallot ? (
+                <span>
+                  <strong>Bukit Jalil Masters 2026 投票未完成提醒：</strong>
+                  {myMastersMissing.missingHandicapsCount > 0 && (
+                    <>
+                      「个人赛 7 人让杆」仅投了{' '}
+                      <strong className="font-mono-num">{myFilledHandicaps}/6</strong> 位；
+                    </>
+                  )}
+                  {myMastersMissing.missingPairingStrategy && (
+                    <>「分组赛分队方式」尚未选择（不能只投热门两两搭档）；</>
+                  )}
+                  未补投完暂不计入有效投票，请尽快补投并提交！
+                </span>
+              ) : myMastersSignupStatus === 'in' ? (
+                <span>
+                  <strong>Bukit Jalil Masters 2026 尚未投票提醒：</strong>
+                  你已确认参赛，但尚未提交年末总决赛匿名投票（含赛制、个人赛 7 人让杆、分组赛分队方式等），请在开赛前 2 天锁定前尽快完成投票！
+                </span>
+              ) : (
+                <span>
+                  <strong>Bukit Jalil Masters 2026 报名与投票提醒：</strong>
+                  你尚未确认年末总决赛参赛并提交匿名投票，请尽快前往确认参赛并完成投票（若不参赛也可标为「不参加」并参与押注/助威）！
+                </span>
+              )}
             </div>
             <button
               type="button"
               onClick={handleJumpToMastersVote}
               className="cursor-pointer inline-flex shrink-0 items-center justify-center gap-1 self-start rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-amber-700 sm:self-auto"
             >
-              立即去补投
+              {hasIncompleteMastersBallot
+                ? '立即去补投'
+                : myMastersSignupStatus === 'in'
+                  ? '立即去投票'
+                  : '立即去报名投票'}
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
