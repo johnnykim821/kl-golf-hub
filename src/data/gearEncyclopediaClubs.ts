@@ -13,11 +13,13 @@ import { MIZUNO_SRIXON_COBRA_PUTTER_CLUBS } from './clubs/mizunoSrixonCobraPutte
 import { COMPLETE_ARCHIVE_2020_2026_CLUBS } from './clubs/completeArchive2020_2026';
 import { PUTTERS_EXPANDED_CLUBS } from './clubs/puttersExpanded';
 import { CATALOG_EXPANSION_2026_CLUBS } from './clubs/catalogExpansion2026';
+import { SCOTTY_CIRCLET_AND_PHANTOM_2026_CLUBS } from './clubs/scottyCircleTAndPhantom2026';
 
 export const CLUB_PRODUCTS_2020_2026: ClubProductEntry[] = [
   ...TAYLORMADE_TITLEIST_CLUBS,
   ...CALLAWAY_PING_CLUBS,
   ...MIZUNO_SRIXON_COBRA_PUTTER_CLUBS,
+  ...SCOTTY_CIRCLET_AND_PHANTOM_2026_CLUBS,
   ...PUTTERS_EXPANDED_CLUBS,
   ...CATALOG_EXPANSION_2026_CLUBS,
   ...COMPLETE_ARCHIVE_2020_2026_CLUBS,
