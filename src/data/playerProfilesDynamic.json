@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 06:31 MYT",
+  "updatedAt": "2026-12-15 06:31 MYT",
   "profiles": {
     "a-lim-kim": {
       "slug": "a-lim-kim",
@@ -11,16 +11,10 @@
       "dob": "1995-10-04",
       "heightCm": "175 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #24（2.98分）",
+      "recentFormZh": "女子世界排名 Rolex #23（2.93分）",
       "hasLocalPhoto": true,
       "espnId": "4396037",
       "lastSynced": "2026-12-12",
-      "bioZh": "A Lim Kim 是来自韩国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #24（2.98分）。",
-      "tags": [
-        "韩国",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -49,7 +43,13 @@
           "club": "Titleist Pro V1"
         }
       ],
-      "witbAsOf": "2025-11"
+      "witbAsOf": "2025-11",
+      "bioZh": "A Lim Kim 是来自韩国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #24（2.98分）。",
+      "tags": [
+        "韩国",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "aaron-rai": {
       "slug": "aaron-rai",
@@ -213,7 +213,7 @@
       "dob": "1994-05-09",
       "heightCm": "168 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #52（2.01分）",
+      "recentFormZh": "女子世界排名 Rolex #52（1.99分）",
       "hasLocalPhoto": false,
       "espnId": "9777",
       "lastSynced": "2026-12-12",
@@ -234,7 +234,7 @@
       "dob": "2007-02-23",
       "heightCm": "160 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #78（1.43分）",
+      "recentFormZh": "女子世界排名 Rolex #77（1.42分）",
       "hasLocalPhoto": false,
       "espnId": "5472478",
       "lastSynced": "2026-12-12",
@@ -255,7 +255,7 @@
       "dob": "2002-07-05",
       "heightCm": "160 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #12（4.04分） · CME 巡回锦标赛（LPGA 年度总决赛） 完赛 2 (-22)",
+      "recentFormZh": "女子世界排名 Rolex #12（3.99分） · CME 巡回锦标赛（LPGA 年度总决赛） 完赛 2 (-22)",
       "hasLocalPhoto": true,
       "espnId": "5129950",
       "lastSynced": "2026-12-07"
@@ -484,7 +484,7 @@
       "dob": "1995-02-26",
       "heightCm": "175 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #40（2.27分）",
+      "recentFormZh": "女子世界排名 Rolex #39（2.25分）",
       "hasLocalPhoto": true,
       "espnId": "8007",
       "lastSynced": "2026-12-12",
@@ -527,7 +527,7 @@
       "dob": "1998-03-20",
       "heightCm": "175 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #33（2.47分）",
+      "recentFormZh": "女子世界排名 Rolex #33（2.43分）",
       "hasLocalPhoto": true,
       "espnId": "10476",
       "lastSynced": "2026-12-12",
@@ -548,7 +548,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1340（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1344（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5175602",
       "lastSynced": "2026-12-12",
@@ -569,16 +569,10 @@
       "dob": "1989-07-28",
       "heightCm": "173 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #58（1.85分）",
+      "recentFormZh": "女子世界排名 Rolex #57（1.83分）",
       "hasLocalPhoto": true,
       "espnId": "8807",
       "lastSynced": "2026-12-12",
-      "bioZh": "Amy Yang 是来自韩国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #58（1.85分）。",
-      "tags": [
-        "韩国",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -608,7 +602,13 @@
           "club": "Titleist Pro V1x"
         }
       ],
-      "witbAsOf": "2026-02"
+      "witbAsOf": "2026-02",
+      "bioZh": "Amy Yang 是来自韩国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #58（1.85分）。",
+      "tags": [
+        "韩国",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "andi-xu": {
       "slug": "andi-xu",
@@ -641,7 +641,7 @@
       "dob": "1998-08-15",
       "heightCm": "170 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #65（1.77分）",
+      "recentFormZh": "女子世界排名 Rolex #65（1.73分）",
       "hasLocalPhoto": true,
       "espnId": "9539",
       "lastSynced": "2026-12-12",
@@ -745,16 +745,10 @@
       "dob": "1998-10-03",
       "heightCm": "175 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #49（2.15分）",
+      "recentFormZh": "女子世界排名 Rolex #49（2.08分）",
       "hasLocalPhoto": true,
       "espnId": "8827",
       "lastSynced": "2026-12-12",
-      "bioZh": "Angel Yin 是来自美国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #49（2.15分）。",
-      "tags": [
-        "美国",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -785,7 +779,13 @@
           "club": "Titleist Pro V1"
         }
       ],
-      "witbAsOf": "2025-11"
+      "witbAsOf": "2025-11",
+      "bioZh": "Angel Yin 是来自美国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #49（2.15分）。",
+      "tags": [
+        "美国",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "anhe-gong": {
       "slug": "anhe-gong",
@@ -818,7 +818,7 @@
       "dob": "2008-10-30",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #36（2.34分）",
+      "recentFormZh": "女子世界排名 Rolex #36（2.31分）",
       "hasLocalPhoto": true,
       "espnId": "5220705",
       "lastSynced": "2026-12-12",
@@ -839,7 +839,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1185（0.02分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1177（0.02分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -860,7 +860,7 @@
       "dob": "1995-11-23",
       "heightCm": "170 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #55（1.91分）",
+      "recentFormZh": "女子世界排名 Rolex #55（1.85分）",
       "hasLocalPhoto": false,
       "espnId": "7849",
       "lastSynced": "2026-12-12",
@@ -881,7 +881,7 @@
       "dob": "2002-05-03",
       "heightCm": "163 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #69（1.70分）",
+      "recentFormZh": "女子世界排名 Rolex #69（1.68分）",
       "hasLocalPhoto": true,
       "espnId": "5084271",
       "lastSynced": "2026-12-12",
@@ -945,7 +945,7 @@
       "dob": "2000-08-16",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #22（3.01分）",
+      "recentFormZh": "女子世界排名 Rolex #22（2.96分）",
       "hasLocalPhoto": true,
       "espnId": "4425587",
       "lastSynced": "2026-12-12",
@@ -966,16 +966,10 @@
       "dob": "2000-05-27",
       "heightCm": "152 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #70（1.70分）",
+      "recentFormZh": "女子世界排名 Rolex #70（1.67分）",
       "hasLocalPhoto": false,
       "espnId": "4708893",
       "lastSynced": "2026-12-12",
-      "bioZh": "Ayaka Furue 是来自日本的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #70（1.70分）。",
-      "tags": [
-        "日本",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -1011,7 +1005,13 @@
           "club": "Bridgestone Tour B XS"
         }
       ],
-      "witbAsOf": "2026-02"
+      "witbAsOf": "2026-02",
+      "bioZh": "Ayaka Furue 是来自日本的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #70（1.70分）。",
+      "tags": [
+        "日本",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "bai-bobby-zhengkai": {
       "slug": "bai-bobby-zhengkai",
@@ -1321,7 +1321,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #13（3.94分）",
+      "recentFormZh": "女子世界排名 Rolex #13（3.87分）",
       "hasLocalPhoto": true,
       "espnId": "",
       "lastSynced": "2026-12-06"
@@ -1580,16 +1580,10 @@
       "dob": "1990-06-01",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #57（1.85分）",
+      "recentFormZh": "女子世界排名 Rolex #58（1.82分）",
       "hasLocalPhoto": true,
       "espnId": "7424",
       "lastSynced": "2026-12-12",
-      "bioZh": "Carlota Ciganda 是来自西班牙的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #57（1.85分）。",
-      "tags": [
-        "西班牙",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -1608,7 +1602,13 @@
           "club": "Titleist Pro V1x"
         }
       ],
-      "witbAsOf": "2025-11"
+      "witbAsOf": "2025-11",
+      "bioZh": "Carlota Ciganda 是来自西班牙的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #57（1.85分）。",
+      "tags": [
+        "西班牙",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "casandra-alexander": {
       "slug": "casandra-alexander",
@@ -1620,7 +1620,7 @@
       "dob": "1999-08-13",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #26（2.94分）",
+      "recentFormZh": "女子世界排名 Rolex #25（2.90分）",
       "hasLocalPhoto": false,
       "espnId": "5075572",
       "lastSynced": "2026-12-12",
@@ -1656,7 +1656,7 @@
       "dob": "2002-09-14",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #96（1.25分）",
+      "recentFormZh": "女子世界排名 Rolex #96（1.23分）",
       "hasLocalPhoto": true,
       "espnId": "5241249",
       "lastSynced": "2026-12-12",
@@ -1677,16 +1677,10 @@
       "dob": "1993-11-10",
       "heightCm": "165 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #48（2.15分）",
+      "recentFormZh": "女子世界排名 Rolex #48（2.10分）",
       "hasLocalPhoto": true,
       "espnId": "9133",
       "lastSynced": "2026-12-12",
-      "bioZh": "Celine Boutier 是来自法国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #48（2.15分）。",
-      "tags": [
-        "法国",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -1722,7 +1716,13 @@
           "club": "Titleist Pro V1x"
         }
       ],
-      "witbAsOf": "2025-11"
+      "witbAsOf": "2025-11",
+      "bioZh": "Celine Boutier 是来自法国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #48（2.15分）。",
+      "tags": [
+        "法国",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "chad-ramey": {
       "slug": "chad-ramey",
@@ -1755,7 +1755,7 @@
       "dob": "2004-04-16",
       "heightCm": "157 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #67（1.73分）",
+      "recentFormZh": "女子世界排名 Rolex #67（1.70分）",
       "hasLocalPhoto": true,
       "espnId": "4832026",
       "lastSynced": "2026-12-12",
@@ -1797,7 +1797,7 @@
       "dob": "1996-03-20",
       "heightCm": "168 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #8（5.24分）",
+      "recentFormZh": "女子世界排名 Rolex #8（5.15分）",
       "hasLocalPhoto": true,
       "espnId": "7774",
       "lastSynced": "2026-12-07"
@@ -2044,7 +2044,7 @@
       "dob": "2004-03-25",
       "heightCm": "155 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #94（1.26分）",
+      "recentFormZh": "女子世界排名 Rolex #94（1.24分）",
       "hasLocalPhoto": true,
       "espnId": "11310",
       "lastSynced": "2026-12-12",
@@ -2065,16 +2065,10 @@
       "dob": "2002-07-05",
       "heightCm": "160 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #41（2.25分）",
+      "recentFormZh": "女子世界排名 Rolex #41（2.21分）",
       "hasLocalPhoto": true,
       "espnId": "5110528",
       "lastSynced": "2026-12-12",
-      "bioZh": "Chizzy Iwai 是来自日本的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #41（2.25分）。",
-      "tags": [
-        "日本",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -2103,7 +2097,13 @@
           "club": "Srixon Z-Star XV"
         }
       ],
-      "witbAsOf": "2025-11"
+      "witbAsOf": "2025-11",
+      "bioZh": "Chizzy Iwai 是来自日本的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #41（2.25分）。",
+      "tags": [
+        "日本",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "chris-gotterup": {
       "slug": "chris-gotterup",
@@ -2317,7 +2317,7 @@
       "dob": "2003-04-05",
       "heightCm": "165 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #998（0.03分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #960（0.04分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5175594",
       "lastSynced": "2026-12-12",
@@ -2438,7 +2438,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #61（1.82分）",
+      "recentFormZh": "女子世界排名 Rolex #61（1.79分）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -2501,7 +2501,7 @@
       "dob": "1996-06-12",
       "heightCm": "175 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #80（1.40分）",
+      "recentFormZh": "女子世界排名 Rolex #80（1.38分）",
       "hasLocalPhoto": false,
       "espnId": "4916234",
       "lastSynced": "2026-12-12",
@@ -2579,7 +2579,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #939（0.04分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #922（0.04分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -2751,7 +2751,7 @@
       "dob": "1999-02-15",
       "heightCm": "170 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #75（1.53分）",
+      "recentFormZh": "女子世界排名 Rolex #75（1.51分）",
       "hasLocalPhoto": true,
       "espnId": "4413602",
       "lastSynced": "2026-12-12",
@@ -2772,16 +2772,10 @@
       "dob": "1999-01-14",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #27（2.92分）",
+      "recentFormZh": "女子世界排名 Rolex #27（2.87分）",
       "hasLocalPhoto": false,
       "espnId": "4425571",
       "lastSynced": "2026-12-12",
-      "bioZh": "Esther Henseleit 是来自德国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #27（2.92分）。",
-      "tags": [
-        "德国",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -2817,7 +2811,13 @@
           "club": "TaylorMade TP5x"
         }
       ],
-      "witbAsOf": "2026-03"
+      "witbAsOf": "2026-03",
+      "bioZh": "Esther Henseleit 是来自德国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #27（2.92分）。",
+      "tags": [
+        "德国",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "eugenio-chacarra": {
       "slug": "eugenio-chacarra",
@@ -2844,7 +2844,7 @@
       "dob": "1998-04-16",
       "heightCm": "163 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #56（1.86分）",
+      "recentFormZh": "女子世界排名 Rolex #56（1.85分）",
       "hasLocalPhoto": false,
       "espnId": "5462870",
       "lastSynced": "2026-12-12",
@@ -2949,7 +2949,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1259（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1235（0.02分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -2991,7 +2991,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1849（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1850（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5272477",
       "lastSynced": "2026-12-12",
@@ -3054,7 +3054,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #68（1.72分）",
+      "recentFormZh": "女子世界排名 Rolex #68（1.69分）",
       "hasLocalPhoto": false,
       "espnId": "5325338",
       "lastSynced": "2026-12-12",
@@ -3075,7 +3075,7 @@
       "dob": "1993-11-09",
       "heightCm": "168 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #15（3.65分）",
+      "recentFormZh": "女子世界排名 Rolex #15（3.59分）",
       "hasLocalPhoto": false,
       "espnId": "8087",
       "lastSynced": "2026-12-06"
@@ -3162,7 +3162,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1180（0.02分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1095（0.03分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -3205,16 +3205,10 @@
       "dob": "2000-12-13",
       "heightCm": "168 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #44（2.23分）",
+      "recentFormZh": "女子世界排名 Rolex #45（2.19分）",
       "hasLocalPhoto": true,
       "espnId": "11422",
       "lastSynced": "2026-12-12",
-      "bioZh": "Grace Kim 是来自澳大利亚的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #44（2.23分）。",
-      "tags": [
-        "澳大利亚",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -3250,7 +3244,13 @@
           "club": "Srixon Z-Star Diamond"
         }
       ],
-      "witbAsOf": "2026-02"
+      "witbAsOf": "2026-02",
+      "bioZh": "Grace Kim 是来自澳大利亚的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #44（2.23分）。",
+      "tags": [
+        "澳大利亚",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "grant-forrest": {
       "slug": "grant-forrest",
@@ -3348,10 +3348,32 @@
       "dob": "2001-03-23",
       "heightCm": "175 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #3（8.84分） · LPGA 女子美巡 积分榜 #3（9.07 均分）",
+      "recentFormZh": "女子世界排名 Rolex #3（8.72分） · LPGA 女子美巡 积分榜 #3（9.07 均分）",
       "hasLocalPhoto": true,
       "espnId": "10620",
       "lastSynced": "2026-12-07"
+    },
+    "haining-zhu": {
+      "slug": "haining-zhu",
+      "nameEn": "Haining ZHU",
+      "nameZh": "朱海宁",
+      "country": "CHN",
+      "countryZh": "中国",
+      "tour": "LPGA / 女子中巡",
+      "dob": "",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "女子世界排名 Rolex #1792（0.00分）（中国球手）",
+      "hasLocalPhoto": false,
+      "espnId": "",
+      "lastSynced": "2026-12-15",
+      "bioZh": "中国女子职业高尔夫球手，效力于 LPGA 及女子中巡。凭借扎实的击球功底和稳定的心态，她在国际赛场屡有佳绩。目前世界排名第 1792 位，是中国高尔夫发展的代表性人物之一，持续在职业道路上稳步前行。",
+      "playStyle": "击球扎实，果岭读线精准，擅长在高压环境下稳定发挥，具备良好心理素质。",
+      "tags": [
+        "中国球员",
+        "LPGA",
+        "女子中巡"
+      ]
     },
     "hannah-green": {
       "slug": "hannah-green",
@@ -3363,7 +3385,7 @@
       "dob": "1996-12-20",
       "heightCm": "173 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #11（4.27分）",
+      "recentFormZh": "女子世界排名 Rolex #11（4.20分）",
       "hasLocalPhoto": true,
       "espnId": "10429",
       "lastSynced": "2026-12-07"
@@ -3378,7 +3400,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1762（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1770（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -3560,7 +3582,7 @@
       "dob": "1996-07-19",
       "heightCm": "165 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #396（0.28分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #399（0.27分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "8233",
       "lastSynced": "2026-12-12",
@@ -3581,7 +3603,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #532（0.16分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #538（0.16分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -3681,7 +3703,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1361（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1341（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "9950",
       "lastSynced": "2026-12-12",
@@ -3702,7 +3724,7 @@
       "dob": "1999-08-23",
       "heightCm": "168 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #14（3.85分）",
+      "recentFormZh": "女子世界排名 Rolex #14（3.80分）",
       "hasLocalPhoto": true,
       "espnId": "9945",
       "lastSynced": "2026-12-07"
@@ -3732,7 +3754,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #6（6.99分）",
+      "recentFormZh": "女子世界排名 Rolex #6（6.86分）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -3753,7 +3775,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #32（2.49分）",
+      "recentFormZh": "女子世界排名 Rolex #32（2.46分）",
       "hasLocalPhoto": true,
       "espnId": "5108374",
       "lastSynced": "2026-12-12",
@@ -3774,7 +3796,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #82（1.37分）",
+      "recentFormZh": "女子世界排名 Rolex #82（1.34分）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -3795,7 +3817,7 @@
       "dob": "1994-08-10",
       "heightCm": "175 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #47（2.21分）",
+      "recentFormZh": "女子世界排名 Rolex #46（2.18分）",
       "hasLocalPhoto": true,
       "espnId": "9208",
       "lastSynced": "2026-12-12",
@@ -3816,16 +3838,10 @@
       "dob": "2003-05-02",
       "heightCm": "170 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #17（3.45分）",
+      "recentFormZh": "女子世界排名 Rolex #17（3.41分）",
       "hasLocalPhoto": true,
       "espnId": "5259423",
       "lastSynced": "2026-12-12",
-      "bioZh": "Ina Yoon 是来自韩国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #17（3.45分）。",
-      "tags": [
-        "韩国",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -3852,7 +3868,13 @@
           "club": "TaylorMade TP5x"
         }
       ],
-      "witbAsOf": "2026-03"
+      "witbAsOf": "2026-03",
+      "bioZh": "Ina Yoon 是来自韩国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #17（3.45分）。",
+      "tags": [
+        "韩国",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "j-t-poston": {
       "slug": "j-t-poston",
@@ -4238,7 +4260,7 @@
       "dob": "2003-02-20",
       "heightCm": "163 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #2（11.17分） · LPGA 女子美巡 积分榜 #2（11.55 均分） · CME 巡回锦标赛（LPGA 年度总决赛） 完赛 1 (-24)",
+      "recentFormZh": "女子世界排名 Rolex #2（10.98分） · LPGA 女子美巡 积分榜 #2（11.55 均分） · CME 巡回锦标赛（LPGA 年度总决赛） 完赛 1 (-24)",
       "hasLocalPhoto": true,
       "espnId": "10982",
       "lastSynced": "2026-12-07"
@@ -4253,16 +4275,10 @@
       "dob": "1997-05-14",
       "heightCm": "168 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #38（2.27分）",
+      "recentFormZh": "女子世界排名 Rolex #40（2.23分）",
       "hasLocalPhoto": true,
       "espnId": "10617",
       "lastSynced": "2026-12-12",
-      "bioZh": "Jennifer Kupcho 是来自美国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #38（2.27分）。",
-      "tags": [
-        "美国",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -4296,7 +4312,13 @@
           "club": "Titleist Pro V1"
         }
       ],
-      "witbAsOf": "2026-02"
+      "witbAsOf": "2026-02",
+      "bioZh": "Jennifer Kupcho 是来自美国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #38（2.27分）。",
+      "tags": [
+        "美国",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "jenny-bae": {
       "slug": "jenny-bae",
@@ -4308,7 +4330,7 @@
       "dob": "2001-08-25",
       "heightCm": "160 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #66（1.75分）",
+      "recentFormZh": "女子世界排名 Rolex #66（1.72分）",
       "hasLocalPhoto": true,
       "espnId": "5163488",
       "lastSynced": "2026-12-12",
@@ -4329,7 +4351,7 @@
       "dob": "1992-10-07",
       "heightCm": "163 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #51（2.07分）",
+      "recentFormZh": "女子世界排名 Rolex #51（2.03分）",
       "hasLocalPhoto": false,
       "espnId": "8543",
       "lastSynced": "2026-12-12",
@@ -4350,7 +4372,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #60（1.83分）",
+      "recentFormZh": "女子世界排名 Rolex #60（1.81分）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -4371,7 +4393,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1784（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1783（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -4476,7 +4498,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1476（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1478（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -4497,7 +4519,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #2049（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #2051（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -4518,7 +4540,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1836（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1839（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -4539,7 +4561,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1909（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1925（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -4560,7 +4582,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #903（0.05分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #901（0.05分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -4581,7 +4603,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1209（0.02分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1220（0.02分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "4592236",
       "lastSynced": "2026-12-12",
@@ -4602,7 +4624,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1177（0.02分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1173（0.02分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -4623,7 +4645,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #712（0.09分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #709（0.09分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -4686,16 +4708,10 @@
       "dob": "1998-05-24",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #28（2.74分）",
+      "recentFormZh": "女子世界排名 Rolex #28（2.69分）",
       "hasLocalPhoto": true,
       "espnId": "4612982",
       "lastSynced": "2026-12-12",
-      "bioZh": "Jin Hee Im 是来自韩国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #28（2.74分）。",
-      "tags": [
-        "韩国",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -4726,7 +4742,13 @@
           "club": "Titleist Pro V1"
         }
       ],
-      "witbAsOf": "2026-02"
+      "witbAsOf": "2026-02",
+      "bioZh": "Jin Hee Im 是来自韩国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #28（2.74分）。",
+      "tags": [
+        "韩国",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "jing-zeyu": {
       "slug": "jing-zeyu",
@@ -4759,7 +4781,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1240（0.02分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1190（0.02分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "4397085",
       "lastSynced": "2026-12-12",
@@ -4801,7 +4823,7 @@
       "dob": "2010-12-27",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #560（0.15分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #544（0.15分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5240080",
       "lastSynced": "2026-12-12",
@@ -4822,7 +4844,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #759（0.08分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #754（0.08分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "10797",
       "lastSynced": "2026-12-12",
@@ -4843,7 +4865,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1547（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1448（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -4864,7 +4886,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1319（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1296（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -4906,7 +4928,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #83（1.36分）",
+      "recentFormZh": "女子世界排名 Rolex #83（1.34分）",
       "hasLocalPhoto": true,
       "espnId": "5353497",
       "lastSynced": "2026-12-12",
@@ -4927,7 +4949,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1345（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1353（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -5247,7 +5269,7 @@
       "dob": "2003-02-11",
       "heightCm": "170 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #79（1.41分）",
+      "recentFormZh": "女子世界排名 Rolex #79（1.40分）",
       "hasLocalPhoto": true,
       "espnId": "5157244",
       "lastSynced": "2026-12-12",
@@ -5429,7 +5451,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #73（1.59分）",
+      "recentFormZh": "女子世界排名 Rolex #73（1.57分）",
       "hasLocalPhoto": false,
       "espnId": "10434",
       "lastSynced": "2026-12-12",
@@ -5450,7 +5472,7 @@
       "dob": "1998-07-07",
       "heightCm": "173 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #71（1.68分）",
+      "recentFormZh": "女子世界排名 Rolex #71（1.65分）",
       "hasLocalPhoto": true,
       "espnId": "10969",
       "lastSynced": "2026-12-12",
@@ -5471,7 +5493,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #991（0.03分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #982（0.04分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -5840,7 +5862,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #37（2.28分）",
+      "recentFormZh": "女子世界排名 Rolex #38（2.25分）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -5882,16 +5904,10 @@
       "dob": "1992-09-27",
       "heightCm": "170 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #21（3.05分）",
+      "recentFormZh": "女子世界排名 Rolex #21（2.99分）",
       "hasLocalPhoto": true,
       "espnId": "11037",
       "lastSynced": "2026-12-12",
-      "bioZh": "Lauren Coughlin 是来自美国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #21（3.05分）。",
-      "tags": [
-        "美国",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -5927,7 +5943,13 @@
           "club": "Titleist Pro V1"
         }
       ],
-      "witbAsOf": "2026-02"
+      "witbAsOf": "2026-02",
+      "bioZh": "Lauren Coughlin 是来自美国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #21（3.05分）。",
+      "tags": [
+        "美国",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "lei-ye": {
       "slug": "lei-ye",
@@ -5939,7 +5961,7 @@
       "dob": "2001-06-07",
       "heightCm": "168 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #949（0.04分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #937（0.04分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "9766",
       "lastSynced": "2026-12-12",
@@ -5960,7 +5982,7 @@
       "dob": "1994-11-30",
       "heightCm": "168 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #90（1.30分）",
+      "recentFormZh": "女子世界排名 Rolex #90（1.28分）",
       "hasLocalPhoto": false,
       "espnId": "8123",
       "lastSynced": "2026-12-12",
@@ -5981,7 +6003,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1614（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1616（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -6023,7 +6045,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1781（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1788（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5203544",
       "lastSynced": "2026-12-12",
@@ -6128,7 +6150,7 @@
       "dob": "1991-01-16",
       "heightCm": "168 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #43（2.24分）",
+      "recentFormZh": "女子世界排名 Rolex #42（2.21分）",
       "hasLocalPhoto": true,
       "espnId": "7510",
       "lastSynced": "2026-12-12",
@@ -6149,16 +6171,10 @@
       "dob": "1999-06-20",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #84（1.35分）",
+      "recentFormZh": "女子世界排名 Rolex #86（1.32分）",
       "hasLocalPhoto": true,
       "espnId": "4346617",
       "lastSynced": "2026-12-12",
-      "bioZh": "Linn Grant 是来自瑞典的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #84（1.35分）。",
-      "tags": [
-        "瑞典",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -6194,7 +6210,13 @@
           "club": "Titleist Pro V1"
         }
       ],
-      "witbAsOf": "2026-02"
+      "witbAsOf": "2026-02",
+      "bioZh": "Linn Grant 是来自瑞典的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #84（1.35分）。",
+      "tags": [
+        "瑞典",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "liqi-zeng": {
       "slug": "liqi-zeng",
@@ -6206,7 +6228,7 @@
       "dob": "2006-05-24",
       "heightCm": "163 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #254（0.49分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #254（0.48分）（中国球手）",
       "hasLocalPhoto": true,
       "espnId": "5195256",
       "lastSynced": "2026-12-12",
@@ -6290,7 +6312,7 @@
       "dob": "2004-01-17",
       "heightCm": "173 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #7（5.25分）",
+      "recentFormZh": "女子世界排名 Rolex #7（5.16分）",
       "hasLocalPhoto": true,
       "espnId": "5201229",
       "lastSynced": "2026-12-07"
@@ -6418,7 +6440,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1359（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1361（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -6439,16 +6461,10 @@
       "dob": "1997-04-24",
       "heightCm": "165 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #18（3.15分）",
+      "recentFormZh": "女子世界排名 Rolex #18（3.08分）",
       "hasLocalPhoto": true,
       "espnId": "7956",
       "lastSynced": "2026-12-12",
-      "bioZh": "Lydia Ko 是来自新西兰的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #18（3.15分）。",
-      "tags": [
-        "新西兰",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -6489,7 +6505,13 @@
           "club": "Titleist Pro V1x"
         }
       ],
-      "witbAsOf": "2026-06"
+      "witbAsOf": "2026-06",
+      "bioZh": "Lydia Ko 是来自新西兰的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #18（3.15分）。",
+      "tags": [
+        "新西兰",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "ma-bingwen": {
       "slug": "ma-bingwen",
@@ -6564,16 +6586,10 @@
       "dob": "1999-12-10",
       "heightCm": "175 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #29（2.60分）",
+      "recentFormZh": "女子世界排名 Rolex #29（2.54分）",
       "hasLocalPhoto": true,
       "espnId": "4708901",
       "lastSynced": "2026-12-12",
-      "bioZh": "Maja Stark 是来自瑞典的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #29（2.60分）。",
-      "tags": [
-        "瑞典",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -6609,7 +6625,13 @@
           "club": "Titleist Pro V1"
         }
       ],
-      "witbAsOf": "2026-02"
+      "witbAsOf": "2026-02",
+      "bioZh": "Maja Stark 是来自瑞典的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #29（2.60分）。",
+      "tags": [
+        "瑞典",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "malan-potgieter": {
       "slug": "malan-potgieter",
@@ -6643,16 +6665,10 @@
       "dob": "2001-10-08",
       "heightCm": "157 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #25（2.96分）",
+      "recentFormZh": "女子世界排名 Rolex #26（2.88分）",
       "hasLocalPhoto": true,
       "espnId": "4939781",
       "lastSynced": "2026-12-12",
-      "bioZh": "Mao Saigo 是来自日本的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #25（2.96分）。",
-      "tags": [
-        "日本",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -6684,7 +6700,13 @@
           "club": "Titleist Pro V1"
         }
       ],
-      "witbAsOf": "2025-11"
+      "witbAsOf": "2025-11",
+      "bioZh": "Mao Saigo 是来自日本的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #25（2.96分）。",
+      "tags": [
+        "日本",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "marc-leishman": {
       "slug": "marc-leishman",
@@ -6826,7 +6848,7 @@
       "dob": "2000-12-25",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #150（0.85分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #151（0.83分）（中国球手）",
       "hasLocalPhoto": true,
       "espnId": "5195964",
       "lastSynced": "2026-12-12",
@@ -7209,7 +7231,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1457（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1394（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -7230,7 +7252,7 @@
       "dob": "2008-12-30",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #536（0.16分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #503（0.18分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5240057",
       "lastSynced": "2026-12-12",
@@ -7416,7 +7438,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #245（0.52分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #243（0.51分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5075174",
       "lastSynced": "2026-12-12",
@@ -7437,7 +7459,7 @@
       "dob": "2001-12-17",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #99（1.23分）",
+      "recentFormZh": "女子世界排名 Rolex #98（1.20分）",
       "hasLocalPhoto": false,
       "espnId": "5291018",
       "lastSynced": "2026-12-12",
@@ -7458,7 +7480,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #97（1.24分）",
+      "recentFormZh": "女子世界排名 Rolex #97（1.22分）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -7479,7 +7501,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1255（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1229（0.02分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -7500,7 +7522,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #59（1.84分）",
+      "recentFormZh": "女子世界排名 Rolex #59（1.81分）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -7536,7 +7558,7 @@
       "dob": "1998-07-01",
       "heightCm": "157 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #42（2.24分）",
+      "recentFormZh": "女子世界排名 Rolex #43（2.20分）",
       "hasLocalPhoto": true,
       "espnId": "4401235",
       "lastSynced": "2026-12-12",
@@ -7620,7 +7642,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1560（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1559（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -7641,16 +7663,10 @@
       "dob": "1996-05-27",
       "heightCm": "165 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #23（3.00分）",
+      "recentFormZh": "女子世界排名 Rolex #24（2.91分）",
       "hasLocalPhoto": false,
       "espnId": "8036",
       "lastSynced": "2026-12-12",
-      "bioZh": "Minjee Lee 是来自澳大利亚的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #23（3.00分）。",
-      "tags": [
-        "澳大利亚",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -7691,7 +7707,13 @@
           "club": "Callaway Chrome Tour X"
         }
       ],
-      "witbAsOf": "2025-11"
+      "witbAsOf": "2025-11",
+      "bioZh": "Minjee Lee 是来自澳大利亚的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #23（3.00分）。",
+      "tags": [
+        "澳大利亚",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "minji-park": {
       "slug": "minji-park",
@@ -7703,7 +7725,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #87（1.34分）",
+      "recentFormZh": "女子世界排名 Rolex #85（1.32分）",
       "hasLocalPhoto": false,
       "espnId": "10437",
       "lastSynced": "2026-12-12",
@@ -7724,7 +7746,7 @@
       "dob": "2006-06-16",
       "heightCm": "175 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #16（3.48分）",
+      "recentFormZh": "女子世界排名 Rolex #16（3.44分）",
       "hasLocalPhoto": true,
       "espnId": "5075180",
       "lastSynced": "2026-12-12",
@@ -7745,7 +7767,7 @@
       "dob": "1992-03-13",
       "heightCm": "165 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #92（1.28分）",
+      "recentFormZh": "女子世界排名 Rolex #92（1.27分）",
       "hasLocalPhoto": false,
       "espnId": "8035",
       "lastSynced": "2026-12-12",
@@ -7766,16 +7788,10 @@
       "dob": "1999-02-11",
       "heightCm": "170 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #109（1.10分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #112（1.07分）（中国球手）",
       "hasLocalPhoto": true,
       "espnId": "5175599",
       "lastSynced": "2026-12-12",
-      "bioZh": "Miranda Wang 是来自中国的职业高尔夫球手，目前征战 LPGA / 女子中巡。最新排名与赛况：女子世界排名 Rolex #109（1.10分）（中国球手）。",
-      "tags": [
-        "中国",
-        "LPGA",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -7811,7 +7827,13 @@
           "club": "Titleist Pro V1x"
         }
       ],
-      "witbAsOf": "2026-02"
+      "witbAsOf": "2026-02",
+      "bioZh": "Miranda Wang 是来自中国的职业高尔夫球手，目前征战 LPGA / 女子中巡。最新排名与赛况：女子世界排名 Rolex #109（1.10分）（中国球手）。",
+      "tags": [
+        "中国",
+        "LPGA",
+        "榜单球星"
+      ]
     },
     "miyu-yamashita": {
       "slug": "miyu-yamashita",
@@ -7823,7 +7845,7 @@
       "dob": "2001-08-02",
       "heightCm": "150 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #4（7.70分） · LPGA 女子美巡 积分榜 #4（7.99 均分）",
+      "recentFormZh": "女子世界排名 Rolex #4（7.58分） · LPGA 女子美巡 积分榜 #4（7.99 均分）",
       "hasLocalPhoto": true,
       "espnId": "4939784",
       "lastSynced": "2026-12-07"
@@ -7838,7 +7860,7 @@
       "dob": "2000-09-27",
       "heightCm": "155 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #86（1.35分）",
+      "recentFormZh": "女子世界排名 Rolex #84（1.33分）",
       "hasLocalPhoto": false,
       "espnId": "5180579",
       "lastSynced": "2026-12-12",
@@ -7859,7 +7881,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #948（0.04分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #959（0.04分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "9738",
       "lastSynced": "2026-12-12",
@@ -7880,7 +7902,7 @@
       "dob": "1999-06-17",
       "heightCm": "163 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #490（0.19分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #494（0.19分）（中国球手）",
       "hasLocalPhoto": true,
       "espnId": "10115",
       "lastSynced": "2026-12-12",
@@ -7889,6 +7911,28 @@
         "中国",
         "LPGA",
         "榜单球星"
+      ]
+    },
+    "muxi-han": {
+      "slug": "muxi-han",
+      "nameEn": "Muxi HAN",
+      "nameZh": "韩美熙",
+      "country": "CHN",
+      "countryZh": "中国",
+      "tour": "LPGA / 女子中巡",
+      "dob": "",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "女子世界排名 Rolex #2029（0.00分）（中国球手）",
+      "hasLocalPhoto": false,
+      "espnId": "",
+      "lastSynced": "2026-12-15",
+      "bioZh": "韩美熙是中国女子高尔夫界的后起之秀，活跃于 LPGA 及女子中巡赛场。她以稳健的挥杆和精准的切推著称，虽世界排名暂居低位，但凭借扎实的基本功和顽强的斗志，正逐步在国际舞台展现中国力量，未来潜力巨大。",
+      "playStyle": "挥杆流畅稳定，切推精准细腻，擅长在高压下保持冷静，具备出色的短杆进攻能力。",
+      "tags": [
+        "中国球手",
+        "LPGA",
+        "后起之秀"
       ]
     },
     "nan-chenyou": {
@@ -7922,7 +7966,7 @@
       "dob": "1994-10-23",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #77（1.44分）",
+      "recentFormZh": "女子世界排名 Rolex #78（1.41分）",
       "hasLocalPhoto": false,
       "espnId": "10171",
       "lastSynced": "2026-12-12",
@@ -7943,16 +7987,10 @@
       "dob": "1999-01-13",
       "heightCm": "157 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #19（3.10分）",
+      "recentFormZh": "女子世界排名 Rolex #20（3.05分）",
       "hasLocalPhoto": true,
       "espnId": "10484",
       "lastSynced": "2026-12-12",
-      "bioZh": "Nasa Hataoka 是来自日本的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #19（3.10分）。",
-      "tags": [
-        "日本",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -7979,7 +8017,13 @@
           "club": "Srixon Z-Star Diamond"
         }
       ],
-      "witbAsOf": "2026-03"
+      "witbAsOf": "2026-03",
+      "bioZh": "Nasa Hataoka 是来自日本的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #19（3.10分）。",
+      "tags": [
+        "日本",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "nelly-korda": {
       "slug": "nelly-korda",
@@ -7991,7 +8035,7 @@
       "dob": "1998-07-28",
       "heightCm": "178 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1（12.14分） · LPGA 女子美巡 积分榜 #1（12.52 均分） · CME 巡回锦标赛（LPGA 年度总决赛） 完赛 3 (-20)",
+      "recentFormZh": "女子世界排名 Rolex #1（11.95分） · LPGA 女子美巡 积分榜 #1（12.52 均分） · CME 巡回锦标赛（LPGA 年度总决赛） 完赛 3 (-20)",
       "hasLocalPhoto": true,
       "espnId": "9012",
       "lastSynced": "2026-12-07"
@@ -8089,7 +8133,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1169（0.02分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1172（0.02分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5458620",
       "lastSynced": "2026-12-12",
@@ -8197,7 +8241,7 @@
       "dob": "1999-05-30",
       "heightCm": "165 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #34（2.41分） · CME 巡回锦标赛（LPGA 年度总决赛） 完赛 T4 (-19)",
+      "recentFormZh": "女子世界排名 Rolex #34（2.37分） · CME 巡回锦标赛（LPGA 年度总决赛） 完赛 T4 (-19)",
       "hasLocalPhoto": true,
       "espnId": "10981",
       "lastSynced": "2026-12-06",
@@ -8269,16 +8313,10 @@
       "dob": "1999-10-11",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #30（2.51分）",
+      "recentFormZh": "女子世界排名 Rolex #31（2.46分）",
       "hasLocalPhoto": true,
       "espnId": "4346591",
       "lastSynced": "2026-12-12",
-      "bioZh": "Patty Tavatanakit 是来自泰国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #30（2.51分）。",
-      "tags": [
-        "泰国",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -8312,7 +8350,13 @@
           "club": "Titleist Pro V1x"
         }
       ],
-      "witbAsOf": "2026-02"
+      "witbAsOf": "2026-02",
+      "bioZh": "Patty Tavatanakit 是来自泰国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #30（2.51分）。",
+      "tags": [
+        "泰国",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "paul-chang": {
       "slug": "paul-chang",
@@ -8497,7 +8541,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #2053（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #2054（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -8767,16 +8811,10 @@
       "dob": "2003-04-02",
       "heightCm": "165 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #35（2.37分）",
+      "recentFormZh": "女子世界排名 Rolex #35（2.32分）",
       "hasLocalPhoto": true,
       "espnId": "5180576",
       "lastSynced": "2026-12-12",
-      "bioZh": "Rio Takeda 是来自日本的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #35（2.37分）。",
-      "tags": [
-        "日本",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -8812,7 +8850,13 @@
           "club": "Srixon Z-Star"
         }
       ],
-      "witbAsOf": "2026-02"
+      "witbAsOf": "2026-02",
+      "bioZh": "Rio Takeda 是来自日本的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #35（2.37分）。",
+      "tags": [
+        "日本",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "robert-macintyre": {
       "slug": "robert-macintyre",
@@ -8839,7 +8883,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1690（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1703（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5272503",
       "lastSynced": "2026-12-12",
@@ -8875,16 +8919,10 @@
       "dob": "2003-05-24",
       "heightCm": "170 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #54（1.92分）",
+      "recentFormZh": "女子世界排名 Rolex #54（1.89分）",
       "hasLocalPhoto": false,
       "espnId": "11281",
       "lastSynced": "2026-12-12",
-      "bioZh": "Rose Zhang 是来自美国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #54（1.92分）。",
-      "tags": [
-        "美国",
-        "LPGA Tour",
-        "榜单球星"
-      ],
       "witb": [
         {
           "category": "一号木",
@@ -8920,7 +8958,13 @@
           "club": "Callaway Chrome Tour X"
         }
       ],
-      "witbAsOf": "2026-02"
+      "witbAsOf": "2026-02",
+      "bioZh": "Rose Zhang 是来自美国的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #54（1.92分）。",
+      "tags": [
+        "美国",
+        "LPGA Tour",
+        "榜单球星"
+      ]
     },
     "ross-steelman": {
       "slug": "ross-steelman",
@@ -8953,7 +8997,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1467（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1376（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -8974,7 +9018,7 @@
       "dob": "1998-11-13",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #149（0.85分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #150（0.84分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "11326",
       "lastSynced": "2026-12-12",
@@ -8995,7 +9039,7 @@
       "dob": "2006-12-26",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #462（0.21分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #451（0.21分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5240059",
       "lastSynced": "2026-12-12",
@@ -9016,7 +9060,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1481（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1482（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -9037,7 +9081,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1867（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1865（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -9058,7 +9102,7 @@
       "dob": "2002-09-28",
       "heightCm": "157 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #5（7.08分） · LPGA 女子美巡 积分榜 #5（7.28 均分）",
+      "recentFormZh": "女子世界排名 Rolex #5（6.98分） · LPGA 女子美巡 积分榜 #5（7.28 均分）",
       "hasLocalPhoto": true,
       "espnId": "4592235",
       "lastSynced": "2026-12-07"
@@ -9073,7 +9117,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1594（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1590（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -9218,7 +9262,7 @@
       "dob": "1998-04-15",
       "heightCm": "157 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #88（1.34分）",
+      "recentFormZh": "女子世界排名 Rolex #88（1.32分）",
       "hasLocalPhoto": false,
       "espnId": "4401236",
       "lastSynced": "2026-12-12",
@@ -9317,7 +9361,7 @@
       "dob": "1999-07-02",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #95（1.26分）",
+      "recentFormZh": "女子世界排名 Rolex #95（1.24分）",
       "hasLocalPhoto": false,
       "espnId": "5146656",
       "lastSynced": "2026-12-12",
@@ -9338,7 +9382,7 @@
       "dob": "1998-07-24",
       "heightCm": "160 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #93（1.27分）",
+      "recentFormZh": "女子世界排名 Rolex #93（1.25分）",
       "hasLocalPhoto": true,
       "espnId": "4597714",
       "lastSynced": "2026-12-12",
@@ -9374,7 +9418,7 @@
       "dob": "1993-01-21",
       "heightCm": "163 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #9（5.12分）",
+      "recentFormZh": "女子世界排名 Rolex #9（5.03分）",
       "hasLocalPhoto": true,
       "espnId": "9212",
       "lastSynced": "2026-12-07"
@@ -9389,7 +9433,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #89（1.31分）",
+      "recentFormZh": "女子世界排名 Rolex #89（1.30分）",
       "hasLocalPhoto": false,
       "espnId": "5462872",
       "lastSynced": "2026-12-12",
@@ -9472,7 +9516,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #85（1.35分）",
+      "recentFormZh": "女子世界排名 Rolex #87（1.32分）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -9560,7 +9604,7 @@
       "dob": "2004-04-09",
       "heightCm": "168 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #62（1.81分）",
+      "recentFormZh": "女子世界排名 Rolex #62（1.78分）",
       "hasLocalPhoto": true,
       "espnId": "5214997",
       "lastSynced": "2026-12-12",
@@ -9644,7 +9688,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1933（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1935（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -9665,7 +9709,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1755（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1760（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -9686,7 +9730,7 @@
       "dob": "2003-01-29",
       "heightCm": "163 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #10（4.62分）",
+      "recentFormZh": "女子世界排名 Rolex #10（4.58分）",
       "hasLocalPhoto": true,
       "espnId": "5180578",
       "lastSynced": "2026-12-07"
@@ -9722,7 +9766,7 @@
       "dob": "1995-07-29",
       "heightCm": "163 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #100（1.22分）",
+      "recentFormZh": "女子世界排名 Rolex #100（1.20分）",
       "hasLocalPhoto": false,
       "espnId": "4939788",
       "lastSynced": "2026-12-12",
@@ -9743,7 +9787,7 @@
       "dob": "2004-09-25",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #74（1.56分）",
+      "recentFormZh": "女子世界排名 Rolex #74（1.52分）",
       "hasLocalPhoto": false,
       "espnId": "5209262",
       "lastSynced": "2026-12-12",
@@ -9764,7 +9808,7 @@
       "dob": "2009-12-18",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #329（0.36分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #291（0.42分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5240078",
       "lastSynced": "2026-12-12",
@@ -9785,7 +9829,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1003（0.03分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #980（0.04分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5203543",
       "lastSynced": "2026-12-12",
@@ -9806,7 +9850,7 @@
       "dob": "2002-12-11",
       "heightCm": "155 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #20（3.10分）",
+      "recentFormZh": "女子世界排名 Rolex #19（3.06分）",
       "hasLocalPhoto": true,
       "espnId": "5110529",
       "lastSynced": "2026-12-12",
@@ -9827,7 +9871,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1791（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1790（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -9848,7 +9892,7 @@
       "dob": "",
       "heightCm": "160 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #301（0.41分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #303（0.40分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5175596",
       "lastSynced": "2026-12-12",
@@ -9884,7 +9928,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #735（0.08分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #685（0.10分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -9905,7 +9949,7 @@
       "dob": "1999-06-22",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1102（0.02分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1109（0.02分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5141007",
       "lastSynced": "2026-12-12",
@@ -9926,7 +9970,7 @@
       "dob": "1999-01-06",
       "heightCm": "163 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #46（2.22分）",
+      "recentFormZh": "女子世界排名 Rolex #47（2.18分）",
       "hasLocalPhoto": false,
       "espnId": "4939782",
       "lastSynced": "2026-12-12",
@@ -9968,7 +10012,7 @@
       "dob": "2003-04-18",
       "heightCm": "165 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #81（1.38分）",
+      "recentFormZh": "女子世界排名 Rolex #81（1.36分）",
       "hasLocalPhoto": false,
       "espnId": "5180577",
       "lastSynced": "2026-12-12",
@@ -10434,7 +10478,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1616（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1612（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -10455,7 +10499,7 @@
       "dob": "1994-10-20",
       "heightCm": "157 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #98（1.23分）",
+      "recentFormZh": "女子世界排名 Rolex #99（1.20分）",
       "hasLocalPhoto": false,
       "espnId": "7763",
       "lastSynced": "2026-12-12",
@@ -10476,7 +10520,7 @@
       "dob": "1997-03-15",
       "heightCm": "163 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #162（0.80分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #163（0.78分）（中国球手）",
       "hasLocalPhoto": true,
       "espnId": "10316",
       "lastSynced": "2026-12-12",
@@ -10497,7 +10541,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1642（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1643（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -10518,7 +10562,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1463（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1429（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -10539,7 +10583,7 @@
       "dob": "",
       "heightCm": "183 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #630（0.12分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #629（0.11分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "10796",
       "lastSynced": "2026-12-12",
@@ -10560,7 +10604,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1468（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1392（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -10603,7 +10647,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1798（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1617（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -10870,7 +10914,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1954（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1956（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -10891,7 +10935,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1871（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1872（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -10954,7 +10998,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1745（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1744（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -10975,7 +11019,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #620（0.12分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #595（0.13分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11038,7 +11082,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1211（0.02分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1193（0.02分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11059,7 +11103,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1727（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1716（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11101,7 +11145,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1974（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1975（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11122,7 +11166,7 @@
       "dob": "2006-06-07",
       "heightCm": "165 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1133（0.02分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1139（0.02分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5174543",
       "lastSynced": "2026-12-12",
@@ -11143,7 +11187,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #954（0.04分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #962（0.04分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5340034",
       "lastSynced": "2026-12-12",
@@ -11164,7 +11208,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1482（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1491（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11185,7 +11229,7 @@
       "dob": "1996-02-25",
       "heightCm": "168 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #654（0.11分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #655（0.11分）（中国球手）",
       "hasLocalPhoto": true,
       "espnId": "8068",
       "lastSynced": "2026-12-12",
@@ -11206,7 +11250,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1834（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1836（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5175600",
       "lastSynced": "2026-12-12",
@@ -11311,7 +11355,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1934（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1936（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11332,7 +11376,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #438（0.23分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #442（0.22分）（中国球手）",
       "hasLocalPhoto": true,
       "espnId": "5241166",
       "lastSynced": "2026-12-12",
@@ -11353,7 +11397,7 @@
       "dob": "1997-07-07",
       "heightCm": "185 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #39（2.27分） · CME 巡回锦标赛（LPGA 年度总决赛） 完赛 T4 (-19)",
+      "recentFormZh": "女子世界排名 Rolex #37（2.29分） · CME 巡回锦标赛（LPGA 年度总决赛） 完赛 T4 (-19)",
       "hasLocalPhoto": true,
       "espnId": "8898",
       "lastSynced": "2026-12-06",
@@ -11395,7 +11439,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1991（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1992（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11416,7 +11460,7 @@
       "dob": "1983-05-08",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1072（0.03分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1085（0.03分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "9184",
       "lastSynced": "2026-12-12",
@@ -11437,7 +11481,7 @@
       "dob": "2003-01-22",
       "heightCm": "175 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1874（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1876（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5160441",
       "lastSynced": "2026-12-12",
@@ -11458,7 +11502,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1677（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1642（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11479,7 +11523,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #902（0.05分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #906（0.05分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11563,7 +11607,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #45（2.23分）",
+      "recentFormZh": "女子世界排名 Rolex #44（2.20分）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11584,7 +11628,7 @@
       "dob": "2001-07-26",
       "heightCm": "168 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #53（2.00分）",
+      "recentFormZh": "女子世界排名 Rolex #53（1.95分）",
       "hasLocalPhoto": false,
       "espnId": "4379110",
       "lastSynced": "2026-12-12",
@@ -11662,7 +11706,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #91（1.29分）",
+      "recentFormZh": "女子世界排名 Rolex #91（1.27分）",
       "hasLocalPhoto": false,
       "espnId": "4594452",
       "lastSynced": "2026-12-12",
@@ -11704,7 +11748,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1786（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1785（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11725,7 +11769,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #957（0.04分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #888（0.05分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11746,7 +11790,7 @@
       "dob": "2009-07-09",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #249（0.51分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #240（0.52分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5203545",
       "lastSynced": "2026-12-12",
@@ -11788,7 +11832,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #276（0.45分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #258（0.48分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5312626",
       "lastSynced": "2026-12-12",
@@ -11809,7 +11853,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1419（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1417（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11830,7 +11874,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1983（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1985（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11851,7 +11895,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1218（0.02分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1214（0.02分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11872,7 +11916,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #914（0.05分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #891（0.05分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -11893,7 +11937,7 @@
       "dob": "2003-04-17",
       "heightCm": "163 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #64（1.80分）",
+      "recentFormZh": "女子世界排名 Rolex #64（1.77分）",
       "hasLocalPhoto": true,
       "espnId": "5141008",
       "lastSynced": "2026-12-12",
@@ -11914,7 +11958,7 @@
       "dob": "1995-11-15",
       "heightCm": "175 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #217（0.59分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #215（0.58分）（中国球手）",
       "hasLocalPhoto": true,
       "espnId": "4473",
       "lastSynced": "2026-12-12",
@@ -11935,7 +11979,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1812（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1805（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5272476",
       "lastSynced": "2026-12-12",
@@ -11956,7 +12000,7 @@
       "dob": "",
       "heightCm": "170 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #382（0.29分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #380（0.29分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5175595",
       "lastSynced": "2026-12-12",
@@ -11998,7 +12042,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1281（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1272（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -12019,7 +12063,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1323（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1325（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -12061,7 +12105,7 @@
       "dob": "2002-12-18",
       "heightCm": "163 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #790（0.07分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #795（0.07分）（中国球手）",
       "hasLocalPhoto": true,
       "espnId": "4402764",
       "lastSynced": "2026-12-12",
@@ -12082,7 +12126,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #847（0.06分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #849（0.06分）（中国球手）",
       "hasLocalPhoto": true,
       "espnId": "5353539",
       "lastSynced": "2026-12-12",
@@ -12103,7 +12147,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1643（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1644（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -12124,7 +12168,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1115（0.02分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1063（0.03分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -12145,7 +12189,7 @@
       "dob": "1998-08-29",
       "heightCm": "160 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #63（1.81分）",
+      "recentFormZh": "女子世界排名 Rolex #63（1.78分）",
       "hasLocalPhoto": true,
       "espnId": "4597712",
       "lastSynced": "2026-12-12",
@@ -12166,7 +12210,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #219（0.59分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #216（0.58分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5175597",
       "lastSynced": "2026-12-12",
@@ -12187,7 +12231,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #72（1.64分）",
+      "recentFormZh": "女子世界排名 Rolex #72（1.62分）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -12208,7 +12252,7 @@
       "dob": "2002-03-05",
       "heightCm": "160 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #322（0.37分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #321（0.37分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "4402765",
       "lastSynced": "2026-12-12",
@@ -12229,7 +12273,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #843（0.06分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #820（0.06分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -12250,7 +12294,7 @@
       "dob": "2005-10-21",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #50（2.09分）",
+      "recentFormZh": "女子世界排名 Rolex #50（2.07分）",
       "hasLocalPhoto": true,
       "espnId": "5201266",
       "lastSynced": "2026-12-12",
@@ -12313,7 +12357,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1071（0.03分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1028（0.03分）（中国球手）",
       "hasLocalPhoto": true,
       "espnId": "5215281",
       "lastSynced": "2026-12-12",
@@ -12355,7 +12399,7 @@
       "dob": "2000-04-17",
       "heightCm": "157 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #31（2.50分）",
+      "recentFormZh": "女子世界排名 Rolex #30（2.48分）",
       "hasLocalPhoto": false,
       "espnId": "11425",
       "lastSynced": "2026-12-12",
@@ -12376,7 +12420,7 @@
       "dob": "1998-03-08",
       "heightCm": "168 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #334（0.36分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #332（0.35分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "9185",
       "lastSynced": "2026-12-12",
@@ -12397,7 +12441,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1633（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1636（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -12439,7 +12483,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1785（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1784（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -12481,7 +12525,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1354（0.01分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1352（0.01分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -12502,7 +12546,7 @@
       "dob": "2003-11-23",
       "heightCm": "165 cm",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #76（1.50分）",
+      "recentFormZh": "女子世界排名 Rolex #76（1.49分）",
       "hasLocalPhoto": false,
       "espnId": "5472477",
       "lastSynced": "2026-12-12",
@@ -12776,7 +12820,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #906（0.05分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #911（0.05分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5272504",
       "lastSynced": "2026-12-12",
@@ -12797,7 +12841,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #2048（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #2050（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -12944,7 +12988,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1783（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1782（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -12965,7 +13009,7 @@
       "dob": "2008-09-11",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1221（0.02分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1225（0.02分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5240056",
       "lastSynced": "2026-12-12",
@@ -13007,7 +13051,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1237（0.02分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1207（0.02分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -13028,7 +13072,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #714（0.09分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #712（0.09分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5272505",
       "lastSynced": "2026-12-12",
@@ -13091,7 +13135,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1706（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1713（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5175598",
       "lastSynced": "2026-12-12",
@@ -13112,7 +13156,7 @@
       "dob": "2007-07-19",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #327（0.37分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #323（0.37分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5175601",
       "lastSynced": "2026-12-12",
@@ -13133,7 +13177,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #581（0.13分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #563（0.14分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
@@ -13154,7 +13198,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #830（0.06分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #791（0.07分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "5340026",
       "lastSynced": "2026-12-12",
@@ -13163,6 +13207,29 @@
         "中国",
         "LPGA",
         "榜单球星"
+      ]
+    },
+    "ziyi-chen": {
+      "slug": "ziyi-chen",
+      "nameEn": "Ziyi CHEN",
+      "nameZh": "陈梓伊",
+      "country": "CHN",
+      "countryZh": "中国",
+      "tour": "LPGA / 女子中巡",
+      "dob": "",
+      "heightCm": "",
+      "turnedPro": "",
+      "recentFormZh": "女子世界排名 Rolex #1838（0.00分）（中国球手）",
+      "hasLocalPhoto": false,
+      "espnId": "",
+      "lastSynced": "2026-12-15",
+      "bioZh": "陈梓伊是中国女子职业高尔夫球手，活跃于 LPGA 及女子中巡赛场。她以稳健的进攻风格著称，近年来在国际赛事中屡有佳绩。尽管当前世界排名不高，但作为中国高尔夫的新生力量，她正逐步积累积分并提升竞技水平，未来潜力可期。",
+      "playStyle": "击球扎实，果岭边控制出色，擅长在压力下保持冷静，具备稳定的长距离攻果岭能力。",
+      "tags": [
+        "中国选手",
+        "LPGA",
+        "女子中巡",
+        "年轻新星"
       ]
     },
     "zuxin-wu": {
@@ -13175,7 +13242,7 @@
       "dob": "",
       "heightCm": "",
       "turnedPro": "",
-      "recentFormZh": "女子世界排名 Rolex #1691（0.00分）（中国球手）",
+      "recentFormZh": "女子世界排名 Rolex #1689（0.00分）（中国球手）",
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",

@@ -1,7 +1,83 @@
 {
-  "updatedAt": "2026-12-14 17:34 MYT",
+  "updatedAt": "2026-12-15 06:36 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-308546589b9a",
+      "brand": "Titleist",
+      "category": "shaft",
+      "categoryLabel": "杆身",
+      "titleZh": "【Titleist · 杆身】BK’s Breakdowns: Lottie Woad & Alex Fitzpatrick: Winning WITBs",
+      "titleEn": "BK’s Breakdowns: Lottie Woad & Alex Fitzpatrick: Winning WITBs",
+      "summaryZh": "Lottie Woad She teamed up with Alex Fitzpatrick to win the 2026 Grant Thornton Invitational with a bag built around new Titleist woods and a blended iro...",
+      "publishedAt": "2026-12-15",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791178/bks-breakdowns-lottie-woad-alex-fitzpatrick-winning-witbs/"
+    },
+    {
+      "id": "gear-c564addb4696",
+      "brand": "TaylorMade",
+      "category": "putter",
+      "categoryLabel": "推杆",
+      "titleZh": "【TaylorMade · 推杆】Alex Fitzpatrick’s Grant Thornton Invitational WITB includes a 9-wood(!)",
+      "titleEn": "Alex Fitzpatrick’s Grant Thornton Invitational WITB includes a 9-wood(!)",
+      "summaryZh": "Alex Fitzpatrick won the Grant Thornton Invitational with Lottie Woad using a set featuring Titleist, TaylorMade, and Odyssey golf clubs. The post Alex...",
+      "publishedAt": "2026-12-15",
+      "source": "Golf.com",
+      "url": "https://golf.com/gear/alex-fitzpatricks-grant-thornton-invitational-witb/",
+      "image": "gear/c564addb4696.webp"
+    },
+    {
+      "id": "gear-626fe5e3bfa6",
+      "brand": "Mizuno",
+      "category": "putter",
+      "categoryLabel": "推杆",
+      "titleZh": "【Mizuno · 推杆】Mizuno Just Put The Masters Logo On Its Clubs But You Can’t Have Them.",
+      "titleEn": "Mizuno Just Put The Masters Logo On Its Clubs But You Can’t Have Them.",
+      "summaryZh": "A green JPX ONE driver, Mizuno Pro irons and wedges, an M.Craft putter and, yes, a Masters bear. All of it officially licensed. All of it Japan-only. Ev...",
+      "publishedAt": "2026-12-14",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/mizuno-just-put-the-masters-logo-on-its-clubs-and-you-cant-have-them/",
+      "image": "gear/626fe5e3bfa6.jpg"
+    },
+    {
+      "id": "gear-917875d05002",
+      "brand": "Callaway",
+      "category": "driver",
+      "categoryLabel": "一号木",
+      "titleZh": "【Callaway · 一号木】Turned-up driver or 11.5-degree mini driver? — GolfWRXers discuss",
+      "titleEn": "Turned-up driver or 11.5-degree mini driver? — GolfWRXers discuss",
+      "summaryZh": "In our forums, one user is wondering if they’re better suited to add loft to their driver or invest in an 11.5° mini driver. @wantacigar asked: Searchin...",
+      "publishedAt": "2026-12-14",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791046/turned-up-driver-or-11-5-degree-mini-driver-golfwrxers-discuss/"
+    },
+    {
+      "id": "gear-a4585b2a5ecd",
+      "brand": "综合新品",
+      "category": "driver",
+      "categoryLabel": "一号木",
+      "titleZh": "【综合新品 · 一号木】How Many Fairways Should You Hit? Enter Your Age And Handicap",
+      "titleEn": "How Many Fairways Should You Hit? Enter Your Age And Handicap",
+      "summaryZh": "If you’re missing fairways, it’s easy to start blaming your driver or your swing. Before you do, find out how many fairways golfers your age and handica...",
+      "publishedAt": "2026-12-14",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/how-many-fairways-should-you-hit-enter-your-age-and-handicap/",
+      "image": "gear/a4585b2a5ecd.jpg"
+    },
+    {
+      "id": "gear-f304583aade6",
+      "brand": "综合新品",
+      "category": "driver",
+      "categoryLabel": "一号木",
+      "titleZh": "【综合新品 · 一号木】The 10 Stories That Lit Up Our Comment Sections In 2026",
+      "titleEn": "The 10 Stories That Lit Up Our Comment Sections In 2026",
+      "summaryZh": "From Jon Rahm to driver testing, here is what MGS readers raged about. The post The 10 Stories That Lit Up Our Comment Sections In 2026 appeared first o...",
+      "publishedAt": "2026-12-14",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/the-10-stories-that-lit-up-our-comment-sections-in-2026/",
+      "image": "gear/f304583aade6.jpg"
+    },
     {
       "id": "gear-429b2024b0c4",
       "brand": "Titleist",
@@ -14,19 +90,6 @@
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791143/team-woad-fitzpatrick-witbs/",
       "image": "gear/429b2024b0c4.jpg"
-    },
-    {
-      "id": "gear-0a44d5c94bb3",
-      "brand": "FootJoy",
-      "category": "shoe",
-      "categoryLabel": "球鞋",
-      "titleZh": "【FootJoy · 球鞋】It was 40º on the course, but this new gear had me sweating | FootJoy Thermoseries",
-      "titleEn": "It was 40º on the course, but this new gear had me sweating | FootJoy Thermoseries",
-      "summaryZh": "The FootJoy Thermoseries promised to extend my golf season and has delivered on that promise with flying colors — but there's one problem. The post It w...",
-      "publishedAt": "2026-12-13",
-      "source": "Golf.com",
-      "url": "https://golf.com/gear/golf-apparel/footjoy-thermoseries-clothing-on-course/",
-      "image": "gear/0a44d5c94bb3.webp"
     },
     {
       "id": "gear-0b49120c31ea",
@@ -65,32 +128,6 @@
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791090/fujikura-axiom-125-iron-shaft-review-steel-like-stability-with-graphite-feel/",
       "image": "gear/c15c8f13f64c.jpg"
-    },
-    {
-      "id": "gear-40c8366ea4f7",
-      "brand": "综合新品",
-      "category": "wedge",
-      "categoryLabel": "挖起杆",
-      "titleZh": "2026 挖起杆与高尔夫球实测：选对球比换挖起杆更影响果岭边弹道",
-      "titleEn": "We Tested It: Your Golf Ball Changes Your Short-Game Flight More Than Your Wedge Does",
-      "summaryZh": "MyGolfSpy 对比 2026 Most Wanted 挖起杆与高尔夫球实测数据发现，在短距离切球起飞角、倒旋量与落地角三大指标上，更换高尔夫球带来的变化幅度甚至大于更换挖起杆型号。",
-      "publishedAt": "2026-12-11",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/we-tested-it-your-golf-ball-changes-your-short-game-flight-more-than-your-wedge-does/",
-      "image": "gear/40c8366ea4f7.jpg"
-    },
-    {
-      "id": "gear-47f50c9c1d61",
-      "brand": "Callaway",
-      "category": "fairway",
-      "categoryLabel": "球道木",
-      "titleZh": "Callaway Quantum Mini Spinner 实测均分 92/100：6 名测试者全员留包",
-      "titleEn": "Callaway Quantum Mini Spinner Review: Why All Six Forum Testers Kept It",
-      "summaryZh": "MyGolfSpy 论坛 6 名实测球友全部决定将 Callaway 2026 新款 Quantum Mini Spinner 留入球包，平均评分高达 92/100，直接替代了他们原本的 4 号铁、小鸡腿或 5/7 号木。",
-      "publishedAt": "2026-12-11",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/callaway-quantum-mini-spinner-review-why-all-six-forum-testers-kept-it/",
-      "image": "gear/47f50c9c1d61.jpg"
     },
     {
       "id": "gear-ccf64fbbd191",
@@ -142,44 +179,6 @@
       "source": "GolfWRX",
       "url": "https://golfwrx.com/790790/check-out-cool-clubs-robot-testing-of-the-members-choice-winning-srixon-zxi7-irons/",
       "image": "gear/996f6f1bba8f.jpg"
-    },
-    {
-      "id": "gear-671f961a1019",
-      "brand": "综合新品",
-      "category": "iron",
-      "categoryLabel": "铁杆",
-      "titleZh": "花万元换整套铁杆前必查这 4 项：有时只需微调杆身或长铁配置",
-      "titleEn": "Don’t Replace Your Whole Iron Set Until You Check These 4 Things",
-      "summaryZh": "Golf Monthly 球具编辑提醒：换新铁杆前务必先核查倾角间距、Lie 躺角、杆身重量硬度与长铁替代方案，精准混搭 1–2 支铁木杆或调校躺角往往比换全套见效更快。",
-      "publishedAt": "2026-12-09",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/features/dont-replace-your-whole-iron-set-until-you-check-these-4-things",
-      "image": "gear/671f961a1019.jpg"
-    },
-    {
-      "id": "gear-2a1e6b0a25ca",
-      "brand": "Tour Edge",
-      "category": "hybrid",
-      "categoryLabel": "小鸡腿",
-      "titleZh": "新品发布：Tour Edge 推出 Exotics 2.0 全新木杆家族（LS / Max）",
-      "titleEn": "Tour Edge Golf introduces the Exotics 2.0 line of metalwoods",
-      "summaryZh": "Tour Edge 正式发布全新 Exotics 2.0 木杆系列，涵盖 LS 低倒旋与 Max 高容错一号木、球道木及 Max 小鸡腿，主打高性价比巡回赛级碳纤复合杆头与 10K MOI 稳定性。",
-      "publishedAt": "2026-12-08",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/790938/tour-edge-golf-introduces-the-exotics-2-0-line-of-metalwoods/",
-      "image": "gear/2a1e6b0a25ca.jpg"
-    },
-    {
-      "id": "gear-4d66a168b528",
-      "brand": "Srixon / Cleveland",
-      "category": "iron",
-      "categoryLabel": "铁杆",
-      "titleZh": "Srixon ZXi 系列老用户讨论：2026 换代升级到底值不值？",
-      "titleEn": "Srixon ZXi users, are you upgrading? — GolfWRXers discuss",
-      "summaryZh": "GolfWRX 球友热议 Srixon ZX5/ZX7 Mk II 与新一代 ZXi5/ZXi7 铁杆的实战差异，焦点集中在压缩锻造 i-FORGED 手感提升与强倾角停球表现。",
-      "publishedAt": "2026-12-08",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/790748/srixon-zxi-users-are-you-upgrading-golfwrxers-discuss/"
     }
   ]
 }
