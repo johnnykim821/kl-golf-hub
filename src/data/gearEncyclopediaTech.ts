@@ -1,5 +1,7 @@
+import { TECH_PRODUCTS_2025_2026 } from './gearEncyclopediaTech2026';
+
 /**
- * 高尔夫电子产品与智能装备全库（38 款独立单卡）
+ * 高尔夫电子产品与智能装备全库（61 款独立单卡）
  * 覆盖：
  * - 雷达/弹道监测仪 (TrackMan / Foresight / FlightScope / Garmin / Rapsodo / SkyTrak / Full Swing)
  * - 室内模拟器系统 (GOLFZON TwoVisionNX / Vision Plus / GDR Plus / WAVE / Uneekor EYE XO2)
@@ -970,4 +972,5 @@ export const TECH_PRODUCTS_CATALOG: TechProductEntry[] = [
     accentColor: '#6366F1',
     imageQuery: 'HackMotion golf wrist sensor',
   },
+  ...TECH_PRODUCTS_2025_2026,
 ];
