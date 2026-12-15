@@ -446,6 +446,20 @@ export function SquadBookingPanel({
   const isScheduledAutoEdit = activeRecord.editStatus === 'pending' && !hasBooking;
   const isEditInFlight =
     activeRecord.editStatus === 'running' || (activeRecord.editStatus === 'pending' && hasBooking);
+  const isCurrentLineupSubmitted = useMemo(() => {
+    const submitted = activeRecord.selectedPartners ?? [];
+    if (submitted.length === 0 || pickedPartners.length !== submitted.length) return false;
+    if (
+      activeRecord.editStatus !== 'synced' &&
+      activeRecord.editStatus !== 'pending' &&
+      activeRecord.editStatus !== 'running'
+    ) {
+      return false;
+    }
+    const a = [...pickedPartners].sort().join(',');
+    const b = [...submitted].sort().join(',');
+    return a === b;
+  }, [activeRecord.editStatus, activeRecord.selectedPartners, pickedPartners]);
 
   const handleCopyRecap = async () => {
     const lineupStr = activeFlightIds.map((id, i) => `${i + 1}. ${id.toUpperCase()}`).join('\n');
@@ -1216,22 +1230,30 @@ export function SquadBookingPanel({
               <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  disabled={submittingEdit || pickedPartners.length === 0}
+                  disabled={submittingEdit || pickedPartners.length === 0 || isCurrentLineupSubmitted}
                   onClick={() => void handleSubmitEdit()}
-                  className="cursor-pointer inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0E3B2B] px-3.5 py-2 text-xs font-bold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C] disabled:cursor-not-allowed disabled:opacity-55"
+                  className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                    isCurrentLineupSubmitted
+                      ? 'cursor-not-allowed border border-stone-300 bg-stone-200 text-stone-500 shadow-none'
+                      : 'cursor-pointer bg-[#0E3B2B] text-[#E5C16C] shadow-sm hover:bg-[#14533C] disabled:cursor-not-allowed disabled:opacity-55'
+                  }`}
                 >
                   {submittingEdit ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : isCurrentLineupSubmitted ? (
+                    <CheckCircle2 className="h-3.5 w-3.5" />
                   ) : (
                     <Send className="h-3.5 w-3.5" />
                   )}
                   {submittingEdit
                     ? '保存中...'
-                    : hasBooking
-                      ? `确认并提交这 ${pickedPartners.length} 位球友`
-                      : isScheduledAutoEdit
-                        ? `更新预留的这 ${pickedPartners.length} 位球友`
-                        : `保存这 ${pickedPartners.length} 位球友阵容`}
+                    : isCurrentLineupSubmitted
+                      ? '已经提交'
+                      : hasBooking
+                        ? `确认并提交这 ${pickedPartners.length} 位球友`
+                        : isScheduledAutoEdit
+                          ? `更新预留的这 ${pickedPartners.length} 位球友`
+                          : `保存这 ${pickedPartners.length} 位球友阵容`}
                 </button>
 
                 {(activeRecord.editStatus === 'pending' || activeRecord.editStatus === 'failed') && (
