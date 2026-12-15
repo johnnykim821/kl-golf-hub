@@ -51,6 +51,7 @@ import {
   getShoeLaunchPriceCny,
 } from '../data/gearLaunchPricesCny';
 import gearReleasesJson from '../data/gearReleasesDynamic.json';
+import gearAutoAddedJson from '../data/gearAutoAdded.json';
 import {
   ClubProductVisual,
   EiProfileBars,
@@ -81,8 +82,46 @@ interface DynamicGearReleasesPayload {
   items: DynamicGearRelease[];
 }
 
+interface GearAutoAddedPayload {
+  updatedAt: string;
+  lastCheckedAt?: string;
+  clubs: ClubProductEntry[];
+  shafts: ShaftProductEntry[];
+  shoes: ShoeProductEntry[];
+  tech: TechProductEntry[];
+}
+
+function mergeById<T extends { id: string }>(base: T[], added: T[]): T[] {
+  const seen = new Set(base.map((item) => item.id));
+  const merged = [...base];
+  for (const item of added) {
+    if (item?.id && !seen.has(item.id)) {
+      seen.add(item.id);
+      merged.push(item);
+    }
+  }
+  return merged;
+}
+
 const GEAR_RELEASES = gearReleasesJson as DynamicGearReleasesPayload;
-const YEAR_OPTIONS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
+const GEAR_AUTO_ADDED = gearAutoAddedJson as unknown as GearAutoAddedPayload;
+
+const ALL_CLUBS = mergeById(CLUB_PRODUCTS_2020_2026, GEAR_AUTO_ADDED.clubs || []);
+const ALL_SHAFTS = mergeById(SHAFT_PRODUCTS_2020_2026, GEAR_AUTO_ADDED.shafts || []);
+const ALL_SHOES = mergeById(SHOE_PRODUCTS_2020_2026, GEAR_AUTO_ADDED.shoes || []);
+const ALL_TECH = mergeById(TECH_PRODUCTS_CATALOG, GEAR_AUTO_ADDED.tech || []);
+
+const MAX_CATALOG_YEAR = Math.max(
+  2026,
+  ...ALL_CLUBS.map((i) => i.year),
+  ...ALL_SHAFTS.map((i) => i.year),
+  ...ALL_SHOES.map((i) => i.year),
+  ...ALL_TECH.map((i) => i.year)
+);
+const YEAR_OPTIONS = Array.from(
+  { length: MAX_CATALOG_YEAR - 2020 + 1 },
+  (_, idx) => MAX_CATALOG_YEAR - idx
+);
 const CLUB_CATEGORIES: ClubCategoryId[] = [
   'driver',
   'fairway',
@@ -174,7 +213,7 @@ export function GearEncyclopediaSection() {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredClubs = useMemo(() => {
-    return CLUB_PRODUCTS_2020_2026.filter((item) => {
+    return ALL_CLUBS.filter((item) => {
       if (
         clubBrand !== 'ALL' &&
         item.brand !== clubBrand &&
@@ -209,7 +248,7 @@ export function GearEncyclopediaSection() {
   }, [clubBrand, clubCategory, clubYear, normalizedQuery]);
 
   const filteredShafts = useMemo(() => {
-    return SHAFT_PRODUCTS_2020_2026.filter((item) => {
+    return ALL_SHAFTS.filter((item) => {
       if (shaftBrand !== 'ALL' && item.brand !== shaftBrand) return false;
       if (shaftUse !== 'ALL' && item.clubUse !== shaftUse) return false;
       if (shaftYear === 'CLASSIC' && item.year > 2019) return false;
@@ -236,7 +275,7 @@ export function GearEncyclopediaSection() {
   // Exact same-model generation lineage (e.g. P·790 2021 Gen 3 -> 2023 Gen 4 -> 2025 Gen 5)
   const activeClubLineage = useMemo(() => {
     if (!activeClub?.seriesGroup) return [];
-    return CLUB_PRODUCTS_2020_2026.filter(
+    return ALL_CLUBS.filter(
       (c) => c.seriesGroup === activeClub.seriesGroup
     ).sort((a, b) => a.year - b.year);
   }, [activeClub]);
@@ -245,7 +284,7 @@ export function GearEncyclopediaSection() {
   const activeClubSiblings = useMemo(() => {
     if (!activeClub) return [];
     const lineageIds = new Set(activeClubLineage.map((c) => c.id));
-    return CLUB_PRODUCTS_2020_2026.filter(
+    return ALL_CLUBS.filter(
       (c) =>
         c.brand === activeClub.brand &&
         c.category === activeClub.category &&
@@ -254,7 +293,7 @@ export function GearEncyclopediaSection() {
   }, [activeClub, activeClubLineage]);
 
   const filteredShoes = useMemo(() => {
-    return SHOE_PRODUCTS_2020_2026.filter((item) => {
+    return ALL_SHOES.filter((item) => {
       if (shoeBrand !== 'ALL' && item.brand !== shoeBrand) return false;
       if (shoeSole !== 'ALL' && item.soleType !== shoeSole) return false;
       if (shoeYear === 'CLASSIC') {
@@ -287,20 +326,20 @@ export function GearEncyclopediaSection() {
 
   const activeShaftSiblings = useMemo(() => {
     if (!activeShaft) return [];
-    return SHAFT_PRODUCTS_2020_2026.filter((s) => s.brand === activeShaft.brand).sort(
+    return ALL_SHAFTS.filter((s) => s.brand === activeShaft.brand).sort(
       (a, b) => b.year - a.year
     );
   }, [activeShaft]);
 
   const activeShoeSiblings = useMemo(() => {
     if (!activeShoe) return [];
-    return SHOE_PRODUCTS_2020_2026.filter(
+    return ALL_SHOES.filter(
       (s) => s.brand === activeShoe.brand && s.id !== activeShoe.id
     ).sort((a, b) => b.year - a.year);
   }, [activeShoe]);
 
   const filteredTech = useMemo(() => {
-    return TECH_PRODUCTS_CATALOG.filter((item) => {
+    return ALL_TECH.filter((item) => {
       if (techBrand !== 'ALL' && item.brand !== techBrand) return false;
       if (techCategory !== 'ALL' && item.category !== techCategory) return false;
       if (techYear === 'CLASSIC') {
@@ -332,7 +371,7 @@ export function GearEncyclopediaSection() {
 
   const activeTechSiblings = useMemo(() => {
     if (!activeTech) return [];
-    return TECH_PRODUCTS_CATALOG.filter(
+    return ALL_TECH.filter(
       (t) =>
         (t.category === activeTech.category || t.brand === activeTech.brand) &&
         t.id !== activeTech.id
@@ -412,25 +451,25 @@ export function GearEncyclopediaSection() {
           <div className="grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
             <div className="rounded-2xl bg-white/10 px-3 py-2.5 text-center backdrop-blur-sm">
               <div className="text-lg font-black text-amber-300 sm:text-xl">
-                {CLUB_PRODUCTS_2020_2026.length}
+                {ALL_CLUBS.length}
               </div>
               <div className="text-[11px] text-emerald-100/85">独立球杆型号</div>
             </div>
             <div className="rounded-2xl bg-white/10 px-3 py-2.5 text-center backdrop-blur-sm">
               <div className="text-lg font-black text-sky-300 sm:text-xl">
-                {SHAFT_PRODUCTS_2020_2026.length}
+                {ALL_SHAFTS.length}
               </div>
               <div className="text-[11px] text-emerald-100/85">杆身王牌系列</div>
             </div>
             <div className="rounded-2xl bg-white/10 px-3 py-2.5 text-center backdrop-blur-sm">
               <div className="text-lg font-black text-emerald-300 sm:text-xl">
-                {SHOE_PRODUCTS_2020_2026.length}
+                {ALL_SHOES.length}
               </div>
               <div className="text-[11px] text-emerald-100/85">高球战靴档案</div>
             </div>
             <div className="rounded-2xl bg-white/10 px-3 py-2.5 text-center backdrop-blur-sm">
               <div className="text-lg font-black text-indigo-300 sm:text-xl">
-                {TECH_PRODUCTS_CATALOG.length}
+                {ALL_TECH.length}
               </div>
               <div className="text-[11px] text-emerald-100/85">高球电子装备</div>
             </div>
@@ -562,7 +601,7 @@ export function GearEncyclopediaSection() {
               <Layers className="h-4 w-4" />
               球杆全系
               <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
-                {CLUB_PRODUCTS_2020_2026.length}
+                {ALL_CLUBS.length}
               </span>
             </button>
             <button
@@ -577,7 +616,7 @@ export function GearEncyclopediaSection() {
               <Zap className="h-4 w-4" />
               杆身全系
               <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
-                {SHAFT_PRODUCTS_2020_2026.length}
+                {ALL_SHAFTS.length}
               </span>
             </button>
             <button
@@ -592,7 +631,7 @@ export function GearEncyclopediaSection() {
               <Footprints className="h-4 w-4" />
               高球鞋
               <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
-                {SHOE_PRODUCTS_2020_2026.length}
+                {ALL_SHOES.length}
               </span>
             </button>
             <button
@@ -607,7 +646,7 @@ export function GearEncyclopediaSection() {
               <Cpu className="h-4 w-4" />
               高球电子
               <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
-                {TECH_PRODUCTS_CATALOG.length}
+                {ALL_TECH.length}
               </span>
             </button>
           </div>
@@ -921,7 +960,7 @@ export function GearEncyclopediaSection() {
               >
                 全部年份
               </button>
-              {[2026, 2025, 2024, 2023, 2022, 2021, 2020].map((yr) => (
+              {YEAR_OPTIONS.map((yr) => (
                 <button
                   key={yr}
                   type="button"
