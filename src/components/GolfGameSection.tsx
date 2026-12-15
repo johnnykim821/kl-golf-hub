@@ -1672,8 +1672,6 @@ export function GolfGameSection({
                 right: 0,
                 bottom: 'max(0.9rem, env(safe-area-inset-bottom, 0px))',
                 zIndex: 40,
-                WebkitTransform: 'translateZ(0)',
-                transform: 'translateZ(0)',
               }}
               className="pointer-events-none flex justify-center px-5"
             >

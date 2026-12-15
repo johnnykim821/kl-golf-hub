@@ -60,6 +60,7 @@ import {
   TechProductVisual,
 } from './GearProductVisual';
 import { acquireDesktopScrollLock } from '../utils/scrollLock';
+import { scrollToElementBelowHeader } from '../utils/scrollToElement';
 
 interface DynamicGearRelease {
   id: string;
@@ -385,12 +386,7 @@ export function GearEncyclopediaSection() {
     : GEAR_RELEASES.items.slice(0, 6);
 
   const jumpToElement = (elementId: string) => {
-    window.requestAnimationFrame(() => {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-      const top = el.getBoundingClientRect().top + window.scrollY - 84;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    });
+    scrollToElementBelowHeader(elementId, 14);
   };
 
   const handleQuickJump = (target: 'releases' | 'catalog') => {
@@ -481,7 +477,7 @@ export function GearEncyclopediaSection() {
       {GEAR_RELEASES.items.length > 0 && (
         <section
           id="gear-releases-section"
-          className="scroll-mt-20 rounded-2xl border border-amber-200/80 bg-gradient-to-b from-amber-50/60 to-white p-4 shadow-sm sm:p-5"
+          className="scroll-mt-36 rounded-2xl border border-amber-200/80 bg-gradient-to-b from-amber-50/60 to-white p-4 shadow-sm sm:p-5"
         >
           <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -585,7 +581,7 @@ export function GearEncyclopediaSection() {
       {/* Primary Switcher: Clubs vs Shafts vs Shoes + Search */}
       <section
         id="gear-catalog-section"
-        className="scroll-mt-20 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
+        className="scroll-mt-36 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="inline-flex flex-wrap rounded-xl bg-slate-100 p-1">

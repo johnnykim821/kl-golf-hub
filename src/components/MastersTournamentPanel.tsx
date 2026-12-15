@@ -989,7 +989,7 @@ export function MastersTournamentPanel({
   return (
     <div
       id="masters-2026-panel"
-      className="scroll-mt-24 overflow-hidden rounded-2xl border-2 border-[#C59B42]/60 bg-white shadow-md"
+      className="scroll-mt-36 overflow-hidden rounded-2xl border-2 border-[#C59B42]/60 bg-white shadow-md"
     >
       {/* Augusta Masters Championship Hero Banner */}
       <div className="relative overflow-hidden bg-gradient-to-r from-[#0A2E21] via-[#0E3B2B] to-[#14533C] px-4 py-5 text-white sm:px-6">

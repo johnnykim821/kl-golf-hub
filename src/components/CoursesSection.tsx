@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { scrollToElementBelowHeader } from '../utils/scrollToElement';
 import L from 'leaflet';
 import {
   MapPin,
@@ -215,9 +216,7 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
     }
     if (scrollToDetail && typeof window !== 'undefined') {
       window.setTimeout(() => {
-        const el = courseDetailRef.current;
-        if (!el) return;
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollToElementBelowHeader(courseDetailRef.current, 14);
       }, 60);
     }
   };
@@ -367,7 +366,7 @@ export function CoursesSection({ data, onJumpToBukitJalil }: CoursesSectionProps
       </div>
 
       {/* Selected Course Info Card + 18-Hole Floor Plans (Scroll Target When Picking a Course) */}
-      <div ref={courseDetailRef} className="scroll-mt-24 space-y-6">
+      <div ref={courseDetailRef} className="scroll-mt-36 space-y-6">
         {/* Selected Course In-Depth Guide Card */}
         {selectedCourse && (
           <div className="flex flex-col justify-between rounded-2xl border border-[#14533C]/20 bg-white p-5 shadow-sm">

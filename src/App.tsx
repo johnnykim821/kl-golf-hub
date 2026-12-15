@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import {
   Newspaper,
   Map,
@@ -17,7 +16,6 @@ import {
   RefreshCw,
   AlertTriangle,
   ArrowRight,
-  ArrowUp,
   ChevronLeft,
   ChevronsRight,
   Wrench,
@@ -51,6 +49,8 @@ import { GearEncyclopediaSection } from './components/GearEncyclopediaSection';
 import { AdminUsersSection } from './components/AdminUsersSection';
 import { AdminAnalyticsSection } from './components/AdminAnalyticsSection';
 import { AuthModal } from './components/AuthModal';
+import { ScrollToTopButton } from './components/ScrollToTopButton';
+import { scrollToElementBelowHeader } from './utils/scrollToElement';
 import {
   STORAGE_MODE,
   computeMastersLockInfo,
@@ -264,10 +264,7 @@ export default function App() {
     setActiveTab('squad');
     if (typeof window !== 'undefined') {
       window.setTimeout(() => {
-        document.getElementById('masters-2026-panel')?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
+        scrollToElementBelowHeader('masters-2026-panel', 14);
       }, 120);
     }
   };
@@ -337,7 +334,10 @@ export default function App() {
   return (
     <div className="min-h-screen overflow-x-clip bg-[#F6F4EC] text-[#18241E]">
       {/* Top Augusta Green Header */}
-      <header className="sticky top-0 z-30 border-b border-[#C59B42]/30 bg-[#0E3B2B] text-[#F6F4EC] shadow-md">
+      <header
+        data-site-header="true"
+        className="sticky top-0 z-30 border-b border-[#C59B42]/30 bg-[#0E3B2B] text-[#F6F4EC] shadow-md"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex items-center justify-between gap-2 py-3.5">
             <div className="flex items-center gap-3">
@@ -632,37 +632,12 @@ export default function App() {
         onSuccess={handleAuthSuccess}
       />
 
-      {/* Global Floating Scroll-To-Top Button (Always Mounted on body for Rock-Solid iOS Safari Fixed Positioning) */}
-      {typeof document !== 'undefined' &&
-        createPortal(
-          <button
-            type="button"
-            onClick={handleScrollToTop}
-            aria-label="返回顶部"
-            title="返回顶部"
-            aria-hidden={!showScrollTop || authModalOpen}
-            tabIndex={showScrollTop && !authModalOpen ? 0 : -1}
-            style={{
-              position: 'fixed',
-              right: '16px',
-              bottom:
-                activeTab === 'game'
-                  ? 'calc(5rem + env(safe-area-inset-bottom, 0px))'
-                  : 'calc(1.25rem + env(safe-area-inset-bottom, 0px))',
-              zIndex: 45,
-              WebkitTransform: 'translateZ(0)',
-              transform: 'translateZ(0)',
-            }}
-            className={`cursor-pointer flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#C59B42]/85 bg-[#0E3B2B]/95 text-[#E5C16C] shadow-lg transition-opacity duration-200 hover:bg-[#14533C] ${
-              showScrollTop && !authModalOpen
-                ? 'pointer-events-auto opacity-100'
-                : 'pointer-events-none opacity-0'
-            }`}
-          >
-            <ArrowUp className="h-4.5 w-4.5 stroke-[2.5]" />
-          </button>,
-          document.body,
-        )}
+      {/* Global Floating Scroll-To-Top Button (iOS Safari VisualViewport Top-Anchored, Zero Mid-Screen Drift) */}
+      <ScrollToTopButton
+        visible={showScrollTop && !authModalOpen}
+        extraBottomOffset={activeTab === 'game'}
+        onClick={handleScrollToTop}
+      />
     </div>
   );
 }

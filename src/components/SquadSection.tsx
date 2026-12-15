@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { scrollToElementBelowHeader } from '../utils/scrollToElement';
 import {
   Trophy,
   TrendingDown,
@@ -478,11 +479,7 @@ export function SquadSection({
     .join(' ');
 
   const scrollToSquadSection = (elementId: string) => {
-    if (typeof window === 'undefined') return;
-    const el = document.getElementById(elementId);
-    if (!el) return;
-    const targetTop = el.getBoundingClientRect().top + window.scrollY - 104;
-    window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    scrollToElementBelowHeader(elementId, 14);
   };
 
   return (
@@ -947,7 +944,7 @@ export function SquadSection({
       </div>
 
       {/* Weekly 18-Hole Booking Roster & Automated Club Edit Panel */}
-      <div id="squad-sec-booking" className="scroll-mt-28">
+      <div id="squad-sec-booking" className="scroll-mt-36">
         <SquadBookingPanel
           members={mergedMembers}
           weeklyBookings={syncState.weeklyBookings ?? []}
@@ -978,7 +975,7 @@ export function SquadSection({
         {/* Left: One-Tap 7-Member Switcher + All-Squad Feed / Individual Trend Chart */}
         <div
           id="squad-sec-analytics"
-          className="min-w-0 scroll-mt-28 overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5 lg:col-span-7"
+          className="min-w-0 scroll-mt-36 overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5 lg:col-span-7"
         >
           {/* One-Tap Quick Switcher Bar */}
           <div className="mb-4 flex max-w-full gap-1.5 overflow-x-auto pb-1">
@@ -1440,7 +1437,7 @@ export function SquadSection({
           {/* Squad Members */}
           <div
             id="squad-sec-leaderboard"
-            className="scroll-mt-28 overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
+            className="scroll-mt-36 overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
           >
             <div className="flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
@@ -1590,7 +1587,7 @@ export function SquadSection({
           {/* 150-Ball Driving Range Log */}
           <div
             id="squad-sec-range"
-            className="scroll-mt-28 overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
+            className="scroll-mt-36 overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
           >
             <div className="flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
