@@ -325,7 +325,11 @@ export const EQUIPMENT_CATALOG: Record<EquipmentSlotId, EquipmentItem[]> = {
     { id: 'tm-pt-tpreserve', brand: 'TaylorMade', brandZh: '泰勒梅', model: 'TP Reserve B11', tagline: '303 不锈钢精铣清脆手感', forgivenessMod: 0.022 },
 
     // Callaway Odyssey
-    { id: 'od-2ball', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Odyssey 2-Ball 双球推杆', tagline: '高尔夫史上最经典双白球视觉瞄准神器', forgivenessMod: 0.032 },
+    { id: 'od-2ball', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Odyssey 2-Ball 双球推杆 (经典 White Hot / OG)', tagline: '高尔夫史上最经典双白球视觉瞄准神器', forgivenessMod: 0.032 },
+    { id: 'od-aid-2ball-2026', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Odyssey Ai-DUAL 2-Ball DB (2026 双球)', tagline: '2026 最新双层聚氨酯 AI 杆面 + 19° 前滚沟槽双球', forgivenessMod: 0.035 },
+    { id: 'od-aione-2ball', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Odyssey Ai-ONE 2-Ball / 2-Ball Jailbird', tagline: 'AI 变厚杆面偏心不丢距，含双球斑马合体版', forgivenessMod: 0.034 },
+    { id: 'od-2ball-eleven-ten', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Odyssey 2-Ball Eleven / 2-Ball Ten (含 Triple Track)', tagline: '超高 MOI 大头双球 + 前移重心与三线瞄准', forgivenessMod: 0.034 },
+    { id: 'od-2ball-fang-classic', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Odyssey 2-Ball Fang / O-Works / EXO / 2-Ball Blade', tagline: '獠牙双球、铰链面、红黑 EXO 及大满贯 2-Ball Blade', forgivenessMod: 0.033 },
     { id: 'od-aione-jailbird-std', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Ai-ONE Jailbird (标准/Cruiser)', tagline: '美巡赛大爆款斑马纹 Ai-ONE 杆面稳如磐石', forgivenessMod: 0.034 },
     { id: 'od-aione-jailbird', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Ai-ONE Jailbird Mini', tagline: '紧凑斑马瞄准 + AI 偏击不减距', forgivenessMod: 0.032 },
     { id: 'od-aione-7', brand: 'Callaway', brandZh: 'Odyssey 奥德赛', model: 'Ai-ONE #7 (经典獠牙)', tagline: '最畅销獠牙大头推杆', forgivenessMod: 0.032 },

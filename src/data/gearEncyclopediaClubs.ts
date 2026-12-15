@@ -15,12 +15,14 @@ import { PUTTERS_EXPANDED_CLUBS } from './clubs/puttersExpanded';
 import { CATALOG_EXPANSION_2026_CLUBS } from './clubs/catalogExpansion2026';
 import { SCOTTY_CIRCLET_AND_PHANTOM_2026_CLUBS } from './clubs/scottyCircleTAndPhantom2026';
 import { CLASSIC_BLADES_PING_TOULON_CLUBS } from './clubs/classicBladesPingToulon';
+import { ODYSSEY_2BALL_COMPLETE_CLUBS } from './clubs/odyssey2BallComplete';
 
 export const CLUB_PRODUCTS_2020_2026: ClubProductEntry[] = [
   ...TAYLORMADE_TITLEIST_CLUBS,
   ...CALLAWAY_PING_CLUBS,
   ...MIZUNO_SRIXON_COBRA_PUTTER_CLUBS,
   ...SCOTTY_CIRCLET_AND_PHANTOM_2026_CLUBS,
+  ...ODYSSEY_2BALL_COMPLETE_CLUBS,
   ...PUTTERS_EXPANDED_CLUBS,
   ...CATALOG_EXPANSION_2026_CLUBS,
   ...CLASSIC_BLADES_PING_TOULON_CLUBS,
