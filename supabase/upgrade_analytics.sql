@@ -56,7 +56,7 @@ DECLARE
   v_squad_id text := NULL;
   v_viewer_label text := '访客';
 BEGIN
-  IF v_clean_tab NOT IN ('news', 'rankings', 'gtour', 'courses', 'bukit-jalil', 'squad', 'game') THEN
+  IF v_clean_tab NOT IN ('news', 'rankings', 'gtour', 'gear', 'courses', 'bukit-jalil', 'squad', 'game') THEN
     RETURN;
   END IF;
 
