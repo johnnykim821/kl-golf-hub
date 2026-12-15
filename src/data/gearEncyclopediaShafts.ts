@@ -41,6 +41,7 @@ export interface ShaftProductEntry {
   visualTheme: ShaftVisualTheme;
   imageQuery: string;
   imageUrl?: string;
+  launchPriceCny?: string;
 }
 
 export const SHAFT_BRAND_LIST: ShaftBrandId[] = [

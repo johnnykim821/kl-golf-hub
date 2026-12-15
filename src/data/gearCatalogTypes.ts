@@ -48,6 +48,8 @@ export interface ClubProductEntry {
   /** Exact query used by scripts/fetch_gear_catalog_images.py to download real product photos */
   imageQuery: string;
   imageUrl?: string;
+  /** Optional explicit RMB launch MSRP override */
+  launchPriceCny?: string;
 }
 
 export const CLUB_BRAND_LIST: ClubBrandId[] = [

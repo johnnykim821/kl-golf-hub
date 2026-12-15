@@ -32,6 +32,7 @@ export interface ShoeProductEntry {
   accentColor: string;
   imageQuery: string;
   imageUrl?: string;
+  launchPriceCny?: string;
 }
 
 export const SHOE_BRAND_LIST: ShoeBrandId[] = [

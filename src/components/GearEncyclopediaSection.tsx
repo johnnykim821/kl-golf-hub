@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Clock,
+  Cpu,
   ExternalLink,
   Filter,
   Footprints,
@@ -36,12 +37,26 @@ import {
   type ShoeProductEntry,
   type ShoeSoleTypeId,
 } from '../data/gearEncyclopediaShoes';
+import {
+  TECH_BRAND_LIST,
+  TECH_CATEGORY_META,
+  TECH_PRODUCTS_CATALOG,
+  type TechBrandId,
+  type TechCategoryId,
+  type TechProductEntry,
+} from '../data/gearEncyclopediaTech';
+import {
+  getClubLaunchPriceCny,
+  getShaftLaunchPriceCny,
+  getShoeLaunchPriceCny,
+} from '../data/gearLaunchPricesCny';
 import gearReleasesJson from '../data/gearReleasesDynamic.json';
 import {
   ClubProductVisual,
   EiProfileBars,
   ShaftProductVisual,
   ShoeProductVisual,
+  TechProductVisual,
 } from './GearProductVisual';
 import { acquireDesktopScrollLock } from '../utils/scrollLock';
 
@@ -78,6 +93,14 @@ const CLUB_CATEGORIES: ClubCategoryId[] = [
 ];
 const SHAFT_USES: ShaftUseId[] = ['wood', 'hybrid', 'iron', 'putter'];
 const SHOE_SOLE_TYPES: ShoeSoleTypeId[] = ['spiked', 'spikeless'];
+const TECH_CATEGORIES: TechCategoryId[] = [
+  'launch-monitor',
+  'simulator',
+  'rangefinder',
+  'gps-watch',
+  'electric-caddy',
+  'smart-sensor',
+];
 
 function resolveLocalAsset(path?: string): string | null {
   if (!path) return null;
@@ -101,7 +124,7 @@ function ForgivenessStars({ score }: { score: number }) {
 }
 
 export function GearEncyclopediaSection() {
-  const [sectionMode, setSectionMode] = useState<'clubs' | 'shafts' | 'shoes'>('clubs');
+  const [sectionMode, setSectionMode] = useState<'clubs' | 'shafts' | 'shoes' | 'tech'>('clubs');
   const [clubBrand, setClubBrand] = useState<ClubBrandId | 'ALL'>('ALL');
   const [clubCategory, setClubCategory] = useState<ClubCategoryId | 'ALL'>('ALL');
   const [clubYear, setClubYear] = useState<number | 'ALL' | 'CLASSIC'>('ALL');
@@ -114,15 +137,20 @@ export function GearEncyclopediaSection() {
   const [shoeSole, setShoeSole] = useState<ShoeSoleTypeId | 'ALL'>('ALL');
   const [shoeYear, setShoeYear] = useState<number | 'ALL' | 'CLASSIC'>('ALL');
 
+  const [techBrand, setTechBrand] = useState<TechBrandId | 'ALL'>('ALL');
+  const [techCategory, setTechCategory] = useState<TechCategoryId | 'ALL'>('ALL');
+  const [techYear, setTechYear] = useState<number | 'ALL' | 'CLASSIC'>('ALL');
+
   const [searchQuery, setSearchQuery] = useState('');
   const [showAllReleases, setShowAllReleases] = useState(false);
 
   const [activeClub, setActiveClub] = useState<ClubProductEntry | null>(null);
   const [activeShaft, setActiveShaft] = useState<ShaftProductEntry | null>(null);
   const [activeShoe, setActiveShoe] = useState<ShoeProductEntry | null>(null);
+  const [activeTech, setActiveTech] = useState<TechProductEntry | null>(null);
   const [failedReleaseImgs, setFailedReleaseImgs] = useState<Record<string, boolean>>({});
 
-  const hasDetailModal = Boolean(activeClub || activeShaft || activeShoe);
+  const hasDetailModal = Boolean(activeClub || activeShaft || activeShoe || activeTech);
 
   // Reference-counted desktop scroll lock when detail modal is open
   useEffect(() => {
@@ -133,6 +161,7 @@ export function GearEncyclopediaSection() {
         setActiveClub(null);
         setActiveShaft(null);
         setActiveShoe(null);
+        setActiveTech(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -270,6 +299,48 @@ export function GearEncyclopediaSection() {
     ).sort((a, b) => b.year - a.year);
   }, [activeShoe]);
 
+  const filteredTech = useMemo(() => {
+    return TECH_PRODUCTS_CATALOG.filter((item) => {
+      if (techBrand !== 'ALL' && item.brand !== techBrand) return false;
+      if (techCategory !== 'ALL' && item.category !== techCategory) return false;
+      if (techYear === 'CLASSIC') {
+        if (item.year > 2019) return false;
+      } else if (techYear !== 'ALL' && item.year !== techYear) {
+        return false;
+      }
+      if (!normalizedQuery) return true;
+      const haystack = [
+        item.brand,
+        item.name,
+        item.nameEn,
+        item.launchPriceCny,
+        item.models.join(' '),
+        item.tagline,
+        item.coreSensorTech,
+        item.keyMetrics,
+        item.connectivity,
+        item.subscriptionInfo,
+        item.techHighlights.join(' '),
+        TECH_CATEGORY_META[item.category].label,
+        String(item.year),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(normalizedQuery);
+    }).sort((a, b) => b.year - a.year || a.brand.localeCompare(b.brand));
+  }, [techBrand, techCategory, techYear, normalizedQuery]);
+
+  const activeTechSiblings = useMemo(() => {
+    if (!activeTech) return [];
+    return TECH_PRODUCTS_CATALOG.filter(
+      (t) =>
+        (t.category === activeTech.category || t.brand === activeTech.brand) &&
+        t.id !== activeTech.id
+    )
+      .sort((a, b) => Number(b.brand === activeTech.brand) - Number(a.brand === activeTech.brand) || b.year - a.year)
+      .slice(0, 10);
+  }, [activeTech]);
+
   const visibleReleases = showAllReleases
     ? GEAR_RELEASES.items
     : GEAR_RELEASES.items.slice(0, 6);
@@ -323,7 +394,7 @@ export function GearEncyclopediaSection() {
             <div className="inline-flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/20 px-3 py-1 text-xs font-bold text-amber-200 ring-1 ring-amber-300/35">
                 <Wrench className="h-3.5 w-3.5" />
-                全年代高尔夫球具、杆身与球鞋百科全书
+                全年代高尔夫球具、杆身、球鞋与高球电子百科（含人民币首发价）
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-emerald-100">
                 <Clock className="h-3 w-3" />
@@ -331,14 +402,14 @@ export function GearEncyclopediaSection() {
               </span>
             </div>
             <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
-              高尔夫球杆 · 杆身 · 球鞋全系档案库
+              高尔夫球杆 · 杆身 · 球鞋 · 高球电子全系档案库
             </h2>
             <p className="max-w-2xl text-xs leading-relaxed text-emerald-100/90 sm:text-sm">
-              不限年限完整收录各大主流品牌从传世经典（如 TaylorMade M1–M6、Titleist AP2、PING G400、Odyssey 元祖双球等）到 2026 最新一代的球杆、木杆/铁杆杆身与全品牌有钉/无钉高球战靴，配备本地实拍产品图与每日全球新品自动追踪。
+              不限年限完整收录球杆、杆身、高球战靴与高球电子装备（TrackMan / Foresight / GOLFZON 模拟器 / 测距仪 / 佳明 GPS 手表 / 电子球童 / 挥杆传感器），全库标配发布时人民币参考价与本地实拍产品图。
             </p>
           </div>
 
-          <div className="grid shrink-0 grid-cols-3 gap-2 sm:gap-3">
+          <div className="grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
             <div className="rounded-2xl bg-white/10 px-3 py-2.5 text-center backdrop-blur-sm">
               <div className="text-lg font-black text-amber-300 sm:text-xl">
                 {CLUB_PRODUCTS_2020_2026.length}
@@ -356,6 +427,12 @@ export function GearEncyclopediaSection() {
                 {SHOE_PRODUCTS_2020_2026.length}
               </div>
               <div className="text-[11px] text-emerald-100/85">高球战靴档案</div>
+            </div>
+            <div className="rounded-2xl bg-white/10 px-3 py-2.5 text-center backdrop-blur-sm">
+              <div className="text-lg font-black text-indigo-300 sm:text-xl">
+                {TECH_PRODUCTS_CATALOG.length}
+              </div>
+              <div className="text-[11px] text-emerald-100/85">高球电子装备</div>
             </div>
           </div>
         </div>
@@ -518,6 +595,21 @@ export function GearEncyclopediaSection() {
                 {SHOE_PRODUCTS_2020_2026.length}
               </span>
             </button>
+            <button
+              type="button"
+              onClick={() => setSectionMode('tech')}
+              className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-extrabold transition sm:px-4 sm:text-sm ${
+                sectionMode === 'tech'
+                  ? 'bg-[#0E3B2B] text-white shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <Cpu className="h-4 w-4" />
+              高球电子
+              <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
+                {TECH_PRODUCTS_CATALOG.length}
+              </span>
+            </button>
           </div>
 
           <div className="relative w-full sm:w-72">
@@ -531,7 +623,9 @@ export function GearEncyclopediaSection() {
                   ? '搜型号/技术：P790、Qi35、GT3、碳纤维...'
                   : sectionMode === 'shafts'
                   ? '搜杆身/球星：Ventus、Tour AD VF、Modus...'
-                  : '搜球鞋/特点：ECCO、防水、BOA、宽脚、无钉...'
+                  : sectionMode === 'shoes'
+                  ? '搜球鞋/特点：ECCO、防水、BOA、宽脚、无钉...'
+                  : '搜电子装备：TrackMan、Foresight、GOLFZON、佳明、测距仪、电子球童...'
               }
               className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-xs"
             />
@@ -749,7 +843,7 @@ export function GearEncyclopediaSection() {
               </button>
             </div>
           </div>
-        ) : (
+        ) : sectionMode === 'shoes' ? (
           <div className="mt-4 space-y-3 border-t border-slate-100 pt-3.5">
             {/* Shoe Brand Filter */}
             <div className="flex flex-wrap items-center gap-1.5">
@@ -854,6 +948,111 @@ export function GearEncyclopediaSection() {
               </button>
             </div>
           </div>
+        ) : (
+          <div className="mt-4 space-y-3 border-t border-slate-100 pt-3.5">
+            {/* Tech Brand Filter */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500">
+                <Filter className="h-3 w-3" /> 电子品牌:
+              </span>
+              <button
+                type="button"
+                onClick={() => setTechBrand('ALL')}
+                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                  techBrand === 'ALL'
+                    ? 'bg-emerald-800 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                全部品牌
+              </button>
+              {TECH_BRAND_LIST.map((b) => (
+                <button
+                  key={b}
+                  type="button"
+                  onClick={() => setTechBrand(b)}
+                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                    techBrand === b
+                      ? 'bg-emerald-800 text-white'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {b}
+                </button>
+              ))}
+            </div>
+
+            {/* Tech Category Filter */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[11px] font-bold text-slate-500">品类:</span>
+              <button
+                type="button"
+                onClick={() => setTechCategory('ALL')}
+                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                  techCategory === 'ALL'
+                    ? 'bg-amber-600 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                全品类
+              </button>
+              {TECH_CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setTechCategory(cat)}
+                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                    techCategory === cat
+                      ? 'bg-amber-600 text-white'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {TECH_CATEGORY_META[cat].icon} {TECH_CATEGORY_META[cat].short}
+                </button>
+              ))}
+            </div>
+
+            {/* Tech Year Filter */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[11px] font-bold text-slate-500">发布年份:</span>
+              <button
+                type="button"
+                onClick={() => setTechYear('ALL')}
+                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                  techYear === 'ALL'
+                    ? 'bg-slate-800 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                全部年份
+              </button>
+              {YEAR_OPTIONS.map((yr) => (
+                <button
+                  key={yr}
+                  type="button"
+                  onClick={() => setTechYear(yr)}
+                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                    techYear === yr
+                      ? 'bg-slate-800 text-white'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {yr}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => setTechYear('CLASSIC')}
+                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                  techYear === 'CLASSIC'
+                    ? 'bg-slate-800 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                2019 及以前经典
+              </button>
+            </div>
+          </div>
         )}
       </section>
 
@@ -914,7 +1113,11 @@ export function GearEncyclopediaSection() {
                   <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-emerald-800">
                     {club.name}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                  <div className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
+                    <span>首发参考价</span>
+                    <span>{getClubLaunchPriceCny(club)}</span>
+                  </div>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
                     {club.tagline}
                   </p>
 
@@ -999,7 +1202,11 @@ export function GearEncyclopediaSection() {
                   <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-emerald-800">
                     {shaft.name}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                  <div className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
+                    <span>首发参考价</span>
+                    <span>{getShaftLaunchPriceCny(shaft)}</span>
+                  </div>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
                     {shaft.tagline}
                   </p>
 
@@ -1025,7 +1232,7 @@ export function GearEncyclopediaSection() {
             </div>
           )}
         </section>
-      ) : (
+      ) : sectionMode === 'shoes' ? (
         <section className="space-y-3">
           <div className="flex items-center justify-between px-1 text-xs text-slate-500">
             <span>
@@ -1083,7 +1290,11 @@ export function GearEncyclopediaSection() {
                   <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-emerald-800">
                     {shoe.name}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                  <div className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
+                    <span>首发参考价</span>
+                    <span>{getShoeLaunchPriceCny(shoe)}</span>
+                  </div>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
                     {shoe.tagline}
                   </p>
 
@@ -1108,6 +1319,97 @@ export function GearEncyclopediaSection() {
                     </span>
                     <span className="shrink-0 font-bold text-emerald-700 group-hover:translate-x-0.5 transition">
                       球鞋详情 →
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+      ) : (
+        <section className="space-y-3">
+          <div className="flex items-center justify-between px-1 text-xs text-slate-500">
+            <span>
+              当前筛选显示 <strong className="text-slate-900">{filteredTech.length}</strong> 款高球电子装备（点击查看传感器原理、监测参数、年费订阅与人民币首发价）
+            </span>
+            {(techBrand !== 'ALL' ||
+              techCategory !== 'ALL' ||
+              techYear !== 'ALL' ||
+              searchQuery) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setTechBrand('ALL');
+                  setTechCategory('ALL');
+                  setTechYear('ALL');
+                  setSearchQuery('');
+                }}
+                className="shrink-0 font-bold text-emerald-700 hover:underline"
+              >
+                重置筛选
+              </button>
+            )}
+          </div>
+
+          {filteredTech.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+              未找到匹配的高球电子设备，试试切换筛选条件或清空关键词。
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredTech.map((tech) => (
+                <button
+                  key={tech.id}
+                  type="button"
+                  onClick={() => setActiveTech(tech)}
+                  className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md"
+                >
+                  <TechProductVisual tech={tech} compact />
+
+                  <div className="mt-3 flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-extrabold text-indigo-900">
+                        {tech.brand}
+                      </span>
+                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                        {TECH_CATEGORY_META[tech.category].icon}{' '}
+                        {TECH_CATEGORY_META[tech.category].short}
+                      </span>
+                    </div>
+                  </div>
+
+                  <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-indigo-800">
+                    {tech.name}
+                  </h3>
+                  <div className="mt-1.5 inline-flex w-fit max-w-full items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
+                    <span className="shrink-0">首发参考价</span>
+                    <span className="truncate">{tech.launchPriceCny}</span>
+                  </div>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                    {tech.tagline}
+                  </p>
+
+                  <div className="mt-3 space-y-1.5 rounded-xl bg-slate-50 p-2.5 text-[11px] text-slate-700">
+                    <div className="flex items-start gap-1.5">
+                      <span className="shrink-0 font-bold text-slate-500">核心技术:</span>
+                      <span className="line-clamp-1">{tech.coreSensorTech}</span>
+                    </div>
+                    <div className="flex items-start gap-1.5">
+                      <span className="shrink-0 font-bold text-slate-500">供电续航:</span>
+                      <span className="line-clamp-1">{tech.batteryOrPower}</span>
+                    </div>
+                    <div className="flex items-start gap-1.5">
+                      <span className="shrink-0 font-bold text-slate-500">软件订阅:</span>
+                      <span className="line-clamp-1">{tech.subscriptionInfo}</span>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs">
+                    <span className="truncate text-[11px] font-medium text-slate-500">
+                      {tech.models.length} 个配置版本 · {tech.year}
+                    </span>
+                    <span className="shrink-0 font-bold text-indigo-700 group-hover:translate-x-0.5 transition">
+                      完整参数 →
                     </span>
                   </div>
                 </button>
@@ -1212,6 +1514,21 @@ export function GearEncyclopediaSection() {
                 <div>
                   <p className="text-xs font-semibold text-slate-400">{activeClub.nameEn}</p>
                   <p className="mt-1 text-sm font-bold text-emerald-900">{activeClub.tagline}</p>
+                </div>
+
+                {/* Launch MSRP in CNY */}
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50/80 px-3.5 py-2.5">
+                  <div>
+                    <div className="text-[11px] font-bold text-rose-700">
+                      💰 {activeClub.year} 年发布时官方参考价（人民币）
+                    </div>
+                    <div className="mt-0.5 text-sm font-black text-rose-900">
+                      {getClubLaunchPriceCny(activeClub)}
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-rose-700 ring-1 ring-rose-200">
+                    首发 MSRP 换算参考
+                  </span>
                 </div>
 
                 {/* Model Variants */}
@@ -1393,6 +1710,21 @@ export function GearEncyclopediaSection() {
                   <p className="mt-1 text-sm font-bold text-slate-900">{activeShaft.tagline}</p>
                 </div>
 
+                {/* Launch MSRP in CNY */}
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50/80 px-3.5 py-2.5">
+                  <div>
+                    <div className="text-[11px] font-bold text-rose-700">
+                      💰 {activeShaft.year} 年发布时官方参考价（人民币）
+                    </div>
+                    <div className="mt-0.5 text-sm font-black text-rose-900">
+                      {getShaftLaunchPriceCny(activeShaft)}
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-rose-700 ring-1 ring-rose-200">
+                    首发 MSRP 换算参考
+                  </span>
+                </div>
+
                 {/* EI Profile Card */}
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                   <div className="mb-2.5 flex items-center justify-between">
@@ -1533,6 +1865,21 @@ export function GearEncyclopediaSection() {
                   <p className="mt-1 text-sm font-bold text-emerald-900">{activeShoe.tagline}</p>
                 </div>
 
+                {/* Launch MSRP in CNY */}
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50/80 px-3.5 py-2.5">
+                  <div>
+                    <div className="text-[11px] font-bold text-rose-700">
+                      💰 {activeShoe.year} 年发布时官方参考价（人民币）
+                    </div>
+                    <div className="mt-0.5 text-sm font-black text-rose-900">
+                      {getShoeLaunchPriceCny(activeShoe)}
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-rose-700 ring-1 ring-rose-200">
+                    首发 MSRP 换算参考
+                  </span>
+                </div>
+
                 {/* Models */}
                 <div>
                   <div className="mb-1.5 text-xs font-bold text-slate-500">同系可选版本</div>
@@ -1631,6 +1978,172 @@ export function GearEncyclopediaSection() {
                   <div className="text-[11px] font-bold text-amber-300">🎯 选购与下场实穿建议</div>
                   <p className="mt-1 text-xs leading-relaxed text-emerald-50">
                     {activeShoe.targetPlayer}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {/* Tech Detail Modal (Portaled to document.body, iOS Safari safe, top-right 关闭 button without X) */}
+      {activeTech &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="fixed left-0 top-0 z-[60] flex h-[100dvh] w-full items-center justify-center bg-slate-950/65 p-2 backdrop-blur-xs sm:p-4"
+            onClick={() => setActiveTech(null)}
+          >
+            <div
+              className="flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Header */}
+              <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3 sm:px-5">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-md bg-indigo-900 px-2 py-0.5 text-[11px] font-bold text-white">
+                      {activeTech.brand}
+                    </span>
+                    <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">
+                      {TECH_CATEGORY_META[activeTech.category].icon}{' '}
+                      {TECH_CATEGORY_META[activeTech.category].label}
+                    </span>
+                    <span className="text-xs font-bold text-slate-500">
+                      {activeTech.year} 年发布
+                    </span>
+                  </div>
+                  <h3 className="mt-1 truncate text-base font-black text-slate-900 sm:text-lg">
+                    {activeTech.name}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTech(null)}
+                  className="shrink-0 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white transition hover:bg-slate-700"
+                >
+                  关闭
+                </button>
+              </div>
+
+              {/* Body */}
+              <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-5">
+                <TechProductVisual tech={activeTech} />
+
+                {activeTechSiblings.length > 0 && (
+                  <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/60 p-3">
+                    <div className="mb-2 text-xs font-bold text-indigo-950">
+                      📡 同品类 / 同品牌高球电子快切对比：
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeTechSiblings.map((sib) => (
+                        <button
+                          key={sib.id}
+                          type="button"
+                          onClick={() => setActiveTech(sib)}
+                          className="rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 ring-1 ring-indigo-200 transition hover:bg-indigo-100 hover:text-indigo-900"
+                        >
+                          {sib.year} · {sib.name.split('（')[0]}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <p className="text-xs font-semibold text-slate-400">{activeTech.nameEn}</p>
+                  <p className="mt-1 text-sm font-bold text-indigo-950">{activeTech.tagline}</p>
+                </div>
+
+                {/* Launch MSRP in CNY */}
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50/80 px-3.5 py-2.5">
+                  <div>
+                    <div className="text-[11px] font-bold text-rose-700">
+                      💰 {activeTech.year} 年发布时官方参考价（人民币）
+                    </div>
+                    <div className="mt-0.5 text-sm font-black text-rose-900">
+                      {activeTech.launchPriceCny}
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-rose-700 ring-1 ring-rose-200">
+                    首发 MSRP 换算参考
+                  </span>
+                </div>
+
+                {/* Models */}
+                <div>
+                  <div className="mb-1.5 text-xs font-bold text-slate-500">可选配置与版本</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeTech.models.map((m) => (
+                      <span
+                        key={m}
+                        className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-800"
+                      >
+                        {m}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Spec Grid */}
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-3 sm:col-span-2">
+                    <div className="text-[11px] font-bold text-indigo-900">🛰️ 核心传感 / 测距 / 驱动原理</div>
+                    <div className="mt-1 text-xs font-semibold leading-relaxed text-indigo-950">
+                      {activeTech.coreSensorTech}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 sm:col-span-2">
+                    <div className="text-[11px] font-bold text-slate-500">📊 核心监测指标与功能</div>
+                    <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
+                      {activeTech.keyMetrics}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+                    <div className="text-[11px] font-bold text-slate-500">🔗 连接生态与软件兼容</div>
+                    <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
+                      {activeTech.connectivity}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+                    <div className="text-[11px] font-bold text-slate-500">🔋 供电方式与续航</div>
+                    <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
+                      {activeTech.batteryOrPower}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 sm:col-span-2">
+                    <div className="text-[11px] font-bold text-amber-900">🧾 软件订阅与年费说明</div>
+                    <div className="mt-1 text-xs font-semibold leading-relaxed text-amber-950">
+                      {activeTech.subscriptionInfo}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Core Tech Highlights */}
+                <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
+                  <div className="mb-2 text-xs font-extrabold text-slate-900">
+                    🔬 核心黑科技与亮点拆解
+                  </div>
+                  <ul className="space-y-2">
+                    {activeTech.techHighlights.map((point, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2 text-xs leading-relaxed text-slate-700"
+                      >
+                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[10px] font-black text-indigo-800">
+                          {idx + 1}
+                        </span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Target Player */}
+                <div className="rounded-xl bg-[#0E3B2B] p-3.5 text-white">
+                  <div className="text-[11px] font-bold text-amber-300">🎯 选购建议与适用人群</div>
+                  <p className="mt-1 text-xs leading-relaxed text-emerald-50">
+                    {activeTech.targetPlayer}
                   </p>
                 </div>
               </div>

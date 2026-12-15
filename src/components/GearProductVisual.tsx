@@ -3,6 +3,8 @@ import type { ClubProductEntry } from '../data/gearEncyclopediaClubs';
 import type { ShaftProductEntry } from '../data/gearEncyclopediaShafts';
 import type { ShoeProductEntry } from '../data/gearEncyclopediaShoes';
 import { SHOE_SOLE_META } from '../data/gearEncyclopediaShoes';
+import type { TechProductEntry } from '../data/gearEncyclopediaTech';
+import { TECH_CATEGORY_META } from '../data/gearEncyclopediaTech';
 import gearCatalogImagesJson from '../data/gearCatalogImages.json';
 
 const GEAR_CATALOG_IMAGES = gearCatalogImagesJson as Record<string, string>;
@@ -358,6 +360,59 @@ export function ShoeProductVisual({ shoe, compact = false }: ShoeVisualProps) {
       <span className="text-3xl">👟</span>
       <span className="mt-2 text-xs font-black tracking-wider">{shoe.brand}</span>
       <span className="mt-1 text-[11px] text-white/80">{soleLabel} · {shoe.year}</span>
+    </div>
+  );
+}
+
+interface TechVisualProps {
+  tech: TechProductEntry;
+  compact?: boolean;
+}
+
+export function TechProductVisual({ tech, compact = false }: TechVisualProps) {
+  const [failedId, setFailedId] = useState<string | null>(null);
+  const photoPath = tech.imageUrl || GEAR_CATALOG_IMAGES[tech.id];
+  const photoUrl = resolveAssetUrl(photoPath);
+  const catMeta = TECH_CATEGORY_META[tech.category];
+
+  if (photoUrl && failedId !== tech.id) {
+    return (
+      <div
+        className={`relative w-full overflow-hidden rounded-xl border border-slate-200/90 bg-gradient-to-b from-white via-white to-slate-50 ${
+          compact ? 'h-44' : 'h-60 sm:h-72'
+        }`}
+      >
+        <img
+          src={photoUrl}
+          alt={tech.name}
+          loading="lazy"
+          onError={() => setFailedId(tech.id)}
+          className="h-full w-full object-contain p-2.5 transition duration-300 group-hover:scale-[1.03]"
+        />
+        <span className="absolute left-2.5 top-2.5 rounded-md bg-indigo-900/85 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white backdrop-blur-xs">
+          {catMeta.icon} {catMeta.short}
+        </span>
+        <span className="absolute right-2.5 top-2.5 rounded-full bg-slate-900/80 px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-xs">
+          {tech.year}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`relative flex w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 p-4 text-center text-white ${
+        compact ? 'h-44' : 'h-60 sm:h-72'
+      }`}
+      style={{
+        background: `linear-gradient(135deg, #0F172A 0%, ${tech.accentColor} 100%)`,
+      }}
+    >
+      <span className="text-3xl">{catMeta.icon}</span>
+      <span className="mt-2 text-xs font-black tracking-wider">{tech.brand}</span>
+      <span className="mt-1 text-[11px] text-white/80">
+        {catMeta.short} · {tech.year}
+      </span>
     </div>
   );
 }
