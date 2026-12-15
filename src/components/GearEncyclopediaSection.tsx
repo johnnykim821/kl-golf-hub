@@ -67,7 +67,7 @@ interface DynamicGearReleasesPayload {
 }
 
 const GEAR_RELEASES = gearReleasesJson as DynamicGearReleasesPayload;
-const YEAR_OPTIONS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019];
+const YEAR_OPTIONS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
 const CLUB_CATEGORIES: ClubCategoryId[] = [
   'driver',
   'fairway',
@@ -104,7 +104,7 @@ export function GearEncyclopediaSection() {
   const [sectionMode, setSectionMode] = useState<'clubs' | 'shafts' | 'shoes'>('clubs');
   const [clubBrand, setClubBrand] = useState<ClubBrandId | 'ALL'>('ALL');
   const [clubCategory, setClubCategory] = useState<ClubCategoryId | 'ALL'>('ALL');
-  const [clubYear, setClubYear] = useState<number | 'ALL'>('ALL');
+  const [clubYear, setClubYear] = useState<number | 'ALL' | 'CLASSIC'>('ALL');
 
   const [shaftBrand, setShaftBrand] = useState<ShaftBrandId | 'ALL'>('ALL');
   const [shaftUse, setShaftUse] = useState<ShaftUseId | 'ALL'>('ALL');
@@ -154,7 +154,11 @@ export function GearEncyclopediaSection() {
         return false;
       }
       if (clubCategory !== 'ALL' && item.category !== clubCategory) return false;
-      if (clubYear !== 'ALL' && item.year !== clubYear) return false;
+      if (clubYear === 'CLASSIC') {
+        if (item.year > 2019) return false;
+      } else if (clubYear !== 'ALL' && item.year !== clubYear) {
+        return false;
+      }
       if (!normalizedQuery) return true;
       const haystack = [
         item.brand,
@@ -607,7 +611,7 @@ export function GearEncyclopediaSection() {
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
-                2020–2026 全部
+                全部年份
               </button>
               {YEAR_OPTIONS.map((yr) => (
                 <button
@@ -623,6 +627,17 @@ export function GearEncyclopediaSection() {
                   {yr}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => setClubYear('CLASSIC')}
+                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                  clubYear === 'CLASSIC'
+                    ? 'bg-slate-800 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                2019 及以前经典
+              </button>
             </div>
           </div>
         ) : sectionMode === 'shafts' ? (

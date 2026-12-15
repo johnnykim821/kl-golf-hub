@@ -338,6 +338,8 @@ export const EQUIPMENT_CATALOG: Record<EquipmentSlotId, EquipmentItem[]> = {
     { id: 'od-toulon-austin', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Austin (一字条形)', tagline: '经典复古圆角一字刀背，细腻柔和推击反馈', forgivenessMod: 0.024 },
     { id: 'od-toulon-chicago', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Chicago (宽底一字条形)', tagline: '宽底高容错一字条形，颜值与稳定度兼得', forgivenessMod: 0.028 },
     { id: 'od-toulon-rochester', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Rochester (流颈一字条形)', tagline: '流颈设计经典一字条形，适合带弧度推击节奏', forgivenessMod: 0.024 },
+    { id: 'od-toulon-azalea', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Azalea (杜鹃花流颈条形)', tagline: '致敬奥古斯塔，优雅流颈微宽背一字条形', forgivenessMod: 0.026 },
+    { id: 'od-toulon-longisland', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Long Island (经典一字条形)', tagline: '修长经典鹅颈全精铣屠龙条形', forgivenessMod: 0.025 },
     { id: 'od-toulon-sf', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design San Francisco (经典条形)', tagline: '纤巧流畅轮廓，职业级敏锐距离手感', forgivenessMod: 0.024 },
     { id: 'od-toulon-lasvegas', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Las Vegas (双翼獠牙)', tagline: '谢奥菲勒同款双翼獠牙，超高 MOI 稳推', forgivenessMod: 0.032 },
     { id: 'od-toulon-atlanta', brand: 'Odyssey', brandZh: 'Toulon 精铣系列', model: 'Toulon Design Atlanta (紧凑半圆)', tagline: '小斜颈紧凑半圆槌头，巡回赛热门之选', forgivenessMod: 0.03 },
@@ -347,6 +349,11 @@ export const EQUIPMENT_CATALOG: Record<EquipmentSlotId, EquipmentItem[]> = {
 
     // PING
     { id: 'pg-pt-pld-anser', brand: 'PING', brandZh: '乒', model: 'PLD Milled Anser', tagline: '条形推杆鼻祖精铣尊享版', forgivenessMod: 0.024 },
+    { id: 'pg-pt-2021-anser', brand: 'PING', brandZh: '乒', model: 'PING 2021 Anser / Anser 2 (条形)', tagline: '黑红双密度软面 + 钨钢跟趾配重经典条形', forgivenessMod: 0.028 },
+    { id: 'pg-pt-heppler-anser2', brand: 'PING', brandZh: '乒', model: 'PING Heppler Anser 2 (铜黑实心面条形)', tagline: '铜黑撞色全实心金属面，清脆硬朗可调杆长', forgivenessMod: 0.026 },
+    { id: 'pg-pt-sigma2-anser', brand: 'PING', brandZh: '乒', model: 'PING Sigma 2 Anser (蓝/红软面可调长)', tagline: '双层超软 Pebax TR 沟槽 + 一键调长经典爆款', forgivenessMod: 0.029 },
+    { id: 'pg-pt-vault2-anser', brand: 'PING', brandZh: '乒', model: 'PING Vault 2.0 Dale Anser / Voss (全精铣)', tagline: '303 全 CNC 精铣 TR 变深沟槽，PLD 直系前身', forgivenessMod: 0.026 },
+    { id: 'pg-pt-sigmag-anser', brand: 'PING', brandZh: '乒', model: 'PING Sigma G / Cadence TR / Karsten TR Anser', tagline: '经典老款 PING TR 沟槽条形常青系列', forgivenessMod: 0.027 },
     { id: 'pg-pt-pld-tyne4', brand: 'PING', brandZh: '乒', model: 'PLD Milled Prime Tyne 4', tagline: '黑武士双翼超高 MOI 稳推', forgivenessMod: 0.03 },
     { id: 'pg-pt-fetch', brand: 'PING', brandZh: '乒', model: 'PING Fetch (可捡球)', tagline: '稳推之余还能直接杆头捞洞杯球', forgivenessMod: 0.03 },
 
