@@ -1,7 +1,97 @@
 {
-  "updatedAt": "2026-12-15 06:36 MYT",
+  "updatedAt": "2026-12-15 23:30 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-98a884f7b197",
+      "brand": "Tour Edge",
+      "category": "iron",
+      "categoryLabel": "铁杆",
+      "titleZh": "【Tour Edge · 铁杆】This New Iron Set Delivers Premium Looks And Powerful Ball Flights For Under $800",
+      "titleEn": "This New Iron Set Delivers Premium Looks And Powerful Ball Flights For Under $800",
+      "summaryZh": "Sam De’Ath puts the new Tour Edge Exotics Max 2.0 iron through its paces to see if its inviting shape can deliver effortless distance and forgiveness fo...",
+      "publishedAt": "2026-12-15",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-max-2.0-iron-review",
+      "image": "gear/98a884f7b197.png"
+    },
+    {
+      "id": "gear-385dfb3077f0",
+      "brand": "Tour Edge",
+      "category": "tech",
+      "categoryLabel": "高球电子",
+      "titleZh": "【Tour Edge · 高球电子】Tour Edge Exotics Lite Iron Review: Effortless Speed And Towering Launch",
+      "titleEn": "Tour Edge Exotics Lite Iron Review: Effortless Speed And Towering Launch",
+      "summaryZh": "Sam De’Ath takes the Tour Edge Exotics Lite iron through its paces on the golf course and on a launch monitor to see if it can help golfers looking for...",
+      "publishedAt": "2026-12-15",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-lite-iron-review",
+      "image": "gear/385dfb3077f0.png"
+    },
+    {
+      "id": "gear-ee480789a4ef",
+      "brand": "Tour Edge",
+      "category": "iron",
+      "categoryLabel": "铁杆",
+      "titleZh": "【Tour Edge · 铁杆】Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
+      "titleEn": "Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
+      "summaryZh": "Can the Tour Edge Exotics HB Forged seriously compete in the hollow-body iron space? Sam De’Ath puts them to the test to find out",
+      "publishedAt": "2026-12-15",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-hb-forged-iron-review",
+      "image": "gear/ee480789a4ef.png"
+    },
+    {
+      "id": "gear-ba41cedb19e6",
+      "brand": "Tour Edge",
+      "category": "iron",
+      "categoryLabel": "铁杆",
+      "titleZh": "【Tour Edge · 铁杆】Tour Edge Exotics 2027: One Iron Family, Three Very Different Jobs",
+      "titleEn": "Tour Edge Exotics 2027: One Iron Family, Three Very Different Jobs",
+      "summaryZh": "It's a family affair, The post Tour Edge Exotics 2027: One Iron Family, Three Very Different Jobs appeared first on MyGolfSpy .",
+      "publishedAt": "2026-12-15",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/tour-edge-exotics-2027-one-iron-family-three-very-different-jobs/",
+      "image": "gear/ba41cedb19e6.jpg"
+    },
+    {
+      "id": "gear-ada4399cfffc",
+      "brand": "Callaway",
+      "category": "driver",
+      "categoryLabel": "一号木",
+      "titleZh": "【Callaway · 一号木】Which Quantum driver is best for me? — GolfWRXers discuss",
+      "titleEn": "Which Quantum driver is best for me? — GolfWRXers discuss",
+      "summaryZh": "In our forums, one user is looking to find which Callaway Quantum driver is best for them. @Brenkj asked: “I’ve heard great things about the Callaway Qu...",
+      "publishedAt": "2026-12-15",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/790954/which-quantum-driver-is-best-for-me-golfwrxers-discuss/"
+    },
+    {
+      "id": "gear-3081665e7eb8",
+      "brand": "综合新品",
+      "category": "putter",
+      "categoryLabel": "推杆",
+      "titleZh": "【综合新品 · 推杆】A year of gear: The best 2026 equipment stories that stood out",
+      "titleEn": "A year of gear: The best 2026 equipment stories that stood out",
+      "summaryZh": "The 2026 golf season delivered no shortage of gear drama, from major champion tinkering and nostalgic putter revivals to industry-shaking business moves...",
+      "publishedAt": "2026-12-15",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791087/a-year-of-gear-the-best-2026-equipment-stories-that-stood-out/",
+      "image": "gear/3081665e7eb8.png"
+    },
+    {
+      "id": "gear-fc5d3dafbabc",
+      "brand": "Bushnell",
+      "category": "tech",
+      "categoryLabel": "高球电子",
+      "titleZh": "【Bushnell · 高球电子】What makes the Bushnell Tour V7 Shift rangefinder a smarter buy?",
+      "titleEn": "What makes the Bushnell Tour V7 Shift rangefinder a smarter buy?",
+      "summaryZh": "Buying the right rangefinder the first time could serve your golf game for years. Here's what makes the Bushnell Tour V7 Shift stand out. The post What...",
+      "publishedAt": "2026-12-15",
+      "source": "Golf.com",
+      "url": "https://golf.com/gear/golf-accessories/bushnell-tour-v7-shift-rangefinder-features/",
+      "image": "gear/fc5d3dafbabc.webp"
+    },
     {
       "id": "gear-308546589b9a",
       "brand": "Titleist",
@@ -53,30 +143,17 @@
       "url": "https://golfwrx.com/791046/turned-up-driver-or-11-5-degree-mini-driver-golfwrxers-discuss/"
     },
     {
-      "id": "gear-a4585b2a5ecd",
-      "brand": "综合新品",
-      "category": "driver",
-      "categoryLabel": "一号木",
-      "titleZh": "【综合新品 · 一号木】How Many Fairways Should You Hit? Enter Your Age And Handicap",
-      "titleEn": "How Many Fairways Should You Hit? Enter Your Age And Handicap",
-      "summaryZh": "If you’re missing fairways, it’s easy to start blaming your driver or your swing. Before you do, find out how many fairways golfers your age and handica...",
+      "id": "gear-a12967c83a83",
+      "brand": "Bushnell",
+      "category": "tech",
+      "categoryLabel": "高球电子",
+      "titleZh": "【Bushnell · 高球电子】Amazon Just Dropped The #1 Bushnell Rangefinder To A Year-Low Price",
+      "titleEn": "Amazon Just Dropped The #1 Bushnell Rangefinder To A Year-Low Price",
+      "summaryZh": "Our rangefinder expert recommended the Bushnell Tour V7 Shift Laser Rangefinder as an excellent game-improving addition to any golfer's bag, it's got a...",
       "publishedAt": "2026-12-14",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/how-many-fairways-should-you-hit-enter-your-age-and-handicap/",
-      "image": "gear/a4585b2a5ecd.jpg"
-    },
-    {
-      "id": "gear-f304583aade6",
-      "brand": "综合新品",
-      "category": "driver",
-      "categoryLabel": "一号木",
-      "titleZh": "【综合新品 · 一号木】The 10 Stories That Lit Up Our Comment Sections In 2026",
-      "titleEn": "The 10 Stories That Lit Up Our Comment Sections In 2026",
-      "summaryZh": "From Jon Rahm to driver testing, here is what MGS readers raged about. The post The 10 Stories That Lit Up Our Comment Sections In 2026 appeared first o...",
-      "publishedAt": "2026-12-14",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/the-10-stories-that-lit-up-our-comment-sections-in-2026/",
-      "image": "gear/f304583aade6.jpg"
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/buying-advice/bushnell-tour-v7-best-price",
+      "image": "gear/a12967c83a83.png"
     },
     {
       "id": "gear-429b2024b0c4",
@@ -92,19 +169,6 @@
       "image": "gear/429b2024b0c4.jpg"
     },
     {
-      "id": "gear-0b49120c31ea",
-      "brand": "Cobra",
-      "category": "hybrid",
-      "categoryLabel": "小鸡腿",
-      "titleZh": "【Cobra · 小鸡腿】Worth It Used? COBRA DS-Adapt Hybrid At $75",
-      "titleEn": "Worth It Used? COBRA DS-Adapt Hybrid At $75",
-      "summaryZh": "Welcome back to Worth It Used?, our used-club edition of “Deal or No Deal.” Each week, we take one used club at a real asking price and ask whether it’s...",
-      "publishedAt": "2026-12-13",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/worth-it-used-cobra-ds-adapt-hybrid-at-75/",
-      "image": "gear/0b49120c31ea.jpg"
-    },
-    {
       "id": "gear-b815c685ee5b",
       "brand": "TaylorMade",
       "category": "driver",
@@ -117,68 +181,17 @@
       "url": "https://golfwrx.com/791137/nelly-korda-spotted-testing-unreleased-taylormade-qi4d-drs-driver/"
     },
     {
-      "id": "gear-c15c8f13f64c",
-      "brand": "Fujikura",
-      "category": "shaft",
-      "categoryLabel": "杆身",
-      "titleZh": "Fujikura Axiom 125 碳纤维铁杆身深度实测：钢身级稳定 + 碳纤手感",
-      "titleEn": "Fujikura Axiom 125 iron shaft review: Steel-like stability with graphite feel",
-      "summaryZh": "搭载与 Ventus 同源 VeloCore 抗扭科技的 Fujikura Axiom 125g 碳纤铁杆身实测表现惊艳：兼具巡回赛级钢杆身的精准抗扭方向性，同时显著吸收震动保护手腕关节。",
+      "id": "gear-e5c571d220f4",
+      "brand": "Nikon / Voice Caddie / Shot Scope",
+      "category": "tech",
+      "categoryLabel": "高球电子",
+      "titleZh": "【Nikon / Voice Caddie / Shot Scope · 高球电子】The Brutal Truth About Your Short Game – According To 2026 Amateur Data",
+      "titleEn": "The Brutal Truth About Your Short Game – According To 2026 Amateur Data",
+      "summaryZh": "Shot Scope's short game data reveals where amateur golfers commonly lose shots from inside 50 yards and provides a reality check on the importance of pr...",
       "publishedAt": "2026-12-11",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/791090/fujikura-axiom-125-iron-shaft-review-steel-like-stability-with-graphite-feel/",
-      "image": "gear/c15c8f13f64c.jpg"
-    },
-    {
-      "id": "gear-ccf64fbbd191",
-      "brand": "Scotty Cameron",
-      "category": "putter",
-      "categoryLabel": "推杆",
-      "titleZh": "WTGL 赛场直击：姜孝林 (Danielle Kang) 巡回赛定制版 Scotty Cameron 推杆",
-      "titleEn": "From the Forums: Danielle Kang’s Custom Scotty Cameron at WTGL",
-      "summaryZh": "GolfWRX 曝光 Danielle Kang 在 WTGL 室内联赛使用的巡回赛专属定制版 Scotty Cameron 推杆细节，包含定制配色涂装、平衡底配重与特殊杆面铣纹工艺。",
-      "publishedAt": "2026-12-10",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/791021/from-the-forums-danielle-kangs-custom-scotty-cameron-at-wtgl/",
-      "image": "gear/ccf64fbbd191.jpg"
-    },
-    {
-      "id": "gear-327c572f5e63",
-      "brand": "TaylorMade",
-      "category": "putter",
-      "categoryLabel": "推杆",
-      "titleZh": "深度解析：为何 TaylorMade Spider Tour X 让舍夫勒彻底蜕变称霸",
-      "titleEn": "Why the TaylorMade Spider works so well for Scottie Scheffler (and other pros)",
-      "summaryZh": "回顾世界第一 Scottie Scheffler 自 2024 年 3 月换装 TaylorMade Spider Tour X L-Neck 推杆后的统治级表现，深度拆解高 MOI 槌型配重、True Path 瞄准线与 Pure Roll 镶面优势。",
-      "publishedAt": "2026-12-10",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/791000/why-the-taylormade-spider-works-so-well-for-scottie-scheffler-and-other-pros/",
-      "image": "gear/327c572f5e63.jpg"
-    },
-    {
-      "id": "gear-e89877c9d293",
-      "brand": "PING",
-      "category": "fairway",
-      "categoryLabel": "球道木",
-      "titleZh": "PING 历代球道木横向口碑：G425 经典老玩家热议是否升级 G430 / G440",
-      "titleEn": "Ping G425 fairway wood users discuss G430, G440 — GolfWRXers discuss",
-      "summaryZh": "面向 2027 球具发布季，PING G425 球道木忠实玩家深入对比了 G425、G430 与 2025 新款 G440 的碳纤维顶盖低重心起球表现、打感声音与开球/球道双场景容错差异。",
-      "publishedAt": "2026-12-09",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/790894/ping-g425-fairway-wood-users-discuss-g430-g440-golfwrxers-discuss/"
-    },
-    {
-      "id": "gear-996f6f1bba8f",
-      "brand": "Srixon / Cleveland",
-      "category": "iron",
-      "categoryLabel": "铁杆",
-      "titleZh": "Cool Clubs 机器人实测口碑冠军铁杆 Srixon ZXi7：距离与离散圈表现亮眼",
-      "titleEn": "Check out Cool Clubs’ robot testing of the Members Choice-winning Srixon ZXi7 irons",
-      "summaryZh": "荣获 GolfWRX 球友之选大奖的 Srixon ZXi7 锻造铁杆接受 Cool Clubs 机械臂严苛测试，i-FORGED 软铁锻造手感搭配 Tour V.T. 杆底，落地一致性和倒旋控制表现顶级。",
-      "publishedAt": "2026-12-09",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/790790/check-out-cool-clubs-robot-testing-of-the-members-choice-winning-srixon-zxi7-irons/",
-      "image": "gear/996f6f1bba8f.jpg"
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/features/short-game-2026-amateur-data",
+      "image": "gear/e5c571d220f4.jpg"
     }
   ]
 }
