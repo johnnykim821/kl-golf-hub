@@ -1,3 +1,5 @@
+import { SHOES_EXPANDED_CATALOG } from './shoesExpanded';
+
 export type ShoeBrandId =
   | 'FootJoy (FJ)'
   | 'ECCO (爱步)'
@@ -55,9 +57,9 @@ export const SHOE_PRODUCTS_2020_2026: ShoeProductEntry[] = [
     brand: 'FootJoy (FJ)',
     soleType: 'spiked',
     year: 2024,
-    name: 'FootJoy Premiere Series Packard / Wilcox / Field',
-    nameEn: 'FootJoy Premiere Series Packard / Wilcox / Field (2023–2026)',
-    models: ['Packard (经典荔枝纹翼饰)', 'Wilcox (2024 复古马鞍)', 'Field (极简纯白)', 'Packard LX'],
+    name: 'FootJoy Premiere Series Packard 经典翼饰有钉战靴',
+    nameEn: 'FootJoy Premiere Series Packard (2023–2026)',
+    models: ['Packard (经典荔枝纹翼饰雕花)', 'Packard LX (奢华压纹限定版)', 'Packard BOA'],
     tagline: '美巡赛占有率断层第一！Pittards 顶级小牛皮 + VersaTrax+ 多向防滑大底',
     waterproof: '2 年官方防水质保 · 英国 Pittards 顶级防水全粒面头层牛皮',
     lacing: '传统系带（另有 LX 奢华限定款）',
@@ -348,10 +350,10 @@ export const SHOE_PRODUCTS_2020_2026: ShoeProductEntry[] = [
     id: 'nike-victory-tour-3-4-2025',
     brand: 'Nike / Jordan',
     soleType: 'spiked',
-    year: 2025,
-    name: 'Nike Air Zoom Victory Tour 4 (2025) / Tour 3',
-    nameEn: 'Nike Air Zoom Victory Tour 4 (2025) & Victory Tour 3 Golf Shoes',
-    models: ['Victory Tour 4 (2025 Flyplate 碳纤弯折板)', 'Victory Tour 3 (2023 麦克罗伊/舍夫勒同款)', 'Victory Tour BOA'],
+    year: 2023,
+    name: 'Nike Air Zoom Victory Tour 3 舍夫勒大满贯战靴 (2023)',
+    nameEn: 'Nike Air Zoom Victory Tour 3 Golf Shoe (2023)',
+    models: ['Victory Tour 3 (2023 舍夫勒/麦克罗伊大满贯战靴 · 7 钉)', 'Victory Tour 3 BOA'],
     tagline: '世界第一舍夫勒 & 麦克罗伊冠军战靴！全粒面牛皮 + Zoom Air 气垫 + Flyplate',
     waterproof: '2 年官方防水质保 · 柔韧全粒面防水真皮',
     lacing: '传统系带（内嵌 Dynamic Fit 飞线锁紧）',
@@ -580,4 +582,5 @@ export const SHOE_PRODUCTS_2020_2026: ShoeProductEntry[] = [
     accentColor: '#475569',
     imageQuery: 'New Balance 574 Greens V2 golf shoe',
   },
+  ...SHOES_EXPANDED_CATALOG,
 ];

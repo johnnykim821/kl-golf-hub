@@ -112,7 +112,7 @@ export function GearEncyclopediaSection() {
 
   const [shoeBrand, setShoeBrand] = useState<ShoeBrandId | 'ALL'>('ALL');
   const [shoeSole, setShoeSole] = useState<ShoeSoleTypeId | 'ALL'>('ALL');
-  const [shoeYear, setShoeYear] = useState<number | 'ALL'>('ALL');
+  const [shoeYear, setShoeYear] = useState<number | 'ALL' | 'CLASSIC'>('ALL');
 
   const [searchQuery, setSearchQuery] = useState('');
   const [showAllReleases, setShowAllReleases] = useState(false);
@@ -228,7 +228,11 @@ export function GearEncyclopediaSection() {
     return SHOE_PRODUCTS_2020_2026.filter((item) => {
       if (shoeBrand !== 'ALL' && item.brand !== shoeBrand) return false;
       if (shoeSole !== 'ALL' && item.soleType !== shoeSole) return false;
-      if (shoeYear !== 'ALL' && item.year !== shoeYear) return false;
+      if (shoeYear === 'CLASSIC') {
+        if (item.year > 2019) return false;
+      } else if (shoeYear !== 'ALL' && item.year !== shoeYear) {
+        return false;
+      }
       if (!normalizedQuery) return true;
       const haystack = [
         item.brand,
@@ -319,7 +323,7 @@ export function GearEncyclopediaSection() {
             <div className="inline-flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/20 px-3 py-1 text-xs font-bold text-amber-200 ring-1 ring-amber-300/35">
                 <Wrench className="h-3.5 w-3.5" />
-                2020–2026 球具与杆身百科全书
+                全年代高尔夫球具、杆身与球鞋百科全书
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-emerald-100">
                 <Clock className="h-3 w-3" />
@@ -330,7 +334,7 @@ export function GearEncyclopediaSection() {
               高尔夫球杆 · 杆身 · 球鞋全系档案库
             </h2>
             <p className="max-w-2xl text-xs leading-relaxed text-emerald-100/90 sm:text-sm">
-              完整收录 2020 年至今各大主流品牌球杆与球鞋的独立型号迭代，以及不限年限的全世代经典至最新木杆/铁杆杆身全库（Tour AD 全系 / Ventus / Speeder / Diamana / Tensei / HZRDUS / ATTAS / Aldila / AutoFlex / TPT 等），配备官方实拍产品图与每日全球新品自动追踪。
+              不限年限完整收录各大主流品牌从传世经典（如 TaylorMade M1–M6、Titleist AP2、PING G400、Odyssey 元祖双球等）到 2026 最新一代的球杆、木杆/铁杆杆身与全品牌有钉/无钉高球战靴，配备本地实拍产品图与每日全球新品自动追踪。
             </p>
           </div>
 
@@ -821,9 +825,9 @@ export function GearEncyclopediaSection() {
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
-                2020–2026 全部
+                全部年份
               </button>
-              {[2025, 2024, 2023, 2022].map((yr) => (
+              {[2026, 2025, 2024, 2023, 2022, 2021, 2020].map((yr) => (
                 <button
                   key={yr}
                   type="button"
@@ -837,6 +841,17 @@ export function GearEncyclopediaSection() {
                   {yr}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => setShoeYear('CLASSIC')}
+                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                  shoeYear === 'CLASSIC'
+                    ? 'bg-slate-800 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                2019 及以前经典
+              </button>
             </div>
           </div>
         )}

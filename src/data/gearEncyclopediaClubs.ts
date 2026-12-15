@@ -16,6 +16,7 @@ import { CATALOG_EXPANSION_2026_CLUBS } from './clubs/catalogExpansion2026';
 import { SCOTTY_CIRCLET_AND_PHANTOM_2026_CLUBS } from './clubs/scottyCircleTAndPhantom2026';
 import { CLASSIC_BLADES_PING_TOULON_CLUBS } from './clubs/classicBladesPingToulon';
 import { ODYSSEY_2BALL_COMPLETE_CLUBS } from './clubs/odyssey2BallComplete';
+import { CLASSIC_PRE_2020_CLUBS } from './clubs/classicPre2020Clubs';
 
 export const CLUB_PRODUCTS_2020_2026: ClubProductEntry[] = [
   ...TAYLORMADE_TITLEIST_CLUBS,
@@ -26,5 +27,6 @@ export const CLUB_PRODUCTS_2020_2026: ClubProductEntry[] = [
   ...PUTTERS_EXPANDED_CLUBS,
   ...CATALOG_EXPANSION_2026_CLUBS,
   ...CLASSIC_BLADES_PING_TOULON_CLUBS,
+  ...CLASSIC_PRE_2020_CLUBS,
   ...COMPLETE_ARCHIVE_2020_2026_CLUBS,
 ];
