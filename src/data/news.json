@@ -1,197 +1,197 @@
 {
-  "updatedAt": "2026-12-15 06:31 MYT",
+  "updatedAt": "2026-12-16 06:31 MYT",
   "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-2bc236809dca",
+      "id": "rss-217af893016e",
       "category": "DP_WORLD",
-      "titleZh": "卡诺斯特球场公布 2029 年英国公开赛改造蓝图",
-      "titleEn": "Carnoustie Golf Links unveils masterplan for 2029 Open",
-      "summaryZh": "卡诺斯特高尔夫俱乐部正式公布了针对 2029 年英国公开赛的总体规划方案。该计划预计耗资 3000 万至 5000 万英镑，旨在提升球场设施与观赛体验。核心改造内容包含新建景观化步行道以及一条专为家庭设计的球道。",
-      "keyTakeaway": "球友启示：顶级赛事的升级往往在细节处见真章，比如兼顾专业挑战与家庭友好的动线设计，这正是业余球场提升服务品质的方向。",
+      "titleZh": "多位球星索赔1.82亿英镑：LIV高尔夫破产引发巨额收入损失争议",
+      "titleEn": "Players claim £182m in lost earnings from LIV Golf",
+      "summaryZh": "随着LIV高尔夫陷入破产程序，包括德尚博和约翰逊在内的众多球员及多家企业正联合索赔约3.45亿美元（约合2.69亿英镑）的流失收入。此次集体诉讼旨在追回因赛事停摆或重组而未能兑现的商业收益与薪酬。相关方希望通过法律途径解决这一涉及巨额资金的财务纠纷。",
+      "keyTakeaway": "球友启示：职业赛场的风云变幻时刻提醒我们，选择平台不仅要看重奖金，更要评估其长期稳定性与抗风险能力。",
       "source": "BBC Golf",
-      "publishedAt": "2026-12-14",
-      "url": "https://www.bbc.co.uk/news/articles/cmkg5wlgw81wo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-15",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/ckvg26d6eplgo?at_medium=RSS&at_campaign=rss",
       "tags": [
-        "英国公开赛",
-        "卡诺斯特",
-        "球场改造"
+        "LIV高尔夫",
+        "破产危机",
+        "球员索赔"
       ]
     },
     {
-      "id": "rss-395a6221feeb",
-      "category": "LPGA",
-      "titleZh": "全球记分牌速递：格兰特桑顿邀请赛及欧巡、美巡与LPGA最新战报",
-      "titleEn": "Golf leaderboards: Grant Thornton Invitational and more",
-      "summaryZh": "Sky Sports Golf 今日发布全球高尔夫最新成绩汇总，涵盖DP World Tour（欧巡赛）、PGA Tour（美巡赛）及LPGA巡回赛的赛场动态。其中，格兰特桑顿邀请赛作为本次报道焦点，呈现了赛事当前的领先梯队与关键轮次表现。此外，简报还同步更新了其他国际赛事的积分排名与精彩瞬间，为球友提供全面的资讯参考。",
-      "keyTakeaway": "业余球友在参加逐洞赛（skins game）时，切勿因单洞失误而心态失衡，保持每洞专注比盲目追求高分更能稳定发挥。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-13",
-      "url": "https://www.skysports.com/golf/news/12176/12950625/golf-leaderboards-pga-tour-lpga-tour-liv-golf-dp-world-tour-ladies-european-tour-major-championships-and-more",
-      "tags": [
-        "LPGA",
-        "欧巡赛",
-        "赛事速递"
-      ]
-    },
-    {
-      "id": "rss-7462e235e14a",
+      "id": "rss-d9684a35d03c",
       "category": "PGA",
-      "titleZh": "Fairway Jockey 特卖倒计时：十余款限量球具库存告急，趁折扣速抢",
-      "titleEn": "Low stock alert! Shop these limited-edition items before they're gone!",
-      "summaryZh": "Fairway Jockey 仓库特卖会现有多达十余款限量版商品可供选择，其中部分热门单品正享受大幅折扣优惠。此次特卖活动涵盖多种稀缺装备，库存数量有限，建议有购买意向的球友尽快行动以免错失良机。该消息首发于 Golf.com 网站。",
-      "keyTakeaway": "球友启示：限量特卖的稀缺装备往往藏着性价比之选，手慢无时果断下单比纠结参数更明智。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-14",
-      "url": "https://golf.com/gear/low-stock-alert-shop-limited-edition-items/",
+      "titleZh": "3M公开赛晋升冠军系列赛，2028年起身价跃升至2000万美元",
+      "titleEn": "PGA Tour elevates 3M Open to Championship Series tier with $20M pool",
+      "summaryZh": "时隔九年参加PGA巡回赛后，TPC双城举办的3M公开赛将在2028年进入新的巡回赛模型中的“冠军系列赛”级别。该赛事的奖金池将提升至2000万美元，标志着其地位在巡回赛体系中的显著提升。此举旨在优化赛事层级结构，为顶尖选手提供更具竞争力的舞台。",
+      "keyTakeaway": "球友启示：业余球友应关注此类高规格赛事的晋级门槛变化，提前规划参赛策略以积累积分优势。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-15",
+      "url": "https://www.espn.com/golf/story/_/id/50791171/pga-tour-raises-3m-open-championship-series-tier-28",
       "tags": [
-        "Fairway Jockey",
-        "特卖活动",
-        "限量版"
+        "PGA",
+        "3M公开赛",
+        "赛事升级"
       ]
     },
     {
-      "id": "rss-c4a926398575",
-      "category": "GEAR",
-      "titleZh": "洛蒂·沃德夺冠利器揭秘：2026 格兰特桑顿邀请赛制胜装备全解析",
-      "titleEn": "Lottie Woad's WITB: The clubs behind her Grant Thornton Invitational win",
-      "summaryZh": "英国选手洛蒂·沃德搭档亚历克斯·菲茨帕特里克赢得了 2026 年格兰特桑顿邀请赛的冠军。本文详细展示了她在本次赛事中使用的获胜球杆配置，包括一号木、球道木、铁杆及挖起杆等关键装备细节。",
-      "keyTakeaway": "业余球友在选杆时不必盲目追求最新科技，找到适合自己挥杆节奏且能稳定发挥的‘舒适区’装备才是制胜关键。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-14",
-      "url": "https://golf.com/gear/lottie-woad-witb-grant-thornton-invitational-win/",
+      "id": "rss-7f1e5e884cbf",
+      "category": "DP_WORLD",
+      "titleZh": "欧巡冠军福克斯：德尚博在皇家伯克戴尔被罚一事中令高尔夫蒙羞",
+      "titleEn": "Fox: DeChambeau brought golf into disrepute during Open penalty row",
+      "summaryZh": "欧巡赛冠军瑞恩·福克斯近日表示， Bryson DeChambeau 在皇家伯克戴尔公开赛期间因违规受罚后的回应，让这项运动陷入了不光彩的境地。福克斯认为德尚博的态度损害了高尔夫运动的声誉，引发了关于职业球员行为规范与公众形象的讨论。",
+      "keyTakeaway": "球友启示：无论业余还是职业，面对判罚时保持尊重与克制才是维护这项运动尊严的正道。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-15",
+      "url": "https://www.skysports.com/golf/news/12176/13624194/bryson-dechambeau-brought-golf-into-disrepute-with-antics-after-penalty-at-the-open-says-2026-champion-ryan-fox",
       "tags": [
-        "LPGA",
+        "欧巡赛",
+        "皇家伯克戴尔",
+        "德尚博"
+      ]
+    },
+    {
+      "id": "rss-b37c1e5a2559",
+      "category": "PGA",
+      "titleZh": "麦克罗伊与谢弗尔巅峰对决：Optum 高尔夫频道特别赛剑拔弩张",
+      "titleEn": "McIlroy 'trying to get one over Scheffler' in special team event",
+      "summaryZh": "世界排名前二的罗里·麦克罗伊与斯科蒂·谢弗尔将在 Optum 高尔夫频道特别赛中再度交锋，延续两人之间的激烈 rivalry。这场备受瞩目的对决将由 Sky Sports 进行全程直播报道。",
+      "keyTakeaway": "球友启示：面对顶尖高手的压迫感时，与其纠结胜负，不如专注于每一杆击球的纯粹享受与自我突破。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-15",
+      "url": "https://www.skysports.com/golf/news/12176/13622877/rory-mcilroy-faces-scottie-scheffler-at-golf-channel-games-teams-format-challenges-and-how-to-watch-on-sky-sports",
+      "tags": [
+        "PGA",
+        "麦克罗伊",
+        "谢弗尔"
+      ]
+    },
+    {
+      "id": "rss-b34d133f69b3",
+      "category": "PGA",
+      "titleZh": "读懂球路诊断挥杆：GOLF 百大教练奥尔德汉姆教你从起球点与曲率找问题",
+      "titleEn": "How to diagnose your swing by reading your ball flight",
+      "summaryZh": "GOLF 百大排名教师埃德·奥尔德汉姆指出，业余球手可通过观察击球接触质量、起飞角度及飞行曲线来精准诊断挥杆缺陷。他建议重点关注球的初始方向与后续弯曲轨迹，以此反推挥杆平面与路径偏差。",
+      "keyTakeaway": "别只盯着沙坑里的坏球看，多留意球刚离杆时的走向和拐弯习惯，那是你身体在替你说话。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-15",
+      "url": "https://golf.com/instruction/diagnose-swing-read-ball-flight-ed-oldham/",
+      "tags": [
+        "技术教学",
+        "挥杆诊断",
+        "GOLF百大教师"
+      ]
+    },
+    {
+      "id": "rss-980cad6504a6",
+      "category": "PGA",
+      "titleZh": "仅需200美元！LM1小巧便携设备精准捕捉五大挥杆数据",
+      "titleEn": "This compact, portable device delivers data on 5 key swing metrics — for just $200!",
+      "summaryZh": "对于希望入门挥杆数据分析的球友而言，LM1 是一款极具性价比的选择。这款紧凑且功能强大的设备能够以极低的价格提供五项关键的挥杆指标数据。该报道首次发布于 Golf.com，旨在为寻求科技辅助提升表现的业余选手提供新方案。",
+      "keyTakeaway": "不必追求昂贵的高科技装备，百元级的便携传感器也能帮助业余球友量化关键挥杆参数，让日常练习更有针对性。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-15",
+      "url": "https://golf.com/gear/golf-accessories/lm1-launch-monitor-5-key-swing-metrics-just-200/",
+      "tags": [
         "球具评测",
-        "格兰特桑顿邀请赛"
+        "挥杆分析",
+        "LM1"
       ]
     },
     {
-      "id": "rss-c564addb4696",
+      "id": "rss-fb62109388c6",
       "category": "GEAR",
-      "titleZh": "菲茨帕特里克夺冠球包揭秘：一号木旁竟藏着一支九号木",
-      "titleEn": "Alex Fitzpatrick’s Grant Thornton Invitational WITB includes a 9-wood(!)",
-      "summaryZh": "亚历克斯·菲茨帕特里克在格兰特桑顿邀请赛中与洛蒂·沃德搭档获胜，其装备组合融合了泰勒梅、高尔富仕和欧弟尼品牌。值得注意的是，这位职业选手的球包中不仅包含标准杆位，还特别配备了一支九号木作为长距离救球武器。",
-      "keyTakeaway": "业余球友别只盯着 3 号木练远度，学会在果岭边用 9 号木或高抛铁应对长草区弹跳，关键时刻能多拿一杆。",
+      "titleZh": "Tour Edge 推出三款新铁杆填补 Exotics 系列阵容",
+      "titleEn": "Tour Edge adds 3 new models to the Exotics family of irons",
+      "summaryZh": "球具品牌 Tour Edge 正式宣布将发布 Exotics Max 2.0、Exotics HB 以及 Exotics Lite 三款新型号。此次发布旨在完善其现有的铁杆产品线，为不同需求的球手提供从高性能到轻量化的全面选择。",
+      "keyTakeaway": "选杆不必盲目追求高价，针对自身挥速与击球习惯（如需要更轻的杆头或更大的容错）精准匹配才是提升成绩的关键。",
       "source": "Golf.com",
-      "publishedAt": "2026-12-14",
-      "url": "https://golf.com/gear/alex-fitzpatricks-grant-thornton-invitational-witb/",
+      "publishedAt": "2026-12-15",
+      "url": "https://golf.com/gear/irons/tour-edge-adds-3-new-models-exotics-family-irons/",
       "tags": [
-        "装备评测",
-        "职业球包",
-        "实战技巧"
+        "球具评测",
+        "Tour Edge",
+        "铁杆"
       ]
     },
     {
-      "id": "rss-352e0077a9c9",
-      "category": "PLAYERS",
-      "titleZh": "Dustin Johnson 欠 LIV Golf 4300 万美元，球员与供应商欠款清单曝光",
-      "titleEn": "Dustin Johnson Owed $43m By LIV Golf As Staggering Sums Revealed In Unsecured Creditors List",
-      "summaryZh": "一份最新的未担保债权人名单显示，Dustin Johnson 目前仍欠 LIV Golf 高达 4300 万美元。该清单详细列出了俱乐部拖欠给多位职业球员及各类供应商的巨额款项。这一财务困境揭示了赛事运营背后的严峻资金压力，引发业内外对高尔夫巡回赛商业模式的广泛讨论。",
-      "keyTakeaway": "球友启示：无论职业赛场如何风云变幻，业余球友在选杆时更应关注自身预算与实战需求，切勿盲目追逐高价装备而忽视基础击球稳定性。",
+      "id": "rss-c060305ceda2",
+      "category": "GEAR",
+      "titleZh": "NCAA 圣诞好礼：精选队徽刺绣高尔夫毛巾，折扣价入手绝不错过",
+      "titleEn": "Rep Your College Football Playoff Team: These Discounted Amazon Golf Towels Are The Ultimate Last-Minute Christmas Gift",
+      "summaryZh": "若你正在寻找具有高尔夫主题的 NCAA 圣诞礼物，这些带有球队刺绣的高尔夫毛巾提供了极具竞争力的优惠价格。作为最后一刻的采购选择，它们既实用又能彰显对大学橄榄球季后赛球队的忠诚。",
+      "keyTakeaway": "球友启示：选礼不必贵，一支能擦汗且印着爱好的毛巾，往往比昂贵的球杆更能拉近同好间的距离。",
       "source": "Golf Monthly",
-      "publishedAt": "2026-12-14",
-      "url": "https://www.golfmonthly.com/news/dustin-johnson-owed-usd43m-by-liv-golf-as-staggering-sums-revealed-in-unsecured-creditors-list",
+      "publishedAt": "2026-12-15",
+      "url": "https://www.golfmonthly.com/buying-advice/rep-your-college-football-playoff-team-these-discounted-amazon-golf-towels-are-the-ultimate-last-minute-christmas-gift",
+      "tags": [
+        "NCAA",
+        "圣诞礼物",
+        "高尔夫毛巾"
+      ]
+    },
+    {
+      "id": "rss-9ece93d07909",
+      "category": "PLAYERS",
+      "titleZh": "告别浮夸 Logo：极简品牌 SLOAT 或成 2026-2027 赛季球友最佳装备",
+      "titleEn": "Forget Flashy Logos: This Minimalist Golf Brand Might Be The Best Thing I’ve Worn On And Off The Course In 2026",
+      "summaryZh": "Golf Monthly 指出，若寻求低调且百搭的高尔夫服饰，2027 年值得关注的新锐品牌 SLOAT。该品牌主打极简设计，旨在为球场内外提供超越传统奢华 Logo 的实用与风格平衡。其出现标志着高尔夫时尚正从张扬转向注重功能性与个人品味的内敛表达。",
+      "keyTakeaway": "选杆如选人，真正的品味往往藏在细节而非显眼的标贴上，SLOAT 证明了极简设计同样能撑起球场气场。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-15",
+      "url": "https://www.golfmonthly.com/buying-advice/forget-flashy-logos-this-minimalist-golf-brand-might-be-the-best-thing-ive-worn-on-and-off-the-course-in-2026",
+      "tags": [
+        "SLOAT",
+        "装备评测",
+        "高尔夫时尚"
+      ]
+    },
+    {
+      "id": "rss-f24e511e4db7",
+      "category": "PLAYERS",
+      "titleZh": "让爱犬入场：PGA PLAYERS 赛事拟开放狗狗入会，打造更友好氛围",
+      "titleEn": "How To Stop Your Golf Club Going To The Dogs? Simple: Let The Dogs In",
+      "summaryZh": "《高尔夫月刊》报道，PLAYERS 锦标赛组织者费格斯·比塞特提议允许导盲犬或家庭宠物进入赛场，旨在营造更具亲和力的观赛环境。该举措不仅有望提升现场观众体验，还可能通过增加餐饮与周边消费为赛事带来额外收入。",
+      "keyTakeaway": "球友启示：下次带狗打球别硬扛了，找个允许宠物的球场或活动，心情好了击球自然更稳！",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-15",
+      "url": "https://www.golfmonthly.com/features/how-to-stop-your-golf-club-going-to-the-dogs-simple-let-the-dogs-in",
       "tags": [
         "PLAYERS",
-        "LIV Golf",
-        "Dustin Johnson"
+        "赛事创新",
+        "宠物友好"
       ]
     },
     {
-      "id": "rss-bf7153d06f2d",
-      "category": "PLAYERS",
-      "titleZh": "欧巡与 PGA 是否应继续邀请网红球手参赛？Golf Monthly 展开热议",
-      "titleEn": "Should Tours Continue Inviting YouTube Golfers?",
-      "summaryZh": "《高尔夫月刊》编辑部就职业巡回赛是否应持续邀请 YouTube 高尔夫创作者及网络红人参与赛事展开了一场深度辩论。文章探讨了在流量经济与竞技纯粹性之间，职业高尔夫界面临的机遇与挑战。这场讨论不仅关乎参赛资格，更触及了现代高尔夫生态中媒体影响力与传统竞技价值的平衡问题。",
-      "keyTakeaway": "球友启示：业余球手不必执着于传统头衔，善用社交媒体记录精彩瞬间、分享实战心得，同样能构建属于自己的高尔夫影响力。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-14",
-      "url": "https://www.golfmonthly.com/news/should-tours-continue-inviting-youtube-golfers",
-      "tags": [
-        "欧巡赛",
-        "赛事争议",
-        "内容创作"
-      ]
-    },
-    {
-      "id": "rss-a12967c83a83",
+      "id": "rss-e36fadd3b2e7",
       "category": "GEAR",
-      "titleZh": "Bushnell 顶级测距仪遇史低价，圣诞购物最佳入手时机",
-      "titleEn": "Amazon Just Dropped The #1 Bushnell Rangefinder To A Year-Low Price",
-      "summaryZh": "Golf Monthly 专家曾推荐 Bushnell Tour V7 Shift 激光测距仪为球包中极具价值的提升装备。目前该型号在亚马逊平台价格创下年度新低，相比原价直降 75 美元。此次大幅优惠恰逢节日季，是业余球友升级装备的理想窗口期。",
-      "keyTakeaway": "别等完美时刻，当顶级科技装备出现年度底价时，果断入手往往比等待“更便宜”更能提升当下实战表现。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-14",
-      "url": "https://www.golfmonthly.com/buying-advice/bushnell-tour-v7-best-price",
-      "tags": [
-        "球具评测",
-        "Bushnell",
-        "圣诞特惠"
-      ]
-    },
-    {
-      "id": "rss-308546589b9a",
-      "category": "GEAR",
-      "titleZh": "洛蒂·沃德与亚历克斯·菲茨帕特里克夺冠：Titleist 新木杆与混合铁杆组合制胜",
-      "titleEn": "BK’s Breakdowns: Lottie Woad & Alex Fitzpatrick: Winning WITBs",
-      "summaryZh": "在 2026 年格兰特桑顿邀请赛中，洛蒂·沃德携手亚历克斯·菲茨帕特里克凭借一套以新款 Titleist 木杆和混合铁杆为核心的球包赢得胜利。沃德在杆头配置上采用了 9 度 GTS3 一号木，搭配 A1 杆身及 H1 杆尾重块，并选用 2022 款 Fujikura 杆身以优化挥杆表现。此次夺冠展示了高端装备组合在实战中的关键作用，为业余球友提供了选杆参考。",
-      "keyTakeaway": "球友启示：不必盲目追求最新型号，找到适合自己挥杆节奏与击球习惯的“黄金组合”才是稳定上分的关键。",
+      "titleZh": "Tour Edge 2027 新品发布：Exotics HB Forged 与 Max 2.0 铁杆组助您击球更远更直",
+      "titleEn": "Tour Edge launches new Exotics HB Forged & Max 2.0 irons",
+      "summaryZh": "自 2005 年推出首款 CB1 球道木以来，Tour Edge 的 Exotics 系列始终处于行业前沿。2027 年，该品牌将向 Exotics 产品线新增两款铁杆组：HB Forged 与 Max 2.0。这两款新品旨在帮助球友实现更长的击球距离和更直的飞行轨迹。",
+      "keyTakeaway": "球友启示：选杆不必盲目追求极致参数，找到能稳定打出直球且符合个人挥速的“舒适区”才是提升成绩的关键。",
       "source": "GolfWRX",
-      "publishedAt": "2026-12-14",
-      "url": "https://golfwrx.com/791178/bks-breakdowns-lottie-woad-alex-fitzpatrick-winning-witbs/",
+      "publishedAt": "2026-12-15",
+      "url": "https://golfwrx.com/791209/tour-edge-launches-new-exotics-hb-forged-max-2-0-irons/",
       "tags": [
-        "赛事",
-        "Titleist",
-        "球具评测"
+        "品牌发布",
+        "铁杆组",
+        "Tour Edge"
       ]
     },
     {
-      "id": "rss-8e8ad630877b",
-      "category": "DP_WORLD",
-      "titleZh": "菲茨帕特里克与沃德联手夺魁，格兰特桑顿邀请赛圆满落幕",
-      "titleEn": "Fitzpatrick & Woad win Grant Thornton Invitational",
-      "summaryZh": "英国组合亚历克斯·菲茨帕特里克与洛蒂·沃德在 2026 年格兰特桑顿邀请赛中表现出色，最终以低于标准杆 28 杆的总成绩夺冠。这对搭档展现了稳定的发挥，成功登顶该项赛事的最高领奖台。",
-      "keyTakeaway": "球友启示：业余场上不必执着于单洞爆发，像他们一样保持整轮低杆数的稳定节奏才是制胜关键。",
-      "source": "BBC Golf",
-      "publishedAt": "2026-12-13",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/c8dx15nd75zko?at_medium=RSS&at_campaign=rss",
+      "id": "rss-33aaacd62760",
+      "category": "GEAR",
+      "titleZh": "冬装大辩论：高尔夫球友热议毛线帽该不该留绒球",
+      "titleEn": "Beanies (pom or no-pom) — GolfWRXers discuss",
+      "summaryZh": "随着寒冬临近，GolfWRX 论坛上的球友们就冬季着装展开了热烈讨论。话题聚焦于一号木等装备之外的配饰选择，特别是关于佩戴带绒球的毛线帽是否合适。Shane Cavitt 发起的“绒球派”与“无绒球派”之争引发了会员们的激情回应。",
+      "keyTakeaway": "选杆如选人，没有绝对的标准答案，找到让自己在寒风中既保暖又自信的风格才是硬道理。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-15",
+      "url": "https://golfwrx.com/791169/beanies-pom-or-no-pom-golfwrxers-discuss/",
       "tags": [
-        "DP 世界巡赛",
-        "格兰特桑顿邀请赛",
-        "英国组合"
-      ]
-    },
-    {
-      "id": "rss-1732e7d6e620",
-      "category": "DP_WORLD",
-      "titleZh": "欧巡与 LPGA 名将闪耀 BBC 年度体育人物颁奖礼",
-      "titleEn": "Europe's Solheim Cup team among winners at Sports Personality 2026",
-      "summaryZh": "在 2026 年 BBC 年度体育人物颁奖典礼上，欧洲女子高尔夫球队 Solheim Cup 代表队荣获殊荣。该奖项旨在表彰过去一年中在英国乃至全球体育领域表现杰出的运动员与团队。此次获奖彰显了女子高尔夫在欧洲及国际舞台上的卓越影响力。",
-      "keyTakeaway": "球友启示：无论职业赛场还是业余球场，荣誉往往属于那些在逆境中坚持追求完美的团队与个人。",
-      "source": "BBC Golf",
-      "publishedAt": "2026-12-13",
-      "url": "https://www.bbc.co.uk/sport/articles/cwp9dl3j21rjo?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "DP World Tour",
-        "LPGA",
-        "Solheim Cup"
-      ]
-    },
-    {
-      "id": "rss-e2b396d05218",
-      "category": "LPGA",
-      "titleZh": "菲茨帕特里克与沃德携手压轴连抓小鸟，两杆优势夺下格兰特桑顿邀请赛",
-      "titleEn": "Fitzpatrick, Woad ride late birdie run to win Grant Thornton Invitational",
-      "summaryZh": "在周日举行的格兰特桑顿邀请赛中，亚历克斯·菲茨帕特里克与洛蒂·沃德搭档以低于标准杆 7 杆的 65 杆成绩完赛。两人凭借比赛末段连续抓鸟的高光表现，最终以两杆优势击败对手夺冠。这是 PGA 巡回赛与 LPGA 巡回赛球员联袂出战的赛事中的一次精彩胜利。",
-      "keyTakeaway": "球友启示：业余四打或双人练习时，别只顾自己挥杆，学会像职业搭档那样互相补位抓鸟，往往能逆转局势。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-13",
-      "url": "https://www.espn.com/golf/story/_/id/50773505/fitzpatrick-lottie-woad-win-grant-thornton-invitational",
-      "tags": [
-        "LPGA",
-        "格兰特桑顿邀请赛",
-        "菲茨帕特里克"
+        "装备评测",
+        "冬季着装",
+        "社区讨论"
       ]
     }
   ]

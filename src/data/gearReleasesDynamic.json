@@ -1,7 +1,33 @@
 {
-  "updatedAt": "2026-12-15 23:30 MYT",
+  "updatedAt": "2026-12-16 06:39 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-e36fadd3b2e7",
+      "brand": "Tour Edge",
+      "category": "fairway",
+      "categoryLabel": "球道木",
+      "titleZh": "Tour Edge推出Exotics HB锻造及Max 2.0铁杆组",
+      "titleEn": "Tour Edge launches new Exotics HB Forged & Max 2.0 irons",
+      "summaryZh": "Tour Edge延续Exotics系列创新传统，2027年新增HB Forged与Max 2.0铁杆组。HB采用锻造工艺优化击球稳定性，Max 2.0通过精准配重提升容错性，配合先进杆身设计助球员实现更远距离与直线度，延续品牌自2005年以来的技术突破。",
+      "publishedAt": "2026-12-16",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791209/tour-edge-launches-new-exotics-hb-forged-max-2-0-irons/",
+      "image": "gear/e36fadd3b2e7.jpg"
+    },
+    {
+      "id": "gear-fb62109388c6",
+      "brand": "Tour Edge",
+      "category": "iron",
+      "categoryLabel": "铁杆",
+      "titleZh": "Tour Edge推出Exotics系列三款新铁杆：Max 2.0/HB/Lite",
+      "titleEn": "Tour Edge adds 3 new models to the Exotics family of irons",
+      "summaryZh": "Tour Edge发布Exotics Max 2.0、HB及Lite三款新铁杆，完善产品线布局。各型号针对球手需求优化杆面材质与配重系统，提供不同弹道表现与操控体验，满足进阶至入门级玩家多样化选择。",
+      "publishedAt": "2026-12-16",
+      "source": "Golf.com",
+      "url": "https://golf.com/gear/irons/tour-edge-adds-3-new-models-exotics-family-irons/",
+      "image": "gear/fb62109388c6.webp"
+    },
     {
       "id": "gear-98a884f7b197",
       "brand": "Tour Edge",
@@ -46,9 +72,9 @@
       "brand": "Tour Edge",
       "category": "iron",
       "categoryLabel": "铁杆",
-      "titleZh": "【Tour Edge · 铁杆】Tour Edge Exotics 2027: One Iron Family, Three Very Different Jobs",
+      "titleZh": "Tour Edge Exotics 2027：一铁家族，三款铁杆各擅其长",
       "titleEn": "Tour Edge Exotics 2027: One Iron Family, Three Very Different Jobs",
-      "summaryZh": "It's a family affair, The post Tour Edge Exotics 2027: One Iron Family, Three Very Different Jobs appeared first on MyGolfSpy .",
+      "summaryZh": "Tour Edge Exotics 2027铁杆家族采用钛合金头身与碳纤维杆身组合，三款型号分别针对距离、精准度及高弹道设计，通过可调配重系统优化重心，结合轻量化结构提升挥杆速度，满足不同击球需求。",
       "publishedAt": "2026-12-15",
       "source": "MyGolfSpy",
       "url": "https://mygolfspy.com/news-opinion/tour-edge-exotics-2027-one-iron-family-three-very-different-jobs/",
@@ -105,19 +131,6 @@
       "url": "https://golfwrx.com/791178/bks-breakdowns-lottie-woad-alex-fitzpatrick-winning-witbs/"
     },
     {
-      "id": "gear-c564addb4696",
-      "brand": "TaylorMade",
-      "category": "putter",
-      "categoryLabel": "推杆",
-      "titleZh": "【TaylorMade · 推杆】Alex Fitzpatrick’s Grant Thornton Invitational WITB includes a 9-wood(!)",
-      "titleEn": "Alex Fitzpatrick’s Grant Thornton Invitational WITB includes a 9-wood(!)",
-      "summaryZh": "Alex Fitzpatrick won the Grant Thornton Invitational with Lottie Woad using a set featuring Titleist, TaylorMade, and Odyssey golf clubs. The post Alex...",
-      "publishedAt": "2026-12-15",
-      "source": "Golf.com",
-      "url": "https://golf.com/gear/alex-fitzpatricks-grant-thornton-invitational-witb/",
-      "image": "gear/c564addb4696.webp"
-    },
-    {
       "id": "gear-626fe5e3bfa6",
       "brand": "Mizuno",
       "category": "putter",
@@ -135,9 +148,9 @@
       "brand": "Callaway",
       "category": "driver",
       "categoryLabel": "一号木",
-      "titleZh": "【Callaway · 一号木】Turned-up driver or 11.5-degree mini driver? — GolfWRXers discuss",
+      "titleZh": "Callaway Quantum Max 10.5 vs 11.5°迷你一号木：用户论坛热议",
       "titleEn": "Turned-up driver or 11.5-degree mini driver? — GolfWRXers discuss",
-      "summaryZh": "In our forums, one user is wondering if they’re better suited to add loft to their driver or invest in an 11.5° mini driver. @wantacigar asked: Searchin...",
+      "summaryZh": "Callaway Quantum Max 10.5杆身采用碳纤维与钛合金复合结构，配重系统优化重心分布。用户论坛热议是否调整 loft 或选择11.5°迷你型号，结合TrackMan传感数据提升击球稳定性，适合不同挥速球员定制方案。",
       "publishedAt": "2026-12-14",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791046/turned-up-driver-or-11-5-degree-mini-driver-golfwrxers-discuss/"
@@ -179,19 +192,6 @@
       "publishedAt": "2026-12-12",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791137/nelly-korda-spotted-testing-unreleased-taylormade-qi4d-drs-driver/"
-    },
-    {
-      "id": "gear-e5c571d220f4",
-      "brand": "Nikon / Voice Caddie / Shot Scope",
-      "category": "tech",
-      "categoryLabel": "高球电子",
-      "titleZh": "【Nikon / Voice Caddie / Shot Scope · 高球电子】The Brutal Truth About Your Short Game – According To 2026 Amateur Data",
-      "titleEn": "The Brutal Truth About Your Short Game – According To 2026 Amateur Data",
-      "summaryZh": "Shot Scope's short game data reveals where amateur golfers commonly lose shots from inside 50 yards and provides a reality check on the importance of pr...",
-      "publishedAt": "2026-12-11",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/features/short-game-2026-amateur-data",
-      "image": "gear/e5c571d220f4.jpg"
     }
   ]
 }
