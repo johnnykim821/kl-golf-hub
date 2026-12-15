@@ -67,10 +67,29 @@ BRAND_RULES: list[tuple[str, list[str]]] = [
     ("adidas Golf", ["adidas tour360", "codechaos", "adizero zg", "adidas golf"]),
     ("Nike / Jordan", ["nike golf", "victory tour", "infinity tour", "jordan 1 low g", "air jordan golf"]),
     ("G/FORE / PAYNTR", ["g/fore", "gfore", "gallivanter", "payntr"]),
+    ("Garmin (佳明)", ["garmin", "approach s72", "approach s70", "approach s50", "approach s44", "approach g82", "approach g20", "approach r50", "approach r10", "approach z30", "approach j1", "approach ct1", "marq golfer"]),
+    ("Bushnell", ["bushnell", "pro x3", "tour v7", "tour v6", "a1 slope", "wingman hd", "launch pro"]),
+    ("TrackMan", ["trackman", "trackman 4", "trackman io"]),
+    ("Foresight Sports", ["foresight", "gcquad", "quadmax", "gc3", "gc3s", "gchawk"]),
+    ("GOLFZON", ["golfzon", "twovision", "gdr max", "gdr plus", "golfzon wave"]),
+    ("Nikon / Voice Caddie / Shot Scope", ["nikon coolshot", "voice caddie", "shot scope", "blue tees"]),
+    ("FlightScope / Uneekor / SkyTrak / Rapsodo", ["flightscope", "mevo", "uneekor", "eye mini", "eye xo", "skytrak", "st max", "rapsodo", "mlm2pro", "square golf", "protee vx", "full swing kit"]),
+    ("电子球童 (MGI/Motocaddy/PowaKaddy/Stewart)", ["mgi zip", "mgi ai", "motocaddy", "powakaddy", "stewart golf", "caddytrek", "alphard club booster"]),
+    ("Arccos / HackMotion", ["arccos", "hackmotion"]),
     ("Bettinardi / PXG / 其他名厂", ["pxg", "bettinardi", "wilson staff", "honma", "xxio", "yonex", "takomo", "sub 70"]),
 ]
 
 CATEGORY_RULES: list[tuple[str, str, list[str]]] = [
+    ("tech", "高球电子", [
+        "launch monitor", "golf simulator", "simulator", "rangefinder", "laser rangefinder",
+        "gps watch", "golf watch", "golf gps", "electric trolley", "electric caddy",
+        "remote trolley", "smart sensors", "club tracker", "wrist sensor",
+        "trackman", "foresight", "gcquad", "quadmax", "gc3", "golfzon", "twovision",
+        "gdr max", "flightscope", "mevo", "uneekor", "skytrak", "rapsodo", "mlm2pro",
+        "square golf", "protee vx", "garmin approach", "bushnell", "coolshot",
+        "voice caddie", "shot scope", "blue tees", "motocaddy", "powakaddy",
+        "stewart golf", "mgi zip", "mgi ai", "caddytrek", "arccos", "hackmotion",
+    ]),
     ("shaft", "杆身", ["shaft", "ventus", "velocore", "tour ad", "diamana", "tensei", "hzrdus", "denali", "modus", "dynamic gold", "steelfiber", "lin-q", "recoil", "graphite design", "fujikura", "nippon", "axiom"]),
     ("shoe", "球鞋", ["golf shoe", "golf shoes", "spikeless", "footjoy", "premiere series", "pro/slx", "tour360", "codechaos", "biom c4", "biom h5", "biom g5", "victory tour", "infinity tour", "gallivanter", "payntr"]),
     ("putter", "推杆", ["putter", "putters", "mallet", "zero torque", "zero-torque", "scotty cameron", "odyssey", "spider", "jailbird", "df3", "oz.1", "toulon", "studio style", "bettinardi"]),
@@ -87,6 +106,11 @@ GEAR_INCLUDE_KEYWORDS = [
     "tensei", "hzrdus", "denali", "modus", "vokey", "scotty cameron", "odyssey",
     "toulon", "qi4d", "qi35", "g440", "elyte", "quantum", "ds-adapt", "zxi",
     "jpx", "p790", "p770", "spider", "ai-one", "df3", "oz.1", "axiom",
+    "launch monitor", "golf simulator", "rangefinder", "gps watch", "golf watch",
+    "electric trolley", "electric caddy", "garmin", "bushnell", "trackman",
+    "foresight", "golfzon", "flightscope", "uneekor", "skytrak", "rapsodo",
+    "square golf", "protee", "voice caddie", "shot scope", "motocaddy", "powakaddy",
+    "stewart golf", "caddytrek", "mgi", "arccos", "hackmotion",
     "unreleased", "spotted testing", "first look", "review", "unveils",
     "announces", "introduces", "launch", "release", "equipment", "witb",
 ]
@@ -94,8 +118,8 @@ GEAR_INCLUDE_KEYWORDS = [
 EXCLUDE_KEYWORDS = [
     "betting odds", "how to watch", "tv times", "tee times", "purse", "payout",
     "prize money", "fantasy picks", "best deals", "amazon prime", "black friday",
-    "cyber monday", "gift guide", "golf bag", "rangefinder",
-    "push cart", "golf ball deal", "apparel", "polo", "hoodie", "sunglasses",
+    "cyber monday", "gift guide", "golf bag",
+    "golf ball deal", "apparel", "polo", "hoodie", "sunglasses",
     "travel", "resort", "leaderboard", "giveaway", "advent calendar",
     "classifieds", "win a set", "competition", "viral coach", "nears sale",
 ]
@@ -197,7 +221,7 @@ def is_gear_article(title: str, summary: str) -> tuple[bool, str | None, str, st
     # Require either a recognized equipment brand + gear keyword, or explicit club/shaft category + gear keyword
     if brand and (cat_id != "gear" or has_gear_kw):
         return True, brand, cat_id, cat_label
-    if cat_id in ("driver", "fairway", "hybrid", "iron", "wedge", "putter", "shaft") and any(
+    if cat_id in ("driver", "fairway", "hybrid", "iron", "wedge", "putter", "shaft", "shoe", "tech") and any(
         w in combined for w in ("new ", "launch", "release", "unveil", "announce", "introduce", "first look", "2026", "2025", "review", "spotted")
     ):
         return True, brand or "综合新品", cat_id, cat_label
@@ -252,8 +276,8 @@ def download_gear_image(img_url: str, slug: str) -> str | None:
 
 def translate_with_ollama(title_en: str, summary_en: str, brand: str, category_label: str, model: str) -> tuple[str, str] | None:
     prompt = (
-        "你是资深高尔夫球具编辑。请将下面这条英文高尔夫球具/杆身新品资讯翻译并精编为专业中文，返回严格 JSON："
-        '{"titleZh":"中文标题(28字以内，保留英文型号如Qi4D/GT3/Ventus/Tour AD)","summaryZh":"中文技术要点摘要(70-110字，突出材质、配重、杆身或核心技术卖点)"}。\n'
+        "你是资深高尔夫球具与高球电子编辑。请将下面这条英文高尔夫球具/杆身/球鞋/高球电子新品资讯翻译并精编为专业中文，返回严格 JSON："
+        '{"titleZh":"中文标题(28字以内，保留英文型号如Qi4D/GT3/Ventus/Approach S72/TrackMan)","summaryZh":"中文技术要点摘要(70-110字，突出材质、配重、杆身、传感测距或核心技术卖点)"}。\n'
         f"品牌: {brand}\n品类: {category_label}\n英文标题: {title_en}\n英文摘要: {summary_en[:600]}"
     )
     payload = json.dumps(
