@@ -67,7 +67,7 @@ interface DynamicGearReleasesPayload {
 }
 
 const GEAR_RELEASES = gearReleasesJson as DynamicGearReleasesPayload;
-const YEAR_OPTIONS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
+const YEAR_OPTIONS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019];
 const CLUB_CATEGORIES: ClubCategoryId[] = [
   'driver',
   'fairway',

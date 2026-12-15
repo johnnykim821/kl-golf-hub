@@ -314,7 +314,9 @@ export const EQUIPMENT_CATALOG: Record<EquipmentSlotId, EquipmentItem[]> = {
     // Titleist Scotty Cameron
     { id: 'sc-newport2', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Scotty Cameron Super Select Newport 2', tagline: '老虎同款经典条形推杆图腾', forgivenessMod: 0.024 },
     { id: 'sc-phantom55', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Scotty Cameron Phantom 5.5', tagline: '贾斯汀·托马斯最爱半圆小斜颈', forgivenessMod: 0.028 },
-    { id: 'sc-phantom75', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Scotty Cameron Phantom 7.5', tagline: '双翼瞄准线 + 小斜颈，超高 MOI 稳推', forgivenessMod: 0.03 },
+    { id: 'sc-phantom75', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Scotty Cameron Phantom 7.5 (2024/2026)', tagline: '双翼瞄准线 + 小斜颈，超高 MOI 稳推', forgivenessMod: 0.03 },
+    { id: 'sc-phantomx75-2022', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Scotty Cameron Phantom X 7.5 (2022 实心钢面)', tagline: '2022–2023 经典实心 303 钢面双翼 + Jet Neck 短斜颈', forgivenessMod: 0.03 },
+    { id: 'sc-phantomx75-2019', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Scotty Cameron Phantom X 7.5 (2019 初代黑铝面)', tagline: '2019–2021 初代黑铝面 + 荧光黄双长轨 + 小斜颈', forgivenessMod: 0.03 },
     { id: 'sc-squareback2', brand: 'Titleist', brandZh: 'Scotty Cameron', model: 'Scotty Cameron Studio Style Squareback 2', tagline: '宽条稳健兼顾颜值与容错', forgivenessMod: 0.026 },
 
     // TaylorMade
