@@ -12,6 +12,10 @@
   }
 
   /* Keep html/body free of overflow:clip so iOS Safari never breaks position:fixed portals */
+  html {
+    background-color: var(--ivory-bg);
+  }
+
   #root {
     max-width: 100%;
     overflow-x: clip;

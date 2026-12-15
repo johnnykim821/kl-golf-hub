@@ -43,7 +43,7 @@ export function ClubProductVisual({ club, compact = false }: ClubVisualProps) {
           onError={() => setFailedId(club.id)}
           className="h-full w-full object-contain p-2 transition duration-300 group-hover:scale-[1.03]"
         />
-        <span className="absolute left-2.5 top-2.5 rounded-md bg-slate-900/80 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white backdrop-blur-xs">
+        <span className="absolute left-2.5 top-2.5 rounded-md bg-slate-900/90 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white">
           {club.generationLabel || badgeText}
         </span>
         <span className="absolute right-2.5 top-2.5 rounded-full bg-emerald-800/90 px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-xs">
@@ -184,7 +184,7 @@ export function ClubProductVisual({ club, compact = false }: ClubVisualProps) {
         </g>
       </svg>
 
-      <span className="absolute right-2.5 top-2.5 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-bold text-white backdrop-blur-sm">
+      <span className="absolute right-2.5 top-2.5 rounded-full bg-black/70 px-2.5 py-0.5 text-[11px] font-bold text-white">
         {club.year}
       </span>
     </div>
@@ -218,7 +218,7 @@ export function ShaftProductVisual({ shaft, compact = false }: ShaftVisualProps)
           onError={() => setFailedId(shaft.id)}
           className="h-full w-full object-contain p-2 transition duration-300 group-hover:scale-[1.03]"
         />
-        <span className="absolute left-2.5 top-2.5 rounded-md bg-slate-900/80 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white backdrop-blur-xs">
+        <span className="absolute left-2.5 top-2.5 rounded-md bg-slate-900/90 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white">
           {label}
         </span>
         <span className="absolute right-2.5 top-2.5 rounded-full bg-sky-900/90 px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-xs">
@@ -302,7 +302,7 @@ export function ShaftProductVisual({ shaft, compact = false }: ShaftVisualProps)
         </g>
       </svg>
 
-      <span className="absolute right-2.5 top-2.5 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-bold text-white backdrop-blur-sm">
+      <span className="absolute right-2.5 top-2.5 rounded-full bg-black/70 px-2.5 py-0.5 text-[11px] font-bold text-white">
         {shaft.year}
       </span>
     </div>
@@ -335,8 +335,8 @@ export function ShoeProductVisual({ shoe, compact = false }: ShoeVisualProps) {
           className="h-full w-full object-contain p-2.5 transition duration-300 group-hover:scale-[1.03]"
         />
         <span
-          className={`absolute left-2.5 top-2.5 rounded-md px-2 py-0.5 text-[10px] font-bold tracking-wide text-white backdrop-blur-xs ${
-            shoe.soleType === 'spiked' ? 'bg-slate-900/85' : 'bg-emerald-700/90'
+          className={`absolute left-2.5 top-2.5 rounded-md px-2 py-0.5 text-[10px] font-bold tracking-wide text-white ${
+            shoe.soleType === 'spiked' ? 'bg-slate-900/90' : 'bg-emerald-700/95'
           }`}
         >
           {soleLabel}
@@ -389,7 +389,7 @@ export function TechProductVisual({ tech, compact = false }: TechVisualProps) {
           onError={() => setFailedId(tech.id)}
           className="h-full w-full object-contain p-2.5 transition duration-300 group-hover:scale-[1.03]"
         />
-        <span className="absolute left-2.5 top-2.5 rounded-md bg-indigo-900/85 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white backdrop-blur-xs">
+        <span className="absolute left-2.5 top-2.5 rounded-md bg-indigo-900/90 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white">
           {catMeta.icon} {catMeta.short}
         </span>
         <span className="absolute right-2.5 top-2.5 rounded-full bg-slate-900/80 px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-xs">

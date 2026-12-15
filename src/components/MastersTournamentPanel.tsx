@@ -1048,13 +1048,13 @@ export function MastersTournamentPanel({
 
           {/* Live Tournament Summary Stats */}
           <div className="grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
-            <div className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 backdrop-blur-sm">
+            <div className="rounded-xl border border-white/15 bg-white/12 px-3 py-2">
               <div className="text-[10px] text-[#BFD8CA]">已确认参赛</div>
               <div className="font-mono-num mt-0.5 text-base font-extrabold text-[#E5C16C]">
                 {confirmedCount} / 7 人
               </div>
             </div>
-            <div className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 backdrop-blur-sm">
+            <div className="rounded-xl border border-white/15 bg-white/12 px-3 py-2">
               <div className="text-[10px] text-[#BFD8CA]">已完成有效投票</div>
               <div className="font-mono-num mt-0.5 text-base font-extrabold text-white">
                 {state.tally.totalVoters} / 7 人
@@ -1065,13 +1065,13 @@ export function MastersTournamentPanel({
                 </div>
               )}
             </div>
-            <div className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 backdrop-blur-sm">
+            <div className="rounded-xl border border-white/15 bg-white/12 px-3 py-2">
               <div className="text-[10px] text-[#BFD8CA]">当前领先日期</div>
               <div className="font-mono-num mt-0.5 truncate text-xs font-bold text-[#F4E3B2]">
                 {topDate}
               </div>
             </div>
-            <div className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 backdrop-blur-sm">
+            <div className="rounded-xl border border-white/15 bg-white/12 px-3 py-2">
               <div className="text-[10px] text-[#BFD8CA]">当前领先赛制</div>
               <div className="mt-0.5 truncate text-xs font-bold text-[#F4E3B2]">
                 {topFormat}

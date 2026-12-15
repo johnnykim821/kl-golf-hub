@@ -402,7 +402,7 @@ export function GearEncyclopediaSection() {
       {/* Top Quick-Jump Bar (Only 2 Clean Buttons: 最新新品速递 & 装备查询) */}
       <nav
         aria-label="球具百科板块快速直达"
-        className="flex items-center gap-2 rounded-2xl border border-[#14533C]/15 bg-white/95 p-2.5 shadow-xs backdrop-blur-xs"
+        className="flex items-center gap-2 rounded-2xl border border-[#14533C]/15 bg-white p-2.5 shadow-xs"
       >
         <button
           type="button"
@@ -445,25 +445,25 @@ export function GearEncyclopediaSection() {
           </div>
 
           <div className="grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
-            <div className="rounded-2xl bg-white/10 px-3 py-2.5 text-center backdrop-blur-sm">
+            <div className="rounded-2xl bg-white/12 px-3 py-2.5 text-center">
               <div className="text-lg font-black text-amber-300 sm:text-xl">
                 {ALL_CLUBS.length}
               </div>
               <div className="text-[11px] text-emerald-100/85">独立球杆型号</div>
             </div>
-            <div className="rounded-2xl bg-white/10 px-3 py-2.5 text-center backdrop-blur-sm">
+            <div className="rounded-2xl bg-white/12 px-3 py-2.5 text-center">
               <div className="text-lg font-black text-sky-300 sm:text-xl">
                 {ALL_SHAFTS.length}
               </div>
               <div className="text-[11px] text-emerald-100/85">杆身王牌系列</div>
             </div>
-            <div className="rounded-2xl bg-white/10 px-3 py-2.5 text-center backdrop-blur-sm">
+            <div className="rounded-2xl bg-white/12 px-3 py-2.5 text-center">
               <div className="text-lg font-black text-emerald-300 sm:text-xl">
                 {ALL_SHOES.length}
               </div>
               <div className="text-[11px] text-emerald-100/85">高球战靴档案</div>
             </div>
-            <div className="rounded-2xl bg-white/10 px-3 py-2.5 text-center backdrop-blur-sm">
+            <div className="rounded-2xl bg-white/12 px-3 py-2.5 text-center">
               <div className="text-lg font-black text-indigo-300 sm:text-xl">
                 {ALL_TECH.length}
               </div>
@@ -539,10 +539,10 @@ export function GearEncyclopediaSection() {
                     )}
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/65 to-transparent" />
                     <div className="absolute left-2.5 top-2.5 flex items-center gap-1.5">
-                      <span className="rounded-md bg-emerald-700/90 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-xs">
+                      <span className="rounded-md bg-emerald-700/95 px-2 py-0.5 text-[10px] font-bold text-white">
                         {item.brand}
                       </span>
-                      <span className="rounded-md bg-black/60 px-2 py-0.5 text-[10px] font-semibold text-amber-200 backdrop-blur-xs">
+                      <span className="rounded-md bg-black/75 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
                         {item.categoryLabel}
                       </span>
                     </div>

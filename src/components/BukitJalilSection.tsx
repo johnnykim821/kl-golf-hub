@@ -68,7 +68,7 @@ export function BukitJalilSection({ data }: BukitJalilSectionProps) {
             <p className="mt-2 text-xs text-[#E5C16C]">📍 {data.distanceFromHome}</p>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 rounded-xl bg-black/20 p-4 text-center backdrop-blur-xs">
+          <div className="grid grid-cols-3 gap-3 rounded-xl bg-black/25 p-4 text-center">
             <div>
               <div className="text-[11px] text-[#BBD5C6]">当前 PB</div>
               <div className="font-mono-num mt-0.5 text-2xl font-bold text-[#E5C16C]">

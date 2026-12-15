@@ -132,7 +132,8 @@ export default function App() {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY || document.documentElement.scrollTop || 0;
-      setShowScrollTop(y > 240);
+      const next = y > 240;
+      setShowScrollTop((prev) => (prev === next ? prev : next));
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -332,7 +333,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F6F4EC] text-[#18241E]">
+    <div className="min-h-screen bg-[#F6F4EC] text-[#18241E]">
       {/* Top Augusta Green Header */}
       <header
         data-site-header="true"
@@ -473,7 +474,7 @@ export default function App() {
                   className="pointer-events-auto cursor-pointer inline-flex items-center gap-0.5 rounded-full border border-[#E5C16C]/80 bg-[#14533C] px-2.5 py-1.5 text-xs font-extrabold text-[#F5D687] shadow-md transition hover:bg-[#1B6649] active:scale-95 sm:px-3"
                 >
                   <span>右滑更多</span>
-                  <ChevronsRight className="h-4 w-4 animate-pulse" />
+                  <ChevronsRight className="h-4 w-4" />
                 </button>
               </div>
             )}

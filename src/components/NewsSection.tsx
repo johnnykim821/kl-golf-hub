@@ -160,7 +160,7 @@ export function NewsSection({ data }: NewsSectionProps) {
                 {featured.summaryZh}
               </p>
 
-              <div className="relative z-10 mt-5 rounded-xl border border-[#C59B42]/35 bg-black/20 p-4 backdrop-blur-xs">
+              <div className="relative z-10 mt-5 rounded-xl border border-[#C59B42]/35 bg-black/25 p-4">
                 <div className="flex items-start gap-2.5">
                   <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#E5C16C]" />
                   <p className="text-sm leading-relaxed text-[#F7EDD4]">
