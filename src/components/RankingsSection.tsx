@@ -153,7 +153,6 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
 
   const [activeSubTab, setActiveSubTab] = useState<RankingsSubTab>('PGA');
   const isWorldTab = activeSubTab === 'MEN_WORLD' || activeSubTab === 'WOMEN_WORLD';
-  const [eventView, setEventView] = useState<'ALL' | 'PAST' | 'UPCOMING'>('ALL');
   const [worldFilter, setWorldFilter] = useState<'ALL' | 'FAVORITES' | 'CHINA'>('ALL');
   const [worldSearch, setWorldSearch] = useState('');
 
@@ -355,20 +354,13 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
   }, [activeBoard, filteredUpcomingEvents, todayIso]);
 
   const handleQuickJump = (target: 'live' | 'upcoming' | 'past' | 'standings') => {
-    if (target === 'upcoming' && eventView === 'PAST') {
-      setEventView('ALL');
-    } else if (target === 'past' && eventView === 'UPCOMING') {
-      setEventView('ALL');
-    }
     const idMap = {
       live: 'rankings-sec-live',
       upcoming: 'rankings-sec-upcoming',
       past: 'rankings-sec-past',
       standings: 'rankings-sec-standings',
     };
-    window.setTimeout(() => {
-      scrollToElementBelowHeader(idMap[target], 14);
-    }, 30);
+    scrollToElementBelowHeader(idMap[target], 14);
   };
 
   const visibleLeaders = activeBoard
@@ -535,31 +527,6 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
               </span>
             </button>
           </div>
-
-          {!isWorldTab && (
-            <div className="inline-flex self-start rounded-xl border border-[#14533C]/15 bg-[#FAF8F2] p-1 text-xs sm:self-auto">
-              {(
-                [
-                  { id: 'ALL', label: '全部赛事' },
-                  { id: 'UPCOMING', label: '未来赛程' },
-                  { id: 'PAST', label: '近期完赛' },
-                ] as const
-              ).map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setEventView(opt.id)}
-                  className={`cursor-pointer rounded-lg px-3 py-1 font-semibold transition ${
-                    eventView === opt.id
-                      ? 'bg-white text-[#0E3B2B] shadow-sm'
-                      : 'text-[#5B6E64] hover:text-[#0E3B2B]'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
       </div>
 
@@ -935,11 +902,10 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
         {/* Left 8 cols: Upcoming Events (top) & Past Events (bottom) */}
         <div className="min-w-0 space-y-5 lg:col-span-8">
           {/* Upcoming Events (Clickable -> Confirmed Player Field / Entry List!) */}
-          {(eventView === 'ALL' || eventView === 'UPCOMING') && (
-            <div
-              id="rankings-sec-upcoming"
-              className="scroll-mt-36 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
-            >
+          <div
+            id="rankings-sec-upcoming"
+            className="scroll-mt-36 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
+          >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                   <CalendarClock className="h-4 w-4 text-[#C59B42]" />
@@ -997,14 +963,12 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
                 )}
               </div>
             </div>
-          )}
 
           {/* Past Events (Clickable -> Full Final Leaderboard!) */}
-          {(eventView === 'ALL' || eventView === 'PAST') && (
-            <div
-              id="rankings-sec-past"
-              className="scroll-mt-36 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
-            >
+          <div
+            id="rankings-sec-past"
+            className="scroll-mt-36 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
+          >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                   <History className="h-4 w-4 text-[#14533C]" />
@@ -1085,7 +1049,6 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
                 ))}
               </div>
             </div>
-          )}
         </div>
 
         {/* Right 4 cols: Active Tour Season Standings */}
