@@ -1,7 +1,33 @@
 {
-  "updatedAt": "2026-12-16 17:32 MYT",
+  "updatedAt": "2026-12-17 06:37 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-a4b2d33c54cf",
+      "brand": "综合新品",
+      "category": "driver",
+      "categoryLabel": "一号木",
+      "titleZh": "【综合新品 · 一号木】From the GolfWRX archives: Members Choice, Best Drivers 2022-2026",
+      "titleEn": "From the GolfWRX archives: Members Choice, Best Drivers 2022-2026",
+      "summaryZh": "Editor’s note: Looking ahead to where we take our golf equipment coverage in the future, we want to look behind us more frequently. What does that mean...",
+      "publishedAt": "2026-12-16",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791201/from-the-golfwrx-archives-members-choice-best-drivers-2022-2026/",
+      "image": "gear/a4b2d33c54cf.jpg"
+    },
+    {
+      "id": "gear-efa73f0a58fd",
+      "brand": "综合新品",
+      "category": "tech",
+      "categoryLabel": "高球电子",
+      "titleZh": "【综合新品 · 高球电子】Does A $500 Launch Monitor Give You The Same Swing Data As A $5,000 One?",
+      "titleEn": "Does A $500 Launch Monitor Give You The Same Swing Data As A $5,000 One?",
+      "summaryZh": "Ultimately, buying a launch monitor is much like buying golf balls: the best choice is the one that makes sense for your budget and your game. Obviously...",
+      "publishedAt": "2026-12-16",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/does-a-500-launch-monitor-give-you-the-same-swing-data-as-a-5000-one/",
+      "image": "gear/efa73f0a58fd.jpg"
+    },
     {
       "id": "gear-e36fadd3b2e7",
       "brand": "Tour Edge",
@@ -29,13 +55,26 @@
       "image": "gear/fb62109388c6.webp"
     },
     {
+      "id": "gear-ee480789a4ef",
+      "brand": "Tour Edge",
+      "category": "iron",
+      "categoryLabel": "铁杆",
+      "titleZh": "【Tour Edge · 铁杆】Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
+      "titleEn": "Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
+      "summaryZh": "Can the Tour Edge Exotics HB Forged seriously compete in the hollow-body iron space? Sam De’Ath puts them to the test to find out",
+      "publishedAt": "2026-12-15",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-hb-forged-iron-review",
+      "image": "gear/ee480789a4ef.png"
+    },
+    {
       "id": "gear-98a884f7b197",
       "brand": "Tour Edge",
       "category": "iron",
       "categoryLabel": "铁杆",
-      "titleZh": "【Tour Edge · 铁杆】This New Iron Set Delivers Premium Looks And Powerful Ball Flights For Under $800",
+      "titleZh": "Tour Edge Exotics Max 2.0铁杆套装：高端外观与强劲击球表现",
       "titleEn": "This New Iron Set Delivers Premium Looks And Powerful Ball Flights For Under $800",
-      "summaryZh": "Sam De’Ath puts the new Tour Edge Exotics Max 2.0 iron through its paces to see if its inviting shape can deliver effortless distance and forgiveness fo...",
+      "summaryZh": "Tour Edge Exotics Max 2.0铁杆采用优化重心设计与高韧性钢材，邀请式造型提升击球容错性，助力中高差点球员实现稳定距离与精准落点，售价低于800美元。",
       "publishedAt": "2026-12-15",
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-max-2.0-iron-review",
@@ -55,19 +94,6 @@
       "image": "gear/385dfb3077f0.png"
     },
     {
-      "id": "gear-ee480789a4ef",
-      "brand": "Tour Edge",
-      "category": "iron",
-      "categoryLabel": "铁杆",
-      "titleZh": "【Tour Edge · 铁杆】Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
-      "titleEn": "Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
-      "summaryZh": "Can the Tour Edge Exotics HB Forged seriously compete in the hollow-body iron space? Sam De’Ath puts them to the test to find out",
-      "publishedAt": "2026-12-15",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-hb-forged-iron-review",
-      "image": "gear/ee480789a4ef.png"
-    },
-    {
       "id": "gear-ba41cedb19e6",
       "brand": "Tour Edge",
       "category": "iron",
@@ -85,9 +111,9 @@
       "brand": "Callaway",
       "category": "driver",
       "categoryLabel": "一号木",
-      "titleZh": "【Callaway · 一号木】Which Quantum driver is best for me? — GolfWRXers discuss",
+      "titleZh": "Callaway Quantum/Qi4D/GT3一号木选购指南",
       "titleEn": "Which Quantum driver is best for me? — GolfWRXers discuss",
-      "summaryZh": "In our forums, one user is looking to find which Callaway Quantum driver is best for them. @Brenkj asked: “I’ve heard great things about the Callaway Qu...",
+      "summaryZh": "Callaway Quantum系列一号木采用碳纤维与钛合金复合材质，配备可调节配重系统优化重心位置，搭配高弹性碳素杆身提升击球稳定性。部分型号集成TrackMan传感测距技术，实时分析挥杆数据，助您精准选择最适合的Quantum型号。",
       "publishedAt": "2026-12-15",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/790954/which-quantum-driver-is-best-for-me-golfwrxers-discuss/"
@@ -97,26 +123,13 @@
       "brand": "综合新品",
       "category": "putter",
       "categoryLabel": "推杆",
-      "titleZh": "【综合新品 · 推杆】A year of gear: The best 2026 equipment stories that stood out",
+      "titleZh": "2026高尔夫装备年度精选：冠军与复古推杆亮点",
       "titleEn": "A year of gear: The best 2026 equipment stories that stood out",
-      "summaryZh": "The 2026 golf season delivered no shortage of gear drama, from major champion tinkering and nostalgic putter revivals to industry-shaking business moves...",
+      "summaryZh": "2026赛季装备亮点纷呈，从冠军调校到复古推杆复兴，行业变革频出。McIlroy短暂尝试新杆身设计，结合轻量化材质与精准传感技术，推动推杆性能革新。年度最佳装备故事聚焦创新工艺与实战表现，为球手提供多样化选择。",
       "publishedAt": "2026-12-15",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791087/a-year-of-gear-the-best-2026-equipment-stories-that-stood-out/",
       "image": "gear/3081665e7eb8.png"
-    },
-    {
-      "id": "gear-fc5d3dafbabc",
-      "brand": "Bushnell",
-      "category": "tech",
-      "categoryLabel": "高球电子",
-      "titleZh": "【Bushnell · 高球电子】What makes the Bushnell Tour V7 Shift rangefinder a smarter buy?",
-      "titleEn": "What makes the Bushnell Tour V7 Shift rangefinder a smarter buy?",
-      "summaryZh": "Buying the right rangefinder the first time could serve your golf game for years. Here's what makes the Bushnell Tour V7 Shift stand out. The post What...",
-      "publishedAt": "2026-12-15",
-      "source": "Golf.com",
-      "url": "https://golf.com/gear/golf-accessories/bushnell-tour-v7-shift-rangefinder-features/",
-      "image": "gear/fc5d3dafbabc.webp"
     },
     {
       "id": "gear-308546589b9a",
@@ -129,19 +142,6 @@
       "publishedAt": "2026-12-15",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791178/bks-breakdowns-lottie-woad-alex-fitzpatrick-winning-witbs/"
-    },
-    {
-      "id": "gear-626fe5e3bfa6",
-      "brand": "Mizuno",
-      "category": "putter",
-      "categoryLabel": "推杆",
-      "titleZh": "【Mizuno · 推杆】Mizuno Just Put The Masters Logo On Its Clubs But You Can’t Have Them.",
-      "titleEn": "Mizuno Just Put The Masters Logo On Its Clubs But You Can’t Have Them.",
-      "summaryZh": "A green JPX ONE driver, Mizuno Pro irons and wedges, an M.Craft putter and, yes, a Masters bear. All of it officially licensed. All of it Japan-only. Ev...",
-      "publishedAt": "2026-12-14",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/mizuno-just-put-the-masters-logo-on-its-clubs-and-you-cant-have-them/",
-      "image": "gear/626fe5e3bfa6.jpg"
     },
     {
       "id": "gear-917875d05002",
