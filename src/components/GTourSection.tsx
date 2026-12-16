@@ -17,6 +17,7 @@ import {
   Search,
 } from 'lucide-react';
 import type { RankingsData, TourId } from '../types';
+import { scrollToElementBelowHeader } from '../utils/scrollToElement';
 
 type GTourSubTab = TourId | 'CHINA_OPEN';
 
@@ -39,6 +40,7 @@ interface ChinaOpenLeaderRow {
 interface ChinaOpenPairingPlayer {
   nameKr: string;
   nameEn: string;
+  nameCn?: string;
   country: string;
   isStar: string;
 }
@@ -135,6 +137,65 @@ const CHINA_OPEN_HEADLINERS = [
   },
 ] as const;
 
+const CHINA_OPEN_CN_STARS = [
+  {
+    nameCn: '刘钰',
+    nameKr: '리우 유',
+    nameEn: 'LIU Yu',
+    tour: 'LPGA 투어',
+    tag: '중국 여자 간판 · LPGA 주력 스타 (1R 12:15 최나연·정찬민 동조)',
+    matchKey: 'liu yu',
+  },
+  {
+    nameCn: '隋响',
+    nameKr: '슈이 샹',
+    nameEn: 'Sui Xiang',
+    tour: 'CLPGA 투어',
+    tag: '중국 여자 인기 스타 · CLPGA 우승자 (1R 12:15 장유빈 동조)',
+    matchKey: 'sui xiang',
+  },
+  {
+    nameCn: '纪钰爱',
+    nameKr: '지위아이',
+    nameEn: 'Ji Yuai',
+    tour: 'CLPGA 상금왕',
+    tag: 'CLPGA 투어 상금왕 · 멀티 우승 (1R 11:45 최운정 동조)',
+    matchKey: 'ji yuai',
+  },
+  {
+    nameCn: '任怡嘉',
+    nameKr: '임이가',
+    nameEn: 'REN Yijia',
+    tour: 'CLPGA 신성',
+    tag: 'CLPGA 최연소 우승 기록 천재 소녀 (1R 11:45 17조)',
+    matchKey: 'ren yijia',
+  },
+  {
+    nameCn: '金子豪',
+    nameKr: '진즈하오',
+    nameEn: 'Jin Zihao',
+    tour: '차이나투어 상금왕',
+    tag: '중국 남자 프로 투어 상금왕 · 에이스 (1R 12:00 배용준 동조)',
+    matchKey: 'jin zihao',
+  },
+  {
+    nameCn: '赵梓旭',
+    nameKr: '자오쯔쉬',
+    nameEn: 'ZHAO Zixu',
+    tour: '중국 신예',
+    tag: '화제의 20조 출전 (1R 12:30 임성재·황유민·요코미네 사쿠라 동조)',
+    matchKey: 'zhao zixu',
+  },
+  {
+    nameCn: '王梓萱',
+    nameKr: '왕재훤',
+    nameEn: 'WANG Zixuan',
+    tour: 'CLPGA 신예',
+    tag: '중국 여자 차세대 주자 (1R 12:30 김홍택·이미향 동조)',
+    matchKey: 'wang zixuan',
+  },
+] as const;
+
 const CHINA_OPEN_ROUNDS = [
   { round: '1R', date: '2026.12.17 (목)', desc: '1라운드 18홀 스트로크 (전원 출전)', kst: '12:00 ~ 18:00 KST', myt: '11:00 ~ 17:00 MYT' },
   { round: '2R', date: '2026.12.18 (금)', desc: '2라운드 종료 후 컷오프 적용', kst: '12:00 ~ 18:00 KST', myt: '11:00 ~ 17:00 MYT' },
@@ -185,11 +246,13 @@ export function GTourSection({ data }: GTourSectionProps) {
   // Live / Daily GOLFZON China Open data (loaded from public/data/golfzon-china-open.json)
   const [chinaOpenData, setChinaOpenData] = useState<ChinaOpenLivePayload | null>(null);
   const [chinaOpenLoading, setChinaOpenLoading] = useState(false);
-  const [chinaLbFilter, setChinaLbFilter] = useState<'ALL' | 'KR' | 'STARS'>('ALL');
+  const [chinaLbFilter, setChinaLbFilter] = useState<'ALL' | 'KR' | 'CN' | 'STARS'>('ALL');
   const [chinaLbSearch, setChinaLbSearch] = useState('');
   const [chinaShowAllRows, setChinaShowAllRows] = useState(false);
   const [chinaPairingRound, setChinaPairingRound] = useState<string>('1');
   const [chinaPairingStarsOnly, setChinaPairingStarsOnly] = useState(true);
+  const [cnPlayerSearch, setCnPlayerSearch] = useState('');
+  const [cnShowAllPlayers, setCnShowAllPlayers] = useState(false);
 
   const isChinaOpenTab = selectedTourId === 'CHINA_OPEN';
   const activeTour = koreanTours.find((t) => t.id === selectedTourId) || koreanTours[0];
@@ -223,11 +286,52 @@ export function GTourSection({ data }: GTourSectionProps) {
     const q = chinaLbSearch.trim().toLowerCase();
     return rows.filter((r) => {
       if (chinaLbFilter === 'KR' && r.country !== 'KR') return false;
+      if (chinaLbFilter === 'CN' && r.country !== 'CN') return false;
       if (chinaLbFilter === 'STARS' && !r.isStar) return false;
       if (!q) return true;
       return `${r.nameKr} ${r.nameEn} ${r.nameCn} ${r.country}`.toLowerCase().includes(q);
     });
   }, [chinaOpenData?.leaderboard, chinaLbFilter, chinaLbSearch]);
+
+  const cnLeaderboardRows = useMemo(() => {
+    const rows = (chinaOpenData?.leaderboard ?? []).filter((r) => r.country === 'CN');
+    const q = cnPlayerSearch.trim().toLowerCase();
+    if (!q) return rows;
+    return rows.filter((r) => `${r.nameCn} ${r.nameKr} ${r.nameEn}`.toLowerCase().includes(q));
+  }, [chinaOpenData?.leaderboard, cnPlayerSearch]);
+
+  const cnR1Players = useMemo(() => {
+    const groups = chinaOpenData?.pairingsByRound?.['1'] ?? [];
+    const list: Array<{
+      nameCn: string;
+      nameKr: string;
+      nameEn: string;
+      groupNo: number;
+      startTime: string;
+      roomNumber: string;
+    }> = [];
+    for (const g of groups) {
+      for (const p of g.players) {
+        if (p.country === 'CN') {
+          list.push({
+            nameCn: p.nameCn || p.nameKr,
+            nameKr: p.nameKr,
+            nameEn: p.nameEn,
+            groupNo: g.groupNo,
+            startTime: g.startTime,
+            roomNumber: g.roomNumber,
+          });
+        }
+      }
+    }
+    const q = cnPlayerSearch.trim().toLowerCase();
+    if (!q) return list;
+    return list.filter((p) => `${p.nameCn} ${p.nameKr} ${p.nameEn}`.toLowerCase().includes(q));
+  }, [chinaOpenData?.pairingsByRound, cnPlayerSearch]);
+
+  const handleJump = (sectionId: string) => {
+    scrollToElementBelowHeader(sectionId, 14);
+  };
 
   const visibleChinaRows = chinaShowAllRows
     ? filteredChinaLeaderboard
@@ -360,11 +464,101 @@ export function GTourSection({ data }: GTourSectionProps) {
         </div>
       </div>
 
+      {/* Quick-Jump Bar between 1st Block (Header/Tabs) and 2nd Block */}
+      <div className="rounded-2xl border border-[#C59B42]/45 bg-gradient-to-r from-[#FAF7EE] via-white to-[#F4F8F5] px-3.5 py-2.5 shadow-xs sm:px-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <span className="shrink-0 text-[11px] font-extrabold text-[#0E3B2B]">
+            ⚡ 빠른 이동
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {isChinaOpenTab ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => handleJump('gtour-co-hero')}
+                  className="cursor-pointer rounded-xl border border-[#14533C]/18 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0E3B2B] shadow-2xs transition hover:border-[#C59B42] hover:bg-[#0E3B2B] hover:text-[#E5C16C] active:scale-95"
+                >
+                  🏆 대회 개요
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleJump('gtour-co-leaderboard')}
+                  className="cursor-pointer rounded-xl border border-[#14533C]/18 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0E3B2B] shadow-2xs transition hover:border-[#C59B42] hover:bg-[#0E3B2B] hover:text-[#E5C16C] active:scale-95"
+                >
+                  📊 실시간 리더보드
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleJump('gtour-co-china')}
+                  className="cursor-pointer rounded-xl border border-rose-200 bg-rose-50/70 px-2.5 py-1.5 text-[11px] font-bold text-rose-900 shadow-2xs transition hover:border-rose-400 hover:bg-rose-700 hover:text-white active:scale-95"
+                >
+                  🇨🇳 중국 선수 전용
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleJump('gtour-co-pairings')}
+                  className="cursor-pointer rounded-xl border border-[#14533C]/18 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0E3B2B] shadow-2xs transition hover:border-[#C59B42] hover:bg-[#0E3B2B] hover:text-[#E5C16C] active:scale-95"
+                >
+                  ⏰ 공식 조편성
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleJump('gtour-co-stars')}
+                  className="cursor-pointer rounded-xl border border-[#14533C]/18 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0E3B2B] shadow-2xs transition hover:border-[#C59B42] hover:bg-[#0E3B2B] hover:text-[#E5C16C] active:scale-95"
+                >
+                  ⭐ 한국 스타 · 일정
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => handleJump('gtour-sec-live')}
+                  className="cursor-pointer rounded-xl border border-[#14533C]/18 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0E3B2B] shadow-2xs transition hover:border-[#C59B42] hover:bg-[#0E3B2B] hover:text-[#E5C16C] active:scale-95"
+                >
+                  🏆 최신 리더보드
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (eventView === 'UPCOMING') setEventView('ALL');
+                    window.setTimeout(() => handleJump('gtour-sec-past'), 30);
+                  }}
+                  className="cursor-pointer rounded-xl border border-[#14533C]/18 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0E3B2B] shadow-2xs transition hover:border-[#C59B42] hover:bg-[#0E3B2B] hover:text-[#E5C16C] active:scale-95"
+                >
+                  📜 최근 대회 결과
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (eventView === 'PAST') setEventView('ALL');
+                    window.setTimeout(() => handleJump('gtour-sec-upcoming'), 30);
+                  }}
+                  className="cursor-pointer rounded-xl border border-[#14533C]/18 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0E3B2B] shadow-2xs transition hover:border-[#C59B42] hover:bg-[#0E3B2B] hover:text-[#E5C16C] active:scale-95"
+                >
+                  📅 예정 대회 일정
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleJump('gtour-sec-standings')}
+                  className="cursor-pointer rounded-xl border border-[#14533C]/18 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0E3B2B] shadow-2xs transition hover:border-[#C59B42] hover:bg-[#0E3B2B] hover:text-[#E5C16C] active:scale-95"
+                >
+                  📊 시즌 포인트 순위
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+
       {/* Dedicated GOLFZON CHINA OPEN 2026 Global Hybrid Tournament Showcase */}
       {isChinaOpenTab ? (
         <div className="space-y-6">
           {/* Official Poster + Core Info Hero Card */}
-          <div className="overflow-hidden rounded-2xl border border-blue-900/20 bg-white shadow-md">
+          <div
+            id="gtour-co-hero"
+            className="scroll-mt-36 overflow-hidden rounded-2xl border border-blue-900/20 bg-white shadow-md"
+          >
             <div className="bg-gradient-to-br from-[#0A224E] via-[#0F3573] to-[#0A1E44] p-4 text-white sm:p-6">
               <div className="grid items-center gap-6 lg:grid-cols-12">
                 {/* Official Event Poster */}
@@ -476,7 +670,10 @@ export function GTourSection({ data }: GTourSectionProps) {
           </div>
 
           {/* Live / Daily Official Leaderboard Card (Auto-updated every 20 min on Dec 17-20) */}
-          <div className="overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-white shadow-md">
+          <div
+            id="gtour-co-leaderboard"
+            className="scroll-mt-36 overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-white shadow-md"
+          >
             <div className="bg-gradient-to-r from-[#0E3B2B] via-[#14533C] to-[#0B2D21] px-4 py-4 text-white sm:px-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
@@ -521,6 +718,10 @@ export function GTourSection({ data }: GTourSectionProps) {
                         {
                           id: 'KR',
                           label: `🇰🇷 한국 선수 (${chinaOpenData.leaderboard.filter((r) => r.country === 'KR').length})`,
+                        },
+                        {
+                          id: 'CN',
+                          label: `🇨🇳 중국 선수 (${chinaOpenData.leaderboard.filter((r) => r.country === 'CN').length})`,
                         },
                         {
                           id: 'STARS',
@@ -665,9 +866,230 @@ export function GTourSection({ data }: GTourSectionProps) {
             )}
           </div>
 
+          {/* Dedicated Chinese Players Showcase & Live Tracker (🇨🇳 중국 출전 선수 전용 섹션) */}
+          <div
+            id="gtour-co-china"
+            className="scroll-mt-36 overflow-hidden rounded-2xl border border-rose-200/90 bg-white shadow-sm"
+          >
+            <div className="border-b border-rose-200/80 bg-gradient-to-r from-[#8B1A1A] via-[#A92222] to-[#7A1515] px-4 py-4 text-white sm:px-5">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#F5C542] px-2.5 py-0.5 text-[11px] font-extrabold text-[#7A1515]">
+                      🇨🇳 중국 선수 전용 섹션
+                    </span>
+                    <span className="font-mono-num rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-100">
+                      총 {cnLeaderboardRows.length || cnR1Players.length || 109}명 출전 (홈 그라운드 청두)
+                    </span>
+                  </div>
+                  <h3 className="mt-1.5 text-base font-extrabold text-white sm:text-lg">
+                    중국 대표 프로 스타 & 전체 중국 선수 성적 · 티타임
+                  </h3>
+                </div>
+                <div className="relative w-full sm:w-56">
+                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-rose-200" />
+                  <input
+                    type="search"
+                    value={cnPlayerSearch}
+                    onChange={(e) => setCnPlayerSearch(e.target.value)}
+                    placeholder="중국 선수 검색 (예: 刘钰, 隋响, 金子豪)"
+                    className="w-full rounded-lg border border-white/25 bg-white/12 py-1.5 pl-8 pr-3 text-base text-white placeholder:text-rose-100/75 focus:border-[#F5C542] focus:bg-white/20 focus:outline-none sm:text-xs"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-4 p-4 sm:p-5">
+              {/* 7 Headline Chinese Tour Pros */}
+              <div>
+                <div className="mb-2.5 flex items-center justify-between text-xs font-bold text-[#7A1515]">
+                  <span>⭐ 주목해야 할 중국 대표 프로 스타 (7인)</span>
+                  <span className="text-[11px] font-medium text-[#5B6E64]">
+                    LPGA · CLPGA · 차이나투어 상금왕 총출동
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                  {CHINA_OPEN_CN_STARS.map((star) => {
+                    const liveRow = (chinaOpenData?.leaderboard ?? []).find(
+                      (r) =>
+                        r.country === 'CN' &&
+                        (`${r.nameEn} ${r.nameCn} ${r.nameKr}`.toLowerCase().includes(star.matchKey) ||
+                          r.nameCn === star.nameCn),
+                    );
+                    return (
+                      <div
+                        key={star.nameCn}
+                        className="rounded-xl border border-rose-200/80 bg-rose-50/40 p-3"
+                      >
+                        <div className="flex items-center justify-between gap-1.5">
+                          <div className="min-w-0">
+                            <span className="text-sm font-extrabold text-[#0E3B2B]">
+                              🇨🇳 {star.nameCn}
+                            </span>
+                            <span className="ml-1.5 text-[11px] font-semibold text-[#5B6E64]">
+                              {star.nameKr}
+                            </span>
+                          </div>
+                          {liveRow ? (
+                            <span className="font-mono-num shrink-0 rounded-md bg-[#7A1515] px-1.5 py-0.5 text-[10px] font-extrabold text-[#F5C542]">
+                              {liveRow.pos} · {liveRow.total}
+                            </span>
+                          ) : (
+                            <span className="shrink-0 rounded-md bg-white px-1.5 py-0.5 text-[10px] font-bold text-[#8B1A1A] ring-1 ring-rose-200">
+                              {star.tour}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1.5 text-[11px] leading-relaxed text-[#354B40]">
+                          {star.tag}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Live CN Leaderboard (when tournament starts) OR Full CN R1 Tee-Time Roster */}
+              {cnLeaderboardRows.length > 0 ? (
+                <div className="overflow-hidden rounded-xl border border-rose-200/70">
+                  <table className="w-full table-fixed border-collapse text-left text-xs sm:table-auto">
+                    <thead>
+                      <tr className="border-b border-rose-200/70 bg-rose-50/60 text-[10.5px] font-bold text-[#7A1515] sm:text-[11px]">
+                        <th className="w-11 px-2 py-2 sm:w-14 sm:px-3">순위</th>
+                        <th className="px-1.5 py-2 sm:px-3">중국 선수</th>
+                        <th className="hidden px-2 py-2 text-center sm:table-cell">1R</th>
+                        <th className="hidden px-2 py-2 text-center sm:table-cell">2R</th>
+                        <th className="hidden px-2 py-2 text-center md:table-cell">3R</th>
+                        <th className="hidden px-2 py-2 text-center md:table-cell">4R</th>
+                        <th className="w-11 px-1 py-2 text-center sm:w-auto sm:px-3">Thru</th>
+                        <th className="w-12 px-2 py-2 text-right sm:w-auto sm:px-3">합계</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(cnShowAllPlayers ? cnLeaderboardRows : cnLeaderboardRows.slice(0, 15)).map(
+                        (row, idx) => (
+                          <tr
+                            key={`cn-lb-${row.playerCode}-${idx}`}
+                            className="border-b border-rose-100 transition hover:bg-rose-50/40"
+                          >
+                            <td className="font-mono-num px-2 py-2 text-[11px] font-extrabold text-[#7A1515] sm:px-3 sm:text-xs">
+                              {row.pos}
+                            </td>
+                            <td className="min-w-0 px-1.5 py-2 sm:px-3">
+                              <div className="truncate font-bold text-[#14251D]">
+                                🇨🇳 {row.nameCn || row.nameKr}
+                                {row.nameCn && row.nameKr && row.nameCn !== row.nameKr && (
+                                  <span className="ml-1.5 hidden text-[11px] font-normal text-[#64786D] sm:inline">
+                                    ({row.nameKr})
+                                  </span>
+                                )}
+                              </div>
+                            </td>
+                            <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] sm:table-cell">
+                              {row.rounds[0] ?? '-'}
+                            </td>
+                            <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] sm:table-cell">
+                              {row.rounds[1] ?? '-'}
+                            </td>
+                            <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] md:table-cell">
+                              {row.rounds[2] ?? '-'}
+                            </td>
+                            <td className="font-mono-num hidden px-2 py-2 text-center text-[#5B6E64] md:table-cell">
+                              {row.rounds[3] ?? '-'}
+                            </td>
+                            <td className="font-mono-num px-1 py-2 text-center text-[11px] font-semibold text-[#4A5E53] sm:px-3">
+                              {row.thru}
+                            </td>
+                            <td
+                              className={`font-mono-num px-2 py-2 text-right text-xs sm:px-3 sm:text-sm ${scoreColorClass(
+                                row.total,
+                              )}`}
+                            >
+                              {row.total}
+                            </td>
+                          </tr>
+                        ),
+                      )}
+                    </tbody>
+                  </table>
+                  {cnLeaderboardRows.length > 15 && (
+                    <div className="bg-rose-50/40 px-4 py-2 text-center">
+                      <button
+                        type="button"
+                        onClick={() => setCnShowAllPlayers((v) => !v)}
+                        className="cursor-pointer inline-flex items-center gap-1 text-xs font-bold text-[#8B1A1A] hover:underline"
+                      >
+                        {cnShowAllPlayers ? (
+                          <>
+                            <ChevronUp className="h-3.5 w-3.5" />
+                            상위 15명만 보기
+                          </>
+                        ) : (
+                          <>
+                            <ChevronDown className="h-3.5 w-3.5" />
+                            전체 중국 선수 {cnLeaderboardRows.length}명 성적 보기
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : cnR1Players.length > 0 ? (
+                <div className="rounded-xl border border-rose-200/70 bg-[#FFFDFD] p-3.5">
+                  <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#7A1515]">
+                    <span>📋 중국 출전 선수 1R 티타임 명단 ({cnR1Players.length}명)</span>
+                    <span className="text-[11px] font-medium text-[#64786D]">
+                      개막 후 실시간 중국 선수 순위표로 자동 전환
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+                    {(cnShowAllPlayers ? cnR1Players : cnR1Players.slice(0, 12)).map((p, idx) => (
+                      <div
+                        key={`cn-r1-${p.groupNo}-${idx}`}
+                        className="flex items-center justify-between gap-1.5 rounded-lg border border-rose-100 bg-white px-2.5 py-1.5 text-[11px]"
+                      >
+                        <div className="min-w-0">
+                          <div className="truncate font-bold text-[#14251D]">🇨🇳 {p.nameCn}</div>
+                          <div className="truncate text-[10px] text-[#64786D]">{p.nameEn}</div>
+                        </div>
+                        <span className="font-mono-num shrink-0 rounded bg-rose-50 px-1.5 py-0.5 text-[10px] font-bold text-[#8B1A1A]">
+                          {p.startTime}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  {cnR1Players.length > 12 && (
+                    <div className="mt-3 text-center">
+                      <button
+                        type="button"
+                        onClick={() => setCnShowAllPlayers((v) => !v)}
+                        className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50/70 px-3 py-1 text-xs font-bold text-[#8B1A1A] transition hover:bg-rose-100"
+                      >
+                        {cnShowAllPlayers ? (
+                          <>
+                            <ChevronUp className="h-3.5 w-3.5" />
+                            접기 (12명만 보기)
+                          </>
+                        ) : (
+                          <>
+                            <ChevronDown className="h-3.5 w-3.5" />
+                            전체 중국 선수 {cnR1Players.length}명 보기
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : null}
+            </div>
+          </div>
+
           {/* Official Round 1 & Round 2 Pairings / Tee Times (LIVE from golfzon-chinaopen.com) */}
           {chinaOpenData && Object.keys(chinaOpenData.pairingsByRound || {}).length > 0 && (
-            <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
+            <div
+              id="gtour-co-pairings"
+              className="scroll-mt-36 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
+            >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
@@ -750,7 +1172,7 @@ export function GTourSection({ data }: GTourSectionProps) {
           )}
 
           {/* Featured Korean & Global Headliners + 4-Round Broadcast Schedule */}
-          <div className="grid gap-6 lg:grid-cols-12">
+          <div id="gtour-co-stars" className="scroll-mt-36 grid gap-6 lg:grid-cols-12">
             {/* Left 7 cols: Featured Players */}
             <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5 lg:col-span-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -833,7 +1255,10 @@ export function GTourSection({ data }: GTourSectionProps) {
         <>
           {/* Latest / Featured GTOUR Leaderboard Card */}
       {activeBoard && (
-        <div className="overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-white shadow-md">
+        <div
+          id="gtour-sec-live"
+          className="scroll-mt-36 overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-white shadow-md"
+        >
           <div className="bg-gradient-to-r from-[#0E3B2B] via-[#14533C] to-[#0B2D21] px-4 py-4 text-white sm:px-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
@@ -998,7 +1423,10 @@ export function GTourSection({ data }: GTourSectionProps) {
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="min-w-0 space-y-5 lg:col-span-8">
           {(eventView === 'ALL' || eventView === 'PAST') && (
-            <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
+            <div
+              id="gtour-sec-past"
+              className="scroll-mt-36 rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm"
+            >
               <div className="flex items-center justify-between">
                 <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                   <History className="h-4 w-4 text-[#14533C]" />
@@ -1066,7 +1494,10 @@ export function GTourSection({ data }: GTourSectionProps) {
           )}
 
           {(eventView === 'ALL' || eventView === 'UPCOMING') && (
-            <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
+            <div
+              id="gtour-sec-upcoming"
+              className="scroll-mt-36 rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm"
+            >
               <div className="flex items-center justify-between">
                 <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                   <CalendarClock className="h-4 w-4 text-[#C59B42]" />
@@ -1114,7 +1545,7 @@ export function GTourSection({ data }: GTourSectionProps) {
         </div>
 
         {/* Right 4 cols: Season Standings */}
-        <div className="min-w-0 lg:col-span-4">
+        <div id="gtour-sec-standings" className="min-w-0 scroll-mt-36 lg:col-span-4">
           <div className="sticky top-28 rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">

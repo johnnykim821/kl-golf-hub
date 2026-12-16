@@ -161,6 +161,7 @@ def parse_group_pairings(raw: Any) -> list[dict[str, Any]]:
                 {
                     "nameKr": nm or enm or cnm,
                     "nameEn": enm,
+                    "nameCn": cnm,
                     "country": ctry,
                     "isStar": "1" if nm in STAR_NAMES else "",
                 }
