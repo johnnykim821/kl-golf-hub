@@ -1774,6 +1774,16 @@
       ],
       "upcomingEvents": [
         {
+          "id": "golfzon-china-open-2026",
+          "nameZh": "2026 GOLFZON CHINA OPEN (글로벌 하이브리드)",
+          "nameEn": "2026 GOLFZON CHINA OPEN",
+          "dates": "2026-12-17 ~ 12-20",
+          "venue": "중국 청두 골프존 시티골프 3호점 (하이브리드 18홀)",
+          "purse": "총상금 약 40억 원 (우승 약 10억 원)",
+          "status": "UPCOMING",
+          "highlight": "13개국 170명 출전! 임성재·장유빈·김홍택·황유민·이동은·최나연 등 총출동. 4R 72홀 스트로크 (매일 12~18시 KST / 11~17시 MYT 생중계)."
+        },
+        {
           "id": "gtour-2027-1",
           "nameZh": "2027 신한투자증권 GTOUR 1차 대회",
           "nameEn": "2027 시즌 개막전",
@@ -2008,6 +2018,16 @@
         }
       ],
       "upcomingEvents": [
+        {
+          "id": "golfzon-china-open-2026",
+          "nameZh": "2026 GOLFZON CHINA OPEN (글로벌 하이브리드)",
+          "nameEn": "2026 GOLFZON CHINA OPEN",
+          "dates": "2026-12-17 ~ 12-20",
+          "venue": "중국 청두 골프존 시티골프 3호점 (하이브리드 18홀)",
+          "purse": "총상금 약 40억 원 (우승 약 10억 원)",
+          "status": "UPCOMING",
+          "highlight": "13개국 170명 출전! 임성재·장유빈·김홍택·황유민·이동은·최나연 등 총출동. 4R 72홀 스트로크 (매일 12~18시 KST / 11~17시 MYT 생중계)."
+        },
         {
           "id": "wgtour-2026-champ-up",
           "nameZh": "2026 롯데렌터카 WGTOUR 챔피언십",

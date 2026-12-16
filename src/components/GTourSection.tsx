@@ -9,8 +9,79 @@ import {
   ChevronDown,
   ChevronUp,
   MonitorPlay,
+  Globe,
+  Tv,
+  Users,
+  Sparkles,
 } from 'lucide-react';
 import type { RankingsData, TourId } from '../types';
+
+type GTourSubTab = TourId | 'CHINA_OPEN';
+
+const CHINA_OPEN_HEADLINERS = [
+  {
+    name: '임성재',
+    tour: 'PGA 투어',
+    tag: 'PGA 통산 2승 · 한국 남자 간판',
+    accent: 'border-[#C59B42]/60 bg-[#FAF7EE]',
+  },
+  {
+    name: '황유민',
+    tour: 'KLPGA 투어',
+    tag: '돌격대장 · 인기상 & 장타 스타',
+    accent: 'border-rose-200 bg-rose-50/50',
+  },
+  {
+    name: '장유빈',
+    tour: 'KPGA 투어',
+    tag: '제네시스 대상 출신 · 장타 에이스',
+    accent: 'border-sky-200 bg-sky-50/50',
+  },
+  {
+    name: '김홍택',
+    tour: 'KPGA · GTOUR',
+    tag: 'GTOUR 통산 최다승 · 스크린 황제',
+    accent: 'border-emerald-200 bg-emerald-50/50',
+  },
+  {
+    name: '이동은',
+    tour: 'KLPGA 투어',
+    tag: '장타 신예 · 차세대 파워 히터',
+    accent: 'border-indigo-200 bg-indigo-50/50',
+  },
+  {
+    name: '최나연',
+    tour: 'LPGA 레전드',
+    tag: 'LPGA 통산 9승 · US여자오픈 챔피언',
+    accent: 'border-amber-200 bg-amber-50/50',
+  },
+] as const;
+
+const CHINA_OPEN_ROUNDS = [
+  { round: '1R', date: '2026.12.17 (목)', desc: '1라운드 18홀 스트로크 (전원 출전)', kst: '12:00 ~ 18:00 KST', myt: '11:00 ~ 17:00 MYT' },
+  { round: '2R', date: '2026.12.18 (금)', desc: '2라운드 종료 후 컷오프 적용', kst: '12:00 ~ 18:00 KST', myt: '11:00 ~ 17:00 MYT' },
+  { round: '3R', date: '2026.12.19 (토)', desc: '무빙데이 3라운드 (본선 진출자)', kst: '12:00 ~ 18:00 KST', myt: '11:00 ~ 17:00 MYT' },
+  { round: 'FR', date: '2026.12.20 (일)', desc: '최종 결선 4라운드 · 우승상금 약 10억 원', kst: '12:00 ~ 18:00 KST', myt: '11:00 ~ 17:00 MYT' },
+] as const;
+
+function getChinaOpenStatus(): { badge: string; isLive: boolean; isFeaturedWeek: boolean } {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  const today = `${y}-${m}-${d}`;
+  if (today < '2026-12-17') {
+    const diff = Math.max(
+      1,
+      Math.round((Date.UTC(2026, 11, 17) - Date.UTC(y, now.getMonth(), now.getDate())) / 86_400_000),
+    );
+    return { badge: `D-${diff}`, isLive: false, isFeaturedWeek: today >= '2026-12-10' };
+  }
+  if (today <= '2026-12-20') {
+    return { badge: 'LIVE 진행중', isLive: true, isFeaturedWeek: true };
+  }
+  return { badge: '대회 종료 · FINAL', isLive: false, isFeaturedWeek: false };
+}
 
 interface GTourSectionProps {
   data: RankingsData;
@@ -25,16 +96,22 @@ function scoreColorClass(score: string): string {
 
 export function GTourSection({ data }: GTourSectionProps) {
   const koreanTours = data.tours.filter((t) => t.id === 'GTOUR' || t.id === 'WGTOUR');
-  const [selectedTourId, setSelectedTourId] = useState<TourId>('GTOUR');
+  const chinaOpenStatus = getChinaOpenStatus();
+  const [selectedTourId, setSelectedTourId] = useState<GTourSubTab>(() =>
+    chinaOpenStatus.isFeaturedWeek ? 'CHINA_OPEN' : 'GTOUR',
+  );
   const [eventView, setEventView] = useState<'ALL' | 'PAST' | 'UPCOMING'>('ALL');
   const [selectedBoardIdx, setSelectedBoardIdx] = useState(0);
   const [showAllLeaders, setShowAllLeaders] = useState(false);
 
+  const isChinaOpenTab = selectedTourId === 'CHINA_OPEN';
   const activeTour = koreanTours.find((t) => t.id === selectedTourId) || koreanTours[0];
 
   if (!activeTour) {
     return null;
   }
+
+  const chinaOpenPosterUrl = `${import.meta.env.BASE_URL}gtour/golfzon-china-open-2026.jpg`;
 
   const activeBoards = activeTour.liveTournaments ?? [];
   const activeBoard = activeBoards[selectedBoardIdx] ?? activeBoards[0] ?? null;
@@ -55,10 +132,10 @@ export function GTourSection({ data }: GTourSectionProps) {
               <span>🇰🇷 골프존 스크린 프로 투어 · GOLFZON TWOVISION NX+</span>
             </div>
             <h2 className="mt-2 text-2xl font-bold text-[#0E3B2B]">
-              신한투자증권 GTOUR · 롯데렌터카 WGTOUR
+              신한투자증권 GTOUR · 롯데렌터카 WGTOUR · GOLFZON CHINA OPEN
             </h2>
             <p className="mt-1 text-xs text-[#54685D]">
-              대전 골프존조이마루 경기장에서 열리는 대한민국 공식 스크린골프 프로투어 대회 결과, 일정 및 시즌 포인트 순위
+              대한민국 공식 스크린골프 프로투어(GTOUR / WGTOUR) 및 13개국 170명이 출전하는 글로벌 하이브리드 투어 GOLFZON CHINA OPEN
             </p>
           </div>
           <div className="rounded-xl border border-[#C59B42]/40 bg-[#FAF7EE] px-3.5 py-2.5 text-left text-xs md:text-right">
@@ -68,11 +145,35 @@ export function GTourSection({ data }: GTourSectionProps) {
           </div>
         </div>
 
-        {/* GTOUR / WGTOUR Switcher + Filter */}
+        {/* GTOUR / WGTOUR / GOLFZON CHINA OPEN Switcher + Filter */}
         <div className="mt-5 flex flex-col gap-3 border-t border-[#14533C]/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedTourId('CHINA_OPEN')}
+              className={`cursor-pointer inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                isChinaOpenTab
+                  ? 'bg-gradient-to-r from-[#0B2A5B] to-[#14438A] text-white shadow-sm ring-1 ring-[#F5C542]/70'
+                  : 'border border-blue-200 bg-blue-50/70 text-[#0B2A5B] hover:border-[#F5C542]'
+              }`}
+            >
+              <Globe className="h-3.5 w-3.5 text-[#F5C542]" />
+              <span>GOLFZON CHINA OPEN</span>
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
+                  chinaOpenStatus.isLive
+                    ? 'bg-rose-500 text-white'
+                    : isChinaOpenTab
+                      ? 'bg-[#F5C542] text-[#0B2A5B]'
+                      : 'bg-[#0B2A5B] text-[#F5C542]'
+                }`}
+              >
+                {chinaOpenStatus.badge}
+              </span>
+            </button>
+
             {koreanTours.map((tour) => {
-              const active = tour.id === activeTour.id;
+              const active = !isChinaOpenTab && tour.id === activeTour.id;
               return (
                 <button
                   key={tour.id}
@@ -101,32 +202,231 @@ export function GTourSection({ data }: GTourSectionProps) {
             })}
           </div>
 
-          <div className="inline-flex self-start rounded-xl border border-[#14533C]/15 bg-[#FAF8F2] p-1 text-xs sm:self-auto">
-            {(
-              [
-                { id: 'ALL', label: '전체 일정' },
-                { id: 'PAST', label: '최근 결과' },
-                { id: 'UPCOMING', label: '예정 대회' },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setEventView(opt.id)}
-                className={`cursor-pointer rounded-lg px-3 py-1 font-semibold transition ${
-                  eventView === opt.id
-                    ? 'bg-white text-[#0E3B2B] shadow-sm'
-                    : 'text-[#5B6E64] hover:text-[#0E3B2B]'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
+          {!isChinaOpenTab && (
+            <div className="inline-flex self-start rounded-xl border border-[#14533C]/15 bg-[#FAF8F2] p-1 text-xs sm:self-auto">
+              {(
+                [
+                  { id: 'ALL', label: '전체 일정' },
+                  { id: 'PAST', label: '최근 결과' },
+                  { id: 'UPCOMING', label: '예정 대회' },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setEventView(opt.id)}
+                  className={`cursor-pointer rounded-lg px-3 py-1 font-semibold transition ${
+                    eventView === opt.id
+                      ? 'bg-white text-[#0E3B2B] shadow-sm'
+                      : 'text-[#5B6E64] hover:text-[#0E3B2B]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Latest / Featured GTOUR Leaderboard Card */}
+      {/* Dedicated GOLFZON CHINA OPEN 2026 Global Hybrid Tournament Showcase */}
+      {isChinaOpenTab ? (
+        <div className="space-y-6">
+          {/* Official Poster + Core Info Hero Card */}
+          <div className="overflow-hidden rounded-2xl border border-blue-900/20 bg-white shadow-md">
+            <div className="bg-gradient-to-br from-[#0A224E] via-[#0F3573] to-[#0A1E44] p-4 text-white sm:p-6">
+              <div className="grid items-center gap-6 lg:grid-cols-12">
+                {/* Official Event Poster */}
+                <div className="mx-auto w-full max-w-[300px] lg:col-span-4 lg:max-w-none">
+                  <div className="overflow-hidden rounded-2xl border-2 border-[#F5C542]/60 bg-[#0A224E] shadow-xl">
+                    <img
+                      src={chinaOpenPosterUrl}
+                      alt="2026 GOLFZON CHINA OPEN 공식 포스터"
+                      className="block h-auto w-full object-cover"
+                    />
+                  </div>
+                </div>
+
+                {/* Official Tournament Details (Native Korean) */}
+                <div className="min-w-0 space-y-4 lg:col-span-8">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#F5C542] px-3 py-1 text-[11px] font-extrabold text-[#0A224E]">
+                      <Sparkles className="h-3.5 w-3.5" />
+                      GLOBAL HYBRID GOLF TOUR
+                    </span>
+                    <span
+                      className={`rounded-full px-3 py-1 text-[11px] font-extrabold ${
+                        chinaOpenStatus.isLive
+                          ? 'bg-rose-500 text-white'
+                          : 'bg-white/15 text-[#F5D687]'
+                      }`}
+                    >
+                      {chinaOpenStatus.badge} · 2026.12.17(목) ~ 12.20(일)
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-2xl font-black tracking-tight text-white sm:text-3xl">
+                      2026 GOLFZON CHINA OPEN
+                    </h3>
+                    <p className="mt-1.5 text-sm font-semibold text-blue-100">
+                      13개국 170명의 최정상급 프로·아마추어 선수가 격돌하는 초대형 도심형 하이브리드 골프 대회
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    <div className="rounded-xl border border-white/15 bg-white/10 p-3">
+                      <div className="text-[11px] font-bold text-[#F5D687]">💰 총상금 / 우승상금</div>
+                      <div className="mt-1 text-sm font-extrabold text-white">
+                        총상금 약 40억 원 (2,000만 위안)
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-blue-100/90">
+                        우승상금 약 10억 원 (500만 위안)
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-white/15 bg-white/10 p-3">
+                      <div className="text-[11px] font-bold text-[#F5D687]">📍 개최 장소</div>
+                      <div className="mt-1 text-sm font-extrabold text-white">
+                        골프존 시티골프 3호점 청두점
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-blue-100/90">
+                        중국 쓰촨성 청두 · 도심형 실내 18홀 하이브리드
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-white/15 bg-white/10 p-3">
+                      <div className="text-[11px] font-bold text-[#F5D687]">⛳ 경기 방식 (하이브리드)</div>
+                      <div className="mt-1 text-xs font-bold leading-relaxed text-white">
+                        4라운드 72홀 스트로크 · 2R 후 컷오프
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-blue-100/90">
+                        티샷·롱게임은 스크린(투비전NX+), 어프로치·퍼팅은 실제 그린
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-white/15 bg-white/10 p-3">
+                      <div className="flex items-center gap-1 text-[11px] font-bold text-[#F5D687]">
+                        <Tv className="h-3.5 w-3.5" />
+                        <span>생중계 안내 (매일 LIVE)</span>
+                      </div>
+                      <div className="font-mono-num mt-1 text-xs font-extrabold text-white">
+                        🇰🇷 12:00 ~ 18:00 KST · 🇲🇾 11:00 ~ 17:00 MYT
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-blue-100/90">
+                        Screen GOLFZON · SBS Golf · YouTube 골프존채널 · NAVER SPORTS
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <a
+                      href="https://www.youtube.com/@GOLFZON_OFFICIAL"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition hover:bg-rose-500"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      YouTube 골프존채널 생중계
+                    </a>
+                    <a
+                      href="https://www.golfzon-chinaopen.com/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#F5C542] px-3.5 py-2 text-xs font-extrabold text-[#0A224E] shadow-sm transition hover:bg-[#f7d265]"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      대회 공식 홈페이지
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Featured Korean & Global Headliners + 4-Round Broadcast Schedule */}
+          <div className="grid gap-6 lg:grid-cols-12">
+            {/* Left 7 cols: Featured Players */}
+            <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5 lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
+                  <Users className="h-4 w-4 text-[#0F3573]" />
+                  주요 출전 스타 선수 (한국 대표 · 포스터 메인)
+                </h3>
+                <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-[#0F3573]">
+                  전 세계 13개국 170명 출전
+                </span>
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {CHINA_OPEN_HEADLINERS.map((p) => (
+                  <div
+                    key={p.name}
+                    className={`rounded-xl border p-3.5 transition ${p.accent}`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-extrabold text-[#0E3B2B]">🇰🇷 {p.name}</span>
+                      <span className="rounded-md bg-white/90 px-2 py-0.5 text-[10px] font-bold text-[#0F3573] ring-1 ring-slate-200">
+                        {p.tour}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs font-medium text-[#354B40]">{p.tag}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-4 rounded-xl border border-[#14533C]/12 bg-[#FAF8F2] p-3.5 text-xs text-[#354B40]">
+                <span className="font-bold text-[#0E3B2B]">그 외 주요 한국 출전 선수：</span>
+                <span>
+                  정찬민, 배용준(KPGA), 이미향, 최운정(LPGA) 등 한국·중국·아시아·미주·유럽 5개 권역 예선 통과 프로 및 아마추어 최정상급 선수 총 170명 격돌
+                </span>
+              </div>
+            </div>
+
+            {/* Right 5 cols: 4-Round Schedule */}
+            <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5 lg:col-span-5">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
+                  <CalendarClock className="h-4 w-4 text-[#C59B42]" />
+                  라운드별 경기 및 중계 일정
+                </h3>
+                <span className="rounded-full bg-[#FAF2DC] px-2.5 py-0.5 text-[11px] font-bold text-[#7A5913]">
+                  4R 72홀
+                </span>
+              </div>
+
+              <div className="mt-4 space-y-2.5">
+                {CHINA_OPEN_ROUNDS.map((r) => (
+                  <div
+                    key={r.round}
+                    className="rounded-xl border border-[#14533C]/12 bg-[#FCFBF8] p-3"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono-num rounded-md bg-[#0B2A5B] px-2 py-0.5 text-[11px] font-extrabold text-[#F5C542]">
+                          {r.round}
+                        </span>
+                        <span className="font-mono-num text-xs font-extrabold text-[#0E3B2B]">
+                          {r.date}
+                        </span>
+                      </div>
+                      <span className="font-mono-num text-[10px] font-bold text-rose-600">
+                        LIVE
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs font-semibold text-[#354B40]">{r.desc}</p>
+                    <div className="font-mono-num mt-1 text-[10px] text-[#5B6E64]">
+                      🇰🇷 {r.kst} · 🇲🇾 {r.myt}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Latest / Featured GTOUR Leaderboard Card */}
       {activeBoard && (
         <div className="overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-white shadow-md">
           <div className="bg-gradient-to-r from-[#0E3B2B] via-[#14533C] to-[#0B2D21] px-4 py-4 text-white sm:px-5">
@@ -457,6 +757,8 @@ export function GTourSection({ data }: GTourSectionProps) {
           </div>
         </div>
       </div>
+        </>
+      )}
     </section>
   );
 }
