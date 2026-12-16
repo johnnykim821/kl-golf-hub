@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Trophy,
   CalendarClock,
@@ -13,10 +13,88 @@ import {
   Tv,
   Users,
   Sparkles,
+  RefreshCw,
+  Search,
 } from 'lucide-react';
 import type { RankingsData, TourId } from '../types';
 
 type GTourSubTab = TourId | 'CHINA_OPEN';
+
+interface ChinaOpenLeaderRow {
+  playerCode: string;
+  pos: string;
+  rankNum: number;
+  nameKr: string;
+  nameEn: string;
+  nameCn: string;
+  country: string;
+  total: string;
+  thru: string;
+  rounds: string[];
+  startHole: number;
+  isCut: boolean;
+  isStar: boolean;
+}
+
+interface ChinaOpenPairingPlayer {
+  nameKr: string;
+  nameEn: string;
+  country: string;
+  isStar: string;
+}
+
+interface ChinaOpenPairingGroup {
+  groupNo: number;
+  roomNumber: string;
+  startTime: string;
+  startHole: number;
+  hasStar: boolean;
+  players: ChinaOpenPairingPlayer[];
+}
+
+interface ChinaOpenLivePayload {
+  updatedAt: string;
+  sourceUpdatedAt: string;
+  gameName: string;
+  status: string;
+  currentRound: number;
+  activeScoreRound: number;
+  scoreRounds: number[];
+  groupRounds: number[];
+  roundDates: string[];
+  cutScore: number;
+  totalPlayers: number;
+  leaderboard: ChinaOpenLeaderRow[];
+  pairingsByRound: Record<string, ChinaOpenPairingGroup[]>;
+}
+
+const ISO2_FLAG: Record<string, string> = {
+  KR: '🇰🇷',
+  CN: '🇨🇳',
+  JP: '🇯🇵',
+  TH: '🇹🇭',
+  US: '🇺🇸',
+  VN: '🇻🇳',
+  SG: '🇸🇬',
+  MY: '🇲🇾',
+  ID: '🇮🇩',
+  IN: '🇮🇳',
+  PH: '🇵🇭',
+  ZA: '🇿🇦',
+  RU: '🇷🇺',
+  AU: '🇦🇺',
+  CA: '🇨🇦',
+  TW: '🇹🇼',
+  HK: '🇭🇰',
+  'GB-ENG': '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+  GB: '🇬🇧',
+  UK: '🇬🇧',
+};
+
+function flagForCountry(code: string): string {
+  const up = (code || '').toUpperCase();
+  return ISO2_FLAG[up] || '⛳';
+}
 
 const CHINA_OPEN_HEADLINERS = [
   {
@@ -104,8 +182,61 @@ export function GTourSection({ data }: GTourSectionProps) {
   const [selectedBoardIdx, setSelectedBoardIdx] = useState(0);
   const [showAllLeaders, setShowAllLeaders] = useState(false);
 
+  // Live / Daily GOLFZON China Open data (loaded from public/data/golfzon-china-open.json)
+  const [chinaOpenData, setChinaOpenData] = useState<ChinaOpenLivePayload | null>(null);
+  const [chinaOpenLoading, setChinaOpenLoading] = useState(false);
+  const [chinaLbFilter, setChinaLbFilter] = useState<'ALL' | 'KR' | 'STARS'>('ALL');
+  const [chinaLbSearch, setChinaLbSearch] = useState('');
+  const [chinaShowAllRows, setChinaShowAllRows] = useState(false);
+  const [chinaPairingRound, setChinaPairingRound] = useState<string>('1');
+  const [chinaPairingStarsOnly, setChinaPairingStarsOnly] = useState(true);
+
   const isChinaOpenTab = selectedTourId === 'CHINA_OPEN';
   const activeTour = koreanTours.find((t) => t.id === selectedTourId) || koreanTours[0];
+
+  const loadChinaOpenData = useCallback(async () => {
+    setChinaOpenLoading(true);
+    try {
+      const url = `${import.meta.env.BASE_URL}data/golfzon-china-open.json?t=${Date.now()}`;
+      const resp = await fetch(url, { cache: 'no-store' });
+      if (!resp.ok) return;
+      const json = (await resp.json()) as ChinaOpenLivePayload;
+      setChinaOpenData(json);
+    } catch {
+      // keep previous snapshot on transient failure
+    } finally {
+      setChinaOpenLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isChinaOpenTab) return;
+    void loadChinaOpenData();
+    const timer = window.setInterval(() => {
+      void loadChinaOpenData();
+    }, 180_000);
+    return () => window.clearInterval(timer);
+  }, [isChinaOpenTab, loadChinaOpenData]);
+
+  const filteredChinaLeaderboard = useMemo(() => {
+    const rows = chinaOpenData?.leaderboard ?? [];
+    const q = chinaLbSearch.trim().toLowerCase();
+    return rows.filter((r) => {
+      if (chinaLbFilter === 'KR' && r.country !== 'KR') return false;
+      if (chinaLbFilter === 'STARS' && !r.isStar) return false;
+      if (!q) return true;
+      return `${r.nameKr} ${r.nameEn} ${r.nameCn} ${r.country}`.toLowerCase().includes(q);
+    });
+  }, [chinaOpenData?.leaderboard, chinaLbFilter, chinaLbSearch]);
+
+  const visibleChinaRows = chinaShowAllRows
+    ? filteredChinaLeaderboard
+    : filteredChinaLeaderboard.slice(0, 20);
+
+  const visibleChinaPairings = useMemo(() => {
+    const list = chinaOpenData?.pairingsByRound?.[chinaPairingRound] ?? [];
+    return chinaPairingStarsOnly ? list.filter((g) => g.hasStar) : list;
+  }, [chinaOpenData?.pairingsByRound, chinaPairingRound, chinaPairingStarsOnly]);
 
   if (!activeTour) {
     return null;
@@ -343,6 +474,280 @@ export function GTourSection({ data }: GTourSectionProps) {
               </div>
             </div>
           </div>
+
+          {/* Live / Daily Official Leaderboard Card (Auto-updated every 20 min on Dec 17-20) */}
+          <div className="overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-white shadow-md">
+            <div className="bg-gradient-to-r from-[#0E3B2B] via-[#14533C] to-[#0B2D21] px-4 py-4 text-white sm:px-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#F5C542] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0A224E]">
+                      <Trophy className="h-3 w-3" />
+                      {chinaOpenData && chinaOpenData.leaderboard.length > 0
+                        ? `실시간 · 일일 리더보드 (${chinaOpenData.activeScoreRound}R)`
+                        : '실시간 · 일일 리더보드 (개막 대기)'}
+                    </span>
+                    {chinaOpenData && (
+                      <span className="font-mono-num rounded-full bg-white/12 px-2.5 py-0.5 text-[10px] font-semibold text-[#E5C16C]">
+                        출전 {chinaOpenData.totalPlayers}명 · 업데이트 {chinaOpenData.updatedAt}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="mt-1.5 text-base font-extrabold text-white sm:text-lg">
+                    2026 GOLFZON CHINA OPEN 공식 순위표
+                  </h3>
+                </div>
+
+                <button
+                  type="button"
+                  disabled={chinaOpenLoading}
+                  onClick={() => void loadChinaOpenData()}
+                  className="cursor-pointer inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl bg-[#F5C542] px-3.5 py-2 text-xs font-extrabold text-[#0A224E] shadow-sm transition hover:bg-[#f7d265] disabled:opacity-60 sm:self-auto"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${chinaOpenLoading ? 'animate-spin' : ''}`} />
+                  {chinaOpenLoading ? '불러오는 중...' : '리더보드 새로고침'}
+                </button>
+              </div>
+            </div>
+
+            {chinaOpenData && chinaOpenData.leaderboard.length > 0 ? (
+              <div>
+                {/* Filter & Search Bar */}
+                <div className="flex flex-col gap-2.5 border-b border-[#14533C]/12 bg-[#FAF8F2] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-wrap gap-1.5">
+                    {(
+                      [
+                        { id: 'ALL', label: `전체 (${chinaOpenData.leaderboard.length})` },
+                        {
+                          id: 'KR',
+                          label: `🇰🇷 한국 선수 (${chinaOpenData.leaderboard.filter((r) => r.country === 'KR').length})`,
+                        },
+                        {
+                          id: 'STARS',
+                          label: `⭐ 주요 스타 (${chinaOpenData.leaderboard.filter((r) => r.isStar).length})`,
+                        },
+                      ] as const
+                    ).map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => {
+                          setChinaLbFilter(f.id);
+                          setChinaShowAllRows(false);
+                        }}
+                        className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                          chinaLbFilter === f.id
+                            ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-xs'
+                            : 'border border-[#14533C]/15 bg-white text-[#354B40] hover:border-[#C59B42]'
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="relative w-full sm:w-56">
+                    <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64786D]" />
+                    <input
+                      type="search"
+                      value={chinaLbSearch}
+                      onChange={(e) => setChinaLbSearch(e.target.value)}
+                      placeholder="선수 이름 검색 (예: 임성재, 황유민)"
+                      className="w-full rounded-lg border border-[#14533C]/20 bg-white py-1.5 pl-8 pr-3 text-base text-[#14251D] placeholder:text-[#8A9A91] focus:border-[#0E3B2B] focus:outline-none sm:text-xs"
+                    />
+                  </div>
+                </div>
+
+                {/* Mobile-friendly Zero-Horizontal-Scroll Table */}
+                <table className="w-full table-fixed border-collapse text-left text-xs sm:table-auto">
+                  <thead>
+                    <tr className="border-b border-[#14533C]/12 bg-[#FCFBF8] text-[10.5px] font-bold text-[#4A5E53] sm:text-[11px]">
+                      <th className="w-11 px-2 py-2.5 sm:w-14 sm:px-4">순위</th>
+                      <th className="px-1.5 py-2.5 sm:px-3">선수</th>
+                      <th className="hidden px-2 py-2.5 text-center sm:table-cell">1R</th>
+                      <th className="hidden px-2 py-2.5 text-center sm:table-cell">2R</th>
+                      <th className="hidden px-2 py-2.5 text-center md:table-cell">3R</th>
+                      <th className="hidden px-2 py-2.5 text-center md:table-cell">4R</th>
+                      <th className="w-11 px-1 py-2.5 text-center sm:w-auto sm:px-3">Thru</th>
+                      <th className="w-12 px-2 py-2.5 text-right sm:w-auto sm:px-4">합계</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visibleChinaRows.map((row, idx) => (
+                      <tr
+                        key={`${row.playerCode}-${idx}`}
+                        className={`border-b border-[#14533C]/8 transition hover:bg-[#FAF7EE] ${
+                          row.isStar
+                            ? 'bg-blue-50/45'
+                            : idx === 0 && chinaLbFilter === 'ALL' && !chinaLbSearch
+                              ? 'bg-[#FAF7EE]/75'
+                              : ''
+                        }`}
+                      >
+                        <td className="font-mono-num px-2 py-2.5 text-[11px] font-extrabold text-[#0E3B2B] sm:px-4 sm:text-xs">
+                          {row.pos}
+                        </td>
+                        <td className="min-w-0 px-1.5 py-2.5 sm:px-3">
+                          <div className="flex min-w-0 items-center gap-1.5">
+                            <span className="shrink-0 text-sm leading-none">
+                              {flagForCountry(row.country)}
+                            </span>
+                            <span className="truncate font-bold text-[#14251D]">
+                              {row.nameKr}
+                              {row.startHole >= 10 ? '*' : ''}
+                            </span>
+                            {row.isStar && (
+                              <span className="hidden shrink-0 rounded bg-[#0B2A5B] px-1.5 py-0.5 text-[9px] font-bold text-[#F5C542] sm:inline">
+                                STAR
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="font-mono-num hidden px-2 py-2.5 text-center text-[#5B6E64] sm:table-cell">
+                          {row.rounds[0] ?? '-'}
+                        </td>
+                        <td className="font-mono-num hidden px-2 py-2.5 text-center text-[#5B6E64] sm:table-cell">
+                          {row.rounds[1] ?? '-'}
+                        </td>
+                        <td className="font-mono-num hidden px-2 py-2.5 text-center text-[#5B6E64] md:table-cell">
+                          {row.rounds[2] ?? '-'}
+                        </td>
+                        <td className="font-mono-num hidden px-2 py-2.5 text-center text-[#5B6E64] md:table-cell">
+                          {row.rounds[3] ?? '-'}
+                        </td>
+                        <td className="font-mono-num px-1 py-2.5 text-center text-[11px] font-semibold text-[#4A5E53] sm:px-3 sm:text-xs">
+                          {row.thru}
+                        </td>
+                        <td
+                          className={`font-mono-num px-2 py-2.5 text-right text-xs sm:px-4 sm:text-sm ${scoreColorClass(
+                            row.total,
+                          )}`}
+                        >
+                          {row.total}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+
+                {filteredChinaLeaderboard.length > 20 && (
+                  <div className="border-t border-[#14533C]/10 bg-[#FCFBF8] px-4 py-2.5 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setChinaShowAllRows((v) => !v)}
+                      className="cursor-pointer inline-flex items-center gap-1 text-xs font-bold text-[#0E3B2B] hover:text-[#9B7218]"
+                    >
+                      {chinaShowAllRows ? (
+                        <>
+                          <ChevronUp className="h-3.5 w-3.5" />
+                          상위 20명만 보기
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown className="h-3.5 w-3.5" />
+                          전체 {filteredChinaLeaderboard.length}명 보기
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="p-5 text-center">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-extrabold text-amber-800 ring-1 ring-amber-200">
+                  <CalendarClock className="h-3.5 w-3.5" />
+                  12월 17일(목) 1R 티오프 후 실시간 리더보드 자동 개시
+                </div>
+                <p className="mt-2 text-xs text-[#5B6E64]">
+                  대회 기간(12.17~20) 중 매일 12:00~20:00 KST(말레이시아 11:00~19:00) 20분 간격으로 golfzon-chinaopen.com 공식 스코어를 자동 동기화합니다. 아래에서 확정된 1R·2R 공식 조편성 및 티타임을 미리 확인하세요!
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Official Round 1 & Round 2 Pairings / Tee Times (LIVE from golfzon-chinaopen.com) */}
+          {chinaOpenData && Object.keys(chinaOpenData.pairingsByRound || {}).length > 0 && (
+            <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
+                    <Users className="h-4 w-4 text-[#0F3573]" />
+                    공식 조편성 및 티타임 (golfzon-chinaopen.com)
+                  </h3>
+                  <p className="mt-0.5 text-[11px] text-[#5B6E64]">
+                    표기 시간은 대회 현지(중국/말레이시아 MYT 동일) 기준 티오프 시간 · 한국시간은 +1시간
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex rounded-xl border border-[#14533C]/15 bg-[#FAF8F2] p-0.5 text-xs">
+                    {Object.keys(chinaOpenData.pairingsByRound).map((rnd) => (
+                      <button
+                        key={rnd}
+                        type="button"
+                        onClick={() => setChinaPairingRound(rnd)}
+                        className={`cursor-pointer rounded-lg px-3 py-1 font-bold transition ${
+                          chinaPairingRound === rnd
+                            ? 'bg-[#0B2A5B] text-[#F5C542] shadow-xs'
+                            : 'text-[#5B6E64] hover:text-[#0E3B2B]'
+                        }`}
+                      >
+                        {rnd}R 조편성
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setChinaPairingStarsOnly((v) => !v)}
+                    className={`cursor-pointer rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                      chinaPairingStarsOnly
+                        ? 'bg-[#FAF2DC] text-[#7A5913] ring-1 ring-[#C59B42]/50'
+                        : 'border border-[#14533C]/15 bg-white text-[#354B40]'
+                    }`}
+                  >
+                    {chinaPairingStarsOnly ? '⭐ 주요 스타 조만 보기 (켜짐)' : '전체 조 보기 중'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {visibleChinaPairings.map((grp) => (
+                  <div
+                    key={`${chinaPairingRound}-${grp.groupNo}`}
+                    className={`rounded-xl border p-3 ${
+                      grp.hasStar
+                        ? 'border-[#C59B42]/55 bg-[#FAF7EE]/75'
+                        : 'border-[#14533C]/12 bg-[#FCFBF8]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="font-mono-num font-extrabold text-[#0B2A5B]">
+                        {grp.groupNo}조 · ⏰ {grp.startTime}
+                      </span>
+                      <span className="font-mono-num rounded bg-white px-1.5 py-0.5 text-[10px] font-bold text-[#5B6E64] ring-1 ring-slate-200">
+                        Room {grp.roomNumber || grp.groupNo}
+                      </span>
+                    </div>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {grp.players.map((p, idx) => (
+                        <span
+                          key={`${grp.groupNo}-${idx}`}
+                          className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold ${
+                            p.isStar
+                              ? 'bg-[#0B2A5B] text-[#F5C542] shadow-2xs'
+                              : 'bg-white text-[#1E3328] ring-1 ring-[#14533C]/12'
+                          }`}
+                        >
+                          <span>{flagForCountry(p.country)}</span>
+                          <span>{p.nameKr}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Featured Korean & Global Headliners + 4-Round Broadcast Schedule */}
           <div className="grid gap-6 lg:grid-cols-12">

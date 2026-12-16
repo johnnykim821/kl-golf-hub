@@ -1,0 +1,2808 @@
+{
+  "updatedAt": "2026-12-16 13:33 MYT",
+  "sourceUpdatedAt": "2026-12-16T05:05:02.060Z",
+  "gameName": "2026 골프존 차이나 오픈",
+  "status": "before",
+  "currentRound": 2,
+  "activeScoreRound": 0,
+  "scoreRounds": [],
+  "groupRounds": [
+    1,
+    2
+  ],
+  "roundDates": [
+    "2026.12.17",
+    "2026.12.18"
+  ],
+  "roundsMeta": [
+    {
+      "roundNo": 1,
+      "status": "before"
+    },
+    {
+      "roundNo": 2,
+      "status": "before"
+    }
+  ],
+  "cutScore": 0,
+  "totalPlayers": 168,
+  "leaderboard": [],
+  "pairingsByRound": {
+    "1": [
+      {
+        "groupNo": 1,
+        "roomNumber": "1",
+        "startTime": "07:30",
+        "startHole": 1,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "박현석",
+            "nameEn": "PIAO Xuanxi",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "조지우",
+            "nameEn": "ZHAO Zhiyu",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "서영견",
+            "nameEn": "XU Yongjian",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "김한별",
+            "nameEn": "KIM Hanbyeol",
+            "country": "KR",
+            "isStar": "1"
+          }
+        ]
+      },
+      {
+        "groupNo": 8,
+        "roomNumber": "8",
+        "startTime": "07:30",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "장울문",
+            "nameEn": "ZHANG Yuwen",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "무적",
+            "nameEn": "WU Di",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "박령",
+            "nameEn": "BO Ning",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "위일우",
+            "nameEn": "WEI Tianyou",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 2,
+        "roomNumber": "2",
+        "startTime": "07:45",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "강승현",
+            "nameEn": "KANG Seung Hyun",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "왕주성",
+            "nameEn": "WANG Zhoucheng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "원성준",
+            "nameEn": "WON Sungjun",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "팽효빈",
+            "nameEn": "PENG Xiaobin",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 9,
+        "roomNumber": "9",
+        "startTime": "07:45",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "박민하",
+            "nameEn": "PARK Min ha",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "정청",
+            "nameEn": "JEONG Cheong",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "김성수",
+            "nameEn": "KIM Sungsoo",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "대군",
+            "nameEn": "DAI Jun",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 3,
+        "roomNumber": "3",
+        "startTime": "08:00",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "오규진",
+            "nameEn": "OH Kyujin",
+            "country": "PH",
+            "isStar": ""
+          },
+          {
+            "nameKr": "마준석",
+            "nameEn": "MA Junseok",
+            "country": "PH",
+            "isStar": ""
+          },
+          {
+            "nameKr": "예려민",
+            "nameEn": "RUI Limin",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이유선",
+            "nameEn": "LI Weixuan",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 10,
+        "roomNumber": "10",
+        "startTime": "08:00",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "시위령",
+            "nameEn": "CHAI Weining",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "방우",
+            "nameEn": "FANG Yu",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "나시나",
+            "nameEn": "LUO Xinlang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "정영달",
+            "nameEn": "ZHENG Yongda",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 4,
+        "roomNumber": "4",
+        "startTime": "08:15",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "금룡철",
+            "nameEn": "JIN Longzhe",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "악희봉",
+            "nameEn": "YUE Xifeng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "김강율",
+            "nameEn": "KIM Kangyul",
+            "country": "ID",
+            "isStar": ""
+          },
+          {
+            "nameKr": "박세중",
+            "nameEn": "PARK Sejoong",
+            "country": "KR",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 11,
+        "roomNumber": "11",
+        "startTime": "08:15",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "정의",
+            "nameEn": "DING Yi",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "왕효례",
+            "nameEn": "WANG Xiaoli",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "강정안",
+            "nameEn": "KANG Jing'an",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "후문호",
+            "nameEn": "HOU Wenhao",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 5,
+        "roomNumber": "5",
+        "startTime": "08:30",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "황강",
+            "nameEn": "HUANG Gang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이성룡",
+            "nameEn": "LI Chenglong",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "담표",
+            "nameEn": "TAN Biao",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "서성",
+            "nameEn": "SHU Xing",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 12,
+        "roomNumber": "12",
+        "startTime": "08:30",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "왕일걸",
+            "nameEn": "WANG Tianjie",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "장경진",
+            "nameEn": "JIANG Jingchen",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "장존걸",
+            "nameEn": "ZHANG Cunjie",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "포희",
+            "nameEn": "PU Xi",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 6,
+        "roomNumber": "6",
+        "startTime": "08:45",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "주평연",
+            "nameEn": "ZHOU Pingyan",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "금봉",
+            "nameEn": "JIN Feng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "유강",
+            "nameEn": "LIU Qiang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "원굉파",
+            "nameEn": "YUAN Hongbo",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 13,
+        "roomNumber": "13",
+        "startTime": "08:45",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "미개사화",
+            "nameEn": "MI Jiahe",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "후덕건",
+            "nameEn": "HOU Dejian",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이진경",
+            "nameEn": "LEE Jinkyung",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "MORZHEVILOV Aleksander",
+            "nameEn": "MORZHEVILOV Aleksander",
+            "country": "RU",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 7,
+        "roomNumber": "7",
+        "startTime": "09:00",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "하금",
+            "nameEn": "HE Qin",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "사시박",
+            "nameEn": "XIE Shipu",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "왕초",
+            "nameEn": "WANG Xiao",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "BUSTOS Jason",
+            "nameEn": "BUSTOS Jason",
+            "country": "US",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 14,
+        "roomNumber": "14",
+        "startTime": "09:00",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "염돈웅",
+            "nameEn": "YOUM Donwoong",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "쿠세 카노카",
+            "nameEn": "KANOKA Kuse",
+            "country": "JP",
+            "isStar": ""
+          },
+          {
+            "nameKr": "KEVIN Akbar",
+            "nameEn": "KEVIN Akbar",
+            "country": "ID",
+            "isStar": ""
+          },
+          {
+            "nameKr": "심현우",
+            "nameEn": "SIM Hyunwoo",
+            "country": "KR",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 15,
+        "roomNumber": "15",
+        "startTime": "11:15",
+        "startHole": 1,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "지한솔",
+            "nameEn": "JI Hansol",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "유효주",
+            "nameEn": "YOU Hyoju",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "농 테 아인",
+            "nameEn": "NONG THE ANH",
+            "country": "VN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "왕영걸",
+            "nameEn": "WANG Yingjie",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 22,
+        "roomNumber": "22",
+        "startTime": "11:15",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "류 명새",
+            "nameEn": "RYU MyoungSae",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "위안일",
+            "nameEn": "YUAN Tian",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이정웅",
+            "nameEn": "LEE Jeong ung",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "동장문",
+            "nameEn": "TONG Zhangwen",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 16,
+        "roomNumber": "16",
+        "startTime": "11:30",
+        "startHole": 1,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "이태희",
+            "nameEn": "LEE Taehee",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "히라이 토모아키",
+            "nameEn": "HIRAI Tomoaki",
+            "country": "JP",
+            "isStar": ""
+          },
+          {
+            "nameKr": "김찬우",
+            "nameEn": "KIM Chanwoo",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "장명초",
+            "nameEn": "ZHANG Mingchu",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 23,
+        "roomNumber": "23",
+        "startTime": "11:30",
+        "startHole": 10,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "홍현지",
+            "nameEn": "HONG Hyunji",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "KING James",
+            "nameEn": "KING James",
+            "country": "GB-ENG",
+            "isStar": ""
+          },
+          {
+            "nameKr": "조삼수",
+            "nameEn": "CAO Senshou",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "진민",
+            "nameEn": "QIN Min",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 17,
+        "roomNumber": "17",
+        "startTime": "11:45",
+        "startHole": 1,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "최운정",
+            "nameEn": "CHOI Chella",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "PATCHARAJUTAR Kongkraphan",
+            "nameEn": "PATCHARAJUTAR Kongkraphan",
+            "country": "TH",
+            "isStar": ""
+          },
+          {
+            "nameKr": "Ji Yuai",
+            "nameEn": "Ji Yuai",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "임이가",
+            "nameEn": "REN Yijia",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 24,
+        "roomNumber": "24",
+        "startTime": "11:45",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "FLORENCE Yvon Bisera",
+            "nameEn": "FLORENCE Yvon Bisera",
+            "country": "PH",
+            "isStar": ""
+          },
+          {
+            "nameKr": "RYAN Ang",
+            "nameEn": "RYAN Ang",
+            "country": "SG",
+            "isStar": ""
+          },
+          {
+            "nameKr": "최승빈",
+            "nameEn": "CHOI Seungbin",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "테라 유",
+            "nameEn": "TERA You",
+            "country": "JP",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 18,
+        "roomNumber": "18",
+        "startTime": "12:00",
+        "startHole": 1,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "배용준",
+            "nameEn": "BAE Yongjun",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "응우옌 띠엔 꾸언",
+            "nameEn": "NGUYEN TIEN QUAN",
+            "country": "VN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "ELS Brendan",
+            "nameEn": "ELS Brendan",
+            "country": "ZA",
+            "isStar": ""
+          },
+          {
+            "nameKr": "Jin Zihao",
+            "nameEn": "Jin Zihao",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 25,
+        "roomNumber": "25",
+        "startTime": "12:00",
+        "startHole": 10,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "이동은",
+            "nameEn": "LEE Dongeun",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "JARAVEE Boonchant",
+            "nameEn": "JARAVEE Boonchant",
+            "country": "TH",
+            "isStar": ""
+          },
+          {
+            "nameKr": "BORODIN Aleksandr",
+            "nameEn": "BORODIN Aleksandr",
+            "country": "RU",
+            "isStar": ""
+          },
+          {
+            "nameKr": "전홍하",
+            "nameEn": "QIAN Hongxia",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 19,
+        "roomNumber": "19",
+        "startTime": "12:15",
+        "startHole": 1,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "정찬민",
+            "nameEn": "JUNG Chanmin",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "리우 유",
+            "nameEn": "LIU Yu",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "최나연",
+            "nameEn": "CHOI Nayeon",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "PIESKO Doug",
+            "nameEn": "PIESKO Doug",
+            "country": "US",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 26,
+        "roomNumber": "26",
+        "startTime": "12:15",
+        "startHole": 10,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "장유빈",
+            "nameEn": "JANG Yubin",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "슈이 샹",
+            "nameEn": "Sui Xiang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "SADOM Kaewkanjana",
+            "nameEn": "SADOM Kaewkanjana",
+            "country": "TH",
+            "isStar": ""
+          },
+          {
+            "nameKr": "BARROWS Brandon",
+            "nameEn": "BARROWS Brandon",
+            "country": "US",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 20,
+        "roomNumber": "20",
+        "startTime": "12:30",
+        "startHole": 1,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "임성재",
+            "nameEn": "IM Sungjae",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "황유민",
+            "nameEn": "HWANG Youmin",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "자오쯔쉬",
+            "nameEn": "ZHAO Zixu",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "요코미네 사쿠라",
+            "nameEn": "YOKOMINE Sakura",
+            "country": "JP",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 27,
+        "roomNumber": "27",
+        "startTime": "12:30",
+        "startHole": 10,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "김홍택",
+            "nameEn": "KIM Hongtaek",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "WALLIS Barnes",
+            "nameEn": "WALLIS Barnes",
+            "country": "GB-ENG",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이미향",
+            "nameEn": "LEE Mihyang",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "왕재훤",
+            "nameEn": "WANG Zixuan",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 21,
+        "roomNumber": "21",
+        "startTime": "12:45",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "전재한",
+            "nameEn": "CHUN Jaehan",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이주미",
+            "nameEn": "LEE Joomi",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "팽박",
+            "nameEn": "PENG Bo",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "노문룡",
+            "nameEn": "LU Wenlong",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 28,
+        "roomNumber": "28",
+        "startTime": "12:45",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "김민수",
+            "nameEn": "KIM Minsu",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "침남남",
+            "nameEn": "SHEN Nannan",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "장주",
+            "nameEn": "ZHUANG Zhu",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "Cheng Chi",
+            "nameEn": "Cheng Chi",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 29,
+        "roomNumber": "29",
+        "startTime": "15:00",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "신해용",
+            "nameEn": "SHEN Haiyong",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이통훈",
+            "nameEn": "LI Tongxun",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "원쟁",
+            "nameEn": "YUAN Zheng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "황추파",
+            "nameEn": "HUANG Qiubo",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 36,
+        "roomNumber": "36",
+        "startTime": "15:00",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "역파",
+            "nameEn": "YI Bo",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이학성",
+            "nameEn": "LI Xuecheng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "만치동",
+            "nameEn": "WAN Zhidong",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "유일복",
+            "nameEn": "LIU Tianfu",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 30,
+        "roomNumber": "30",
+        "startTime": "15:15",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "강지원",
+            "nameEn": "KANG Zhiyuan",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "진일룡",
+            "nameEn": "CHEN Yilong",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "양염광",
+            "nameEn": "YANG Yanguang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "당신문",
+            "nameEn": "TANG Xinwen",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 37,
+        "roomNumber": "37",
+        "startTime": "15:15",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "고량량",
+            "nameEn": "GU Liangliang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이명",
+            "nameEn": "LI Ming",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "여백충",
+            "nameEn": "LV Baizhong",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "석진",
+            "nameEn": "SHI Zhen",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 31,
+        "roomNumber": "31",
+        "startTime": "15:30",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "이윤신",
+            "nameEn": "YI Yinchen",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "주곤성",
+            "nameEn": "ZHU Kuncheng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "하덕재",
+            "nameEn": "HE Decai",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "나위",
+            "nameEn": "LUO Wei",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 38,
+        "roomNumber": "38",
+        "startTime": "15:30",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "묘은택",
+            "nameEn": "MIAO Enze",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "온몽",
+            "nameEn": "WEN Meng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "금진성",
+            "nameEn": "JIN Chenxing",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "석역평",
+            "nameEn": "SHI Yiping",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 32,
+        "roomNumber": "32",
+        "startTime": "15:45",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "주호강",
+            "nameEn": "ZHU Haoqiang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이위렴",
+            "nameEn": "LI Weilian",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "전명삼",
+            "nameEn": "QUAN Mingsan",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이언평",
+            "nameEn": "LI Yanping",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 39,
+        "roomNumber": "39",
+        "startTime": "15:45",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "손천",
+            "nameEn": "SUN Chuan",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "고생상",
+            "nameEn": "GAO Shengxiang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "하명명",
+            "nameEn": "HE Mingming",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "당위",
+            "nameEn": "TANG Wei",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 33,
+        "roomNumber": "33",
+        "startTime": "16:00",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "마명예",
+            "nameEn": "MA Mingrui",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "오적",
+            "nameEn": "WU Di",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "오택여",
+            "nameEn": "WU Zeyu",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "고빈",
+            "nameEn": "GAO Bin",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 40,
+        "roomNumber": "40",
+        "startTime": "16:00",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "고뢰",
+            "nameEn": "GAO Lei",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이의",
+            "nameEn": "LI Yi",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "설가",
+            "nameEn": "XUE Ge",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "여지방",
+            "nameEn": "LV Zhifang",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 34,
+        "roomNumber": "34",
+        "startTime": "16:15",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "이성훈",
+            "nameEn": "LEE Sunghoon",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "신타로 수야마",
+            "nameEn": "SUYAMA Sinataro",
+            "country": "JP",
+            "isStar": ""
+          },
+          {
+            "nameKr": "유일일",
+            "nameEn": "LIU Yiyi",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "박정학",
+            "nameEn": "PIAO Zhengxue",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 41,
+        "roomNumber": "41",
+        "startTime": "16:15",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "왕운",
+            "nameEn": "WANG Yun",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "서하빈",
+            "nameEn": "SUH Habin",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "조아위",
+            "nameEn": "ZHAO Yawei",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이보동",
+            "nameEn": "LI Baotong",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 35,
+        "roomNumber": "35",
+        "startTime": "16:30",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "박단유",
+            "nameEn": "PARK Danyu",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "IVASHIN Georgii",
+            "nameEn": "IVASHIN Georgii",
+            "country": "RU",
+            "isStar": ""
+          },
+          {
+            "nameKr": "호 칵 루언",
+            "nameEn": "HO KHAC LUAN",
+            "country": "VN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "곽채죽",
+            "nameEn": "GUO Caizhu",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 42,
+        "roomNumber": "42",
+        "startTime": "16:30",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "선 믕",
+            "nameEn": "SUN Meng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "어우 양 원캉",
+            "nameEn": "OUYANG Wenkang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "장진양",
+            "nameEn": "ZHANG Jinyang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "왕 레이",
+            "nameEn": "WANG Lei",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "groupNo": 1,
+        "roomNumber": "1",
+        "startTime": "07:30",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "역파",
+            "nameEn": "YI Bo",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이학성",
+            "nameEn": "LI Xuecheng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "만치동",
+            "nameEn": "WAN Zhidong",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "유일복",
+            "nameEn": "LIU Tianfu",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 8,
+        "roomNumber": "8",
+        "startTime": "07:30",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "신해용",
+            "nameEn": "SHEN Haiyong",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이통훈",
+            "nameEn": "LI Tongxun",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "원쟁",
+            "nameEn": "YUAN Zheng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "황추파",
+            "nameEn": "HUANG Qiubo",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 2,
+        "roomNumber": "2",
+        "startTime": "07:45",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "고량량",
+            "nameEn": "GU Liangliang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이명",
+            "nameEn": "LI Ming",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "여백충",
+            "nameEn": "LV Baizhong",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "석진",
+            "nameEn": "SHI Zhen",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 9,
+        "roomNumber": "9",
+        "startTime": "07:45",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "강지원",
+            "nameEn": "KANG Zhiyuan",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "진일룡",
+            "nameEn": "CHEN Yilong",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "양염광",
+            "nameEn": "YANG Yanguang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "당신문",
+            "nameEn": "TANG Xinwen",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 3,
+        "roomNumber": "3",
+        "startTime": "08:00",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "묘은택",
+            "nameEn": "MIAO Enze",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "온몽",
+            "nameEn": "WEN Meng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "금진성",
+            "nameEn": "JIN Chenxing",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "석역평",
+            "nameEn": "SHI Yiping",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 10,
+        "roomNumber": "10",
+        "startTime": "08:00",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "이윤신",
+            "nameEn": "YI Yinchen",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "주곤성",
+            "nameEn": "ZHU Kuncheng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "하덕재",
+            "nameEn": "HE Decai",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "나위",
+            "nameEn": "LUO Wei",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 4,
+        "roomNumber": "4",
+        "startTime": "08:15",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "손천",
+            "nameEn": "SUN Chuan",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "고생상",
+            "nameEn": "GAO Shengxiang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "하명명",
+            "nameEn": "HE Mingming",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "당위",
+            "nameEn": "TANG Wei",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 11,
+        "roomNumber": "11",
+        "startTime": "08:15",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "주호강",
+            "nameEn": "ZHU Haoqiang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이위렴",
+            "nameEn": "LI Weilian",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "전명삼",
+            "nameEn": "QUAN Mingsan",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이언평",
+            "nameEn": "LI Yanping",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 5,
+        "roomNumber": "5",
+        "startTime": "08:30",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "고뢰",
+            "nameEn": "GAO Lei",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이의",
+            "nameEn": "LI Yi",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "설가",
+            "nameEn": "XUE Ge",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "여지방",
+            "nameEn": "LV Zhifang",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 12,
+        "roomNumber": "12",
+        "startTime": "08:30",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "마명예",
+            "nameEn": "MA Mingrui",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "오적",
+            "nameEn": "WU Di",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "오택여",
+            "nameEn": "WU Zeyu",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "고빈",
+            "nameEn": "GAO Bin",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 6,
+        "roomNumber": "6",
+        "startTime": "08:45",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "왕운",
+            "nameEn": "WANG Yun",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "서하빈",
+            "nameEn": "SUH Habin",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "조아위",
+            "nameEn": "ZHAO Yawei",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이보동",
+            "nameEn": "LI Baotong",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 13,
+        "roomNumber": "13",
+        "startTime": "08:45",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "이성훈",
+            "nameEn": "LEE Sunghoon",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "신타로 수야마",
+            "nameEn": "SUYAMA Sinataro",
+            "country": "JP",
+            "isStar": ""
+          },
+          {
+            "nameKr": "유일일",
+            "nameEn": "LIU Yiyi",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "박정학",
+            "nameEn": "PIAO Zhengxue",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 7,
+        "roomNumber": "7",
+        "startTime": "09:00",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "선 믕",
+            "nameEn": "SUN Meng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "어우 양 원캉",
+            "nameEn": "OUYANG Wenkang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "장진양",
+            "nameEn": "ZHANG Jinyang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "왕 레이",
+            "nameEn": "WANG Lei",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 14,
+        "roomNumber": "14",
+        "startTime": "09:00",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "박단유",
+            "nameEn": "PARK Danyu",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "IVASHIN Georgii",
+            "nameEn": "IVASHIN Georgii",
+            "country": "RU",
+            "isStar": ""
+          },
+          {
+            "nameKr": "호 칵 루언",
+            "nameEn": "HO KHAC LUAN",
+            "country": "VN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "곽채죽",
+            "nameEn": "GUO Caizhu",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 15,
+        "roomNumber": "15",
+        "startTime": "11:15",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "류 명새",
+            "nameEn": "RYU MyoungSae",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "위안일",
+            "nameEn": "YUAN Tian",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이정웅",
+            "nameEn": "LEE Jeong ung",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "동장문",
+            "nameEn": "TONG Zhangwen",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 22,
+        "roomNumber": "22",
+        "startTime": "11:15",
+        "startHole": 10,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "지한솔",
+            "nameEn": "JI Hansol",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "유효주",
+            "nameEn": "YOU Hyoju",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "농 테 아인",
+            "nameEn": "NONG THE ANH",
+            "country": "VN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "왕영걸",
+            "nameEn": "WANG Yingjie",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 16,
+        "roomNumber": "16",
+        "startTime": "11:30",
+        "startHole": 1,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "홍현지",
+            "nameEn": "HONG Hyunji",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "KING James",
+            "nameEn": "KING James",
+            "country": "GB-ENG",
+            "isStar": ""
+          },
+          {
+            "nameKr": "조삼수",
+            "nameEn": "CAO Senshou",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "진민",
+            "nameEn": "QIN Min",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 23,
+        "roomNumber": "23",
+        "startTime": "11:30",
+        "startHole": 10,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "이태희",
+            "nameEn": "LEE Taehee",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "히라이 토모아키",
+            "nameEn": "HIRAI Tomoaki",
+            "country": "JP",
+            "isStar": ""
+          },
+          {
+            "nameKr": "김찬우",
+            "nameEn": "KIM Chanwoo",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "장명초",
+            "nameEn": "ZHANG Mingchu",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 17,
+        "roomNumber": "17",
+        "startTime": "11:45",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "FLORENCE Yvon Bisera",
+            "nameEn": "FLORENCE Yvon Bisera",
+            "country": "PH",
+            "isStar": ""
+          },
+          {
+            "nameKr": "RYAN Ang",
+            "nameEn": "RYAN Ang",
+            "country": "SG",
+            "isStar": ""
+          },
+          {
+            "nameKr": "최승빈",
+            "nameEn": "CHOI Seungbin",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "테라 유",
+            "nameEn": "TERA You",
+            "country": "JP",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 24,
+        "roomNumber": "24",
+        "startTime": "11:45",
+        "startHole": 10,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "최운정",
+            "nameEn": "CHOI Chella",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "PATCHARAJUTAR Kongkraphan",
+            "nameEn": "PATCHARAJUTAR Kongkraphan",
+            "country": "TH",
+            "isStar": ""
+          },
+          {
+            "nameKr": "Ji Yuai",
+            "nameEn": "Ji Yuai",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "임이가",
+            "nameEn": "REN Yijia",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 18,
+        "roomNumber": "18",
+        "startTime": "12:00",
+        "startHole": 1,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "이동은",
+            "nameEn": "LEE Dongeun",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "JARAVEE Boonchant",
+            "nameEn": "JARAVEE Boonchant",
+            "country": "TH",
+            "isStar": ""
+          },
+          {
+            "nameKr": "BORODIN Aleksandr",
+            "nameEn": "BORODIN Aleksandr",
+            "country": "RU",
+            "isStar": ""
+          },
+          {
+            "nameKr": "전홍하",
+            "nameEn": "QIAN Hongxia",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 25,
+        "roomNumber": "25",
+        "startTime": "12:00",
+        "startHole": 10,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "배용준",
+            "nameEn": "BAE Yongjun",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "응우옌 띠엔 꾸언",
+            "nameEn": "NGUYEN TIEN QUAN",
+            "country": "VN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "ELS Brendan",
+            "nameEn": "ELS Brendan",
+            "country": "ZA",
+            "isStar": ""
+          },
+          {
+            "nameKr": "Jin Zihao",
+            "nameEn": "Jin Zihao",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 19,
+        "roomNumber": "19",
+        "startTime": "12:15",
+        "startHole": 1,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "장유빈",
+            "nameEn": "JANG Yubin",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "슈이 샹",
+            "nameEn": "Sui Xiang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "SADOM Kaewkanjana",
+            "nameEn": "SADOM Kaewkanjana",
+            "country": "TH",
+            "isStar": ""
+          },
+          {
+            "nameKr": "BARROWS Brandon",
+            "nameEn": "BARROWS Brandon",
+            "country": "US",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 26,
+        "roomNumber": "26",
+        "startTime": "12:15",
+        "startHole": 10,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "정찬민",
+            "nameEn": "JUNG Chanmin",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "리우 유",
+            "nameEn": "LIU Yu",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "최나연",
+            "nameEn": "CHOI Nayeon",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "PIESKO Doug",
+            "nameEn": "PIESKO Doug",
+            "country": "US",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 20,
+        "roomNumber": "20",
+        "startTime": "12:30",
+        "startHole": 1,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "김홍택",
+            "nameEn": "KIM Hongtaek",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "WALLIS Barnes",
+            "nameEn": "WALLIS Barnes",
+            "country": "GB-ENG",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이미향",
+            "nameEn": "LEE Mihyang",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "왕재훤",
+            "nameEn": "WANG Zixuan",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 27,
+        "roomNumber": "27",
+        "startTime": "12:30",
+        "startHole": 10,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "임성재",
+            "nameEn": "IM Sungjae",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "황유민",
+            "nameEn": "HWANG Youmin",
+            "country": "KR",
+            "isStar": "1"
+          },
+          {
+            "nameKr": "자오쯔쉬",
+            "nameEn": "ZHAO Zixu",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "요코미네 사쿠라",
+            "nameEn": "YOKOMINE Sakura",
+            "country": "JP",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 21,
+        "roomNumber": "21",
+        "startTime": "12:45",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "김민수",
+            "nameEn": "KIM Minsu",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "침남남",
+            "nameEn": "SHEN Nannan",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "장주",
+            "nameEn": "ZHUANG Zhu",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "Cheng Chi",
+            "nameEn": "Cheng Chi",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 28,
+        "roomNumber": "28",
+        "startTime": "12:45",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "전재한",
+            "nameEn": "CHUN Jaehan",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이주미",
+            "nameEn": "LEE Joomi",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "팽박",
+            "nameEn": "PENG Bo",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "노문룡",
+            "nameEn": "LU Wenlong",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 29,
+        "roomNumber": "29",
+        "startTime": "15:00",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "장울문",
+            "nameEn": "ZHANG Yuwen",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "무적",
+            "nameEn": "WU Di",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "박령",
+            "nameEn": "BO Ning",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "위일우",
+            "nameEn": "WEI Tianyou",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 36,
+        "roomNumber": "36",
+        "startTime": "15:00",
+        "startHole": 10,
+        "hasStar": true,
+        "players": [
+          {
+            "nameKr": "박현석",
+            "nameEn": "PIAO Xuanxi",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "조지우",
+            "nameEn": "ZHAO Zhiyu",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "서영견",
+            "nameEn": "XU Yongjian",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "김한별",
+            "nameEn": "KIM Hanbyeol",
+            "country": "KR",
+            "isStar": "1"
+          }
+        ]
+      },
+      {
+        "groupNo": 30,
+        "roomNumber": "30",
+        "startTime": "15:15",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "박민하",
+            "nameEn": "PARK Min ha",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "정청",
+            "nameEn": "JEONG Cheong",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "김성수",
+            "nameEn": "KIM Sungsoo",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "대군",
+            "nameEn": "DAI Jun",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 37,
+        "roomNumber": "37",
+        "startTime": "15:15",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "강승현",
+            "nameEn": "KANG Seung Hyun",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "왕주성",
+            "nameEn": "WANG Zhoucheng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "원성준",
+            "nameEn": "WON Sungjun",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "팽효빈",
+            "nameEn": "PENG Xiaobin",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 31,
+        "roomNumber": "31",
+        "startTime": "15:30",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "시위령",
+            "nameEn": "CHAI Weining",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "방우",
+            "nameEn": "FANG Yu",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "나시나",
+            "nameEn": "LUO Xinlang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "정영달",
+            "nameEn": "ZHENG Yongda",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 38,
+        "roomNumber": "38",
+        "startTime": "15:30",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "오규진",
+            "nameEn": "OH Kyujin",
+            "country": "PH",
+            "isStar": ""
+          },
+          {
+            "nameKr": "마준석",
+            "nameEn": "MA Junseok",
+            "country": "PH",
+            "isStar": ""
+          },
+          {
+            "nameKr": "예려민",
+            "nameEn": "RUI Limin",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이유선",
+            "nameEn": "LI Weixuan",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 32,
+        "roomNumber": "32",
+        "startTime": "15:45",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "정의",
+            "nameEn": "DING Yi",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "왕효례",
+            "nameEn": "WANG Xiaoli",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "강정안",
+            "nameEn": "KANG Jing'an",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "후문호",
+            "nameEn": "HOU Wenhao",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 39,
+        "roomNumber": "39",
+        "startTime": "15:45",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "금룡철",
+            "nameEn": "JIN Longzhe",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "악희봉",
+            "nameEn": "YUE Xifeng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "김강율",
+            "nameEn": "KIM Kangyul",
+            "country": "ID",
+            "isStar": ""
+          },
+          {
+            "nameKr": "박세중",
+            "nameEn": "PARK Sejoong",
+            "country": "KR",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 33,
+        "roomNumber": "33",
+        "startTime": "16:00",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "왕일걸",
+            "nameEn": "WANG Tianjie",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "장경진",
+            "nameEn": "JIANG Jingchen",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "장존걸",
+            "nameEn": "ZHANG Cunjie",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "포희",
+            "nameEn": "PU Xi",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 40,
+        "roomNumber": "40",
+        "startTime": "16:00",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "황강",
+            "nameEn": "HUANG Gang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이성룡",
+            "nameEn": "LI Chenglong",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "담표",
+            "nameEn": "TAN Biao",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "서성",
+            "nameEn": "SHU Xing",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 34,
+        "roomNumber": "34",
+        "startTime": "16:15",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "미개사화",
+            "nameEn": "MI Jiahe",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "후덕건",
+            "nameEn": "HOU Dejian",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "이진경",
+            "nameEn": "LEE Jinkyung",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "MORZHEVILOV Aleksander",
+            "nameEn": "MORZHEVILOV Aleksander",
+            "country": "RU",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 41,
+        "roomNumber": "41",
+        "startTime": "16:15",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "주평연",
+            "nameEn": "ZHOU Pingyan",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "금봉",
+            "nameEn": "JIN Feng",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "유강",
+            "nameEn": "LIU Qiang",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "원굉파",
+            "nameEn": "YUAN Hongbo",
+            "country": "CN",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 35,
+        "roomNumber": "35",
+        "startTime": "16:30",
+        "startHole": 1,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "염돈웅",
+            "nameEn": "YOUM Donwoong",
+            "country": "KR",
+            "isStar": ""
+          },
+          {
+            "nameKr": "쿠세 카노카",
+            "nameEn": "KANOKA Kuse",
+            "country": "JP",
+            "isStar": ""
+          },
+          {
+            "nameKr": "KEVIN Akbar",
+            "nameEn": "KEVIN Akbar",
+            "country": "ID",
+            "isStar": ""
+          },
+          {
+            "nameKr": "심현우",
+            "nameEn": "SIM Hyunwoo",
+            "country": "KR",
+            "isStar": ""
+          }
+        ]
+      },
+      {
+        "groupNo": 42,
+        "roomNumber": "42",
+        "startTime": "16:30",
+        "startHole": 10,
+        "hasStar": false,
+        "players": [
+          {
+            "nameKr": "하금",
+            "nameEn": "HE Qin",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "사시박",
+            "nameEn": "XIE Shipu",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "왕초",
+            "nameEn": "WANG Xiao",
+            "country": "CN",
+            "isStar": ""
+          },
+          {
+            "nameKr": "BUSTOS Jason",
+            "nameEn": "BUSTOS Jason",
+            "country": "US",
+            "isStar": ""
+          }
+        ]
+      }
+    ]
+  }
+}

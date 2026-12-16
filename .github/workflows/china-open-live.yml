@@ -1,0 +1,42 @@
+name: 2026 GOLFZON China Open Live Leaderboard Sync
+
+on:
+  schedule:
+    # Only runs Dec 17-20 during live play hours:
+    # 03:00-11:59 UTC = 11:00-19:59 MYT / 12:00-20:59 KST, every 20 minutes
+    - cron: "*/20 3-11 17-20 12 *"
+    # End-of-day final catch-up at 13:15 UTC (21:15 MYT / 22:15 KST) on Dec 17-20
+    - cron: "15 13 17-20 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: china-open-live-sync
+  cancel-in-progress: true
+
+jobs:
+  sync-china-open:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Fetch official 2026 GOLFZON China Open leaderboard & pairings
+        run: python3 scripts/update_china_open.py
+      - name: Commit and push updated leaderboard if scores changed
+        run: |
+          git config user.name "KL Fairway Bot"
+          git config user.email "bot@kl-golf-hub.local"
+          if [ -n "$(git status --porcelain public/data/golfzon-china-open.json)" ]; then
+            git add public/data/golfzon-china-open.json
+            git commit -m "chore(gtour): live update 2026 GOLFZON China Open leaderboard"
+            git pull --rebase origin main || true
+            git push origin main
+          else
+            echo "No new GOLFZON China Open score changes."
+          fi
