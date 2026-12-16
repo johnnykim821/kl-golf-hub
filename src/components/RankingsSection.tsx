@@ -44,6 +44,32 @@ import {
 } from '../services/playerProfileService';
 import { PlayerProfileModal } from './PlayerProfileModal';
 import { acquireDesktopScrollLock } from '../utils/scrollLock';
+import { scrollToElementBelowHeader } from '../utils/scrollToElement';
+
+function parseEventDateRange(dates: string): { startIso: string; endIso: string } | null {
+  const m = dates.match(/(\d{4})-(\d{2})-(\d{2})(?:\s*~\s*(?:(\d{4})-)?(\d{2})-(\d{2}))?/);
+  if (!m) return null;
+  const startIso = `${m[1]}-${m[2]}-${m[3]}`;
+  const endYear = m[4] || m[1];
+  const endIso = m[5] ? `${endYear}-${m[5]}-${m[6]}` : startIso;
+  return { startIso, endIso };
+}
+
+function calendarDaysBetween(fromIso: string, toIso: string): number {
+  const [fy, fm, fd] = fromIso.split('-').map(Number);
+  const [ty, tm, td] = toIso.split('-').map(Number);
+  const fromUtc = Date.UTC(fy, fm - 1, fd);
+  const toUtc = Date.UTC(ty, tm - 1, td);
+  return Math.round((toUtc - fromUtc) / 86_400_000);
+}
+
+function getTodayLocalIso(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
 
 interface RankingsSectionProps {
   data: RankingsData;
@@ -219,6 +245,7 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
   const [liveFetchedAt, setLiveFetchedAt] = useState<Partial<Record<TourId, string>>>({});
   const [isRefreshingLive, setIsRefreshingLive] = useState(false);
   const [showAllLeaders, setShowAllLeaders] = useState(false);
+  const [showOffSeasonFinalBoard, setShowOffSeasonFinalBoard] = useState(false);
 
   // Interactive Event Detail Modal (Click any Past or Upcoming card -> Full Leaderboard or Player Field!)
   const [selectedEventModal, setSelectedEventModal] = useState<{
@@ -272,6 +299,7 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
     if (isWorldTab || !activeTour) return;
     setSelectedBoardIdx(0);
     setShowAllLeaders(false);
+    setShowOffSeasonFinalBoard(false);
     void refreshLiveBoard(activeTour);
     const intervalId = window.setInterval(() => {
       void refreshLiveBoard(activeTour);
@@ -283,8 +311,8 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
   const activeBoard = activeBoards[selectedBoardIdx] ?? activeBoards[0] ?? null;
 
   // Exclude tournaments that are currently underway (LIVE / BREAK) or already finished (FINAL / pastEvents)
+  const todayIso = getTodayLocalIso();
   const filteredUpcomingEvents = useMemo(() => {
-    const todayIso = new Date().toISOString().slice(0, 10);
     return activeTour.upcomingEvents.filter((ev) => {
       const isLiveOrDoneInBoard = activeBoards.some(
         (b) =>
@@ -297,18 +325,51 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
       if (isAlreadyPast) return false;
 
       // Also drop events whose end date already passed
-      const datesMatch = ev.dates.match(/(\d{4})-(\d{2})-(\d{2})(?:\s*~\s*(?:(\d{4})-)?(\d{2})-(\d{2}))?/);
-      if (datesMatch) {
-        const endYear = datesMatch[4] || datesMatch[1];
-        const endDateIso = datesMatch[5]
-          ? `${endYear}-${datesMatch[5]}-${datesMatch[6]}`
-          : `${datesMatch[1]}-${datesMatch[2]}-${datesMatch[3]}`;
-        if (endDateIso < todayIso) return false;
-      }
+      const range = parseEventDateRange(ev.dates);
+      if (range && range.endIso < todayIso) return false;
 
       return true;
     });
-  }, [activeTour.upcomingEvents, activeTour.pastEvents, activeBoards]);
+  }, [activeTour.upcomingEvents, activeTour.pastEvents, activeBoards, todayIso]);
+
+  // Switch to clean off-season countdown card once a FINAL tournament ended >= 3 days ago with no live event
+  const offSeasonInfo = useMemo(() => {
+    const nextEvent = filteredUpcomingEvents[0] ?? null;
+    const nextRange = nextEvent ? parseEventDateRange(nextEvent.dates) : null;
+    const daysUntilNext = nextRange ? Math.max(0, calendarDaysBetween(todayIso, nextRange.startIso)) : null;
+
+    if (!activeBoard) {
+      return { isOffSeason: true, daysSinceFinished: null, nextEvent, daysUntilNext };
+    }
+    if (activeBoard.state !== 'FINAL') {
+      return { isOffSeason: false, daysSinceFinished: 0, nextEvent, daysUntilNext };
+    }
+    const boardRange = parseEventDateRange(activeBoard.dates);
+    const daysSinceFinished = boardRange ? calendarDaysBetween(boardRange.endIso, todayIso) : 0;
+    return {
+      isOffSeason: daysSinceFinished >= 3,
+      daysSinceFinished,
+      nextEvent,
+      daysUntilNext,
+    };
+  }, [activeBoard, filteredUpcomingEvents, todayIso]);
+
+  const handleQuickJump = (target: 'live' | 'upcoming' | 'past' | 'standings') => {
+    if (target === 'upcoming' && eventView === 'PAST') {
+      setEventView('ALL');
+    } else if (target === 'past' && eventView === 'UPCOMING') {
+      setEventView('ALL');
+    }
+    const idMap = {
+      live: 'rankings-sec-live',
+      upcoming: 'rankings-sec-upcoming',
+      past: 'rankings-sec-past',
+      standings: 'rankings-sec-standings',
+    };
+    window.setTimeout(() => {
+      scrollToElementBelowHeader(idMap[target], 14);
+    }, 30);
+  };
 
   const visibleLeaders = activeBoard
     ? showAllLeaders
@@ -480,8 +541,8 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
               {(
                 [
                   { id: 'ALL', label: '全部赛事' },
-                  { id: 'PAST', label: '近期完赛' },
                   { id: 'UPCOMING', label: '未来赛程' },
+                  { id: 'PAST', label: '近期完赛' },
                 ] as const
               ).map((opt) => (
                 <button
@@ -505,8 +566,150 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
       {/* Tour Live Leaderboard + Events + Tour Standings (only when a Tour tab is active) */}
       {!isWorldTab && (
         <>
-          {/* Live / Active Tournament Broadcast Leaderboard Card */}
-      {activeBoard && (
+          {/* Quick-Jump Bar between 1st Block (Header/Tabs) and 2nd Block (Live/Off-season & Schedule) */}
+          <div className="rounded-2xl border border-[#C59B42]/45 bg-gradient-to-r from-[#FAF7EE] via-white to-[#F4F8F5] px-3.5 py-2.5 shadow-xs sm:px-4">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <span className="shrink-0 text-[11px] font-extrabold text-[#0E3B2B]">
+                ⚡ 快速直达板块
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handleQuickJump('live')}
+                  className="cursor-pointer rounded-xl border border-[#14533C]/18 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0E3B2B] shadow-2xs transition hover:border-[#C59B42] hover:bg-[#0E3B2B] hover:text-[#E5C16C] active:scale-95"
+                >
+                  {offSeasonInfo.isOffSeason ? '⏳ 休赛期倒计时' : '📡 实时榜单'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleQuickJump('upcoming')}
+                  className="cursor-pointer rounded-xl border border-[#14533C]/18 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0E3B2B] shadow-2xs transition hover:border-[#C59B42] hover:bg-[#0E3B2B] hover:text-[#E5C16C] active:scale-95"
+                >
+                  📅 即将开打赛程
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleQuickJump('past')}
+                  className="cursor-pointer rounded-xl border border-[#14533C]/18 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0E3B2B] shadow-2xs transition hover:border-[#C59B42] hover:bg-[#0E3B2B] hover:text-[#E5C16C] active:scale-95"
+                >
+                  🏆 近期完赛战果
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleQuickJump('standings')}
+                  className="cursor-pointer rounded-xl border border-[#14533C]/18 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0E3B2B] shadow-2xs transition hover:border-[#C59B42] hover:bg-[#0E3B2B] hover:text-[#E5C16C] active:scale-95"
+                >
+                  📊 {activeTour.standingsTitle}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* 2nd Block: Off-Season Countdown Card OR Live / Recent Tournament Leaderboard */}
+          <div id="rankings-sec-live" className="scroll-mt-36 space-y-4">
+            {offSeasonInfo.isOffSeason && (
+              <div className="overflow-hidden rounded-2xl border border-[#C59B42]/50 bg-gradient-to-br from-[#0E3B2B] via-[#14533C] to-[#0B2D21] p-4 text-white shadow-md sm:p-5">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C59B42] px-3 py-0.5 text-[11px] font-extrabold text-[#0E3B2B]">
+                        <CalendarClock className="h-3.5 w-3.5" />
+                        巡回赛休赛期
+                      </span>
+                      <span className="font-mono-num rounded-full bg-white/12 px-3 py-0.5 text-xs font-extrabold text-[#F5D687]">
+                        {offSeasonInfo.daysUntilNext === null
+                          ? '待官方公布下一站日期'
+                          : offSeasonInfo.daysUntilNext === 0
+                            ? '今日即将开杆！'
+                            : offSeasonInfo.daysUntilNext === 1
+                              ? '距离下一站开杆还剩 1 天（明日开杆）'
+                              : `距离下一站开杆还剩 ${offSeasonInfo.daysUntilNext} 天`}
+                      </span>
+                    </div>
+
+                    {offSeasonInfo.nextEvent ? (
+                      <div className="mt-3">
+                        <div className="text-[11px] font-semibold text-[#BFD8CA]">
+                          {activeTour.nameZh} 下一站预告
+                        </div>
+                        <h3 className="mt-0.5 flex flex-wrap items-baseline gap-2 text-lg font-extrabold text-white sm:text-xl">
+                          <span>{offSeasonInfo.nextEvent.nameZh}</span>
+                          {offSeasonInfo.nextEvent.nameZh !== offSeasonInfo.nextEvent.nameEn && (
+                            <span className="text-xs font-semibold text-[#B8D2C3]">
+                              {offSeasonInfo.nextEvent.nameEn}
+                            </span>
+                          )}
+                        </h3>
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#CBE0D4]">
+                          <span className="font-mono-num font-bold text-[#F5D687]">
+                            📅 {offSeasonInfo.nextEvent.dates}
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin className="h-3.5 w-3.5 text-[#E5C16C]" />
+                            {offSeasonInfo.nextEvent.venue}
+                          </span>
+                          {offSeasonInfo.nextEvent.purse && (
+                            <span className="font-mono-num font-bold text-[#E5C16C]">
+                              💰 总奖金 {offSeasonInfo.nextEvent.purse}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="mt-2.5 text-sm font-semibold text-[#DCEAE2]">
+                        {activeTour.nameZh} 当前处于休赛期，新一站赛程公布后将自动切入实时榜单。
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-col sm:items-end">
+                    {offSeasonInfo.nextEvent && (
+                      <button
+                        type="button"
+                        onClick={() => void handleOpenEventDetail(offSeasonInfo.nextEvent!)}
+                        className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#C59B42] px-3.5 py-2 text-xs font-extrabold text-[#0E3B2B] shadow-sm transition hover:bg-[#D8B25C]"
+                      >
+                        <Users className="h-3.5 w-3.5" />
+                        查看下站参赛名单
+                      </button>
+                    )}
+                    <div className="flex flex-wrap items-center gap-2">
+                      {activeBoard && (
+                        <button
+                          type="button"
+                          onClick={() => setShowOffSeasonFinalBoard((v) => !v)}
+                          className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-white/25 bg-white/10 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-white/20"
+                        >
+                          {showOffSeasonFinalBoard ? (
+                            <>
+                              <ChevronUp className="h-3.5 w-3.5" />
+                              收起上一站终榜
+                            </>
+                          ) : (
+                            <>
+                              <ChevronDown className="h-3.5 w-3.5" />
+                              查看上一站终榜
+                            </>
+                          )}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        disabled={isRefreshingLive}
+                        onClick={() => void refreshLiveBoard(activeTour)}
+                        className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-[#E5C16C] transition hover:bg-white/20 disabled:opacity-60"
+                      >
+                        <RefreshCw className={`h-3 w-3 ${isRefreshingLive ? 'animate-spin' : ''}`} />
+                        检查开赛状态
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+          {/* Live / Active Tournament Broadcast Leaderboard Card (always shown when LIVE/BREAK/recent FINAL, or expanded on demand in off-season) */}
+      {activeBoard && (!offSeasonInfo.isOffSeason || showOffSeasonFinalBoard) && (
         <div className="overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-white shadow-md">
           {/* Top Broadcast Dark-Green Banner */}
           <div className="bg-gradient-to-r from-[#0E3B2B] via-[#14533C] to-[#0B2D21] px-4 py-4 text-white sm:px-5">
@@ -725,14 +928,83 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
           )}
         </div>
       )}
+          </div>
 
-      {/* Tour Events (Past + Upcoming) + Tour Standings */}
+      {/* Tour Events (Upcoming FIRST, then Past) + Tour Standings */}
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Left 8 cols: Past & Upcoming Events */}
+        {/* Left 8 cols: Upcoming Events (top) & Past Events (bottom) */}
         <div className="min-w-0 space-y-5 lg:col-span-8">
+          {/* Upcoming Events (Clickable -> Confirmed Player Field / Entry List!) */}
+          {(eventView === 'ALL' || eventView === 'UPCOMING') && (
+            <div
+              id="rankings-sec-upcoming"
+              className="scroll-mt-36 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
+                  <CalendarClock className="h-4 w-4 text-[#C59B42]" />
+                  {activeTour.nameZh} · 即将开打赛程前瞻
+                </h3>
+                <span className="rounded-full bg-[#FAF2DC] px-2.5 py-0.5 text-[11px] font-bold text-[#7A5913]">
+                  {filteredUpcomingEvents.length} 场待开球 · 点击查参赛选手
+                </span>
+              </div>
+
+              <div className="mt-4 space-y-3">
+                {filteredUpcomingEvents.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-[#C59B42]/35 bg-[#FAF9F3] p-5 text-center text-xs text-[#64786D]">
+                    当前赛程均为进行中赛事（见上方实时榜单），新一轮待开球赛程将于巡回赛公布后自动同步。
+                  </div>
+                ) : (
+                  filteredUpcomingEvents.map((ev) => (
+                  <button
+                    key={ev.id}
+                    type="button"
+                    onClick={() => void handleOpenEventDetail(ev)}
+                    className="cursor-pointer group block w-full rounded-xl border border-[#C59B42]/30 bg-[#FAF9F3] p-4 text-left transition hover:border-[#C59B42] hover:bg-[#FAF5E4]/80 hover:shadow-xs"
+                  >
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded bg-[#C59B42] px-2 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
+                            即将开赛
+                          </span>
+                          <h4 className="text-sm font-bold text-[#0E3B2B]">{ev.nameZh}</h4>
+                          <span className="text-[11px] text-[#64786D]">{ev.nameEn}</span>
+                        </div>
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#5B6E64]">
+                          <span className="font-mono-num font-bold text-[#0E3B2B]">{ev.dates}</span>
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin className="h-3 w-3 text-[#14533C]" />
+                            {ev.venue}
+                          </span>
+                        </div>
+                      </div>
+                      {ev.purse && (
+                        <span className="font-mono-num shrink-0 self-start rounded-lg border border-[#14533C]/15 bg-white px-2.5 py-1 text-xs font-bold text-[#0E3B2B]">
+                          {ev.purse}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-[#354B40]">{ev.highlight}</p>
+                    <div className="mt-2.5 flex items-center justify-end border-t border-[#C59B42]/20 pt-2 text-[11px] font-bold text-[#7A5913] group-hover:text-[#0E3B2B]">
+                      <Users className="mr-1 h-3.5 w-3.5" />
+                      <span>查看参赛选手名单</span>
+                      <ChevronRight className="ml-0.5 h-3.5 w-3.5" />
+                    </div>
+                  </button>
+                  ))
+                )}
+              </div>
+            </div>
+          )}
+
           {/* Past Events (Clickable -> Full Final Leaderboard!) */}
           {(eventView === 'ALL' || eventView === 'PAST') && (
-            <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
+            <div
+              id="rankings-sec-past"
+              className="scroll-mt-36 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
                   <History className="h-4 w-4 text-[#14533C]" />
@@ -814,72 +1086,10 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
               </div>
             </div>
           )}
-
-          {/* Upcoming Events (Clickable -> Confirmed Player Field / Entry List!) */}
-          {(eventView === 'ALL' || eventView === 'UPCOMING') && (
-            <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
-                  <CalendarClock className="h-4 w-4 text-[#C59B42]" />
-                  {activeTour.nameZh} · 即将开打赛程前瞻
-                </h3>
-                <span className="rounded-full bg-[#FAF2DC] px-2.5 py-0.5 text-[11px] font-bold text-[#7A5913]">
-                  {filteredUpcomingEvents.length} 场待开球 · 点击查参赛选手
-                </span>
-              </div>
-
-              <div className="mt-4 space-y-3">
-                {filteredUpcomingEvents.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-[#C59B42]/35 bg-[#FAF9F3] p-5 text-center text-xs text-[#64786D]">
-                    当前赛程均为进行中赛事（见上方实时榜单），新一轮待开球赛程将于巡回赛公布后自动同步。
-                  </div>
-                ) : (
-                  filteredUpcomingEvents.map((ev) => (
-                  <button
-                    key={ev.id}
-                    type="button"
-                    onClick={() => void handleOpenEventDetail(ev)}
-                    className="cursor-pointer group block w-full rounded-xl border border-[#C59B42]/30 bg-[#FAF9F3] p-4 text-left transition hover:border-[#C59B42] hover:bg-[#FAF5E4]/80 hover:shadow-xs"
-                  >
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded bg-[#C59B42] px-2 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
-                            即将开赛
-                          </span>
-                          <h4 className="text-sm font-bold text-[#0E3B2B]">{ev.nameZh}</h4>
-                          <span className="text-[11px] text-[#64786D]">{ev.nameEn}</span>
-                        </div>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#5B6E64]">
-                          <span className="font-mono-num font-bold text-[#0E3B2B]">{ev.dates}</span>
-                          <span className="inline-flex items-center gap-1">
-                            <MapPin className="h-3 w-3 text-[#14533C]" />
-                            {ev.venue}
-                          </span>
-                        </div>
-                      </div>
-                      {ev.purse && (
-                        <span className="font-mono-num shrink-0 self-start rounded-lg border border-[#14533C]/15 bg-white px-2.5 py-1 text-xs font-bold text-[#0E3B2B]">
-                          {ev.purse}
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#354B40]">{ev.highlight}</p>
-                    <div className="mt-2.5 flex items-center justify-end border-t border-[#C59B42]/20 pt-2 text-[11px] font-bold text-[#7A5913] group-hover:text-[#0E3B2B]">
-                      <Users className="mr-1 h-3.5 w-3.5" />
-                      <span>查看参赛选手名单</span>
-                      <ChevronRight className="ml-0.5 h-3.5 w-3.5" />
-                    </div>
-                  </button>
-                  ))
-                )}
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Right 4 cols: Active Tour Season Standings */}
-        <div className="min-w-0 lg:col-span-4">
+        <div id="rankings-sec-standings" className="min-w-0 scroll-mt-36 lg:col-span-4">
           <div className="sticky top-28 rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
             <div className="flex items-center justify-between gap-2">
               <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
