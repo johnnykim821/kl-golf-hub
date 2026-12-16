@@ -1421,10 +1421,14 @@ const TRACKABLE_TABS = new Set([
   'bukit-jalil',
   'squad',
   'game',
+  'sub:china-open',
+  'sub:gtour-main',
+  'sub:rankings-men',
+  'sub:rankings-women',
+  'sub:gear-tech',
 ]);
 
-let lastTrackedTab = '';
-let lastTrackedTs = 0;
+const lastTrackedByTab = new Map<string, number>();
 
 function detectDeviceType(): 'mobile' | 'tablet' | 'desktop' {
   if (typeof window === 'undefined') return 'desktop';
@@ -1468,9 +1472,9 @@ interface LocalPageViewRow {
 export async function trackPageView(tabId: string, currentUser: AuthUser | null): Promise<void> {
   if (!TRACKABLE_TABS.has(tabId)) return;
   const now = Date.now();
-  if (tabId === lastTrackedTab && now - lastTrackedTs < 4000) return;
-  lastTrackedTab = tabId;
-  lastTrackedTs = now;
+  const prevTs = lastTrackedByTab.get(tabId) ?? 0;
+  if (now - prevTs < 4000) return;
+  lastTrackedByTab.set(tabId, now);
 
   const visitorId = getOrCreateGuestBrowserId();
   const deviceType = detectDeviceType();
@@ -1536,15 +1540,18 @@ export async function adminGetAnalytics(
     throw new Error('无权访问浏览统计（仅 JMH 管理员可查看）');
   }
 
-  const allRows = readJson<LocalPageViewRow[]>(LOCAL_PAGE_VIEWS_KEY, []).filter(
+  const rawRows = readJson<LocalPageViewRow[]>(LOCAL_PAGE_VIEWS_KEY, []).filter(
     (r) => !excludeJmh || r.squadMemberId !== 'jmh',
   );
+  const allRows = rawRows.filter((r) => !r.tabId.startsWith('sub:'));
+  const subRowsAll = rawRows.filter((r) => r.tabId.startsWith('sub:'));
   const now = new Date();
   const todayIso = now.toISOString().slice(0, 10);
   const sinceDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (days - 1));
   const sinceIso = sinceDate.toISOString().slice(0, 10);
 
   const rangeRows = allRows.filter((r) => r.createdAt.slice(0, 10) >= sinceIso);
+  const rangeSubRows = subRowsAll.filter((r) => r.createdAt.slice(0, 10) >= sinceIso);
   const todayRows = allRows.filter((r) => r.createdAt.slice(0, 10) === todayIso);
 
   const dailyMap = new Map<string, { pv: number; uvs: Set<string> }>();
@@ -1554,9 +1561,11 @@ export async function adminGetAnalytics(
     dailyMap.set(iso, { pv: 0, uvs: new Set() });
   }
   const tabMap = new Map<string, { pv: number; uvs: Set<string> }>();
+  const subTabMap = new Map<string, { pv: number; uvs: Set<string> }>();
   const byDevice: Record<string, number> = {};
   const byViewerType: Record<string, number> = {};
   const squadMap = new Map<CoreMemberId, { pv: number; days: Set<string>; lastSeenAt: string }>();
+  const regMap = new Map<string, { pv: number; days: Set<string>; lastSeenAt: string }>();
 
   for (const r of rangeRows) {
     const dayKey = r.createdAt.slice(0, 10);
@@ -1579,7 +1588,20 @@ export async function adminGetAnalytics(
       sb.days.add(dayKey);
       if (r.createdAt > sb.lastSeenAt) sb.lastSeenAt = r.createdAt;
       squadMap.set(r.squadMemberId, sb);
+    } else if (r.viewerType === 'registered') {
+      const rb = regMap.get(r.viewerLabel) ?? { pv: 0, days: new Set(), lastSeenAt: r.createdAt };
+      rb.pv += 1;
+      rb.days.add(dayKey);
+      if (r.createdAt > rb.lastSeenAt) rb.lastSeenAt = r.createdAt;
+      regMap.set(r.viewerLabel, rb);
     }
+  }
+
+  for (const r of rangeSubRows) {
+    const sb = subTabMap.get(r.tabId) ?? { pv: 0, uvs: new Set() };
+    sb.pv += 1;
+    sb.uvs.add(r.visitorId);
+    subTabMap.set(r.tabId, sb);
   }
 
   return {
@@ -1599,11 +1621,22 @@ export async function adminGetAnalytics(
     byTab: Array.from(tabMap.entries())
       .map(([tabId, v]) => ({ tabId, pv: v.pv, uv: v.uvs.size }))
       .sort((a, b) => b.pv - a.pv),
+    bySubTab: Array.from(subTabMap.entries())
+      .map(([tabId, v]) => ({ tabId, pv: v.pv, uv: v.uvs.size }))
+      .sort((a, b) => b.pv - a.pv),
     byDevice,
     byViewerType,
     squadActivity: Array.from(squadMap.entries())
       .map(([memberId, v]) => ({
         memberId,
+        pv: v.pv,
+        daysActive: v.days.size,
+        lastSeenAt: v.lastSeenAt,
+      }))
+      .sort((a, b) => b.pv - a.pv),
+    registeredActivity: Array.from(regMap.entries())
+      .map(([viewerLabel, v]) => ({
+        viewerLabel,
         pv: v.pv,
         daysActive: v.days.size,
         lastSeenAt: v.lastSeenAt,

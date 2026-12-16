@@ -1,10 +1,11 @@
 -- ============================================================================
--- KL Fairway · 升级脚本：网站浏览统计（仅 JMH 队长管理员可查看）
+-- KL Fairway · 升级脚本：网站浏览统计（仅 JMH 管理员可查看）
 -- 特性：
---   1. 记录每个板块浏览事件（PV、独立访客 UV、核心球友活跃度、手机/电脑设备分布）
---   2. 表 kl_page_views 开启严格 RLS，禁止任何直接读取
---   3. 查询接口 kl_admin_get_analytics 严格校验 JMH 管理员会话，其他任何人调用直接报错拦截
---   4. 支持按时间范围（7/14/30/365 天）统计，并支持一键排除 JMH 本人浏览记录
+--   1. 记录 8 大主板块 + 5 个热门子板块（GOLFZON CHINA OPEN / 男女世界排名 / 高球电子等）浏览事件
+--   2. 子板块统计独立汇总（bySubTab），绝不重复计入全站 PV / UV
+--   3. 表 kl_page_views 开启严格 RLS，禁止任何直接读取
+--   4. 查询接口 kl_admin_get_analytics 严格校验 JMH 管理员会话，其他任何人调用直接报错拦截
+--   5. 支持 7/14/30/365 天统计、一键排除 JMH 本人、7 位核心球友榜 + 其他注册球友活跃榜
 -- 用法：登录 Supabase → SQL Editor → New query → 粘贴全部内容 → Run
 -- ============================================================================
 
@@ -56,7 +57,10 @@ DECLARE
   v_squad_id text := NULL;
   v_viewer_label text := '访客';
 BEGIN
-  IF v_clean_tab NOT IN ('news', 'rankings', 'gtour', 'gear', 'courses', 'bukit-jalil', 'squad', 'game') THEN
+  IF v_clean_tab NOT IN (
+    'news', 'rankings', 'gtour', 'gear', 'courses', 'bukit-jalil', 'squad', 'game',
+    'sub:china-open', 'sub:gtour-main', 'sub:rankings-men', 'sub:rankings-women', 'sub:gear-tech'
+  ) THEN
     RETURN;
   END IF;
 
@@ -112,7 +116,7 @@ END;
 $$;
 
 -- ============================================================================
--- RPC 2: 获取完整网站浏览统计（严格仅 JMH 队长管理员可访问！）
+-- RPC 2: 获取完整网站浏览统计（严格仅 JMH 管理员可访问！）
 -- ============================================================================
 CREATE OR REPLACE FUNCTION public.kl_admin_get_analytics(
   p_token text,
@@ -137,9 +141,11 @@ DECLARE
   v_all_time_uv int := 0;
   v_daily jsonb;
   v_by_tab jsonb;
+  v_by_sub_tab jsonb;
   v_by_device jsonb;
   v_by_viewer_type jsonb;
   v_squad_activity jsonb;
+  v_registered_activity jsonb;
   v_recent jsonb;
 BEGIN
   SELECT u.squad_member_id
@@ -149,20 +155,22 @@ BEGIN
   WHERE s.token = p_token;
 
   IF v_caller IS DISTINCT FROM 'jmh' THEN
-    RAISE EXCEPTION '无权访问浏览统计（仅 JMH 队长管理员可查看）';
+    RAISE EXCEPTION '无权访问浏览统计（仅 JMH 管理员可查看）';
   END IF;
 
-  -- 全站历史总览
+  -- 全站历史总览（仅统计主页面，避免子板块重复计入 PV）
   SELECT count(*)::int, count(DISTINCT visitor_id)::int
   INTO v_all_time_pv, v_all_time_uv
   FROM public.kl_page_views
-  WHERE (NOT p_exclude_jmh OR squad_member_id IS DISTINCT FROM 'jmh');
+  WHERE tab_id NOT LIKE 'sub:%'
+    AND (NOT p_exclude_jmh OR squad_member_id IS DISTINCT FROM 'jmh');
 
   -- 今日 PV / UV (UTC+8)
   SELECT count(*)::int, count(DISTINCT visitor_id)::int
   INTO v_today_pv, v_today_uv
   FROM public.kl_page_views
   WHERE created_at >= v_today_start
+    AND tab_id NOT LIKE 'sub:%'
     AND (NOT p_exclude_jmh OR squad_member_id IS DISTINCT FROM 'jmh');
 
   -- 所选时间段 PV / UV
@@ -170,6 +178,7 @@ BEGIN
   INTO v_total_pv, v_total_uv
   FROM public.kl_page_views
   WHERE created_at >= v_since
+    AND tab_id NOT LIKE 'sub:%'
     AND (NOT p_exclude_jmh OR squad_member_id IS DISTINCT FROM 'jmh');
 
   -- 每日趋势（补齐连续日期）
@@ -197,11 +206,12 @@ BEGIN
       count(DISTINCT visitor_id)::int AS uv
     FROM public.kl_page_views
     WHERE created_at >= v_since
+      AND tab_id NOT LIKE 'sub:%'
       AND (NOT p_exclude_jmh OR squad_member_id IS DISTINCT FROM 'jmh')
     GROUP BY 1
   ) s ON s.day_date = d.day_date;
 
-  -- 各板块热度
+  -- 8 大主板块热度
   SELECT coalesce(
     jsonb_agg(
       jsonb_build_object(
@@ -218,6 +228,29 @@ BEGIN
     SELECT tab_id, count(*)::int AS pv, count(DISTINCT visitor_id)::int AS uv
     FROM public.kl_page_views
     WHERE created_at >= v_since
+      AND tab_id NOT LIKE 'sub:%'
+      AND (NOT p_exclude_jmh OR squad_member_id IS DISTINCT FROM 'jmh')
+    GROUP BY tab_id
+  ) t;
+
+  -- 热门子板块专项热度（独立统计，不计入主 PV）
+  SELECT coalesce(
+    jsonb_agg(
+      jsonb_build_object(
+        'tabId', tab_id,
+        'pv', pv,
+        'uv', uv
+      )
+      ORDER BY pv DESC
+    ),
+    '[]'::jsonb
+  )
+  INTO v_by_sub_tab
+  FROM (
+    SELECT tab_id, count(*)::int AS pv, count(DISTINCT visitor_id)::int AS uv
+    FROM public.kl_page_views
+    WHERE created_at >= v_since
+      AND tab_id LIKE 'sub:%'
       AND (NOT p_exclude_jmh OR squad_member_id IS DISTINCT FROM 'jmh')
     GROUP BY tab_id
   ) t;
@@ -229,6 +262,7 @@ BEGIN
     SELECT device_type, count(*)::int AS pv
     FROM public.kl_page_views
     WHERE created_at >= v_since
+      AND tab_id NOT LIKE 'sub:%'
       AND (NOT p_exclude_jmh OR squad_member_id IS DISTINCT FROM 'jmh')
     GROUP BY device_type
   ) t;
@@ -240,6 +274,7 @@ BEGIN
     SELECT viewer_type, count(*)::int AS pv
     FROM public.kl_page_views
     WHERE created_at >= v_since
+      AND tab_id NOT LIKE 'sub:%'
       AND (NOT p_exclude_jmh OR squad_member_id IS DISTINCT FROM 'jmh')
     GROUP BY viewer_type
   ) t;
@@ -266,12 +301,40 @@ BEGIN
       max(created_at) AS last_seen_at
     FROM public.kl_page_views
     WHERE created_at >= v_since
+      AND tab_id NOT LIKE 'sub:%'
       AND squad_member_id IS NOT NULL
       AND (NOT p_exclude_jmh OR squad_member_id IS DISTINCT FROM 'jmh')
     GROUP BY squad_member_id
   ) t;
 
-  -- 最近 40 条访问流水
+  -- 其他注册球友活跃排行（非 7 位核心球友）
+  SELECT coalesce(
+    jsonb_agg(
+      jsonb_build_object(
+        'viewerLabel', viewer_label,
+        'pv', pv,
+        'daysActive', days_active,
+        'lastSeenAt', last_seen_at
+      )
+      ORDER BY pv DESC, last_seen_at DESC
+    ),
+    '[]'::jsonb
+  )
+  INTO v_registered_activity
+  FROM (
+    SELECT
+      viewer_label,
+      count(*)::int AS pv,
+      count(DISTINCT (created_at AT TIME ZONE 'Asia/Kuala_Lumpur')::date)::int AS days_active,
+      max(created_at) AS last_seen_at
+    FROM public.kl_page_views
+    WHERE created_at >= v_since
+      AND tab_id NOT LIKE 'sub:%'
+      AND viewer_type = 'registered'
+    GROUP BY viewer_label
+  ) t;
+
+  -- 最近 40 条主页面访问流水
   SELECT coalesce(
     jsonb_agg(
       jsonb_build_object(
@@ -293,6 +356,7 @@ BEGIN
     SELECT *
     FROM public.kl_page_views
     WHERE created_at >= v_since
+      AND tab_id NOT LIKE 'sub:%'
       AND (NOT p_exclude_jmh OR squad_member_id IS DISTINCT FROM 'jmh')
     ORDER BY created_at DESC
     LIMIT 40
@@ -309,9 +373,11 @@ BEGIN
     'allTimeUv', v_all_time_uv,
     'daily', v_daily,
     'byTab', v_by_tab,
+    'bySubTab', v_by_sub_tab,
     'byDevice', v_by_device,
     'byViewerType', v_by_viewer_type,
     'squadActivity', v_squad_activity,
+    'registeredActivity', v_registered_activity,
     'recent', v_recent
   );
 END;

@@ -198,11 +198,25 @@ export default function App() {
     }
   }, [currentUser?.squadMemberId]);
 
+  const activeTabRef = useRef<TabId>(activeTab);
+  activeTabRef.current = activeTab;
+  const currentUserRef = useRef<AuthUser | null>(currentUser);
+  currentUserRef.current = currentUser;
+  const sessionReadyRef = useRef(sessionReady);
+  sessionReadyRef.current = sessionReady;
+  const lastTabTrackAtRef = useRef(0);
+
   const { updateAvailable, reloadNow } = useAutoAppUpdate({
     isBusy: activeTab === 'game' || authModalOpen,
     onTabResume: () => {
       void refreshClubState();
       void refreshMyMastersBallot();
+      // Count returning mobile/background tab visits after >= 10 min away
+      const now = Date.now();
+      if (sessionReadyRef.current && now - lastTabTrackAtRef.current >= 10 * 60_000) {
+        lastTabTrackAtRef.current = now;
+        void trackPageView(activeTabRef.current, currentUserRef.current);
+      }
     },
   });
 
@@ -220,6 +234,7 @@ export default function App() {
   // Silently record page views once initial session restoration finishes
   useEffect(() => {
     if (!sessionReady) return;
+    lastTabTrackAtRef.current = Date.now();
     void trackPageView(activeTab, currentUser);
   }, [sessionReady, activeTab, currentUser]);
 
@@ -563,8 +578,10 @@ export default function App() {
             onOpenAuth={handleOpenAuth}
           />
         )}
-        {activeTab === 'gtour' && <GTourSection data={rankingsData} />}
-        {activeTab === 'gear' && <GearEncyclopediaSection />}
+        {activeTab === 'gtour' && (
+          <GTourSection data={rankingsData} currentUser={currentUser} />
+        )}
+        {activeTab === 'gear' && <GearEncyclopediaSection currentUser={currentUser} />}
         {activeTab === 'courses' && (
           <CoursesSection
             data={coursesData}

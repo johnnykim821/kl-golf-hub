@@ -21,6 +21,17 @@ interface AdminAnalyticsSectionProps {
   storageMode: StorageMode;
 }
 
+const MAIN_TAB_ORDER = [
+  'squad',
+  'news',
+  'rankings',
+  'gtour',
+  'gear',
+  'courses',
+  'bukit-jalil',
+  'game',
+] as const;
+
 const TAB_LABELS: Record<string, string> = {
   news: '每日高球速报',
   rankings: '赛事与世界排名',
@@ -30,6 +41,22 @@ const TAB_LABELS: Record<string, string> = {
   'bukit-jalil': 'Bukit Jalil 主场',
   squad: '周六球友 & 破90',
   game: '18洞高球小游戏',
+};
+
+const SUB_TAB_ORDER = [
+  'sub:china-open',
+  'sub:gtour-main',
+  'sub:rankings-men',
+  'sub:rankings-women',
+  'sub:gear-tech',
+] as const;
+
+const SUB_TAB_LABELS: Record<string, string> = {
+  'sub:china-open': '🌏 GOLFZON CHINA OPEN',
+  'sub:gtour-main': '🇰🇷 GTOUR / WGTOUR 常规赛',
+  'sub:rankings-men': '🏆 男子世界排名 (OWGR)',
+  'sub:rankings-women': '👑 女子世界排名 (Rolex)',
+  'sub:gear-tech': '📡 高球电子与雷达 (球具百科)',
 };
 
 const RANGE_OPTIONS = [
@@ -110,9 +137,69 @@ export function AdminAnalyticsSection({
   }
 
   const dailySeries = data?.daily ?? [];
-  const chartPoints = dailySeries.slice(-14); // Show crisp 14 bars at most for clean readability
-  const maxDailyPv = Math.max(1, ...chartPoints.map((d) => d.pv));
-  const maxTabPv = Math.max(1, ...(data?.byTab ?? []).map((t) => t.pv));
+  const isMonthlyChart = days > 30;
+  const chartPoints = useMemo(() => {
+    if (!isMonthlyChart) {
+      return dailySeries.map((pt) => ({
+        key: pt.date,
+        label: pt.date.slice(5),
+        tooltipDate: pt.date,
+        pv: pt.pv,
+        uv: pt.uv,
+      }));
+    }
+    // Aggregate 365-day daily series by YYYY-MM month
+    const monthMap = new Map<string, { pv: number; uv: number }>();
+    for (const pt of dailySeries) {
+      const ym = pt.date.slice(0, 7);
+      const cur = monthMap.get(ym) ?? { pv: 0, uv: 0 };
+      cur.pv += pt.pv;
+      cur.uv += pt.uv;
+      monthMap.set(ym, cur);
+    }
+    return Array.from(monthMap.entries()).map(([ym, v]) => ({
+      key: ym,
+      label: ym.slice(2), // YY-MM
+      tooltipDate: `${ym} 月汇总`,
+      pv: v.pv,
+      uv: v.uv,
+    }));
+  }, [dailySeries, isMonthlyChart]);
+
+  const maxChartPv = Math.max(1, ...chartPoints.map((d) => d.pv));
+
+  // Always include all 8 main tabs (show 0 PV tabs at the bottom so coverage is transparent)
+  const fullMainTabs = useMemo(() => {
+    const map = new Map<string, { pv: number; uv: number }>();
+    for (const row of data?.byTab ?? []) {
+      map.set(row.tabId, { pv: row.pv, uv: row.uv });
+    }
+    return MAIN_TAB_ORDER.map((tabId, orderIdx) => ({
+      tabId,
+      pv: map.get(tabId)?.pv ?? 0,
+      uv: map.get(tabId)?.uv ?? 0,
+      orderIdx,
+    })).sort((a, b) => b.pv - a.pv || a.orderIdx - b.orderIdx);
+  }, [data?.byTab]);
+
+  const maxTabPv = Math.max(1, ...fullMainTabs.map((t) => t.pv));
+
+  const fullSubTabs = useMemo(() => {
+    const map = new Map<string, { pv: number; uv: number }>();
+    for (const row of data?.bySubTab ?? []) {
+      map.set(row.tabId, { pv: row.pv, uv: row.uv });
+    }
+    return SUB_TAB_ORDER.map((tabId, orderIdx) => ({
+      tabId,
+      pv: map.get(tabId)?.pv ?? 0,
+      uv: map.get(tabId)?.uv ?? 0,
+      orderIdx,
+    })).sort((a, b) => b.pv - a.pv || a.orderIdx - b.orderIdx);
+  }, [data?.bySubTab]);
+
+  const maxSubTabPv = Math.max(1, ...fullSubTabs.map((t) => t.pv));
+  const registeredActivity = data?.registeredActivity ?? [];
+  const squadDenominator = excludeJmh ? 6 : 7;
 
   const mobilePv = data?.byDevice.mobile ?? 0;
   const tabletPv = data?.byDevice.tablet ?? 0;
@@ -144,7 +231,7 @@ export function AdminAnalyticsSection({
               KL Fairway 网站浏览统计
             </h2>
             <p className="mt-1 text-xs text-[#54685D]">
-              实时追踪全站 PV / UV、每日访问趋势、各板块热度、7 位核心球友活跃度与最近浏览明细。
+              实时追踪全站 PV / UV、每日/月度趋势、8 大主板块与热门子板块热度、核心与其他注册球友活跃度。
             </p>
           </div>
 
@@ -248,7 +335,8 @@ export function AdminAnalyticsSection({
             <Activity className="h-4 w-4 text-emerald-600" />
           </div>
           <div className="font-mono-num mt-2 text-3xl font-extrabold text-[#0E3B2B]">
-            {activeSquadCount} <span className="text-base font-bold text-[#64786D]">/ 7</span>
+            {activeSquadCount}{' '}
+            <span className="text-base font-bold text-[#64786D]">/ {squadDenominator}</span>
           </div>
           <div className="font-mono-num mt-1 text-[11px] text-[#64786D]">
             核心球友浏览占比：{Math.round((squadPv / viewerTotal) * 100)}%
@@ -256,12 +344,14 @@ export function AdminAnalyticsSection({
         </div>
       </div>
 
-      {/* Daily Trend Bar Chart */}
+      {/* Daily / Monthly Trend Bar Chart */}
       <div className="overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
             <TrendingUp className="h-4 w-4 text-[#14533C]" />
-            每日访问趋势（最近 {chartPoints.length} 天 · UTC+8）
+            {isMonthlyChart
+              ? `月度访问趋势（近 ${chartPoints.length} 个月按月汇总 · UTC+8）`
+              : `每日访问趋势（完整近 ${chartPoints.length} 天 · UTC+8）`}
           </h3>
           <div className="flex items-center gap-3 text-[11px] text-[#5B6E64]">
             <span className="inline-flex items-center gap-1">
@@ -270,36 +360,45 @@ export function AdminAnalyticsSection({
             </span>
             <span className="inline-flex items-center gap-1">
               <span className="h-2.5 w-2.5 rounded-sm bg-[#C59B42]" />
-              独立访客 UV
+              {isMonthlyChart ? '月累计日UV' : '独立访客 UV'}
             </span>
           </div>
         </div>
 
         {chartPoints.length > 0 ? (
           <div className="mt-4 overflow-x-auto pb-1">
-            <div className="flex min-w-[540px] items-end gap-2 pt-6">
+            <div
+              className={`flex items-end pt-6 ${
+                chartPoints.length > 20 ? 'min-w-[820px] gap-1' : 'min-w-[540px] gap-2'
+              }`}
+            >
               {chartPoints.map((pt) => {
-                const pvHeight = pt.pv > 0 ? Math.max(8, Math.round((pt.pv / maxDailyPv) * 120)) : 2;
-                const uvHeight = pt.uv > 0 ? Math.max(6, Math.round((pt.uv / maxDailyPv) * 120)) : 2;
+                const pvHeight = pt.pv > 0 ? Math.max(8, Math.round((pt.pv / maxChartPv) * 120)) : 2;
+                const uvHeight = pt.uv > 0 ? Math.max(6, Math.round((pt.uv / maxChartPv) * 120)) : 2;
+                const narrow = chartPoints.length > 20;
                 return (
-                  <div key={pt.date} className="flex flex-1 flex-col items-center">
-                    <div className="font-mono-num mb-1 text-[10px] font-bold text-[#0E3B2B]">
+                  <div key={pt.key} className="flex flex-1 flex-col items-center">
+                    <div className="font-mono-num mb-1 text-[9.5px] font-bold text-[#0E3B2B] sm:text-[10px]">
                       {pt.pv > 0 ? pt.pv : ''}
                     </div>
-                    <div className="flex h-[124px] w-full items-end justify-center gap-1">
+                    <div className="flex h-[124px] w-full items-end justify-center gap-0.5 sm:gap-1">
                       <div
-                        title={`${pt.date} PV: ${pt.pv}`}
-                        className="w-3.5 rounded-t bg-[#0E3B2B] transition-all sm:w-4"
+                        title={`${pt.tooltipDate} PV: ${pt.pv}`}
+                        className={`${narrow ? 'w-2 sm:w-2.5' : 'w-3.5 sm:w-4'} rounded-t bg-[#0E3B2B] transition-all`}
                         style={{ height: `${pvHeight}px` }}
                       />
                       <div
-                        title={`${pt.date} UV: ${pt.uv}`}
-                        className="w-2.5 rounded-t bg-[#C59B42] transition-all sm:w-3"
+                        title={`${pt.tooltipDate} ${isMonthlyChart ? '累计日UV' : 'UV'}: ${pt.uv}`}
+                        className={`${narrow ? 'w-1.5 sm:w-2' : 'w-2.5 sm:w-3'} rounded-t bg-[#C59B42] transition-all`}
                         style={{ height: `${uvHeight}px` }}
                       />
                     </div>
-                    <div className="font-mono-num mt-1.5 text-[10px] text-[#64786D]">
-                      {pt.date.slice(5)}
+                    <div
+                      className={`font-mono-num mt-1.5 text-[#64786D] ${
+                        narrow ? 'text-[8.5px]' : 'text-[10px]'
+                      }`}
+                    >
+                      {pt.label}
                     </div>
                   </div>
                 );
@@ -313,44 +412,83 @@ export function AdminAnalyticsSection({
 
       {/* Middle 2-Column Insights */}
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Left: Tab Popularity + Device/Viewer Breakdown */}
+        {/* Left: Main Tabs + Sub-Tabs + Device/Viewer Breakdown */}
         <div className="space-y-6 lg:col-span-6">
           <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
-            <h3 className="text-base font-bold text-[#0E3B2B]">各板块热度排行（近 {days} 天）</h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-base font-bold text-[#0E3B2B]">
+                8 大主板块热度排行（近 {days} 天）
+              </h3>
+              <span className="text-[11px] text-[#64786D]">全量展示 · 含 0 访问</span>
+            </div>
             <div className="mt-3 space-y-2.5">
-              {(data?.byTab ?? []).length > 0 ? (
-                (data?.byTab ?? []).map((item, idx) => {
-                  const pct = Math.max(8, Math.round((item.pv / maxTabPv) * 100));
-                  return (
-                    <div key={item.tabId} className="space-y-1">
-                      <div className="flex items-center justify-between text-xs">
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-mono-num text-[10px] font-bold text-[#8E640C]">
-                            #{idx + 1}
-                          </span>
-                          <span className="font-bold text-[#0E3B2B]">
-                            {TAB_LABELS[item.tabId] ?? item.tabId}
-                          </span>
-                        </div>
-                        <span className="font-mono-num text-[11px] font-bold text-[#0E3B2B]">
-                          {item.pv} PV{' '}
-                          <span className="font-normal text-[#64786D]">/ {item.uv} UV</span>
+              {fullMainTabs.map((item, idx) => {
+                const pct = item.pv > 0 ? Math.max(8, Math.round((item.pv / maxTabPv) * 100)) : 0;
+                return (
+                  <div key={item.tabId} className={`space-y-1 ${item.pv === 0 ? 'opacity-60' : ''}`}>
+                    <div className="flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono-num text-[10px] font-bold text-[#8E640C]">
+                          #{idx + 1}
+                        </span>
+                        <span className="font-bold text-[#0E3B2B]">
+                          {TAB_LABELS[item.tabId] ?? item.tabId}
                         </span>
                       </div>
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-[#E5ECE7]">
+                      <span className="font-mono-num text-[11px] font-bold text-[#0E3B2B]">
+                        {item.pv} PV{' '}
+                        <span className="font-normal text-[#64786D]">/ {item.uv} UV</span>
+                      </span>
+                    </div>
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#E5ECE7]">
+                      {pct > 0 && (
                         <div
                           className={`h-full rounded-full ${
                             idx === 0 ? 'bg-gradient-to-r from-[#C59B42] to-[#E5B84B]' : 'bg-[#14533C]'
                           }`}
                           style={{ width: `${pct}%` }}
                         />
-                      </div>
+                      )}
                     </div>
-                  );
-                })
-              ) : (
-                <p className="text-xs text-[#64786D]">所选时间段暂无板块浏览记录。</p>
-              )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Dedicated Sub-Tab Analytics (Does NOT double-count main PV) */}
+          <div className="rounded-2xl border border-[#C59B42]/35 bg-white p-4 shadow-sm sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-base font-bold text-[#0E3B2B]">
+                🎯 热门子板块专项统计（近 {days} 天）
+              </h3>
+              <span className="text-[10.5px] text-[#64786D]">独立统计 · 不重复计入总 PV</span>
+            </div>
+            <div className="mt-3 space-y-2.5">
+              {fullSubTabs.map((item) => {
+                const pct = item.pv > 0 ? Math.max(8, Math.round((item.pv / maxSubTabPv) * 100)) : 0;
+                return (
+                  <div key={item.tabId} className={`space-y-1 ${item.pv === 0 ? 'opacity-60' : ''}`}>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-[#0E3B2B]">
+                        {SUB_TAB_LABELS[item.tabId] ?? item.tabId}
+                      </span>
+                      <span className="font-mono-num text-[11px] font-bold text-[#0B2A5B]">
+                        {item.pv} 次{' '}
+                        <span className="font-normal text-[#64786D]">/ {item.uv} 人</span>
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-blue-50">
+                      {pct > 0 && (
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#0B2A5B] to-[#2563EB]"
+                          style={{ width: `${pct}%` }}
+                        />
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
@@ -407,64 +545,122 @@ export function AdminAnalyticsSection({
           </div>
         </div>
 
-        {/* Right: 7 Core Squad Members Activity Board */}
-        <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5 lg:col-span-6">
-          <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-[#0E3B2B]">
-              7 位核心球友上线活跃榜（近 {days} 天）
-            </h3>
-            <span className="text-[11px] text-[#64786D]">按访问量排序</span>
-          </div>
-          <div className="mt-3 space-y-2">
-            {[...CORE_SQUAD_OPTIONS]
-              .map((opt) => ({
-                ...opt,
-                stat: squadActivityMap.get(opt.id) ?? null,
-              }))
-              .sort((a, b) => (b.stat?.pv ?? 0) - (a.stat?.pv ?? 0))
-              .map((item, idx) => (
-                <div
-                  key={item.id}
-                  className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-xs ${
-                    item.stat
-                      ? 'border-emerald-200 bg-emerald-50/40'
-                      : 'border-[#14533C]/10 bg-[#FCFBF8]'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-mono-num flex h-5 w-5 items-center justify-center rounded-full bg-[#0E3B2B] text-[10px] font-bold text-[#E5C16C]">
-                      {idx + 1}
-                    </span>
-                    <div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-mono-num font-extrabold text-[#0E3B2B]">
-                          {item.label}
-                        </span>
-                        <span className="text-[10px] text-[#64786D]">{item.subtitle}</span>
-                      </div>
-                      <div className="mt-0.5 text-[10px] text-[#5B6E64]">
-                        最近访问：{formatDateTime(item.stat?.lastSeenAt)}
+        {/* Right: 7 Core Squad + Other Registered Users Activity Boards */}
+        <div className="space-y-6 lg:col-span-6">
+          <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-[#0E3B2B]">
+                7 位核心球友上线活跃榜（近 {days} 天）
+              </h3>
+              <span className="text-[11px] text-[#64786D]">按访问量排序</span>
+            </div>
+            <div className="mt-3 space-y-2">
+              {[...CORE_SQUAD_OPTIONS]
+                .map((opt) => ({
+                  ...opt,
+                  stat: squadActivityMap.get(opt.id) ?? null,
+                  isExcludedSelf: excludeJmh && opt.id === 'jmh',
+                }))
+                .sort((a, b) => {
+                  if (a.isExcludedSelf !== b.isExcludedSelf) return a.isExcludedSelf ? 1 : -1;
+                  return (b.stat?.pv ?? 0) - (a.stat?.pv ?? 0);
+                })
+                .map((item, idx) => (
+                  <div
+                    key={item.id}
+                    className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-xs ${
+                      item.isExcludedSelf
+                        ? 'border-amber-200/80 bg-amber-50/40 opacity-75'
+                        : item.stat
+                          ? 'border-emerald-200 bg-emerald-50/40'
+                          : 'border-[#14533C]/10 bg-[#FCFBF8]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-mono-num flex h-5 w-5 items-center justify-center rounded-full bg-[#0E3B2B] text-[10px] font-bold text-[#E5C16C]">
+                        {item.isExcludedSelf ? '—' : idx + 1}
+                      </span>
+                      <div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-mono-num font-extrabold text-[#0E3B2B]">
+                            {item.label}
+                          </span>
+                          <span className="text-[10px] text-[#64786D]">{item.subtitle}</span>
+                        </div>
+                        <div className="mt-0.5 text-[10px] text-[#5B6E64]">
+                          {item.isExcludedSelf
+                            ? '当前已勾选「排除我自己 (JMH)」'
+                            : `最近访问：${formatDateTime(item.stat?.lastSeenAt)}`}
+                        </div>
                       </div>
                     </div>
+                    <div className="font-mono-num text-right">
+                      {item.isExcludedSelf ? (
+                        <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                          已排除
+                        </span>
+                      ) : item.stat ? (
+                        <>
+                          <div className="text-sm font-extrabold text-[#0E3B2B]">
+                            {item.stat.pv} 次
+                          </div>
+                          <div className="text-[10px] text-emerald-700">
+                            活跃 {item.stat.daysActive} 天
+                          </div>
+                        </>
+                      ) : (
+                        <span className="rounded bg-stone-100 px-2 py-0.5 text-[10px] text-stone-400">
+                          近期未登录访问
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <div className="font-mono-num text-right">
-                    {item.stat ? (
-                      <>
-                        <div className="text-sm font-extrabold text-[#0E3B2B]">
-                          {item.stat.pv} 次
-                        </div>
-                        <div className="text-[10px] text-emerald-700">
-                          活跃 {item.stat.daysActive} 天
-                        </div>
-                      </>
-                    ) : (
-                      <span className="rounded bg-stone-100 px-2 py-0.5 text-[10px] text-stone-400">
-                        近期未登录访问
+                ))}
+            </div>
+          </div>
+
+          {/* Other Registered Users Activity Board */}
+          <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-base font-bold text-[#0E3B2B]">
+                🧑‍🤝‍🧑 其他注册球友活跃榜（近 {days} 天）
+              </h3>
+              <span className="font-mono-num text-[11px] font-semibold text-[#64786D]">
+                {registeredActivity.length} 人活跃
+              </span>
+            </div>
+            {registeredActivity.length > 0 ? (
+              <div className="mt-3 space-y-2">
+                {registeredActivity.map((u, idx) => (
+                  <div
+                    key={u.viewerLabel}
+                    className="flex items-center justify-between gap-2 rounded-xl border border-[#C59B42]/25 bg-[#FAF7EE]/60 px-3 py-2 text-xs"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-mono-num flex h-5 w-5 items-center justify-center rounded-full bg-[#C59B42] text-[10px] font-bold text-[#0E3B2B]">
+                        {idx + 1}
                       </span>
-                    )}
+                      <div>
+                        <div className="font-mono-num font-extrabold text-[#0E3B2B]">
+                          {u.viewerLabel}
+                        </div>
+                        <div className="mt-0.5 text-[10px] text-[#5B6E64]">
+                          最近访问：{formatDateTime(u.lastSeenAt)}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="font-mono-num text-right">
+                      <div className="text-sm font-extrabold text-[#0E3B2B]">{u.pv} 次</div>
+                      <div className="text-[10px] text-[#8E640C]">活跃 {u.daysActive} 天</div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+            ) : (
+              <p className="mt-3 text-xs text-[#64786D]">
+                近 {days} 天暂无非 7 人核心团的注册账号登录访问记录。
+              </p>
+            )}
           </div>
         </div>
       </div>

@@ -16,7 +16,8 @@ import {
   RefreshCw,
   Search,
 } from 'lucide-react';
-import type { RankingsData, TourId } from '../types';
+import type { AuthUser, RankingsData, TourId } from '../types';
+import { trackPageView } from '../services/golfBackend';
 import { scrollToElementBelowHeader } from '../utils/scrollToElement';
 
 type GTourSubTab = TourId | 'CHINA_OPEN';
@@ -224,6 +225,7 @@ function getChinaOpenStatus(): { badge: string; isLive: boolean; isFeaturedWeek:
 
 interface GTourSectionProps {
   data: RankingsData;
+  currentUser?: AuthUser | null;
 }
 
 function scoreColorClass(score: string): string {
@@ -233,7 +235,7 @@ function scoreColorClass(score: string): string {
   return 'text-[#5B6E64]';
 }
 
-export function GTourSection({ data }: GTourSectionProps) {
+export function GTourSection({ data, currentUser = null }: GTourSectionProps) {
   const koreanTours = data.tours.filter((t) => t.id === 'GTOUR' || t.id === 'WGTOUR');
   const chinaOpenStatus = getChinaOpenStatus();
   const [selectedTourId, setSelectedTourId] = useState<GTourSubTab>(() =>
@@ -271,6 +273,13 @@ export function GTourSection({ data }: GTourSectionProps) {
       setChinaOpenLoading(false);
     }
   }, []);
+
+  useEffect(() => {
+    void trackPageView(
+      selectedTourId === 'CHINA_OPEN' ? 'sub:china-open' : 'sub:gtour-main',
+      currentUser,
+    );
+  }, [selectedTourId, currentUser]);
 
   useEffect(() => {
     if (!isChinaOpenTab) return;

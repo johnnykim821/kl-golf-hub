@@ -13,6 +13,8 @@ import {
   Wrench,
   Zap,
 } from 'lucide-react';
+import type { AuthUser } from '../types';
+import { trackPageView } from '../services/golfBackend';
 import {
   CLUB_BRAND_LIST,
   CLUB_CATEGORY_META,
@@ -163,8 +165,20 @@ function ForgivenessStars({ score }: { score: number }) {
   );
 }
 
-export function GearEncyclopediaSection() {
+interface GearEncyclopediaSectionProps {
+  currentUser?: AuthUser | null;
+}
+
+export function GearEncyclopediaSection({
+  currentUser = null,
+}: GearEncyclopediaSectionProps = {}) {
   const [sectionMode, setSectionMode] = useState<'clubs' | 'shafts' | 'shoes' | 'tech'>('clubs');
+
+  useEffect(() => {
+    if (sectionMode === 'tech') {
+      void trackPageView('sub:gear-tech', currentUser);
+    }
+  }, [sectionMode, currentUser]);
   const [clubBrand, setClubBrand] = useState<ClubBrandId | 'ALL'>('ALL');
   const [clubCategory, setClubCategory] = useState<ClubCategoryId | 'ALL'>('ALL');
   const [clubYear, setClubYear] = useState<number | 'ALL' | 'CLASSIC'>('ALL');

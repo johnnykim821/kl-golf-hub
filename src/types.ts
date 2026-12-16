@@ -304,6 +304,13 @@ export interface AnalyticsSquadActivity {
   lastSeenAt: string;
 }
 
+export interface AnalyticsRegisteredActivity {
+  viewerLabel: string;
+  pv: number;
+  daysActive: number;
+  lastSeenAt: string;
+}
+
 export interface AnalyticsRecentView {
   id: number | string;
   tabId: string;
@@ -326,9 +333,11 @@ export interface SiteAnalyticsSummary {
   allTimeUv: number;
   daily: AnalyticsDailyPoint[];
   byTab: AnalyticsTabStat[];
+  bySubTab?: AnalyticsTabStat[];
   byDevice: Record<string, number>;
   byViewerType: Record<string, number>;
   squadActivity: AnalyticsSquadActivity[];
+  registeredActivity?: AnalyticsRegisteredActivity[];
   recent: AnalyticsRecentView[];
 }
 

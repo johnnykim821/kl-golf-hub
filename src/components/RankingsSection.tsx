@@ -31,6 +31,7 @@ import {
   fetchMyFavoritePlayers,
   normalizeFavoritePlayerKey,
   toggleFavoritePlayer,
+  trackPageView,
 } from '../services/golfBackend';
 import {
   fetchEventFullDetail,
@@ -160,6 +161,14 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
   const [favoriteKeys, setFavoriteKeys] = useState<Set<string>>(() => new Set());
   const [favoriteBusyKey, setFavoriteBusyKey] = useState<string | null>(null);
   const [favoriteToast, setFavoriteToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (activeSubTab === 'MEN_WORLD') {
+      void trackPageView('sub:rankings-men', currentUser);
+    } else if (activeSubTab === 'WOMEN_WORLD') {
+      void trackPageView('sub:rankings-women', currentUser);
+    }
+  }, [activeSubTab, currentUser]);
 
   useEffect(() => {
     let active = true;
