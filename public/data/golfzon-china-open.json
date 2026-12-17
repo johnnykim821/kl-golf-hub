@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 15:48 MYT",
+  "updatedAt": "2026-12-17 15:50 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -58,9 +58,9 @@
       "nameCn": "金敏洙",
       "country": "KR",
       "total": "-1",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
-        "44",
+        "47",
         "-",
         "-",
         "-"
@@ -818,9 +818,9 @@
       "nameCn": "沈楠楠",
       "country": "CN",
       "total": "+4",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
-        "49",
+        "52",
         "-",
         "-",
         "-"
@@ -1078,9 +1078,9 @@
       "nameCn": "庄主",
       "country": "CN",
       "total": "+6",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
-        "51",
+        "54",
         "-",
         "-",
         "-"
@@ -1590,26 +1590,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392264",
-      "pos": "T79",
-      "rankNum": 79,
-      "nameKr": "Cheng Chi",
-      "nameEn": "Cheng Chi",
-      "nameCn": "程驰",
-      "country": "CN",
-      "total": "+11",
-      "thru": "11",
-      "rounds": [
-        "56",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392285",
       "pos": "T79",
       "rankNum": 79,
@@ -1730,9 +1710,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392264",
+      "pos": "T85",
+      "rankNum": 85,
+      "nameKr": "Cheng Chi",
+      "nameEn": "Cheng Chi",
+      "nameCn": "程驰",
+      "country": "CN",
+      "total": "+12",
+      "thru": "12",
+      "rounds": [
+        "60",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392288",
-      "pos": "T86",
-      "rankNum": 86,
+      "pos": "T85",
+      "rankNum": 85,
       "nameKr": "금룡철",
       "nameEn": "JIN Longzhe",
       "nameCn": "金龙哲",
@@ -1751,8 +1751,8 @@
     },
     {
       "playerCode": "392314",
-      "pos": "T86",
-      "rankNum": 86,
+      "pos": "T85",
+      "rankNum": 85,
       "nameKr": "나시나",
       "nameEn": "LUO Xinlang",
       "nameCn": "罗新浪",
@@ -1771,8 +1771,8 @@
     },
     {
       "playerCode": "392293",
-      "pos": "T86",
-      "rankNum": 86,
+      "pos": "T85",
+      "rankNum": 85,
       "nameKr": "담표",
       "nameEn": "TAN Biao",
       "nameCn": "谭彪",
@@ -1791,8 +1791,8 @@
     },
     {
       "playerCode": "392446",
-      "pos": "T86",
-      "rankNum": 86,
+      "pos": "T85",
+      "rankNum": 85,
       "nameKr": "박민하",
       "nameEn": "PARK Min ha",
       "nameCn": "朴敏河",
@@ -1811,8 +1811,8 @@
     },
     {
       "playerCode": "392300",
-      "pos": "T86",
-      "rankNum": 86,
+      "pos": "T85",
+      "rankNum": 85,
       "nameKr": "조지우",
       "nameEn": "ZHAO Zhiyu",
       "nameCn": "赵祉瑀",
@@ -1831,8 +1831,8 @@
     },
     {
       "playerCode": "392468",
-      "pos": "T86",
-      "rankNum": 86,
+      "pos": "T85",
+      "rankNum": 85,
       "nameKr": "주평연",
       "nameEn": "ZHOU Pingyan",
       "nameCn": "周萍燕",
@@ -1851,8 +1851,8 @@
     },
     {
       "playerCode": "392469",
-      "pos": "T86",
-      "rankNum": 86,
+      "pos": "T85",
+      "rankNum": 85,
       "nameKr": "진민",
       "nameEn": "QIN Min",
       "nameCn": "秦敏",
@@ -1871,8 +1871,8 @@
     },
     {
       "playerCode": "392471",
-      "pos": "T86",
-      "rankNum": 86,
+      "pos": "T85",
+      "rankNum": 85,
       "nameKr": "하금",
       "nameEn": "HE Qin",
       "nameCn": "何琴",
