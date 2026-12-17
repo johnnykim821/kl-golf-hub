@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 20:41 MYT",
+  "updatedAt": "2026-12-17 20:42 MYT",
   "sourceUpdatedAt": "2026-12-17T09:00:00.246639162Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -304,9 +304,9 @@
       "nameCn": "朴丹柔",
       "country": "KR",
       "total": "+2",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
-        "54",
+        "58",
         "-",
         "-",
         "-"
@@ -784,9 +784,9 @@
       "nameCn": "郭彩竹",
       "country": "CN",
       "total": "+6",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
-        "58",
+        "62",
         "-",
         "-",
         "-"
@@ -2364,29 +2364,9 @@
       "nameCn": "胡克伦",
       "country": "VN",
       "total": "+13",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
-        "65",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392284",
-      "pos": "T118",
-      "rankNum": 118,
-      "nameKr": "IVASHIN Georgii",
-      "nameEn": "IVASHIN Georgii",
-      "nameCn": "伊瓦申・格奥尔基",
-      "country": "RU",
-      "total": "+14",
-      "thru": "13",
-      "rounds": [
-        "66",
+        "69",
         "-",
         "-",
         "-"
@@ -2536,9 +2516,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392284",
+      "pos": "T125",
+      "rankNum": 125,
+      "nameKr": "IVASHIN Georgii",
+      "nameEn": "IVASHIN Georgii",
+      "nameCn": "伊瓦申・格奥尔基",
+      "country": "RU",
+      "total": "+15",
+      "thru": "14",
+      "rounds": [
+        "71",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392277",
-      "pos": "T126",
-      "rankNum": 126,
+      "pos": "T125",
+      "rankNum": 125,
       "nameKr": "김강율",
       "nameEn": "KIM Kangyul",
       "nameCn": "金康律",
@@ -2557,8 +2557,8 @@
     },
     {
       "playerCode": "392299",
-      "pos": "T126",
-      "rankNum": 126,
+      "pos": "T125",
+      "rankNum": 125,
       "nameKr": "왕주성",
       "nameEn": "WANG Zhoucheng",
       "nameCn": "王周成",
@@ -2577,8 +2577,8 @@
     },
     {
       "playerCode": "392306",
-      "pos": "T126",
-      "rankNum": 126,
+      "pos": "T125",
+      "rankNum": 125,
       "nameKr": "왕초",
       "nameEn": "WANG Xiao",
       "nameCn": "王肖",
@@ -2597,8 +2597,8 @@
     },
     {
       "playerCode": "392352",
-      "pos": "T126",
-      "rankNum": 126,
+      "pos": "T125",
+      "rankNum": 125,
       "nameKr": "이명",
       "nameEn": "LI Ming",
       "nameCn": "李明",
@@ -2617,8 +2617,8 @@
     },
     {
       "playerCode": "392361",
-      "pos": "T126",
-      "rankNum": 126,
+      "pos": "T125",
+      "rankNum": 125,
       "nameKr": "조삼수",
       "nameEn": "CAO Senshou",
       "nameCn": "曹森首",
