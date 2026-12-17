@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 13:13 MYT",
+  "updatedAt": "2026-12-17 13:15 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -30,9 +30,29 @@
   "totalPlayers": 167,
   "leaderboard": [
     {
-      "playerCode": "392458",
-      "pos": "T1",
+      "playerCode": "392262",
+      "pos": "1",
       "rankNum": 1,
+      "nameKr": "장유빈",
+      "nameEn": "JANG Yubin",
+      "nameCn": "张裕彬",
+      "country": "KR",
+      "total": "-2",
+      "thru": "4",
+      "rounds": [
+        "14",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": true
+    },
+    {
+      "playerCode": "392458",
+      "pos": "T2",
+      "rankNum": 2,
       "nameKr": "JARAVEE Boonchant",
       "nameEn": "JARAVEE Boonchant",
       "nameCn": "布昌特・贾拉维",
@@ -50,29 +70,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392262",
-      "pos": "T1",
-      "rankNum": 1,
-      "nameKr": "장유빈",
-      "nameEn": "JANG Yubin",
-      "nameCn": "张裕彬",
-      "country": "KR",
-      "total": "-1",
-      "thru": "3",
-      "rounds": [
-        "10",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392443",
-      "pos": "T1",
-      "rankNum": 1,
+      "pos": "T2",
+      "rankNum": 2,
       "nameKr": "홍현지",
       "nameEn": "HONG Hyunji",
       "nameCn": "洪贤智",
@@ -91,8 +91,8 @@
     },
     {
       "playerCode": "392449",
-      "pos": "T1",
-      "rankNum": 1,
+      "pos": "T2",
+      "rankNum": 2,
       "nameKr": "황유민",
       "nameEn": "HWANG Youmin",
       "nameCn": "黄裕敏",
@@ -108,6 +108,26 @@
       "startHole": 1,
       "isCut": false,
       "isStar": true
+    },
+    {
+      "playerCode": "392286",
+      "pos": "T5",
+      "rankNum": 5,
+      "nameKr": "BARROWS Brandon",
+      "nameEn": "BARROWS Brandon",
+      "nameCn": "巴罗斯・布兰登",
+      "country": "US",
+      "total": "E",
+      "thru": "4",
+      "rounds": [
+        "16",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
     },
     {
       "playerCode": "392251",
@@ -350,29 +370,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392286",
-      "pos": "T17",
-      "rankNum": 17,
-      "nameKr": "BARROWS Brandon",
-      "nameEn": "BARROWS Brandon",
-      "nameCn": "巴罗斯・布兰登",
-      "country": "US",
-      "total": "+1",
-      "thru": "3",
-      "rounds": [
-        "12",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392264",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "Cheng Chi",
       "nameEn": "Cheng Chi",
       "nameCn": "程驰",
@@ -391,8 +391,8 @@
     },
     {
       "playerCode": "392457",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "PATCHARAJUTAR Kongkraphan",
       "nameEn": "PATCHARAJUTAR Kongkraphan",
       "nameCn": "孔卡潘・帕查拉朱达",
@@ -411,16 +411,16 @@
     },
     {
       "playerCode": "392266",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "SADOM Kaewkanjana",
       "nameEn": "SADOM Kaewkanjana",
       "nameCn": "考坎亚纳·沙多姆",
       "country": "TH",
       "total": "+1",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
-        "12",
+        "17",
         "-",
         "-",
         "-"
@@ -431,8 +431,8 @@
     },
     {
       "playerCode": "392279",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "WALLIS Barnes",
       "nameEn": "WALLIS Barnes",
       "nameCn": "沃利斯·巴恩斯",
@@ -451,8 +451,8 @@
     },
     {
       "playerCode": "392258",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "배용준",
       "nameEn": "BAE Yongjun",
       "nameCn": "裴容俊",
@@ -471,16 +471,16 @@
     },
     {
       "playerCode": "392455",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "슈이 샹",
       "nameEn": "Sui Xiang",
       "nameCn": "隋响",
       "country": "CN",
       "total": "+1",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
-        "12",
+        "17",
         "-",
         "-",
         "-"
@@ -491,8 +491,8 @@
     },
     {
       "playerCode": "392473",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
       "nameCn": "王梓萱",
@@ -511,8 +511,8 @@
     },
     {
       "playerCode": "392252",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "이정웅",
       "nameEn": "LEE Jeong ung",
       "nameCn": "李正雄",
@@ -531,8 +531,8 @@
     },
     {
       "playerCode": "392448",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "이주미",
       "nameEn": "LEE Joomi",
       "nameCn": "李珠美",
@@ -551,8 +551,8 @@
     },
     {
       "playerCode": "392360",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "장주",
       "nameEn": "ZHUANG Zhu",
       "nameCn": "庄主",
@@ -571,8 +571,8 @@
     },
     {
       "playerCode": "392442",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "지한솔",
       "nameEn": "JI Hansol",
       "nameCn": "池韩率",
@@ -591,8 +591,8 @@
     },
     {
       "playerCode": "392469",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "진민",
       "nameEn": "QIN Min",
       "nameCn": "秦敏",
@@ -611,8 +611,8 @@
     },
     {
       "playerCode": "392305",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
       "nameCn": "沈楠楠",
