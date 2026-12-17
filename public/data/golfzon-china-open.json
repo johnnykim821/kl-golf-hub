@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 19:51 MYT",
+  "updatedAt": "2026-12-17 19:52 MYT",
   "sourceUpdatedAt": "2026-12-17T09:00:00.246639162Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -844,9 +844,9 @@
       "nameCn": "欧阳文康",
       "country": "CN",
       "total": "+6",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
-        "51",
+        "54",
         "-",
         "-",
         "-"
@@ -1384,9 +1384,9 @@
       "nameCn": "张锦阳",
       "country": "CN",
       "total": "+8",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
-        "53",
+        "56",
         "-",
         "-",
         "-"
@@ -1544,9 +1544,9 @@
       "nameCn": "王磊",
       "country": "CN",
       "total": "+9",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
-        "54",
+        "57",
         "-",
         "-",
         "-"
@@ -2496,26 +2496,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392375",
-      "pos": "T122",
-      "rankNum": 122,
-      "nameKr": "선 믕",
-      "nameEn": "SUN Meng",
-      "nameCn": "孙梦",
-      "country": "CN",
-      "total": "+14",
-      "thru": "11",
-      "rounds": [
-        "59",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392270",
       "pos": "T122",
       "rankNum": 122,
@@ -2597,8 +2577,8 @@
     },
     {
       "playerCode": "392277",
-      "pos": "T129",
-      "rankNum": 129,
+      "pos": "T128",
+      "rankNum": 128,
       "nameKr": "김강율",
       "nameEn": "KIM Kangyul",
       "nameCn": "金康律",
@@ -2616,9 +2596,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392375",
+      "pos": "T128",
+      "rankNum": 128,
+      "nameKr": "선 믕",
+      "nameEn": "SUN Meng",
+      "nameCn": "孙梦",
+      "country": "CN",
+      "total": "+15",
+      "thru": "12",
+      "rounds": [
+        "63",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392325",
-      "pos": "T129",
-      "rankNum": 129,
+      "pos": "T128",
+      "rankNum": 128,
       "nameKr": "신해용",
       "nameEn": "SHEN Haiyong",
       "nameCn": "慎海勇",
@@ -2637,8 +2637,8 @@
     },
     {
       "playerCode": "392299",
-      "pos": "T129",
-      "rankNum": 129,
+      "pos": "T128",
+      "rankNum": 128,
       "nameKr": "왕주성",
       "nameEn": "WANG Zhoucheng",
       "nameCn": "王周成",
@@ -2657,8 +2657,8 @@
     },
     {
       "playerCode": "392306",
-      "pos": "T129",
-      "rankNum": 129,
+      "pos": "T128",
+      "rankNum": 128,
       "nameKr": "왕초",
       "nameEn": "WANG Xiao",
       "nameCn": "王肖",
@@ -2677,8 +2677,8 @@
     },
     {
       "playerCode": "392361",
-      "pos": "T129",
-      "rankNum": 129,
+      "pos": "T128",
+      "rankNum": 128,
       "nameKr": "조삼수",
       "nameEn": "CAO Senshou",
       "nameCn": "曹森首",
