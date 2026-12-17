@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 07:52 MYT",
+  "updatedAt": "2026-12-18 07:56 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -2525,10 +2525,10 @@
       "nameCn": "康志远",
       "country": "CN",
       "total": "+16",
-      "thru": "07:45",
+      "thru": "1",
       "rounds": [
         "88",
-        "-",
+        "4",
         "-",
         "-"
       ],
@@ -2717,26 +2717,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392331",
-      "pos": "T134",
-      "rankNum": 134,
-      "nameKr": "양염광",
-      "nameEn": "YANG Yanguang",
-      "nameCn": "杨艳光",
-      "country": "CN",
-      "total": "+19",
-      "thru": "07:45",
-      "rounds": [
-        "91",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392474",
       "pos": "T134",
       "rankNum": 134,
@@ -2778,8 +2758,8 @@
     },
     {
       "playerCode": "392284",
-      "pos": "T138",
-      "rankNum": 138,
+      "pos": "T137",
+      "rankNum": 137,
       "nameKr": "IVASHIN Georgii",
       "nameEn": "IVASHIN Georgii",
       "nameCn": "伊瓦申・格奥尔基",
@@ -2798,8 +2778,8 @@
     },
     {
       "playerCode": "392268",
-      "pos": "T138",
-      "rankNum": 138,
+      "pos": "T137",
+      "rankNum": 137,
       "nameKr": "KEVIN Akbar",
       "nameEn": "KEVIN Akbar",
       "nameCn": "阿克巴・凯文・凯撒里奥",
@@ -2818,8 +2798,8 @@
     },
     {
       "playerCode": "392256",
-      "pos": "T138",
-      "rankNum": 138,
+      "pos": "T137",
+      "rankNum": 137,
       "nameKr": "박세중",
       "nameEn": "PARK Sejoong",
       "nameCn": "朴世中",
@@ -2838,8 +2818,8 @@
     },
     {
       "playerCode": "392359",
-      "pos": "T138",
-      "rankNum": 138,
+      "pos": "T137",
+      "rankNum": 137,
       "nameKr": "석역평",
       "nameEn": "SHI Yiping",
       "nameCn": "石易平",
@@ -2853,6 +2833,26 @@
         "-"
       ],
       "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392331",
+      "pos": "T137",
+      "rankNum": 137,
+      "nameKr": "양염광",
+      "nameEn": "YANG Yanguang",
+      "nameCn": "杨艳光",
+      "country": "CN",
+      "total": "+20",
+      "thru": "1",
+      "rounds": [
+        "91",
+        "5",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
       "isCut": false,
       "isStar": false
     },
