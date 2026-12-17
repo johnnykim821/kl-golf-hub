@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 15:26 MYT",
+  "updatedAt": "2026-12-17 15:28 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -790,6 +790,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392372",
+      "pos": "T36",
+      "rankNum": 36,
+      "nameKr": "위안일",
+      "nameEn": "YUAN Tian",
+      "nameCn": "元天",
+      "country": "CN",
+      "total": "+6",
+      "thru": "16",
+      "rounds": [
+        "69",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392447",
       "pos": "T36",
       "rankNum": 36,
@@ -831,8 +851,8 @@
     },
     {
       "playerCode": "392281",
-      "pos": "T41",
-      "rankNum": 41,
+      "pos": "T42",
+      "rankNum": 42,
       "nameKr": "ELS Brendan",
       "nameEn": "ELS Brendan",
       "nameCn": "埃尔斯・布伦丹",
@@ -851,8 +871,8 @@
     },
     {
       "playerCode": "392459",
-      "pos": "T41",
-      "rankNum": 41,
+      "pos": "T42",
+      "rankNum": 42,
       "nameKr": "FLORENCE Yvon Bisera",
       "nameEn": "FLORENCE Yvon Bisera",
       "nameCn": "比塞拉・弗洛伦斯・伊冯",
@@ -870,29 +890,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392372",
-      "pos": "T41",
-      "rankNum": 41,
-      "nameKr": "위안일",
-      "nameEn": "YUAN Tian",
-      "nameCn": "元天",
-      "country": "CN",
-      "total": "+7",
-      "thru": "15",
-      "rounds": [
-        "66",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392260",
-      "pos": "T41",
-      "rankNum": 41,
+      "pos": "T42",
+      "rankNum": 42,
       "nameKr": "정찬민",
       "nameEn": "JUNG Chanmin",
       "nameCn": "郑灿敏",
@@ -911,8 +911,8 @@
     },
     {
       "playerCode": "392462",
-      "pos": "T41",
-      "rankNum": 41,
+      "pos": "T42",
+      "rankNum": 42,
       "nameKr": "쿠세 카노카",
       "nameEn": "KANOKA Kuse",
       "nameCn": "久世夏乃香",
