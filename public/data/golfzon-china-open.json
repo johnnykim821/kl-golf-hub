@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 18:50 MYT",
+  "updatedAt": "2026-12-17 18:52 MYT",
   "sourceUpdatedAt": "2026-12-17T09:00:00.246639162Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -5964,7 +5964,7 @@
         "roomNumber": "36",
         "startTime": "15:00",
         "startHole": 10,
-        "hasStar": true,
+        "hasStar": false,
         "players": [
           {
             "nameKr": "박현석",
@@ -5986,13 +5986,6 @@
             "nameCn": "徐永坚",
             "country": "CN",
             "isStar": ""
-          },
-          {
-            "nameKr": "김한별",
-            "nameEn": "KIM Hanbyeol",
-            "nameCn": "金汉别",
-            "country": "KR",
-            "isStar": "1"
           }
         ]
       },
