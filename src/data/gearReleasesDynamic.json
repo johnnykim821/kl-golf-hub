@@ -1,7 +1,71 @@
 {
-  "updatedAt": "2026-12-17 09:49 MYT",
+  "updatedAt": "2026-12-18 06:36 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-c4b3d409f0a7",
+      "brand": "Bushnell",
+      "category": "tech",
+      "categoryLabel": "高球电子",
+      "titleZh": "【Bushnell · 高球电子】Jackson Koivun signs ambassador deal with Foresight Sports and Bushnell Golf",
+      "titleEn": "Jackson Koivun signs ambassador deal with Foresight Sports and Bushnell Golf",
+      "summaryZh": "Rising PGA Tour star Jackson Koivun has officially signed a multi-year endorsement deal with Revelyst Golf Technology, naming him a global brand ambassa...",
+      "publishedAt": "2026-12-18",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791394/jackson-koivun-signs-ambassador-deal-with-foresight-sports-and-bushnell-golf/"
+    },
+    {
+      "id": "gear-4b194b99db67",
+      "brand": "综合新品",
+      "category": "shaft",
+      "categoryLabel": "杆身",
+      "titleZh": "TPT发布Vibe/Vibe Tour铁杆杆身 GolfWRXer热议",
+      "titleEn": "New TPT Golf Vibe, Vibe Tour iron shafts — GolfWRXers discuss",
+      "summaryZh": "TPT全新Vibe及Vibe Tour铁杆杆身正式亮相，采用先进复合材料与精准配重设计，优化挥杆稳定性。GolfWRXer论坛成员Brian Knudson分享实拍图，虽暂无详细规格参数，但新品引发球友热议，期待后续性能表现。",
+      "publishedAt": "2026-12-17",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791288/new-tpt-golf-vibe-vibe-tour-iron-shafts-golfwrxers-discuss/",
+      "image": "gear/4b194b99db67.jpg"
+    },
+    {
+      "id": "gear-27b637f12932",
+      "brand": "Callaway",
+      "category": "shaft",
+      "categoryLabel": "杆身",
+      "titleZh": "Callaway杆身：David Duval 2026 WITB配置（12月）",
+      "titleEn": "David Duval WITB 2026 (December)",
+      "summaryZh": "采用Fujikura Ventus TR Blue 6 X及True Temper Dynamic Gold Tour Issue S400钢制杆身，钛合金配重优化，增强击球稳定性与精准度，适配职业球员需求。",
+      "publishedAt": "2026-12-17",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791301/david-duval-witb-2026-december/",
+      "image": "gear/27b637f12932.jpg"
+    },
+    {
+      "id": "gear-c3274fc4d275",
+      "brand": "综合新品",
+      "category": "driver",
+      "categoryLabel": "一号木",
+      "titleZh": "2027新款一号木：已知详情与职业选手采用情况",
+      "titleEn": "New Drivers 2027: What We Know And Who Is Using Them",
+      "summaryZh": "2027年新款一号木已在巡回赛亮相，涵盖轻量化碳纤维杆身、可调式配重系统及TrackMan传感测距技术。多款新品由职业选手采用，细节包括头体结构优化与空气动力学设计，提升击球稳定性与距离表现。",
+      "publishedAt": "2026-12-17",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/news/new-drivers-2027-what-we-know-and-who-is-using-them",
+      "image": "gear/c3274fc4d275.jpg"
+    },
+    {
+      "id": "gear-6b7a646e29e7",
+      "brand": "综合新品",
+      "category": "driver",
+      "categoryLabel": "一号木",
+      "titleZh": "2026年9款被忽视的高尔夫球具（不应如此）",
+      "titleEn": "9 Golf Clubs That Got Overlooked In 2026 (And Shouldn’t Have)",
+      "summaryZh": "2026年9款一号木中，部分表现优异却遭冷遇。测试显示，其中多款采用碳素复合杆身与可调配重设计，性能媲美旗舰型号。尽管TrackMan测距数据表现稳定，但市场关注度不足。建议关注这些被低估的实用选择，为球手提供高性价比方案。",
+      "publishedAt": "2026-12-17",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/9-golf-clubs-that-got-overlooked-in-2026-and-shouldnt-have/",
+      "image": "gear/6b7a646e29e7.jpg"
+    },
     {
       "id": "gear-a4b2d33c54cf",
       "brand": "综合新品",
@@ -14,19 +78,6 @@
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791201/from-the-golfwrx-archives-members-choice-best-drivers-2022-2026/",
       "image": "gear/a4b2d33c54cf.jpg"
-    },
-    {
-      "id": "gear-efa73f0a58fd",
-      "brand": "综合新品",
-      "category": "tech",
-      "categoryLabel": "高球电子",
-      "titleZh": "【综合新品 · 高球电子】Does A $500 Launch Monitor Give You The Same Swing Data As A $5,000 One?",
-      "titleEn": "Does A $500 Launch Monitor Give You The Same Swing Data As A $5,000 One?",
-      "summaryZh": "Ultimately, buying a launch monitor is much like buying golf balls: the best choice is the one that makes sense for your budget and your game. Obviously...",
-      "publishedAt": "2026-12-16",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/does-a-500-launch-monitor-give-you-the-same-swing-data-as-a-5000-one/",
-      "image": "gear/efa73f0a58fd.jpg"
     },
     {
       "id": "gear-e36fadd3b2e7",
@@ -59,9 +110,9 @@
       "brand": "Tour Edge",
       "category": "tech",
       "categoryLabel": "高球电子",
-      "titleZh": "【Tour Edge · 高球电子】Tour Edge Exotics Lite Iron Review: Effortless Speed And Towering Launch",
+      "titleZh": "Tour Edge Exotics Lite铁杆评测：轻松速度与高弹道",
       "titleEn": "Tour Edge Exotics Lite Iron Review: Effortless Speed And Towering Launch",
-      "summaryZh": "Sam De’Ath takes the Tour Edge Exotics Lite iron through its paces on the golf course and on a launch monitor to see if it can help golfers looking for...",
+      "summaryZh": "Tour Edge Exotics Lite铁杆通过轻量化设计与优化重心分布，结合TrackMan发射器精准测距分析，帮助球手实现更远的击球距离与更高弹道。专业测试验证其在球场上的卓越表现，适合追求稳定提升的进阶球员。",
       "publishedAt": "2026-12-15",
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-lite-iron-review",
@@ -79,19 +130,6 @@
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-hb-forged-iron-review",
       "image": "gear/ee480789a4ef.png"
-    },
-    {
-      "id": "gear-ba41cedb19e6",
-      "brand": "Tour Edge",
-      "category": "iron",
-      "categoryLabel": "铁杆",
-      "titleZh": "Tour Edge Exotics 2027：一铁家族，三款铁杆各擅其长",
-      "titleEn": "Tour Edge Exotics 2027: One Iron Family, Three Very Different Jobs",
-      "summaryZh": "Tour Edge Exotics 2027铁杆家族采用钛合金头身与碳纤维杆身组合，三款型号分别针对距离、精准度及高弹道设计，通过可调配重系统优化重心，结合轻量化结构提升挥杆速度，满足不同击球需求。",
-      "publishedAt": "2026-12-15",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/tour-edge-exotics-2027-one-iron-family-three-very-different-jobs/",
-      "image": "gear/ba41cedb19e6.jpg"
     },
     {
       "id": "gear-ada4399cfffc",
@@ -147,51 +185,13 @@
       "brand": "Bushnell",
       "category": "tech",
       "categoryLabel": "高球电子",
-      "titleZh": "【Bushnell · 高球电子】Amazon Just Dropped The #1 Bushnell Rangefinder To A Year-Low Price",
+      "titleZh": "Bushnell Tour V7 Shift激光测距仪年度直降",
       "titleEn": "Amazon Just Dropped The #1 Bushnell Rangefinder To A Year-Low Price",
-      "summaryZh": "Our rangefinder expert recommended the Bushnell Tour V7 Shift Laser Rangefinder as an excellent game-improving addition to any golfer's bag, it's got a...",
+      "summaryZh": "专业测评推荐Bushnell Tour V7 Shift激光测距仪，精准传感技术助力球场距离测量，现亚马逊直降$75，为节日购球具提供高性价比选择，适合追求性能与价值的球友。",
       "publishedAt": "2026-12-14",
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/buying-advice/bushnell-tour-v7-best-price",
       "image": "gear/a12967c83a83.png"
-    },
-    {
-      "id": "gear-429b2024b0c4",
-      "brand": "Titleist",
-      "category": "shaft",
-      "categoryLabel": "杆身",
-      "titleZh": "Titleist 2026冠军杆身配置：GTS3/GT3/GT2及Ventus/Tensei等",
-      "titleEn": "Team Woad-Fitzpatrick: Winning WITBs, 2026 Grant Thornton Invitational",
-      "summaryZh": "Titleist 2026冠军装备：GTS3驱动杆配Fujikura Ventus TR Red 6S碳纤杆身；GT3/2木杆采用Mitsubishi Tensei/Diamana BB系列，铁杆搭配Project X HZRDUS Smoke Black RDX 80 HY，精准控球与稳定性兼备。",
-      "publishedAt": "2026-12-14",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/791143/team-woad-fitzpatrick-witbs/",
-      "image": "gear/429b2024b0c4.jpg"
-    },
-    {
-      "id": "gear-b815c685ee5b",
-      "brand": "TaylorMade",
-      "category": "driver",
-      "categoryLabel": "一号木",
-      "titleZh": "世界第一内莉·科达实测未发布款 TaylorMade Qi4D DRS 一号木",
-      "titleEn": "Nelly Korda spotted testing unreleased TaylorMade Qi4D DRS driver",
-      "summaryZh": "Grant Thornton 邀请赛现场，世界第一 Nelly Korda 被拍到正在实测尚未正式发布的 TaylorMade Qi4D DRS 全新版本一号木，预示 2027 赛季泰勒梅旗舰木杆矩阵将迎来新衍生型号。",
-      "publishedAt": "2026-12-12",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/791137/nelly-korda-spotted-testing-unreleased-taylormade-qi4d-drs-driver/"
-    },
-    {
-      "id": "gear-e5c571d220f4",
-      "brand": "Nikon / Voice Caddie / Shot Scope",
-      "category": "tech",
-      "categoryLabel": "高球电子",
-      "titleZh": "【Nikon / Voice Caddie / Shot Scope · 高球电子】The Brutal Truth About Your Short Game – According To 2026 Amateur Data",
-      "titleEn": "The Brutal Truth About Your Short Game – According To 2026 Amateur Data",
-      "summaryZh": "Shot Scope's short game data reveals where amateur golfers commonly lose shots from inside 50 yards and provides a reality check on the importance of pr...",
-      "publishedAt": "2026-12-11",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/features/short-game-2026-amateur-data",
-      "image": "gear/e5c571d220f4.jpg"
     }
   ]
 }

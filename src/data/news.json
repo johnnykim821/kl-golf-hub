@@ -1,197 +1,197 @@
 {
-  "updatedAt": "2026-12-17 06:31 MYT",
+  "updatedAt": "2026-12-18 06:31 MYT",
   "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-647147f906ad",
-      "category": "PGA",
-      "titleZh": "谢泼德连创五冠伟业，追平老虎伍兹年度最佳球员纪录",
-      "titleEn": "Scheffler equals Woods record with fifth PGA Tour award",
-      "summaryZh": "斯科蒂·谢泼德（Scottie Scheffler）荣膺 PGA 巡回赛年度最佳球员，成功追平了老虎伍兹连续五次获此殊荣的历史纪录。这位美国名将凭借全年稳定且卓越的竞技表现，再次证明了其作为当今高尔夫界头号球员的统治力。",
-      "keyTakeaway": "球友启示：当你在球场遭遇连败或状态低迷时，不妨想想谢泼德的故事——保持专注与耐心，每一次挥杆都是通往纪录的一块基石。",
+      "id": "rss-cdef932dabf2",
+      "category": "GEAR",
+      "titleZh": "麦克罗伊推杆神迹：150 码外险些上演进洞",
+      "titleEn": "McIlroy goes close to hole-in-one with putter",
+      "summaryZh": "在佛罗里达州朱庇特举行的 Optum Golf Channel 高尔夫频道赛中，罗里·麦克罗伊使用推杆完成了一次惊人的长距离击球。他在距离洞口 150 码处几乎将球直接推进洞中，展现了非凡的控球能力与心理素质。尽管最终未能实现完美的进洞，但这记接近完美的表现依然令人印象深刻。",
+      "keyTakeaway": "球友启示：推杆不仅是果岭上的武器，在极端距离下也能成为改变战局的‘秘密武器’，关键在于对击球轨迹和落点的精准预判。",
       "source": "BBC Golf",
-      "publishedAt": "2026-12-16",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/c6jd7mmm78yxo?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "PGA",
-        "年度最佳球员",
-        "老虎伍兹"
-      ]
-    },
-    {
-      "id": "rss-5b8650fd0a7f",
-      "category": "DP_WORLD",
-      "titleZh": "麦吉洛瑞联手汉斯与瓦格纳，共筑 2031 莱德杯赛场",
-      "titleEn": "McIlroy to co-design course to host 2031 Ryder Cup",
-      "summaryZh": "罗里·麦克罗伊将携手著名设计师吉尔·汉斯及其搭档吉姆·瓦格纳，共同设计位于卡米拉尔的 2031 年莱德杯比赛场地。此次合作旨在打造一座能完美承载这项顶级赛事的传奇球场。",
-      "keyTakeaway": "球友启示：好球场不仅是果岭与沙坑的艺术，更是设计师、球员与土地灵魂共鸣的结晶。",
-      "source": "BBC Golf",
-      "publishedAt": "2026-12-16",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/c699ezdydz7jo?at_medium=RSS&at_campaign=rss",
-      "tags": [
-        "DP World Tour",
-        "Ryder Cup",
-        "球场设计"
-      ]
-    },
-    {
-      "id": "rss-614a921f2e60",
-      "category": "PGA",
-      "titleZh": "斯科特·谢费尔连庄五年获年度球员奖，追平老虎伍兹纪录",
-      "titleEn": "Scheffler matches Tiger with 5th straight PGA Tour Player of Year award",
-      "summaryZh": "世界排名第一的高尔夫球手斯科特·谢费尔再次当选 PGA 巡回赛年度球员，这是他连续第五年获得该荣誉。此次获奖使他与传奇球星老虎·伍兹并列成为获得杰克·尼克劳斯奖（PGA Tour Player of the Year）次数最多的球员。",
-      "keyTakeaway": "球友启示：当你在练习场挥杆千次却难见进步时，不妨想想谢费尔——稳定压倒一切，把每一次击球都当成纪录的一部分去打磨。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-16",
-      "url": "https://www.espn.com/golf/story/_/id/50797787/scheffler-matches-woods-5th-straight-pga-tour-player-year",
+      "publishedAt": "2026-12-17",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/cm0l33n1pwk6o?at_medium=RSS&at_campaign=rss",
       "tags": [
         "赛事",
         "球星",
-        "年度奖项"
+        "推杆"
       ]
     },
     {
-      "id": "rss-e0cc30e4f527",
-      "category": "DP_WORLD",
-      "titleZh": "麦克罗伊助阵设计 2031 莱德杯西班牙赛场",
-      "titleEn": "McIlroy to help design course for 2031 Ryder Cup in Spain",
-      "summaryZh": "罗里·麦克罗伊将协助球场设计师吉尔·汉斯和吉姆·瓦格纳，共同规划将于 2031 年在西班牙举办的莱德杯比赛场地。这位北爱尔兰名将将深度参与球场布局与草种选择等关键决策。此次合作旨在打造符合现代高尔夫标准的顶级赛事舞台。",
-      "keyTakeaway": "球友启示：顶尖选手亲自操刀设计，往往意味着更考验精准度与策略性的球场体验。",
+      "id": "rss-21d05c4a1f81",
+      "category": "GEAR",
+      "titleZh": "终极德州挖起杆：麦吉洛伊竟用推杆轰出近果岭 150 码神球",
+      "titleEn": "Ultimate Texas wedge: Rory nearly aces 150-yard shot -- with his putter",
+      "summaryZh": "在 Optum Golf Channel Games 赛事中，罗里·麦克罗伊上演了堪称其职业生涯最精彩的击球之一。面对 150 码的长距离进洞机会，这位北爱尔兰名将出人意料地没有使用挖起杆，而是直接挥动推杆完成惊人一击，几乎将球推进洞中。",
+      "keyTakeaway": "业余球友实战启示：当距离与角度允许时，大胆尝试非常规击球方式往往能带来意想不到的惊喜。",
       "source": "ESPN Golf",
-      "publishedAt": "2026-12-16",
-      "url": "https://www.espn.com/golf/story/_/id/50800141/rory-mcilroy-help-design-golf-course-2031-ryder-cup",
+      "publishedAt": "2026-12-17",
+      "url": "https://www.espn.com/golf/story/_/id/50806386/rory-mcilroy-nearly-holes-shot-golf-games-putter",
       "tags": [
-        "莱德杯",
-        "麦克罗伊",
-        "球场设计"
+        "赛事",
+        "罗里·麦克罗伊",
+        "推杆"
       ]
     },
     {
-      "id": "rss-c55d5bfd831d",
-      "category": "PGA",
-      "titleZh": "史柯特·谢费尔连庄第五年，复刻老虎伍兹辉煌纪录",
-      "titleEn": "Scheffler wins fifth-straight PGA Tour Player of the Year award",
-      "summaryZh": "斯科蒂·谢费尔再次当选 PGA 巡回赛年度最佳球员，这是他连续第五次获此殊荣。这一成就使他追平了老虎·伍兹在 1999 年至 2003 年间创造的连庄纪录。",
-      "keyTakeaway": "球友启示：当技术稳定性转化为统治力时，荣誉只是水到渠成的副产品。",
+      "id": "rss-94684aa1a1c4",
+      "category": "LPGA",
+      "titleZh": "欧巡宣布 2027 赛程：引入新赛事、新场地及与美巡联办项目",
+      "titleEn": "'A diverse and compelling season' - LET reveal 2027 schedule",
+      "summaryZh": "欧洲女子职业高尔夫巡回赛（LET）正式公布了其 2027 赛季的国际赛程，其中包括多项全新赛事与新举办场地。此外，该巡回赛还宣布将与美国女子职业高尔夫协会（LPGA）共同主办一项联合赛事，旨在打造更加多元且引人入胜的赛季。",
+      "keyTakeaway": "球友启示：关注顶级巡回赛的赛程调整与联办动态，有助于我们提前规划观赛路线并了解未来球具技术风向。",
       "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-16",
-      "url": "https://www.skysports.com/golf/news/12176/13624469/scottie-scheffler-crowned-pga-tours-player-of-the-year-for-2026-as-world-no-1-edges-out-rory-mcilroy-to-win-fifth-straight-award",
+      "publishedAt": "2026-12-17",
+      "url": "https://www.skysports.com/golf/news/12176/13624777/ladies-european-tour-2027-schedule-dates-tournaments-venues-new-partnership-with-golf-saudi-and-other-big-changes",
+      "tags": [
+        "欧巡赛",
+        "LPGA",
+        "2027 赛程"
+      ]
+    },
+    {
+      "id": "rss-686cdcabc84f",
+      "category": "GEAR",
+      "titleZh": "谢弗勒率队夺冠，麦吉罗推杆险些成 Ace",
+      "titleEn": "McIlroy almost makes ace with putter as Scheffler wins Golf Channel Games",
+      "summaryZh": "在第二场 Optum Golf Channel Games 逐洞赛中，斯科蒂·谢弗勒（Scottie Scheffler）率领的队伍以 8-2 的比分击败了罗里·麦吉罗（Rory McIlroy）的球队。比赛中麦吉罗曾凭借推杆险些完成 Ace，但最终未能扭转局势。谢弗勒凭借稳定发挥带领团队成功捧杯。",
+      "keyTakeaway": "业余球友实战启示：逐洞赛不仅是比洞数，更是心理战，关键时刻的推杆稳定性往往决定胜负走向。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-17",
+      "url": "https://www.skysports.com/golf/news/12176/13624684/scottie-scheffler-beats-rory-mcilroy-in-team-event-to-win-second-optum-golf-channel-games",
+      "tags": [
+        "赛事",
+        "球星",
+        "球具"
+      ]
+    },
+    {
+      "id": "rss-a6321159337a",
+      "category": "LPGA",
+      "titleZh": "科帕与科达领衔 PNC 锦标赛，伍兹缺席家庭团队赛",
+      "titleEn": "Koepka, Korda headline PNC Championship, as Woods skips team event",
+      "summaryZh": "内莉·科达和布鲁克斯·科帕将领衔今年 PNC 锦标赛的参赛阵容。作为年度家庭团队赛事，该比赛吸引了众多知名球员参与，但老虎·伍兹确定不会出席此次比赛。以下是关于这项赛事您需要了解的所有信息。",
+      "keyTakeaway": "球友启示：顶尖高手未必每站必到，业余球友更应关注自身节奏而非盲目追逐大牌身影。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-17",
+      "url": "https://www.skysports.com/golf/news/12176/13624369/pnc-championship-field-format-prize-purse-as-brooks-koepka-headlines-field-while-tiger-woods-opts-to-skip-team-event",
+      "tags": [
+        "LPGA",
+        "PNC Championship",
+        "明星阵容"
+      ]
+    },
+    {
+      "id": "rss-8b61bdc7b55e",
+      "category": "PGA",
+      "titleZh": "2026 球具定制三大趋势：试打间对话愈发专业",
+      "titleEn": "The top 3 fitting trends I saw in 2026",
+      "summaryZh": "随着时间推移，高尔夫球具定制间的交流内容正变得越来越具有教育意义。本文盘点了在 2026 年 Golf.com 试打环节中引人注目的三项定制趋势。这些变化反映了业余球友对精准击球与个性化装备需求的日益增长。",
+      "keyTakeaway": "选杆不再盲目跟风，而是通过科学的数据分析与专业沟通，找到最适合自己挥杆特性的那一支杆。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-17",
+      "url": "https://golf.com/gear/club-fitting/2026-golf-club-fitting-trends/",
+      "tags": [
+        "球具定制",
+        "PGA",
+        "2026 趋势"
+      ]
+    },
+    {
+      "id": "rss-ee7e3cf2e358",
+      "category": "PGA",
+      "titleZh": "传奇球手多蒂·佩珀揭秘名人堂视频走红幕后",
+      "titleEn": "Dottie Pepper’s viral Hall of Fame video? Here’s how it unfolded",
+      "summaryZh": "在 GOLF 杂志的 Subpar 播客最新一期中，传奇 LPGA 球员多蒂·佩珀亲自讲述了其名人堂致敬视频迅速走红的经过。她详细回顾了该视频从制作到在网络平台引发广泛关注的完整发展过程。此次分享为球迷深入了解了这一标志性时刻提供了珍贵的第一手资料。",
+      "keyTakeaway": "球友启示：真正的传奇无需刻意炒作，专注打好每一杆并真诚分享故事，时间自会给予最好的回响。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-17",
+      "url": "https://golf.com/news/dottie-pepper-hall-of-fame-unfolded/",
+      "tags": [
+        "LPGA",
+        "名人堂",
+        "多蒂·佩珀"
+      ]
+    },
+    {
+      "id": "rss-2035703fa96f",
+      "category": "PGA",
+      "titleZh": "GOLF 百大教练详解：三步法轻松攻克紧草位短推击",
+      "titleEn": "Follow these 3 steps to hit crisp pitch shots off of tight lies",
+      "summaryZh": "GOLF 百大排名教师汤米·奥布莱恩（Tommy O'Brien Jr.）分享了处理紧草位短推击的三个关键步骤。他指导球手如何通过特定流程，确保在球位紧贴地面时仍能打出清脆、精准的落点。该教程旨在帮助业余爱好者提升在困难果岭边缘的攻果岭能力。",
+      "keyTakeaway": "面对紧草位别慌，掌握这三步节奏就能把短推击打得又脆又准。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-17",
+      "url": "https://golf.com/instruction/short-game/three-steps-crisp-pitch-shots-tight-lies/",
+      "tags": [
+        "技巧教学",
+        "短推击",
+        "GOLF百大教练"
+      ]
+    },
+    {
+      "id": "rss-57a5f821d1f8",
+      "category": "PLAYERS",
+      "titleZh": "高尔夫无缘布里斯班奥运初选名单，2032 年参赛前景蒙尘",
+      "titleEn": "Golf's Place At 2032 Olympics In Doubt Following IOC Announcement",
+      "summaryZh": "国际奥委会（IOC）公布的布里斯班奥运会初步推荐项目中未包含高尔夫，导致这项运动在 2032 年奥运会的参赛资格面临巨大不确定性。此前高尔夫曾被列为候选项目之一，但此次落选令赛事组织方与全球球友感到意外。",
+      "keyTakeaway": "业余球友不必过度纠结奥运奖牌梦，更应关注当下每一杆的纯粹乐趣与自我突破。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-17",
+      "url": "https://www.golfmonthly.com/news/golfs-place-at-2032-olympics-in-doubt-following-ioc-announcement",
+      "tags": [
+        "赛事",
+        "奥运会",
+        "Golf Monthly"
+      ]
+    },
+    {
+      "id": "rss-49482a675e68",
+      "category": "PLAYERS",
+      "titleZh": "前世界第一尼克·普莱斯父子因伤退出球员锦标赛",
+      "titleEn": "Former World No.1 Out Of PNC Championship",
+      "summaryZh": "前世界排名第一的传奇球手尼克·普莱斯与其子格雷格已宣布退出 PNC 锦标赛。此次退赛是由于两人均遭遇伤病困扰，无法继续参赛。这一消息对赛事阵容构成了一定影响。",
+      "keyTakeaway": "伤病是职业赛场最大的不确定因素，业余球友在备战重要比赛时更需预留充足的恢复时间，切勿带伤硬撑。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-17",
+      "url": "https://www.golfmonthly.com/news/former-world-no-1-out-of-pnc-championship",
+      "tags": [
+        "球员锦标赛",
+        "尼克·普莱斯",
+        "伤病退赛"
+      ]
+    },
+    {
+      "id": "rss-65863a5a9ae8",
+      "category": "PGA",
+      "titleZh": "帕特里克·里德确认重返美巡赛，五年后首秀定档美国运通锦标赛",
+      "titleEn": "Patrick Reed Confirmed For First PGA Tour Start In Five Years",
+      "summaryZh": "前 LIV 高尔夫球手帕特里克·里德已正式确认将参加一月份举行的美国运通锦标赛。这将是这位昔日球星在 2022 年之后首次亮相常规美巡赛赛事。此次回归标志着他时隔五年重新回到 PGA Tour 的赛场。",
+      "keyTakeaway": "对于业余球友而言，无论经历何种低谷或停歇，只要保持对击球的热爱，重返球场的那一刻往往比单纯追求成绩更具意义。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-17",
+      "url": "https://www.golfmonthly.com/news/patrick-reed-confirmed-for-first-pga-tour-start-in-five-years",
       "tags": [
         "PGA",
-        "年度最佳球员",
-        "老虎伍兹"
+        "帕特里克·里德",
+        "美国运通锦标赛"
       ]
     },
     {
-      "id": "rss-9a0ec2ce96b8",
-      "category": "PGA",
-      "titleZh": "挪威选手雷坦荣膺美巡新人王，英籍双星惜败无缘殊荣",
-      "titleEn": "PGA Tour announces first European winner of Rookie of the Year award",
-      "summaryZh": "挪威球手克里斯托弗·雷坦（Kristoffer Reitan）成为首位获得美巡赛年度最佳新人奖的非美国本土球员。英格兰选手亚历克斯·菲茨帕特里克与马尔科·彭吉虽表现不俗，但遗憾未能拿下该奖项。这一结果标志着欧洲新生代力量在美巡赛中的历史性突破。",
-      "keyTakeaway": "球友启示：无论出身何处，扎实的基本功与稳定的心态才是通往职业巅峰的必经之路。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-16",
-      "url": "https://www.skysports.com/golf/news/12176/13624439/kristoffer-reitan-pga-tour-names-norwegian-as-rookie-of-the-year-and-first-european-winner-of-arnold-palmer-award",
-      "tags": [
-        "美巡赛",
-        "年度新人王",
-        "欧洲新星"
-      ]
-    },
-    {
-      "id": "rss-aa045c684440",
+      "id": "rss-640a068193e5",
       "category": "GEAR",
-      "titleZh": "好市多推出柯克兰四层球，聚氨酯表盖以亲民价格震撼上市",
-      "titleEn": "Costco releases new 4-piece ball at incredible price",
-      "summaryZh": "好市多（Costco）正式发售其柯克兰签名版四层高尔夫球。该球采用聚氨酯表盖工艺，在同类产品中极具价格竞争力。此消息由 Golf.com 独家首发报道。",
-      "keyTakeaway": "业余球友不必死磕昂贵品牌，百元内也能买到具备专业表盖技术的实战好球。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-16",
-      "url": "https://golf.com/gear/golf-balls/costco-releases-new-golf-ball-for-unbeatable-price/",
-      "tags": [
-        "球具评测",
-        "好市多",
-        "柯克兰"
-      ]
-    },
-    {
-      "id": "rss-1bd0e45cb668",
-      "category": "PLAYERS",
-      "titleZh": "米切尔·韦斯顿探访巴哈马阿巴科群岛：解锁热带林克斯球场的新意",
-      "titleEn": "I've Just Played Golf In The Bahamas (And Discovered A New Meaning Of Paradise)",
-      "summaryZh": "高尔夫媒体人迈克尔·韦斯顿远赴巴哈马阿巴科群岛，亲身体验了当地独特的热带林克斯球场环境。此次行程不仅展示了该地罕见的自然地貌与气候条件，更揭示了这片海域对高尔夫运动而言所蕴含的非凡意义。",
-      "keyTakeaway": "球友启示：真正的天堂球场往往藏在远离主流巡回赛的角落，去探索那些未被过度商业化的原始林克斯，或许能找回你最初爱上这项运动的纯粹快乐。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-16",
-      "url": "https://www.golfmonthly.com/travel/rest-of-the-world/ive-just-played-golf-in-the-bahamas-and-discovered-a-new-meaning-of-paradise",
-      "tags": [
-        "PLAYERS",
-        "巴哈马",
-        "热带林克斯"
-      ]
-    },
-    {
-      "id": "rss-08e280160f6d",
-      "category": "PLAYERS",
-      "titleZh": "偶遇好莱坞巨星马赫沙拉·阿里：在巴哈马 PLAYERS 赛练习场度过超现实的五分钟",
-      "titleEn": "I Bumped Into Mark Wahlberg On The Range And Had The Most Surreal Five Minutes Of My Life",
-      "summaryZh": "高尔夫媒体人迈克尔·韦斯顿前往巴哈马的 Baha Mar 度假村，意外邂逅了著名影星马克·沃尔伯格。这位好莱坞头号高尔夫迷正在当地进行训练，两人随即展开了一场令人难忘的交流。这次偶遇不仅展现了明星对高尔夫运动的热爱，也让现场体验充满了电影般的真实感。",
-      "keyTakeaway": "球友启示：无论身处何地，只要保持对挥杆的纯粹热爱，你也能在练习场遇见属于自己的高光时刻。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-16",
-      "url": "https://www.golfmonthly.com/features/i-bumped-into-mark-wahlberg-on-the-range-and-had-the-most-surreal-five-minutes-of-my-life",
-      "tags": [
-        "PLAYERS",
-        "球星互动",
-        "高尔夫名人"
-      ]
-    },
-    {
-      "id": "rss-58d98dfe1284",
-      "category": "GEAR",
-      "titleZh": "Week 47 装备盘点：Takomo 新款一号木与推杆领衔，Wilson 铁杆组混搭登场",
-      "titleEn": "Club Junkie WITB, week 47: New Takomo driver & putter!",
-      "summaryZh": "本周第四十七周的高尔夫球包配置中，Ghost Golf Anyday Stand 作为核心装备亮相。球杆方面，球员采用了 Takomo Ignis D2（10.5 度）搭配 Fujikura Ventus Blue 6-S 的新款一号木，以及 Titleist GT1 3Tour 和 TaylorMade Qi4D Tour 等球道木组合。铁杆组则呈现混搭风格，Wilson Staff Model XB 与 CB 型号在 Aerotech Steelfiber i95 S 杆身的支撑下覆盖 4 号至挖起杆区间。",
-      "keyTakeaway": "选杆不必盲目追求全套同品牌，像这样将 Takomo 的新锐驱动木与 Wilson 的经典铁杆混搭，往往能在实战中兼顾距离爆发与精准控制。",
+      "titleZh": "罗里·麦克罗伊年度最佳击球背后的推杆特写",
+      "titleEn": "Take a look at the putter Rory McIlroy used for his shot of the year",
+      "summaryZh": "随着 2027 年临近，罗里·麦克罗伊在高尔夫频道 Optum Games 的'14 杆挑战’环节中，完成了一次极具震撼力的场内表现。他在昨晚（12 月 16 日）展示的这次击球被广泛视为年度最佳镜头之一。GolfWRX 现已公开他当时所使用的推杆细节，供球友参考。",
+      "keyTakeaway": "职业选手在高压挑战赛中敢于使用特定推杆完成关键一击，提醒业余球友不必过度迷信装备万能，专注技术执行与心态稳定才是制胜核心。",
       "source": "GolfWRX",
-      "publishedAt": "2026-12-16",
-      "url": "https://golfwrx.com/791206/club-junkie-witb-week-47-new-takomo-driver-putter/",
+      "publishedAt": "2026-12-17",
+      "url": "https://golfwrx.com/791340/take-a-look-at-the-putter-rory-mcilroy-used-for-his-shot-of-the-year/",
       "tags": [
-        "装备评测",
-        "WITB 盘点",
-        "Takomo"
-      ]
-    },
-    {
-      "id": "rss-5a095bae1620",
-      "category": "GEAR",
-      "titleZh": "好市多上架柯克兰四片式球，售价约 20 美元/打并设购买限额",
-      "titleEn": "Costco Just Released A $20 Urethane Golf Ball, And There’s A Limit",
-      "summaryZh": "好市多（Costco）已正式在其官网发布柯克兰（Kirkland）Signature 四片式高尔夫球。该球售价为每打 19.99 美元，与媒体此前预测的定价基本一致。目前产品页面显示该商品设有购买数量限制。",
-      "keyTakeaway": "业余球友在选购高性价比皮头球时，需留意库存波动与限购政策，避免错过限时优惠。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-16",
-      "url": "https://mygolfspy.com/news-opinion/costco-kirkland-4-piece-golf-ball-released/",
-      "tags": [
-        "球具评测",
-        "柯克兰",
-        "好市多"
-      ]
-    },
-    {
-      "id": "rss-08b89e69e00c",
-      "category": "GEAR",
-      "titleZh": "泰勒梅 2026 款 Tour Response 球道实验室评测：这款 43 美元的高尔夫球值得买吗",
-      "titleEn": "TaylorMade Tour Response (2026) Ball Lab: Is This $43 Golf Ball Worth It?",
-      "summaryZh": "泰勒梅最新推出的 2026 款 Tour Response 是一款三片式聚氨酯高尔夫球，由台湾合约工厂生产，售价为每打 42.99 美元。该球在球道实验室评测中凭借全面的优异表现荣获质量奖，获得了 93 分的高质量评分。其中，入果岭率更是达到了完美的 100%，展现出极强的核心性能。",
-      "keyTakeaway": "球友启示：如果预算充足且追求极致入洞率，这款球在短铁杆和挖起杆上的表现或许能帮你稳定拿下关键小鸟推。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-16",
-      "url": "https://mygolfspy.com/labs/taylormade-tour-response-2026-ball-lab-is-this-43-golf-ball-worth-it/",
-      "tags": [
-        "球具评测",
-        "泰勒梅",
-        "高端用球"
+        "赛事",
+        "球星",
+        "推杆"
       ]
     }
   ]
