@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 14:20 MYT",
+  "updatedAt": "2026-12-17 14:21 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -41,6 +41,26 @@
       "thru": "8",
       "rounds": [
         "30",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392251",
+      "pos": "T1",
+      "rankNum": 1,
+      "nameKr": "김민수",
+      "nameEn": "KIM Minsu",
+      "nameCn": "金敏洙",
+      "country": "KR",
+      "total": "-1",
+      "thru": "7",
+      "rounds": [
+        "26",
         "-",
         "-",
         "-"
@@ -171,8 +191,8 @@
     },
     {
       "playerCode": "392442",
-      "pos": "8",
-      "rankNum": 8,
+      "pos": "9",
+      "rankNum": 9,
       "nameKr": "지한솔",
       "nameEn": "JI Hansol",
       "nameCn": "池韩率",
@@ -191,8 +211,8 @@
     },
     {
       "playerCode": "392267",
-      "pos": "T9",
-      "rankNum": 9,
+      "pos": "T10",
+      "rankNum": 10,
       "nameKr": "RYAN Ang",
       "nameEn": "RYAN Ang",
       "nameCn": "洪孙达",
@@ -210,29 +230,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392251",
-      "pos": "T9",
-      "rankNum": 9,
-      "nameKr": "김민수",
-      "nameEn": "KIM Minsu",
-      "nameCn": "金敏洙",
-      "country": "KR",
-      "total": "+1",
-      "thru": "6",
-      "rounds": [
-        "24",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392473",
-      "pos": "T9",
-      "rankNum": 9,
+      "pos": "T10",
+      "rankNum": 10,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
       "nameCn": "王梓萱",
@@ -251,8 +251,8 @@
     },
     {
       "playerCode": "392452",
-      "pos": "T9",
-      "rankNum": 9,
+      "pos": "T10",
+      "rankNum": 10,
       "nameKr": "이미향",
       "nameEn": "LEE Mihyang",
       "nameCn": "李美香",
@@ -271,8 +271,8 @@
     },
     {
       "playerCode": "392360",
-      "pos": "T9",
-      "rankNum": 9,
+      "pos": "T10",
+      "rankNum": 10,
       "nameKr": "장주",
       "nameEn": "ZHUANG Zhu",
       "nameCn": "庄主",
@@ -291,8 +291,8 @@
     },
     {
       "playerCode": "392443",
-      "pos": "T9",
-      "rankNum": 9,
+      "pos": "T10",
+      "rankNum": 10,
       "nameKr": "홍현지",
       "nameEn": "HONG Hyunji",
       "nameCn": "洪贤智",
