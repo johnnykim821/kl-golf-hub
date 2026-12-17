@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 20:22 MYT",
+  "updatedAt": "2026-12-17 20:23 MYT",
   "sourceUpdatedAt": "2026-12-17T09:00:00.246639162Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -316,6 +316,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392464",
+      "pos": "T13",
+      "rankNum": 13,
+      "nameKr": "유일일",
+      "nameEn": "LIU Yiyi",
+      "nameCn": "刘一一",
+      "country": "CN",
+      "total": "+2",
+      "thru": "14",
+      "rounds": [
+        "58",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392261",
       "pos": "T13",
       "rankNum": 13,
@@ -337,8 +357,8 @@
     },
     {
       "playerCode": "392286",
-      "pos": "T16",
-      "rankNum": 16,
+      "pos": "T17",
+      "rankNum": 17,
       "nameKr": "BARROWS Brandon",
       "nameEn": "BARROWS Brandon",
       "nameCn": "巴罗斯・布兰登",
@@ -356,29 +376,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392464",
-      "pos": "T16",
-      "rankNum": 16,
-      "nameKr": "유일일",
-      "nameEn": "LIU Yiyi",
-      "nameCn": "刘一一",
-      "country": "CN",
-      "total": "+3",
-      "thru": "13",
-      "rounds": [
-        "55",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392444",
-      "pos": "T16",
-      "rankNum": 16,
+      "pos": "T17",
+      "rankNum": 17,
       "nameKr": "이진경",
       "nameEn": "LEE Jinkyung",
       "nameCn": "李真京",
@@ -397,8 +397,8 @@
     },
     {
       "playerCode": "392368",
-      "pos": "T16",
-      "rankNum": 16,
+      "pos": "T17",
+      "rankNum": 17,
       "nameKr": "팽박",
       "nameEn": "PENG Bo",
       "nameCn": "彭博",
@@ -417,8 +417,8 @@
     },
     {
       "playerCode": "392449",
-      "pos": "T16",
-      "rankNum": 16,
+      "pos": "T17",
+      "rankNum": 17,
       "nameKr": "황유민",
       "nameEn": "HWANG Youmin",
       "nameCn": "黄裕敏",
