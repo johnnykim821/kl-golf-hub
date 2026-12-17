@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 15:59 MYT",
+  "updatedAt": "2026-12-17 16:00 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -108,26 +108,6 @@
       "startHole": 10,
       "isCut": false,
       "isStar": true
-    },
-    {
-      "playerCode": "392457",
-      "pos": "T5",
-      "rankNum": 5,
-      "nameKr": "PATCHARAJUTAR Kongkraphan",
-      "nameEn": "PATCHARAJUTAR Kongkraphan",
-      "nameCn": "孔卡潘・帕查拉朱达",
-      "country": "TH",
-      "total": "E",
-      "thru": "16",
-      "rounds": [
-        "63",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
     },
     {
       "playerCode": "392358",
@@ -298,9 +278,9 @@
       "nameCn": "崔芸精",
       "country": "KR",
       "total": "E",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
-        "63",
+        "67",
         "-",
         "-",
         "-"
@@ -350,9 +330,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392457",
+      "pos": "T16",
+      "rankNum": 16,
+      "nameKr": "PATCHARAJUTAR Kongkraphan",
+      "nameEn": "PATCHARAJUTAR Kongkraphan",
+      "nameCn": "孔卡潘・帕查拉朱达",
+      "country": "TH",
+      "total": "+1",
+      "thru": "17",
+      "rounds": [
+        "68",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392337",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T16",
+      "rankNum": 16,
       "nameKr": "나위",
       "nameEn": "LUO Wei",
       "nameCn": "罗伟",
@@ -371,8 +371,8 @@
     },
     {
       "playerCode": "392359",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T16",
+      "rankNum": 16,
       "nameKr": "석역평",
       "nameEn": "SHI Yiping",
       "nameCn": "石易平",
@@ -391,8 +391,8 @@
     },
     {
       "playerCode": "392331",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T16",
+      "rankNum": 16,
       "nameKr": "양염광",
       "nameEn": "YANG Yanguang",
       "nameCn": "杨艳光",
@@ -411,8 +411,8 @@
     },
     {
       "playerCode": "392354",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T16",
+      "rankNum": 16,
       "nameKr": "여백충",
       "nameEn": "LV Baizhong",
       "nameCn": "吕佰忠",
@@ -431,8 +431,8 @@
     },
     {
       "playerCode": "392346",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T16",
+      "rankNum": 16,
       "nameKr": "역파",
       "nameEn": "YI Bo",
       "nameCn": "易波",
@@ -451,8 +451,8 @@
     },
     {
       "playerCode": "392327",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T16",
+      "rankNum": 16,
       "nameKr": "원쟁",
       "nameEn": "YUAN Zheng",
       "nameCn": "袁峥",
@@ -471,8 +471,8 @@
     },
     {
       "playerCode": "392352",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T16",
+      "rankNum": 16,
       "nameKr": "이명",
       "nameEn": "LI Ming",
       "nameCn": "李明",
@@ -491,8 +491,8 @@
     },
     {
       "playerCode": "392252",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T16",
+      "rankNum": 16,
       "nameKr": "이정웅",
       "nameEn": "LEE Jeong ung",
       "nameCn": "李正雄",
@@ -511,8 +511,8 @@
     },
     {
       "playerCode": "392326",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T16",
+      "rankNum": 16,
       "nameKr": "이통훈",
       "nameEn": "LI Tongxun",
       "nameCn": "李统勋",
@@ -531,8 +531,8 @@
     },
     {
       "playerCode": "392347",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T16",
+      "rankNum": 16,
       "nameKr": "이학성",
       "nameEn": "LI Xuecheng",
       "nameCn": "李学成",
@@ -551,8 +551,8 @@
     },
     {
       "playerCode": "392245",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T16",
+      "rankNum": 16,
       "nameKr": "전재한",
       "nameEn": "CHUN Jaehan",
       "nameCn": "全在汉",
@@ -571,8 +571,8 @@
     },
     {
       "playerCode": "392297",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T16",
+      "rankNum": 16,
       "nameKr": "진일룡",
       "nameEn": "CHEN Yilong",
       "nameCn": "陈逸龙",
@@ -591,8 +591,8 @@
     },
     {
       "playerCode": "392449",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "T16",
+      "rankNum": 16,
       "nameKr": "황유민",
       "nameEn": "HWANG Youmin",
       "nameCn": "黄裕敏",
@@ -958,9 +958,9 @@
       "nameCn": "纪钰爱",
       "country": "CN",
       "total": "+5",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
-        "68",
+        "72",
         "-",
         "-",
         "-"
