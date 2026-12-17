@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 14:34 MYT",
+  "updatedAt": "2026-12-17 14:35 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -338,9 +338,9 @@
       "nameCn": "金灿宇",
       "country": "KR",
       "total": "+2",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
-        "42",
+        "46",
         "-",
         "-",
         "-"
@@ -938,9 +938,9 @@
       "nameCn": "李泰熙",
       "country": "KR",
       "total": "+6",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
-        "46",
+        "50",
         "-",
         "-",
         "-"
@@ -958,9 +958,9 @@
       "nameCn": "张明初",
       "country": "CN",
       "total": "+6",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
-        "46",
+        "50",
         "-",
         "-",
         "-"
@@ -1810,29 +1810,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392271",
-      "pos": "T80",
-      "rankNum": 80,
-      "nameKr": "히라이 토모아키",
-      "nameEn": "HIRAI Tomoaki",
-      "nameCn": "平井智昭",
-      "country": "JP",
-      "total": "+13",
-      "thru": "10",
-      "rounds": [
-        "53",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392320",
-      "pos": "T91",
-      "rankNum": 91,
+      "pos": "T90",
+      "rankNum": 90,
       "nameKr": "대군",
       "nameEn": "DAI Jun",
       "nameCn": "代军",
@@ -1851,8 +1831,8 @@
     },
     {
       "playerCode": "392291",
-      "pos": "T91",
-      "rankNum": 91,
+      "pos": "T90",
+      "rankNum": 90,
       "nameKr": "황강",
       "nameEn": "HUANG Gang",
       "nameCn": "黄钢",
@@ -1861,6 +1841,26 @@
       "thru": "F",
       "rounds": [
         "86",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392271",
+      "pos": "T90",
+      "rankNum": 90,
+      "nameKr": "히라이 토모아키",
+      "nameEn": "HIRAI Tomoaki",
+      "nameCn": "平井智昭",
+      "country": "JP",
+      "total": "+14",
+      "thru": "11",
+      "rounds": [
+        "58",
         "-",
         "-",
         "-"
