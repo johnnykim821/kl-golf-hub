@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 14:38 MYT",
+  "updatedAt": "2026-12-17 14:42 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -238,9 +238,9 @@
       "nameCn": "洪贤智",
       "country": "KR",
       "total": "E",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
-        "40",
+        "45",
         "-",
         "-",
         "-"
@@ -1118,9 +1118,9 @@
       "nameCn": "曹森首",
       "country": "CN",
       "total": "+8",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
-        "48",
+        "53",
         "-",
         "-",
         "-"
@@ -1138,9 +1138,9 @@
       "nameCn": "秦敏",
       "country": "CN",
       "total": "+8",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
-        "48",
+        "53",
         "-",
         "-",
         "-"
@@ -2170,28 +2170,8 @@
       "isStar": false
     },
     {
-      "playerCode": "392280",
-      "pos": "T108",
-      "rankNum": 108,
-      "nameKr": "KING James",
-      "nameEn": "KING James",
-      "nameCn": "金・詹姆斯",
-      "country": "GB-ENG",
-      "total": "+25",
-      "thru": "10",
-      "rounds": [
-        "65",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392303",
-      "pos": "T108",
+      "pos": "108",
       "rankNum": 108,
       "nameKr": "박령",
       "nameEn": "BO Ning",
@@ -2210,9 +2190,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392280",
+      "pos": "T109",
+      "rankNum": 109,
+      "nameKr": "KING James",
+      "nameEn": "KING James",
+      "nameCn": "金・詹姆斯",
+      "country": "GB-ENG",
+      "total": "+28",
+      "thru": "11",
+      "rounds": [
+        "73",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392463",
-      "pos": "110",
-      "rankNum": 110,
+      "pos": "T109",
+      "rankNum": 109,
       "nameKr": "예려민",
       "nameEn": "RUI Limin",
       "nameCn": "芮丽敏",
