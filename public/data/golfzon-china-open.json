@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 21:26 MYT",
+  "updatedAt": "2026-12-17 21:38 MYT",
   "sourceUpdatedAt": "2026-12-17T09:00:00.246639162Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -979,9 +979,9 @@
       "playerCode": "392302",
       "pos": "T47",
       "rankNum": 47,
-      "nameKr": "무적",
+      "nameKr": "오적",
       "nameEn": "WU Di",
-      "nameCn": "武迪",
+      "nameCn": "吴迪",
       "country": "CN",
       "total": "+7",
       "thru": "F",
@@ -1456,6 +1456,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392343",
+      "pos": "T69",
+      "rankNum": 69,
+      "nameKr": "무적",
+      "nameEn": "WU Di2",
+      "nameCn": "武迪",
+      "country": "CN",
+      "total": "+10",
+      "thru": "F",
+      "rounds": [
+        "82",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392348",
       "pos": "T69",
       "rankNum": 69,
@@ -1483,26 +1503,6 @@
       "nameEn": "SUH Habin",
       "nameCn": "徐河彬",
       "country": "KR",
-      "total": "+10",
-      "thru": "F",
-      "rounds": [
-        "82",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392343",
-      "pos": "T69",
-      "rankNum": 69,
-      "nameKr": "오적",
-      "nameEn": "WU Di",
-      "nameCn": "吴迪",
-      "country": "CN",
       "total": "+10",
       "thru": "F",
       "rounds": [
@@ -3410,9 +3410,9 @@
             "isStar": ""
           },
           {
-            "nameKr": "오적",
-            "nameEn": "WU Di",
-            "nameCn": "吴迪",
+            "nameKr": "무적",
+            "nameEn": "WU Di2",
+            "nameCn": "武迪",
             "country": "CN",
             "isStar": ""
           },
@@ -4691,9 +4691,9 @@
             "isStar": ""
           },
           {
-            "nameKr": "무적",
+            "nameKr": "오적",
             "nameEn": "WU Di",
-            "nameCn": "武迪",
+            "nameCn": "吴迪",
             "country": "CN",
             "isStar": ""
           },
@@ -5241,9 +5241,9 @@
             "isStar": ""
           },
           {
-            "nameKr": "무적",
+            "nameKr": "오적",
             "nameEn": "WU Di",
-            "nameCn": "武迪",
+            "nameCn": "吴迪",
             "country": "CN",
             "isStar": ""
           },
@@ -5937,9 +5937,9 @@
             "isStar": ""
           },
           {
-            "nameKr": "오적",
-            "nameEn": "WU Di",
-            "nameCn": "吴迪",
+            "nameKr": "무적",
+            "nameEn": "WU Di2",
+            "nameCn": "武迪",
             "country": "CN",
             "isStar": ""
           },
