@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 16:30 MYT",
+  "updatedAt": "2026-12-17 16:33 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -178,9 +178,9 @@
       "nameCn": "伊胤臣",
       "country": "CN",
       "total": "E",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
-        "9",
+        "12",
         "-",
         "-",
         "-"
@@ -278,9 +278,9 @@
       "nameCn": "贺德财",
       "country": "CN",
       "total": "E",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
-        "9",
+        "12",
         "-",
         "-",
         "-"
@@ -498,9 +498,9 @@
       "nameCn": "罗伟",
       "country": "CN",
       "total": "+2",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
-        "11",
+        "14",
         "-",
         "-",
         "-"
@@ -910,29 +910,9 @@
       "isStar": true
     },
     {
-      "playerCode": "392334",
-      "pos": "T36",
-      "rankNum": 36,
-      "nameKr": "주곤성",
-      "nameEn": "ZHU Kuncheng",
-      "nameCn": "朱堃诚",
-      "country": "CN",
-      "total": "+3",
-      "thru": "2",
-      "rounds": [
-        "12",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392351",
-      "pos": "T46",
-      "rankNum": 46,
+      "pos": "T45",
+      "rankNum": 45,
       "nameKr": "고량량",
       "nameEn": "GU Liangliang",
       "nameCn": "顾亮亮",
@@ -951,8 +931,8 @@
     },
     {
       "playerCode": "392247",
-      "pos": "T46",
-      "rankNum": 46,
+      "pos": "T45",
+      "rankNum": 45,
       "nameKr": "염돈웅",
       "nameEn": "YOUM Donwoong",
       "nameCn": "廉敦雄",
@@ -971,8 +951,8 @@
     },
     {
       "playerCode": "392473",
-      "pos": "T46",
-      "rankNum": 46,
+      "pos": "T45",
+      "rankNum": 45,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
       "nameCn": "王梓萱",
@@ -991,8 +971,8 @@
     },
     {
       "playerCode": "392452",
-      "pos": "T46",
-      "rankNum": 46,
+      "pos": "T45",
+      "rankNum": 45,
       "nameKr": "이미향",
       "nameEn": "LEE Mihyang",
       "nameCn": "李美香",
@@ -1011,8 +991,8 @@
     },
     {
       "playerCode": "392347",
-      "pos": "T46",
-      "rankNum": 46,
+      "pos": "T45",
+      "rankNum": 45,
       "nameKr": "이학성",
       "nameEn": "LI Xuecheng",
       "nameCn": "李学成",
@@ -1030,9 +1010,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392334",
+      "pos": "T45",
+      "rankNum": 45,
+      "nameKr": "주곤성",
+      "nameEn": "ZHU Kuncheng",
+      "nameCn": "朱堃诚",
+      "country": "CN",
+      "total": "+4",
+      "thru": "3",
+      "rounds": [
+        "16",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392305",
-      "pos": "T46",
-      "rankNum": 46,
+      "pos": "T45",
+      "rankNum": 45,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
       "nameCn": "沈楠楠",
