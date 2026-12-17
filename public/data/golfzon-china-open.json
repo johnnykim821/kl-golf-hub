@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 21:03 MYT",
+  "updatedAt": "2026-12-17 21:07 MYT",
   "sourceUpdatedAt": "2026-12-17T09:00:00.246639162Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -224,9 +224,9 @@
       "nameCn": "朴丹柔",
       "country": "KR",
       "total": "+1",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
-        "60",
+        "64",
         "-",
         "-",
         "-"
@@ -776,26 +776,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392470",
-      "pos": "T37",
-      "rankNum": 37,
-      "nameKr": "곽채죽",
-      "nameEn": "GUO Caizhu",
-      "nameCn": "郭彩竹",
-      "country": "CN",
-      "total": "+6",
-      "thru": "15",
-      "rounds": [
-        "65",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392447",
       "pos": "T37",
       "rankNum": 37,
@@ -997,8 +977,8 @@
     },
     {
       "playerCode": "392279",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "WALLIS Barnes",
       "nameEn": "WALLIS Barnes",
       "nameCn": "沃利斯·巴恩斯",
@@ -1016,9 +996,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392470",
+      "pos": "T48",
+      "rankNum": 48,
+      "nameKr": "곽채죽",
+      "nameEn": "GUO Caizhu",
+      "nameCn": "郭彩竹",
+      "country": "CN",
+      "total": "+7",
+      "thru": "16",
+      "rounds": [
+        "70",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392357",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "온몽",
       "nameEn": "WEN Meng",
       "nameCn": "温蒙",
@@ -2444,9 +2444,9 @@
       "nameCn": "胡克伦",
       "country": "VN",
       "total": "+14",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
-        "73",
+        "77",
         "-",
         "-",
         "-"
@@ -2467,26 +2467,6 @@
       "thru": "F",
       "rounds": [
         "86",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392284",
-      "pos": "T123",
-      "rankNum": 123,
-      "nameKr": "IVASHIN Georgii",
-      "nameEn": "IVASHIN Georgii",
-      "nameCn": "伊瓦申・格奥尔基",
-      "country": "RU",
-      "total": "+15",
-      "thru": "15",
-      "rounds": [
-        "74",
         "-",
         "-",
         "-"
@@ -2616,9 +2596,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392284",
+      "pos": "T129",
+      "rankNum": 129,
+      "nameKr": "IVASHIN Georgii",
+      "nameEn": "IVASHIN Georgii",
+      "nameCn": "伊瓦申・格奥尔基",
+      "country": "RU",
+      "total": "+16",
+      "thru": "16",
+      "rounds": [
+        "79",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392329",
-      "pos": "T130",
-      "rankNum": 130,
+      "pos": "T129",
+      "rankNum": 129,
       "nameKr": "강지원",
       "nameEn": "KANG Zhiyuan",
       "nameCn": "康志远",
@@ -2637,8 +2637,8 @@
     },
     {
       "playerCode": "392350",
-      "pos": "T130",
-      "rankNum": 130,
+      "pos": "T129",
+      "rankNum": 129,
       "nameKr": "유일복",
       "nameEn": "LIU Tianfu",
       "nameCn": "刘天福",
@@ -2657,8 +2657,8 @@
     },
     {
       "playerCode": "392341",
-      "pos": "T130",
-      "rankNum": 130,
+      "pos": "T129",
+      "rankNum": 129,
       "nameKr": "이언평",
       "nameEn": "LI Yanping",
       "nameCn": "李彦平",
