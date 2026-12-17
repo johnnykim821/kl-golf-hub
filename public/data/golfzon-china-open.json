@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 14:49 MYT",
+  "updatedAt": "2026-12-17 14:50 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -138,9 +138,9 @@
       "nameCn": "黄裕敏",
       "country": "KR",
       "total": "-1",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
-        "30",
+        "35",
         "-",
         "-",
         "-"
@@ -238,9 +238,9 @@
       "nameCn": "洪贤智",
       "country": "KR",
       "total": "E",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
-        "45",
+        "48",
         "-",
         "-",
         "-"
@@ -438,9 +438,9 @@
       "nameCn": "任成宰",
       "country": "KR",
       "total": "+3",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
-        "34",
+        "39",
         "-",
         "-",
         "-"
@@ -698,9 +698,9 @@
       "nameCn": "横峯樱",
       "country": "JP",
       "total": "+5",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
-        "36",
+        "41",
         "-",
         "-",
         "-"
@@ -778,9 +778,9 @@
       "nameCn": "赵梓旭",
       "country": "CN",
       "total": "+5",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
-        "36",
+        "41",
         "-",
         "-",
         "-"
@@ -1118,9 +1118,9 @@
       "nameCn": "曹森首",
       "country": "CN",
       "total": "+8",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
-        "53",
+        "56",
         "-",
         "-",
         "-"
@@ -1138,9 +1138,9 @@
       "nameCn": "秦敏",
       "country": "CN",
       "total": "+8",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
-        "53",
+        "56",
         "-",
         "-",
         "-"
@@ -2190,28 +2190,8 @@
       "isStar": false
     },
     {
-      "playerCode": "392280",
-      "pos": "T109",
-      "rankNum": 109,
-      "nameKr": "KING James",
-      "nameEn": "KING James",
-      "nameCn": "金・詹姆斯",
-      "country": "GB-ENG",
-      "total": "+28",
-      "thru": "11",
-      "rounds": [
-        "73",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392463",
-      "pos": "T109",
+      "pos": "109",
       "rankNum": 109,
       "nameKr": "예려민",
       "nameEn": "RUI Limin",
@@ -2226,6 +2206,26 @@
         "-"
       ],
       "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392280",
+      "pos": "110",
+      "rankNum": 110,
+      "nameKr": "KING James",
+      "nameEn": "KING James",
+      "nameCn": "金・詹姆斯",
+      "country": "GB-ENG",
+      "total": "+29",
+      "thru": "12",
+      "rounds": [
+        "77",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
       "isCut": false,
       "isStar": false
     },
