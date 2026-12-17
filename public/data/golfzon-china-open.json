@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 15:34 MYT",
+  "updatedAt": "2026-12-17 15:38 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -870,6 +870,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392279",
+      "pos": "T41",
+      "rankNum": 41,
+      "nameKr": "WALLIS Barnes",
+      "nameEn": "WALLIS Barnes",
+      "nameCn": "沃利斯·巴恩斯",
+      "country": "GB-ENG",
+      "total": "+6",
+      "thru": "12",
+      "rounds": [
+        "54",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392461",
       "pos": "T41",
       "rankNum": 41,
@@ -971,8 +991,8 @@
     },
     {
       "playerCode": "392281",
-      "pos": "T48",
-      "rankNum": 48,
+      "pos": "T49",
+      "rankNum": 49,
       "nameKr": "ELS Brendan",
       "nameEn": "ELS Brendan",
       "nameCn": "埃尔斯・布伦丹",
@@ -991,8 +1011,8 @@
     },
     {
       "playerCode": "392459",
-      "pos": "T48",
-      "rankNum": 48,
+      "pos": "T49",
+      "rankNum": 49,
       "nameKr": "FLORENCE Yvon Bisera",
       "nameEn": "FLORENCE Yvon Bisera",
       "nameCn": "比塞拉・弗洛伦斯・伊冯",
@@ -1010,29 +1030,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392279",
-      "pos": "T48",
-      "rankNum": 48,
-      "nameKr": "WALLIS Barnes",
-      "nameEn": "WALLIS Barnes",
-      "nameCn": "沃利斯·巴恩斯",
-      "country": "GB-ENG",
-      "total": "+7",
-      "thru": "11",
-      "rounds": [
-        "52",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392260",
-      "pos": "T48",
-      "rankNum": 48,
+      "pos": "T49",
+      "rankNum": 49,
       "nameKr": "정찬민",
       "nameEn": "JUNG Chanmin",
       "nameCn": "郑灿敏",
@@ -1051,8 +1051,8 @@
     },
     {
       "playerCode": "392462",
-      "pos": "T48",
-      "rankNum": 48,
+      "pos": "T49",
+      "rankNum": 49,
       "nameKr": "쿠세 카노카",
       "nameEn": "KANOKA Kuse",
       "nameCn": "久世夏乃香",
