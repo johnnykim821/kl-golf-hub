@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 20:45 MYT",
+  "updatedAt": "2026-12-17 20:46 MYT",
   "sourceUpdatedAt": "2026-12-17T09:00:00.246639162Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -216,26 +216,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392342",
-      "pos": "T7",
-      "rankNum": 7,
-      "nameKr": "마명예",
-      "nameEn": "MA Mingrui",
-      "nameCn": "马名睿",
-      "country": "CN",
-      "total": "+1",
-      "thru": "15",
-      "rounds": [
-        "60",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392252",
       "pos": "T7",
       "rankNum": 7,
@@ -277,8 +257,8 @@
     },
     {
       "playerCode": "392251",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "T12",
+      "rankNum": 12,
       "nameKr": "김민수",
       "nameEn": "KIM Minsu",
       "nameCn": "金敏洙",
@@ -296,9 +276,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392342",
+      "pos": "T12",
+      "rankNum": 12,
+      "nameKr": "마명예",
+      "nameEn": "MA Mingrui",
+      "nameCn": "马名睿",
+      "country": "CN",
+      "total": "+2",
+      "thru": "16",
+      "rounds": [
+        "65",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392445",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "T12",
+      "rankNum": 12,
       "nameKr": "박단유",
       "nameEn": "PARK Danyu",
       "nameCn": "朴丹柔",
@@ -317,8 +317,8 @@
     },
     {
       "playerCode": "392261",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "T12",
+      "rankNum": 12,
       "nameKr": "임성재",
       "nameEn": "IM Sungjae",
       "nameCn": "任成宰",
@@ -604,9 +604,9 @@
       "nameCn": "武迪",
       "country": "CN",
       "total": "+5",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
-        "64",
+        "68",
         "-",
         "-",
         "-"
@@ -1544,9 +1544,9 @@
       "nameCn": "吴泽玙",
       "country": "CN",
       "total": "+10",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
-        "69",
+        "73",
         "-",
         "-",
         "-"
@@ -1644,9 +1644,9 @@
       "nameCn": "高斌",
       "country": "CN",
       "total": "+11",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
-        "70",
+        "74",
         "-",
         "-",
         "-"
