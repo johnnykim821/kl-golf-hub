@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 15:07 MYT",
+  "updatedAt": "2026-12-17 15:08 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -150,29 +150,9 @@
       "isStar": true
     },
     {
-      "playerCode": "392449",
-      "pos": "T1",
-      "rankNum": 1,
-      "nameKr": "황유민",
-      "nameEn": "HWANG Youmin",
-      "nameCn": "黄裕敏",
-      "country": "KR",
-      "total": "-1",
-      "thru": "9",
-      "rounds": [
-        "35",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392242",
-      "pos": "T8",
-      "rankNum": 8,
+      "pos": "T7",
+      "rankNum": 7,
       "nameKr": "김홍택",
       "nameEn": "KIM Hongtaek",
       "nameCn": "金洪泽",
@@ -191,8 +171,8 @@
     },
     {
       "playerCode": "392262",
-      "pos": "T8",
-      "rankNum": 8,
+      "pos": "T7",
+      "rankNum": 7,
       "nameKr": "장유빈",
       "nameEn": "JANG Yubin",
       "nameCn": "张裕彬",
@@ -211,8 +191,8 @@
     },
     {
       "playerCode": "392368",
-      "pos": "T8",
-      "rankNum": 8,
+      "pos": "T7",
+      "rankNum": 7,
       "nameKr": "팽박",
       "nameEn": "PENG Bo",
       "nameCn": "彭博",
@@ -228,6 +208,26 @@
       "startHole": 1,
       "isCut": false,
       "isStar": false
+    },
+    {
+      "playerCode": "392449",
+      "pos": "T7",
+      "rankNum": 7,
+      "nameKr": "황유민",
+      "nameEn": "HWANG Youmin",
+      "nameCn": "黄裕敏",
+      "country": "KR",
+      "total": "E",
+      "thru": "10",
+      "rounds": [
+        "40",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
     },
     {
       "playerCode": "392259",
@@ -398,9 +398,9 @@
       "nameCn": "任成宰",
       "country": "KR",
       "total": "+3",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
-        "39",
+        "43",
         "-",
         "-",
         "-"
@@ -578,9 +578,9 @@
       "nameCn": "横峯樱",
       "country": "JP",
       "total": "+5",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
-        "41",
+        "45",
         "-",
         "-",
         "-"
@@ -678,9 +678,9 @@
       "nameCn": "赵梓旭",
       "country": "CN",
       "total": "+5",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
-        "41",
+        "45",
         "-",
         "-",
         "-"
