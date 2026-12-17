@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 18:30 MYT",
+  "updatedAt": "2026-12-17 18:31 MYT",
   "sourceUpdatedAt": "2026-12-17T09:00:00.246639162Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1216,26 +1216,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392327",
-      "pos": "T56",
-      "rankNum": 56,
-      "nameKr": "원쟁",
-      "nameEn": "YUAN Zheng",
-      "nameCn": "袁峥",
-      "country": "CN",
-      "total": "+6",
-      "thru": "10",
-      "rounds": [
-        "46",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392447",
       "pos": "T56",
       "rankNum": 56,
@@ -1294,26 +1274,6 @@
       "startHole": 1,
       "isCut": false,
       "isStar": true
-    },
-    {
-      "playerCode": "392326",
-      "pos": "T56",
-      "rankNum": 56,
-      "nameKr": "이통훈",
-      "nameEn": "LI Tongxun",
-      "nameCn": "李统勋",
-      "country": "CN",
-      "total": "+6",
-      "thru": "10",
-      "rounds": [
-        "46",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
     },
     {
       "playerCode": "392360",
@@ -1417,8 +1377,8 @@
     },
     {
       "playerCode": "392279",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T68",
+      "rankNum": 68,
       "nameKr": "WALLIS Barnes",
       "nameEn": "WALLIS Barnes",
       "nameCn": "沃利斯·巴恩斯",
@@ -1437,8 +1397,8 @@
     },
     {
       "playerCode": "392370",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T68",
+      "rankNum": 68,
       "nameKr": "설가",
       "nameEn": "XUE Ge",
       "nameCn": "薛舸",
@@ -1456,9 +1416,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392327",
+      "pos": "T68",
+      "rankNum": 68,
+      "nameKr": "원쟁",
+      "nameEn": "YUAN Zheng",
+      "nameCn": "袁峥",
+      "country": "CN",
+      "total": "+7",
+      "thru": "11",
+      "rounds": [
+        "51",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392352",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T68",
+      "rankNum": 68,
       "nameKr": "이명",
       "nameEn": "LI Ming",
       "nameCn": "李明",
@@ -1477,8 +1457,8 @@
     },
     {
       "playerCode": "392341",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T68",
+      "rankNum": 68,
       "nameKr": "이언평",
       "nameEn": "LI Yanping",
       "nameCn": "李彦平",
@@ -1496,9 +1476,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392326",
+      "pos": "T68",
+      "rankNum": 68,
+      "nameKr": "이통훈",
+      "nameEn": "LI Tongxun",
+      "nameCn": "李统勋",
+      "country": "CN",
+      "total": "+7",
+      "thru": "11",
+      "rounds": [
+        "51",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392462",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T68",
+      "rankNum": 68,
       "nameKr": "쿠세 카노카",
       "nameEn": "KANOKA Kuse",
       "nameCn": "久世夏乃香",
@@ -2384,9 +2384,9 @@
       "nameCn": "慎海勇",
       "country": "CN",
       "total": "+12",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
-        "52",
+        "56",
         "-",
         "-",
         "-"
@@ -2704,9 +2704,9 @@
       "nameCn": "黄秋波",
       "country": "CN",
       "total": "+13",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
-        "53",
+        "57",
         "-",
         "-",
         "-"
