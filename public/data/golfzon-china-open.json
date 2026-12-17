@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 18:16 MYT",
+  "updatedAt": "2026-12-17 18:17 MYT",
   "sourceUpdatedAt": "2026-12-17T09:00:00.246639162Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -196,6 +196,26 @@
       "isStar": true
     },
     {
+      "playerCode": "392248",
+      "pos": "T6",
+      "rankNum": 6,
+      "nameKr": "서하빈",
+      "nameEn": "SUH Habin",
+      "nameCn": "徐河彬",
+      "country": "KR",
+      "total": "E",
+      "thru": "7",
+      "rounds": [
+        "27",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392464",
       "pos": "T6",
       "rankNum": 6,
@@ -277,8 +297,8 @@
     },
     {
       "playerCode": "392267",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "T14",
+      "rankNum": 14,
       "nameKr": "RYAN Ang",
       "nameEn": "RYAN Ang",
       "nameCn": "洪孙达",
@@ -297,8 +317,8 @@
     },
     {
       "playerCode": "392259",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "T14",
+      "rankNum": 14,
       "nameKr": "김찬우",
       "nameEn": "KIM Chanwoo",
       "nameCn": "金灿宇",
@@ -317,8 +337,8 @@
     },
     {
       "playerCode": "392445",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "T14",
+      "rankNum": 14,
       "nameKr": "박단유",
       "nameEn": "PARK Danyu",
       "nameCn": "朴丹柔",
@@ -336,29 +356,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392248",
-      "pos": "T13",
-      "rankNum": 13,
-      "nameKr": "서하빈",
-      "nameEn": "SUH Habin",
-      "nameCn": "徐河彬",
-      "country": "KR",
-      "total": "+1",
-      "thru": "6",
-      "rounds": [
-        "24",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392252",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "T14",
+      "rankNum": 14,
       "nameKr": "이정웅",
       "nameEn": "LEE Jeong ung",
       "nameCn": "李正雄",
@@ -377,8 +377,8 @@
     },
     {
       "playerCode": "392262",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "T14",
+      "rankNum": 14,
       "nameKr": "장유빈",
       "nameEn": "JANG Yubin",
       "nameCn": "张裕彬",
@@ -464,9 +464,9 @@
       "nameCn": "赵亚威",
       "country": "CN",
       "total": "+2",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
-        "25",
+        "29",
         "-",
         "-",
         "-"
@@ -1124,9 +1124,9 @@
       "nameCn": "李宝桐",
       "country": "CN",
       "total": "+5",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
-        "28",
+        "32",
         "-",
         "-",
         "-"
@@ -2644,9 +2644,9 @@
       "nameCn": "汪云",
       "country": "CN",
       "total": "+13",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
-        "36",
+        "40",
         "-",
         "-",
         "-"
