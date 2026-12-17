@@ -850,6 +850,11 @@ export function GTourSection({ data, currentUser = null }: GTourSectionProps) {
                             <span className="truncate font-bold text-[#14251D]">
                               {row.nameKr}
                               {row.startHole >= 10 ? '*' : ''}
+                              {row.country === 'CN' && row.nameCn && row.nameCn !== row.nameKr && (
+                                <span className="ml-1 font-semibold text-[#8B1A1A]">
+                                  {row.nameCn}
+                                </span>
+                              )}
                             </span>
                             {row.isStar && (
                               <span className="hidden shrink-0 rounded bg-[#0B2A5B] px-1.5 py-0.5 text-[9px] font-bold text-[#F5C542] sm:inline">
@@ -1041,6 +1046,9 @@ export function GTourSection({ data, currentUser = null }: GTourSectionProps) {
                         >
                           <span>{flagForCountry(p.country)}</span>
                           <span>{p.nameKr}</span>
+                          {p.country === 'CN' && p.nameCn && p.nameCn !== p.nameKr && (
+                            <span className="font-semibold text-[#8B1A1A]">{p.nameCn}</span>
+                          )}
                         </span>
                       ))}
                     </div>
