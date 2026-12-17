@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 14:35 MYT",
+  "updatedAt": "2026-12-17 14:36 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -538,9 +538,9 @@
       "nameCn": "崔罗莲",
       "country": "KR",
       "total": "+3",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
-        "34",
+        "39",
         "-",
         "-",
         "-"
@@ -838,9 +838,9 @@
       "nameCn": "郑灿敏",
       "country": "KR",
       "total": "+5",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
-        "36",
+        "41",
         "-",
         "-",
         "-"
@@ -910,26 +910,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392454",
-      "pos": "T43",
-      "rankNum": 43,
-      "nameKr": "리우 유",
-      "nameEn": "LIU Yu",
-      "nameCn": "刘钰",
-      "country": "CN",
-      "total": "+6",
-      "thru": "8",
-      "rounds": [
-        "37",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392243",
       "pos": "T43",
       "rankNum": 43,
@@ -990,9 +970,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392454",
+      "pos": "T48",
+      "rankNum": 48,
+      "nameKr": "리우 유",
+      "nameEn": "LIU Yu",
+      "nameCn": "刘钰",
+      "country": "CN",
+      "total": "+7",
+      "thru": "9",
+      "rounds": [
+        "43",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392257",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "최승빈",
       "nameEn": "CHOI Seungbin",
       "nameCn": "崔胜彬",
@@ -1011,8 +1011,8 @@
     },
     {
       "playerCode": "392462",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "쿠세 카노카",
       "nameEn": "KANOKA Kuse",
       "nameCn": "久世夏乃香",
@@ -1038,9 +1038,9 @@
       "nameCn": "皮耶斯科・道格",
       "country": "US",
       "total": "+8",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
-        "39",
+        "44",
         "-",
         "-",
         "-"
