@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 14:01 MYT",
+  "updatedAt": "2026-12-17 14:02 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -178,7 +178,7 @@
       "nameCn": "庄主",
       "country": "CN",
       "total": "E",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "16",
         "-",
@@ -298,7 +298,7 @@
       "nameCn": "金敏洙",
       "country": "KR",
       "total": "+1",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "17",
         "-",
@@ -658,7 +658,7 @@
       "nameCn": "沈楠楠",
       "country": "CN",
       "total": "+3",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "19",
         "-",
@@ -678,7 +678,7 @@
       "nameCn": "程驰",
       "country": "CN",
       "total": "+4",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "20",
         "-",
