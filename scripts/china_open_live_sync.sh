@@ -3,15 +3,21 @@ set -euo pipefail
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH:-}"
 
-# Fast gate: only run during 2026 GOLFZON China Open (Dec 17-20, 07:20-21:30 MYT)
+# Fast gate: only run during 2026 GOLFZON China Open (Dec 17-20, 07:20-22:30 MYT)
 TODAY="$(TZ=Asia/Kuala_Lumpur date '+%Y-%m-%d')"
 HHMM="$(TZ=Asia/Kuala_Lumpur date '+%H%M')"
+DONE_MARKER="/tmp/kl-golf-hub-china-open-done-${TODAY}"
 
 if [ "${1:-}" != "--force" ]; then
   if [[ "$TODAY" < "2026-12-17" || "$TODAY" > "2026-12-20" ]]; then
     exit 0
   fi
-  if (( 10#$HHMM < 720 || 10#$HHMM > 2130 )); then
+  # Stop between end of day's play and next day's morning wave (07:20 MYT)
+  if (( 10#$HHMM < 720 || 10#$HHMM > 2230 )); then
+    exit 0
+  fi
+  # Already detected all players finished today's round — stay idle until tomorrow morning
+  if [ -f "$DONE_MARKER" ]; then
     exit 0
   fi
 fi
@@ -40,4 +46,24 @@ if [ -n "$(git status --porcelain public/data/golfzon-china-open.json)" ]; then
   echo "[OK] Pushed live GOLFZON China Open leaderboard to GitHub!"
 else
   echo "[NOOP] No score changes."
+fi
+
+# Auto-detect end of day's round (after 17:00 MYT, when 0 players are in progress & 0 are waiting to tee off)
+if (( 10#$HHMM >= 1700 )); then
+  ROUND_DONE=$(python3 -c "
+import json
+try:
+    d = json.loads(open('public/data/golfzon-china-open.json', encoding='utf-8').read())
+    lb = d.get('leaderboard') or []
+    in_prog = sum(1 for r in lb if str(r.get('thru', '')).isdigit())
+    not_started = sum(1 for r in lb if ':' in str(r.get('thru', '')))
+    finished = sum(1 for r in lb if str(r.get('thru', '')) == 'F')
+    print('1' if (finished > 0 and in_prog == 0 and not_started == 0) else '0')
+except Exception:
+    print('0')
+")
+  if [ "$ROUND_DONE" = "1" ]; then
+    touch "$DONE_MARKER"
+    echo "[DONE] All players finished today's round ($TODAY). Pausing sync until tomorrow 07:20 MYT."
+  fi
 fi

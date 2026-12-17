@@ -286,7 +286,7 @@ export function GTourSection({ data, currentUser = null }: GTourSectionProps) {
     void loadChinaOpenData();
     const timer = window.setInterval(() => {
       void loadChinaOpenData();
-    }, 180_000);
+    }, 60_000);
     return () => window.clearInterval(timer);
   }, [isChinaOpenTab, loadChinaOpenData]);
 
