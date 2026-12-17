@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 16:57 MYT",
+  "updatedAt": "2026-12-17 16:59 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -46,6 +46,26 @@
         "-"
       ],
       "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392342",
+      "pos": "T2",
+      "rankNum": 2,
+      "nameKr": "마명예",
+      "nameEn": "MA Mingrui",
+      "nameCn": "马名睿",
+      "country": "CN",
+      "total": "-1",
+      "thru": "2",
+      "rounds": [
+        "8",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
       "isCut": false,
       "isStar": false
     },
@@ -111,8 +131,8 @@
     },
     {
       "playerCode": "392457",
-      "pos": "T5",
-      "rankNum": 5,
+      "pos": "T6",
+      "rankNum": 6,
       "nameKr": "PATCHARAJUTAR Kongkraphan",
       "nameEn": "PATCHARAJUTAR Kongkraphan",
       "nameCn": "孔卡潘・帕查拉朱达",
@@ -130,29 +150,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392342",
-      "pos": "T5",
-      "rankNum": 5,
-      "nameKr": "마명예",
-      "nameEn": "MA Mingrui",
-      "nameCn": "马名睿",
-      "country": "CN",
-      "total": "E",
-      "thru": "1",
-      "rounds": [
-        "4",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392339",
-      "pos": "T5",
-      "rankNum": 5,
+      "pos": "T6",
+      "rankNum": 6,
       "nameKr": "이위렴",
       "nameEn": "LI Weilian",
       "nameCn": "李威廉",
@@ -171,8 +171,8 @@
     },
     {
       "playerCode": "392333",
-      "pos": "T5",
-      "rankNum": 5,
+      "pos": "T6",
+      "rankNum": 6,
       "nameKr": "이윤신",
       "nameEn": "YI Yinchen",
       "nameCn": "伊胤臣",
@@ -191,8 +191,8 @@
     },
     {
       "playerCode": "392442",
-      "pos": "T5",
-      "rankNum": 5,
+      "pos": "T6",
+      "rankNum": 6,
       "nameKr": "지한솔",
       "nameEn": "JI Hansol",
       "nameCn": "池韩率",
@@ -211,8 +211,8 @@
     },
     {
       "playerCode": "392451",
-      "pos": "T5",
-      "rankNum": 5,
+      "pos": "T6",
+      "rankNum": 6,
       "nameKr": "최운정",
       "nameEn": "CHOI Chella",
       "nameCn": "崔芸精",
@@ -231,8 +231,8 @@
     },
     {
       "playerCode": "392336",
-      "pos": "T5",
-      "rankNum": 5,
+      "pos": "T6",
+      "rankNum": 6,
       "nameKr": "하덕재",
       "nameEn": "HE Decai",
       "nameCn": "贺德财",
