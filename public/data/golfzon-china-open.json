@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 13:58 MYT",
+  "updatedAt": "2026-12-17 13:59 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -27,7 +27,7 @@
     }
   ],
   "cutScore": 60,
-  "totalPlayers": 167,
+  "totalPlayers": 166,
   "leaderboard": [
     {
       "playerCode": "392242",
@@ -2232,7 +2232,7 @@
     {
       "playerCode": "392244",
       "pos": "RTD",
-      "rankNum": 167,
+      "rankNum": 166,
       "nameKr": "김한별",
       "nameEn": "KIM Hanbyeol",
       "nameCn": "金汉别",
@@ -2499,26 +2499,6 @@
       "country": "CN",
       "total": "-",
       "thru": "15:00",
-      "rounds": [
-        "-",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392356",
-      "pos": "-",
-      "rankNum": 111,
-      "nameKr": "묘은택",
-      "nameEn": "MIAO Enze",
-      "nameCn": "苗恩泽",
-      "country": "CN",
-      "total": "-",
-      "thru": "15:30",
       "rounds": [
         "-",
         "-",
@@ -4594,13 +4574,6 @@
         "hasStar": false,
         "players": [
           {
-            "nameKr": "묘은택",
-            "nameEn": "MIAO Enze",
-            "nameCn": "苗恩泽",
-            "country": "CN",
-            "isStar": ""
-          },
-          {
             "nameKr": "온몽",
             "nameEn": "WEN Meng",
             "nameCn": "温蒙",
@@ -5076,13 +5049,6 @@
         "startHole": 1,
         "hasStar": false,
         "players": [
-          {
-            "nameKr": "묘은택",
-            "nameEn": "MIAO Enze",
-            "nameCn": "苗恩泽",
-            "country": "CN",
-            "isStar": ""
-          },
           {
             "nameKr": "온몽",
             "nameEn": "WEN Meng",
