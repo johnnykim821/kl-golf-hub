@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 14:42 MYT",
+  "updatedAt": "2026-12-17 14:43 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -118,9 +118,9 @@
       "nameCn": "崔芸精",
       "country": "KR",
       "total": "-1",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
-        "39",
+        "43",
         "-",
         "-",
         "-"
@@ -250,26 +250,6 @@
       "isStar": true
     },
     {
-      "playerCode": "392457",
-      "pos": "T12",
-      "rankNum": 12,
-      "nameKr": "PATCHARAJUTAR Kongkraphan",
-      "nameEn": "PATCHARAJUTAR Kongkraphan",
-      "nameCn": "孔卡潘・帕查拉朱达",
-      "country": "TH",
-      "total": "+1",
-      "thru": "10",
-      "rounds": [
-        "41",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392473",
       "pos": "T12",
       "rankNum": 12,
@@ -311,8 +291,8 @@
     },
     {
       "playerCode": "392286",
-      "pos": "T15",
-      "rankNum": 15,
+      "pos": "T14",
+      "rankNum": 14,
       "nameKr": "BARROWS Brandon",
       "nameEn": "BARROWS Brandon",
       "nameCn": "巴罗斯・布兰登",
@@ -330,9 +310,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392457",
+      "pos": "T14",
+      "rankNum": 14,
+      "nameKr": "PATCHARAJUTAR Kongkraphan",
+      "nameEn": "PATCHARAJUTAR Kongkraphan",
+      "nameCn": "孔卡潘・帕查拉朱达",
+      "country": "TH",
+      "total": "+2",
+      "thru": "11",
+      "rounds": [
+        "46",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392267",
-      "pos": "T15",
-      "rankNum": 15,
+      "pos": "T14",
+      "rankNum": 14,
       "nameKr": "RYAN Ang",
       "nameEn": "RYAN Ang",
       "nameCn": "洪孙达",
@@ -351,8 +351,8 @@
     },
     {
       "playerCode": "392259",
-      "pos": "T15",
-      "rankNum": 15,
+      "pos": "T14",
+      "rankNum": 14,
       "nameKr": "김찬우",
       "nameEn": "KIM Chanwoo",
       "nameCn": "金灿宇",
@@ -371,8 +371,8 @@
     },
     {
       "playerCode": "392252",
-      "pos": "T15",
-      "rankNum": 15,
+      "pos": "T14",
+      "rankNum": 14,
       "nameKr": "이정웅",
       "nameEn": "LEE Jeong ung",
       "nameCn": "李正雄",
@@ -391,8 +391,8 @@
     },
     {
       "playerCode": "392245",
-      "pos": "T15",
-      "rankNum": 15,
+      "pos": "T14",
+      "rankNum": 14,
       "nameKr": "전재한",
       "nameEn": "CHUN Jaehan",
       "nameCn": "全在汉",
@@ -518,9 +518,9 @@
       "nameCn": "纪钰爱",
       "country": "CN",
       "total": "+4",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
-        "44",
+        "48",
         "-",
         "-",
         "-"
