@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 16:20 MYT",
+  "updatedAt": "2026-12-17 16:21 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -410,26 +410,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392329",
-      "pos": "T19",
-      "rankNum": 19,
-      "nameKr": "강지원",
-      "nameEn": "KANG Zhiyuan",
-      "nameCn": "康志远",
-      "country": "CN",
-      "total": "+2",
-      "thru": "2",
-      "rounds": [
-        "11",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392242",
       "pos": "T19",
       "rankNum": 19,
@@ -448,26 +428,6 @@
       "startHole": 10,
       "isCut": false,
       "isStar": true
-    },
-    {
-      "playerCode": "392332",
-      "pos": "T19",
-      "rankNum": 19,
-      "nameKr": "당신문",
-      "nameEn": "TANG Xinwen",
-      "nameCn": "唐新文",
-      "country": "CN",
-      "total": "+2",
-      "thru": "2",
-      "rounds": [
-        "11",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
     },
     {
       "playerCode": "392349",
@@ -518,9 +478,9 @@
       "nameCn": "杨艳光",
       "country": "CN",
       "total": "+2",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
-        "11",
+        "14",
         "-",
         "-",
         "-"
@@ -638,9 +598,9 @@
       "nameCn": "陈逸龙",
       "country": "CN",
       "total": "+2",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
-        "11",
+        "14",
         "-",
         "-",
         "-"
@@ -651,8 +611,8 @@
     },
     {
       "playerCode": "392286",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "BARROWS Brandon",
       "nameEn": "BARROWS Brandon",
       "nameCn": "巴罗斯・布兰登",
@@ -670,9 +630,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392329",
+      "pos": "T30",
+      "rankNum": 30,
+      "nameKr": "강지원",
+      "nameEn": "KANG Zhiyuan",
+      "nameCn": "康志远",
+      "country": "CN",
+      "total": "+3",
+      "thru": "3",
+      "rounds": [
+        "15",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392251",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "김민수",
       "nameEn": "KIM Minsu",
       "nameCn": "金敏洙",
@@ -690,9 +670,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392332",
+      "pos": "T30",
+      "rankNum": 30,
+      "nameKr": "당신문",
+      "nameEn": "TANG Xinwen",
+      "nameCn": "唐新文",
+      "country": "CN",
+      "total": "+3",
+      "thru": "3",
+      "rounds": [
+        "15",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392258",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "배용준",
       "nameEn": "BAE Yongjun",
       "nameCn": "裴容俊",
@@ -711,8 +711,8 @@
     },
     {
       "playerCode": "392354",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "여백충",
       "nameEn": "LV Baizhong",
       "nameCn": "吕佰忠",
@@ -731,8 +731,8 @@
     },
     {
       "playerCode": "392473",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
       "nameCn": "王梓萱",
@@ -751,8 +751,8 @@
     },
     {
       "playerCode": "392444",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "이진경",
       "nameEn": "LEE Jinkyung",
       "nameCn": "李真京",
