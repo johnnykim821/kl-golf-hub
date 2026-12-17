@@ -74,7 +74,10 @@ def parse_score_rows(raw: Any, active_round: int, cut_score: int) -> list[dict[s
         accu_rank = int(r.get("accuRank") or 999)
         accu_hit = int(r.get("accuHit") or 0)
         tie_cnt = int(r.get("rankTieCnt") or 1)
-        is_cut = bool(cut_score > 0 and accu_rank != 999 and accu_rank > cut_score)
+        # Cut only applies after Round 2 (in Round 3 & Final Round), never during 1R/2R
+        is_cut = bool(
+            active_round >= 3 and cut_score > 0 and accu_rank != 999 and accu_rank > cut_score
+        )
 
         if give_up:
             pos = give_up
