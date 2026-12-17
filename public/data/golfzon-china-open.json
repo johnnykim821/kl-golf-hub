@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 07:46 MYT",
+  "updatedAt": "2026-12-18 07:52 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -3118,7 +3118,7 @@
     },
     {
       "playerCode": "392272",
-      "pos": "155",
+      "pos": "T155",
       "rankNum": 155,
       "nameKr": "농 테 아인",
       "nameEn": "NONG THE ANH",
@@ -3138,17 +3138,17 @@
     },
     {
       "playerCode": "392332",
-      "pos": "T156",
-      "rankNum": 156,
+      "pos": "T155",
+      "rankNum": 155,
       "nameKr": "당신문",
       "nameEn": "TANG Xinwen",
       "nameCn": "唐新文",
       "country": "CN",
-      "total": "+27",
-      "thru": "07:45",
+      "total": "+26",
+      "thru": "1",
       "rounds": [
         "99",
-        "-",
+        "3",
         "-",
         "-"
       ],
@@ -3158,8 +3158,8 @@
     },
     {
       "playerCode": "392308",
-      "pos": "T156",
-      "rankNum": 156,
+      "pos": "T157",
+      "rankNum": 157,
       "nameKr": "왕영걸",
       "nameEn": "WANG Yingjie",
       "nameCn": "王英杰",
@@ -3178,8 +3178,8 @@
     },
     {
       "playerCode": "392347",
-      "pos": "T156",
-      "rankNum": 156,
+      "pos": "T157",
+      "rankNum": 157,
       "nameKr": "이학성",
       "nameEn": "LI Xuecheng",
       "nameCn": "李学成",
@@ -3198,8 +3198,8 @@
     },
     {
       "playerCode": "392340",
-      "pos": "T156",
-      "rankNum": 156,
+      "pos": "T157",
+      "rankNum": 157,
       "nameKr": "전명삼",
       "nameEn": "QUAN Mingsan",
       "nameCn": "全明三",
