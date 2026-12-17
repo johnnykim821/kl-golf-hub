@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 16:01 MYT",
+  "updatedAt": "2026-12-17 16:02 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -238,9 +238,9 @@
       "nameCn": "张裕彬",
       "country": "KR",
       "total": "E",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
-        "56",
+        "59",
         "-",
         "-",
         "-"
@@ -598,9 +598,9 @@
       "nameCn": "巴罗斯・布兰登",
       "country": "US",
       "total": "+2",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
-        "58",
+        "61",
         "-",
         "-",
         "-"
@@ -1350,6 +1350,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392266",
+      "pos": "T67",
+      "rankNum": 67,
+      "nameKr": "SADOM Kaewkanjana",
+      "nameEn": "SADOM Kaewkanjana",
+      "nameCn": "考坎亚纳·沙多姆",
+      "country": "TH",
+      "total": "+8",
+      "thru": "15",
+      "rounds": [
+        "67",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392315",
       "pos": "T67",
       "rankNum": 67,
@@ -1398,9 +1418,9 @@
       "nameCn": "隋响",
       "country": "CN",
       "total": "+8",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
-        "64",
+        "67",
         "-",
         "-",
         "-"
@@ -1450,29 +1470,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392266",
-      "pos": "T72",
-      "rankNum": 72,
-      "nameKr": "SADOM Kaewkanjana",
-      "nameEn": "SADOM Kaewkanjana",
-      "nameCn": "考坎亚纳·沙多姆",
-      "country": "TH",
-      "total": "+9",
-      "thru": "14",
-      "rounds": [
-        "65",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392353",
-      "pos": "T72",
-      "rankNum": 72,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "노문룡",
       "nameEn": "LU Wenlong",
       "nameCn": "卢文龙",
@@ -1491,8 +1491,8 @@
     },
     {
       "playerCode": "392454",
-      "pos": "T72",
-      "rankNum": 72,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "리우 유",
       "nameEn": "LIU Yu",
       "nameCn": "刘钰",
@@ -1511,8 +1511,8 @@
     },
     {
       "playerCode": "392313",
-      "pos": "T72",
-      "rankNum": 72,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
@@ -1531,8 +1531,8 @@
     },
     {
       "playerCode": "392335",
-      "pos": "T72",
-      "rankNum": 72,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "장명초",
       "nameEn": "ZHANG Mingchu",
       "nameCn": "张明初",
@@ -1551,8 +1551,8 @@
     },
     {
       "playerCode": "392323",
-      "pos": "T72",
-      "rankNum": 72,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "장존걸",
       "nameEn": "ZHANG Cunjie",
       "nameCn": "张存杰",
@@ -1571,8 +1571,8 @@
     },
     {
       "playerCode": "392311",
-      "pos": "T72",
-      "rankNum": 72,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "후덕건",
       "nameEn": "HOU Dejian",
       "nameCn": "侯德建",
