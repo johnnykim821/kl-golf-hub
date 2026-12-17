@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 20:08 MYT",
+  "updatedAt": "2026-12-17 20:09 MYT",
   "sourceUpdatedAt": "2026-12-17T09:00:00.246639162Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -564,9 +564,9 @@
       "nameCn": "赵亚威",
       "country": "CN",
       "total": "+4",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
-        "56",
+        "60",
         "-",
         "-",
         "-"
@@ -824,9 +824,9 @@
       "nameCn": "徐河彬",
       "country": "KR",
       "total": "+6",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
-        "58",
+        "62",
         "-",
         "-",
         "-"
@@ -1936,6 +1936,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392374",
+      "pos": "T88",
+      "rankNum": 88,
+      "nameKr": "이보동",
+      "nameEn": "LI Baotong",
+      "nameCn": "李宝桐",
+      "country": "CN",
+      "total": "+11",
+      "thru": "14",
+      "rounds": [
+        "67",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392322",
       "pos": "T88",
       "rankNum": 88,
@@ -1977,8 +1997,8 @@
     },
     {
       "playerCode": "392281",
-      "pos": "T98",
-      "rankNum": 98,
+      "pos": "T99",
+      "rankNum": 99,
       "nameKr": "ELS Brendan",
       "nameEn": "ELS Brendan",
       "nameCn": "埃尔斯・布伦丹",
@@ -1997,8 +2017,8 @@
     },
     {
       "playerCode": "392288",
-      "pos": "T98",
-      "rankNum": 98,
+      "pos": "T99",
+      "rankNum": 99,
       "nameKr": "금룡철",
       "nameEn": "JIN Longzhe",
       "nameCn": "金龙哲",
@@ -2017,8 +2037,8 @@
     },
     {
       "playerCode": "392314",
-      "pos": "T98",
-      "rankNum": 98,
+      "pos": "T99",
+      "rankNum": 99,
       "nameKr": "나시나",
       "nameEn": "LUO Xinlang",
       "nameCn": "罗新浪",
@@ -2037,8 +2057,8 @@
     },
     {
       "playerCode": "392293",
-      "pos": "T98",
-      "rankNum": 98,
+      "pos": "T99",
+      "rankNum": 99,
       "nameKr": "담표",
       "nameEn": "TAN Biao",
       "nameCn": "谭彪",
@@ -2057,8 +2077,8 @@
     },
     {
       "playerCode": "392327",
-      "pos": "T98",
-      "rankNum": 98,
+      "pos": "T99",
+      "rankNum": 99,
       "nameKr": "원쟁",
       "nameEn": "YUAN Zheng",
       "nameCn": "袁峥",
@@ -2076,29 +2096,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392374",
-      "pos": "T98",
-      "rankNum": 98,
-      "nameKr": "이보동",
-      "nameEn": "LI Baotong",
-      "nameCn": "李宝桐",
-      "country": "CN",
-      "total": "+12",
-      "thru": "13",
-      "rounds": [
-        "64",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392300",
-      "pos": "T98",
-      "rankNum": 98,
+      "pos": "T99",
+      "rankNum": 99,
       "nameKr": "조지우",
       "nameEn": "ZHAO Zhiyu",
       "nameCn": "赵祉瑀",
@@ -2117,8 +2117,8 @@
     },
     {
       "playerCode": "392468",
-      "pos": "T98",
-      "rankNum": 98,
+      "pos": "T99",
+      "rankNum": 99,
       "nameKr": "주평연",
       "nameEn": "ZHOU Pingyan",
       "nameCn": "周萍燕",
@@ -2137,8 +2137,8 @@
     },
     {
       "playerCode": "392469",
-      "pos": "T98",
-      "rankNum": 98,
+      "pos": "T99",
+      "rankNum": 99,
       "nameKr": "진민",
       "nameEn": "QIN Min",
       "nameCn": "秦敏",
@@ -2157,8 +2157,8 @@
     },
     {
       "playerCode": "392471",
-      "pos": "T98",
-      "rankNum": 98,
+      "pos": "T99",
+      "rankNum": 99,
       "nameKr": "하금",
       "nameEn": "HE Qin",
       "nameCn": "何琴",
@@ -2177,8 +2177,8 @@
     },
     {
       "playerCode": "392273",
-      "pos": "T98",
-      "rankNum": 98,
+      "pos": "T99",
+      "rankNum": 99,
       "nameKr": "호 칵 루언",
       "nameEn": "HO KHAC LUAN",
       "nameCn": "胡克伦",
@@ -3224,9 +3224,9 @@
       "nameCn": "汪云",
       "country": "CN",
       "total": "+25",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
-        "77",
+        "81",
         "-",
         "-",
         "-"
