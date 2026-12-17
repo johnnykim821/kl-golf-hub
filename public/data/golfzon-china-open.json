@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 20:49 MYT",
+  "updatedAt": "2026-12-17 20:52 MYT",
   "sourceUpdatedAt": "2026-12-17T09:00:00.246639162Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -364,9 +364,9 @@
       "nameCn": "刘一一",
       "country": "CN",
       "total": "+3",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
-        "62",
+        "66",
         "-",
         "-",
         "-"
@@ -484,9 +484,9 @@
       "nameCn": "李成勋",
       "country": "KR",
       "total": "+4",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
-        "63",
+        "67",
         "-",
         "-",
         "-"
@@ -1696,26 +1696,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392330",
-      "pos": "T79",
-      "rankNum": 79,
-      "nameKr": "박정학",
-      "nameEn": "PIAO Zhengxue",
-      "nameCn": "朴政学",
-      "country": "CN",
-      "total": "+11",
-      "thru": "15",
-      "rounds": [
-        "70",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392298",
       "pos": "T79",
       "rankNum": 79,
@@ -1837,8 +1817,8 @@
     },
     {
       "playerCode": "392281",
-      "pos": "T91",
-      "rankNum": 91,
+      "pos": "T90",
+      "rankNum": 90,
       "nameKr": "ELS Brendan",
       "nameEn": "ELS Brendan",
       "nameCn": "埃尔斯・布伦丹",
@@ -1857,8 +1837,8 @@
     },
     {
       "playerCode": "392288",
-      "pos": "T91",
-      "rankNum": 91,
+      "pos": "T90",
+      "rankNum": 90,
       "nameKr": "금룡철",
       "nameEn": "JIN Longzhe",
       "nameCn": "金龙哲",
@@ -1877,8 +1857,8 @@
     },
     {
       "playerCode": "392314",
-      "pos": "T91",
-      "rankNum": 91,
+      "pos": "T90",
+      "rankNum": 90,
       "nameKr": "나시나",
       "nameEn": "LUO Xinlang",
       "nameCn": "罗新浪",
@@ -1897,8 +1877,8 @@
     },
     {
       "playerCode": "392293",
-      "pos": "T91",
-      "rankNum": 91,
+      "pos": "T90",
+      "rankNum": 90,
       "nameKr": "담표",
       "nameEn": "TAN Biao",
       "nameCn": "谭彪",
@@ -1916,9 +1896,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392330",
+      "pos": "T90",
+      "rankNum": 90,
+      "nameKr": "박정학",
+      "nameEn": "PIAO Zhengxue",
+      "nameCn": "朴政学",
+      "country": "CN",
+      "total": "+12",
+      "thru": "16",
+      "rounds": [
+        "75",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392378",
-      "pos": "T91",
-      "rankNum": 91,
+      "pos": "T90",
+      "rankNum": 90,
       "nameKr": "왕 레이",
       "nameEn": "WANG Lei",
       "nameCn": "王磊",
@@ -1937,8 +1937,8 @@
     },
     {
       "playerCode": "392300",
-      "pos": "T91",
-      "rankNum": 91,
+      "pos": "T90",
+      "rankNum": 90,
       "nameKr": "조지우",
       "nameEn": "ZHAO Zhiyu",
       "nameCn": "赵祉瑀",
@@ -1957,8 +1957,8 @@
     },
     {
       "playerCode": "392468",
-      "pos": "T91",
-      "rankNum": 91,
+      "pos": "T90",
+      "rankNum": 90,
       "nameKr": "주평연",
       "nameEn": "ZHOU Pingyan",
       "nameCn": "周萍燕",
@@ -1977,8 +1977,8 @@
     },
     {
       "playerCode": "392338",
-      "pos": "T91",
-      "rankNum": 91,
+      "pos": "T90",
+      "rankNum": 90,
       "nameKr": "주호강",
       "nameEn": "ZHU Haoqiang",
       "nameCn": "朱浩强",
@@ -1997,8 +1997,8 @@
     },
     {
       "playerCode": "392469",
-      "pos": "T91",
-      "rankNum": 91,
+      "pos": "T90",
+      "rankNum": 90,
       "nameKr": "진민",
       "nameEn": "QIN Min",
       "nameCn": "秦敏",
@@ -2017,8 +2017,8 @@
     },
     {
       "playerCode": "392471",
-      "pos": "T91",
-      "rankNum": 91,
+      "pos": "T90",
+      "rankNum": 90,
       "nameKr": "하금",
       "nameEn": "HE Qin",
       "nameCn": "何琴",
@@ -2364,9 +2364,9 @@
       "nameCn": "巣山真太郎",
       "country": "JP",
       "total": "+14",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
-        "73",
+        "77",
         "-",
         "-",
         "-"
