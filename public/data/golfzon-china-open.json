@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 16:37 MYT",
+  "updatedAt": "2026-12-17 16:38 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -320,7 +320,7 @@
       "total": "+1",
       "thru": "4",
       "rounds": [
-        "12",
+        "17",
         "-",
         "-",
         "-"
@@ -358,9 +358,9 @@
       "nameCn": "金洪泽",
       "country": "KR",
       "total": "+1",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
-        "60",
+        "64",
         "-",
         "-",
         "-"
@@ -500,7 +500,7 @@
       "total": "+2",
       "thru": "4",
       "rounds": [
-        "13",
+        "18",
         "-",
         "-",
         "-"
@@ -560,7 +560,7 @@
       "total": "+2",
       "thru": "4",
       "rounds": [
-        "12",
+        "18",
         "-",
         "-",
         "-"
@@ -938,9 +938,9 @@
       "nameCn": "王梓萱",
       "country": "CN",
       "total": "+4",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
-        "63",
+        "67",
         "-",
         "-",
         "-"
@@ -958,9 +958,9 @@
       "nameCn": "李美香",
       "country": "KR",
       "total": "+4",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
-        "63",
+        "67",
         "-",
         "-",
         "-"
@@ -1410,6 +1410,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392279",
+      "pos": "T69",
+      "rankNum": 69,
+      "nameKr": "WALLIS Barnes",
+      "nameEn": "WALLIS Barnes",
+      "nameCn": "沃利斯·巴恩斯",
+      "country": "GB-ENG",
+      "total": "+8",
+      "thru": "16",
+      "rounds": [
+        "71",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392315",
       "pos": "T69",
       "rankNum": 69,
@@ -1551,8 +1571,8 @@
     },
     {
       "playerCode": "392266",
-      "pos": "T77",
-      "rankNum": 77,
+      "pos": "T78",
+      "rankNum": 78,
       "nameKr": "SADOM Kaewkanjana",
       "nameEn": "SADOM Kaewkanjana",
       "nameCn": "考坎亚纳·沙多姆",
@@ -1570,29 +1590,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392279",
-      "pos": "T77",
-      "rankNum": 77,
-      "nameKr": "WALLIS Barnes",
-      "nameEn": "WALLIS Barnes",
-      "nameCn": "沃利斯·巴恩斯",
-      "country": "GB-ENG",
-      "total": "+9",
-      "thru": "15",
-      "rounds": [
-        "68",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392353",
-      "pos": "T77",
-      "rankNum": 77,
+      "pos": "T78",
+      "rankNum": 78,
       "nameKr": "노문룡",
       "nameEn": "LU Wenlong",
       "nameCn": "卢文龙",
@@ -1611,8 +1611,8 @@
     },
     {
       "playerCode": "392313",
-      "pos": "T77",
-      "rankNum": 77,
+      "pos": "T78",
+      "rankNum": 78,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
@@ -1631,8 +1631,8 @@
     },
     {
       "playerCode": "392455",
-      "pos": "T77",
-      "rankNum": 77,
+      "pos": "T78",
+      "rankNum": 78,
       "nameKr": "슈이 샹",
       "nameEn": "Sui Xiang",
       "nameCn": "隋响",
@@ -1651,8 +1651,8 @@
     },
     {
       "playerCode": "392323",
-      "pos": "T77",
-      "rankNum": 77,
+      "pos": "T78",
+      "rankNum": 78,
       "nameKr": "장존걸",
       "nameEn": "ZHANG Cunjie",
       "nameCn": "张存杰",
@@ -1671,8 +1671,8 @@
     },
     {
       "playerCode": "392311",
-      "pos": "T77",
-      "rankNum": 77,
+      "pos": "T78",
+      "rankNum": 78,
       "nameKr": "후덕건",
       "nameEn": "HOU Dejian",
       "nameCn": "侯德建",
