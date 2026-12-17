@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 20:13 MYT",
+  "updatedAt": "2026-12-17 20:14 MYT",
   "sourceUpdatedAt": "2026-12-17T09:00:00.246639162Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -2216,26 +2216,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392329",
-      "pos": "T109",
-      "rankNum": 109,
-      "nameKr": "강지원",
-      "nameEn": "KANG Zhiyuan",
-      "nameCn": "康志远",
-      "country": "CN",
-      "total": "+13",
-      "thru": "16",
-      "rounds": [
-        "76",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392364",
       "pos": "T109",
       "rankNum": 109,
@@ -2437,8 +2417,8 @@
     },
     {
       "playerCode": "392284",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "IVASHIN Georgii",
       "nameEn": "IVASHIN Georgii",
       "nameCn": "伊瓦申・格奥尔基",
@@ -2456,9 +2436,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392329",
+      "pos": "T120",
+      "rankNum": 120,
+      "nameKr": "강지원",
+      "nameEn": "KANG Zhiyuan",
+      "nameCn": "康志远",
+      "country": "CN",
+      "total": "+14",
+      "thru": "17",
+      "rounds": [
+        "81",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392351",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "고량량",
       "nameEn": "GU Liangliang",
       "nameCn": "顾亮亮",
@@ -2477,8 +2477,8 @@
     },
     {
       "playerCode": "392320",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "대군",
       "nameEn": "DAI Jun",
       "nameCn": "代军",
@@ -2497,8 +2497,8 @@
     },
     {
       "playerCode": "392448",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "이주미",
       "nameEn": "LEE Joomi",
       "nameCn": "李珠美",
@@ -2517,8 +2517,8 @@
     },
     {
       "playerCode": "392466",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "전홍하",
       "nameEn": "QIAN Hongxia",
       "nameCn": "钱红霞",
@@ -2537,8 +2537,8 @@
     },
     {
       "playerCode": "392291",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "황강",
       "nameEn": "HUANG Gang",
       "nameCn": "黄钢",
@@ -2724,9 +2724,9 @@
       "nameCn": "杨艳光",
       "country": "CN",
       "total": "+17",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
-        "80",
+        "84",
         "-",
         "-",
         "-"
@@ -2784,9 +2784,9 @@
       "nameCn": "唐新文",
       "country": "CN",
       "total": "+19",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
-        "82",
+        "86",
         "-",
         "-",
         "-"
@@ -3024,9 +3024,9 @@
       "nameCn": "陈逸龙",
       "country": "CN",
       "total": "+22",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
-        "85",
+        "89",
         "-",
         "-",
         "-"
