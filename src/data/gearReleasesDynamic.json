@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 06:37 MYT",
+  "updatedAt": "2026-12-17 09:49 MYT",
   "sourceCount": 5,
   "items": [
     {
@@ -42,32 +42,6 @@
       "image": "gear/e36fadd3b2e7.jpg"
     },
     {
-      "id": "gear-fb62109388c6",
-      "brand": "Tour Edge",
-      "category": "iron",
-      "categoryLabel": "铁杆",
-      "titleZh": "Tour Edge推出Exotics系列三款新铁杆：Max 2.0/HB/Lite",
-      "titleEn": "Tour Edge adds 3 new models to the Exotics family of irons",
-      "summaryZh": "Tour Edge发布Exotics Max 2.0、HB及Lite三款新铁杆，完善产品线布局。各型号针对球手需求优化杆面材质与配重系统，提供不同弹道表现与操控体验，满足进阶至入门级玩家多样化选择。",
-      "publishedAt": "2026-12-16",
-      "source": "Golf.com",
-      "url": "https://golf.com/gear/irons/tour-edge-adds-3-new-models-exotics-family-irons/",
-      "image": "gear/fb62109388c6.webp"
-    },
-    {
-      "id": "gear-ee480789a4ef",
-      "brand": "Tour Edge",
-      "category": "iron",
-      "categoryLabel": "铁杆",
-      "titleZh": "【Tour Edge · 铁杆】Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
-      "titleEn": "Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
-      "summaryZh": "Can the Tour Edge Exotics HB Forged seriously compete in the hollow-body iron space? Sam De’Ath puts them to the test to find out",
-      "publishedAt": "2026-12-15",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-hb-forged-iron-review",
-      "image": "gear/ee480789a4ef.png"
-    },
-    {
       "id": "gear-98a884f7b197",
       "brand": "Tour Edge",
       "category": "iron",
@@ -92,6 +66,19 @@
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-lite-iron-review",
       "image": "gear/385dfb3077f0.png"
+    },
+    {
+      "id": "gear-ee480789a4ef",
+      "brand": "Tour Edge",
+      "category": "iron",
+      "categoryLabel": "铁杆",
+      "titleZh": "【Tour Edge · 铁杆】Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
+      "titleEn": "Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
+      "summaryZh": "Can the Tour Edge Exotics HB Forged seriously compete in the hollow-body iron space? Sam De’Ath puts them to the test to find out",
+      "publishedAt": "2026-12-15",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-hb-forged-iron-review",
+      "image": "gear/ee480789a4ef.png"
     },
     {
       "id": "gear-ba41cedb19e6",
@@ -192,6 +179,19 @@
       "publishedAt": "2026-12-12",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791137/nelly-korda-spotted-testing-unreleased-taylormade-qi4d-drs-driver/"
+    },
+    {
+      "id": "gear-e5c571d220f4",
+      "brand": "Nikon / Voice Caddie / Shot Scope",
+      "category": "tech",
+      "categoryLabel": "高球电子",
+      "titleZh": "【Nikon / Voice Caddie / Shot Scope · 高球电子】The Brutal Truth About Your Short Game – According To 2026 Amateur Data",
+      "titleEn": "The Brutal Truth About Your Short Game – According To 2026 Amateur Data",
+      "summaryZh": "Shot Scope's short game data reveals where amateur golfers commonly lose shots from inside 50 yards and provides a reality check on the importance of pr...",
+      "publishedAt": "2026-12-11",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/features/short-game-2026-amateur-data",
+      "image": "gear/e5c571d220f4.jpg"
     }
   ]
 }
