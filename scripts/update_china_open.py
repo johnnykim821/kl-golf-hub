@@ -85,7 +85,7 @@ def parse_score_rows(raw: Any, active_round: int, cut_score: int) -> list[dict[s
         else:
             pos = f"{'T' if tie_cnt > 1 else ''}{accu_rank}"
 
-        if give_up or accu_rank == 999:
+        if give_up or accu_rank == 999 or not accu_hit:
             total = "-"
         else:
             total = fmt_score(r.get("accuScore"))
@@ -133,8 +133,8 @@ def parse_score_rows(raw: Any, active_round: int, cut_score: int) -> list[dict[s
             }
         )
 
-    # Sort cleanly: active/finished players by rankNum then players without rank
-    parsed.sort(key=lambda x: (x["isCut"], x["rankNum"], x["nameKr"]))
+    # Sort cleanly: active/finished players by rankNum, then unstarted players, then CUT
+    parsed.sort(key=lambda x: (x["isCut"], x["pos"] == "-", x["rankNum"], x["nameKr"]))
     return parsed
 
 

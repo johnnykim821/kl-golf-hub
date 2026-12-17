@@ -4,7 +4,9 @@ on:
   push:
     branches: ["main"]
   workflow_run:
-    workflows: ["Daily Golf News Refresh"]
+    workflows:
+      - "Daily Golf News Refresh"
+      - "2026 GOLFZON China Open Live Leaderboard Sync"
     types: [completed]
   workflow_dispatch:
 
