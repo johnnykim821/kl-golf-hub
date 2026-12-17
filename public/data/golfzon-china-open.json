@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 14:22 MYT",
+  "updatedAt": "2026-12-17 14:23 MYT",
   "sourceUpdatedAt": "2026-12-17T03:00:19.895633797Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -178,9 +178,9 @@
       "nameCn": "黄裕敏",
       "country": "KR",
       "total": "-1",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
-        "22",
+        "26",
         "-",
         "-",
         "-"
@@ -638,9 +638,9 @@
       "nameCn": "任成宰",
       "country": "KR",
       "total": "+4",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
-        "27",
+        "31",
         "-",
         "-",
         "-"
@@ -648,26 +648,6 @@
       "startHole": 1,
       "isCut": false,
       "isStar": true
-    },
-    {
-      "playerCode": "392289",
-      "pos": "T27",
-      "rankNum": 27,
-      "nameKr": "자오쯔쉬",
-      "nameEn": "ZHAO Zixu",
-      "nameCn": "赵梓旭",
-      "country": "CN",
-      "total": "+4",
-      "thru": "6",
-      "rounds": [
-        "27",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
     },
     {
       "playerCode": "392466",
@@ -711,8 +691,8 @@
     },
     {
       "playerCode": "392264",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "Cheng Chi",
       "nameEn": "Cheng Chi",
       "nameCn": "程驰",
@@ -731,8 +711,8 @@
     },
     {
       "playerCode": "392281",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "ELS Brendan",
       "nameEn": "ELS Brendan",
       "nameCn": "埃尔斯・布伦丹",
@@ -751,8 +731,8 @@
     },
     {
       "playerCode": "392459",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "FLORENCE Yvon Bisera",
       "nameEn": "FLORENCE Yvon Bisera",
       "nameCn": "比塞拉・弗洛伦斯・伊冯",
@@ -771,8 +751,8 @@
     },
     {
       "playerCode": "392319",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "강정안",
       "nameEn": "KANG Jing'an",
       "nameCn": "康静安",
@@ -791,8 +771,8 @@
     },
     {
       "playerCode": "392258",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "배용준",
       "nameEn": "BAE Yongjun",
       "nameCn": "裴容俊",
@@ -811,8 +791,8 @@
     },
     {
       "playerCode": "392296",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "서영견",
       "nameEn": "XU Yongjian",
       "nameCn": "徐永坚",
@@ -831,16 +811,16 @@
     },
     {
       "playerCode": "392461",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "요코미네 사쿠라",
       "nameEn": "YOKOMINE Sakura",
       "nameCn": "横峯樱",
       "country": "JP",
       "total": "+5",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
-        "28",
+        "32",
         "-",
         "-",
         "-"
@@ -851,8 +831,8 @@
     },
     {
       "playerCode": "392372",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "위안일",
       "nameEn": "YUAN Tian",
       "nameCn": "元天",
@@ -870,9 +850,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392289",
+      "pos": "T34",
+      "rankNum": 34,
+      "nameKr": "자오쯔쉬",
+      "nameEn": "ZHAO Zixu",
+      "nameCn": "赵梓旭",
+      "country": "CN",
+      "total": "+5",
+      "thru": "7",
+      "rounds": [
+        "32",
+        "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392317",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "정의",
       "nameEn": "DING Yi",
       "nameCn": "丁毅",
@@ -891,8 +891,8 @@
     },
     {
       "playerCode": "392260",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "정찬민",
       "nameEn": "JUNG Chanmin",
       "nameCn": "郑灿敏",
