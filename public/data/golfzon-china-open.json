@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 11:14 MYT",
+  "updatedAt": "2026-12-18 11:16 MYT",
   "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1025,10 +1025,10 @@
       "nameCn": "徐河彬",
       "country": "KR",
       "total": "+8",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "82",
-        "38",
+        "42",
         "-",
         "-"
       ],
@@ -1365,10 +1365,10 @@
       "nameCn": "赵亚威",
       "country": "CN",
       "total": "+10",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "77",
-        "45",
+        "49",
         "-",
         "-"
       ],
@@ -2405,10 +2405,10 @@
       "nameCn": "李宝桐",
       "country": "CN",
       "total": "+19",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "88",
-        "43",
+        "47",
         "-",
         "-"
       ],
@@ -2665,10 +2665,10 @@
       "nameCn": "杨艳光",
       "country": "CN",
       "total": "+23",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "91",
-        "63",
+        "67",
         "-",
         "-"
       ],
@@ -3125,10 +3125,10 @@
       "nameCn": "康志远",
       "country": "CN",
       "total": "+32",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "88",
-        "75",
+        "79",
         "-",
         "-"
       ],
@@ -3177,26 +3177,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392371",
-      "pos": "T157",
-      "rankNum": 157,
-      "nameKr": "왕운",
-      "nameEn": "WANG Yun",
-      "nameCn": "汪云",
-      "country": "CN",
-      "total": "+37",
-      "thru": "10",
-      "rounds": [
-        "104",
-        "45",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392347",
       "pos": "T157",
       "rankNum": 157,
@@ -3218,17 +3198,17 @@
     },
     {
       "playerCode": "392332",
-      "pos": "T160",
-      "rankNum": 160,
+      "pos": "T159",
+      "rankNum": 159,
       "nameKr": "당신문",
       "nameEn": "TANG Xinwen",
       "nameCn": "唐新文",
       "country": "CN",
       "total": "+38",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "99",
-        "70",
+        "74",
         "-",
         "-"
       ],
@@ -3237,9 +3217,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392371",
+      "pos": "T159",
+      "rankNum": 159,
+      "nameKr": "왕운",
+      "nameEn": "WANG Yun",
+      "nameCn": "汪云",
+      "country": "CN",
+      "total": "+38",
+      "thru": "11",
+      "rounds": [
+        "104",
+        "50",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392334",
-      "pos": "T160",
-      "rankNum": 160,
+      "pos": "T159",
+      "rankNum": 159,
       "nameKr": "주곤성",
       "nameEn": "ZHU Kuncheng",
       "nameCn": "朱堃诚",
