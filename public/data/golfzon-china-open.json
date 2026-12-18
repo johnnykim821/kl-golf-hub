@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 12:15 MYT",
+  "updatedAt": "2026-12-18 12:17 MYT",
   "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1085,10 +1085,10 @@
       "nameCn": "徐河彬",
       "country": "KR",
       "total": "+9",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "82",
-        "58",
+        "62",
         "-",
         "-"
       ],
@@ -1505,10 +1505,10 @@
       "nameCn": "赵亚威",
       "country": "CN",
       "total": "+11",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "77",
-        "65",
+        "69",
         "-",
         "-"
       ],
@@ -2477,29 +2477,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392374",
-      "pos": "T119",
-      "rankNum": 119,
-      "nameKr": "이보동",
-      "nameEn": "LI Baotong",
-      "nameCn": "李宝桐",
-      "country": "CN",
-      "total": "+21",
-      "thru": "15",
-      "rounds": [
-        "88",
-        "64",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392376",
-      "pos": "T124",
-      "rankNum": 124,
+      "pos": "T123",
+      "rankNum": 123,
       "nameKr": "어우 양 원캉",
       "nameEn": "OUYANG Wenkang",
       "nameCn": "欧阳文康",
@@ -2517,9 +2497,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392374",
+      "pos": "T123",
+      "rankNum": 123,
+      "nameKr": "이보동",
+      "nameEn": "LI Baotong",
+      "nameCn": "李宝桐",
+      "country": "CN",
+      "total": "+22",
+      "thru": "16",
+      "rounds": [
+        "88",
+        "69",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392339",
-      "pos": "T124",
-      "rankNum": 124,
+      "pos": "T123",
+      "rankNum": 123,
       "nameKr": "이위렴",
       "nameEn": "LI Weilian",
       "nameCn": "李威廉",
@@ -3245,10 +3245,10 @@
       "nameCn": "汪云",
       "country": "CN",
       "total": "+40",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "104",
-        "67",
+        "71",
         "-",
         "-"
       ],
