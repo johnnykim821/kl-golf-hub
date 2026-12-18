@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 19:39 MYT",
+  "updatedAt": "2026-12-18 19:40 MYT",
   "sourceUpdatedAt": "2026-12-18T11:21:55.111513910Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1011,10 +1011,10 @@
       "nameCn": "蒲禧",
       "country": "CN",
       "total": "+13",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "78",
-        "63",
+        "66",
         "-",
         "-"
       ],
@@ -1611,10 +1611,10 @@
       "nameCn": "蒋京辰",
       "country": "CN",
       "total": "+18",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "83",
-        "63",
+        "66",
         "-",
         "-"
       ],
@@ -1803,29 +1803,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392323",
-      "pos": "T84",
-      "rankNum": 84,
-      "nameKr": "장존걸",
-      "nameEn": "ZHANG Cunjie",
-      "nameCn": "张存杰",
-      "country": "CN",
-      "total": "+19",
-      "thru": "14",
-      "rounds": [
-        "81",
-        "66",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392283",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T89",
+      "rankNum": 89,
       "nameKr": "BORODIN Aleksandr",
       "nameEn": "BORODIN Aleksandr",
       "nameCn": "博罗金・亚历山大",
@@ -1844,8 +1824,8 @@
     },
     {
       "playerCode": "392281",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T89",
+      "rankNum": 89,
       "nameKr": "ELS Brendan",
       "nameEn": "ELS Brendan",
       "nameCn": "埃尔斯・布伦丹",
@@ -1864,8 +1844,8 @@
     },
     {
       "playerCode": "392268",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T89",
+      "rankNum": 89,
       "nameKr": "KEVIN Akbar",
       "nameEn": "KEVIN Akbar",
       "nameCn": "阿克巴・凯文・凯撒里奥",
@@ -1884,8 +1864,8 @@
     },
     {
       "playerCode": "392285",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T89",
+      "rankNum": 89,
       "nameKr": "PIESKO Doug",
       "nameEn": "PIESKO Doug",
       "nameCn": "皮耶斯科・道格",
@@ -1904,8 +1884,8 @@
     },
     {
       "playerCode": "392320",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T89",
+      "rankNum": 89,
       "nameKr": "대군",
       "nameEn": "DAI Jun",
       "nameCn": "代军",
@@ -1924,8 +1904,8 @@
     },
     {
       "playerCode": "392349",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T89",
+      "rankNum": 89,
       "nameKr": "만치동",
       "nameEn": "WAN Zhidong",
       "nameCn": "万治东",
@@ -1944,8 +1924,8 @@
     },
     {
       "playerCode": "392354",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T89",
+      "rankNum": 89,
       "nameKr": "여백충",
       "nameEn": "LV Baizhong",
       "nameCn": "吕佰忠",
@@ -1964,8 +1944,8 @@
     },
     {
       "playerCode": "392346",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T89",
+      "rankNum": 89,
       "nameKr": "역파",
       "nameEn": "YI Bo",
       "nameCn": "易波",
@@ -1983,9 +1963,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392323",
+      "pos": "T89",
+      "rankNum": 89,
+      "nameKr": "장존걸",
+      "nameEn": "ZHANG Cunjie",
+      "nameCn": "张存杰",
+      "country": "CN",
+      "total": "+20",
+      "thru": "15",
+      "rounds": [
+        "81",
+        "70",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392291",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T89",
+      "rankNum": 89,
       "nameKr": "황강",
       "nameEn": "HUANG Gang",
       "nameCn": "黄钢",
@@ -2004,8 +2004,8 @@
     },
     {
       "playerCode": "392309",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T89",
+      "rankNum": 89,
       "nameKr": "후문호",
       "nameEn": "HOU Wenhao",
       "nameCn": "侯文浩",
@@ -2631,10 +2631,10 @@
       "nameCn": "王天杰",
       "country": "CN",
       "total": "+28",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "90",
-        "66",
+        "69",
         "-",
         "-"
       ],
