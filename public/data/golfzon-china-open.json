@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 16:10 MYT",
+  "updatedAt": "2026-12-18 16:11 MYT",
   "sourceUpdatedAt": "2026-12-18T07:00:02.704697082Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -457,9 +457,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392362",
+      "pos": "T18",
+      "rankNum": 18,
+      "nameKr": "포희",
+      "nameEn": "PU Xi",
+      "nameCn": "蒲禧",
+      "country": "CN",
+      "total": "+5",
+      "thru": "1",
+      "rounds": [
+        "78",
+        "3",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392265",
-      "pos": "T22",
-      "rankNum": 22,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "Jin Zihao",
       "nameEn": "Jin Zihao",
       "nameCn": "金子豪",
@@ -478,8 +498,8 @@
     },
     {
       "playerCode": "392473",
-      "pos": "T22",
-      "rankNum": 22,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
       "nameCn": "王梓萱",
@@ -498,8 +518,8 @@
     },
     {
       "playerCode": "392243",
-      "pos": "T22",
-      "rankNum": 22,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "이태희",
       "nameEn": "LEE Taehee",
       "nameCn": "李泰熙",
@@ -518,8 +538,8 @@
     },
     {
       "playerCode": "392317",
-      "pos": "T22",
-      "rankNum": 22,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "정의",
       "nameEn": "DING Yi",
       "nameCn": "丁毅",
@@ -538,34 +558,14 @@
     },
     {
       "playerCode": "392462",
-      "pos": "T22",
-      "rankNum": 22,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "쿠세 카노카",
       "nameEn": "KANOKA Kuse",
       "nameCn": "久世夏乃香",
       "country": "JP",
       "total": "+6",
       "thru": "16:30",
-      "rounds": [
-        "78",
-        "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392362",
-      "pos": "T22",
-      "rankNum": 22,
-      "nameKr": "포희",
-      "nameEn": "PU Xi",
-      "nameCn": "蒲禧",
-      "country": "CN",
-      "total": "+6",
-      "thru": "16:00",
       "rounds": [
         "78",
         "-",
@@ -805,10 +805,10 @@
       "nameCn": "张存杰",
       "country": "CN",
       "total": "+9",
-      "thru": "16:00",
+      "thru": "1",
       "rounds": [
         "81",
-        "-",
+        "4",
         "-",
         "-"
       ],
@@ -1085,10 +1085,10 @@
       "nameCn": "蒋京辰",
       "country": "CN",
       "total": "+11",
-      "thru": "16:00",
+      "thru": "1",
       "rounds": [
         "83",
-        "-",
+        "4",
         "-",
         "-"
       ],
@@ -2005,10 +2005,10 @@
       "nameCn": "王天杰",
       "country": "CN",
       "total": "+18",
-      "thru": "16:00",
+      "thru": "1",
       "rounds": [
         "90",
-        "-",
+        "4",
         "-",
         "-"
       ],
