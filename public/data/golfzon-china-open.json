@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 08:14 MYT",
+  "updatedAt": "2026-12-18 08:17 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -2617,26 +2617,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392329",
-      "pos": "T129",
-      "rankNum": 129,
-      "nameKr": "강지원",
-      "nameEn": "KANG Zhiyuan",
-      "nameCn": "康志远",
-      "country": "CN",
-      "total": "+17",
-      "thru": "2",
-      "rounds": [
-        "88",
-        "9",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392350",
       "pos": "T129",
       "rankNum": 129,
@@ -2657,9 +2637,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392329",
+      "pos": "T131",
+      "rankNum": 131,
+      "nameKr": "강지원",
+      "nameEn": "KANG Zhiyuan",
+      "nameCn": "康志远",
+      "country": "CN",
+      "total": "+18",
+      "thru": "3",
+      "rounds": [
+        "88",
+        "9",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392321",
-      "pos": "T132",
-      "rankNum": 132,
+      "pos": "T131",
+      "rankNum": 131,
       "nameKr": "왕일걸",
       "nameEn": "WANG Tianjie",
       "nameCn": "王天杰",
@@ -2678,8 +2678,8 @@
     },
     {
       "playerCode": "392273",
-      "pos": "T132",
-      "rankNum": 132,
+      "pos": "T131",
+      "rankNum": 131,
       "nameKr": "호 칵 루언",
       "nameEn": "HO KHAC LUAN",
       "nameCn": "胡克伦",
@@ -2837,29 +2837,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392331",
-      "pos": "T137",
-      "rankNum": 137,
-      "nameKr": "양염광",
-      "nameEn": "YANG Yanguang",
-      "nameCn": "杨艳光",
-      "country": "CN",
-      "total": "+20",
-      "thru": "2",
-      "rounds": [
-        "91",
-        "9",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392359",
-      "pos": "T142",
-      "rankNum": 142,
+      "pos": "T141",
+      "rankNum": 141,
       "nameKr": "석역평",
       "nameEn": "SHI Yiping",
       "nameCn": "石易平",
@@ -2877,9 +2857,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392331",
+      "pos": "T141",
+      "rankNum": 141,
+      "nameKr": "양염광",
+      "nameEn": "YANG Yanguang",
+      "nameCn": "杨艳光",
+      "country": "CN",
+      "total": "+21",
+      "thru": "3",
+      "rounds": [
+        "91",
+        "9",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392275",
-      "pos": "T142",
-      "rankNum": 142,
+      "pos": "T141",
+      "rankNum": 141,
       "nameKr": "오규진",
       "nameEn": "OH Kyujin",
       "nameCn": "吴奎珍",
@@ -3177,26 +3177,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392332",
-      "pos": "T158",
-      "rankNum": 158,
-      "nameKr": "당신문",
-      "nameEn": "TANG Xinwen",
-      "nameCn": "唐新文",
-      "country": "CN",
-      "total": "+28",
-      "thru": "2",
-      "rounds": [
-        "99",
-        "9",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392325",
       "pos": "T158",
       "rankNum": 158,
@@ -3229,6 +3209,26 @@
       "rounds": [
         "100",
         "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392332",
+      "pos": "160",
+      "rankNum": 160,
+      "nameKr": "당신문",
+      "nameEn": "TANG Xinwen",
+      "nameCn": "唐新文",
+      "country": "CN",
+      "total": "+29",
+      "thru": "3",
+      "rounds": [
+        "99",
+        "9",
         "-",
         "-"
       ],
