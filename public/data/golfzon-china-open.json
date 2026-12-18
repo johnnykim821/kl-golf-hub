@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 18:10 MYT",
+  "updatedAt": "2026-12-18 18:11 MYT",
   "sourceUpdatedAt": "2026-12-18T09:00:00.142189561Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -703,29 +703,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392362",
-      "pos": "T30",
-      "rankNum": 30,
-      "nameKr": "포희",
-      "nameEn": "PU Xi",
-      "nameCn": "蒲禧",
-      "country": "CN",
-      "total": "+9",
-      "thru": "8",
-      "rounds": [
-        "78",
-        "34",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392470",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "곽채죽",
       "nameEn": "GUO Caizhu",
       "nameCn": "郭彩竹",
@@ -744,8 +724,8 @@
     },
     {
       "playerCode": "392462",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "쿠세 카노카",
       "nameEn": "KANOKA Kuse",
       "nameCn": "久世夏乃香",
@@ -755,6 +735,26 @@
       "rounds": [
         "78",
         "31",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392362",
+      "pos": "T34",
+      "rankNum": 34,
+      "nameKr": "포희",
+      "nameEn": "PU Xi",
+      "nameCn": "蒲禧",
+      "country": "CN",
+      "total": "+10",
+      "thru": "9",
+      "rounds": [
+        "78",
+        "40",
         "-",
         "-"
       ],
@@ -1191,10 +1191,10 @@
       "nameCn": "蒋京辰",
       "country": "CN",
       "total": "+13",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "83",
-        "33",
+        "38",
         "-",
         "-"
       ],
@@ -1711,10 +1711,10 @@
       "nameCn": "张存杰",
       "country": "CN",
       "total": "+17",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "81",
-        "39",
+        "44",
         "-",
         "-"
       ],
@@ -2271,10 +2271,10 @@
       "nameCn": "王天杰",
       "country": "CN",
       "total": "+22",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "90",
-        "35",
+        "40",
         "-",
         "-"
       ],
