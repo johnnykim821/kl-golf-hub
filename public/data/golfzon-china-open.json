@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 11:42 MYT",
+  "updatedAt": "2026-12-18 11:43 MYT",
   "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -337,26 +337,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392464",
-      "pos": "T14",
-      "rankNum": 14,
-      "nameKr": "유일일",
-      "nameEn": "LIU Yiyi",
-      "nameCn": "刘一一",
-      "country": "CN",
-      "total": "+3",
-      "thru": "12",
-      "rounds": [
-        "75",
-        "48",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392444",
       "pos": "T14",
       "rankNum": 14,
@@ -418,8 +398,8 @@
     },
     {
       "playerCode": "392258",
-      "pos": "T20",
-      "rankNum": 20,
+      "pos": "T19",
+      "rankNum": 19,
       "nameKr": "배용준",
       "nameEn": "BAE Yongjun",
       "nameCn": "裴容俊",
@@ -438,8 +418,8 @@
     },
     {
       "playerCode": "392247",
-      "pos": "T20",
-      "rankNum": 20,
+      "pos": "T19",
+      "rankNum": 19,
       "nameKr": "염돈웅",
       "nameEn": "YOUM Donwoong",
       "nameCn": "廉敦雄",
@@ -457,9 +437,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392464",
+      "pos": "T19",
+      "rankNum": 19,
+      "nameKr": "유일일",
+      "nameEn": "LIU Yiyi",
+      "nameCn": "刘一一",
+      "country": "CN",
+      "total": "+4",
+      "thru": "13",
+      "rounds": [
+        "75",
+        "53",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392289",
-      "pos": "T20",
-      "rankNum": 20,
+      "pos": "T19",
+      "rankNum": 19,
       "nameKr": "자오쯔쉬",
       "nameEn": "ZHAO Zixu",
       "nameCn": "赵梓旭",
@@ -645,10 +645,10 @@
       "nameCn": "李成勋",
       "country": "KR",
       "total": "+5",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "77",
-        "48",
+        "52",
         "-",
         "-"
       ],
@@ -2217,6 +2217,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392270",
+      "pos": "T109",
+      "rankNum": 109,
+      "nameKr": "신타로 수야마",
+      "nameEn": "SUYAMA Sinataro",
+      "nameCn": "巣山真太郎",
+      "country": "JP",
+      "total": "+18",
+      "thru": "13",
+      "rounds": [
+        "88",
+        "54",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392321",
       "pos": "T109",
       "rankNum": 109,
@@ -2238,8 +2258,8 @@
     },
     {
       "playerCode": "392370",
-      "pos": "T111",
-      "rankNum": 111,
+      "pos": "T112",
+      "rankNum": 112,
       "nameKr": "설가",
       "nameEn": "XUE Ge",
       "nameCn": "薛舸",
@@ -2257,29 +2277,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392270",
-      "pos": "T111",
-      "rankNum": 111,
-      "nameKr": "신타로 수야마",
-      "nameEn": "SUYAMA Sinataro",
-      "nameCn": "巣山真太郎",
-      "country": "JP",
-      "total": "+19",
-      "thru": "12",
-      "rounds": [
-        "88",
-        "51",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392376",
-      "pos": "T111",
-      "rankNum": 111,
+      "pos": "T112",
+      "rankNum": 112,
       "nameKr": "어우 양 원캉",
       "nameEn": "OUYANG Wenkang",
       "nameCn": "欧阳文康",
@@ -2298,8 +2298,8 @@
     },
     {
       "playerCode": "392354",
-      "pos": "T111",
-      "rankNum": 111,
+      "pos": "T112",
+      "rankNum": 112,
       "nameKr": "여백충",
       "nameEn": "LV Baizhong",
       "nameCn": "吕佰忠",
@@ -2318,8 +2318,8 @@
     },
     {
       "playerCode": "392254",
-      "pos": "T111",
-      "rankNum": 111,
+      "pos": "T112",
+      "rankNum": 112,
       "nameKr": "정청",
       "nameEn": "JEONG Cheong",
       "nameCn": "郑清",
@@ -2905,10 +2905,10 @@
       "nameCn": "朴政学",
       "country": "CN",
       "total": "+26",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "88",
-        "58",
+        "62",
         "-",
         "-"
       ],
