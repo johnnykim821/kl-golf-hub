@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-18 08:45 MYT",
+  "updatedAt": "2026-12-19 06:31 MYT",
   "updatedBy": "KL Fairway 赛事与世界排名同步引擎",
-  "menRankingAsOf": "2026-12-18 (OWGR 官方实时同步)",
+  "menRankingAsOf": "2026-12-19 (OWGR 官方实时同步)",
   "womenRankingAsOf": "2026-12-14 (Rolex WWGR 官方实时同步)",
   "tours": [
     {
@@ -2101,7 +2101,7 @@
       "player": "Scottie Scheffler",
       "country": "USA",
       "playerZh": "斯科蒂·舍夫勒",
-      "points": "15.23",
+      "points": "14.93",
       "change": "-"
     },
     {
@@ -2109,7 +2109,7 @@
       "player": "Rory McIlroy",
       "country": "NIR",
       "playerZh": "罗里·麦克罗伊",
-      "points": "7.33",
+      "points": "7.16",
       "change": "-"
     },
     {
@@ -2117,7 +2117,7 @@
       "player": "Cameron Young",
       "country": "USA",
       "playerZh": "卡梅隆·杨",
-      "points": "6.62",
+      "points": "6.51",
       "change": "-"
     },
     {
@@ -2125,7 +2125,7 @@
       "player": "Matt Fitzpatrick",
       "country": "ENG",
       "playerZh": "马特·菲茨帕特里克",
-      "points": "6.33",
+      "points": "6.23",
       "change": "-"
     },
     {
@@ -2133,7 +2133,7 @@
       "player": "Wyndham Clark",
       "country": "USA",
       "playerZh": "温德姆·克拉克",
-      "points": "5.61",
+      "points": "5.53",
       "change": "-"
     },
     {
@@ -2141,7 +2141,7 @@
       "player": "Jon Rahm",
       "country": "ESP",
       "playerZh": "琼·拉姆",
-      "points": "4.72",
+      "points": "4.66",
       "change": "-"
     },
     {
@@ -2149,7 +2149,7 @@
       "player": "Xander Schauffele",
       "country": "USA",
       "playerZh": "赞德·谢奥菲勒",
-      "points": "4.70",
+      "points": "4.63",
       "change": "-"
     },
     {
@@ -2157,7 +2157,7 @@
       "player": "Sam Burns",
       "country": "USA",
       "playerZh": "萨姆·伯恩斯",
-      "points": "4.64",
+      "points": "4.56",
       "change": "-"
     },
     {
@@ -2165,7 +2165,7 @@
       "player": "Chris Gotterup",
       "country": "USA",
       "playerZh": "克里斯·戈特鲁普",
-      "points": "4.49",
+      "points": "4.41",
       "change": "-"
     },
     {
@@ -2173,7 +2173,7 @@
       "player": "Tommy Fleetwood",
       "country": "ENG",
       "playerZh": "汤米·弗利特伍德",
-      "points": "4.42",
+      "points": "4.33",
       "change": "-"
     },
     {
@@ -2181,7 +2181,7 @@
       "player": "J.J. Spaun",
       "country": "USA",
       "playerZh": "J.J. 斯鲍恩",
-      "points": "4.34",
+      "points": "4.25",
       "change": "-"
     },
     {
@@ -2189,7 +2189,7 @@
       "player": "Russell Henley",
       "country": "USA",
       "playerZh": "罗素·亨利",
-      "points": "4.28",
+      "points": "4.17",
       "change": "-"
     },
     {
@@ -2197,7 +2197,7 @@
       "player": "Si Woo Kim",
       "country": "KOR",
       "playerZh": "金时沅",
-      "points": "4.22",
+      "points": "4.15",
       "change": "-"
     },
     {
@@ -2205,7 +2205,7 @@
       "player": "Collin Morikawa",
       "country": "USA",
       "playerZh": "科林·森川",
-      "points": "4.09",
+      "points": "4.00",
       "change": "-"
     },
     {
@@ -2213,7 +2213,7 @@
       "player": "Viktor Hovland",
       "country": "NOR",
       "playerZh": "维克多·霍夫兰",
-      "points": "4.04",
+      "points": "3.96",
       "change": "-"
     },
     {
@@ -2221,7 +2221,7 @@
       "player": "Tyrrell Hatton",
       "country": "ENG",
       "playerZh": "泰瑞尔·哈顿",
-      "points": "3.97",
+      "points": "3.91",
       "change": "-"
     },
     {
@@ -2229,7 +2229,7 @@
       "player": "Jacob Bridgeman",
       "country": "USA",
       "playerZh": "雅各布·布里奇曼",
-      "points": "3.87",
+      "points": "3.80",
       "change": "-"
     },
     {
@@ -2237,31 +2237,31 @@
       "player": "Justin Rose",
       "country": "ENG",
       "playerZh": "贾斯汀·罗斯",
-      "points": "3.79",
+      "points": "3.70",
       "change": "-"
     },
     {
       "rank": 19,
-      "player": "Aaron Rai",
-      "country": "ENG",
-      "playerZh": "阿隆·莱",
-      "points": "3.65",
-      "change": "-"
-    },
-    {
-      "rank": 20,
       "player": "Michael Brennan",
       "country": "USA",
       "playerZh": "迈克尔·布伦南",
-      "points": "3.64",
-      "change": "-"
+      "points": "3.60",
+      "change": "▲1"
+    },
+    {
+      "rank": 20,
+      "player": "Aaron Rai",
+      "country": "ENG",
+      "playerZh": "阿隆·莱",
+      "points": "3.59",
+      "change": "▼1"
     },
     {
       "rank": 21,
       "player": "Ludvig Aberg",
       "country": "SWE",
       "playerZh": "卢德维格·阿伯格",
-      "points": "3.55",
+      "points": "3.48",
       "change": "-"
     },
     {
@@ -2269,7 +2269,7 @@
       "player": "Robert MacIntyre",
       "country": "SCO",
       "playerZh": "罗伯特·麦金泰尔",
-      "points": "3.44",
+      "points": "3.37",
       "change": "-"
     },
     {
@@ -2277,7 +2277,7 @@
       "player": "Ryan Gerard",
       "country": "USA",
       "playerZh": "瑞安·杰拉德",
-      "points": "3.39",
+      "points": "3.34",
       "change": "-"
     },
     {
@@ -2285,21 +2285,21 @@
       "player": "Ryan Fox",
       "country": "NZL",
       "playerZh": "瑞安·福克斯",
-      "points": "3.32",
+      "points": "3.26",
       "change": "-"
     },
     {
       "rank": 25,
       "player": "Joaquin Niemann",
       "country": "CHI",
-      "points": "3.30",
+      "points": "3.26",
       "change": "-"
     },
     {
       "rank": 26,
       "player": "Alex Norén",
       "country": "SWE",
-      "points": "3.25",
+      "points": "3.19",
       "change": "-"
     },
     {
@@ -2307,7 +2307,7 @@
       "player": "Min Woo Lee",
       "country": "AUS",
       "playerZh": "李旻宇",
-      "points": "3.13",
+      "points": "3.07",
       "change": "-"
     },
     {
@@ -2315,23 +2315,23 @@
       "player": "Tom Kim",
       "country": "KOR",
       "playerZh": "金柱亨",
-      "points": "3.08",
-      "change": "▲1"
+      "points": "3.03",
+      "change": "-"
     },
     {
       "rank": 29,
       "player": "Ben Griffin",
       "country": "USA",
       "playerZh": "本·格里芬",
-      "points": "3.06",
-      "change": "▼1"
+      "points": "2.99",
+      "change": "-"
     },
     {
       "rank": 30,
       "player": "Patrick Cantlay",
       "country": "USA",
       "playerZh": "帕特里克·坎特利",
-      "points": "3.01",
+      "points": "2.94",
       "change": "-"
     },
     {
@@ -2339,35 +2339,35 @@
       "player": "Hideki Matsuyama",
       "country": "JPN",
       "playerZh": "松山英树",
-      "points": "2.97",
+      "points": "2.92",
       "change": "-"
     },
     {
       "rank": 32,
       "player": "Kristoffer Reitan",
       "country": "NOR",
-      "points": "2.96",
+      "points": "2.91",
       "change": "-"
     },
     {
       "rank": 33,
       "player": "Patrick Reed",
       "country": "USA",
-      "points": "2.89",
+      "points": "2.83",
       "change": "-"
     },
     {
       "rank": 34,
       "player": "Eugenio Chacarra",
       "country": "ESP",
-      "points": "2.78",
+      "points": "2.76",
       "change": "-"
     },
     {
       "rank": 35,
       "player": "Michael Thorbjornsen",
       "country": "USA",
-      "points": "2.73",
+      "points": "2.69",
       "change": "-"
     },
     {
@@ -2375,7 +2375,7 @@
       "player": "Justin Thomas",
       "country": "USA",
       "playerZh": "贾斯汀·托马斯",
-      "points": "2.68",
+      "points": "2.60",
       "change": "-"
     },
     {
@@ -2383,208 +2383,208 @@
       "player": "Akshay Bhatia",
       "country": "USA",
       "playerZh": "阿克沙伊·巴蒂亚",
-      "points": "2.62",
+      "points": "2.56",
       "change": "-"
     },
     {
       "rank": 38,
       "player": "J.T. Poston",
       "country": "USA",
-      "points": "2.57",
+      "points": "2.52",
       "change": "-"
     },
     {
       "rank": 39,
       "player": "Marco Penge",
       "country": "ENG",
-      "points": "2.54",
-      "change": "▲1"
+      "points": "2.50",
+      "change": "-"
     },
     {
       "rank": 40,
       "player": "Bryson DeChambeau",
       "country": "USA",
       "playerZh": "布莱森·德尚博",
-      "points": "2.53",
-      "change": "▼1"
+      "points": "2.48",
+      "change": "-"
     },
     {
       "rank": 41,
       "player": "Gary Woodland",
       "country": "USA",
-      "points": "2.39",
+      "points": "2.34",
       "change": "-"
     },
     {
       "rank": 42,
-      "player": "Shane Lowry",
-      "country": "IRL",
-      "playerZh": "肖恩·劳瑞",
-      "points": "2.37",
-      "change": "-"
-    },
-    {
-      "rank": 43,
       "player": "Adam Scott",
       "country": "AUS",
-      "points": "2.36",
+      "points": "2.33",
       "change": "▲1"
     },
     {
-      "rank": 44,
-      "player": "Sepp Straka",
-      "country": "AUT",
-      "playerZh": "塞普·斯特拉卡",
-      "points": "2.35",
+      "rank": 43,
+      "player": "Shane Lowry",
+      "country": "IRL",
+      "playerZh": "肖恩·劳瑞",
+      "points": "2.31",
       "change": "▼1"
     },
     {
-      "rank": 45,
+      "rank": 44,
       "player": "Nicolai Hojgaard",
       "country": "DEN",
-      "points": "2.33",
+      "points": "2.29",
+      "change": "▲1"
+    },
+    {
+      "rank": 45,
+      "player": "Kurt Kitayama",
+      "country": "USA",
+      "points": "2.28",
       "change": "▲1"
     },
     {
       "rank": 46,
-      "player": "Kurt Kitayama",
-      "country": "USA",
-      "points": "2.33",
-      "change": "▼1"
+      "player": "Sepp Straka",
+      "country": "AUT",
+      "playerZh": "塞普·斯特拉卡",
+      "points": "2.28",
+      "change": "▼2"
     },
     {
       "rank": 47,
       "player": "Harris English",
       "country": "USA",
-      "points": "2.20",
+      "points": "2.13",
       "change": "-"
     },
     {
       "rank": 48,
       "player": "Bud Cauley",
       "country": "USA",
-      "points": "2.16",
+      "points": "2.12",
       "change": "-"
     },
     {
       "rank": 49,
       "player": "David Puig",
       "country": "ESP",
-      "points": "2.12",
-      "change": "▲1"
+      "points": "2.10",
+      "change": "-"
     },
     {
       "rank": 50,
-      "player": "Alex Smalley",
+      "player": "Austin Smotherman",
       "country": "USA",
-      "points": "2.12",
-      "change": "▼1"
+      "points": "2.09",
+      "change": "▲1"
     },
     {
       "rank": 51,
-      "player": "Austin Smotherman",
+      "player": "Alex Smalley",
       "country": "USA",
-      "points": "2.12",
-      "change": "-"
+      "points": "2.09",
+      "change": "▼1"
     },
     {
       "rank": 52,
       "player": "Rickie Fowler",
       "country": "USA",
-      "points": "2.09",
+      "points": "2.06",
       "change": "-"
     },
     {
       "rank": 53,
-      "player": "Jackson Koivun",
+      "player": "Benjamin James",
       "country": "USA",
-      "points": "2.05",
-      "change": "-"
+      "points": "2.03",
+      "change": "▲1"
     },
     {
       "rank": 54,
-      "player": "Benjamin James",
+      "player": "Jackson Koivun",
       "country": "USA",
-      "points": "2.05",
-      "change": "-"
+      "points": "2.03",
+      "change": "▼1"
     },
     {
       "rank": 55,
       "player": "Lucas Herbert",
       "country": "AUS",
-      "points": "2.02",
+      "points": "1.99",
       "change": "-"
     },
     {
       "rank": 56,
       "player": "Blades Brown",
       "country": "USA",
-      "points": "1.98",
-      "change": "▲1"
+      "points": "1.97",
+      "change": "-"
     },
     {
       "rank": 57,
       "player": "Casey Jarvis",
       "country": "RSA",
-      "points": "1.98",
-      "change": "▲1"
+      "points": "1.96",
+      "change": "-"
     },
     {
       "rank": 58,
       "player": "Maverick McNealy",
       "country": "USA",
       "playerZh": "马弗里克·麦克尼利",
-      "points": "1.97",
-      "change": "▼2"
+      "points": "1.92",
+      "change": "-"
     },
     {
       "rank": 59,
-      "player": "Jake Knapp",
+      "player": "Keith Mitchell",
       "country": "USA",
-      "points": "1.91",
-      "change": "-"
+      "points": "1.87",
+      "change": "▲1"
     },
     {
       "rank": 60,
-      "player": "Keith Mitchell",
+      "player": "Jake Knapp",
       "country": "USA",
-      "points": "1.90",
-      "change": "-"
+      "points": "1.87",
+      "change": "▼1"
     },
     {
       "rank": 61,
       "player": "Matt Wallace",
       "country": "ENG",
-      "points": "1.88",
+      "points": "1.85",
       "change": "-"
     },
     {
       "rank": 62,
       "player": "Alex Fitzpatrick",
       "country": "ENG",
-      "points": "1.82",
-      "change": "▲2"
+      "points": "1.80",
+      "change": "-"
     },
     {
       "rank": 63,
-      "player": "Keegan Bradley",
-      "country": "USA",
-      "playerZh": "基根·布拉德利",
-      "points": "1.80",
-      "change": "▼1"
+      "player": "Jordan Smith",
+      "country": "ENG",
+      "points": "1.77",
+      "change": "▲1"
     },
     {
       "rank": 64,
-      "player": "Jordan Smith",
-      "country": "ENG",
-      "points": "1.79",
+      "player": "Keegan Bradley",
+      "country": "USA",
+      "playerZh": "基根·布拉德利",
+      "points": "1.75",
       "change": "▼1"
     },
     {
       "rank": 65,
       "player": "Michael Kim",
       "country": "USA",
-      "points": "1.78",
+      "points": "1.75",
       "change": "-"
     },
     {
@@ -2592,249 +2592,249 @@
       "player": "Sungjae Im",
       "country": "KOR",
       "playerZh": "任成宰",
-      "points": "1.75",
+      "points": "1.72",
       "change": "-"
     },
     {
       "rank": 67,
       "player": "Ryo Hisatsune",
       "country": "JPN",
-      "points": "1.74",
+      "points": "1.71",
       "change": "-"
     },
     {
       "rank": 68,
       "player": "Andrew Novak",
       "country": "USA",
-      "points": "1.74",
+      "points": "1.71",
       "change": "-"
     },
     {
       "rank": 69,
       "player": "Ben Kohles",
       "country": "USA",
-      "points": "1.69",
+      "points": "1.68",
       "change": "-"
     },
     {
       "rank": 70,
       "player": "Steven Fisk",
       "country": "USA",
-      "points": "1.65",
+      "points": "1.63",
       "change": "-"
     },
     {
       "rank": 71,
       "player": "Harry Hall",
       "country": "ENG",
-      "points": "1.62",
+      "points": "1.59",
       "change": "-"
     },
     {
       "rank": 72,
       "player": "Pierceson Coody",
       "country": "USA",
-      "points": "1.61",
+      "points": "1.58",
       "change": "-"
     },
     {
       "rank": 73,
-      "player": "Corey Conners",
-      "country": "CAN",
-      "playerZh": "科里·康纳斯",
-      "points": "1.59",
-      "change": "-"
-    },
-    {
-      "rank": 74,
       "player": "Daniel Hillier",
       "country": "NZL",
-      "points": "1.57",
+      "points": "1.56",
       "change": "▲1"
     },
     {
-      "rank": 75,
-      "player": "Jordan Spieth",
-      "country": "USA",
-      "playerZh": "乔丹·斯皮思",
-      "points": "1.57",
+      "rank": 74,
+      "player": "Corey Conners",
+      "country": "CAN",
+      "playerZh": "科里·康纳斯",
+      "points": "1.55",
       "change": "▼1"
     },
     {
-      "rank": 76,
+      "rank": 75,
       "player": "John Keefer",
       "country": "USA",
-      "points": "1.56",
-      "change": "-"
+      "points": "1.54",
+      "change": "▲1"
+    },
+    {
+      "rank": 76,
+      "player": "Jordan Spieth",
+      "country": "USA",
+      "playerZh": "乔丹·斯皮思",
+      "points": "1.53",
+      "change": "▼1"
     },
     {
       "rank": 77,
       "player": "Brian Harman",
       "country": "USA",
-      "points": "1.55",
+      "points": "1.52",
       "change": "-"
     },
     {
       "rank": 78,
-      "player": "Daniel Berger",
+      "player": "Max Greyserman",
       "country": "USA",
-      "points": "1.53",
-      "change": "-"
+      "points": "1.50",
+      "change": "▲1"
     },
     {
       "rank": 79,
-      "player": "Max Greyserman",
-      "country": "USA",
-      "points": "1.53",
+      "player": "Rasmus Hojgaard",
+      "country": "DEN",
+      "points": "1.50",
       "change": "▲1"
     },
     {
       "rank": 80,
-      "player": "Rasmus Hojgaard",
-      "country": "DEN",
-      "points": "1.53",
-      "change": "▼1"
+      "player": "Daniel Berger",
+      "country": "USA",
+      "points": "1.49",
+      "change": "▼2"
     },
     {
       "rank": 81,
       "player": "Nicolas Echavarria",
       "country": "COL",
-      "points": "1.51",
+      "points": "1.47",
       "change": "-"
     },
     {
       "rank": 82,
-      "player": "Sami Valimaki",
-      "country": "FIN",
-      "points": "1.48",
-      "change": "-"
+      "player": "Max Homa",
+      "country": "USA",
+      "points": "1.46",
+      "change": "▲1"
     },
     {
       "rank": 83,
-      "player": "Max Homa",
+      "player": "Ross Steelman",
       "country": "USA",
-      "points": "1.48",
-      "change": "-"
+      "points": "1.45",
+      "change": "▲1"
     },
     {
       "rank": 84,
-      "player": "Ross Steelman",
-      "country": "USA",
-      "points": "1.47",
-      "change": "▲1"
+      "player": "Sami Valimaki",
+      "country": "FIN",
+      "points": "1.45",
+      "change": "▼2"
     },
     {
       "rank": 85,
       "player": "Rasmus Neergaard-Petersen",
       "country": "DEN",
-      "points": "1.47",
-      "change": "▼1"
+      "points": "1.45",
+      "change": "-"
     },
     {
       "rank": 86,
       "player": "Jacob Skov Olesen",
       "country": "DEN",
-      "points": "1.44",
+      "points": "1.42",
       "change": "-"
     },
     {
       "rank": 87,
       "player": "Doug Ghim",
       "country": "USA",
-      "points": "1.42",
-      "change": "▲1"
+      "points": "1.40",
+      "change": "-"
     },
     {
       "rank": 88,
       "player": "Samuel Stevens",
       "country": "USA",
-      "points": "1.41",
-      "change": "▼1"
+      "points": "1.38",
+      "change": "-"
     },
     {
       "rank": 89,
       "player": "Ricky Castillo",
       "country": "USA",
-      "points": "1.38",
+      "points": "1.36",
       "change": "-"
     },
     {
       "rank": 90,
       "player": "Eric Cole",
       "country": "USA",
-      "points": "1.37",
+      "points": "1.34",
       "change": "-"
     },
     {
       "rank": 91,
       "player": "Sandy Scott",
       "country": "SCO",
-      "points": "1.36",
-      "change": "▲1"
+      "points": "1.34",
+      "change": "-"
     },
     {
       "rank": 92,
       "player": "Matt McCarty",
       "country": "USA",
-      "points": "1.35",
-      "change": "▼1"
+      "points": "1.32",
+      "change": "-"
     },
     {
       "rank": 93,
       "player": "Adrian Meronk",
       "country": "POL",
       "points": "1.31",
-      "change": "▲2"
+      "change": "-"
     },
     {
       "rank": 94,
       "player": "Oliver Lindell",
       "country": "FIN",
-      "points": "1.30",
-      "change": "▼1"
+      "points": "1.28",
+      "change": "-"
     },
     {
       "rank": 95,
       "player": "Chad Ramey",
       "country": "USA",
-      "points": "1.30",
-      "change": "▲1"
-    },
-    {
-      "rank": 96,
-      "player": "Jason Day",
-      "country": "AUS",
       "points": "1.28",
-      "change": "▼2"
-    },
-    {
-      "rank": 97,
-      "player": "Haotong Li",
-      "country": "CHN",
-      "playerZh": "李昊桐",
-      "points": "1.27",
       "change": "-"
     },
     {
-      "rank": 98,
+      "rank": 96,
+      "player": "Haotong Li",
+      "country": "CHN",
+      "playerZh": "李昊桐",
+      "points": "1.25",
+      "change": "▲1"
+    },
+    {
+      "rank": 97,
       "player": "Tom McKibbin",
       "country": "NIR",
-      "points": "1.27",
-      "change": "▲3"
+      "points": "1.24",
+      "change": "▲1"
+    },
+    {
+      "rank": 98,
+      "player": "Jason Day",
+      "country": "AUS",
+      "points": "1.24",
+      "change": "▼2"
     },
     {
       "rank": 99,
       "player": "Hennie Du Plessis",
       "country": "RSA",
-      "points": "1.25",
-      "change": "▲6"
+      "points": "1.23",
+      "change": "-"
     },
     {
       "rank": 100,
       "player": "Sahith Theegala",
       "country": "USA",
-      "points": "1.24",
-      "change": "▼2"
+      "points": "1.22",
+      "change": "-"
     }
   ],
   "womenWorldRanking": [
@@ -3571,95 +3571,87 @@
   ],
   "menChinaOutsideTop100": [
     {
-      "rank": 201,
+      "rank": 202,
       "player": "Marty Dou Zecheng",
       "country": "CHN",
       "playerZh": "窦泽成",
-      "points": "0.74",
-      "change": "▼2"
+      "points": "0.72",
+      "change": "▼1"
     },
     {
       "rank": 231,
       "player": "Zhou Yanhan",
       "country": "CHN",
       "playerZh": "周彦含",
-      "points": "0.65",
-      "change": "▲5"
+      "points": "0.64",
+      "change": "-"
     },
     {
       "rank": 246,
       "player": "Ding Wenyi",
       "country": "CHN",
       "playerZh": "丁文一",
-      "points": "0.62",
-      "change": "▲54"
+      "points": "0.61",
+      "change": "-"
     },
     {
-      "rank": 317,
+      "rank": 316,
       "player": "Wu Ashun",
       "country": "CHN",
       "playerZh": "吴阿顺",
-      "points": "0.49",
-      "change": "▲9"
+      "points": "0.48",
+      "change": "▲1"
     },
     {
-      "rank": 556,
+      "rank": 557,
       "player": "Zheng Sampson Yunhe",
       "country": "CHN",
       "playerZh": "郑蕴和",
-      "points": "0.24",
-      "change": "▼2"
+      "points": "0.23",
+      "change": "▼1"
     },
     {
-      "rank": 563,
+      "rank": 562,
       "player": "Bo Peng",
       "country": "CHN",
       "playerZh": "彭博",
       "points": "0.23",
-      "change": "▼2"
+      "change": "▲1"
     },
     {
-      "rank": 564,
+      "rank": 565,
       "player": "Yechun Carl Yuan",
       "country": "CHN",
       "playerZh": "袁也淳",
-      "points": "0.23",
-      "change": "▼2"
+      "points": "0.22",
+      "change": "▼1"
     },
     {
-      "rank": 762,
+      "rank": 756,
       "player": "Zihao Jin",
       "country": "CHN",
       "playerZh": "金子豪",
       "points": "0.14",
-      "change": "▲2"
+      "change": "▲6"
     },
     {
-      "rank": 768,
+      "rank": 767,
       "player": "Bowen Chai",
       "country": "CHN",
       "playerZh": "柴博文",
-      "points": "0.14",
-      "change": "▼7"
+      "points": "0.13",
+      "change": "▲1"
     },
     {
-      "rank": 923,
+      "rank": 918,
       "player": "Andi Xu",
       "country": "CHN",
       "playerZh": "徐安迪",
       "points": "0.10",
-      "change": "▼1"
+      "change": "▲5"
     },
     {
-      "rank": 992,
-      "player": "Charles Wang",
-      "country": "CHN",
-      "playerZh": "王首谦",
-      "points": "0.08",
-      "change": "▼1"
-    },
-    {
-      "rank": 995,
+      "rank": 989,
       "player": "Cao Tommy Senshou",
       "country": "CHN",
       "playerZh": "曹一",
@@ -3667,874 +3659,882 @@
       "change": "▲6"
     },
     {
-      "rank": 1002,
+      "rank": 994,
+      "player": "Charles Wang",
+      "country": "CHN",
+      "playerZh": "王首谦",
+      "points": "0.08",
+      "change": "▼2"
+    },
+    {
+      "rank": 1011,
       "player": "Xiao Bowen",
       "country": "CHN",
       "playerZh": "肖博文",
       "points": "0.08",
-      "change": "▼10"
+      "change": "▼9"
     },
     {
-      "rank": 1047,
+      "rank": 1045,
       "player": "Lin Yuxin",
       "country": "CHN",
       "playerZh": "林钰鑫",
       "points": "0.08",
-      "change": "▼4"
+      "change": "▲2"
     },
     {
-      "rank": 1087,
+      "rank": 1088,
       "player": "Jin Bo",
       "country": "CHN",
       "points": "0.07",
-      "change": "▼6"
+      "change": "▼1"
     },
     {
-      "rank": 1129,
+      "rank": 1128,
       "player": "Paul Chang",
       "country": "CHN",
       "points": "0.06",
-      "change": "▲8"
+      "change": "▲1"
     },
     {
-      "rank": 1196,
+      "rank": 1193,
       "player": "Chen Guxin",
       "country": "CHN",
       "playerZh": "陈顾新",
       "points": "0.06",
-      "change": "▼5"
+      "change": "▲3"
     },
     {
-      "rank": 1203,
+      "rank": 1210,
       "player": "Bai Bobby Zhengkai",
       "country": "CHN",
-      "points": "0.06",
-      "change": "▼11"
+      "points": "0.05",
+      "change": "▼7"
     },
     {
       "rank": 1227,
       "player": "Wang Zi",
       "country": "CHN",
       "points": "0.05",
-      "change": "▼5"
+      "change": "-"
     },
     {
-      "rank": 1255,
+      "rank": 1257,
       "player": "Liu Yanwei",
       "country": "CHN",
       "playerZh": "刘晏玮",
       "points": "0.05",
-      "change": "▼1"
+      "change": "▼2"
     },
     {
-      "rank": 1312,
+      "rank": 1309,
       "player": "Yue Liu",
       "country": "CHN",
       "points": "0.04",
-      "change": "-"
+      "change": "▲3"
     },
     {
-      "rank": 1319,
+      "rank": 1314,
       "player": "She Zihan",
       "country": "CHN",
       "points": "0.04",
-      "change": "-"
+      "change": "▲5"
     },
     {
       "rank": 1469,
       "player": "Kuang Yang",
       "country": "CHN",
       "points": "0.03",
-      "change": "▼1"
+      "change": "-"
     },
     {
-      "rank": 1474,
+      "rank": 1478,
       "player": "Luo Xuewen",
       "country": "CHN",
       "playerZh": "罗学文",
       "points": "0.03",
-      "change": "▼7"
+      "change": "▼4"
     },
     {
-      "rank": 1483,
+      "rank": 1480,
       "player": "Deng Tao",
       "country": "CHN",
       "points": "0.03",
-      "change": "▼2"
+      "change": "▲3"
     },
     {
-      "rank": 1514,
+      "rank": 1520,
       "player": "Tong Yang",
       "country": "CHN",
       "points": "0.03",
-      "change": "▼10"
+      "change": "▼6"
     },
     {
-      "rank": 1526,
+      "rank": 1531,
       "player": "Andy Zhang",
       "country": "CHN",
       "points": "0.03",
-      "change": "▼9"
+      "change": "▼5"
     },
     {
-      "rank": 1552,
+      "rank": 1550,
       "player": "Wu Hongfu",
       "country": "CHN",
       "playerZh": "吴红富",
       "points": "0.03",
-      "change": "▼4"
+      "change": "▲2"
     },
     {
-      "rank": 1559,
+      "rank": 1560,
       "player": "Huang Zijie",
       "country": "CHN",
       "points": "0.03",
-      "change": "▼3"
+      "change": "▼1"
     },
     {
-      "rank": 1582,
+      "rank": 1583,
       "player": "Fang Yu",
       "country": "CHN",
       "points": "0.03",
-      "change": "▼2"
+      "change": "▼1"
     },
     {
-      "rank": 1604,
+      "rank": 1599,
       "player": "Fan Jicheng",
       "country": "CHN",
       "points": "0.02",
-      "change": "▼1"
+      "change": "▲5"
     },
     {
-      "rank": 1738,
+      "rank": 1745,
       "player": "Tang Haizhao",
       "country": "CHN",
       "points": "0.02",
-      "change": "▼1"
+      "change": "▼7"
     },
     {
       "rank": 1763,
       "player": "Cheng Xirong",
       "country": "CHN",
       "points": "0.02",
-      "change": "▼3"
+      "change": "-"
     },
     {
-      "rank": 1798,
+      "rank": 1797,
       "player": "Zhang Huilin",
       "country": "CHN",
       "playerZh": "张蕙麟",
       "points": "0.02",
-      "change": "▲5"
+      "change": "▲1"
     },
     {
-      "rank": 1865,
+      "rank": 1853,
       "player": "Xue Han",
       "country": "CHN",
       "points": "0.02",
-      "change": "-"
+      "change": "▲12"
     },
     {
-      "rank": 1873,
+      "rank": 1853,
       "player": "Shijun Jing",
       "country": "CHN",
       "points": "0.02",
-      "change": "▲6"
+      "change": "▲20"
     },
     {
-      "rank": 1885,
+      "rank": 1897,
       "player": "Zhang Xinjun",
       "country": "CHN",
       "playerZh": "张新军",
       "points": "0.02",
-      "change": "▼20"
+      "change": "▼12"
     },
     {
-      "rank": 1917,
+      "rank": 1914,
       "player": "Ye Wocheng",
       "country": "CHN",
       "playerZh": "叶沃诚",
-      "points": "0.02",
-      "change": "▼6"
+      "points": "0.01",
+      "change": "▲3"
     },
     {
-      "rank": 1946,
+      "rank": 1955,
       "player": "Li Linqiang",
       "country": "CHN",
       "points": "0.01",
-      "change": "▼16"
+      "change": "▼9"
     },
     {
-      "rank": 2018,
+      "rank": 2019,
       "player": "Jin Cheng",
       "country": "CHN",
       "points": "0.01",
-      "change": "▼13"
+      "change": "▼1"
     },
     {
-      "rank": 2097,
+      "rank": 2088,
       "player": "Jing Zeyu",
-      "country": "CHN",
-      "points": "0.01",
-      "change": "▼2"
-    },
-    {
-      "rank": 2186,
-      "player": "Ma Chengyao",
       "country": "CHN",
       "points": "0.01",
       "change": "▲9"
     },
     {
-      "rank": 2191,
+      "rank": 2179,
+      "player": "Ma Chengyao",
+      "country": "CHN",
+      "points": "0.01",
+      "change": "▲7"
+    },
+    {
+      "rank": 2188,
       "player": "Song Weilun",
-      "country": "CHN",
-      "points": "0.01",
-      "change": "▲15"
-    },
-    {
-      "rank": 2227,
-      "player": "Yuze Zhang",
-      "country": "CHN",
-      "points": "0.01",
-      "change": "▼9"
-    },
-    {
-      "rank": 2265,
-      "player": "Zhang Zihong",
-      "country": "CHN",
-      "points": "0.01",
-      "change": "▼12"
-    },
-    {
-      "rank": 2295,
-      "player": "Cao Yi",
-      "country": "CHN",
-      "points": "0.01",
-      "change": "▼12"
-    },
-    {
-      "rank": 2345,
-      "player": "Chen Zihao(Sept1996)",
-      "country": "CHN",
-      "points": "0.01",
-      "change": "▼5"
-    },
-    {
-      "rank": 2370,
-      "player": "Liu Enhua",
-      "country": "CHN",
-      "points": "0.01",
-      "change": "▼12"
-    },
-    {
-      "rank": 2370,
-      "player": "Yang Yinong",
       "country": "CHN",
       "points": "0.01",
       "change": "▲3"
     },
     {
-      "rank": 2392,
-      "player": "Tianyou Wei",
+      "rank": 2234,
+      "player": "Yuze Zhang",
+      "country": "CHN",
+      "points": "0.01",
+      "change": "▼7"
+    },
+    {
+      "rank": 2260,
+      "player": "Zhang Zihong",
+      "country": "CHN",
+      "points": "0.01",
+      "change": "▲5"
+    },
+    {
+      "rank": 2299,
+      "player": "Cao Yi",
       "country": "CHN",
       "points": "0.01",
       "change": "▼4"
     },
     {
-      "rank": 2405,
+      "rank": 2348,
+      "player": "Chen Zihao(Sept1996)",
+      "country": "CHN",
+      "points": "0.01",
+      "change": "▼3"
+    },
+    {
+      "rank": 2366,
+      "player": "Yang Yinong",
+      "country": "CHN",
+      "points": "0.01",
+      "change": "▲4"
+    },
+    {
+      "rank": 2385,
+      "player": "Tianyou Wei",
+      "country": "CHN",
+      "points": "0.01",
+      "change": "▲7"
+    },
+    {
+      "rank": 2385,
+      "player": "Liu Enhua",
+      "country": "CHN",
+      "points": "0.01",
+      "change": "▼15"
+    },
+    {
+      "rank": 2403,
       "player": "Wang Haoyi(Am)",
       "country": "CHN",
       "points": "0.01",
-      "change": "▼9"
+      "change": "▲2"
     },
     {
-      "rank": 2437,
+      "rank": 2435,
       "player": "Shen Li",
       "country": "CHN",
       "points": "0.01",
-      "change": "-"
+      "change": "▲2"
     },
     {
       "rank": 2482,
       "player": "Fan Shiyu",
       "country": "CHN",
       "points": "0.01",
-      "change": "▼10"
+      "change": "-"
     },
     {
-      "rank": 2596,
+      "rank": 2583,
       "player": "Pang Ming",
       "country": "CHN",
       "points": "0.00",
-      "change": "▼9"
+      "change": "▲13"
     },
     {
       "rank": 2630,
       "player": "Wu  Di",
       "country": "CHN",
       "points": "0.00",
-      "change": "▼11"
+      "change": "-"
     },
     {
-      "rank": 2661,
+      "rank": 2655,
       "player": "Bin Yan",
       "country": "CHN",
       "points": "0.00",
-      "change": "▼6"
+      "change": "▲6"
     },
     {
-      "rank": 2728,
+      "rank": 2730,
       "player": "Liu Jiashuo",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲4"
+      "change": "▼2"
     },
     {
-      "rank": 2739,
+      "rank": 2730,
       "player": "Jiale Zhu",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲14"
-    },
-    {
-      "rank": 2765,
-      "player": "Ma Mingrui",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲13"
-    },
-    {
-      "rank": 2765,
-      "player": "Xu Wang",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼12"
-    },
-    {
-      "rank": 2791,
-      "player": "Hu Joshua Jiaxuan",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼13"
-    },
-    {
-      "rank": 2810,
-      "player": "Duotian Xia",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲3"
-    },
-    {
-      "rank": 2929,
-      "player": "Zhao Junlin",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲10"
-    },
-    {
-      "rank": 2929,
-      "player": "Zhuang Zhu",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼9"
-    },
-    {
-      "rank": 2929,
-      "player": "Shen Nan-nan",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼9"
-    },
-    {
-      "rank": 2951,
-      "player": "Anhe Gong",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼12"
-    },
-    {
-      "rank": 2973,
-      "player": "Li Xinyang",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲10"
-    },
-    {
-      "rank": 2973,
-      "player": "Minghao Shao",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼13"
-    },
-    {
-      "rank": 3021,
-      "player": "Zhang Changlei",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼15"
-    },
-    {
-      "rank": 3021,
-      "player": "Yiming Liu(Am)",
       "country": "CHN",
       "points": "0.00",
       "change": "▲9"
     },
     {
-      "rank": 3074,
-      "player": "Jian Chuan-lin",
+      "rank": 2771,
+      "player": "Hu Joshua Jiaxuan",
       "country": "CHN",
       "points": "0.00",
-      "change": "▼44"
+      "change": "▲20"
     },
     {
-      "rank": 3074,
-      "player": "Xiang Hong",
+      "rank": 2771,
+      "player": "Ma Mingrui",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲7"
+      "change": "▼6"
     },
     {
-      "rank": 3139,
-      "player": "Ye Jianfeng",
+      "rank": 2771,
+      "player": "Xu Wang",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼6"
+    },
+    {
+      "rank": 2794,
+      "player": "Duotian Xia",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲16"
+    },
+    {
+      "rank": 2916,
+      "player": "Zhuang Zhu",
       "country": "CHN",
       "points": "0.00",
       "change": "▲13"
     },
     {
-      "rank": 3167,
-      "player": "Zhang Jin",
+      "rank": 2943,
+      "player": "Zhao Junlin",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲11"
+      "change": "▼14"
     },
     {
-      "rank": 3167,
+      "rank": 2943,
+      "player": "Anhe Gong",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲8"
+    },
+    {
+      "rank": 2943,
+      "player": "Shen Nan-nan",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼14"
+    },
+    {
+      "rank": 2964,
+      "player": "Minghao Shao",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲9"
+    },
+    {
+      "rank": 2985,
+      "player": "Li Xinyang",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼12"
+    },
+    {
+      "rank": 3013,
+      "player": "Zhang Changlei",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲8"
+    },
+    {
+      "rank": 3013,
+      "player": "Yiming Liu(Am)",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲8"
+    },
+    {
+      "rank": 3091,
+      "player": "Jian Chuan-lin",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼17"
+    },
+    {
+      "rank": 3091,
+      "player": "Xiang Hong",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼17"
+    },
+    {
+      "rank": 3156,
+      "player": "Ye Jianfeng",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼17"
+    },
+    {
+      "rank": 3156,
       "player": "Lai Qinwen",
       "country": "CHN",
       "points": "0.00",
       "change": "▲11"
     },
     {
-      "rank": 3200,
+      "rank": 3192,
       "player": "Mingyuan Yang(Am)",
       "country": "CHN",
       "points": "0.00",
-      "change": "▼22"
+      "change": "▲8"
     },
     {
-      "rank": 3234,
+      "rank": 3192,
+      "player": "Zhang Jin",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼25"
+    },
+    {
+      "rank": 3219,
       "player": "Nan Chenyou",
       "country": "CHN",
       "points": "0.00",
-      "change": "▼32"
+      "change": "▲15"
     },
     {
-      "rank": 3266,
+      "rank": 3258,
       "player": "Yuan Tian",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲6"
+      "change": "▲8"
     },
     {
-      "rank": 3266,
+      "rank": 3291,
       "player": "Xu Qin",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲6"
+      "change": "▼25"
     },
     {
-      "rank": 3304,
+      "rank": 3291,
       "player": "Chen Yilong",
       "country": "CHN",
       "points": "0.00",
-      "change": "▼32"
+      "change": "▲13"
     },
     {
-      "rank": 3304,
+      "rank": 3291,
       "player": "Reggie Zhu(Am)",
       "country": "CHN",
       "points": "0.00",
-      "change": "▼32"
+      "change": "▲13"
     },
     {
-      "rank": 3350,
-      "player": "Jingguo Cui(Am)",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲6"
-    },
-    {
-      "rank": 3393,
+      "rank": 3384,
       "player": "Fang Basiteng",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲1"
+      "change": "▲9"
     },
     {
-      "rank": 3436,
+      "rank": 3384,
+      "player": "Jingguo Cui(Am)",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼34"
+    },
+    {
+      "rank": 3421,
       "player": "Fang Jierui",
       "country": "CHN",
       "points": "0.00",
-      "change": "▼1"
+      "change": "▲15"
     },
     {
-      "rank": 3477,
+      "rank": 3463,
       "player": "Wu Tuxuan",
       "country": "CHN",
       "points": "0.00",
-      "change": "▼42"
+      "change": "▲14"
     },
     {
-      "rank": 3532,
+      "rank": 3514,
       "player": "Mingrui Wei",
       "country": "CHN",
       "points": "0.00",
-      "change": "▼49"
+      "change": "▲18"
     },
     {
-      "rank": 3532,
+      "rank": 3514,
       "player": "Hao Guo",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲2"
+      "change": "▲18"
     },
     {
-      "rank": 3532,
-      "player": "Zhang Jia",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲2"
-    },
-    {
-      "rank": 3573,
-      "player": "Quan Xianyou",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼39"
-    },
-    {
-      "rank": 3573,
+      "rank": 3565,
       "player": "Qiu Yongqi",
       "country": "CHN",
       "points": "0.00",
       "change": "▲8"
     },
     {
-      "rank": 3631,
-      "player": "Fu Yihao",
+      "rank": 3565,
+      "player": "Zhang Jia",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲15"
+      "change": "▼33"
     },
     {
-      "rank": 3631,
+      "rank": 3565,
+      "player": "Quan Xianyou",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲8"
+    },
+    {
+      "rank": 3623,
       "player": "Degui Li",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲15"
+      "change": "▲8"
     },
     {
-      "rank": 3707,
-      "player": "Xiang Fang",
+      "rank": 3695,
+      "player": "Ren Yufan",
       "country": "CHN",
       "points": "0.00",
       "change": "▲12"
     },
     {
-      "rank": 3707,
-      "player": "Ren Yufan",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼61"
-    },
-    {
-      "rank": 3707,
+      "rank": 3695,
       "player": "Chenxing Jin",
       "country": "CHN",
       "points": "0.00",
       "change": "▲12"
     },
     {
-      "rank": 3707,
+      "rank": 3695,
+      "player": "Xiang Fang",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲12"
+    },
+    {
+      "rank": 3695,
       "player": "ZHANG Zhanpeng",
       "country": "CHN",
       "points": "0.00",
       "change": "▲12"
     },
     {
-      "rank": 3791,
+      "rank": 3695,
+      "player": "Fu Yihao",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼64"
+    },
+    {
+      "rank": 3779,
       "player": "Zhengxiao Xue",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲12"
+    },
+    {
+      "rank": 3878,
+      "player": "Wan Zhidong",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲10"
+    },
+    {
+      "rank": 3986,
+      "player": "Liang Wenchong",
       "country": "CHN",
       "points": "0.00",
       "change": "▲14"
     },
     {
-      "rank": 3888,
-      "player": "Wan Zhidong",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲4"
-    },
-    {
-      "rank": 4000,
-      "player": "Jiang Songge",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲8"
-    },
-    {
-      "rank": 4000,
-      "player": "Xing Luo(Am)",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲8"
-    },
-    {
-      "rank": 4000,
-      "player": "Kaichen Xia(Am)",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲8"
-    },
-    {
-      "rank": 4000,
-      "player": "Liang Wenchong",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲8"
-    },
-    {
-      "rank": 4000,
+      "rank": 3986,
       "player": "Mengyang Li(Am)",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲8"
+      "change": "▲14"
     },
     {
-      "rank": 4131,
-      "player": "Zhongyuan Xue",
+      "rank": 3986,
+      "player": "Xing Luo(Am)",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲7"
+      "change": "▲14"
     },
     {
-      "rank": 4131,
+      "rank": 3986,
+      "player": "Kaichen Xia(Am)",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲14"
+    },
+    {
+      "rank": 4124,
+      "player": "Jiang Songge",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼124"
+    },
+    {
+      "rank": 4124,
       "player": "Zining Huang(Am)",
       "country": "CHN",
       "points": "0.00",
       "change": "▲7"
     },
     {
-      "rank": 4131,
-      "player": "Bingzhang Ren",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲7"
-    },
-    {
-      "rank": 4131,
-      "player": "Liangliang Gu(Am)",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲7"
-    },
-    {
-      "rank": 4131,
+      "rank": 4124,
       "player": "Chengxi Li(Am)",
       "country": "CHN",
       "points": "0.00",
       "change": "▲7"
     },
     {
-      "rank": 4131,
-      "player": "Chen Xinda",
+      "rank": 4124,
+      "player": "Bingzhang Ren",
       "country": "CHN",
       "points": "0.00",
       "change": "▲7"
     },
     {
-      "rank": 4131,
+      "rank": 4124,
       "player": "Yi Chen",
       "country": "CHN",
       "points": "0.00",
       "change": "▲7"
     },
     {
-      "rank": 4284,
-      "player": "Zhou Huawei",
+      "rank": 4124,
+      "player": "Chen Xinda",
       "country": "CHN",
       "points": "0.00",
-      "change": "-"
+      "change": "▲7"
     },
     {
-      "rank": 4284,
-      "player": "Rikang Lin",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "-"
-    },
-    {
-      "rank": 4284,
-      "player": "Fengkai Du",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "-"
-    },
-    {
-      "rank": 4284,
-      "player": "Jiapeng Guo",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "-"
-    },
-    {
-      "rank": 4284,
-      "player": "Zhongyang Cao",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "-"
-    },
-    {
-      "rank": 4284,
+      "rank": 4268,
       "player": "Zuxu Wu(Am)",
       "country": "CHN",
       "points": "0.00",
-      "change": "-"
+      "change": "▲16"
     },
     {
-      "rank": 4284,
+      "rank": 4268,
+      "player": "Zhou Huawei",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲16"
+    },
+    {
+      "rank": 4268,
+      "player": "Liangliang Gu(Am)",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼137"
+    },
+    {
+      "rank": 4268,
       "player": "Sun Yan",
       "country": "CHN",
       "points": "0.00",
-      "change": "-"
+      "change": "▲16"
     },
     {
-      "rank": 4284,
+      "rank": 4268,
+      "player": "Rikang Lin",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲16"
+    },
+    {
+      "rank": 4268,
+      "player": "Zhongyang Cao",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲16"
+    },
+    {
+      "rank": 4268,
+      "player": "Jiapeng Guo",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲16"
+    },
+    {
+      "rank": 4268,
       "player": "Enze Miao(Am)",
       "country": "CHN",
       "points": "0.00",
-      "change": "-"
+      "change": "▲16"
     },
     {
-      "rank": 4492,
-      "player": "Chen Dinggen",
+      "rank": 4268,
+      "player": "Zhongyuan Xue",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲1"
+      "change": "▼137"
     },
     {
-      "rank": 4492,
-      "player": "Ma Bingwen(Am)",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼208"
-    },
-    {
-      "rank": 4492,
-      "player": "Chen Zhang Haolong Yihe",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲1"
-    },
-    {
-      "rank": 4492,
-      "player": "Guan Tianlang",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲1"
-    },
-    {
-      "rank": 4492,
-      "player": "Gu Cui-lin",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲1"
-    },
-    {
-      "rank": 4492,
-      "player": "Xingran Chen(Am)",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲1"
-    },
-    {
-      "rank": 4492,
+      "rank": 4485,
       "player": "Chen Zihao(Aug2000)",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲1"
+      "change": "▲7"
     },
     {
-      "rank": 4766,
-      "player": "Su Dong",
+      "rank": 4485,
+      "player": "Fengkai Du",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲6"
+      "change": "▼201"
     },
     {
-      "rank": 4766,
-      "player": "Yunmeng Miao(Am)",
+      "rank": 4485,
+      "player": "Xingran Chen(Am)",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲6"
+      "change": "▲7"
     },
     {
-      "rank": 4766,
-      "player": "Tan Peiyi",
+      "rank": 4485,
+      "player": "Chen Dinggen",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲6"
+      "change": "▲7"
     },
     {
-      "rank": 4766,
-      "player": "Juan Yu Weng",
+      "rank": 4485,
+      "player": "Ma Bingwen(Am)",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲6"
+      "change": "▲7"
     },
     {
-      "rank": 4766,
-      "player": "Chen Chanping",
+      "rank": 4485,
+      "player": "Guan Tianlang",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲6"
+      "change": "▲7"
     },
     {
-      "rank": 4766,
-      "player": "Pu Xi",
+      "rank": 4485,
+      "player": "Chen Zhang Haolong Yihe",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲6"
+      "change": "▲7"
     },
     {
-      "rank": 4766,
-      "player": "Wang Xinxing",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲6"
-    },
-    {
-      "rank": 4766,
-      "player": "Xiaobin Peng(Am)",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲6"
-    },
-    {
-      "rank": 4766,
+      "rank": 4755,
       "player": "Qiu Zihang(Am)",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲6"
+      "change": "▲11"
     },
     {
-      "rank": 4766,
+      "rank": 4755,
       "player": "Zhao Xingyu",
       "country": "CHN",
       "points": "0.00",
-      "change": "▲6"
+      "change": "▲11"
+    },
+    {
+      "rank": 4755,
+      "player": "Xiaobin Peng(Am)",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲11"
+    },
+    {
+      "rank": 4755,
+      "player": "Chen Chanping",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲11"
+    },
+    {
+      "rank": 4755,
+      "player": "Wang Xinxing",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲11"
+    },
+    {
+      "rank": 4755,
+      "player": "Gu Cui-lin",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼263"
+    },
+    {
+      "rank": 4755,
+      "player": "Pu Xi",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲11"
+    },
+    {
+      "rank": 4755,
+      "player": "Yunmeng Miao(Am)",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲11"
+    },
+    {
+      "rank": 4755,
+      "player": "Tan Peiyi",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲11"
+    },
+    {
+      "rank": 4755,
+      "player": "Su Dong",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲11"
+    },
+    {
+      "rank": 4755,
+      "player": "Juan Yu Weng",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲11"
     }
   ],
   "womenChinaOutsideTop100": [

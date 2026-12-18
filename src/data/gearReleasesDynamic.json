@@ -1,7 +1,46 @@
 {
-  "updatedAt": "2026-12-18 08:46 MYT",
+  "updatedAt": "2026-12-19 06:36 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-d8445543a243",
+      "brand": "TaylorMade",
+      "category": "gear",
+      "categoryLabel": "球具新品",
+      "titleZh": "【TaylorMade · 球具新品】TaylorMade set to change ownership in multibillion-dollar deal",
+      "titleEn": "TaylorMade set to change ownership in multibillion-dollar deal",
+      "summaryZh": "TaylorMade is set to change ownership in a multibillion-dollar deal. Here's what the sale could mean for the golf equipment manufacturer. The post Taylo...",
+      "publishedAt": "2026-12-19",
+      "source": "Golf.com",
+      "url": "https://golf.com/news/taylormade-sale-new-ownership/",
+      "image": "gear/d8445543a243.webp"
+    },
+    {
+      "id": "gear-8cb3188afabc",
+      "brand": "TaylorMade",
+      "category": "shaft",
+      "categoryLabel": "杆身",
+      "titleZh": "【TaylorMade · 杆身】John Daly WITB 2026 (December)",
+      "titleEn": "John Daly WITB 2026 (December)",
+      "summaryZh": "Driver: TaylorMade Qi4D (9 degrees) Shaft: Newton Motion 6-Dot 3-wood: TaylorMade Qi4D (15 degrees) Shaft: Newton Motion 5-Dot Hybrids: Callaway Apex UW...",
+      "publishedAt": "2026-12-18",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791399/john-daly-witb-2026-december/",
+      "image": "gear/8cb3188afabc.jpg"
+    },
+    {
+      "id": "gear-3a838527d2fb",
+      "brand": "Callaway",
+      "category": "shaft",
+      "categoryLabel": "杆身",
+      "titleZh": "Vijay Singh 2026 WITB：Callaway Paradym Ai Smoke杆身配Fujikura Atmos/Ventus",
+      "titleEn": "Vijay Singh WITB 2026 (December)",
+      "summaryZh": "Vijay Singh 2026年WITB采用Callaway Paradym Ai Smoke系列，驱动杆与木杆配备Fujikura Atmos Tour Spec及Ventus Black碳素纤维杆身，铁杆为Srixon ZXi5/7。AI智能优化挥杆路径，钛合金材质增强击球稳定性，配重设计提升容错性，适合职业选手精准控制。",
+      "publishedAt": "2026-12-18",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791345/vijay-singh-witb-2026-december/",
+      "image": "gear/3a838527d2fb.jpg"
+    },
     {
       "id": "gear-c4b3d409f0a7",
       "brand": "Bushnell",
@@ -54,19 +93,6 @@
       "image": "gear/c3274fc4d275.jpg"
     },
     {
-      "id": "gear-6b7a646e29e7",
-      "brand": "综合新品",
-      "category": "driver",
-      "categoryLabel": "一号木",
-      "titleZh": "2026年9款被忽视的高尔夫球具（不应如此）",
-      "titleEn": "9 Golf Clubs That Got Overlooked In 2026 (And Shouldn’t Have)",
-      "summaryZh": "2026年9款一号木中，部分表现优异却遭冷遇。测试显示，其中多款采用碳素复合杆身与可调配重设计，性能媲美旗舰型号。尽管TrackMan测距数据表现稳定，但市场关注度不足。建议关注这些被低估的实用选择，为球手提供高性价比方案。",
-      "publishedAt": "2026-12-17",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/9-golf-clubs-that-got-overlooked-in-2026-and-shouldnt-have/",
-      "image": "gear/6b7a646e29e7.jpg"
-    },
-    {
       "id": "gear-a4b2d33c54cf",
       "brand": "综合新品",
       "category": "driver",
@@ -93,19 +119,6 @@
       "image": "gear/e36fadd3b2e7.jpg"
     },
     {
-      "id": "gear-ee480789a4ef",
-      "brand": "Tour Edge",
-      "category": "iron",
-      "categoryLabel": "铁杆",
-      "titleZh": "【Tour Edge · 铁杆】Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
-      "titleEn": "Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
-      "summaryZh": "Can the Tour Edge Exotics HB Forged seriously compete in the hollow-body iron space? Sam De’Ath puts them to the test to find out",
-      "publishedAt": "2026-12-15",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-hb-forged-iron-review",
-      "image": "gear/ee480789a4ef.png"
-    },
-    {
       "id": "gear-98a884f7b197",
       "brand": "Tour Edge",
       "category": "iron",
@@ -130,6 +143,19 @@
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-lite-iron-review",
       "image": "gear/385dfb3077f0.png"
+    },
+    {
+      "id": "gear-ee480789a4ef",
+      "brand": "Tour Edge",
+      "category": "iron",
+      "categoryLabel": "铁杆",
+      "titleZh": "【Tour Edge · 铁杆】Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
+      "titleEn": "Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
+      "summaryZh": "Can the Tour Edge Exotics HB Forged seriously compete in the hollow-body iron space? Sam De’Ath puts them to the test to find out",
+      "publishedAt": "2026-12-15",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-hb-forged-iron-review",
+      "image": "gear/ee480789a4ef.png"
     },
     {
       "id": "gear-ada4399cfffc",
@@ -167,31 +193,6 @@
       "publishedAt": "2026-12-15",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791178/bks-breakdowns-lottie-woad-alex-fitzpatrick-winning-witbs/"
-    },
-    {
-      "id": "gear-917875d05002",
-      "brand": "Callaway",
-      "category": "driver",
-      "categoryLabel": "一号木",
-      "titleZh": "Callaway Quantum Max 10.5 vs 11.5°迷你一号木：用户论坛热议",
-      "titleEn": "Turned-up driver or 11.5-degree mini driver? — GolfWRXers discuss",
-      "summaryZh": "Callaway Quantum Max 10.5杆身采用碳纤维与钛合金复合结构，配重系统优化重心分布。用户论坛热议是否调整 loft 或选择11.5°迷你型号，结合TrackMan传感数据提升击球稳定性，适合不同挥速球员定制方案。",
-      "publishedAt": "2026-12-14",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/791046/turned-up-driver-or-11-5-degree-mini-driver-golfwrxers-discuss/"
-    },
-    {
-      "id": "gear-a12967c83a83",
-      "brand": "Bushnell",
-      "category": "tech",
-      "categoryLabel": "高球电子",
-      "titleZh": "Bushnell Tour V7 Shift激光测距仪年度直降",
-      "titleEn": "Amazon Just Dropped The #1 Bushnell Rangefinder To A Year-Low Price",
-      "summaryZh": "专业测评推荐Bushnell Tour V7 Shift激光测距仪，精准传感技术助力球场距离测量，现亚马逊直降$75，为节日购球具提供高性价比选择，适合追求性能与价值的球友。",
-      "publishedAt": "2026-12-14",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/buying-advice/bushnell-tour-v7-best-price",
-      "image": "gear/a12967c83a83.png"
     }
   ]
 }
