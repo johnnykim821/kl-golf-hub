@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 20:17 MYT",
+  "updatedAt": "2026-12-18 20:20 MYT",
   "sourceUpdatedAt": "2026-12-18T11:55:01.453777494Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1071,10 +1071,10 @@
       "nameCn": "蒲禧",
       "country": "CN",
       "total": "+14",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "78",
-        "75",
+        "80",
         "-",
         "-"
       ],
@@ -1871,10 +1871,10 @@
       "nameCn": "蒋京辰",
       "country": "CN",
       "total": "+20",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "83",
-        "76",
+        "81",
         "-",
         "-"
       ],
@@ -1991,10 +1991,10 @@
       "nameCn": "张存杰",
       "country": "CN",
       "total": "+21",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "81",
-        "79",
+        "84",
         "-",
         "-"
       ],
@@ -2603,29 +2603,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392321",
-      "pos": "T127",
-      "rankNum": 127,
-      "nameKr": "왕일걸",
-      "nameEn": "WANG Tianjie",
-      "nameCn": "王天杰",
-      "country": "CN",
-      "total": "+28",
-      "thru": "17",
-      "rounds": [
-        "90",
-        "77",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392314",
-      "pos": "T130",
-      "rankNum": 130,
+      "pos": "T129",
+      "rankNum": 129,
       "nameKr": "나시나",
       "nameEn": "LUO Xinlang",
       "nameCn": "罗新浪",
@@ -2644,8 +2624,8 @@
     },
     {
       "playerCode": "392359",
-      "pos": "T130",
-      "rankNum": 130,
+      "pos": "T129",
+      "rankNum": 129,
       "nameKr": "석역평",
       "nameEn": "SHI Yiping",
       "nameCn": "石易平",
@@ -2664,8 +2644,8 @@
     },
     {
       "playerCode": "392378",
-      "pos": "T130",
-      "rankNum": 130,
+      "pos": "T129",
+      "rankNum": 129,
       "nameKr": "왕 레이",
       "nameEn": "WANG Lei",
       "nameCn": "王磊",
@@ -2683,9 +2663,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392321",
+      "pos": "T129",
+      "rankNum": 129,
+      "nameKr": "왕일걸",
+      "nameEn": "WANG Tianjie",
+      "nameCn": "王天杰",
+      "country": "CN",
+      "total": "+29",
+      "thru": "F",
+      "rounds": [
+        "90",
+        "83",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392273",
-      "pos": "T130",
-      "rankNum": 130,
+      "pos": "T129",
+      "rankNum": 129,
       "nameKr": "호 칵 루언",
       "nameEn": "HO KHAC LUAN",
       "nameCn": "胡克伦",
