@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 16:13 MYT",
+  "updatedAt": "2026-12-18 16:14 MYT",
   "sourceUpdatedAt": "2026-12-18T07:00:02.704697082Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -577,26 +577,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392267",
-      "pos": "T28",
-      "rankNum": 28,
-      "nameKr": "RYAN Ang",
-      "nameEn": "RYAN Ang",
-      "nameCn": "洪孙达",
-      "country": "SG",
-      "total": "+7",
-      "thru": "17",
-      "rounds": [
-        "73",
-        "73",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392452",
       "pos": "T28",
       "rankNum": 28,
@@ -625,10 +605,10 @@
       "nameCn": "崔胜彬",
       "country": "KR",
       "total": "+7",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "78",
-        "68",
+        "73",
         "-",
         "-"
       ],
@@ -658,8 +638,8 @@
     },
     {
       "playerCode": "392304",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T31",
+      "rankNum": 31,
       "nameKr": "사시박",
       "nameEn": "XIE Shipu",
       "nameCn": "谢时璞",
@@ -678,8 +658,8 @@
     },
     {
       "playerCode": "392310",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T31",
+      "rankNum": 31,
       "nameKr": "원굉파",
       "nameEn": "YUAN Hongbo",
       "nameCn": "袁宏波",
@@ -698,8 +678,8 @@
     },
     {
       "playerCode": "392464",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T31",
+      "rankNum": 31,
       "nameKr": "유일일",
       "nameEn": "LIU Yiyi",
       "nameCn": "刘一一",
@@ -718,8 +698,8 @@
     },
     {
       "playerCode": "392360",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T31",
+      "rankNum": 31,
       "nameKr": "장주",
       "nameEn": "ZHUANG Zhu",
       "nameCn": "庄主",
@@ -737,9 +717,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392267",
+      "pos": "T35",
+      "rankNum": 35,
+      "nameKr": "RYAN Ang",
+      "nameEn": "RYAN Ang",
+      "nameCn": "洪孙达",
+      "country": "SG",
+      "total": "+9",
+      "thru": "F",
+      "rounds": [
+        "73",
+        "80",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392313",
-      "pos": "T36",
-      "rankNum": 36,
+      "pos": "T35",
+      "rankNum": 35,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
@@ -758,8 +758,8 @@
     },
     {
       "playerCode": "392248",
-      "pos": "T36",
-      "rankNum": 36,
+      "pos": "T35",
+      "rankNum": 35,
       "nameKr": "서하빈",
       "nameEn": "SUH Habin",
       "nameCn": "徐河彬",
@@ -778,8 +778,8 @@
     },
     {
       "playerCode": "392465",
-      "pos": "T36",
-      "rankNum": 36,
+      "pos": "T35",
+      "rankNum": 35,
       "nameKr": "이유선",
       "nameEn": "LI Weixuan",
       "nameCn": "李维瑄",
@@ -798,8 +798,8 @@
     },
     {
       "playerCode": "392323",
-      "pos": "T36",
-      "rankNum": 36,
+      "pos": "T35",
+      "rankNum": 35,
       "nameKr": "장존걸",
       "nameEn": "ZHANG Cunjie",
       "nameCn": "张存杰",
@@ -818,8 +818,8 @@
     },
     {
       "playerCode": "392311",
-      "pos": "T36",
-      "rankNum": 36,
+      "pos": "T35",
+      "rankNum": 35,
       "nameKr": "후덕건",
       "nameEn": "HOU Dejian",
       "nameCn": "侯德建",
@@ -945,10 +945,10 @@
       "nameCn": "比塞拉・弗洛伦斯・伊冯",
       "country": "PH",
       "total": "+11",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "80",
-        "70",
+        "75",
         "-",
         "-"
       ],
@@ -3284,11 +3284,11 @@
       "nameEn": "TERA You",
       "nameCn": "寺优",
       "country": "JP",
-      "total": "+50",
-      "thru": "17",
+      "total": "+51",
+      "thru": "F",
       "rounds": [
         "102",
-        "87",
+        "93",
         "-",
         "-"
       ],
