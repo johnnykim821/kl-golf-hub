@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 18:20 MYT",
+  "updatedAt": "2026-12-18 18:21 MYT",
   "sourceUpdatedAt": "2026-12-18T09:00:00.142189561Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1311,10 +1311,10 @@
       "nameCn": "赵祉瑀",
       "country": "CN",
       "total": "+15",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "84",
-        "62",
+        "66",
         "-",
         "-"
       ],
@@ -2071,10 +2071,10 @@
       "nameCn": "徐永坚",
       "country": "CN",
       "total": "+20",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "77",
-        "74",
+        "78",
         "-",
         "-"
       ],
@@ -2383,26 +2383,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392298",
-      "pos": "T117",
-      "rankNum": 117,
-      "nameKr": "박현석",
-      "nameEn": "PIAO Xuanxi",
-      "nameCn": "朴炫锡",
-      "country": "CN",
-      "total": "+24",
-      "thru": "15",
-      "rounds": [
-        "83",
-        "72",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392376",
       "pos": "T117",
       "rankNum": 117,
@@ -2484,8 +2464,8 @@
     },
     {
       "playerCode": "392357",
-      "pos": "T123",
-      "rankNum": 123,
+      "pos": "T122",
+      "rankNum": 122,
       "nameKr": "온몽",
       "nameEn": "WEN Meng",
       "nameCn": "温蒙",
@@ -2504,8 +2484,8 @@
     },
     {
       "playerCode": "392350",
-      "pos": "T123",
-      "rankNum": 123,
+      "pos": "T122",
+      "rankNum": 122,
       "nameKr": "유일복",
       "nameEn": "LIU Tianfu",
       "nameCn": "刘天福",
@@ -2524,8 +2504,8 @@
     },
     {
       "playerCode": "392377",
-      "pos": "T123",
-      "rankNum": 123,
+      "pos": "T122",
+      "rankNum": 122,
       "nameKr": "장진양",
       "nameEn": "ZHANG Jinyang",
       "nameCn": "张锦阳",
@@ -2544,8 +2524,8 @@
     },
     {
       "playerCode": "392364",
-      "pos": "T126",
-      "rankNum": 126,
+      "pos": "T125",
+      "rankNum": 125,
       "nameKr": "고생상",
       "nameEn": "GAO Shengxiang",
       "nameCn": "高生祥",
@@ -2563,9 +2543,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392298",
+      "pos": "T125",
+      "rankNum": 125,
+      "nameKr": "박현석",
+      "nameEn": "PIAO Xuanxi",
+      "nameCn": "朴炫锡",
+      "country": "CN",
+      "total": "+26",
+      "thru": "16",
+      "rounds": [
+        "83",
+        "78",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392260",
-      "pos": "T126",
-      "rankNum": 126,
+      "pos": "T125",
+      "rankNum": 125,
       "nameKr": "정찬민",
       "nameEn": "JUNG Chanmin",
       "nameCn": "郑灿敏",
