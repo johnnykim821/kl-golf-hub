@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 10:42 MYT",
+  "updatedAt": "2026-12-18 10:43 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -2357,26 +2357,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392346",
-      "pos": "T116",
-      "rankNum": 116,
-      "nameKr": "역파",
-      "nameEn": "YI Bo",
-      "nameCn": "易波",
-      "country": "CN",
-      "total": "+18",
-      "thru": "14",
-      "rounds": [
-        "80",
-        "66",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392321",
       "pos": "T116",
       "rankNum": 116,
@@ -2418,8 +2398,8 @@
     },
     {
       "playerCode": "392263",
-      "pos": "T120",
-      "rankNum": 120,
+      "pos": "T119",
+      "rankNum": 119,
       "nameKr": "류 명새",
       "nameEn": "RYU MyoungSae",
       "nameCn": "柳明岁",
@@ -2438,8 +2418,8 @@
     },
     {
       "playerCode": "392270",
-      "pos": "T120",
-      "rankNum": 120,
+      "pos": "T119",
+      "rankNum": 119,
       "nameKr": "신타로 수야마",
       "nameEn": "SUYAMA Sinataro",
       "nameCn": "巣山真太郎",
@@ -2457,9 +2437,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392346",
+      "pos": "T119",
+      "rankNum": 119,
+      "nameKr": "역파",
+      "nameEn": "YI Bo",
+      "nameCn": "易波",
+      "country": "CN",
+      "total": "+19",
+      "thru": "15",
+      "rounds": [
+        "80",
+        "70",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392254",
-      "pos": "T120",
-      "rankNum": 120,
+      "pos": "T119",
+      "rankNum": 119,
       "nameKr": "정청",
       "nameEn": "JEONG Cheong",
       "nameCn": "郑清",
@@ -2565,10 +2565,10 @@
       "nameCn": "万治东",
       "country": "CN",
       "total": "+21",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "92",
-        "57",
+        "60",
         "-",
         "-"
       ],
@@ -2897,29 +2897,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392350",
-      "pos": "T141",
-      "rankNum": 141,
-      "nameKr": "유일복",
-      "nameEn": "LIU Tianfu",
-      "nameCn": "刘天福",
-      "country": "CN",
-      "total": "+24",
-      "thru": "14",
-      "rounds": [
-        "88",
-        "64",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392303",
-      "pos": "145",
-      "rankNum": 145,
+      "pos": "T144",
+      "rankNum": 144,
       "nameKr": "박령",
       "nameEn": "BO Ning",
       "nameCn": "薄宁",
@@ -2929,6 +2909,26 @@
       "rounds": [
         "97",
         "-",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392350",
+      "pos": "T144",
+      "rankNum": 144,
+      "nameKr": "유일복",
+      "nameEn": "LIU Tianfu",
+      "nameCn": "刘天福",
+      "country": "CN",
+      "total": "+25",
+      "thru": "15",
+      "rounds": [
+        "88",
+        "68",
         "-",
         "-"
       ],
@@ -3225,10 +3225,10 @@
       "nameCn": "李学成",
       "country": "CN",
       "total": "+36",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "96",
-        "68",
+        "71",
         "-",
         "-"
       ],
