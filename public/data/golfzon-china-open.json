@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 10:45 MYT",
+  "updatedAt": "2026-12-18 10:46 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -2685,30 +2685,10 @@
       "nameCn": "李威廉",
       "country": "CN",
       "total": "+21",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "86",
-        "47",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392338",
-      "pos": "134",
-      "rankNum": 134,
-      "nameKr": "주호강",
-      "nameEn": "ZHU Haoqiang",
-      "nameCn": "朱浩强",
-      "country": "CN",
-      "total": "+22",
-      "thru": "10",
-      "rounds": [
-        "86",
-        "48",
+        "52",
         "-",
         "-"
       ],
@@ -2718,8 +2698,8 @@
     },
     {
       "playerCode": "392282",
-      "pos": "T135",
-      "rankNum": 135,
+      "pos": "T134",
+      "rankNum": 134,
       "nameKr": "MORZHEVILOV Aleksander",
       "nameEn": "MORZHEVILOV Aleksander",
       "nameCn": "莫热维洛夫・亚历山大",
@@ -2738,8 +2718,8 @@
     },
     {
       "playerCode": "392363",
-      "pos": "T135",
-      "rankNum": 135,
+      "pos": "T134",
+      "rankNum": 134,
       "nameKr": "손천",
       "nameEn": "SUN Chuan",
       "nameCn": "孙川",
@@ -2758,8 +2738,8 @@
     },
     {
       "playerCode": "392331",
-      "pos": "T135",
-      "rankNum": 135,
+      "pos": "T134",
+      "rankNum": 134,
       "nameKr": "양염광",
       "nameEn": "YANG Yanguang",
       "nameCn": "杨艳光",
@@ -2778,8 +2758,8 @@
     },
     {
       "playerCode": "392274",
-      "pos": "T135",
-      "rankNum": 135,
+      "pos": "T134",
+      "rankNum": 134,
       "nameKr": "응우옌 띠엔 꾸언",
       "nameEn": "NGUYEN TIEN QUAN",
       "nameCn": "阮进权",
@@ -2797,9 +2777,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392338",
+      "pos": "T134",
+      "rankNum": 134,
+      "nameKr": "주호강",
+      "nameEn": "ZHU Haoqiang",
+      "nameCn": "朱浩强",
+      "country": "CN",
+      "total": "+23",
+      "thru": "11",
+      "rounds": [
+        "86",
+        "54",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392273",
-      "pos": "T135",
-      "rankNum": 135,
+      "pos": "T134",
+      "rankNum": 134,
       "nameKr": "호 칵 루언",
       "nameEn": "HO KHAC LUAN",
       "nameCn": "胡克伦",
@@ -2818,8 +2818,8 @@
     },
     {
       "playerCode": "392271",
-      "pos": "T135",
-      "rankNum": 135,
+      "pos": "T134",
+      "rankNum": 134,
       "nameKr": "히라이 토모아키",
       "nameEn": "HIRAI Tomoaki",
       "nameCn": "平井智昭",
@@ -2977,29 +2977,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392341",
-      "pos": "T146",
-      "rankNum": 146,
-      "nameKr": "이언평",
-      "nameEn": "LI Yanping",
-      "nameCn": "李彦平",
-      "country": "CN",
-      "total": "+26",
-      "thru": "10",
-      "rounds": [
-        "88",
-        "50",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392308",
-      "pos": "149",
-      "rankNum": 149,
+      "pos": "T148",
+      "rankNum": 148,
       "nameKr": "왕영걸",
       "nameEn": "WANG Yingjie",
       "nameCn": "王英杰",
@@ -3009,6 +2989,26 @@
       "rounds": [
         "99",
         "-",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392341",
+      "pos": "T148",
+      "rankNum": 148,
+      "nameKr": "이언평",
+      "nameEn": "LI Yanping",
+      "nameCn": "李彦平",
+      "country": "CN",
+      "total": "+27",
+      "thru": "11",
+      "rounds": [
+        "88",
+        "56",
         "-",
         "-"
       ],
@@ -3265,10 +3265,10 @@
       "nameCn": "全明三",
       "country": "CN",
       "total": "+40",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "99",
-        "53",
+        "58",
         "-",
         "-"
       ],
