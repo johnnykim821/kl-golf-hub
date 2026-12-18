@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 11:19 MYT",
+  "updatedAt": "2026-12-18 11:20 MYT",
   "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -2165,10 +2165,10 @@
       "nameCn": "金辰星",
       "country": "CN",
       "total": "+17",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "83",
-        "65",
+        "69",
         "-",
         "-"
       ],
@@ -2537,26 +2537,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392357",
-      "pos": "T125",
-      "rankNum": 125,
-      "nameKr": "온몽",
-      "nameEn": "WEN Meng",
-      "nameCn": "温蒙",
-      "country": "CN",
-      "total": "+21",
-      "thru": "15",
-      "rounds": [
-        "81",
-        "71",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392327",
       "pos": "T125",
       "rankNum": 125,
@@ -2598,8 +2578,8 @@
     },
     {
       "playerCode": "392367",
-      "pos": "T129",
-      "rankNum": 129,
+      "pos": "T128",
+      "rankNum": 128,
       "nameKr": "고뢰",
       "nameEn": "GAO Lei",
       "nameCn": "高磊",
@@ -2618,8 +2598,8 @@
     },
     {
       "playerCode": "392363",
-      "pos": "T129",
-      "rankNum": 129,
+      "pos": "T128",
+      "rankNum": 128,
       "nameKr": "손천",
       "nameEn": "SUN Chuan",
       "nameCn": "孙川",
@@ -2629,6 +2609,26 @@
       "rounds": [
         "85",
         "61",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392357",
+      "pos": "T128",
+      "rankNum": 128,
+      "nameKr": "온몽",
+      "nameEn": "WEN Meng",
+      "nameCn": "温蒙",
+      "country": "CN",
+      "total": "+22",
+      "thru": "16",
+      "rounds": [
+        "81",
+        "76",
         "-",
         "-"
       ],
@@ -2938,7 +2938,7 @@
     },
     {
       "playerCode": "392272",
-      "pos": "T146",
+      "pos": "146",
       "rankNum": 146,
       "nameKr": "농 테 아인",
       "nameEn": "NONG THE ANH",
@@ -2958,17 +2958,17 @@
     },
     {
       "playerCode": "392359",
-      "pos": "T146",
-      "rankNum": 146,
+      "pos": "T147",
+      "rankNum": 147,
       "nameKr": "석역평",
       "nameEn": "SHI Yiping",
       "nameCn": "石易平",
       "country": "CN",
-      "total": "+26",
-      "thru": "15",
+      "total": "+27",
+      "thru": "16",
       "rounds": [
         "92",
-        "65",
+        "70",
         "-",
         "-"
       ],
@@ -2978,8 +2978,8 @@
     },
     {
       "playerCode": "392308",
-      "pos": "148",
-      "rankNum": 148,
+      "pos": "T147",
+      "rankNum": 147,
       "nameKr": "왕영걸",
       "nameEn": "WANG Yingjie",
       "nameCn": "王英杰",
