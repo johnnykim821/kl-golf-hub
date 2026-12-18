@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 10:10 MYT",
+  "updatedAt": "2026-12-18 10:11 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -2725,10 +2725,10 @@
       "nameCn": "杨艳光",
       "country": "CN",
       "total": "+22",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "91",
-        "43",
+        "48",
         "-",
         "-"
       ],
@@ -3098,17 +3098,17 @@
     },
     {
       "playerCode": "392329",
-      "pos": "154",
+      "pos": "T154",
       "rankNum": 154,
       "nameKr": "강지원",
       "nameEn": "KANG Zhiyuan",
       "nameCn": "康志远",
       "country": "CN",
-      "total": "+29",
-      "thru": "10",
+      "total": "+30",
+      "thru": "11",
       "rounds": [
         "88",
-        "53",
+        "59",
         "-",
         "-"
       ],
@@ -3118,8 +3118,8 @@
     },
     {
       "playerCode": "392325",
-      "pos": "T155",
-      "rankNum": 155,
+      "pos": "T154",
+      "rankNum": 154,
       "nameKr": "신해용",
       "nameEn": "SHEN Haiyong",
       "nameCn": "慎海勇",
@@ -3138,8 +3138,8 @@
     },
     {
       "playerCode": "392334",
-      "pos": "T155",
-      "rankNum": 155,
+      "pos": "T154",
+      "rankNum": 154,
       "nameKr": "주곤성",
       "nameEn": "ZHU Kuncheng",
       "nameCn": "朱堃诚",
@@ -3158,8 +3158,8 @@
     },
     {
       "playerCode": "392269",
-      "pos": "T155",
-      "rankNum": 155,
+      "pos": "T154",
+      "rankNum": 154,
       "nameKr": "테라 유",
       "nameEn": "TERA You",
       "nameCn": "寺优",
@@ -3198,17 +3198,17 @@
     },
     {
       "playerCode": "392332",
-      "pos": "159",
+      "pos": "T159",
       "rankNum": 159,
       "nameKr": "당신문",
       "nameEn": "TANG Xinwen",
       "nameCn": "唐新文",
       "country": "CN",
-      "total": "+33",
-      "thru": "10",
+      "total": "+34",
+      "thru": "11",
       "rounds": [
         "99",
-        "46",
+        "52",
         "-",
         "-"
       ],
@@ -3218,8 +3218,8 @@
     },
     {
       "playerCode": "392347",
-      "pos": "160",
-      "rankNum": 160,
+      "pos": "T159",
+      "rankNum": 159,
       "nameKr": "이학성",
       "nameEn": "LI Xuecheng",
       "nameCn": "李学成",
