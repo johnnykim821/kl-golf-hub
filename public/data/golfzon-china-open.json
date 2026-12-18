@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 09:47 MYT",
+  "updatedAt": "2026-12-18 09:48 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -1905,10 +1905,10 @@
       "nameCn": "石震",
       "country": "CN",
       "total": "+13",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "83",
-        "33",
+        "38",
         "-",
         "-"
       ],
@@ -2137,6 +2137,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392351",
+      "pos": "T106",
+      "rankNum": 106,
+      "nameKr": "고량량",
+      "nameEn": "GU Liangliang",
+      "nameCn": "顾亮亮",
+      "country": "CN",
+      "total": "+15",
+      "thru": "9",
+      "rounds": [
+        "86",
+        "37",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392367",
       "pos": "T106",
       "rankNum": 106,
@@ -2205,10 +2225,10 @@
       "nameCn": "吕佰忠",
       "country": "CN",
       "total": "+15",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "80",
-        "38",
+        "43",
         "-",
         "-"
       ],
@@ -2297,29 +2317,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392351",
-      "pos": "T114",
-      "rankNum": 114,
-      "nameKr": "고량량",
-      "nameEn": "GU Liangliang",
-      "nameCn": "顾亮亮",
-      "country": "CN",
-      "total": "+16",
-      "thru": "8",
-      "rounds": [
-        "86",
-        "33",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392370",
-      "pos": "T114",
-      "rankNum": 114,
+      "pos": "115",
+      "rankNum": 115,
       "nameKr": "설가",
       "nameEn": "XUE Ge",
       "nameCn": "薛舸",
@@ -2685,10 +2685,10 @@
       "nameCn": "李明",
       "country": "CN",
       "total": "+20",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "87",
-        "36",
+        "41",
         "-",
         "-"
       ],
