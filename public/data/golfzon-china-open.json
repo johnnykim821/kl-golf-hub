@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 20:33 MYT",
+  "updatedAt": "2026-12-18 20:34 MYT",
   "sourceUpdatedAt": "2026-12-18T12:32:17.138339062Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -151,10 +151,10 @@
       "nameCn": "李真京",
       "country": "KR",
       "total": "E",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "75",
-        "64",
+        "69",
         "-",
         "-"
       ],
@@ -971,10 +971,10 @@
       "nameCn": "侯德建",
       "country": "CN",
       "total": "+13",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "81",
-        "71",
+        "76",
         "-",
         "-"
       ],
@@ -2071,10 +2071,10 @@
       "nameCn": "米家和",
       "country": "CN",
       "total": "+23",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "82",
-        "80",
+        "85",
         "-",
         "-"
       ],
@@ -2763,26 +2763,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392282",
-      "pos": "T137",
-      "rankNum": 137,
-      "nameKr": "MORZHEVILOV Aleksander",
-      "nameEn": "MORZHEVILOV Aleksander",
-      "nameCn": "莫热维洛夫・亚历山大",
-      "country": "RU",
-      "total": "+33",
-      "thru": "17",
-      "rounds": [
-        "95",
-        "77",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392329",
       "pos": "T137",
       "rankNum": 137,
@@ -2844,8 +2824,8 @@
     },
     {
       "playerCode": "392303",
-      "pos": "T141",
-      "rankNum": 141,
+      "pos": "T140",
+      "rankNum": 140,
       "nameKr": "박령",
       "nameEn": "BO Ning",
       "nameCn": "薄宁",
@@ -2864,8 +2844,8 @@
     },
     {
       "playerCode": "392369",
-      "pos": "T141",
-      "rankNum": 141,
+      "pos": "T140",
+      "rankNum": 140,
       "nameKr": "이의",
       "nameEn": "LI Yi",
       "nameCn": "李仪",
@@ -2883,9 +2863,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392282",
+      "pos": "T142",
+      "rankNum": 142,
+      "nameKr": "MORZHEVILOV Aleksander",
+      "nameEn": "MORZHEVILOV Aleksander",
+      "nameCn": "莫热维洛夫・亚历山大",
+      "country": "RU",
+      "total": "+35",
+      "thru": "F",
+      "rounds": [
+        "95",
+        "84",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392263",
-      "pos": "T143",
-      "rankNum": 143,
+      "pos": "T142",
+      "rankNum": 142,
       "nameKr": "류 명새",
       "nameEn": "RYU MyoungSae",
       "nameCn": "柳明岁",
@@ -2904,8 +2904,8 @@
     },
     {
       "playerCode": "392253",
-      "pos": "T143",
-      "rankNum": 143,
+      "pos": "T142",
+      "rankNum": 142,
       "nameKr": "원성준",
       "nameEn": "WON Sungjun",
       "nameCn": "元成俊",
