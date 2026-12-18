@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 16:05 MYT",
+  "updatedAt": "2026-12-18 16:06 MYT",
   "sourceUpdatedAt": "2026-12-18T07:00:02.704697082Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1125,10 +1125,10 @@
       "nameCn": "崔罗莲",
       "country": "KR",
       "total": "+11",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "80",
-        "66",
+        "70",
         "-",
         "-"
       ],
@@ -1957,6 +1957,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392285",
+      "pos": "T97",
+      "rankNum": 97,
+      "nameKr": "PIESKO Doug",
+      "nameEn": "PIESKO Doug",
+      "nameCn": "皮耶斯科・道格",
+      "country": "US",
+      "total": "+18",
+      "thru": "17",
+      "rounds": [
+        "83",
+        "74",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392276",
       "pos": "T97",
       "rankNum": 97,
@@ -2057,29 +2077,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392285",
-      "pos": "T102",
-      "rankNum": 102,
-      "nameKr": "PIESKO Doug",
-      "nameEn": "PIESKO Doug",
-      "nameCn": "皮耶斯科・道格",
-      "country": "US",
-      "total": "+19",
-      "thru": "16",
-      "rounds": [
-        "83",
-        "71",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392351",
-      "pos": "T102",
-      "rankNum": 102,
+      "pos": "T103",
+      "rankNum": 103,
       "nameKr": "고량량",
       "nameEn": "GU Liangliang",
       "nameCn": "顾亮亮",
@@ -2098,8 +2098,8 @@
     },
     {
       "playerCode": "392315",
-      "pos": "T102",
-      "rankNum": 102,
+      "pos": "T103",
+      "rankNum": 103,
       "nameKr": "동장문",
       "nameEn": "TONG Zhangwen",
       "nameCn": "童张文",
@@ -2118,17 +2118,17 @@
     },
     {
       "playerCode": "392454",
-      "pos": "T102",
-      "rankNum": 102,
+      "pos": "T103",
+      "rankNum": 103,
       "nameKr": "리우 유",
       "nameEn": "LIU Yu",
       "nameCn": "刘钰",
       "country": "CN",
       "total": "+19",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "82",
-        "72",
+        "76",
         "-",
         "-"
       ],
@@ -2138,8 +2138,8 @@
     },
     {
       "playerCode": "392355",
-      "pos": "T102",
-      "rankNum": 102,
+      "pos": "T103",
+      "rankNum": 103,
       "nameKr": "석진",
       "nameEn": "SHI Zhen",
       "nameCn": "石震",
@@ -2158,8 +2158,8 @@
     },
     {
       "playerCode": "392245",
-      "pos": "T102",
-      "rankNum": 102,
+      "pos": "T103",
+      "rankNum": 103,
       "nameKr": "전재한",
       "nameEn": "CHUN Jaehan",
       "nameCn": "全在汉",
@@ -2585,10 +2585,10 @@
       "nameCn": "郑灿敏",
       "country": "KR",
       "total": "+24",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "78",
-        "81",
+        "85",
         "-",
         "-"
       ],
