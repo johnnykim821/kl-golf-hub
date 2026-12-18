@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 18:08 MYT",
+  "updatedAt": "2026-12-18 18:10 MYT",
   "sourceUpdatedAt": "2026-12-18T09:00:00.142189561Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1331,10 +1331,10 @@
       "nameCn": "赵祉瑀",
       "country": "CN",
       "total": "+15",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "84",
-        "59",
+        "62",
         "-",
         "-"
       ],
@@ -2091,10 +2091,10 @@
       "nameCn": "徐永坚",
       "country": "CN",
       "total": "+20",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "77",
-        "71",
+        "74",
         "-",
         "-"
       ],
@@ -2303,26 +2303,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392298",
-      "pos": "T114",
-      "rankNum": 114,
-      "nameKr": "박현석",
-      "nameEn": "PIAO Xuanxi",
-      "nameCn": "朴炫锡",
-      "country": "CN",
-      "total": "+23",
-      "thru": "14",
-      "rounds": [
-        "83",
-        "68",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392370",
       "pos": "T114",
       "rankNum": 114,
@@ -2404,8 +2384,8 @@
     },
     {
       "playerCode": "392367",
-      "pos": "T119",
-      "rankNum": 119,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "고뢰",
       "nameEn": "GAO Lei",
       "nameCn": "高磊",
@@ -2423,9 +2403,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392298",
+      "pos": "T118",
+      "rankNum": 118,
+      "nameKr": "박현석",
+      "nameEn": "PIAO Xuanxi",
+      "nameCn": "朴炫锡",
+      "country": "CN",
+      "total": "+24",
+      "thru": "15",
+      "rounds": [
+        "83",
+        "72",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392376",
-      "pos": "T119",
-      "rankNum": 119,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "어우 양 원캉",
       "nameEn": "OUYANG Wenkang",
       "nameCn": "欧阳文康",
@@ -2444,8 +2444,8 @@
     },
     {
       "playerCode": "392344",
-      "pos": "T119",
-      "rankNum": 119,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "오택여",
       "nameEn": "WU Zeyu",
       "nameCn": "吴泽玙",
@@ -2464,8 +2464,8 @@
     },
     {
       "playerCode": "392352",
-      "pos": "T119",
-      "rankNum": 119,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "이명",
       "nameEn": "LI Ming",
       "nameCn": "李明",
