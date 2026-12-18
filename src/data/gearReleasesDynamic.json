@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 06:36 MYT",
+  "updatedAt": "2026-12-18 08:46 MYT",
   "sourceCount": 5,
   "items": [
     {
@@ -93,6 +93,19 @@
       "image": "gear/e36fadd3b2e7.jpg"
     },
     {
+      "id": "gear-ee480789a4ef",
+      "brand": "Tour Edge",
+      "category": "iron",
+      "categoryLabel": "铁杆",
+      "titleZh": "【Tour Edge · 铁杆】Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
+      "titleEn": "Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
+      "summaryZh": "Can the Tour Edge Exotics HB Forged seriously compete in the hollow-body iron space? Sam De’Ath puts them to the test to find out",
+      "publishedAt": "2026-12-15",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-hb-forged-iron-review",
+      "image": "gear/ee480789a4ef.png"
+    },
+    {
       "id": "gear-98a884f7b197",
       "brand": "Tour Edge",
       "category": "iron",
@@ -117,19 +130,6 @@
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-lite-iron-review",
       "image": "gear/385dfb3077f0.png"
-    },
-    {
-      "id": "gear-ee480789a4ef",
-      "brand": "Tour Edge",
-      "category": "iron",
-      "categoryLabel": "铁杆",
-      "titleZh": "【Tour Edge · 铁杆】Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
-      "titleEn": "Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
-      "summaryZh": "Can the Tour Edge Exotics HB Forged seriously compete in the hollow-body iron space? Sam De’Ath puts them to the test to find out",
-      "publishedAt": "2026-12-15",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-hb-forged-iron-review",
-      "image": "gear/ee480789a4ef.png"
     },
     {
       "id": "gear-ada4399cfffc",
