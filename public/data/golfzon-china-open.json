@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 11:23 MYT",
+  "updatedAt": "2026-12-18 11:24 MYT",
   "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -2257,26 +2257,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392376",
-      "pos": "T111",
-      "rankNum": 111,
-      "nameKr": "어우 양 원캉",
-      "nameEn": "OUYANG Wenkang",
-      "nameCn": "欧阳文康",
-      "country": "CN",
-      "total": "+18",
-      "thru": "10",
-      "rounds": [
-        "83",
-        "47",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392321",
       "pos": "T111",
       "rankNum": 111,
@@ -2298,8 +2278,8 @@
     },
     {
       "playerCode": "392364",
-      "pos": "T114",
-      "rankNum": 114,
+      "pos": "T113",
+      "rankNum": 113,
       "nameKr": "고생상",
       "nameEn": "GAO Shengxiang",
       "nameCn": "高生祥",
@@ -2318,8 +2298,8 @@
     },
     {
       "playerCode": "392263",
-      "pos": "T114",
-      "rankNum": 114,
+      "pos": "T113",
+      "rankNum": 113,
       "nameKr": "류 명새",
       "nameEn": "RYU MyoungSae",
       "nameCn": "柳明岁",
@@ -2337,9 +2317,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392376",
+      "pos": "T113",
+      "rankNum": 113,
+      "nameKr": "어우 양 원캉",
+      "nameEn": "OUYANG Wenkang",
+      "nameCn": "欧阳文康",
+      "country": "CN",
+      "total": "+19",
+      "thru": "11",
+      "rounds": [
+        "83",
+        "52",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392344",
-      "pos": "T114",
-      "rankNum": 114,
+      "pos": "T113",
+      "rankNum": 113,
       "nameKr": "오택여",
       "nameEn": "WU Zeyu",
       "nameCn": "吴泽玙",
@@ -2358,8 +2358,8 @@
     },
     {
       "playerCode": "392374",
-      "pos": "T114",
-      "rankNum": 114,
+      "pos": "T113",
+      "rankNum": 113,
       "nameKr": "이보동",
       "nameEn": "LI Baotong",
       "nameCn": "李宝桐",
@@ -2378,8 +2378,8 @@
     },
     {
       "playerCode": "392254",
-      "pos": "T114",
-      "rankNum": 114,
+      "pos": "T113",
+      "rankNum": 113,
       "nameKr": "정청",
       "nameEn": "JEONG Cheong",
       "nameCn": "郑清",
@@ -2545,10 +2545,10 @@
       "nameCn": "张锦阳",
       "country": "CN",
       "total": "+21",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "86",
-        "47",
+        "51",
         "-",
         "-"
       ],
@@ -2677,26 +2677,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392378",
-      "pos": "T131",
-      "rankNum": 131,
-      "nameKr": "왕 레이",
-      "nameEn": "WANG Lei",
-      "nameCn": "王磊",
-      "country": "CN",
-      "total": "+23",
-      "thru": "10",
-      "rounds": [
-        "85",
-        "50",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392274",
       "pos": "T131",
       "rankNum": 131,
@@ -2798,8 +2778,8 @@
     },
     {
       "playerCode": "392294",
-      "pos": "T139",
-      "rankNum": 139,
+      "pos": "T138",
+      "rankNum": 138,
       "nameKr": "금봉",
       "nameEn": "JIN Feng",
       "nameCn": "金峰",
@@ -2818,8 +2798,8 @@
     },
     {
       "playerCode": "392255",
-      "pos": "T139",
-      "rankNum": 139,
+      "pos": "T138",
+      "rankNum": 138,
       "nameKr": "김성수",
       "nameEn": "KIM Sungsoo",
       "nameCn": "金成洙",
@@ -2837,9 +2817,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392378",
+      "pos": "T138",
+      "rankNum": 138,
+      "nameKr": "왕 레이",
+      "nameEn": "WANG Lei",
+      "nameCn": "王磊",
+      "country": "CN",
+      "total": "+24",
+      "thru": "11",
+      "rounds": [
+        "85",
+        "55",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392253",
-      "pos": "T139",
-      "rankNum": 139,
+      "pos": "T138",
+      "rankNum": 138,
       "nameKr": "원성준",
       "nameEn": "WON Sungjun",
       "nameCn": "元成俊",
@@ -3265,10 +3265,10 @@
       "nameCn": "孙梦",
       "country": "CN",
       "total": "+43",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "102",
-        "53",
+        "57",
         "-",
         "-"
       ],
