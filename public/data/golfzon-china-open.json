@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 18:21 MYT",
+  "updatedAt": "2026-12-18 18:22 MYT",
   "sourceUpdatedAt": "2026-12-18T09:00:00.142189561Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -203,6 +203,26 @@
       "isStar": true
     },
     {
+      "playerCode": "392444",
+      "pos": "T6",
+      "rankNum": 6,
+      "nameKr": "이진경",
+      "nameEn": "LEE Jinkyung",
+      "nameCn": "李真京",
+      "country": "KR",
+      "total": "+1",
+      "thru": "9",
+      "rounds": [
+        "75",
+        "34",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392368",
       "pos": "T6",
       "rankNum": 6,
@@ -223,29 +243,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392444",
-      "pos": "T10",
-      "rankNum": 10,
-      "nameKr": "이진경",
-      "nameEn": "LEE Jinkyung",
-      "nameCn": "李真京",
-      "country": "KR",
-      "total": "+2",
-      "thru": "8",
-      "rounds": [
-        "75",
-        "30",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392261",
-      "pos": "T10",
-      "rankNum": 10,
+      "pos": "11",
+      "rankNum": 11,
       "nameKr": "임성재",
       "nameEn": "IM Sungjae",
       "nameCn": "任成宰",
@@ -803,26 +803,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392348",
-      "pos": "T37",
-      "rankNum": 37,
-      "nameKr": "미개사화",
-      "nameEn": "MI Jiahe",
-      "nameCn": "米家和",
-      "country": "CN",
-      "total": "+11",
-      "thru": "8",
-      "rounds": [
-        "82",
-        "32",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392465",
       "pos": "T37",
       "rankNum": 37,
@@ -884,8 +864,8 @@
     },
     {
       "playerCode": "392279",
-      "pos": "T43",
-      "rankNum": 43,
+      "pos": "T42",
+      "rankNum": 42,
       "nameKr": "WALLIS Barnes",
       "nameEn": "WALLIS Barnes",
       "nameCn": "沃利斯·巴恩斯",
@@ -904,8 +884,8 @@
     },
     {
       "playerCode": "392342",
-      "pos": "T43",
-      "rankNum": 43,
+      "pos": "T42",
+      "rankNum": 42,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
@@ -923,9 +903,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392348",
+      "pos": "T42",
+      "rankNum": 42,
+      "nameKr": "미개사화",
+      "nameEn": "MI Jiahe",
+      "nameCn": "米家和",
+      "country": "CN",
+      "total": "+12",
+      "thru": "9",
+      "rounds": [
+        "82",
+        "38",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392373",
-      "pos": "T43",
-      "rankNum": 43,
+      "pos": "T42",
+      "rankNum": 42,
       "nameKr": "조아위",
       "nameEn": "ZHAO Yawei",
       "nameCn": "赵亚威",
@@ -944,8 +944,8 @@
     },
     {
       "playerCode": "392305",
-      "pos": "T43",
-      "rankNum": 43,
+      "pos": "T42",
+      "rankNum": 42,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
       "nameCn": "沈楠楠",
@@ -964,8 +964,8 @@
     },
     {
       "playerCode": "392365",
-      "pos": "T43",
-      "rankNum": 43,
+      "pos": "T42",
+      "rankNum": 42,
       "nameKr": "하명명",
       "nameEn": "HE Mingming",
       "nameCn": "何明明",
@@ -983,29 +983,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392311",
-      "pos": "T43",
-      "rankNum": 43,
-      "nameKr": "후덕건",
-      "nameEn": "HOU Dejian",
-      "nameCn": "侯德建",
-      "country": "CN",
-      "total": "+12",
-      "thru": "8",
-      "rounds": [
-        "81",
-        "34",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392456",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "Ji Yuai",
       "nameEn": "Ji Yuai",
       "nameCn": "纪钰爱",
@@ -1024,8 +1004,8 @@
     },
     {
       "playerCode": "392293",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "담표",
       "nameEn": "TAN Biao",
       "nameCn": "谭彪",
@@ -1044,8 +1024,8 @@
     },
     {
       "playerCode": "392455",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "슈이 샹",
       "nameEn": "Sui Xiang",
       "nameCn": "隋响",
@@ -1064,8 +1044,8 @@
     },
     {
       "playerCode": "392318",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "왕효례",
       "nameEn": "WANG Xiaoli",
       "nameCn": "王孝礼",
@@ -1084,8 +1064,8 @@
     },
     {
       "playerCode": "392292",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "이성룡",
       "nameEn": "LI Chenglong",
       "nameCn": "李成龙",
@@ -1104,8 +1084,8 @@
     },
     {
       "playerCode": "392322",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "장경진",
       "nameEn": "JIANG Jingchen",
       "nameCn": "蒋京辰",
@@ -1124,8 +1104,8 @@
     },
     {
       "playerCode": "392468",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "주평연",
       "nameEn": "ZHOU Pingyan",
       "nameCn": "周萍燕",
@@ -1139,6 +1119,26 @@
         "-"
       ],
       "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392311",
+      "pos": "T48",
+      "rankNum": 48,
+      "nameKr": "후덕건",
+      "nameEn": "HOU Dejian",
+      "nameCn": "侯德建",
+      "country": "CN",
+      "total": "+13",
+      "thru": "9",
+      "rounds": [
+        "81",
+        "40",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
       "isCut": false,
       "isStar": false
     },
@@ -2851,10 +2851,10 @@
       "nameCn": "莫热维洛夫・亚历山大",
       "country": "RU",
       "total": "+32",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "95",
-        "40",
+        "45",
         "-",
         "-"
       ],
