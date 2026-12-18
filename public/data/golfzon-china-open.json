@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 09:15 MYT",
+  "updatedAt": "2026-12-18 09:16 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -1805,10 +1805,10 @@
       "nameCn": "李统勋",
       "country": "CN",
       "total": "+12",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "81",
-        "30",
+        "34",
         "-",
         "-"
       ],
@@ -2425,10 +2425,10 @@
       "nameCn": "袁峥",
       "country": "CN",
       "total": "+16",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "85",
-        "30",
+        "34",
         "-",
         "-"
       ],
@@ -3077,29 +3077,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392328",
-      "pos": "T151",
-      "rankNum": 151,
-      "nameKr": "황추파",
-      "nameEn": "HUANG Qiubo",
-      "nameCn": "黄秋波",
-      "country": "CN",
-      "total": "+26",
-      "thru": "7",
-      "rounds": [
-        "95",
-        "30",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392308",
-      "pos": "T154",
-      "rankNum": 154,
+      "pos": "T153",
+      "rankNum": 153,
       "nameKr": "왕영걸",
       "nameEn": "WANG Yingjie",
       "nameCn": "王英杰",
@@ -3118,8 +3098,8 @@
     },
     {
       "playerCode": "392334",
-      "pos": "T154",
-      "rankNum": 154,
+      "pos": "T153",
+      "rankNum": 153,
       "nameKr": "주곤성",
       "nameEn": "ZHU Kuncheng",
       "nameCn": "朱堃诚",
@@ -3138,8 +3118,8 @@
     },
     {
       "playerCode": "392463",
-      "pos": "156",
-      "rankNum": 156,
+      "pos": "T155",
+      "rankNum": 155,
       "nameKr": "예려민",
       "nameEn": "RUI Limin",
       "nameCn": "芮丽敏",
@@ -3157,18 +3137,38 @@
       "isStar": false
     },
     {
+      "playerCode": "392328",
+      "pos": "T155",
+      "rankNum": 155,
+      "nameKr": "황추파",
+      "nameEn": "HUANG Qiubo",
+      "nameCn": "黄秋波",
+      "country": "CN",
+      "total": "+28",
+      "thru": "8",
+      "rounds": [
+        "95",
+        "36",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392325",
-      "pos": "T157",
+      "pos": "157",
       "rankNum": 157,
       "nameKr": "신해용",
       "nameEn": "SHEN Haiyong",
       "nameCn": "慎海勇",
       "country": "CN",
-      "total": "+30",
-      "thru": "7",
+      "total": "+29",
+      "thru": "8",
       "rounds": [
         "94",
-        "35",
+        "38",
         "-",
         "-"
       ],
@@ -3178,8 +3178,8 @@
     },
     {
       "playerCode": "392269",
-      "pos": "T157",
-      "rankNum": 157,
+      "pos": "158",
+      "rankNum": 158,
       "nameKr": "테라 유",
       "nameEn": "TERA You",
       "nameCn": "寺优",
