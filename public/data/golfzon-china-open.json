@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 17:07 MYT",
+  "updatedAt": "2026-12-18 17:08 MYT",
   "sourceUpdatedAt": "2026-12-18T09:00:00.142189561Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -631,10 +631,10 @@
       "nameCn": "蒲禧",
       "country": "CN",
       "total": "+7",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "78",
-        "17",
+        "21",
         "-",
         "-"
       ],
@@ -743,9 +743,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392322",
+      "pos": "T34",
+      "rankNum": 34,
+      "nameKr": "장경진",
+      "nameEn": "JIANG Jingchen",
+      "nameCn": "蒋京辰",
+      "country": "CN",
+      "total": "+9",
+      "thru": "5",
+      "rounds": [
+        "83",
+        "18",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392470",
-      "pos": "T36",
-      "rankNum": 36,
+      "pos": "T37",
+      "rankNum": 37,
       "nameKr": "곽채죽",
       "nameEn": "GUO Caizhu",
       "nameCn": "郭彩竹",
@@ -764,8 +784,8 @@
     },
     {
       "playerCode": "392304",
-      "pos": "T36",
-      "rankNum": 36,
+      "pos": "T37",
+      "rankNum": 37,
       "nameKr": "사시박",
       "nameEn": "XIE Shipu",
       "nameCn": "谢时璞",
@@ -784,8 +804,8 @@
     },
     {
       "playerCode": "392465",
-      "pos": "T36",
-      "rankNum": 36,
+      "pos": "T37",
+      "rankNum": 37,
       "nameKr": "이유선",
       "nameEn": "LI Weixuan",
       "nameCn": "李维瑄",
@@ -799,26 +819,6 @@
         "-"
       ],
       "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392322",
-      "pos": "T36",
-      "rankNum": 36,
-      "nameKr": "장경진",
-      "nameEn": "JIANG Jingchen",
-      "nameCn": "蒋京辰",
-      "country": "CN",
-      "total": "+10",
-      "thru": "4",
-      "rounds": [
-        "83",
-        "15",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
       "isCut": false,
       "isStar": false
     },
@@ -1271,10 +1271,10 @@
       "nameCn": "张存杰",
       "country": "CN",
       "total": "+13",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "81",
-        "20",
+        "24",
         "-",
         "-"
       ],
@@ -2291,10 +2291,10 @@
       "nameCn": "王天杰",
       "country": "CN",
       "total": "+22",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "90",
-        "20",
+        "24",
         "-",
         "-"
       ],
