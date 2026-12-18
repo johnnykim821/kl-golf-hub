@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 08:31 MYT",
+  "updatedAt": "2026-12-18 08:32 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -2245,10 +2245,10 @@
       "nameCn": "温蒙",
       "country": "CN",
       "total": "+14",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "81",
-        "14",
+        "17",
         "-",
         "-"
       ],
@@ -2845,10 +2845,10 @@
       "nameCn": "石易平",
       "country": "CN",
       "total": "+21",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "92",
-        "10",
+        "13",
         "-",
         "-"
       ],
