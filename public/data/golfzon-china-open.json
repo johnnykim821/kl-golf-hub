@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 11:18 MYT",
+  "updatedAt": "2026-12-18 11:19 MYT",
   "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -2745,30 +2745,10 @@
       "nameCn": "李威廉",
       "country": "CN",
       "total": "+23",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "86",
-        "61",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392338",
-      "pos": "T131",
-      "rankNum": 131,
-      "nameKr": "주호강",
-      "nameEn": "ZHU Haoqiang",
-      "nameCn": "朱浩强",
-      "country": "CN",
-      "total": "+23",
-      "thru": "13",
-      "rounds": [
-        "86",
-        "61",
+        "65",
         "-",
         "-"
       ],
@@ -2818,8 +2798,8 @@
     },
     {
       "playerCode": "392294",
-      "pos": "T140",
-      "rankNum": 140,
+      "pos": "T139",
+      "rankNum": 139,
       "nameKr": "금봉",
       "nameEn": "JIN Feng",
       "nameCn": "金峰",
@@ -2838,8 +2818,8 @@
     },
     {
       "playerCode": "392255",
-      "pos": "T140",
-      "rankNum": 140,
+      "pos": "T139",
+      "rankNum": 139,
       "nameKr": "김성수",
       "nameEn": "KIM Sungsoo",
       "nameCn": "金成洙",
@@ -2858,8 +2838,8 @@
     },
     {
       "playerCode": "392253",
-      "pos": "T140",
-      "rankNum": 140,
+      "pos": "T139",
+      "rankNum": 139,
       "nameKr": "원성준",
       "nameEn": "WON Sungjun",
       "nameCn": "元成俊",
@@ -2878,8 +2858,8 @@
     },
     {
       "playerCode": "392303",
-      "pos": "T143",
-      "rankNum": 143,
+      "pos": "T142",
+      "rankNum": 142,
       "nameKr": "박령",
       "nameEn": "BO Ning",
       "nameCn": "薄宁",
@@ -2898,8 +2878,8 @@
     },
     {
       "playerCode": "392330",
-      "pos": "T143",
-      "rankNum": 143,
+      "pos": "T142",
+      "rankNum": 142,
       "nameKr": "박정학",
       "nameEn": "PIAO Zhengxue",
       "nameCn": "朴政学",
@@ -2918,8 +2898,8 @@
     },
     {
       "playerCode": "392350",
-      "pos": "T143",
-      "rankNum": 143,
+      "pos": "T142",
+      "rankNum": 142,
       "nameKr": "유일복",
       "nameEn": "LIU Tianfu",
       "nameCn": "刘天福",
@@ -2933,6 +2913,26 @@
         "-"
       ],
       "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392338",
+      "pos": "T142",
+      "rankNum": 142,
+      "nameKr": "주호강",
+      "nameEn": "ZHU Haoqiang",
+      "nameCn": "朱浩强",
+      "country": "CN",
+      "total": "+25",
+      "thru": "14",
+      "rounds": [
+        "86",
+        "67",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
       "isCut": false,
       "isStar": false
     },
@@ -3025,10 +3025,10 @@
       "nameCn": "李彦平",
       "country": "CN",
       "total": "+28",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "88",
-        "64",
+        "68",
         "-",
         "-"
       ],
@@ -3257,29 +3257,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392340",
-      "pos": "162",
-      "rankNum": 162,
-      "nameKr": "전명삼",
-      "nameEn": "QUAN Mingsan",
-      "nameCn": "全明三",
-      "country": "CN",
-      "total": "+42",
-      "thru": "13",
-      "rounds": [
-        "99",
-        "67",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392375",
-      "pos": "163",
-      "rankNum": 163,
+      "pos": "T162",
+      "rankNum": 162,
       "nameKr": "선 믕",
       "nameEn": "SUN Meng",
       "nameCn": "孙梦",
@@ -3293,6 +3273,26 @@
         "-"
       ],
       "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392340",
+      "pos": "T162",
+      "rankNum": 162,
+      "nameKr": "전명삼",
+      "nameEn": "QUAN Mingsan",
+      "nameCn": "全明三",
+      "country": "CN",
+      "total": "+43",
+      "thru": "14",
+      "rounds": [
+        "99",
+        "72",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
       "isCut": false,
       "isStar": false
     },
