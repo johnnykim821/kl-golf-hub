@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 17:02 MYT",
+  "updatedAt": "2026-12-18 17:04 MYT",
   "sourceUpdatedAt": "2026-12-18T09:00:00.142189561Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -891,10 +891,10 @@
       "nameCn": "李成龙",
       "country": "CN",
       "total": "+11",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "82",
-        "17",
+        "21",
         "-",
         "-"
       ],
@@ -1011,10 +1011,10 @@
       "nameCn": "谭彪",
       "country": "CN",
       "total": "+12",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "84",
-        "16",
+        "20",
         "-",
         "-"
       ],
@@ -1191,10 +1191,10 @@
       "nameCn": "舒星",
       "country": "CN",
       "total": "+13",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "85",
-        "16",
+        "20",
         "-",
         "-"
       ],
@@ -1483,29 +1483,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392291",
-      "pos": "T71",
-      "rankNum": 71,
-      "nameKr": "황강",
-      "nameEn": "HUANG Gang",
-      "nameCn": "黄钢",
-      "country": "CN",
-      "total": "+15",
-      "thru": "4",
-      "rounds": [
-        "86",
-        "17",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392266",
-      "pos": "T74",
-      "rankNum": 74,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "SADOM Kaewkanjana",
       "nameEn": "SADOM Kaewkanjana",
       "nameCn": "考坎亚纳·沙多姆",
@@ -1524,8 +1504,8 @@
     },
     {
       "playerCode": "392277",
-      "pos": "T74",
-      "rankNum": 74,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "김강율",
       "nameEn": "KIM Kangyul",
       "nameCn": "金康律",
@@ -1544,8 +1524,8 @@
     },
     {
       "playerCode": "392446",
-      "pos": "T74",
-      "rankNum": 74,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "박민하",
       "nameEn": "PARK Min ha",
       "nameCn": "朴敏河",
@@ -1564,8 +1544,8 @@
     },
     {
       "playerCode": "392290",
-      "pos": "T74",
-      "rankNum": 74,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "악희봉",
       "nameEn": "YUE Xifeng",
       "nameCn": "岳喜锋",
@@ -1584,8 +1564,8 @@
     },
     {
       "playerCode": "392461",
-      "pos": "T74",
-      "rankNum": 74,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "요코미네 사쿠라",
       "nameEn": "YOKOMINE Sakura",
       "nameCn": "横峯樱",
@@ -1604,8 +1584,8 @@
     },
     {
       "playerCode": "392316",
-      "pos": "T74",
-      "rankNum": 74,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "위일우",
       "nameEn": "WEI Tianyou",
       "nameCn": "韦天佑",
@@ -1624,8 +1604,8 @@
     },
     {
       "playerCode": "392448",
-      "pos": "T74",
-      "rankNum": 74,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "이주미",
       "nameEn": "LEE Joomi",
       "nameCn": "李珠美",
@@ -1644,8 +1624,8 @@
     },
     {
       "playerCode": "392262",
-      "pos": "T74",
-      "rankNum": 74,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "장유빈",
       "nameEn": "JANG Yubin",
       "nameCn": "张裕彬",
@@ -1664,8 +1644,8 @@
     },
     {
       "playerCode": "392300",
-      "pos": "T74",
-      "rankNum": 74,
+      "pos": "T73",
+      "rankNum": 73,
       "nameKr": "조지우",
       "nameEn": "ZHAO Zhiyu",
       "nameCn": "赵祉瑀",
@@ -1675,6 +1655,26 @@
       "rounds": [
         "84",
         "35",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392291",
+      "pos": "T73",
+      "rankNum": 73,
+      "nameKr": "황강",
+      "nameEn": "HUANG Gang",
+      "nameCn": "黄钢",
+      "country": "CN",
+      "total": "+16",
+      "thru": "5",
+      "rounds": [
+        "86",
+        "22",
         "-",
         "-"
       ],
