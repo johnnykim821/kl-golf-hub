@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 16:52 MYT",
+  "updatedAt": "2026-12-18 16:54 MYT",
   "sourceUpdatedAt": "2026-12-18T07:00:02.704697082Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -205,10 +205,10 @@
       "nameCn": "彭博",
       "country": "CN",
       "total": "+1",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "75",
-        "65",
+        "70",
         "-",
         "-"
       ],
@@ -1337,6 +1337,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392288",
+      "pos": "T65",
+      "rankNum": 65,
+      "nameKr": "금룡철",
+      "nameEn": "JIN Longzhe",
+      "nameCn": "金龙哲",
+      "country": "CN",
+      "total": "+14",
+      "thru": "6",
+      "rounds": [
+        "84",
+        "25",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392312",
       "pos": "T65",
       "rankNum": 65,
@@ -1397,29 +1417,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392288",
-      "pos": "T69",
-      "rankNum": 69,
-      "nameKr": "금룡철",
-      "nameEn": "JIN Longzhe",
-      "nameCn": "金龙哲",
-      "country": "CN",
-      "total": "+15",
-      "thru": "5",
-      "rounds": [
-        "84",
-        "23",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392446",
-      "pos": "T69",
-      "rankNum": 69,
+      "pos": "T70",
+      "rankNum": 70,
       "nameKr": "박민하",
       "nameEn": "PARK Min ha",
       "nameCn": "朴敏河",
@@ -1438,8 +1438,8 @@
     },
     {
       "playerCode": "392306",
-      "pos": "T69",
-      "rankNum": 69,
+      "pos": "T70",
+      "rankNum": 70,
       "nameKr": "왕초",
       "nameEn": "WANG Xiao",
       "nameCn": "王肖",
@@ -1458,8 +1458,8 @@
     },
     {
       "playerCode": "392295",
-      "pos": "T69",
-      "rankNum": 69,
+      "pos": "T70",
+      "rankNum": 70,
       "nameKr": "유강",
       "nameEn": "LIU Qiang",
       "nameCn": "刘强",
@@ -1478,8 +1478,8 @@
     },
     {
       "playerCode": "392291",
-      "pos": "T69",
-      "rankNum": 69,
+      "pos": "T70",
+      "rankNum": 70,
       "nameKr": "황강",
       "nameEn": "HUANG Gang",
       "nameCn": "黄钢",
@@ -1617,6 +1617,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392448",
+      "pos": "T74",
+      "rankNum": 74,
+      "nameKr": "이주미",
+      "nameEn": "LEE Joomi",
+      "nameCn": "李珠美",
+      "country": "KR",
+      "total": "+16",
+      "thru": "F",
+      "rounds": [
+        "86",
+        "74",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392262",
       "pos": "T74",
       "rankNum": 74,
@@ -1658,8 +1678,8 @@
     },
     {
       "playerCode": "392345",
-      "pos": "T82",
-      "rankNum": 82,
+      "pos": "T83",
+      "rankNum": 83,
       "nameKr": "고빈",
       "nameEn": "GAO Bin",
       "nameCn": "高斌",
@@ -1678,8 +1698,8 @@
     },
     {
       "playerCode": "392358",
-      "pos": "T82",
-      "rankNum": 82,
+      "pos": "T83",
+      "rankNum": 83,
       "nameKr": "금진성",
       "nameEn": "JIN Chenxing",
       "nameCn": "金辰星",
@@ -1698,8 +1718,8 @@
     },
     {
       "playerCode": "392314",
-      "pos": "T82",
-      "rankNum": 82,
+      "pos": "T83",
+      "rankNum": 83,
       "nameKr": "나시나",
       "nameEn": "LUO Xinlang",
       "nameCn": "罗新浪",
@@ -1718,8 +1738,8 @@
     },
     {
       "playerCode": "392337",
-      "pos": "T82",
-      "rankNum": 82,
+      "pos": "T83",
+      "rankNum": 83,
       "nameKr": "나위",
       "nameEn": "LUO Wei",
       "nameCn": "罗伟",
@@ -1738,8 +1758,8 @@
     },
     {
       "playerCode": "392366",
-      "pos": "T82",
-      "rankNum": 82,
+      "pos": "T83",
+      "rankNum": 83,
       "nameKr": "당위",
       "nameEn": "TANG Wei",
       "nameCn": "唐伟",
@@ -1758,8 +1778,8 @@
     },
     {
       "playerCode": "392302",
-      "pos": "T82",
-      "rankNum": 82,
+      "pos": "T83",
+      "rankNum": 83,
       "nameKr": "오적",
       "nameEn": "WU Di",
       "nameCn": "吴迪",
@@ -1777,18 +1797,18 @@
       "isStar": false
     },
     {
-      "playerCode": "392448",
-      "pos": "T82",
-      "rankNum": 82,
-      "nameKr": "이주미",
-      "nameEn": "LEE Joomi",
-      "nameCn": "李珠美",
+      "playerCode": "392245",
+      "pos": "T83",
+      "rankNum": 83,
+      "nameKr": "전재한",
+      "nameEn": "CHUN Jaehan",
+      "nameCn": "全在汉",
       "country": "KR",
       "total": "+17",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
-        "86",
-        "70",
+        "78",
+        "83",
         "-",
         "-"
       ],
@@ -1798,8 +1818,8 @@
     },
     {
       "playerCode": "392307",
-      "pos": "T82",
-      "rankNum": 82,
+      "pos": "T83",
+      "rankNum": 83,
       "nameKr": "팽효빈",
       "nameEn": "PENG Xiaobin",
       "nameCn": "彭晓彬",
@@ -1817,9 +1837,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392353",
+      "pos": "T91",
+      "rankNum": 91,
+      "nameKr": "노문룡",
+      "nameEn": "LU Wenlong",
+      "nameCn": "卢文龙",
+      "country": "CN",
+      "total": "+18",
+      "thru": "F",
+      "rounds": [
+        "81",
+        "81",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392454",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "리우 유",
       "nameEn": "LIU Yu",
       "nameCn": "刘钰",
@@ -1838,8 +1878,8 @@
     },
     {
       "playerCode": "392270",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "신타로 수야마",
       "nameEn": "SUYAMA Sinataro",
       "nameCn": "巣山真太郎",
@@ -1858,8 +1898,8 @@
     },
     {
       "playerCode": "392335",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "장명초",
       "nameEn": "ZHANG Mingchu",
       "nameCn": "张明初",
@@ -1877,29 +1917,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392245",
-      "pos": "T90",
-      "rankNum": 90,
-      "nameKr": "전재한",
-      "nameEn": "CHUN Jaehan",
-      "nameCn": "全在汉",
-      "country": "KR",
-      "total": "+18",
-      "thru": "17",
-      "rounds": [
-        "78",
-        "79",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392466",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "전홍하",
       "nameEn": "QIAN Hongxia",
       "nameCn": "钱红霞",
@@ -1918,8 +1938,8 @@
     },
     {
       "playerCode": "392361",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "조삼수",
       "nameEn": "CAO Senshou",
       "nameCn": "曹森首",
@@ -1938,8 +1958,8 @@
     },
     {
       "playerCode": "392351",
-      "pos": "T96",
-      "rankNum": 96,
+      "pos": "T97",
+      "rankNum": 97,
       "nameKr": "고량량",
       "nameEn": "GU Liangliang",
       "nameCn": "顾亮亮",
@@ -1957,29 +1977,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392353",
-      "pos": "T96",
-      "rankNum": 96,
-      "nameKr": "노문룡",
-      "nameEn": "LU Wenlong",
-      "nameCn": "卢文龙",
-      "country": "CN",
-      "total": "+19",
-      "thru": "17",
-      "rounds": [
-        "81",
-        "77",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392320",
-      "pos": "T96",
-      "rankNum": 96,
+      "pos": "T97",
+      "rankNum": 97,
       "nameKr": "대군",
       "nameEn": "DAI Jun",
       "nameCn": "代军",
@@ -1998,8 +1998,8 @@
     },
     {
       "playerCode": "392315",
-      "pos": "T96",
-      "rankNum": 96,
+      "pos": "T97",
+      "rankNum": 97,
       "nameKr": "동장문",
       "nameEn": "TONG Zhangwen",
       "nameCn": "童张文",
@@ -2018,8 +2018,8 @@
     },
     {
       "playerCode": "392355",
-      "pos": "T96",
-      "rankNum": 96,
+      "pos": "T97",
+      "rankNum": 97,
       "nameKr": "석진",
       "nameEn": "SHI Zhen",
       "nameCn": "石震",
