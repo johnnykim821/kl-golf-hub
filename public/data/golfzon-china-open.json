@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 17:48 MYT",
+  "updatedAt": "2026-12-18 17:49 MYT",
   "sourceUpdatedAt": "2026-12-18T09:00:00.142189561Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1051,10 +1051,10 @@
       "nameCn": "武迪",
       "country": "CN",
       "total": "+13",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "82",
-        "47",
+        "50",
         "-",
         "-"
       ],
@@ -1351,10 +1351,10 @@
       "nameCn": "韦天佑",
       "country": "CN",
       "total": "+15",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "85",
-        "46",
+        "49",
         "-",
         "-"
       ],
@@ -2211,10 +2211,10 @@
       "nameCn": "张郁文",
       "country": "CN",
       "total": "+21",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "85",
-        "52",
+        "55",
         "-",
         "-"
       ],
@@ -2823,6 +2823,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392303",
+      "pos": "T139",
+      "rankNum": 139,
+      "nameKr": "박령",
+      "nameEn": "BO Ning",
+      "nameCn": "薄宁",
+      "country": "CN",
+      "total": "+30",
+      "thru": "12",
+      "rounds": [
+        "97",
+        "52",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392254",
       "pos": "T139",
       "rankNum": 139,
@@ -2843,29 +2863,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392303",
-      "pos": "T141",
-      "rankNum": 141,
-      "nameKr": "박령",
-      "nameEn": "BO Ning",
-      "nameCn": "薄宁",
-      "country": "CN",
-      "total": "+31",
-      "thru": "11",
-      "rounds": [
-        "97",
-        "50",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392474",
-      "pos": "T141",
-      "rankNum": 141,
+      "pos": "T142",
+      "rankNum": 142,
       "nameKr": "여지방",
       "nameEn": "LV Zhifang",
       "nameCn": "吕志芳",
@@ -2884,8 +2884,8 @@
     },
     {
       "playerCode": "392253",
-      "pos": "T141",
-      "rankNum": 141,
+      "pos": "T142",
+      "rankNum": 142,
       "nameKr": "원성준",
       "nameEn": "WON Sungjun",
       "nameCn": "元成俊",
