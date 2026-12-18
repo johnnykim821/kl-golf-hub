@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 19:31 MYT",
+  "updatedAt": "2026-12-18 19:32 MYT",
   "sourceUpdatedAt": "2026-12-18T11:21:55.111513910Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1591,10 +1591,10 @@
       "nameCn": "岳喜锋",
       "country": "CN",
       "total": "+18",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "85",
-        "68",
+        "72",
         "-",
         "-"
       ],
@@ -2051,30 +2051,10 @@
       "nameCn": "金龙哲",
       "country": "CN",
       "total": "+21",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "84",
-        "72",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392277",
-      "pos": "T99",
-      "rankNum": 99,
-      "nameKr": "김강율",
-      "nameEn": "KIM Kangyul",
-      "nameCn": "金康律",
-      "country": "ID",
-      "total": "+21",
-      "thru": "16",
-      "rounds": [
-        "87",
-        "69",
+        "76",
         "-",
         "-"
       ],
@@ -2163,9 +2143,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392277",
+      "pos": "T106",
+      "rankNum": 106,
+      "nameKr": "김강율",
+      "nameEn": "KIM Kangyul",
+      "nameCn": "金康律",
+      "country": "ID",
+      "total": "+22",
+      "thru": "17",
+      "rounds": [
+        "87",
+        "74",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392312",
-      "pos": "T107",
-      "rankNum": 107,
+      "pos": "T106",
+      "rankNum": 106,
       "nameKr": "시위령",
       "nameEn": "CHAI Weining",
       "nameCn": "柴伟宁",
@@ -2184,8 +2184,8 @@
     },
     {
       "playerCode": "392339",
-      "pos": "T107",
-      "rankNum": 107,
+      "pos": "T106",
+      "rankNum": 106,
       "nameKr": "이위렴",
       "nameEn": "LI Weilian",
       "nameCn": "李威廉",
@@ -2763,26 +2763,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392256",
-      "pos": "T136",
-      "rankNum": 136,
-      "nameKr": "박세중",
-      "nameEn": "PARK Sejoong",
-      "nameCn": "朴世中",
-      "country": "KR",
-      "total": "+32",
-      "thru": "16",
-      "rounds": [
-        "92",
-        "75",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392301",
       "pos": "T136",
       "rankNum": 136,
@@ -2804,8 +2784,8 @@
     },
     {
       "playerCode": "392329",
-      "pos": "T139",
-      "rankNum": 139,
+      "pos": "T138",
+      "rankNum": 138,
       "nameKr": "강지원",
       "nameEn": "KANG Zhiyuan",
       "nameCn": "康志远",
@@ -2823,9 +2803,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392256",
+      "pos": "T138",
+      "rankNum": 138,
+      "nameKr": "박세중",
+      "nameEn": "PARK Sejoong",
+      "nameCn": "朴世中",
+      "country": "KR",
+      "total": "+33",
+      "thru": "17",
+      "rounds": [
+        "92",
+        "80",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392341",
-      "pos": "T139",
-      "rankNum": 139,
+      "pos": "T138",
+      "rankNum": 138,
       "nameKr": "이언평",
       "nameEn": "LI Yanping",
       "nameCn": "李彦平",
@@ -2844,8 +2844,8 @@
     },
     {
       "playerCode": "392254",
-      "pos": "T139",
-      "rankNum": 139,
+      "pos": "T138",
+      "rankNum": 138,
       "nameKr": "정청",
       "nameEn": "JEONG Cheong",
       "nameCn": "郑清",
