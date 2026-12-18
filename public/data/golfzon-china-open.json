@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 10:19 MYT",
+  "updatedAt": "2026-12-18 10:21 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -2357,26 +2357,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392349",
-      "pos": "T117",
-      "rankNum": 117,
-      "nameKr": "만치동",
-      "nameEn": "WAN Zhidong",
-      "nameCn": "万治东",
-      "country": "CN",
-      "total": "+18",
-      "thru": "12",
-      "rounds": [
-        "92",
-        "45",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392346",
       "pos": "T117",
       "rankNum": 117,
@@ -2385,10 +2365,10 @@
       "nameCn": "易波",
       "country": "CN",
       "total": "+18",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "80",
-        "57",
+        "62",
         "-",
         "-"
       ],
@@ -2438,8 +2418,8 @@
     },
     {
       "playerCode": "392263",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "류 명새",
       "nameEn": "RYU MyoungSae",
       "nameCn": "柳明岁",
@@ -2457,9 +2437,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392349",
+      "pos": "T120",
+      "rankNum": 120,
+      "nameKr": "만치동",
+      "nameEn": "WAN Zhidong",
+      "nameCn": "万治东",
+      "country": "CN",
+      "total": "+19",
+      "thru": "13",
+      "rounds": [
+        "92",
+        "51",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392378",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "왕 레이",
       "nameEn": "WANG Lei",
       "nameCn": "王磊",
@@ -2478,8 +2478,8 @@
     },
     {
       "playerCode": "392339",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "이위렴",
       "nameEn": "LI Weilian",
       "nameCn": "李威廉",
@@ -2498,8 +2498,8 @@
     },
     {
       "playerCode": "392254",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "정청",
       "nameEn": "JEONG Cheong",
       "nameCn": "郑清",
@@ -2805,10 +2805,10 @@
       "nameCn": "刘天福",
       "country": "CN",
       "total": "+23",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "88",
-        "54",
+        "59",
         "-",
         "-"
       ],
@@ -3198,7 +3198,7 @@
     },
     {
       "playerCode": "392332",
-      "pos": "T159",
+      "pos": "159",
       "rankNum": 159,
       "nameKr": "당신문",
       "nameEn": "TANG Xinwen",
@@ -3218,17 +3218,17 @@
     },
     {
       "playerCode": "392347",
-      "pos": "T159",
-      "rankNum": 159,
+      "pos": "160",
+      "rankNum": 160,
       "nameKr": "이학성",
       "nameEn": "LI Xuecheng",
       "nameCn": "李学成",
       "country": "CN",
-      "total": "+34",
-      "thru": "12",
+      "total": "+35",
+      "thru": "13",
       "rounds": [
         "96",
-        "57",
+        "63",
         "-",
         "-"
       ],
