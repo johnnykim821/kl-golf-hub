@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 20:28 MYT",
+  "updatedAt": "2026-12-18 20:29 MYT",
   "sourceUpdatedAt": "2026-12-18T11:55:01.453777494Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -251,7 +251,7 @@
       "nameCn": "沈贤佑",
       "country": "KR",
       "total": "+2",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "71",
         "66",
@@ -491,10 +491,10 @@
       "nameCn": "廉敦雄",
       "country": "KR",
       "total": "+7",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "76",
-        "66",
+        "70",
         "-",
         "-"
       ],
@@ -1431,10 +1431,10 @@
       "nameCn": "久世夏乃香",
       "country": "JP",
       "total": "+17",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "78",
-        "74",
+        "78",
         "-",
         "-"
       ],
@@ -1903,6 +1903,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392268",
+      "pos": "T94",
+      "rankNum": 94,
+      "nameKr": "KEVIN Akbar",
+      "nameEn": "KEVIN Akbar",
+      "nameCn": "阿克巴・凯文・凯撒里奥",
+      "country": "ID",
+      "total": "+21",
+      "thru": "17",
+      "rounds": [
+        "92",
+        "68",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392288",
       "pos": "T94",
       "rankNum": 94,
@@ -2023,29 +2043,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392268",
-      "pos": "T100",
-      "rankNum": 100,
-      "nameKr": "KEVIN Akbar",
-      "nameEn": "KEVIN Akbar",
-      "nameCn": "阿克巴・凯文・凯撒里奥",
-      "country": "ID",
-      "total": "+22",
-      "thru": "16",
-      "rounds": [
-        "92",
-        "65",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392339",
-      "pos": "T100",
-      "rankNum": 100,
+      "pos": "101",
+      "rankNum": 101,
       "nameKr": "이위렴",
       "nameEn": "LI Weilian",
       "nameCn": "李威廉",
