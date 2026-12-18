@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 17:14 MYT",
+  "updatedAt": "2026-12-18 17:15 MYT",
   "sourceUpdatedAt": "2026-12-18T09:00:00.142189561Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1591,10 +1591,10 @@
       "nameCn": "朴敏河",
       "country": "KR",
       "total": "+16",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "83",
-        "32",
+        "36",
         "-",
         "-"
       ],
@@ -1763,6 +1763,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392320",
+      "pos": "T83",
+      "rankNum": 83,
+      "nameKr": "대군",
+      "nameEn": "DAI Jun",
+      "nameCn": "代军",
+      "country": "CN",
+      "total": "+17",
+      "thru": "8",
+      "rounds": [
+        "86",
+        "34",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392302",
       "pos": "T83",
       "rankNum": 83,
@@ -1824,8 +1844,8 @@
     },
     {
       "playerCode": "392353",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "노문룡",
       "nameEn": "LU Wenlong",
       "nameCn": "卢文龙",
@@ -1843,29 +1863,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392320",
-      "pos": "T90",
-      "rankNum": 90,
-      "nameKr": "대군",
-      "nameEn": "DAI Jun",
-      "nameCn": "代军",
-      "country": "CN",
-      "total": "+18",
-      "thru": "7",
-      "rounds": [
-        "86",
-        "31",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392454",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "리우 유",
       "nameEn": "LIU Yu",
       "nameCn": "刘钰",
@@ -1884,8 +1884,8 @@
     },
     {
       "playerCode": "392270",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "신타로 수야마",
       "nameEn": "SUYAMA Sinataro",
       "nameCn": "巣山真太郎",
@@ -1904,8 +1904,8 @@
     },
     {
       "playerCode": "392335",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "장명초",
       "nameEn": "ZHANG Mingchu",
       "nameCn": "张明初",
@@ -1924,8 +1924,8 @@
     },
     {
       "playerCode": "392466",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "전홍하",
       "nameEn": "QIAN Hongxia",
       "nameCn": "钱红霞",
@@ -1944,8 +1944,8 @@
     },
     {
       "playerCode": "392361",
-      "pos": "T90",
-      "rankNum": 90,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "조삼수",
       "nameEn": "CAO Senshou",
       "nameCn": "曹森首",
@@ -2851,10 +2851,10 @@
       "nameCn": "郑清",
       "country": "KR",
       "total": "+29",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "91",
-        "37",
+        "41",
         "-",
         "-"
       ],
@@ -2923,26 +2923,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392255",
-      "pos": "T144",
-      "rankNum": 144,
-      "nameKr": "김성수",
-      "nameEn": "KIM Sungsoo",
-      "nameCn": "金成洙",
-      "country": "KR",
-      "total": "+33",
-      "thru": "7",
-      "rounds": [
-        "96",
-        "36",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392463",
       "pos": "T144",
       "rankNum": 144,
@@ -2984,8 +2964,8 @@
     },
     {
       "playerCode": "392369",
-      "pos": "148",
-      "rankNum": 148,
+      "pos": "147",
+      "rankNum": 147,
       "nameKr": "이의",
       "nameEn": "LI Yi",
       "nameCn": "李仪",
@@ -3003,9 +2983,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392255",
+      "pos": "T148",
+      "rankNum": 148,
+      "nameKr": "김성수",
+      "nameEn": "KIM Sungsoo",
+      "nameCn": "金成洙",
+      "country": "KR",
+      "total": "+35",
+      "thru": "8",
+      "rounds": [
+        "96",
+        "42",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392263",
-      "pos": "149",
-      "rankNum": 149,
+      "pos": "T148",
+      "rankNum": 148,
       "nameKr": "류 명새",
       "nameEn": "RYU MyoungSae",
       "nameCn": "柳明岁",
