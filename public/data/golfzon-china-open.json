@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 11:43 MYT",
+  "updatedAt": "2026-12-18 11:44 MYT",
   "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -2625,10 +2625,10 @@
       "nameCn": "杨艳光",
       "country": "CN",
       "total": "+23",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "91",
-        "71",
+        "76",
         "-",
         "-"
       ],
@@ -3097,28 +3097,8 @@
       "isStar": false
     },
     {
-      "playerCode": "392329",
-      "pos": "T154",
-      "rankNum": 154,
-      "nameKr": "강지원",
-      "nameEn": "KANG Zhiyuan",
-      "nameCn": "康志远",
-      "country": "CN",
-      "total": "+32",
-      "thru": "17",
-      "rounds": [
-        "88",
-        "83",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392341",
-      "pos": "T154",
+      "pos": "154",
       "rankNum": 154,
       "nameKr": "이언평",
       "nameEn": "LI Yanping",
@@ -3129,6 +3109,26 @@
       "rounds": [
         "88",
         "79",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392329",
+      "pos": "155",
+      "rankNum": 155,
+      "nameKr": "강지원",
+      "nameEn": "KANG Zhiyuan",
+      "nameCn": "康志远",
+      "country": "CN",
+      "total": "+33",
+      "thru": "F",
+      "rounds": [
+        "88",
+        "89",
         "-",
         "-"
       ],
@@ -3198,17 +3198,17 @@
     },
     {
       "playerCode": "392332",
-      "pos": "T159",
+      "pos": "159",
       "rankNum": 159,
       "nameKr": "당신문",
       "nameEn": "TANG Xinwen",
       "nameCn": "唐新文",
       "country": "CN",
-      "total": "+39",
-      "thru": "17",
+      "total": "+38",
+      "thru": "F",
       "rounds": [
         "99",
-        "79",
+        "83",
         "-",
         "-"
       ],
@@ -3218,8 +3218,8 @@
     },
     {
       "playerCode": "392371",
-      "pos": "T159",
-      "rankNum": 159,
+      "pos": "T160",
+      "rankNum": 160,
       "nameKr": "왕운",
       "nameEn": "WANG Yun",
       "nameCn": "汪云",
@@ -3238,8 +3238,8 @@
     },
     {
       "playerCode": "392334",
-      "pos": "T159",
-      "rankNum": 159,
+      "pos": "T160",
+      "rankNum": 160,
       "nameKr": "주곤성",
       "nameEn": "ZHU Kuncheng",
       "nameCn": "朱堃诚",
