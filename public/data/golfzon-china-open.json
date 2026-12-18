@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 11:57 MYT",
+  "updatedAt": "2026-12-18 11:59 MYT",
   "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -445,10 +445,10 @@
       "nameCn": "刘一一",
       "country": "CN",
       "total": "+4",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "75",
-        "53",
+        "57",
         "-",
         "-"
       ],
@@ -605,10 +605,10 @@
       "nameCn": "李成勋",
       "country": "KR",
       "total": "+5",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "77",
-        "52",
+        "56",
         "-",
         "-"
       ],
@@ -2177,28 +2177,8 @@
       "isStar": false
     },
     {
-      "playerCode": "392270",
-      "pos": "T108",
-      "rankNum": 108,
-      "nameKr": "신타로 수야마",
-      "nameEn": "SUYAMA Sinataro",
-      "nameCn": "巣山真太郎",
-      "country": "JP",
-      "total": "+18",
-      "thru": "13",
-      "rounds": [
-        "88",
-        "54",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392321",
-      "pos": "T108",
+      "pos": "108",
       "rankNum": 108,
       "nameKr": "왕일걸",
       "nameEn": "WANG Tianjie",
@@ -2218,8 +2198,8 @@
     },
     {
       "playerCode": "392351",
-      "pos": "T110",
-      "rankNum": 110,
+      "pos": "T109",
+      "rankNum": 109,
       "nameKr": "고량량",
       "nameEn": "GU Liangliang",
       "nameCn": "顾亮亮",
@@ -2238,8 +2218,8 @@
     },
     {
       "playerCode": "392355",
-      "pos": "T110",
-      "rankNum": 110,
+      "pos": "T109",
+      "rankNum": 109,
       "nameKr": "석진",
       "nameEn": "SHI Zhen",
       "nameCn": "石震",
@@ -2258,8 +2238,8 @@
     },
     {
       "playerCode": "392370",
-      "pos": "T110",
-      "rankNum": 110,
+      "pos": "T109",
+      "rankNum": 109,
       "nameKr": "설가",
       "nameEn": "XUE Ge",
       "nameCn": "薛舸",
@@ -2277,9 +2257,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392270",
+      "pos": "T109",
+      "rankNum": 109,
+      "nameKr": "신타로 수야마",
+      "nameEn": "SUYAMA Sinataro",
+      "nameCn": "巣山真太郎",
+      "country": "JP",
+      "total": "+19",
+      "thru": "14",
+      "rounds": [
+        "88",
+        "59",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392254",
-      "pos": "T110",
-      "rankNum": 110,
+      "pos": "T109",
+      "rankNum": 109,
       "nameKr": "정청",
       "nameEn": "JEONG Cheong",
       "nameCn": "郑清",
@@ -2898,17 +2898,17 @@
     },
     {
       "playerCode": "392330",
-      "pos": "144",
+      "pos": "T144",
       "rankNum": 144,
       "nameKr": "박정학",
       "nameEn": "PIAO Zhengxue",
       "nameCn": "朴政学",
       "country": "CN",
-      "total": "+26",
-      "thru": "13",
+      "total": "+27",
+      "thru": "14",
       "rounds": [
         "88",
-        "62",
+        "67",
         "-",
         "-"
       ],
@@ -2918,8 +2918,8 @@
     },
     {
       "playerCode": "392338",
-      "pos": "145",
-      "rankNum": 145,
+      "pos": "T144",
+      "rankNum": 144,
       "nameKr": "주호강",
       "nameEn": "ZHU Haoqiang",
       "nameCn": "朱浩强",
