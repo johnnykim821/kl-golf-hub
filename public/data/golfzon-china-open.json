@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 09:54 MYT",
+  "updatedAt": "2026-12-18 09:55 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -2445,10 +2445,10 @@
       "nameCn": "万治东",
       "country": "CN",
       "total": "+18",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "92",
-        "38",
+        "42",
         "-",
         "-"
       ],
@@ -2485,10 +2485,10 @@
       "nameCn": "易波",
       "country": "CN",
       "total": "+18",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "80",
-        "50",
+        "54",
         "-",
         "-"
       ],
@@ -2637,26 +2637,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392350",
-      "pos": "T129",
-      "rankNum": 129,
-      "nameKr": "유일복",
-      "nameEn": "LIU Tianfu",
-      "nameCn": "刘天福",
-      "country": "CN",
-      "total": "+20",
-      "thru": "10",
-      "rounds": [
-        "88",
-        "44",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392352",
       "pos": "T129",
       "rankNum": 129,
@@ -2718,8 +2698,8 @@
     },
     {
       "playerCode": "392363",
-      "pos": "T135",
-      "rankNum": 135,
+      "pos": "T134",
+      "rankNum": 134,
       "nameKr": "손천",
       "nameEn": "SUN Chuan",
       "nameCn": "孙川",
@@ -2738,8 +2718,8 @@
     },
     {
       "playerCode": "392275",
-      "pos": "T135",
-      "rankNum": 135,
+      "pos": "T134",
+      "rankNum": 134,
       "nameKr": "오규진",
       "nameEn": "OH Kyujin",
       "nameCn": "吴奎珍",
@@ -2758,8 +2738,8 @@
     },
     {
       "playerCode": "392341",
-      "pos": "T135",
-      "rankNum": 135,
+      "pos": "T134",
+      "rankNum": 134,
       "nameKr": "이언평",
       "nameEn": "LI Yanping",
       "nameCn": "李彦平",
@@ -2778,8 +2758,8 @@
     },
     {
       "playerCode": "392331",
-      "pos": "138",
-      "rankNum": 138,
+      "pos": "T137",
+      "rankNum": 137,
       "nameKr": "양염광",
       "nameEn": "YANG Yanguang",
       "nameCn": "杨艳光",
@@ -2793,6 +2773,26 @@
         "-"
       ],
       "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392350",
+      "pos": "T137",
+      "rankNum": 137,
+      "nameKr": "유일복",
+      "nameEn": "LIU Tianfu",
+      "nameCn": "刘天福",
+      "country": "CN",
+      "total": "+22",
+      "thru": "11",
+      "rounds": [
+        "88",
+        "50",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
       "isCut": false,
       "isStar": false
     },
@@ -3225,10 +3225,10 @@
       "nameCn": "李学成",
       "country": "CN",
       "total": "+33",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "96",
-        "49",
+        "53",
         "-",
         "-"
       ],
