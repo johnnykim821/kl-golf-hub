@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 09:29 MYT",
+  "updatedAt": "2026-12-18 09:32 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -1765,10 +1765,10 @@
       "nameCn": "李统勋",
       "country": "CN",
       "total": "+12",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "81",
-        "34",
+        "39",
         "-",
         "-"
       ],
@@ -2357,26 +2357,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392327",
-      "pos": "T116",
-      "rankNum": 116,
-      "nameKr": "원쟁",
-      "nameEn": "YUAN Zheng",
-      "nameCn": "袁峥",
-      "country": "CN",
-      "total": "+16",
-      "thru": "8",
-      "rounds": [
-        "85",
-        "34",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392374",
       "pos": "T116",
       "rankNum": 116,
@@ -2398,8 +2378,8 @@
     },
     {
       "playerCode": "392264",
-      "pos": "T119",
-      "rankNum": 119,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "Cheng Chi",
       "nameEn": "Cheng Chi",
       "nameCn": "程驰",
@@ -2418,8 +2398,8 @@
     },
     {
       "playerCode": "392351",
-      "pos": "T119",
-      "rankNum": 119,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "고량량",
       "nameEn": "GU Liangliang",
       "nameCn": "顾亮亮",
@@ -2438,8 +2418,8 @@
     },
     {
       "playerCode": "392330",
-      "pos": "T119",
-      "rankNum": 119,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "박정학",
       "nameEn": "PIAO Zhengxue",
       "nameCn": "朴政学",
@@ -2458,8 +2438,8 @@
     },
     {
       "playerCode": "392346",
-      "pos": "T119",
-      "rankNum": 119,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "역파",
       "nameEn": "YI Bo",
       "nameCn": "易波",
@@ -2477,9 +2457,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392327",
+      "pos": "T118",
+      "rankNum": 118,
+      "nameKr": "원쟁",
+      "nameEn": "YUAN Zheng",
+      "nameCn": "袁峥",
+      "country": "CN",
+      "total": "+17",
+      "thru": "9",
+      "rounds": [
+        "85",
+        "40",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392339",
-      "pos": "T119",
-      "rankNum": 119,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "이위렴",
       "nameEn": "LI Weilian",
       "nameCn": "李威廉",
@@ -3118,7 +3118,7 @@
     },
     {
       "playerCode": "392463",
-      "pos": "T155",
+      "pos": "155",
       "rankNum": 155,
       "nameKr": "예려민",
       "nameEn": "RUI Limin",
@@ -3137,38 +3137,18 @@
       "isStar": false
     },
     {
-      "playerCode": "392328",
-      "pos": "T155",
-      "rankNum": 155,
-      "nameKr": "황추파",
-      "nameEn": "HUANG Qiubo",
-      "nameCn": "黄秋波",
-      "country": "CN",
-      "total": "+28",
-      "thru": "8",
-      "rounds": [
-        "95",
-        "36",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392325",
-      "pos": "157",
-      "rankNum": 157,
+      "pos": "T156",
+      "rankNum": 156,
       "nameKr": "신해용",
       "nameEn": "SHEN Haiyong",
       "nameCn": "慎海勇",
       "country": "CN",
-      "total": "+29",
-      "thru": "8",
+      "total": "+30",
+      "thru": "9",
       "rounds": [
         "94",
-        "38",
+        "44",
         "-",
         "-"
       ],
@@ -3178,8 +3158,8 @@
     },
     {
       "playerCode": "392269",
-      "pos": "158",
-      "rankNum": 158,
+      "pos": "T156",
+      "rankNum": 156,
       "nameKr": "테라 유",
       "nameEn": "TERA You",
       "nameCn": "寺优",
@@ -3193,6 +3173,26 @@
         "-"
       ],
       "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392328",
+      "pos": "T156",
+      "rankNum": 156,
+      "nameKr": "황추파",
+      "nameEn": "HUANG Qiubo",
+      "nameCn": "黄秋波",
+      "country": "CN",
+      "total": "+30",
+      "thru": "9",
+      "rounds": [
+        "95",
+        "43",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
       "isCut": false,
       "isStar": false
     },
