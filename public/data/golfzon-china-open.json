@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 10:31 MYT",
+  "updatedAt": "2026-12-18 10:32 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -2765,10 +2765,10 @@
       "nameCn": "杨艳光",
       "country": "CN",
       "total": "+23",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "91",
-        "52",
+        "56",
         "-",
         "-"
       ],
@@ -3105,10 +3105,10 @@
       "nameCn": "康志远",
       "country": "CN",
       "total": "+30",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "88",
-        "62",
+        "66",
         "-",
         "-"
       ],
@@ -3198,17 +3198,17 @@
     },
     {
       "playerCode": "392332",
-      "pos": "159",
+      "pos": "T159",
       "rankNum": 159,
       "nameKr": "당신문",
       "nameEn": "TANG Xinwen",
       "nameCn": "唐新文",
       "country": "CN",
-      "total": "+34",
-      "thru": "12",
+      "total": "+35",
+      "thru": "13",
       "rounds": [
         "99",
-        "55",
+        "60",
         "-",
         "-"
       ],
@@ -3218,8 +3218,8 @@
     },
     {
       "playerCode": "392347",
-      "pos": "160",
-      "rankNum": 160,
+      "pos": "T159",
+      "rankNum": 159,
       "nameKr": "이학성",
       "nameEn": "LI Xuecheng",
       "nameCn": "李学成",
