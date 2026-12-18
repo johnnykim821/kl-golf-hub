@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 11:09 MYT",
+  "updatedAt": "2026-12-18 11:10 MYT",
   "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -2265,10 +2265,10 @@
       "nameCn": "欧阳文康",
       "country": "CN",
       "total": "+18",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "83",
-        "43",
+        "47",
         "-",
         "-"
       ],
@@ -2585,10 +2585,10 @@
       "nameCn": "张锦阳",
       "country": "CN",
       "total": "+21",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "86",
-        "43",
+        "47",
         "-",
         "-"
       ],
@@ -2598,7 +2598,7 @@
     },
     {
       "playerCode": "392367",
-      "pos": "T129",
+      "pos": "129",
       "rankNum": 129,
       "nameKr": "고뢰",
       "nameEn": "GAO Lei",
@@ -2617,29 +2617,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392378",
-      "pos": "T129",
-      "rankNum": 129,
-      "nameKr": "왕 레이",
-      "nameEn": "WANG Lei",
-      "nameCn": "王磊",
-      "country": "CN",
-      "total": "+22",
-      "thru": "9",
-      "rounds": [
-        "85",
-        "45",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392282",
-      "pos": "T131",
-      "rankNum": 131,
+      "pos": "T130",
+      "rankNum": 130,
       "nameKr": "MORZHEVILOV Aleksander",
       "nameEn": "MORZHEVILOV Aleksander",
       "nameCn": "莫热维洛夫・亚历山大",
@@ -2658,8 +2638,8 @@
     },
     {
       "playerCode": "392363",
-      "pos": "T131",
-      "rankNum": 131,
+      "pos": "T130",
+      "rankNum": 130,
       "nameKr": "손천",
       "nameEn": "SUN Chuan",
       "nameCn": "孙川",
@@ -2678,8 +2658,8 @@
     },
     {
       "playerCode": "392331",
-      "pos": "T131",
-      "rankNum": 131,
+      "pos": "T130",
+      "rankNum": 130,
       "nameKr": "양염광",
       "nameEn": "YANG Yanguang",
       "nameCn": "杨艳光",
@@ -2697,9 +2677,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392378",
+      "pos": "T130",
+      "rankNum": 130,
+      "nameKr": "왕 레이",
+      "nameEn": "WANG Lei",
+      "nameCn": "王磊",
+      "country": "CN",
+      "total": "+23",
+      "thru": "10",
+      "rounds": [
+        "85",
+        "50",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392274",
-      "pos": "T131",
-      "rankNum": 131,
+      "pos": "T130",
+      "rankNum": 130,
       "nameKr": "응우옌 띠엔 꾸언",
       "nameEn": "NGUYEN TIEN QUAN",
       "nameCn": "阮进权",
@@ -2718,8 +2718,8 @@
     },
     {
       "playerCode": "392352",
-      "pos": "T131",
-      "rankNum": 131,
+      "pos": "T130",
+      "rankNum": 130,
       "nameKr": "이명",
       "nameEn": "LI Ming",
       "nameCn": "李明",
@@ -2738,8 +2738,8 @@
     },
     {
       "playerCode": "392339",
-      "pos": "T131",
-      "rankNum": 131,
+      "pos": "T130",
+      "rankNum": 130,
       "nameKr": "이위렴",
       "nameEn": "LI Weilian",
       "nameCn": "李威廉",
@@ -2758,8 +2758,8 @@
     },
     {
       "playerCode": "392338",
-      "pos": "T131",
-      "rankNum": 131,
+      "pos": "T130",
+      "rankNum": 130,
       "nameKr": "주호강",
       "nameEn": "ZHU Haoqiang",
       "nameCn": "朱浩强",
@@ -2778,8 +2778,8 @@
     },
     {
       "playerCode": "392273",
-      "pos": "T131",
-      "rankNum": 131,
+      "pos": "T130",
+      "rankNum": 130,
       "nameKr": "호 칵 루언",
       "nameEn": "HO KHAC LUAN",
       "nameCn": "胡克伦",
@@ -2798,8 +2798,8 @@
     },
     {
       "playerCode": "392271",
-      "pos": "T131",
-      "rankNum": 131,
+      "pos": "T130",
+      "rankNum": 130,
       "nameKr": "히라이 토모아키",
       "nameEn": "HIRAI Tomoaki",
       "nameCn": "平井智昭",
@@ -3285,10 +3285,10 @@
       "nameCn": "孙梦",
       "country": "CN",
       "total": "+43",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "102",
-        "49",
+        "53",
         "-",
         "-"
       ],
