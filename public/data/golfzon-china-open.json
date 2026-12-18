@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 20:11 MYT",
+  "updatedAt": "2026-12-18 20:12 MYT",
   "sourceUpdatedAt": "2026-12-18T11:55:01.453777494Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -2143,6 +2143,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392468",
+      "pos": "T103",
+      "rankNum": 103,
+      "nameKr": "주평연",
+      "nameEn": "ZHOU Pingyan",
+      "nameCn": "周萍燕",
+      "country": "CN",
+      "total": "+23",
+      "thru": "17",
+      "rounds": [
+        "84",
+        "78",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392307",
       "pos": "T103",
       "rankNum": 103,
@@ -2204,8 +2224,8 @@
     },
     {
       "playerCode": "392287",
-      "pos": "T109",
-      "rankNum": 109,
+      "pos": "T110",
+      "rankNum": 110,
       "nameKr": "BUSTOS Jason",
       "nameEn": "BUSTOS Jason",
       "nameCn": "布斯托斯・杰森",
@@ -2224,8 +2244,8 @@
     },
     {
       "playerCode": "392367",
-      "pos": "T109",
-      "rankNum": 109,
+      "pos": "T110",
+      "rankNum": 110,
       "nameKr": "고뢰",
       "nameEn": "GAO Lei",
       "nameCn": "高磊",
@@ -2244,8 +2264,8 @@
     },
     {
       "playerCode": "392376",
-      "pos": "T109",
-      "rankNum": 109,
+      "pos": "T110",
+      "rankNum": 110,
       "nameKr": "어우 양 원캉",
       "nameEn": "OUYANG Wenkang",
       "nameCn": "欧阳文康",
@@ -2264,8 +2284,8 @@
     },
     {
       "playerCode": "392344",
-      "pos": "T109",
-      "rankNum": 109,
+      "pos": "T110",
+      "rankNum": 110,
       "nameKr": "오택여",
       "nameEn": "WU Zeyu",
       "nameCn": "吴泽玙",
@@ -2284,8 +2304,8 @@
     },
     {
       "playerCode": "392352",
-      "pos": "T109",
-      "rankNum": 109,
+      "pos": "T110",
+      "rankNum": 110,
       "nameKr": "이명",
       "nameEn": "LI Ming",
       "nameCn": "李明",
@@ -2303,29 +2323,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392468",
-      "pos": "T109",
-      "rankNum": 109,
-      "nameKr": "주평연",
-      "nameEn": "ZHOU Pingyan",
-      "nameCn": "周萍燕",
-      "country": "CN",
-      "total": "+24",
-      "thru": "16",
-      "rounds": [
-        "84",
-        "75",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392471",
-      "pos": "T109",
-      "rankNum": 109,
+      "pos": "T110",
+      "rankNum": 110,
       "nameKr": "하금",
       "nameEn": "HE Qin",
       "nameCn": "何琴",
