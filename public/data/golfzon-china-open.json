@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 09:01 MYT",
+  "updatedAt": "2026-12-18 09:02 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -1345,10 +1345,10 @@
       "nameCn": "金辰星",
       "country": "CN",
       "total": "+10",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "83",
-        "15",
+        "19",
         "-",
         "-"
       ],
@@ -2545,10 +2545,10 @@
       "nameCn": "温蒙",
       "country": "CN",
       "total": "+17",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "81",
-        "24",
+        "28",
         "-",
         "-"
       ],
@@ -2837,26 +2837,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392359",
-      "pos": "T140",
-      "rankNum": 140,
-      "nameKr": "석역평",
-      "nameEn": "SHI Yiping",
-      "nameCn": "石易平",
-      "country": "CN",
-      "total": "+21",
-      "thru": "4",
-      "rounds": [
-        "92",
-        "17",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392474",
       "pos": "T140",
       "rankNum": 140,
@@ -2893,6 +2873,26 @@
         "-"
       ],
       "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392359",
+      "pos": "143",
+      "rankNum": 143,
+      "nameKr": "석역평",
+      "nameEn": "SHI Yiping",
+      "nameCn": "石易平",
+      "country": "CN",
+      "total": "+22",
+      "thru": "5",
+      "rounds": [
+        "92",
+        "22",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
       "isCut": false,
       "isStar": false
     },
