@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 10:39 MYT",
+  "updatedAt": "2026-12-18 10:42 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -1865,10 +1865,10 @@
       "nameCn": "李统勋",
       "country": "CN",
       "total": "+13",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "81",
-        "56",
+        "60",
         "-",
         "-"
       ],
@@ -2405,10 +2405,10 @@
       "nameCn": "袁峥",
       "country": "CN",
       "total": "+18",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "85",
-        "57",
+        "61",
         "-",
         "-"
       ],
@@ -3117,26 +3117,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392325",
-      "pos": "T154",
-      "rankNum": 154,
-      "nameKr": "신해용",
-      "nameEn": "SHEN Haiyong",
-      "nameCn": "慎海勇",
-      "country": "CN",
-      "total": "+30",
-      "thru": "13",
-      "rounds": [
-        "94",
-        "60",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392269",
       "pos": "T154",
       "rankNum": 154,
@@ -3157,18 +3137,18 @@
       "isStar": false
     },
     {
-      "playerCode": "392328",
-      "pos": "157",
-      "rankNum": 157,
-      "nameKr": "황추파",
-      "nameEn": "HUANG Qiubo",
-      "nameCn": "黄秋波",
+      "playerCode": "392325",
+      "pos": "156",
+      "rankNum": 156,
+      "nameKr": "신해용",
+      "nameEn": "SHEN Haiyong",
+      "nameCn": "慎海勇",
       "country": "CN",
       "total": "+32",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
-        "95",
-        "61",
+        "94",
+        "66",
         "-",
         "-"
       ],
@@ -3178,8 +3158,8 @@
     },
     {
       "playerCode": "392334",
-      "pos": "158",
-      "rankNum": 158,
+      "pos": "T157",
+      "rankNum": 157,
       "nameKr": "주곤성",
       "nameEn": "ZHU Kuncheng",
       "nameCn": "朱堃诚",
@@ -3189,6 +3169,26 @@
       "rounds": [
         "96",
         "58",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392328",
+      "pos": "T157",
+      "rankNum": 157,
+      "nameKr": "황추파",
+      "nameEn": "HUANG Qiubo",
+      "nameCn": "黄秋波",
+      "country": "CN",
+      "total": "+34",
+      "thru": "14",
+      "rounds": [
+        "95",
+        "67",
         "-",
         "-"
       ],
