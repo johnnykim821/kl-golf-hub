@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 11:31 MYT",
+  "updatedAt": "2026-12-18 11:32 MYT",
   "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -345,30 +345,10 @@
       "nameCn": "刘一一",
       "country": "CN",
       "total": "+3",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "75",
-        "45",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392246",
-      "pos": "T14",
-      "rankNum": 14,
-      "nameKr": "이성훈",
-      "nameEn": "LEE Sunghoon",
-      "nameCn": "李成勋",
-      "country": "KR",
-      "total": "+3",
-      "thru": "11",
-      "rounds": [
-        "77",
-        "43",
+        "48",
         "-",
         "-"
       ],
@@ -438,8 +418,8 @@
     },
     {
       "playerCode": "392258",
-      "pos": "T21",
-      "rankNum": 21,
+      "pos": "T20",
+      "rankNum": 20,
       "nameKr": "배용준",
       "nameEn": "BAE Yongjun",
       "nameCn": "裴容俊",
@@ -458,8 +438,8 @@
     },
     {
       "playerCode": "392247",
-      "pos": "T21",
-      "rankNum": 21,
+      "pos": "T20",
+      "rankNum": 20,
       "nameKr": "염돈웅",
       "nameEn": "YOUM Donwoong",
       "nameCn": "廉敦雄",
@@ -478,8 +458,8 @@
     },
     {
       "playerCode": "392289",
-      "pos": "T21",
-      "rankNum": 21,
+      "pos": "T20",
+      "rankNum": 20,
       "nameKr": "자오쯔쉬",
       "nameEn": "ZHAO Zixu",
       "nameCn": "赵梓旭",
@@ -498,8 +478,8 @@
     },
     {
       "playerCode": "392456",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "Ji Yuai",
       "nameEn": "Ji Yuai",
       "nameCn": "纪钰爱",
@@ -518,8 +498,8 @@
     },
     {
       "playerCode": "392319",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "강정안",
       "nameEn": "KANG Jing'an",
       "nameCn": "康静安",
@@ -538,8 +518,8 @@
     },
     {
       "playerCode": "392342",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
@@ -558,8 +538,8 @@
     },
     {
       "playerCode": "392296",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "서영견",
       "nameEn": "XU Yongjian",
       "nameCn": "徐永坚",
@@ -578,8 +558,8 @@
     },
     {
       "playerCode": "392473",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
       "nameCn": "王梓萱",
@@ -598,8 +578,8 @@
     },
     {
       "playerCode": "392372",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "위안일",
       "nameEn": "YUAN Tian",
       "nameCn": "元天",
@@ -618,8 +598,8 @@
     },
     {
       "playerCode": "392447",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "유효주",
       "nameEn": "YOU Hyoju",
       "nameCn": "柳孝珠",
@@ -638,8 +618,8 @@
     },
     {
       "playerCode": "392453",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "이동은",
       "nameEn": "LEE Dongeun",
       "nameCn": "李东恩",
@@ -658,8 +638,8 @@
     },
     {
       "playerCode": "392452",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "이미향",
       "nameEn": "LEE Mihyang",
       "nameCn": "李美香",
@@ -677,9 +657,29 @@
       "isStar": true
     },
     {
+      "playerCode": "392246",
+      "pos": "T23",
+      "rankNum": 23,
+      "nameKr": "이성훈",
+      "nameEn": "LEE Sunghoon",
+      "nameCn": "李成勋",
+      "country": "KR",
+      "total": "+5",
+      "thru": "12",
+      "rounds": [
+        "77",
+        "48",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392317",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "정의",
       "nameEn": "DING Yi",
       "nameCn": "丁毅",
@@ -698,8 +698,8 @@
     },
     {
       "playerCode": "392305",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
       "nameCn": "沈楠楠",
@@ -2277,6 +2277,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392270",
+      "pos": "T111",
+      "rankNum": 111,
+      "nameKr": "신타로 수야마",
+      "nameEn": "SUYAMA Sinataro",
+      "nameCn": "巣山真太郎",
+      "country": "JP",
+      "total": "+19",
+      "thru": "12",
+      "rounds": [
+        "88",
+        "51",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392376",
       "pos": "T111",
       "rankNum": 111,
@@ -2358,8 +2378,8 @@
     },
     {
       "playerCode": "392268",
-      "pos": "T117",
-      "rankNum": 117,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "KEVIN Akbar",
       "nameEn": "KEVIN Akbar",
       "nameCn": "阿克巴・凯文・凯撒里奥",
@@ -2378,8 +2398,8 @@
     },
     {
       "playerCode": "392349",
-      "pos": "T117",
-      "rankNum": 117,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "만치동",
       "nameEn": "WAN Zhidong",
       "nameCn": "万治东",
@@ -2398,8 +2418,8 @@
     },
     {
       "playerCode": "392256",
-      "pos": "T117",
-      "rankNum": 117,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "박세중",
       "nameEn": "PARK Sejoong",
       "nameCn": "朴世中",
@@ -2418,8 +2438,8 @@
     },
     {
       "playerCode": "392370",
-      "pos": "T117",
-      "rankNum": 117,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "설가",
       "nameEn": "XUE Ge",
       "nameCn": "薛舸",
@@ -2437,29 +2457,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392270",
-      "pos": "T117",
-      "rankNum": 117,
-      "nameKr": "신타로 수야마",
-      "nameEn": "SUYAMA Sinataro",
-      "nameCn": "巣山真太郎",
-      "country": "JP",
-      "total": "+20",
-      "thru": "11",
-      "rounds": [
-        "88",
-        "49",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392346",
-      "pos": "T117",
-      "rankNum": 117,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "역파",
       "nameEn": "YI Bo",
       "nameCn": "易波",
@@ -2478,8 +2478,8 @@
     },
     {
       "playerCode": "392374",
-      "pos": "T117",
-      "rankNum": 117,
+      "pos": "T118",
+      "rankNum": 118,
       "nameKr": "이보동",
       "nameEn": "LI Baotong",
       "nameCn": "李宝桐",
@@ -2877,26 +2877,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392330",
-      "pos": "T142",
-      "rankNum": 142,
-      "nameKr": "박정학",
-      "nameEn": "PIAO Zhengxue",
-      "nameCn": "朴政学",
-      "country": "CN",
-      "total": "+25",
-      "thru": "11",
-      "rounds": [
-        "88",
-        "54",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392350",
       "pos": "T142",
       "rankNum": 142,
@@ -2917,9 +2897,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392330",
+      "pos": "T144",
+      "rankNum": 144,
+      "nameKr": "박정학",
+      "nameEn": "PIAO Zhengxue",
+      "nameCn": "朴政学",
+      "country": "CN",
+      "total": "+26",
+      "thru": "12",
+      "rounds": [
+        "88",
+        "58",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392338",
-      "pos": "145",
-      "rankNum": 145,
+      "pos": "T144",
+      "rankNum": 144,
       "nameKr": "주호강",
       "nameEn": "ZHU Haoqiang",
       "nameCn": "朱浩强",
