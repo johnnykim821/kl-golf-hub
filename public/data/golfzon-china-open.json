@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 19:03 MYT",
+  "updatedAt": "2026-12-18 19:04 MYT",
   "sourceUpdatedAt": "2026-12-18T09:00:00.142189561Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -211,10 +211,10 @@
       "nameCn": "李真京",
       "country": "KR",
       "total": "+1",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "75",
-        "42",
+        "45",
         "-",
         "-"
       ],
@@ -951,10 +951,10 @@
       "nameCn": "侯德建",
       "country": "CN",
       "total": "+12",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "81",
-        "47",
+        "50",
         "-",
         "-"
       ],
@@ -1071,10 +1071,10 @@
       "nameCn": "米家和",
       "country": "CN",
       "total": "+14",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "82",
-        "48",
+        "51",
         "-",
         "-"
       ],
@@ -2804,17 +2804,17 @@
     },
     {
       "playerCode": "392282",
-      "pos": "T139",
+      "pos": "139",
       "rankNum": 139,
       "nameKr": "MORZHEVILOV Aleksander",
       "nameEn": "MORZHEVILOV Aleksander",
       "nameCn": "莫热维洛夫・亚历山大",
       "country": "RU",
-      "total": "+33",
-      "thru": "11",
+      "total": "+32",
+      "thru": "12",
       "rounds": [
         "95",
-        "54",
+        "56",
         "-",
         "-"
       ],
@@ -2824,8 +2824,8 @@
     },
     {
       "playerCode": "392329",
-      "pos": "T139",
-      "rankNum": 139,
+      "pos": "T140",
+      "rankNum": 140,
       "nameKr": "강지원",
       "nameEn": "KANG Zhiyuan",
       "nameCn": "康志远",
@@ -2844,8 +2844,8 @@
     },
     {
       "playerCode": "392294",
-      "pos": "T139",
-      "rankNum": 139,
+      "pos": "T140",
+      "rankNum": 140,
       "nameKr": "금봉",
       "nameEn": "JIN Feng",
       "nameCn": "金峰",
@@ -2864,8 +2864,8 @@
     },
     {
       "playerCode": "392341",
-      "pos": "T139",
-      "rankNum": 139,
+      "pos": "T140",
+      "rankNum": 140,
       "nameKr": "이언평",
       "nameEn": "LI Yanping",
       "nameCn": "李彦平",
