@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 09:39 MYT",
+  "updatedAt": "2026-12-18 09:40 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -565,10 +565,10 @@
       "nameCn": "刘一一",
       "country": "CN",
       "total": "+5",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "75",
-        "13",
+        "18",
         "-",
         "-"
       ],
@@ -625,10 +625,10 @@
       "nameCn": "李成勋",
       "country": "KR",
       "total": "+5",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "77",
-        "11",
+        "16",
         "-",
         "-"
       ],
@@ -1205,10 +1205,10 @@
       "nameCn": "吴迪",
       "country": "CN",
       "total": "+9",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "79",
-        "18",
+        "22",
         "-",
         "-"
       ],
@@ -1745,10 +1745,10 @@
       "nameCn": "吴泽玙",
       "country": "CN",
       "total": "+12",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "82",
-        "18",
+        "22",
         "-",
         "-"
       ],
@@ -1885,10 +1885,10 @@
       "nameCn": "高斌",
       "country": "CN",
       "total": "+13",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "85",
-        "16",
+        "20",
         "-",
         "-"
       ],
@@ -2377,26 +2377,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392330",
-      "pos": "T116",
-      "rankNum": 116,
-      "nameKr": "박정학",
-      "nameEn": "PIAO Zhengxue",
-      "nameCn": "朴政学",
-      "country": "CN",
-      "total": "+17",
-      "thru": "3",
-      "rounds": [
-        "88",
-        "12",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392346",
       "pos": "T116",
       "rankNum": 116,
@@ -2478,8 +2458,8 @@
     },
     {
       "playerCode": "392349",
-      "pos": "T123",
-      "rankNum": 123,
+      "pos": "T122",
+      "rankNum": 122,
       "nameKr": "만치동",
       "nameEn": "WAN Zhidong",
       "nameCn": "万治东",
@@ -2497,18 +2477,38 @@
       "isStar": false
     },
     {
+      "playerCode": "392330",
+      "pos": "T122",
+      "rankNum": 122,
+      "nameKr": "박정학",
+      "nameEn": "PIAO Zhengxue",
+      "nameCn": "朴政学",
+      "country": "CN",
+      "total": "+18",
+      "thru": "4",
+      "rounds": [
+        "88",
+        "18",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392270",
-      "pos": "T123",
-      "rankNum": 123,
+      "pos": "T122",
+      "rankNum": 122,
       "nameKr": "신타로 수야마",
       "nameEn": "SUYAMA Sinataro",
       "nameCn": "巣山真太郎",
       "country": "JP",
       "total": "+18",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "88",
-        "13",
+        "18",
         "-",
         "-"
       ],
@@ -2518,8 +2518,8 @@
     },
     {
       "playerCode": "392321",
-      "pos": "T123",
-      "rankNum": 123,
+      "pos": "T122",
+      "rankNum": 122,
       "nameKr": "왕일걸",
       "nameEn": "WANG Tianjie",
       "nameCn": "王天杰",
