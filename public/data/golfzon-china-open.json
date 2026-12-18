@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 19:13 MYT",
+  "updatedAt": "2026-12-18 19:14 MYT",
   "sourceUpdatedAt": "2026-12-18T09:00:00.142189561Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -654,7 +654,7 @@
       "thru": "14",
       "rounds": [
         "77",
-        "56",
+        "60",
         "-",
         "-"
       ],
@@ -834,7 +834,7 @@
       "thru": "14",
       "rounds": [
         "83",
-        "53",
+        "57",
         "-",
         "-"
       ],
@@ -994,7 +994,7 @@
       "thru": "14",
       "rounds": [
         "77",
-        "60",
+        "64",
         "-",
         "-"
       ],
@@ -1031,10 +1031,10 @@
       "nameCn": "蒲禧",
       "country": "CN",
       "total": "+13",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "78",
-        "54",
+        "59",
         "-",
         "-"
       ],
@@ -1571,10 +1571,10 @@
       "nameCn": "蒋京辰",
       "country": "CN",
       "total": "+17",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "83",
-        "53",
+        "58",
         "-",
         "-"
       ],
@@ -1731,10 +1731,10 @@
       "nameCn": "张存杰",
       "country": "CN",
       "total": "+18",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "81",
-        "56",
+        "61",
         "-",
         "-"
       ],
@@ -1914,7 +1914,7 @@
       "thru": "14",
       "rounds": [
         "82",
-        "61",
+        "65",
         "-",
         "-"
       ],
@@ -2363,26 +2363,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392321",
-      "pos": "T113",
-      "rankNum": 113,
-      "nameKr": "왕일걸",
-      "nameEn": "WANG Tianjie",
-      "nameCn": "王天杰",
-      "country": "CN",
-      "total": "+24",
-      "thru": "12",
-      "rounds": [
-        "90",
-        "53",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392352",
       "pos": "T113",
       "rankNum": 113,
@@ -2424,8 +2404,8 @@
     },
     {
       "playerCode": "392357",
-      "pos": "T120",
-      "rankNum": 120,
+      "pos": "T119",
+      "rankNum": 119,
       "nameKr": "온몽",
       "nameEn": "WEN Meng",
       "nameCn": "温蒙",
@@ -2444,8 +2424,8 @@
     },
     {
       "playerCode": "392350",
-      "pos": "T120",
-      "rankNum": 120,
+      "pos": "T119",
+      "rankNum": 119,
       "nameKr": "유일복",
       "nameEn": "LIU Tianfu",
       "nameCn": "刘天福",
@@ -2464,8 +2444,8 @@
     },
     {
       "playerCode": "392377",
-      "pos": "T120",
-      "rankNum": 120,
+      "pos": "T119",
+      "rankNum": 119,
       "nameKr": "장진양",
       "nameEn": "ZHANG Jinyang",
       "nameCn": "张锦阳",
@@ -2484,8 +2464,8 @@
     },
     {
       "playerCode": "392324",
-      "pos": "T120",
-      "rankNum": 120,
+      "pos": "T119",
+      "rankNum": 119,
       "nameKr": "정영달",
       "nameEn": "ZHENG Yongda",
       "nameCn": "郑永达",
@@ -2504,8 +2484,8 @@
     },
     {
       "playerCode": "392364",
-      "pos": "T124",
-      "rankNum": 124,
+      "pos": "T123",
+      "rankNum": 123,
       "nameKr": "고생상",
       "nameEn": "GAO Shengxiang",
       "nameCn": "高生祥",
@@ -2524,8 +2504,8 @@
     },
     {
       "playerCode": "392298",
-      "pos": "T124",
-      "rankNum": 124,
+      "pos": "T123",
+      "rankNum": 123,
       "nameKr": "박현석",
       "nameEn": "PIAO Xuanxi",
       "nameCn": "朴炫锡",
@@ -2544,8 +2524,8 @@
     },
     {
       "playerCode": "392260",
-      "pos": "T124",
-      "rankNum": 124,
+      "pos": "T123",
+      "rankNum": 123,
       "nameKr": "정찬민",
       "nameEn": "JUNG Chanmin",
       "nameCn": "郑灿敏",
@@ -2564,8 +2544,8 @@
     },
     {
       "playerCode": "392330",
-      "pos": "T127",
-      "rankNum": 127,
+      "pos": "T126",
+      "rankNum": 126,
       "nameKr": "박정학",
       "nameEn": "PIAO Zhengxue",
       "nameCn": "朴政学",
@@ -2584,8 +2564,8 @@
     },
     {
       "playerCode": "392363",
-      "pos": "T127",
-      "rankNum": 127,
+      "pos": "T126",
+      "rankNum": 126,
       "nameKr": "손천",
       "nameEn": "SUN Chuan",
       "nameCn": "孙川",
@@ -2603,9 +2583,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392321",
+      "pos": "T126",
+      "rankNum": 126,
+      "nameKr": "왕일걸",
+      "nameEn": "WANG Tianjie",
+      "nameCn": "王天杰",
+      "country": "CN",
+      "total": "+27",
+      "thru": "13",
+      "rounds": [
+        "90",
+        "61",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392338",
-      "pos": "T127",
-      "rankNum": 127,
+      "pos": "T126",
+      "rankNum": 126,
       "nameKr": "주호강",
       "nameEn": "ZHU Haoqiang",
       "nameCn": "朱浩强",
