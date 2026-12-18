@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 16:15 MYT",
+  "updatedAt": "2026-12-18 16:16 MYT",
   "sourceUpdatedAt": "2026-12-18T07:00:02.704697082Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -285,10 +285,10 @@
       "nameCn": "任成宰",
       "country": "KR",
       "total": "+3",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "74",
-        "60",
+        "64",
         "-",
         "-"
       ],
@@ -445,10 +445,10 @@
       "nameCn": "赵梓旭",
       "country": "CN",
       "total": "+5",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "76",
-        "60",
+        "64",
         "-",
         "-"
       ],
@@ -577,9 +577,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392449",
+      "pos": "T23",
+      "rankNum": 23,
+      "nameKr": "황유민",
+      "nameEn": "HWANG Youmin",
+      "nameCn": "黄裕敏",
+      "country": "KR",
+      "total": "+6",
+      "thru": "16",
+      "rounds": [
+        "75",
+        "66",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392452",
-      "pos": "T28",
-      "rankNum": 28,
+      "pos": "T29",
+      "rankNum": 29,
       "nameKr": "이미향",
       "nameEn": "LEE Mihyang",
       "nameCn": "李美香",
@@ -598,8 +618,8 @@
     },
     {
       "playerCode": "392257",
-      "pos": "T28",
-      "rankNum": 28,
+      "pos": "T29",
+      "rankNum": 29,
       "nameKr": "최승빈",
       "nameEn": "CHOI Seungbin",
       "nameCn": "崔胜彬",
@@ -615,26 +635,6 @@
       "startHole": 1,
       "isCut": false,
       "isStar": false
-    },
-    {
-      "playerCode": "392449",
-      "pos": "T28",
-      "rankNum": 28,
-      "nameKr": "황유민",
-      "nameEn": "HWANG Youmin",
-      "nameCn": "黄裕敏",
-      "country": "KR",
-      "total": "+7",
-      "thru": "15",
-      "rounds": [
-        "75",
-        "63",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": true
     },
     {
       "playerCode": "392304",
@@ -928,7 +928,7 @@
       "thru": "17",
       "rounds": [
         "75",
-        "70",
+        "75",
         "-",
         "-"
       ],
@@ -1208,7 +1208,7 @@
       "thru": "17",
       "rounds": [
         "81",
-        "66",
+        "70",
         "-",
         "-"
       ],
@@ -1705,10 +1705,10 @@
       "nameCn": "横峯樱",
       "country": "JP",
       "total": "+16",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "80",
-        "67",
+        "71",
         "-",
         "-"
       ],
@@ -1728,7 +1728,7 @@
       "thru": "17",
       "rounds": [
         "73",
-        "73",
+        "82",
         "-",
         "-"
       ],
@@ -1748,7 +1748,7 @@
       "thru": "17",
       "rounds": [
         "80",
-        "72",
+        "76",
         "-",
         "-"
       ],
