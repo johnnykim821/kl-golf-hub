@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 11:22 MYT",
+  "updatedAt": "2026-12-18 11:23 MYT",
   "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -2337,26 +2337,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392370",
-      "pos": "T114",
-      "rankNum": 114,
-      "nameKr": "설가",
-      "nameEn": "XUE Ge",
-      "nameCn": "薛舸",
-      "country": "CN",
-      "total": "+19",
-      "thru": "12",
-      "rounds": [
-        "86",
-        "52",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392344",
       "pos": "T114",
       "rankNum": 114,
@@ -2418,8 +2398,8 @@
     },
     {
       "playerCode": "392268",
-      "pos": "T120",
-      "rankNum": 120,
+      "pos": "T119",
+      "rankNum": 119,
       "nameKr": "KEVIN Akbar",
       "nameEn": "KEVIN Akbar",
       "nameCn": "阿克巴・凯文・凯撒里奥",
@@ -2438,8 +2418,8 @@
     },
     {
       "playerCode": "392349",
-      "pos": "T120",
-      "rankNum": 120,
+      "pos": "T119",
+      "rankNum": 119,
       "nameKr": "만치동",
       "nameEn": "WAN Zhidong",
       "nameCn": "万治东",
@@ -2458,8 +2438,8 @@
     },
     {
       "playerCode": "392256",
-      "pos": "T120",
-      "rankNum": 120,
+      "pos": "T119",
+      "rankNum": 119,
       "nameKr": "박세중",
       "nameEn": "PARK Sejoong",
       "nameCn": "朴世中",
@@ -2477,9 +2457,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392370",
+      "pos": "T119",
+      "rankNum": 119,
+      "nameKr": "설가",
+      "nameEn": "XUE Ge",
+      "nameCn": "薛舸",
+      "country": "CN",
+      "total": "+20",
+      "thru": "13",
+      "rounds": [
+        "86",
+        "58",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392270",
-      "pos": "T120",
-      "rankNum": 120,
+      "pos": "T119",
+      "rankNum": 119,
       "nameKr": "신타로 수야마",
       "nameEn": "SUYAMA Sinataro",
       "nameCn": "巣山真太郎",
@@ -2498,8 +2498,8 @@
     },
     {
       "playerCode": "392346",
-      "pos": "T120",
-      "rankNum": 120,
+      "pos": "T119",
+      "rankNum": 119,
       "nameKr": "역파",
       "nameEn": "YI Bo",
       "nameCn": "易波",
@@ -2565,10 +2565,10 @@
       "nameCn": "高磊",
       "country": "CN",
       "total": "+22",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "86",
-        "55",
+        "60",
         "-",
         "-"
       ],
@@ -3065,9 +3065,29 @@
       "nameCn": "吕志芳",
       "country": "CN",
       "total": "+30",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "91",
+        "63",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392369",
+      "pos": "T151",
+      "rankNum": 151,
+      "nameKr": "이의",
+      "nameEn": "LI Yi",
+      "nameCn": "李仪",
+      "country": "CN",
+      "total": "+30",
+      "thru": "13",
+      "rounds": [
+        "96",
         "58",
         "-",
         "-"
@@ -3089,26 +3109,6 @@
       "rounds": [
         "102",
         "-",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392369",
-      "pos": "154",
-      "rankNum": 154,
-      "nameKr": "이의",
-      "nameEn": "LI Yi",
-      "nameCn": "李仪",
-      "country": "CN",
-      "total": "+31",
-      "thru": "12",
-      "rounds": [
-        "96",
-        "54",
         "-",
         "-"
       ],
