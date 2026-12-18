@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 12:02 MYT",
+  "updatedAt": "2026-12-18 12:03 MYT",
   "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -2377,26 +2377,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392376",
-      "pos": "T113",
-      "rankNum": 113,
-      "nameKr": "어우 양 원캉",
-      "nameEn": "OUYANG Wenkang",
-      "nameCn": "欧阳文康",
-      "country": "CN",
-      "total": "+20",
-      "thru": "13",
-      "rounds": [
-        "83",
-        "61",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392354",
       "pos": "T113",
       "rankNum": 113,
@@ -2437,9 +2417,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392376",
+      "pos": "T120",
+      "rankNum": 120,
+      "nameKr": "어우 양 원캉",
+      "nameEn": "OUYANG Wenkang",
+      "nameCn": "欧阳文康",
+      "country": "CN",
+      "total": "+21",
+      "thru": "14",
+      "rounds": [
+        "83",
+        "66",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392275",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "오규진",
       "nameEn": "OH Kyujin",
       "nameCn": "吴奎珍",
@@ -2458,8 +2458,8 @@
     },
     {
       "playerCode": "392344",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "오택여",
       "nameEn": "WU Zeyu",
       "nameCn": "吴泽玙",
@@ -2478,8 +2478,8 @@
     },
     {
       "playerCode": "392327",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "원쟁",
       "nameEn": "YUAN Zheng",
       "nameCn": "袁峥",
@@ -2498,8 +2498,8 @@
     },
     {
       "playerCode": "392374",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "이보동",
       "nameEn": "LI Baotong",
       "nameCn": "李宝桐",
@@ -2645,10 +2645,10 @@
       "nameCn": "张锦阳",
       "country": "CN",
       "total": "+23",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "86",
-        "61",
+        "65",
         "-",
         "-"
       ],
@@ -2857,26 +2857,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392378",
-      "pos": "T140",
-      "rankNum": 140,
-      "nameKr": "왕 레이",
-      "nameEn": "WANG Lei",
-      "nameCn": "王磊",
-      "country": "CN",
-      "total": "+25",
-      "thru": "13",
-      "rounds": [
-        "85",
-        "64",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392350",
       "pos": "T140",
       "rankNum": 140,
@@ -2889,6 +2869,26 @@
       "rounds": [
         "88",
         "81",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392378",
+      "pos": "143",
+      "rankNum": 143,
+      "nameKr": "왕 레이",
+      "nameEn": "WANG Lei",
+      "nameCn": "王磊",
+      "country": "CN",
+      "total": "+26",
+      "thru": "14",
+      "rounds": [
+        "85",
+        "69",
         "-",
         "-"
       ],
@@ -3265,10 +3265,10 @@
       "nameCn": "孙梦",
       "country": "CN",
       "total": "+44",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "102",
-        "66",
+        "70",
         "-",
         "-"
       ],
