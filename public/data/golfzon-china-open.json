@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 11:16 MYT",
+  "updatedAt": "2026-12-18 11:18 MYT",
   "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -2457,6 +2457,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392349",
+      "pos": "T121",
+      "rankNum": 121,
+      "nameKr": "만치동",
+      "nameEn": "WAN Zhidong",
+      "nameCn": "万治东",
+      "country": "CN",
+      "total": "+20",
+      "thru": "F",
+      "rounds": [
+        "92",
+        "72",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392256",
       "pos": "T121",
       "rankNum": 121,
@@ -2477,38 +2497,18 @@
       "isStar": false
     },
     {
-      "playerCode": "392349",
-      "pos": "T123",
-      "rankNum": 123,
-      "nameKr": "만치동",
-      "nameEn": "WAN Zhidong",
-      "nameCn": "万治东",
-      "country": "CN",
-      "total": "+21",
-      "thru": "17",
-      "rounds": [
-        "92",
-        "68",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392346",
-      "pos": "T123",
-      "rankNum": 123,
+      "pos": "T121",
+      "rankNum": 121,
       "nameKr": "역파",
       "nameEn": "YI Bo",
       "nameCn": "易波",
       "country": "CN",
-      "total": "+21",
-      "thru": "17",
+      "total": "+20",
+      "thru": "F",
       "rounds": [
         "80",
-        "80",
+        "84",
         "-",
         "-"
       ],
@@ -2518,8 +2518,8 @@
     },
     {
       "playerCode": "392275",
-      "pos": "T123",
-      "rankNum": 123,
+      "pos": "T125",
+      "rankNum": 125,
       "nameKr": "오규진",
       "nameEn": "OH Kyujin",
       "nameCn": "吴奎珍",
@@ -2538,8 +2538,8 @@
     },
     {
       "playerCode": "392357",
-      "pos": "T123",
-      "rankNum": 123,
+      "pos": "T125",
+      "rankNum": 125,
       "nameKr": "온몽",
       "nameEn": "WEN Meng",
       "nameCn": "温蒙",
@@ -2558,8 +2558,8 @@
     },
     {
       "playerCode": "392327",
-      "pos": "T123",
-      "rankNum": 123,
+      "pos": "T125",
+      "rankNum": 125,
       "nameKr": "원쟁",
       "nameEn": "YUAN Zheng",
       "nameCn": "袁峥",
@@ -2578,8 +2578,8 @@
     },
     {
       "playerCode": "392377",
-      "pos": "T123",
-      "rankNum": 123,
+      "pos": "T125",
+      "rankNum": 125,
       "nameKr": "장진양",
       "nameEn": "ZHANG Jinyang",
       "nameCn": "张锦阳",
@@ -2925,10 +2925,10 @@
       "nameCn": "刘天福",
       "country": "CN",
       "total": "+25",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "88",
-        "76",
+        "81",
         "-",
         "-"
       ],
@@ -3185,10 +3185,10 @@
       "nameCn": "李学成",
       "country": "CN",
       "total": "+37",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "96",
-        "80",
+        "85",
         "-",
         "-"
       ],
