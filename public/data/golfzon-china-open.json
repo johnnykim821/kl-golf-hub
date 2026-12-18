@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 16:51 MYT",
+  "updatedAt": "2026-12-18 16:52 MYT",
   "sourceUpdatedAt": "2026-12-18T07:00:02.704697082Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -157,6 +157,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392242",
+      "pos": "T6",
+      "rankNum": 6,
+      "nameKr": "김홍택",
+      "nameEn": "KIM Hongtaek",
+      "nameCn": "金洪泽",
+      "country": "KR",
+      "total": "+1",
+      "thru": "F",
+      "rounds": [
+        "72",
+        "73",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392258",
       "pos": "T6",
       "rankNum": 6,
@@ -197,29 +217,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392242",
-      "pos": "T9",
-      "rankNum": 9,
-      "nameKr": "김홍택",
-      "nameEn": "KIM Hongtaek",
-      "nameCn": "金洪泽",
-      "country": "KR",
-      "total": "+2",
-      "thru": "17",
-      "rounds": [
-        "72",
-        "69",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392250",
-      "pos": "T9",
-      "rankNum": 9,
+      "pos": "T10",
+      "rankNum": 10,
       "nameKr": "심현우",
       "nameEn": "SIM Hyunwoo",
       "nameCn": "沈贤佑",
@@ -238,8 +238,8 @@
     },
     {
       "playerCode": "392261",
-      "pos": "T9",
-      "rankNum": 9,
+      "pos": "T10",
+      "rankNum": 10,
       "nameKr": "임성재",
       "nameEn": "IM Sungjae",
       "nameCn": "任成宰",
@@ -585,10 +585,10 @@
       "nameCn": "王梓萱",
       "country": "CN",
       "total": "+7",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "77",
-        "69",
+        "74",
         "-",
         "-"
       ],
@@ -685,10 +685,10 @@
       "nameCn": "李美香",
       "country": "KR",
       "total": "+8",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "77",
-        "70",
+        "75",
         "-",
         "-"
       ],
@@ -1025,10 +1025,10 @@
       "nameCn": "沃利斯·巴恩斯",
       "country": "GB-ENG",
       "total": "+12",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "79",
-        "72",
+        "77",
         "-",
         "-"
       ],
