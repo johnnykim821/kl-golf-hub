@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 08:36 MYT",
+  "updatedAt": "2026-12-18 08:37 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -2617,26 +2617,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392329",
-      "pos": "T130",
-      "rankNum": 130,
-      "nameKr": "강지원",
-      "nameEn": "KANG Zhiyuan",
-      "nameCn": "康志远",
-      "country": "CN",
-      "total": "+18",
-      "thru": "3",
-      "rounds": [
-        "88",
-        "13",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392321",
       "pos": "T130",
       "rankNum": 130,
@@ -2697,9 +2677,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392329",
+      "pos": "T133",
+      "rankNum": 133,
+      "nameKr": "강지원",
+      "nameEn": "KANG Zhiyuan",
+      "nameCn": "康志远",
+      "country": "CN",
+      "total": "+19",
+      "thru": "4",
+      "rounds": [
+        "88",
+        "19",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392263",
-      "pos": "T134",
-      "rankNum": 134,
+      "pos": "T133",
+      "rankNum": 133,
       "nameKr": "류 명새",
       "nameEn": "RYU MyoungSae",
       "nameCn": "柳明岁",
@@ -2718,8 +2718,8 @@
     },
     {
       "playerCode": "392474",
-      "pos": "T134",
-      "rankNum": 134,
+      "pos": "T133",
+      "rankNum": 133,
       "nameKr": "여지방",
       "nameEn": "LV Zhifang",
       "nameCn": "吕志芳",
@@ -2738,8 +2738,8 @@
     },
     {
       "playerCode": "392254",
-      "pos": "T134",
-      "rankNum": 134,
+      "pos": "T133",
+      "rankNum": 133,
       "nameKr": "정청",
       "nameEn": "JEONG Cheong",
       "nameCn": "郑清",
@@ -2865,10 +2865,10 @@
       "nameCn": "杨艳光",
       "country": "CN",
       "total": "+21",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "91",
-        "13",
+        "18",
         "-",
         "-"
       ],
@@ -3185,10 +3185,10 @@
       "nameCn": "唐新文",
       "country": "CN",
       "total": "+29",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "99",
-        "13",
+        "18",
         "-",
         "-"
       ],
