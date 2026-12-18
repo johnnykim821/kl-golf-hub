@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 17:29 MYT",
+  "updatedAt": "2026-12-18 17:31 MYT",
   "sourceUpdatedAt": "2026-12-18T09:00:00.142189561Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1531,10 +1531,10 @@
       "nameCn": "朴敏河",
       "country": "KR",
       "total": "+16",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "83",
-        "36",
+        "41",
         "-",
         "-"
       ],
@@ -1751,10 +1751,10 @@
       "nameCn": "代军",
       "country": "CN",
       "total": "+17",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "86",
-        "34",
+        "39",
         "-",
         "-"
       ],
@@ -2811,10 +2811,10 @@
       "nameCn": "郑清",
       "country": "KR",
       "total": "+29",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "91",
-        "41",
+        "46",
         "-",
         "-"
       ],
@@ -2983,28 +2983,8 @@
       "isStar": false
     },
     {
-      "playerCode": "392255",
-      "pos": "T148",
-      "rankNum": 148,
-      "nameKr": "김성수",
-      "nameEn": "KIM Sungsoo",
-      "nameCn": "金成洙",
-      "country": "KR",
-      "total": "+35",
-      "thru": "8",
-      "rounds": [
-        "96",
-        "42",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392263",
-      "pos": "T148",
+      "pos": "148",
       "rankNum": 148,
       "nameKr": "류 명새",
       "nameEn": "RYU MyoungSae",
@@ -3015,6 +2995,26 @@
       "rounds": [
         "91",
         "88",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392255",
+      "pos": "149",
+      "rankNum": 149,
+      "nameKr": "김성수",
+      "nameEn": "KIM Sungsoo",
+      "nameCn": "金成洙",
+      "country": "KR",
+      "total": "+36",
+      "thru": "9",
+      "rounds": [
+        "96",
+        "48",
         "-",
         "-"
       ],
