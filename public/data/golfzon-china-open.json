@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 15:55 MYT",
+  "updatedAt": "2026-12-18 15:57 MYT",
   "sourceUpdatedAt": "2026-12-18T07:00:02.704697082Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -597,6 +597,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392267",
+      "pos": "T29",
+      "rankNum": 29,
+      "nameKr": "RYAN Ang",
+      "nameEn": "RYAN Ang",
+      "nameCn": "洪孙达",
+      "country": "SG",
+      "total": "+7",
+      "thru": "17",
+      "rounds": [
+        "73",
+        "73",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392296",
       "pos": "T29",
       "rankNum": 29,
@@ -657,18 +677,18 @@
       "isStar": false
     },
     {
-      "playerCode": "392267",
-      "pos": "T32",
-      "rankNum": 32,
-      "nameKr": "RYAN Ang",
-      "nameEn": "RYAN Ang",
-      "nameCn": "洪孙达",
-      "country": "SG",
-      "total": "+8",
-      "thru": "16",
+      "playerCode": "392257",
+      "pos": "T29",
+      "rankNum": 29,
+      "nameKr": "최승빈",
+      "nameEn": "CHOI Seungbin",
+      "nameCn": "崔胜彬",
+      "country": "KR",
+      "total": "+7",
+      "thru": "17",
       "rounds": [
-        "73",
-        "70",
+        "78",
+        "68",
         "-",
         "-"
       ],
@@ -678,8 +698,8 @@
     },
     {
       "playerCode": "392304",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "사시박",
       "nameEn": "XIE Shipu",
       "nameCn": "谢时璞",
@@ -698,8 +718,8 @@
     },
     {
       "playerCode": "392310",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "원굉파",
       "nameEn": "YUAN Hongbo",
       "nameCn": "袁宏波",
@@ -718,8 +738,8 @@
     },
     {
       "playerCode": "392464",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "유일일",
       "nameEn": "LIU Yiyi",
       "nameCn": "刘一一",
@@ -733,26 +753,6 @@
         "-"
       ],
       "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392257",
-      "pos": "T32",
-      "rankNum": 32,
-      "nameKr": "최승빈",
-      "nameEn": "CHOI Seungbin",
-      "nameCn": "崔胜彬",
-      "country": "KR",
-      "total": "+8",
-      "thru": "16",
-      "rounds": [
-        "78",
-        "65",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
       "isCut": false,
       "isStar": false
     },
@@ -1005,10 +1005,10 @@
       "nameCn": "比塞拉・弗洛伦斯・伊冯",
       "country": "PH",
       "total": "+11",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "80",
-        "66",
+        "70",
         "-",
         "-"
       ],
@@ -3258,7 +3258,7 @@
     },
     {
       "playerCode": "392272",
-      "pos": "T162",
+      "pos": "162",
       "rankNum": 162,
       "nameKr": "농 테 아인",
       "nameEn": "NONG THE ANH",
@@ -3278,17 +3278,17 @@
     },
     {
       "playerCode": "392269",
-      "pos": "T162",
-      "rankNum": 162,
+      "pos": "163",
+      "rankNum": 163,
       "nameKr": "테라 유",
       "nameEn": "TERA You",
       "nameCn": "寺优",
       "country": "JP",
-      "total": "+49",
-      "thru": "16",
+      "total": "+50",
+      "thru": "17",
       "rounds": [
         "102",
-        "82",
+        "87",
         "-",
         "-"
       ],
