@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 10:32 MYT",
+  "updatedAt": "2026-12-18 10:33 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -1985,10 +1985,10 @@
       "nameCn": "唐伟",
       "country": "CN",
       "total": "+14",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "80",
-        "42",
+        "46",
         "-",
         "-"
       ],
@@ -2297,26 +2297,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392364",
-      "pos": "T112",
-      "rankNum": 112,
-      "nameKr": "고생상",
-      "nameEn": "GAO Shengxiang",
-      "nameCn": "高生祥",
-      "country": "CN",
-      "total": "+17",
-      "thru": "9",
-      "rounds": [
-        "85",
-        "40",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392355",
       "pos": "T112",
       "rankNum": 112,
@@ -2357,9 +2337,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392364",
+      "pos": "T116",
+      "rankNum": 116,
+      "nameKr": "고생상",
+      "nameEn": "GAO Shengxiang",
+      "nameCn": "高生祥",
+      "country": "CN",
+      "total": "+18",
+      "thru": "10",
+      "rounds": [
+        "85",
+        "45",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392346",
-      "pos": "T117",
-      "rankNum": 117,
+      "pos": "T116",
+      "rankNum": 116,
       "nameKr": "역파",
       "nameEn": "YI Bo",
       "nameCn": "易波",
@@ -2378,8 +2378,8 @@
     },
     {
       "playerCode": "392321",
-      "pos": "T117",
-      "rankNum": 117,
+      "pos": "T116",
+      "rankNum": 116,
       "nameKr": "왕일걸",
       "nameEn": "WANG Tianjie",
       "nameCn": "王天杰",
@@ -2398,8 +2398,8 @@
     },
     {
       "playerCode": "392327",
-      "pos": "T117",
-      "rankNum": 117,
+      "pos": "T116",
+      "rankNum": 116,
       "nameKr": "원쟁",
       "nameEn": "YUAN Zheng",
       "nameCn": "袁峥",
@@ -2745,10 +2745,10 @@
       "nameCn": "孙川",
       "country": "CN",
       "total": "+23",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "85",
-        "46",
+        "50",
         "-",
         "-"
       ],
