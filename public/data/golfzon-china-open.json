@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18 10:56 MYT",
-  "sourceUpdatedAt": "2026-12-18T02:52:57.944363363Z",
+  "updatedAt": "2026-12-18 10:58 MYT",
+  "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
   "currentRound": 2,
@@ -1105,10 +1105,10 @@
       "nameCn": "何明明",
       "country": "CN",
       "total": "+8",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "78",
-        "46",
+        "49",
         "-",
         "-"
       ],
@@ -1957,26 +1957,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392366",
-      "pos": "T97",
-      "rankNum": 97,
-      "nameKr": "당위",
-      "nameEn": "TANG Wei",
-      "nameCn": "唐伟",
-      "country": "CN",
-      "total": "+14",
-      "thru": "11",
-      "rounds": [
-        "80",
-        "50",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392320",
       "pos": "T97",
       "rankNum": 97,
@@ -2078,8 +2058,8 @@
     },
     {
       "playerCode": "392277",
-      "pos": "T103",
-      "rankNum": 103,
+      "pos": "T102",
+      "rankNum": 102,
       "nameKr": "김강율",
       "nameEn": "KIM Kangyul",
       "nameCn": "金康律",
@@ -2097,9 +2077,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392366",
+      "pos": "T102",
+      "rankNum": 102,
+      "nameKr": "당위",
+      "nameEn": "TANG Wei",
+      "nameCn": "唐伟",
+      "country": "CN",
+      "total": "+15",
+      "thru": "12",
+      "rounds": [
+        "80",
+        "54",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392299",
-      "pos": "T103",
-      "rankNum": 103,
+      "pos": "T102",
+      "rankNum": 102,
       "nameKr": "왕주성",
       "nameEn": "WANG Zhoucheng",
       "nameCn": "王周成",
@@ -2118,8 +2118,8 @@
     },
     {
       "playerCode": "392306",
-      "pos": "T103",
-      "rankNum": 103,
+      "pos": "T102",
+      "rankNum": 102,
       "nameKr": "왕초",
       "nameEn": "WANG Xiao",
       "nameCn": "王肖",
@@ -2138,8 +2138,8 @@
     },
     {
       "playerCode": "392361",
-      "pos": "T103",
-      "rankNum": 103,
+      "pos": "T102",
+      "rankNum": 102,
       "nameKr": "조삼수",
       "nameEn": "CAO Senshou",
       "nameCn": "曹森首",
@@ -2357,26 +2357,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392364",
-      "pos": "T117",
-      "rankNum": 117,
-      "nameKr": "고생상",
-      "nameEn": "GAO Shengxiang",
-      "nameCn": "高生祥",
-      "country": "CN",
-      "total": "+19",
-      "thru": "11",
-      "rounds": [
-        "85",
-        "50",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392263",
       "pos": "T117",
       "rankNum": 117,
@@ -2438,8 +2418,8 @@
     },
     {
       "playerCode": "392268",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "KEVIN Akbar",
       "nameEn": "KEVIN Akbar",
       "nameCn": "阿克巴・凯文・凯撒里奥",
@@ -2457,9 +2437,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392364",
+      "pos": "T120",
+      "rankNum": 120,
+      "nameKr": "고생상",
+      "nameEn": "GAO Shengxiang",
+      "nameCn": "高生祥",
+      "country": "CN",
+      "total": "+20",
+      "thru": "12",
+      "rounds": [
+        "85",
+        "54",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392256",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "박세중",
       "nameEn": "PARK Sejoong",
       "nameCn": "朴世中",
@@ -2478,8 +2478,8 @@
     },
     {
       "playerCode": "392327",
-      "pos": "T121",
-      "rankNum": 121,
+      "pos": "T120",
+      "rankNum": 120,
       "nameKr": "원쟁",
       "nameEn": "YUAN Zheng",
       "nameCn": "袁峥",
@@ -2745,10 +2745,10 @@
       "nameCn": "孙川",
       "country": "CN",
       "total": "+23",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "85",
-        "54",
+        "57",
         "-",
         "-"
       ],
