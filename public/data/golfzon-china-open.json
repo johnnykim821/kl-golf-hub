@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 10:54 MYT",
+  "updatedAt": "2026-12-18 10:55 MYT",
   "sourceUpdatedAt": "2026-12-18T02:52:57.944363363Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -2177,26 +2177,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392358",
-      "pos": "T107",
-      "rankNum": 107,
-      "nameKr": "금진성",
-      "nameEn": "JIN Chenxing",
-      "nameCn": "金辰星",
-      "country": "CN",
-      "total": "+16",
-      "thru": "13",
-      "rounds": [
-        "83",
-        "57",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392370",
       "pos": "T107",
       "rankNum": 107,
@@ -2238,8 +2218,8 @@
     },
     {
       "playerCode": "392264",
-      "pos": "T111",
-      "rankNum": 111,
+      "pos": "T110",
+      "rankNum": 110,
       "nameKr": "Cheng Chi",
       "nameEn": "Cheng Chi",
       "nameCn": "程驰",
@@ -2257,9 +2237,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392358",
+      "pos": "T110",
+      "rankNum": 110,
+      "nameKr": "금진성",
+      "nameEn": "JIN Chenxing",
+      "nameCn": "金辰星",
+      "country": "CN",
+      "total": "+17",
+      "thru": "14",
+      "rounds": [
+        "83",
+        "62",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392355",
-      "pos": "T111",
-      "rankNum": 111,
+      "pos": "T110",
+      "rankNum": 110,
       "nameKr": "석진",
       "nameEn": "SHI Zhen",
       "nameCn": "石震",
@@ -2278,8 +2278,8 @@
     },
     {
       "playerCode": "392354",
-      "pos": "T111",
-      "rankNum": 111,
+      "pos": "T110",
+      "rankNum": 110,
       "nameKr": "여백충",
       "nameEn": "LV Baizhong",
       "nameCn": "吕佰忠",
@@ -2645,10 +2645,10 @@
       "nameCn": "温蒙",
       "country": "CN",
       "total": "+22",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "81",
-        "65",
+        "69",
         "-",
         "-"
       ],
@@ -2917,26 +2917,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392359",
-      "pos": "T144",
-      "rankNum": 144,
-      "nameKr": "석역평",
-      "nameEn": "SHI Yiping",
-      "nameCn": "石易平",
-      "country": "CN",
-      "total": "+25",
-      "thru": "13",
-      "rounds": [
-        "92",
-        "57",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392350",
       "pos": "T144",
       "rankNum": 144,
@@ -2958,8 +2938,8 @@
     },
     {
       "playerCode": "392272",
-      "pos": "147",
-      "rankNum": 147,
+      "pos": "T146",
+      "rankNum": 146,
       "nameKr": "농 테 아인",
       "nameEn": "NONG THE ANH",
       "nameCn": "农世英",
@@ -2973,6 +2953,26 @@
         "-"
       ],
       "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392359",
+      "pos": "T146",
+      "rankNum": 146,
+      "nameKr": "석역평",
+      "nameEn": "SHI Yiping",
+      "nameCn": "石易平",
+      "country": "CN",
+      "total": "+26",
+      "thru": "14",
+      "rounds": [
+        "92",
+        "62",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
       "isCut": false,
       "isStar": false
     },
