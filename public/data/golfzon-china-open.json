@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 10:24 MYT",
+  "updatedAt": "2026-12-18 10:26 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -1905,10 +1905,10 @@
       "nameCn": "李统勋",
       "country": "CN",
       "total": "+13",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "81",
-        "52",
+        "56",
         "-",
         "-"
       ],
@@ -2405,10 +2405,10 @@
       "nameCn": "袁峥",
       "country": "CN",
       "total": "+18",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "85",
-        "53",
+        "57",
         "-",
         "-"
       ],
@@ -3125,10 +3125,10 @@
       "nameCn": "慎海勇",
       "country": "CN",
       "total": "+30",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "94",
-        "56",
+        "60",
         "-",
         "-"
       ],
@@ -3164,11 +3164,11 @@
       "nameEn": "HUANG Qiubo",
       "nameCn": "黄秋波",
       "country": "CN",
-      "total": "+31",
-      "thru": "12",
+      "total": "+32",
+      "thru": "13",
       "rounds": [
         "95",
-        "56",
+        "61",
         "-",
         "-"
       ],
