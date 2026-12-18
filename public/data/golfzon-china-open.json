@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 19:01 MYT",
+  "updatedAt": "2026-12-18 19:02 MYT",
   "sourceUpdatedAt": "2026-12-18T09:00:00.142189561Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -503,26 +503,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392313",
-      "pos": "T24",
-      "rankNum": 24,
-      "nameKr": "방우",
-      "nameEn": "FANG Yu",
-      "nameCn": "方宇",
-      "country": "CN",
-      "total": "+7",
-      "thru": "14",
-      "rounds": [
-        "81",
-        "54",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392473",
       "pos": "T24",
       "rankNum": 24,
@@ -583,9 +563,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392313",
+      "pos": "T27",
+      "rankNum": 27,
+      "nameKr": "방우",
+      "nameEn": "FANG Yu",
+      "nameCn": "方宇",
+      "country": "CN",
+      "total": "+8",
+      "thru": "15",
+      "rounds": [
+        "81",
+        "58",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392464",
-      "pos": "T28",
-      "rankNum": 28,
+      "pos": "T27",
+      "rankNum": 27,
       "nameKr": "유일일",
       "nameEn": "LIU Yiyi",
       "nameCn": "刘一一",
@@ -604,8 +604,8 @@
     },
     {
       "playerCode": "392452",
-      "pos": "T28",
-      "rankNum": 28,
+      "pos": "T27",
+      "rankNum": 27,
       "nameKr": "이미향",
       "nameEn": "LEE Mihyang",
       "nameCn": "李美香",
@@ -2311,10 +2311,10 @@
       "nameCn": "罗新浪",
       "country": "CN",
       "total": "+24",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "84",
-        "68",
+        "71",
         "-",
         "-"
       ],
@@ -2491,10 +2491,10 @@
       "nameCn": "郑永达",
       "country": "CN",
       "total": "+25",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "85",
-        "68",
+        "71",
         "-",
         "-"
       ],
