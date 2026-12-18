@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 19:42 MYT",
+  "updatedAt": "2026-12-18 19:45 MYT",
   "sourceUpdatedAt": "2026-12-18T11:21:55.111513910Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1571,10 +1571,10 @@
       "nameCn": "岳喜锋",
       "country": "CN",
       "total": "+18",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "85",
-        "72",
+        "77",
         "-",
         "-"
       ],
@@ -2031,10 +2031,30 @@
       "nameCn": "金龙哲",
       "country": "CN",
       "total": "+21",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "84",
-        "76",
+        "81",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392277",
+      "pos": "T99",
+      "rankNum": 99,
+      "nameKr": "김강율",
+      "nameEn": "KIM Kangyul",
+      "nameCn": "金康律",
+      "country": "ID",
+      "total": "+21",
+      "thru": "F",
+      "rounds": [
+        "87",
+        "78",
         "-",
         "-"
       ],
@@ -2123,29 +2143,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392277",
-      "pos": "T105",
-      "rankNum": 105,
-      "nameKr": "김강율",
-      "nameEn": "KIM Kangyul",
-      "nameCn": "金康律",
-      "country": "ID",
-      "total": "+22",
-      "thru": "17",
-      "rounds": [
-        "87",
-        "74",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392312",
-      "pos": "T105",
-      "rankNum": 105,
+      "pos": "T106",
+      "rankNum": 106,
       "nameKr": "시위령",
       "nameEn": "CHAI Weining",
       "nameCn": "柴伟宁",
@@ -2164,8 +2164,8 @@
     },
     {
       "playerCode": "392339",
-      "pos": "T105",
-      "rankNum": 105,
+      "pos": "T106",
+      "rankNum": 106,
       "nameKr": "이위렴",
       "nameEn": "LI Weilian",
       "nameCn": "李威廉",
@@ -2803,26 +2803,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392256",
-      "pos": "T138",
-      "rankNum": 138,
-      "nameKr": "박세중",
-      "nameEn": "PARK Sejoong",
-      "nameCn": "朴世中",
-      "country": "KR",
-      "total": "+33",
-      "thru": "17",
-      "rounds": [
-        "92",
-        "80",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392341",
       "pos": "T138",
       "rankNum": 138,
@@ -2864,8 +2844,8 @@
     },
     {
       "playerCode": "392294",
-      "pos": "T142",
-      "rankNum": 142,
+      "pos": "T141",
+      "rankNum": 141,
       "nameKr": "금봉",
       "nameEn": "JIN Feng",
       "nameCn": "金峰",
@@ -2884,8 +2864,8 @@
     },
     {
       "playerCode": "392303",
-      "pos": "T142",
-      "rankNum": 142,
+      "pos": "T141",
+      "rankNum": 141,
       "nameKr": "박령",
       "nameEn": "BO Ning",
       "nameCn": "薄宁",
@@ -2904,8 +2884,8 @@
     },
     {
       "playerCode": "392369",
-      "pos": "T142",
-      "rankNum": 142,
+      "pos": "T141",
+      "rankNum": 141,
       "nameKr": "이의",
       "nameEn": "LI Yi",
       "nameCn": "李仪",
@@ -2924,8 +2904,8 @@
     },
     {
       "playerCode": "392263",
-      "pos": "T145",
-      "rankNum": 145,
+      "pos": "T144",
+      "rankNum": 144,
       "nameKr": "류 명새",
       "nameEn": "RYU MyoungSae",
       "nameCn": "柳明岁",
@@ -2944,8 +2924,8 @@
     },
     {
       "playerCode": "392253",
-      "pos": "T145",
-      "rankNum": 145,
+      "pos": "T144",
+      "rankNum": 144,
       "nameKr": "원성준",
       "nameEn": "WON Sungjun",
       "nameCn": "元成俊",
@@ -2955,6 +2935,26 @@
       "rounds": [
         "96",
         "83",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392256",
+      "pos": "146",
+      "rankNum": 146,
+      "nameKr": "박세중",
+      "nameEn": "PARK Sejoong",
+      "nameCn": "朴世中",
+      "country": "KR",
+      "total": "+36",
+      "thru": "F",
+      "rounds": [
+        "92",
+        "88",
         "-",
         "-"
       ],
