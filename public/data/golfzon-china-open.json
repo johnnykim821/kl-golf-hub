@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 09:14 MYT",
+  "updatedAt": "2026-12-18 09:15 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -897,29 +897,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392333",
-      "pos": "T42",
-      "rankNum": 42,
-      "nameKr": "이윤신",
-      "nameEn": "YI Yinchen",
-      "nameCn": "伊胤臣",
-      "country": "CN",
-      "total": "+7",
-      "thru": "5",
-      "rounds": [
-        "78",
-        "21",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392459",
-      "pos": "T45",
-      "rankNum": 45,
+      "pos": "T44",
+      "rankNum": 44,
       "nameKr": "FLORENCE Yvon Bisera",
       "nameEn": "FLORENCE Yvon Bisera",
       "nameCn": "比塞拉・弗洛伦斯・伊冯",
@@ -938,8 +918,8 @@
     },
     {
       "playerCode": "392266",
-      "pos": "T45",
-      "rankNum": 45,
+      "pos": "T44",
+      "rankNum": 44,
       "nameKr": "SADOM Kaewkanjana",
       "nameEn": "SADOM Kaewkanjana",
       "nameCn": "考坎亚纳·沙多姆",
@@ -958,17 +938,17 @@
     },
     {
       "playerCode": "392337",
-      "pos": "T45",
-      "rankNum": 45,
+      "pos": "T44",
+      "rankNum": 44,
       "nameKr": "나위",
       "nameEn": "LUO Wei",
       "nameCn": "罗伟",
       "country": "CN",
       "total": "+8",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "80",
-        "20",
+        "23",
         "-",
         "-"
       ],
@@ -978,8 +958,8 @@
     },
     {
       "playerCode": "392315",
-      "pos": "T45",
-      "rankNum": 45,
+      "pos": "T44",
+      "rankNum": 44,
       "nameKr": "동장문",
       "nameEn": "TONG Zhangwen",
       "nameCn": "童张文",
@@ -998,8 +978,8 @@
     },
     {
       "playerCode": "392342",
-      "pos": "T45",
-      "rankNum": 45,
+      "pos": "T44",
+      "rankNum": 44,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
@@ -1018,8 +998,8 @@
     },
     {
       "playerCode": "392304",
-      "pos": "T45",
-      "rankNum": 45,
+      "pos": "T44",
+      "rankNum": 44,
       "nameKr": "사시박",
       "nameEn": "XIE Shipu",
       "nameCn": "谢时璞",
@@ -1038,8 +1018,8 @@
     },
     {
       "playerCode": "392461",
-      "pos": "T45",
-      "rankNum": 45,
+      "pos": "T44",
+      "rankNum": 44,
       "nameKr": "요코미네 사쿠라",
       "nameEn": "YOKOMINE Sakura",
       "nameCn": "横峯樱",
@@ -1058,8 +1038,8 @@
     },
     {
       "playerCode": "392310",
-      "pos": "T45",
-      "rankNum": 45,
+      "pos": "T44",
+      "rankNum": 44,
       "nameKr": "원굉파",
       "nameEn": "YUAN Hongbo",
       "nameCn": "袁宏波",
@@ -1078,8 +1058,8 @@
     },
     {
       "playerCode": "392465",
-      "pos": "T45",
-      "rankNum": 45,
+      "pos": "T44",
+      "rankNum": 44,
       "nameKr": "이유선",
       "nameEn": "LI Weixuan",
       "nameCn": "李维瑄",
@@ -1097,9 +1077,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392333",
+      "pos": "T44",
+      "rankNum": 44,
+      "nameKr": "이윤신",
+      "nameEn": "YI Yinchen",
+      "nameCn": "伊胤臣",
+      "country": "CN",
+      "total": "+8",
+      "thru": "6",
+      "rounds": [
+        "78",
+        "25",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392373",
-      "pos": "T45",
-      "rankNum": 45,
+      "pos": "T44",
+      "rankNum": 44,
       "nameKr": "조아위",
       "nameEn": "ZHAO Yawei",
       "nameCn": "赵亚威",
@@ -1118,8 +1118,8 @@
     },
     {
       "playerCode": "392450",
-      "pos": "T45",
-      "rankNum": 45,
+      "pos": "T44",
+      "rankNum": 44,
       "nameKr": "최나연",
       "nameEn": "CHOI Nayeon",
       "nameCn": "崔罗莲",
@@ -1138,17 +1138,17 @@
     },
     {
       "playerCode": "392336",
-      "pos": "T45",
-      "rankNum": 45,
+      "pos": "T44",
+      "rankNum": 44,
       "nameKr": "하덕재",
       "nameEn": "HE Decai",
       "nameCn": "贺德财",
       "country": "CN",
       "total": "+8",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "76",
-        "24",
+        "27",
         "-",
         "-"
       ],
@@ -3125,10 +3125,10 @@
       "nameCn": "朱堃诚",
       "country": "CN",
       "total": "+27",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "96",
-        "23",
+        "26",
         "-",
         "-"
       ],
