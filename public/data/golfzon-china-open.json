@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 17:11 MYT",
+  "updatedAt": "2026-12-18 17:12 MYT",
   "sourceUpdatedAt": "2026-12-18T09:00:00.142189561Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -211,10 +211,10 @@
       "nameCn": "沈贤佑",
       "country": "KR",
       "total": "+1",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "71",
-        "11",
+        "14",
         "-",
         "-"
       ],
@@ -363,6 +363,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392247",
+      "pos": "T16",
+      "rankNum": 16,
+      "nameKr": "염돈웅",
+      "nameEn": "YOUM Donwoong",
+      "nameCn": "廉敦雄",
+      "country": "KR",
+      "total": "+4",
+      "thru": "3",
+      "rounds": [
+        "76",
+        "12",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392447",
       "pos": "T16",
       "rankNum": 16,
@@ -383,29 +403,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392247",
-      "pos": "T18",
-      "rankNum": 18,
-      "nameKr": "염돈웅",
-      "nameEn": "YOUM Donwoong",
-      "nameCn": "廉敦雄",
-      "country": "KR",
-      "total": "+5",
-      "thru": "2",
-      "rounds": [
-        "76",
-        "10",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392453",
-      "pos": "T18",
-      "rankNum": 18,
+      "pos": "T19",
+      "rankNum": 19,
       "nameKr": "이동은",
       "nameEn": "LEE Dongeun",
       "nameCn": "李东恩",
@@ -424,8 +424,8 @@
     },
     {
       "playerCode": "392246",
-      "pos": "T18",
-      "rankNum": 18,
+      "pos": "T19",
+      "rankNum": 19,
       "nameKr": "이성훈",
       "nameEn": "LEE Sunghoon",
       "nameCn": "李成勋",
@@ -611,10 +611,10 @@
       "nameCn": "久世夏乃香",
       "country": "JP",
       "total": "+7",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "78",
-        "10",
+        "13",
         "-",
         "-"
       ],
@@ -1011,10 +1011,10 @@
       "nameCn": "武迪",
       "country": "CN",
       "total": "+12",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "82",
-        "33",
+        "38",
         "-",
         "-"
       ],
@@ -1591,10 +1591,10 @@
       "nameCn": "韦天佑",
       "country": "CN",
       "total": "+16",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "85",
-        "34",
+        "39",
         "-",
         "-"
       ],
@@ -2091,10 +2091,10 @@
       "nameCn": "阿克巴・凯文・凯撒里奥",
       "country": "ID",
       "total": "+20",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "92",
-        "9",
+        "12",
         "-",
         "-"
       ],
@@ -2311,10 +2311,10 @@
       "nameCn": "张郁文",
       "country": "CN",
       "total": "+22",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "85",
-        "40",
+        "45",
         "-",
         "-"
       ],
@@ -2663,26 +2663,6 @@
       "isStar": true
     },
     {
-      "playerCode": "392303",
-      "pos": "T132",
-      "rankNum": 132,
-      "nameKr": "박령",
-      "nameEn": "BO Ning",
-      "nameCn": "薄宁",
-      "country": "CN",
-      "total": "+27",
-      "thru": "8",
-      "rounds": [
-        "97",
-        "33",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392330",
       "pos": "T132",
       "rankNum": 132,
@@ -2764,8 +2744,8 @@
     },
     {
       "playerCode": "392264",
-      "pos": "137",
-      "rankNum": 137,
+      "pos": "T136",
+      "rankNum": 136,
       "nameKr": "Cheng Chi",
       "nameEn": "Cheng Chi",
       "nameCn": "程驰",
@@ -2775,6 +2755,26 @@
       "rounds": [
         "89",
         "83",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392303",
+      "pos": "T136",
+      "rankNum": 136,
+      "nameKr": "박령",
+      "nameEn": "BO Ning",
+      "nameCn": "薄宁",
+      "country": "CN",
+      "total": "+28",
+      "thru": "9",
+      "rounds": [
+        "97",
+        "39",
         "-",
         "-"
       ],
