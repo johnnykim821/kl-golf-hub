@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 11:39 MYT",
+  "updatedAt": "2026-12-18 11:40 MYT",
   "sourceUpdatedAt": "2026-12-18T02:58:06.799612990Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -125,10 +125,10 @@
       "nameCn": "池韩率",
       "country": "KR",
       "total": "E",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "72",
-        "4",
+        "8",
         "-",
         "-"
       ],
@@ -585,10 +585,10 @@
       "nameCn": "柳孝珠",
       "country": "KR",
       "total": "+5",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "78",
-        "3",
+        "7",
         "-",
         "-"
       ],
@@ -2937,28 +2937,8 @@
       "isStar": false
     },
     {
-      "playerCode": "392272",
-      "pos": "T146",
-      "rankNum": 146,
-      "nameKr": "농 테 아인",
-      "nameEn": "NONG THE ANH",
-      "nameCn": "农世英",
-      "country": "VN",
-      "total": "+27",
-      "thru": "1",
-      "rounds": [
-        "98",
-        "5",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392359",
-      "pos": "T146",
+      "pos": "146",
       "rankNum": 146,
       "nameKr": "석역평",
       "nameEn": "SHI Yiping",
@@ -2977,9 +2957,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392272",
+      "pos": "T147",
+      "rankNum": 147,
+      "nameKr": "농 테 아인",
+      "nameEn": "NONG THE ANH",
+      "nameCn": "农世英",
+      "country": "VN",
+      "total": "+28",
+      "thru": "2",
+      "rounds": [
+        "98",
+        "10",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392463",
-      "pos": "T148",
-      "rankNum": 148,
+      "pos": "T147",
+      "rankNum": 147,
       "nameKr": "예려민",
       "nameEn": "RUI Limin",
       "nameCn": "芮丽敏",
@@ -2998,17 +2998,17 @@
     },
     {
       "playerCode": "392308",
-      "pos": "T148",
-      "rankNum": 148,
+      "pos": "149",
+      "rankNum": 149,
       "nameKr": "왕영걸",
       "nameEn": "WANG Yingjie",
       "nameCn": "王英杰",
       "country": "CN",
-      "total": "+28",
-      "thru": "1",
+      "total": "+29",
+      "thru": "2",
       "rounds": [
         "99",
-        "5",
+        "10",
         "-",
         "-"
       ],
