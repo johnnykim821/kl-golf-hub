@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 09:46 MYT",
+  "updatedAt": "2026-12-18 09:47 MYT",
   "sourceUpdatedAt": "2026-12-17T14:02:29.870388770Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
@@ -1757,26 +1757,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392326",
-      "pos": "T80",
-      "rankNum": 80,
-      "nameKr": "이통훈",
-      "nameEn": "LI Tongxun",
-      "nameCn": "李统勋",
-      "country": "CN",
-      "total": "+12",
-      "thru": "9",
-      "rounds": [
-        "81",
-        "39",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392300",
       "pos": "T80",
       "rankNum": 80,
@@ -1858,8 +1838,8 @@
     },
     {
       "playerCode": "392287",
-      "pos": "T92",
-      "rankNum": 92,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "BUSTOS Jason",
       "nameEn": "BUSTOS Jason",
       "nameCn": "布斯托斯・杰森",
@@ -1878,8 +1858,8 @@
     },
     {
       "playerCode": "392345",
-      "pos": "T92",
-      "rankNum": 92,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "고빈",
       "nameEn": "GAO Bin",
       "nameCn": "高斌",
@@ -1898,8 +1878,8 @@
     },
     {
       "playerCode": "392467",
-      "pos": "T92",
-      "rankNum": 92,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "서성",
       "nameEn": "SHU Xing",
       "nameCn": "舒星",
@@ -1918,8 +1898,8 @@
     },
     {
       "playerCode": "392355",
-      "pos": "T92",
-      "rankNum": 92,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "석진",
       "nameEn": "SHI Zhen",
       "nameCn": "石震",
@@ -1938,8 +1918,8 @@
     },
     {
       "playerCode": "392312",
-      "pos": "T92",
-      "rankNum": 92,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "시위령",
       "nameEn": "CHAI Weining",
       "nameCn": "柴伟宁",
@@ -1958,8 +1938,8 @@
     },
     {
       "playerCode": "392290",
-      "pos": "T92",
-      "rankNum": 92,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "악희봉",
       "nameEn": "YUE Xifeng",
       "nameCn": "岳喜锋",
@@ -1978,8 +1958,8 @@
     },
     {
       "playerCode": "392316",
-      "pos": "T92",
-      "rankNum": 92,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "위일우",
       "nameEn": "WEI Tianyou",
       "nameCn": "韦天佑",
@@ -1997,9 +1977,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392326",
+      "pos": "T91",
+      "rankNum": 91,
+      "nameKr": "이통훈",
+      "nameEn": "LI Tongxun",
+      "nameCn": "李统勋",
+      "country": "CN",
+      "total": "+13",
+      "thru": "10",
+      "rounds": [
+        "81",
+        "44",
+        "-",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392301",
-      "pos": "T92",
-      "rankNum": 92,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "장울문",
       "nameEn": "ZHANG Yuwen",
       "nameCn": "张郁文",
@@ -2018,8 +2018,8 @@
     },
     {
       "playerCode": "392324",
-      "pos": "T92",
-      "rankNum": 92,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "정영달",
       "nameEn": "ZHENG Yongda",
       "nameCn": "郑永达",
@@ -2038,8 +2038,8 @@
     },
     {
       "playerCode": "392307",
-      "pos": "T92",
-      "rankNum": 92,
+      "pos": "T91",
+      "rankNum": 91,
       "nameKr": "팽효빈",
       "nameEn": "PENG Xiaobin",
       "nameCn": "彭晓彬",
@@ -2385,10 +2385,10 @@
       "nameCn": "袁峥",
       "country": "CN",
       "total": "+17",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "85",
-        "40",
+        "44",
         "-",
         "-"
       ],
@@ -3145,10 +3145,10 @@
       "nameCn": "慎海勇",
       "country": "CN",
       "total": "+30",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "94",
-        "44",
+        "48",
         "-",
         "-"
       ],
@@ -3178,17 +3178,17 @@
     },
     {
       "playerCode": "392328",
-      "pos": "T156",
-      "rankNum": 156,
+      "pos": "158",
+      "rankNum": 158,
       "nameKr": "황추파",
       "nameEn": "HUANG Qiubo",
       "nameCn": "黄秋波",
       "country": "CN",
-      "total": "+30",
-      "thru": "9",
+      "total": "+32",
+      "thru": "10",
       "rounds": [
         "95",
-        "43",
+        "49",
         "-",
         "-"
       ],
