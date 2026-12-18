@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 20:38 MYT",
+  "updatedAt": "2026-12-18 20:45 MYT",
   "sourceUpdatedAt": "2026-12-18T12:32:17.138339062Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -223,6 +223,26 @@
       "isStar": true
     },
     {
+      "playerCode": "392250",
+      "pos": "T7",
+      "rankNum": 7,
+      "nameKr": "심현우",
+      "nameEn": "SIM Hyunwoo",
+      "nameCn": "沈贤佑",
+      "country": "KR",
+      "total": "+1",
+      "thru": "F",
+      "rounds": [
+        "71",
+        "74",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392368",
       "pos": "T7",
       "rankNum": 7,
@@ -243,29 +263,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392250",
-      "pos": "T11",
-      "rankNum": 11,
-      "nameKr": "심현우",
-      "nameEn": "SIM Hyunwoo",
-      "nameCn": "沈贤佑",
-      "country": "KR",
-      "total": "+2",
-      "thru": "17",
-      "rounds": [
-        "71",
-        "70",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392261",
-      "pos": "T11",
-      "rankNum": 11,
+      "pos": "12",
+      "rankNum": 12,
       "nameKr": "임성재",
       "nameEn": "IM Sungjae",
       "nameCn": "任成宰",
@@ -443,6 +443,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392247",
+      "pos": "T20",
+      "rankNum": 20,
+      "nameKr": "염돈웅",
+      "nameEn": "YOUM Donwoong",
+      "nameCn": "廉敦雄",
+      "country": "KR",
+      "total": "+6",
+      "thru": "F",
+      "rounds": [
+        "76",
+        "74",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392243",
       "pos": "T20",
       "rankNum": 20,
@@ -483,29 +503,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392247",
-      "pos": "T23",
-      "rankNum": 23,
-      "nameKr": "염돈웅",
-      "nameEn": "YOUM Donwoong",
-      "nameCn": "廉敦雄",
-      "country": "KR",
-      "total": "+7",
-      "thru": "17",
-      "rounds": [
-        "76",
-        "70",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392473",
-      "pos": "T23",
-      "rankNum": 23,
+      "pos": "T24",
+      "rankNum": 24,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
       "nameCn": "王梓萱",
@@ -524,8 +524,8 @@
     },
     {
       "playerCode": "392360",
-      "pos": "T23",
-      "rankNum": 23,
+      "pos": "T24",
+      "rankNum": 24,
       "nameKr": "장주",
       "nameEn": "ZHUANG Zhu",
       "nameCn": "庄主",
@@ -544,8 +544,8 @@
     },
     {
       "playerCode": "392257",
-      "pos": "T23",
-      "rankNum": 23,
+      "pos": "T24",
+      "rankNum": 24,
       "nameKr": "최승빈",
       "nameEn": "CHOI Seungbin",
       "nameCn": "崔胜彬",
@@ -1431,10 +1431,10 @@
       "nameCn": "久世夏乃香",
       "country": "JP",
       "total": "+17",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "78",
-        "78",
+        "83",
         "-",
         "-"
       ],
@@ -1911,10 +1911,10 @@
       "nameCn": "阿克巴・凯文・凯撒里奥",
       "country": "ID",
       "total": "+21",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "92",
-        "68",
+        "73",
         "-",
         "-"
       ],
