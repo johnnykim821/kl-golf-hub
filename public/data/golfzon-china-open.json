@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 18:54 MYT",
+  "updatedAt": "2026-12-18 18:56 MYT",
   "sourceUpdatedAt": "2026-12-18T09:00:00.142189561Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -211,10 +211,10 @@
       "nameCn": "李真京",
       "country": "KR",
       "total": "+1",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "75",
-        "38",
+        "42",
         "-",
         "-"
       ],
@@ -923,26 +923,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392362",
-      "pos": "T39",
-      "rankNum": 39,
-      "nameKr": "포희",
-      "nameEn": "PU Xi",
-      "nameCn": "蒲禧",
-      "country": "CN",
-      "total": "+12",
-      "thru": "11",
-      "rounds": [
-        "78",
-        "50",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392365",
       "pos": "T39",
       "rankNum": 39,
@@ -955,6 +935,26 @@
       "rounds": [
         "78",
         "78",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392311",
+      "pos": "T39",
+      "rankNum": 39,
+      "nameKr": "후덕건",
+      "nameEn": "HOU Dejian",
+      "nameCn": "侯德建",
+      "country": "CN",
+      "total": "+12",
+      "thru": "11",
+      "rounds": [
+        "81",
+        "47",
         "-",
         "-"
       ],
@@ -1043,18 +1043,18 @@
       "isStar": false
     },
     {
-      "playerCode": "392311",
+      "playerCode": "392362",
       "pos": "T47",
       "rankNum": 47,
-      "nameKr": "후덕건",
-      "nameEn": "HOU Dejian",
-      "nameCn": "侯德建",
+      "nameKr": "포희",
+      "nameEn": "PU Xi",
+      "nameCn": "蒲禧",
       "country": "CN",
       "total": "+13",
-      "thru": "10",
+      "thru": "12",
       "rounds": [
-        "81",
-        "44",
+        "78",
+        "54",
         "-",
         "-"
       ],
@@ -1071,10 +1071,10 @@
       "nameCn": "米家和",
       "country": "CN",
       "total": "+14",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "82",
-        "44",
+        "48",
         "-",
         "-"
       ],
@@ -1343,26 +1343,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392322",
-      "pos": "T60",
-      "rankNum": 60,
-      "nameKr": "장경진",
-      "nameEn": "JIANG Jingchen",
-      "nameCn": "蒋京辰",
-      "country": "CN",
-      "total": "+16",
-      "thru": "11",
-      "rounds": [
-        "83",
-        "49",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392262",
       "pos": "T60",
       "rankNum": 60,
@@ -1424,8 +1404,8 @@
     },
     {
       "playerCode": "392345",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T69",
+      "rankNum": 69,
       "nameKr": "고빈",
       "nameEn": "GAO Bin",
       "nameCn": "高斌",
@@ -1444,8 +1424,8 @@
     },
     {
       "playerCode": "392288",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T69",
+      "rankNum": 69,
       "nameKr": "금룡철",
       "nameEn": "JIN Longzhe",
       "nameCn": "金龙哲",
@@ -1464,8 +1444,8 @@
     },
     {
       "playerCode": "392358",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T69",
+      "rankNum": 69,
       "nameKr": "금진성",
       "nameEn": "JIN Chenxing",
       "nameCn": "金辰星",
@@ -1484,8 +1464,8 @@
     },
     {
       "playerCode": "392337",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T69",
+      "rankNum": 69,
       "nameKr": "나위",
       "nameEn": "LUO Wei",
       "nameCn": "罗伟",
@@ -1504,8 +1484,8 @@
     },
     {
       "playerCode": "392366",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T69",
+      "rankNum": 69,
       "nameKr": "당위",
       "nameEn": "TANG Wei",
       "nameCn": "唐伟",
@@ -1524,8 +1504,8 @@
     },
     {
       "playerCode": "392302",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T69",
+      "rankNum": 69,
       "nameKr": "오적",
       "nameEn": "WU Di",
       "nameCn": "吴迪",
@@ -1544,8 +1524,8 @@
     },
     {
       "playerCode": "392299",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T69",
+      "rankNum": 69,
       "nameKr": "왕주성",
       "nameEn": "WANG Zhoucheng",
       "nameCn": "王周成",
@@ -1564,8 +1544,8 @@
     },
     {
       "playerCode": "392306",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T69",
+      "rankNum": 69,
       "nameKr": "왕초",
       "nameEn": "WANG Xiao",
       "nameCn": "王肖",
@@ -1584,8 +1564,8 @@
     },
     {
       "playerCode": "392292",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T69",
+      "rankNum": 69,
       "nameKr": "이성룡",
       "nameEn": "LI Chenglong",
       "nameCn": "李成龙",
@@ -1603,9 +1583,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392322",
+      "pos": "T69",
+      "rankNum": 69,
+      "nameKr": "장경진",
+      "nameEn": "JIANG Jingchen",
+      "nameCn": "蒋京辰",
+      "country": "CN",
+      "total": "+17",
+      "thru": "12",
+      "rounds": [
+        "83",
+        "53",
+        "-",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392245",
-      "pos": "T70",
-      "rankNum": 70,
+      "pos": "T69",
+      "rankNum": 69,
       "nameKr": "전재한",
       "nameEn": "CHUN Jaehan",
       "nameCn": "全在汉",
@@ -1751,10 +1751,10 @@
       "nameCn": "张存杰",
       "country": "CN",
       "total": "+18",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "81",
-        "53",
+        "56",
         "-",
         "-"
       ],
@@ -2371,10 +2371,10 @@
       "nameCn": "王天杰",
       "country": "CN",
       "total": "+24",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "90",
-        "50",
+        "53",
         "-",
         "-"
       ],
@@ -2831,10 +2831,10 @@
       "nameCn": "莫热维洛夫・亚历山大",
       "country": "RU",
       "total": "+33",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "95",
-        "50",
+        "54",
         "-",
         "-"
       ],
