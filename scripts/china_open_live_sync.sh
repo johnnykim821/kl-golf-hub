@@ -34,21 +34,38 @@ cd "$REPO_DIR"
 
 echo "=== [KL Fairway] GOLFZON China Open Live Sync ($(TZ=Asia/Kuala_Lumpur date '+%Y-%m-%d %H:%M:%S MYT')) ==="
 
+# 1. Pre-sync cleanly with origin/main BEFORE updating JSON so we never diverge from cloud bots
+git fetch origin main >/dev/null 2>&1 || true
+if [ "$(git rev-list --count HEAD..origin/main 2>/dev/null || echo 0)" -gt 0 ]; then
+  git rebase --autostash -X theirs origin/main || { git rebase --abort >/dev/null 2>&1 || true; }
+fi
+
+# 2. Fetch latest live scores
 python3 scripts/update_china_open.py
 
+# 3. Commit & push ONLY if scores changed; conflict-proof with -X theirs and safe rollback if push fails
 if [ -n "$(git status --porcelain public/data/golfzon-china-open.json)" ]; then
   git add public/data/golfzon-china-open.json
   git commit -m "chore(gtour): live update 2026 GOLFZON China Open leaderboard ($(TZ=Asia/Kuala_Lumpur date '+%H:%M MYT'))" -- public/data/golfzon-china-open.json
   if ! git push origin main; then
-    git pull --rebase --autostash origin main || { git rebase --abort >/dev/null 2>&1 || true; exit 1; }
-    git push origin main
+    git fetch origin main >/dev/null 2>&1 || true
+    if ! git rebase --autostash -X theirs origin/main; then
+      git rebase --abort >/dev/null 2>&1 || true
+      # Undo the local commit so we never pile up diverged commits; next minute's run will cleanly re-sync
+      git reset --soft HEAD~1
+      exit 1
+    fi
+    if ! git push origin main; then
+      git reset --soft HEAD~1
+      exit 1
+    fi
   fi
   echo "[OK] Pushed live GOLFZON China Open leaderboard to GitHub!"
 else
   echo "[NOOP] No score changes."
 fi
 
-# Auto-detect end of day's round (after 17:00 MYT, when 0 players are in progress & 0 are waiting to tee off)
+# 4. Auto-detect end of day's round (after 17:00 MYT, when 0 players are in progress & 0 are waiting to tee off)
 if (( 10#$HHMM >= 1700 )); then
   ROUND_DONE=$(python3 -c "
 import json

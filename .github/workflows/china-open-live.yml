@@ -24,20 +24,39 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 10
+      - name: Skip if Mac local sync already updated within last 15 minutes
+        id: freshness
+        run: |
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            LAST_TS=$(git log -1 --format=%ct -- public/data/golfzon-china-open.json 2>/dev/null || echo 0)
+            NOW_TS=$(date +%s)
+            AGE=$((NOW_TS - LAST_TS))
+            echo "Last leaderboard update was ${AGE}s ago."
+            if [ "$AGE" -lt 900 ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
       - name: Setup Python
+        if: steps.freshness.outputs.skip != 'true'
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Fetch official 2026 GOLFZON China Open leaderboard & pairings
+        if: steps.freshness.outputs.skip != 'true'
         run: python3 scripts/update_china_open.py
       - name: Commit and push updated leaderboard if scores changed
+        if: steps.freshness.outputs.skip != 'true'
         run: |
           git config user.name "KL Fairway Bot"
           git config user.email "bot@kl-golf-hub.local"
           if [ -n "$(git status --porcelain public/data/golfzon-china-open.json)" ]; then
             git add public/data/golfzon-china-open.json
             git commit -m "chore(gtour): live update 2026 GOLFZON China Open leaderboard"
-            git pull --rebase origin main || true
+            git pull --rebase -X theirs origin main || true
             git push origin main
           else
             echo "No new GOLFZON China Open score changes."
