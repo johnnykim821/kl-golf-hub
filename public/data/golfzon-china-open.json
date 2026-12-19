@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 11:45 MYT",
+  "updatedAt": "2026-12-19 11:49 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -718,11 +718,11 @@
       "nameCn": "崔罗莲",
       "country": "KR",
       "total": "+12",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "80",
         "75",
-        "21",
+        "24",
         "-"
       ],
       "startHole": 10,
@@ -738,11 +738,11 @@
       "nameCn": "巴罗斯・布兰登",
       "country": "US",
       "total": "+13",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "75",
         "80",
-        "22",
+        "25",
         "-"
       ],
       "startHole": 10,
@@ -758,11 +758,11 @@
       "nameCn": "伊胤臣",
       "country": "CN",
       "total": "+13",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "78",
         "77",
-        "22",
+        "25",
         "-"
       ],
       "startHole": 10,
