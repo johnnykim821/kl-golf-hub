@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 12:35 MYT",
+  "updatedAt": "2026-12-19 12:36 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -470,6 +470,26 @@
       "isStar": true
     },
     {
+      "playerCode": "392473",
+      "pos": "T22",
+      "rankNum": 22,
+      "nameKr": "왕재훤",
+      "nameEn": "WANG Zixuan",
+      "nameCn": "王梓萱",
+      "country": "CN",
+      "total": "+7",
+      "thru": "8",
+      "rounds": [
+        "77",
+        "74",
+        "31",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392289",
       "pos": "T22",
       "rankNum": 22,
@@ -498,31 +518,11 @@
       "nameCn": "崔胜彬",
       "country": "KR",
       "total": "+7",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "78",
         "73",
-        "27",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392473",
-      "pos": "24",
-      "rankNum": 24,
-      "nameKr": "왕재훤",
-      "nameEn": "WANG Zixuan",
-      "nameCn": "王梓萱",
-      "country": "CN",
-      "total": "+8",
-      "thru": "7",
-      "rounds": [
-        "77",
-        "74",
-        "28",
+        "31",
         "-"
       ],
       "startHole": 1,
@@ -638,11 +638,11 @@
       "nameCn": "刘一一",
       "country": "CN",
       "total": "+11",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "75",
         "77",
-        "30",
+        "34",
         "-"
       ],
       "startHole": 1,
@@ -658,11 +658,11 @@
       "nameCn": "李美香",
       "country": "KR",
       "total": "+11",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "77",
         "75",
-        "30",
+        "34",
         "-"
       ],
       "startHole": 1,
