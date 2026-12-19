@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 11:12 MYT",
+  "updatedAt": "2026-12-19 11:13 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -610,26 +610,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392248",
-      "pos": "T28",
-      "rankNum": 28,
-      "nameKr": "서하빈",
-      "nameEn": "SUH Habin",
-      "nameCn": "徐河彬",
-      "country": "KR",
-      "total": "+9",
-      "thru": "3",
-      "rounds": [
-        "82",
-        "71",
-        "12",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392452",
       "pos": "T28",
       "rankNum": 28,
@@ -651,14 +631,14 @@
     },
     {
       "playerCode": "392267",
-      "pos": "T31",
-      "rankNum": 31,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "RYAN Ang",
       "nameEn": "RYAN Ang",
       "nameCn": "洪孙达",
       "country": "SG",
       "total": "+11",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "73",
         "80",
@@ -671,8 +651,8 @@
     },
     {
       "playerCode": "392470",
-      "pos": "T31",
-      "rankNum": 31,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "곽채죽",
       "nameEn": "GUO Caizhu",
       "nameCn": "郭彩竹",
@@ -691,14 +671,14 @@
     },
     {
       "playerCode": "392313",
-      "pos": "T31",
-      "rankNum": 31,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
       "country": "CN",
       "total": "+11",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "81",
         "72",
@@ -711,8 +691,8 @@
     },
     {
       "playerCode": "392450",
-      "pos": "T31",
-      "rankNum": 31,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "최나연",
       "nameEn": "CHOI Nayeon",
       "nameCn": "崔罗莲",
@@ -731,8 +711,8 @@
     },
     {
       "playerCode": "392286",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "BARROWS Brandon",
       "nameEn": "BARROWS Brandon",
       "nameCn": "巴罗斯・布兰登",
@@ -751,8 +731,8 @@
     },
     {
       "playerCode": "392279",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "WALLIS Barnes",
       "nameEn": "WALLIS Barnes",
       "nameCn": "沃利斯·巴恩斯",
@@ -771,8 +751,8 @@
     },
     {
       "playerCode": "392342",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
@@ -790,9 +770,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392248",
+      "pos": "T34",
+      "rankNum": 34,
+      "nameKr": "서하빈",
+      "nameEn": "SUH Habin",
+      "nameCn": "徐河彬",
+      "country": "KR",
+      "total": "+12",
+      "thru": "4",
+      "rounds": [
+        "82",
+        "71",
+        "12",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392373",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "조아위",
       "nameEn": "ZHAO Yawei",
       "nameCn": "赵亚威",
@@ -811,8 +811,8 @@
     },
     {
       "playerCode": "392305",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
       "nameCn": "沈楠楠",
@@ -831,8 +831,8 @@
     },
     {
       "playerCode": "392365",
-      "pos": "T35",
-      "rankNum": 35,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "하명명",
       "nameEn": "HE Mingming",
       "nameCn": "何明明",
