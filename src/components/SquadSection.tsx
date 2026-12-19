@@ -81,7 +81,6 @@ export function SquadSection({
   const [back9, setBack9] = useState('46');
   const [pars, setPars] = useState('5');
   const [birdies, setBirdies] = useState('0');
-  const [putts, setPutts] = useState('33');
   const [note, setNote] = useState('');
   const [savingRound, setSavingRound] = useState(false);
 
@@ -280,6 +279,12 @@ export function SquadSection({
     }
   };
 
+  const scrollToRoundForm = () => {
+    window.setTimeout(() => {
+      scrollToElementBelowHeader('squad-round-form', 14);
+    }, 60);
+  };
+
   const openNewRoundForm = (explicitTarget?: CoreMemberId) => {
     if (!myMemberId) {
       onOpenAuth('login');
@@ -296,9 +301,9 @@ export function SquadSection({
     setBack9('46');
     setPars('5');
     setBirdies('0');
-    setPutts('33');
     setNote('');
     setShowRoundForm(true);
+    scrollToRoundForm();
   };
 
   const openPrefilledRoundForm = (prefill: { date: string; course: string; note: string }) => {
@@ -319,10 +324,9 @@ export function SquadSection({
     setBack9('46');
     setPars('5');
     setBirdies('0');
-    setPutts('33');
     setNote(prefill.note || '');
     setShowRoundForm(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToRoundForm();
   };
 
   const openEditRoundForm = (r: RoundRecord) => {
@@ -336,9 +340,9 @@ export function SquadSection({
     setBack9(String(r.back9));
     setPars(String(r.pars));
     setBirdies(String(r.birdies));
-    setPutts(String(r.putts));
     setNote(r.note);
     setShowRoundForm(true);
+    scrollToRoundForm();
   };
 
   const handleSaveRound = async (e: React.FormEvent) => {
@@ -358,7 +362,7 @@ export function SquadSection({
         back9: b9,
         pars: Number(pars) || 0,
         birdies: Number(birdies) || 0,
-        putts: Number(putts) || 34,
+        putts: 34,
         note,
       });
 
@@ -431,7 +435,7 @@ export function SquadSection({
   };
 
   const latestScore = selectedRounds[selectedRounds.length - 1]?.score ?? selectedMember.pb;
-  const openclawCmd = `python3 scripts/log_round.py --player ${isAdmin ? roundTargetMemberId : myMemberId || 'jmh'} --course "${course}" --front9 ${front9} --back9 ${back9} --pars ${pars} --birdies ${birdies} --putts ${putts} --note "${note || '周六18洞战绩'}" --push`;
+  const openclawCmd = `python3 scripts/log_round.py --player ${isAdmin ? roundTargetMemberId : myMemberId || 'jmh'} --course "${course}" --front9 ${front9} --back9 ${back9} --pars ${pars} --birdies ${birdies} --note "${note || '周六18洞战绩'}" --push`;
 
   const handleCopyCmd = async () => {
     try {
@@ -773,8 +777,9 @@ export function SquadSection({
         {/* Collapsible Add / Edit Round Form */}
         {showRoundForm && myMemberId && (
           <form
+            id="squad-round-form"
             onSubmit={handleSaveRound}
-            className="mt-4 rounded-xl border border-[#C59B42]/45 bg-[#FAF8F0] p-4"
+            className="scroll-mt-36 mt-4 rounded-xl border border-[#C59B42]/45 bg-[#FAF8F0] p-4"
           >
             <div className="mb-3 flex items-center justify-between">
               <h3 className="text-sm font-bold text-[#0E3B2B]">
@@ -817,7 +822,7 @@ export function SquadSection({
               </div>
             )}
 
-            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-7">
+            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-6">
               <div>
                 <label className="block text-[11px] font-bold text-[#3C5045]">下场日期</label>
                 <input
@@ -881,17 +886,6 @@ export function SquadSection({
                     className="font-mono-num w-1/2 rounded-lg border border-[#14533C]/20 bg-white px-2 py-1.5 text-xs"
                   />
                 </div>
-              </div>
-              <div>
-                <label className="block text-[11px] font-bold text-[#3C5045]">总推杆</label>
-                <input
-                  type="number"
-                  min={12}
-                  max={72}
-                  value={putts}
-                  onChange={(e) => setPutts(e.target.value)}
-                  className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-xs"
-                />
               </div>
             </div>
 
@@ -1162,7 +1156,7 @@ export function SquadSection({
                           </div>
                           <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
                             <span className="font-mono-num text-[11px] text-[#5C7065]">
-                              {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟 · {r.putts}推
+                              {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟
                             </span>
                             <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-bold text-[#E5C16C]">
                               {r.score}
@@ -1390,7 +1384,7 @@ export function SquadSection({
                           </div>
                           <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
                             <span className="font-mono-num text-[11px] text-[#5C7065]">
-                              {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟 · {r.putts}推
+                              {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟
                             </span>
                             <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-bold text-[#E5C16C]">
                               {r.score}
