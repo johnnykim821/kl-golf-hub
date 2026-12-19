@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 15:52 MYT",
+  "updatedAt": "2026-12-19 15:53 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -78,11 +78,11 @@
       "nameCn": "洪贤智",
       "country": "KR",
       "total": "-3",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "71",
         "72",
-        "57",
+        "61",
         "-"
       ],
       "startHole": 1,
@@ -170,26 +170,6 @@
       "isStar": true
     },
     {
-      "playerCode": "392458",
-      "pos": "T7",
-      "rankNum": 7,
-      "nameKr": "JARAVEE Boonchant",
-      "nameEn": "JARAVEE Boonchant",
-      "nameCn": "布昌特・贾拉维",
-      "country": "TH",
-      "total": "+2",
-      "thru": "15",
-      "rounds": [
-        "70",
-        "74",
-        "61",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392251",
       "pos": "T7",
       "rankNum": 7,
@@ -198,11 +178,11 @@
       "nameCn": "金敏洙",
       "country": "KR",
       "total": "+2",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "74",
         "69",
-        "62",
+        "66",
         "-"
       ],
       "startHole": 1,
@@ -230,9 +210,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392458",
+      "pos": "T9",
+      "rankNum": 9,
+      "nameKr": "JARAVEE Boonchant",
+      "nameEn": "JARAVEE Boonchant",
+      "nameCn": "布昌特・贾拉维",
+      "country": "TH",
+      "total": "+3",
+      "thru": "16",
+      "rounds": [
+        "70",
+        "74",
+        "66",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392453",
-      "pos": "T10",
-      "rankNum": 10,
+      "pos": "T9",
+      "rankNum": 9,
       "nameKr": "이동은",
       "nameEn": "LEE Dongeun",
       "nameCn": "李东恩",
@@ -251,18 +251,18 @@
     },
     {
       "playerCode": "392442",
-      "pos": "T10",
-      "rankNum": 10,
+      "pos": "T9",
+      "rankNum": 9,
       "nameKr": "지한솔",
       "nameEn": "JI Hansol",
       "nameCn": "池韩率",
       "country": "KR",
       "total": "+3",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "72",
         "71",
-        "63",
+        "67",
         "-"
       ],
       "startHole": 1,
