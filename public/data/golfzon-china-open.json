@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-19 09:06 MYT",
-  "sourceUpdatedAt": "2026-12-18T14:59:06.145814189Z",
+  "updatedAt": "2026-12-19 09:07 MYT",
+  "sourceUpdatedAt": "2026-12-19T01:07:07.904209795Z",
   "gameName": "2026 골프존 차이나 오픈",
-  "status": "before",
+  "status": "live",
   "currentRound": 3,
   "activeScoreRound": 3,
   "scoreRounds": [
@@ -43,7 +43,7 @@
     },
     {
       "roundNo": 3,
-      "status": "before"
+      "status": "live"
     }
   ],
   "cutScore": 60,
