@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 14:22 MYT",
+  "updatedAt": "2026-12-19 14:23 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -498,11 +498,11 @@
       "nameCn": "沈楠楠",
       "country": "CN",
       "total": "+8",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "77",
         "79",
-        "48",
+        "52",
         "-"
       ],
       "startHole": 10,
@@ -830,6 +830,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392262",
+      "pos": "T37",
+      "rankNum": 37,
+      "nameKr": "장유빈",
+      "nameEn": "JANG Yubin",
+      "nameCn": "张裕彬",
+      "country": "KR",
+      "total": "+15",
+      "thru": "10",
+      "rounds": [
+        "73",
+        "87",
+        "39",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392360",
       "pos": "T37",
       "rankNum": 37,
@@ -871,8 +891,8 @@
     },
     {
       "playerCode": "392313",
-      "pos": "T42",
-      "rankNum": 42,
+      "pos": "43",
+      "rankNum": 43,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
@@ -888,26 +908,6 @@
       "startHole": 1,
       "isCut": false,
       "isStar": false
-    },
-    {
-      "playerCode": "392262",
-      "pos": "T42",
-      "rankNum": 42,
-      "nameKr": "장유빈",
-      "nameEn": "JANG Yubin",
-      "nameCn": "张裕彬",
-      "country": "KR",
-      "total": "+16",
-      "thru": "9",
-      "rounds": [
-        "73",
-        "87",
-        "36",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": true
     },
     {
       "playerCode": "392317",
@@ -1038,11 +1038,11 @@
       "nameCn": "考坎亚纳·沙多姆",
       "country": "TH",
       "total": "+19",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "80",
         "80",
-        "39",
+        "43",
         "-"
       ],
       "startHole": 10,
@@ -1110,28 +1110,8 @@
       "isStar": false
     },
     {
-      "playerCode": "392318",
-      "pos": "T54",
-      "rankNum": 54,
-      "nameKr": "왕효례",
-      "nameEn": "WANG Xiaoli",
-      "nameCn": "王孝礼",
-      "country": "CN",
-      "total": "+20",
-      "thru": "13",
-      "rounds": [
-        "83",
-        "74",
-        "59",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392311",
-      "pos": "T54",
+      "pos": "54",
       "rankNum": 54,
       "nameKr": "후덕건",
       "nameEn": "HOU Dejian",
@@ -1150,19 +1130,19 @@
       "isStar": false
     },
     {
-      "playerCode": "392461",
-      "pos": "56",
-      "rankNum": 56,
-      "nameKr": "요코미네 사쿠라",
-      "nameEn": "YOKOMINE Sakura",
-      "nameCn": "横峯樱",
-      "country": "JP",
+      "playerCode": "392318",
+      "pos": "55",
+      "rankNum": 55,
+      "nameKr": "왕효례",
+      "nameEn": "WANG Xiaoli",
+      "nameCn": "王孝礼",
+      "country": "CN",
       "total": "+21",
-      "thru": "9",
+      "thru": "14",
       "rounds": [
-        "80",
-        "80",
-        "41",
+        "83",
+        "74",
+        "64",
         "-"
       ],
       "startHole": 10,
@@ -1171,18 +1151,38 @@
     },
     {
       "playerCode": "392455",
-      "pos": "57",
-      "rankNum": 57,
+      "pos": "T56",
+      "rankNum": 56,
       "nameKr": "슈이 샹",
       "nameEn": "Sui Xiang",
       "nameCn": "隋响",
       "country": "CN",
       "total": "+22",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "81",
         "76",
-        "61",
+        "65",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392461",
+      "pos": "T56",
+      "rankNum": 56,
+      "nameKr": "요코미네 사쿠라",
+      "nameEn": "YOKOMINE Sakura",
+      "nameCn": "横峯樱",
+      "country": "JP",
+      "total": "+22",
+      "thru": "10",
+      "rounds": [
+        "80",
+        "80",
+        "46",
         "-"
       ],
       "startHole": 10,
@@ -1258,11 +1258,11 @@
       "nameCn": "徐永坚",
       "country": "CN",
       "total": "+24",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "77",
         "83",
-        "44",
+        "48",
         "-"
       ],
       "startHole": 10,
