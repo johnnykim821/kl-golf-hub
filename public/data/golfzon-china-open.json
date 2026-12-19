@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 14:53 MYT",
+  "updatedAt": "2026-12-19 14:54 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -310,6 +310,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392473",
+      "pos": "T14",
+      "rankNum": 14,
+      "nameKr": "왕재훤",
+      "nameEn": "WANG Zixuan",
+      "nameCn": "王梓萱",
+      "country": "CN",
+      "total": "+4",
+      "thru": "F",
+      "rounds": [
+        "77",
+        "74",
+        "69",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392453",
       "pos": "T14",
       "rankNum": 14,
@@ -370,28 +390,8 @@
       "isStar": true
     },
     {
-      "playerCode": "392473",
-      "pos": "17",
-      "rankNum": 17,
-      "nameKr": "왕재훤",
-      "nameEn": "WANG Zixuan",
-      "nameCn": "王梓萱",
-      "country": "CN",
-      "total": "+5",
-      "thru": "17",
-      "rounds": [
-        "77",
-        "74",
-        "65",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392447",
-      "pos": "18",
+      "pos": "T18",
       "rankNum": 18,
       "nameKr": "유효주",
       "nameEn": "YOU Hyoju",
@@ -410,9 +410,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392257",
+      "pos": "T18",
+      "rankNum": 18,
+      "nameKr": "최승빈",
+      "nameEn": "CHOI Seungbin",
+      "nameCn": "崔胜彬",
+      "country": "KR",
+      "total": "+6",
+      "thru": "F",
+      "rounds": [
+        "78",
+        "73",
+        "71",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392265",
-      "pos": "T19",
-      "rankNum": 19,
+      "pos": "20",
+      "rankNum": 20,
       "nameKr": "Jin Zihao",
       "nameEn": "Jin Zihao",
       "nameCn": "金子豪",
@@ -423,26 +443,6 @@
         "78",
         "72",
         "57",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392257",
-      "pos": "T19",
-      "rankNum": 19,
-      "nameKr": "최승빈",
-      "nameEn": "CHOI Seungbin",
-      "nameCn": "崔胜彬",
-      "country": "KR",
-      "total": "+7",
-      "thru": "17",
-      "rounds": [
-        "78",
-        "73",
-        "67",
         "-"
       ],
       "startHole": 1,
@@ -598,11 +598,11 @@
       "nameCn": "刘一一",
       "country": "CN",
       "total": "+11",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "75",
         "77",
-        "70",
+        "75",
         "-"
       ],
       "startHole": 1,
@@ -618,11 +618,11 @@
       "nameCn": "李美香",
       "country": "KR",
       "total": "+12",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "77",
         "75",
-        "71",
+        "76",
         "-"
       ],
       "startHole": 1,
