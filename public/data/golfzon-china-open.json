@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 12:36 MYT",
+  "updatedAt": "2026-12-19 12:37 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -98,11 +98,11 @@
       "nameCn": "裴容俊",
       "country": "KR",
       "total": "-1",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "76",
         "69",
-        "7",
+        "10",
         "-"
       ],
       "startHole": 1,
@@ -158,11 +158,11 @@
       "nameCn": "朴丹柔",
       "country": "KR",
       "total": "E",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "72",
         "72",
-        "9",
+        "12",
         "-"
       ],
       "startHole": 1,
@@ -178,11 +178,11 @@
       "nameCn": "李真京",
       "country": "KR",
       "total": "E",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "75",
         "69",
-        "9",
+        "12",
         "-"
       ],
       "startHole": 1,
@@ -230,26 +230,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392368",
-      "pos": "T9",
-      "rankNum": 9,
-      "nameKr": "팽박",
-      "nameEn": "PENG Bo",
-      "nameCn": "彭博",
-      "country": "CN",
-      "total": "+1",
-      "thru": "2",
-      "rounds": [
-        "75",
-        "70",
-        "9",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392449",
       "pos": "T9",
       "rankNum": 9,
@@ -271,8 +251,8 @@
     },
     {
       "playerCode": "392252",
-      "pos": "12",
-      "rankNum": 12,
+      "pos": "T11",
+      "rankNum": 11,
       "nameKr": "이정웅",
       "nameEn": "LEE Jeong ung",
       "nameCn": "李正雄",
@@ -283,6 +263,26 @@
         "73",
         "74",
         "15",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392368",
+      "pos": "T11",
+      "rankNum": 11,
+      "nameKr": "팽박",
+      "nameEn": "PENG Bo",
+      "nameCn": "彭博",
+      "country": "CN",
+      "total": "+2",
+      "thru": "3",
+      "rounds": [
+        "75",
+        "70",
+        "13",
         "-"
       ],
       "startHole": 1,
