@@ -897,6 +897,16 @@ export function SquadSection({
                   </button>
                 )}
                 <button
+                  type="button"
+                  onClick={() => {
+                    setShowRoundForm(false);
+                    setEditingRoundId(null);
+                  }}
+                  className="cursor-pointer rounded-lg border border-[#14533C]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#4B6156] hover:bg-[#F3F1E8] hover:text-[#0E3B2B]"
+                >
+                  取消
+                </button>
+                <button
                   type="submit"
                   disabled={savingRound}
                   className="cursor-pointer rounded-lg bg-[#0E3B2B] px-4 py-2 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C] disabled:opacity-60"
