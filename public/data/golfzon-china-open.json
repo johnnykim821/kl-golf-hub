@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 11:10 MYT",
+  "updatedAt": "2026-12-19 11:12 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -450,26 +450,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392247",
-      "pos": "T20",
-      "rankNum": 20,
-      "nameKr": "염돈웅",
-      "nameEn": "YOUM Donwoong",
-      "nameCn": "廉敦雄",
-      "country": "KR",
-      "total": "+6",
-      "thru": "11:00",
-      "rounds": [
-        "76",
-        "74",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392243",
       "pos": "T20",
       "rankNum": 20,
@@ -478,11 +458,11 @@
       "nameCn": "李泰熙",
       "country": "KR",
       "total": "+6",
-      "thru": "11:00",
+      "thru": "1",
       "rounds": [
         "78",
         "72",
-        "-",
+        "4",
         "-"
       ],
       "startHole": 1,
@@ -498,11 +478,31 @@
       "nameCn": "赵梓旭",
       "country": "CN",
       "total": "+6",
-      "thru": "11:00",
+      "thru": "1",
       "rounds": [
         "76",
         "74",
-        "-",
+        "4",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392360",
+      "pos": "T20",
+      "rankNum": 20,
+      "nameKr": "장주",
+      "nameEn": "ZHUANG Zhu",
+      "nameCn": "庄主",
+      "country": "CN",
+      "total": "+6",
+      "thru": "1",
+      "rounds": [
+        "78",
+        "73",
+        "3",
         "-"
       ],
       "startHole": 1,
@@ -530,6 +530,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392247",
+      "pos": "T25",
+      "rankNum": 25,
+      "nameKr": "염돈웅",
+      "nameEn": "YOUM Donwoong",
+      "nameCn": "廉敦雄",
+      "country": "KR",
+      "total": "+7",
+      "thru": "1",
+      "rounds": [
+        "76",
+        "74",
+        "5",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392473",
       "pos": "T25",
       "rankNum": 25,
@@ -543,26 +563,6 @@
         "77",
         "74",
         "4",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392360",
-      "pos": "T25",
-      "rankNum": 25,
-      "nameKr": "장주",
-      "nameEn": "ZHUANG Zhu",
-      "nameCn": "庄主",
-      "country": "CN",
-      "total": "+7",
-      "thru": "11:00",
-      "rounds": [
-        "78",
-        "73",
-        "-",
         "-"
       ],
       "startHole": 1,
