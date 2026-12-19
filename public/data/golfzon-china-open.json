@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 13:50 MYT",
+  "updatedAt": "2026-12-19 13:51 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -578,11 +578,11 @@
       "nameCn": "康静安",
       "country": "CN",
       "total": "+11",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "77",
         "77",
-        "60",
+        "64",
         "-"
       ],
       "startHole": 10,
@@ -678,11 +678,11 @@
       "nameCn": "郭彩竹",
       "country": "CN",
       "total": "+13",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "80",
         "74",
-        "62",
+        "66",
         "-"
       ],
       "startHole": 10,
@@ -1050,26 +1050,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392459",
-      "pos": "T51",
-      "rankNum": 51,
-      "nameKr": "FLORENCE Yvon Bisera",
-      "nameEn": "FLORENCE Yvon Bisera",
-      "nameCn": "比塞拉・弗洛伦斯・伊冯",
-      "country": "PH",
-      "total": "+19",
-      "thru": "15",
-      "rounds": [
-        "80",
-        "75",
-        "67",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392456",
       "pos": "T51",
       "rankNum": 51,
@@ -1150,9 +1130,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392459",
+      "pos": "T55",
+      "rankNum": 55,
+      "nameKr": "FLORENCE Yvon Bisera",
+      "nameEn": "FLORENCE Yvon Bisera",
+      "nameCn": "比塞拉・弗洛伦斯・伊冯",
+      "country": "PH",
+      "total": "+20",
+      "thru": "16",
+      "rounds": [
+        "80",
+        "75",
+        "72",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392448",
-      "pos": "56",
-      "rankNum": 56,
+      "pos": "T55",
+      "rankNum": 55,
       "nameKr": "이주미",
       "nameEn": "LEE Joomi",
       "nameCn": "李珠美",
