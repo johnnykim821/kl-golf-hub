@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 13:23 MYT",
+  "updatedAt": "2026-12-19 13:24 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -678,11 +678,11 @@
       "nameCn": "何明明",
       "country": "CN",
       "total": "+12",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "78",
         "78",
-        "36",
+        "40",
         "-"
       ],
       "startHole": 10,
@@ -718,11 +718,11 @@
       "nameCn": "沃利斯·巴恩斯",
       "country": "GB-ENG",
       "total": "+14",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "79",
         "77",
-        "38",
+        "42",
         "-"
       ],
       "startHole": 10,
@@ -838,11 +838,11 @@
       "nameCn": "马名睿",
       "country": "CN",
       "total": "+15",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "78",
         "78",
-        "39",
+        "43",
         "-"
       ],
       "startHole": 10,
@@ -1038,11 +1038,11 @@
       "nameCn": "赵亚威",
       "country": "CN",
       "total": "+17",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "77",
         "79",
-        "41",
+        "45",
         "-"
       ],
       "startHole": 10,
