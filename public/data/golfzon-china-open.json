@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 13:46 MYT",
+  "updatedAt": "2026-12-19 13:48 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -598,11 +598,11 @@
       "nameCn": "洪孙达",
       "country": "SG",
       "total": "+12",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "73",
         "80",
-        "62",
+        "66",
         "-"
       ],
       "startHole": 1,
@@ -670,6 +670,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392248",
+      "pos": "T31",
+      "rankNum": 31,
+      "nameKr": "서하빈",
+      "nameEn": "SUH Habin",
+      "nameCn": "徐河彬",
+      "country": "KR",
+      "total": "+13",
+      "thru": "16",
+      "rounds": [
+        "82",
+        "71",
+        "67",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392246",
       "pos": "T31",
       "rankNum": 31,
@@ -711,8 +731,8 @@
     },
     {
       "playerCode": "392286",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T35",
+      "rankNum": 35,
       "nameKr": "BARROWS Brandon",
       "nameEn": "BARROWS Brandon",
       "nameCn": "巴罗斯・布兰登",
@@ -731,8 +751,8 @@
     },
     {
       "playerCode": "392279",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T35",
+      "rankNum": 35,
       "nameKr": "WALLIS Barnes",
       "nameEn": "WALLIS Barnes",
       "nameCn": "沃利斯·巴恩斯",
@@ -750,29 +770,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392248",
-      "pos": "T34",
-      "rankNum": 34,
-      "nameKr": "서하빈",
-      "nameEn": "SUH Habin",
-      "nameCn": "徐河彬",
-      "country": "KR",
-      "total": "+14",
-      "thru": "15",
-      "rounds": [
-        "82",
-        "71",
-        "64",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392465",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T35",
+      "rankNum": 35,
       "nameKr": "이유선",
       "nameEn": "LI Weixuan",
       "nameCn": "李维瑄",
@@ -978,11 +978,11 @@
       "nameCn": "方宇",
       "country": "CN",
       "total": "+17",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "81",
         "72",
-        "67",
+        "71",
         "-"
       ],
       "startHole": 1,
