@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 12:07 MYT",
+  "updatedAt": "2026-12-19 12:09 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -490,29 +490,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392257",
-      "pos": "23",
-      "rankNum": 23,
-      "nameKr": "최승빈",
-      "nameEn": "CHOI Seungbin",
-      "nameCn": "崔胜彬",
-      "country": "KR",
-      "total": "+7",
-      "thru": "5",
-      "rounds": [
-        "78",
-        "73",
-        "20",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392247",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "염돈웅",
       "nameEn": "YOUM Donwoong",
       "nameCn": "廉敦雄",
@@ -531,23 +511,43 @@
     },
     {
       "playerCode": "392452",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "이미향",
       "nameEn": "LEE Mihyang",
       "nameCn": "李美香",
       "country": "KR",
       "total": "+8",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "77",
         "75",
-        "20",
+        "23",
         "-"
       ],
       "startHole": 1,
       "isCut": false,
       "isStar": true
+    },
+    {
+      "playerCode": "392257",
+      "pos": "T23",
+      "rankNum": 23,
+      "nameKr": "최승빈",
+      "nameEn": "CHOI Seungbin",
+      "nameCn": "崔胜彬",
+      "country": "KR",
+      "total": "+8",
+      "thru": "6",
+      "rounds": [
+        "78",
+        "73",
+        "24",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
     },
     {
       "playerCode": "392473",
@@ -558,11 +558,11 @@
       "nameCn": "王梓萱",
       "country": "CN",
       "total": "+9",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "77",
         "74",
-        "22",
+        "25",
         "-"
       ],
       "startHole": 1,
@@ -618,11 +618,11 @@
       "nameCn": "刘一一",
       "country": "CN",
       "total": "+10",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "75",
         "77",
-        "22",
+        "25",
         "-"
       ],
       "startHole": 1,
@@ -678,11 +678,11 @@
       "nameCn": "沈楠楠",
       "country": "CN",
       "total": "+11",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "77",
         "79",
-        "10",
+        "15",
         "-"
       ],
       "startHole": 10,
@@ -798,11 +798,11 @@
       "nameCn": "王孝礼",
       "country": "CN",
       "total": "+14",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "83",
         "74",
-        "12",
+        "17",
         "-"
       ],
       "startHole": 10,
@@ -898,11 +898,11 @@
       "nameCn": "侯德建",
       "country": "CN",
       "total": "+14",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "81",
         "76",
-        "12",
+        "17",
         "-"
       ],
       "startHole": 10,
@@ -978,11 +978,11 @@
       "nameCn": "隋响",
       "country": "CN",
       "total": "+15",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "81",
         "76",
-        "13",
+        "18",
         "-"
       ],
       "startHole": 10,
