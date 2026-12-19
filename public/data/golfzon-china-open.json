@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 11:51 MYT",
+  "updatedAt": "2026-12-19 11:53 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -598,11 +598,11 @@
       "nameCn": "康静安",
       "country": "CN",
       "total": "+10",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
         "77",
         "77",
-        "23",
+        "27",
         "-"
       ],
       "startHole": 10,
@@ -658,11 +658,11 @@
       "nameCn": "郭彩竹",
       "country": "CN",
       "total": "+11",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
         "80",
         "74",
-        "24",
+        "28",
         "-"
       ],
       "startHole": 10,
@@ -778,11 +778,11 @@
       "nameCn": "丁毅",
       "country": "CN",
       "total": "+13",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "77",
         "80",
-        "4",
+        "8",
         "-"
       ],
       "startHole": 10,
@@ -798,11 +798,11 @@
       "nameCn": "纪钰爱",
       "country": "CN",
       "total": "+14",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "77",
         "80",
-        "5",
+        "9",
         "-"
       ],
       "startHole": 10,
@@ -938,11 +938,11 @@
       "nameCn": "李维瑄",
       "country": "CN",
       "total": "+14",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "80",
         "77",
-        "5",
+        "9",
         "-"
       ],
       "startHole": 10,
@@ -1030,19 +1030,19 @@
       "isStar": false
     },
     {
-      "playerCode": "392459",
+      "playerCode": "392249",
       "pos": "T50",
       "rankNum": 50,
-      "nameKr": "FLORENCE Yvon Bisera",
-      "nameEn": "FLORENCE Yvon Bisera",
-      "nameCn": "比塞拉・弗洛伦斯・伊冯",
-      "country": "PH",
+      "nameKr": "강승현",
+      "nameEn": "KANG Seung Hyun",
+      "nameCn": "姜承贤",
+      "country": "KR",
       "total": "+15",
-      "thru": "6",
+      "thru": "2",
       "rounds": [
-        "80",
-        "75",
-        "27",
+        "82",
+        "76",
+        "9",
         "-"
       ],
       "startHole": 10,
@@ -1110,6 +1110,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392459",
+      "pos": "T54",
+      "rankNum": 54,
+      "nameKr": "FLORENCE Yvon Bisera",
+      "nameEn": "FLORENCE Yvon Bisera",
+      "nameCn": "比塞拉・弗洛伦斯・伊冯",
+      "country": "PH",
+      "total": "+16",
+      "thru": "7",
+      "rounds": [
+        "80",
+        "75",
+        "32",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392266",
       "pos": "T54",
       "rankNum": 54,
@@ -1123,26 +1143,6 @@
         "80",
         "80",
         "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392249",
-      "pos": "T54",
-      "rankNum": 54,
-      "nameKr": "강승현",
-      "nameEn": "KANG Seung Hyun",
-      "nameCn": "姜承贤",
-      "country": "KR",
-      "total": "+16",
-      "thru": "1",
-      "rounds": [
-        "82",
-        "76",
-        "6",
         "-"
       ],
       "startHole": 10,
