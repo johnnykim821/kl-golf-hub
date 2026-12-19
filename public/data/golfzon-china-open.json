@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 11:26 MYT",
+  "updatedAt": "2026-12-19 11:27 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -690,9 +690,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392365",
+      "pos": "T30",
+      "rankNum": 30,
+      "nameKr": "하명명",
+      "nameEn": "HE Mingming",
+      "nameCn": "何明明",
+      "country": "CN",
+      "total": "+11",
+      "thru": "2",
+      "rounds": [
+        "78",
+        "78",
+        "7",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392286",
-      "pos": "T33",
-      "rankNum": 33,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "BARROWS Brandon",
       "nameEn": "BARROWS Brandon",
       "nameCn": "巴罗斯・布兰登",
@@ -711,8 +731,8 @@
     },
     {
       "playerCode": "392373",
-      "pos": "T33",
-      "rankNum": 33,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "조아위",
       "nameEn": "ZHAO Yawei",
       "nameCn": "赵亚威",
@@ -731,8 +751,8 @@
     },
     {
       "playerCode": "392450",
-      "pos": "T33",
-      "rankNum": 33,
+      "pos": "T34",
+      "rankNum": 34,
       "nameKr": "최나연",
       "nameEn": "CHOI Nayeon",
       "nameCn": "崔罗莲",
@@ -748,26 +768,6 @@
       "startHole": 10,
       "isCut": false,
       "isStar": true
-    },
-    {
-      "playerCode": "392365",
-      "pos": "T33",
-      "rankNum": 33,
-      "nameKr": "하명명",
-      "nameEn": "HE Mingming",
-      "nameCn": "何明明",
-      "country": "CN",
-      "total": "+12",
-      "thru": "1",
-      "rounds": [
-        "78",
-        "78",
-        "4",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
     },
     {
       "playerCode": "392459",
