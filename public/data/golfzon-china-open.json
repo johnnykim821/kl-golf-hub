@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 10:55 MYT",
+  "updatedAt": "2026-12-19 10:57 MYT",
   "sourceUpdatedAt": "2026-12-19T01:07:07.904209795Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -510,19 +510,39 @@
       "isStar": false
     },
     {
+      "playerCode": "392257",
+      "pos": "T20",
+      "rankNum": 20,
+      "nameKr": "최승빈",
+      "nameEn": "CHOI Seungbin",
+      "nameCn": "崔胜彬",
+      "country": "KR",
+      "total": "+6",
+      "thru": "1",
+      "rounds": [
+        "78",
+        "73",
+        "3",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392473",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T25",
+      "rankNum": 25,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
       "nameCn": "王梓萱",
       "country": "CN",
       "total": "+7",
-      "thru": "10:45",
+      "thru": "1",
       "rounds": [
         "77",
         "74",
-        "-",
+        "4",
         "-"
       ],
       "startHole": 1,
@@ -531,8 +551,8 @@
     },
     {
       "playerCode": "392360",
-      "pos": "T24",
-      "rankNum": 24,
+      "pos": "T25",
+      "rankNum": 25,
       "nameKr": "장주",
       "nameEn": "ZHUANG Zhu",
       "nameCn": "庄主",
@@ -550,39 +570,19 @@
       "isStar": false
     },
     {
-      "playerCode": "392257",
-      "pos": "T24",
-      "rankNum": 24,
-      "nameKr": "최승빈",
-      "nameEn": "CHOI Seungbin",
-      "nameCn": "崔胜彬",
-      "country": "KR",
-      "total": "+7",
-      "thru": "10:45",
-      "rounds": [
-        "78",
-        "73",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392464",
-      "pos": "T27",
+      "pos": "27",
       "rankNum": 27,
       "nameKr": "유일일",
       "nameEn": "LIU Yiyi",
       "nameCn": "刘一一",
       "country": "CN",
       "total": "+8",
-      "thru": "10:45",
+      "thru": "1",
       "rounds": [
         "75",
         "77",
-        "-",
+        "4",
         "-"
       ],
       "startHole": 1,
@@ -590,29 +590,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392452",
-      "pos": "T27",
-      "rankNum": 27,
-      "nameKr": "이미향",
-      "nameEn": "LEE Mihyang",
-      "nameCn": "李美香",
-      "country": "KR",
-      "total": "+8",
-      "thru": "10:45",
-      "rounds": [
-        "77",
-        "75",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392248",
-      "pos": "29",
-      "rankNum": 29,
+      "pos": "T28",
+      "rankNum": 28,
       "nameKr": "서하빈",
       "nameEn": "SUH Habin",
       "nameCn": "徐河彬",
@@ -628,6 +608,26 @@
       "startHole": 1,
       "isCut": false,
       "isStar": false
+    },
+    {
+      "playerCode": "392452",
+      "pos": "T28",
+      "rankNum": 28,
+      "nameKr": "이미향",
+      "nameEn": "LEE Mihyang",
+      "nameCn": "李美香",
+      "country": "KR",
+      "total": "+9",
+      "thru": "1",
+      "rounds": [
+        "77",
+        "75",
+        "5",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
     },
     {
       "playerCode": "392319",
