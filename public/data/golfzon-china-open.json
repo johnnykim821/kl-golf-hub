@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 14:38 MYT",
+  "updatedAt": "2026-12-19 14:39 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -898,11 +898,11 @@
       "nameCn": "张裕彬",
       "country": "KR",
       "total": "+16",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "73",
         "87",
-        "40",
+        "45",
         "-"
       ],
       "startHole": 10,
@@ -1018,11 +1018,11 @@
       "nameCn": "考坎亚纳·沙多姆",
       "country": "TH",
       "total": "+19",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "80",
         "80",
-        "43",
+        "48",
         "-"
       ],
       "startHole": 10,
@@ -1130,26 +1130,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392461",
-      "pos": "T54",
-      "rankNum": 54,
-      "nameKr": "요코미네 사쿠라",
-      "nameEn": "YOKOMINE Sakura",
-      "nameCn": "横峯樱",
-      "country": "JP",
-      "total": "+22",
-      "thru": "10",
-      "rounds": [
-        "80",
-        "80",
-        "46",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392326",
       "pos": "T54",
       "rankNum": 54,
@@ -1191,8 +1171,8 @@
     },
     {
       "playerCode": "392456",
-      "pos": "T58",
-      "rankNum": 58,
+      "pos": "T57",
+      "rankNum": 57,
       "nameKr": "Ji Yuai",
       "nameEn": "Ji Yuai",
       "nameCn": "纪钰爱",
@@ -1211,8 +1191,8 @@
     },
     {
       "playerCode": "392318",
-      "pos": "T58",
-      "rankNum": 58,
+      "pos": "T57",
+      "rankNum": 57,
       "nameKr": "왕효례",
       "nameEn": "WANG Xiaoli",
       "nameCn": "王孝礼",
@@ -1230,19 +1210,39 @@
       "isStar": false
     },
     {
+      "playerCode": "392461",
+      "pos": "T57",
+      "rankNum": 57,
+      "nameKr": "요코미네 사쿠라",
+      "nameEn": "YOKOMINE Sakura",
+      "nameCn": "横峯樱",
+      "country": "JP",
+      "total": "+23",
+      "thru": "11",
+      "rounds": [
+        "80",
+        "80",
+        "52",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392296",
-      "pos": "60",
+      "pos": "T60",
       "rankNum": 60,
       "nameKr": "서영견",
       "nameEn": "XU Yongjian",
       "nameCn": "徐永坚",
       "country": "CN",
-      "total": "+24",
-      "thru": "10",
+      "total": "+25",
+      "thru": "11",
       "rounds": [
         "77",
         "83",
-        "48",
+        "54",
         "-"
       ],
       "startHole": 10,
@@ -1251,8 +1251,8 @@
     },
     {
       "playerCode": "392299",
-      "pos": "CUT",
-      "rankNum": 61,
+      "pos": "T60",
+      "rankNum": 60,
       "nameKr": "왕주성",
       "nameEn": "WANG Zhoucheng",
       "nameCn": "王周成",
@@ -1266,7 +1266,7 @@
         "-"
       ],
       "startHole": 10,
-      "isCut": true,
+      "isCut": false,
       "isStar": false
     }
   ],
