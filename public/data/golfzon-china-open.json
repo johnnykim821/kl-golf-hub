@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 12:12 MYT",
+  "updatedAt": "2026-12-19 12:13 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -331,43 +331,23 @@
     },
     {
       "playerCode": "392451",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "15",
+      "rankNum": 15,
       "nameKr": "최운정",
       "nameEn": "CHOI Chella",
       "nameCn": "崔芸精",
       "country": "KR",
-      "total": "+3",
-      "thru": "3",
+      "total": "+4",
+      "thru": "4",
       "rounds": [
         "72",
         "76",
-        "11",
+        "16",
         "-"
       ],
       "startHole": 1,
       "isCut": false,
       "isStar": true
-    },
-    {
-      "playerCode": "392265",
-      "pos": "T16",
-      "rankNum": 16,
-      "nameKr": "Jin Zihao",
-      "nameEn": "Jin Zihao",
-      "nameCn": "金子豪",
-      "country": "CN",
-      "total": "+5",
-      "thru": "3",
-      "rounds": [
-        "78",
-        "72",
-        "11",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
     },
     {
       "playerCode": "392447",
@@ -398,11 +378,11 @@
       "nameCn": "李东恩",
       "country": "KR",
       "total": "+5",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "77",
         "72",
-        "12",
+        "16",
         "-"
       ],
       "startHole": 1,
@@ -418,11 +398,11 @@
       "nameCn": "李成勋",
       "country": "KR",
       "total": "+5",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "77",
         "72",
-        "12",
+        "16",
         "-"
       ],
       "startHole": 1,
@@ -470,9 +450,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392265",
+      "pos": "T21",
+      "rankNum": 21,
+      "nameKr": "Jin Zihao",
+      "nameEn": "Jin Zihao",
+      "nameCn": "金子豪",
+      "country": "CN",
+      "total": "+6",
+      "thru": "4",
+      "rounds": [
+        "78",
+        "72",
+        "16",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392457",
-      "pos": "22",
-      "rankNum": 22,
+      "pos": "T21",
+      "rankNum": 21,
       "nameKr": "PATCHARAJUTAR Kongkraphan",
       "nameEn": "PATCHARAJUTAR Kongkraphan",
       "nameCn": "孔卡潘・帕查拉朱达",
@@ -698,11 +698,11 @@
       "nameCn": "何明明",
       "country": "CN",
       "total": "+11",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "78",
         "78",
-        "15",
+        "19",
         "-"
       ],
       "startHole": 10,
@@ -738,11 +738,11 @@
       "nameCn": "沃利斯·巴恩斯",
       "country": "GB-ENG",
       "total": "+13",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "79",
         "77",
-        "17",
+        "21",
         "-"
       ],
       "startHole": 10,
@@ -758,11 +758,11 @@
       "nameCn": "马名睿",
       "country": "CN",
       "total": "+13",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "78",
         "78",
-        "17",
+        "21",
         "-"
       ],
       "startHole": 10,
@@ -858,11 +858,11 @@
       "nameCn": "赵亚威",
       "country": "CN",
       "total": "+14",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "77",
         "79",
-        "18",
+        "22",
         "-"
       ],
       "startHole": 10,
