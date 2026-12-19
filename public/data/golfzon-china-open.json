@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 15:43 MYT",
+  "updatedAt": "2026-12-19 15:45 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -70,28 +70,8 @@
       "isStar": true
     },
     {
-      "playerCode": "392242",
-      "pos": "T2",
-      "rankNum": 2,
-      "nameKr": "김홍택",
-      "nameEn": "KIM Hongtaek",
-      "nameCn": "金洪泽",
-      "country": "KR",
-      "total": "-3",
-      "thru": "16",
-      "rounds": [
-        "72",
-        "73",
-        "59",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392443",
-      "pos": "T2",
+      "pos": "2",
       "rankNum": 2,
       "nameKr": "홍현지",
       "nameEn": "HONG Hyunji",
@@ -111,18 +91,18 @@
     },
     {
       "playerCode": "392259",
-      "pos": "4",
-      "rankNum": 4,
+      "pos": "3",
+      "rankNum": 3,
       "nameKr": "김찬우",
       "nameEn": "KIM Chanwoo",
       "nameCn": "金灿宇",
       "country": "KR",
       "total": "-2",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "73",
         "72",
-        "60",
+        "64",
         "-"
       ],
       "startHole": 1,
@@ -130,9 +110,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392242",
+      "pos": "T4",
+      "rankNum": 4,
+      "nameKr": "김홍택",
+      "nameEn": "KIM Hongtaek",
+      "nameCn": "金洪泽",
+      "country": "KR",
+      "total": "-1",
+      "thru": "17",
+      "rounds": [
+        "72",
+        "73",
+        "65",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392444",
-      "pos": "5",
-      "rankNum": 5,
+      "pos": "T4",
+      "rankNum": 4,
       "nameKr": "이진경",
       "nameEn": "LEE Jinkyung",
       "nameCn": "李真京",
@@ -270,26 +270,6 @@
       "isStar": true
     },
     {
-      "playerCode": "392250",
-      "pos": "T12",
-      "rankNum": 12,
-      "nameKr": "심현우",
-      "nameEn": "SIM Hyunwoo",
-      "nameCn": "沈贤佑",
-      "country": "KR",
-      "total": "+4",
-      "thru": "16",
-      "rounds": [
-        "71",
-        "74",
-        "66",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392473",
       "pos": "T12",
       "rankNum": 12,
@@ -318,11 +298,11 @@
       "nameCn": "任成宰",
       "country": "KR",
       "total": "+4",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "74",
         "72",
-        "65",
+        "69",
         "-"
       ],
       "startHole": 1,
@@ -350,9 +330,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392250",
+      "pos": "T15",
+      "rankNum": 15,
+      "nameKr": "심현우",
+      "nameEn": "SIM Hyunwoo",
+      "nameCn": "沈贤佑",
+      "country": "KR",
+      "total": "+5",
+      "thru": "17",
+      "rounds": [
+        "71",
+        "74",
+        "71",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392252",
-      "pos": "T16",
-      "rankNum": 16,
+      "pos": "T15",
+      "rankNum": 15,
       "nameKr": "이정웅",
       "nameEn": "LEE Jeong ung",
       "nameCn": "李正雄",
@@ -371,8 +371,8 @@
     },
     {
       "playerCode": "392243",
-      "pos": "T16",
-      "rankNum": 16,
+      "pos": "T15",
+      "rankNum": 15,
       "nameKr": "이태희",
       "nameEn": "LEE Taehee",
       "nameCn": "李泰熙",
