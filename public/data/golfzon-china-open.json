@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 11:40 MYT",
+  "updatedAt": "2026-12-19 11:41 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -710,26 +710,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392286",
-      "pos": "T34",
-      "rankNum": 34,
-      "nameKr": "BARROWS Brandon",
-      "nameEn": "BARROWS Brandon",
-      "nameCn": "巴罗斯・布兰登",
-      "country": "US",
-      "total": "+12",
-      "thru": "4",
-      "rounds": [
-        "75",
-        "80",
-        "17",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392279",
       "pos": "T34",
       "rankNum": 34,
@@ -758,11 +738,11 @@
       "nameCn": "崔罗莲",
       "country": "KR",
       "total": "+12",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "80",
         "75",
-        "17",
+        "21",
         "-"
       ],
       "startHole": 10,
@@ -770,9 +750,29 @@
       "isStar": true
     },
     {
+      "playerCode": "392286",
+      "pos": "T36",
+      "rankNum": 36,
+      "nameKr": "BARROWS Brandon",
+      "nameEn": "BARROWS Brandon",
+      "nameCn": "巴罗斯・布兰登",
+      "country": "US",
+      "total": "+13",
+      "thru": "5",
+      "rounds": [
+        "75",
+        "80",
+        "22",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392456",
-      "pos": "T37",
-      "rankNum": 37,
+      "pos": "T36",
+      "rankNum": 36,
       "nameKr": "Ji Yuai",
       "nameEn": "Ji Yuai",
       "nameCn": "纪钰爱",
@@ -791,8 +791,8 @@
     },
     {
       "playerCode": "392248",
-      "pos": "T37",
-      "rankNum": 37,
+      "pos": "T36",
+      "rankNum": 36,
       "nameKr": "서하빈",
       "nameEn": "SUH Habin",
       "nameCn": "徐河彬",
@@ -811,8 +811,8 @@
     },
     {
       "playerCode": "392465",
-      "pos": "T37",
-      "rankNum": 37,
+      "pos": "T36",
+      "rankNum": 36,
       "nameKr": "이유선",
       "nameEn": "LI Weixuan",
       "nameCn": "李维瑄",
@@ -831,18 +831,18 @@
     },
     {
       "playerCode": "392333",
-      "pos": "T37",
-      "rankNum": 37,
+      "pos": "T36",
+      "rankNum": 36,
       "nameKr": "이윤신",
       "nameEn": "YI Yinchen",
       "nameCn": "伊胤臣",
       "country": "CN",
       "total": "+13",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "78",
         "77",
-        "18",
+        "22",
         "-"
       ],
       "startHole": 10,
@@ -851,8 +851,8 @@
     },
     {
       "playerCode": "392317",
-      "pos": "T37",
-      "rankNum": 37,
+      "pos": "T36",
+      "rankNum": 36,
       "nameKr": "정의",
       "nameEn": "DING Yi",
       "nameCn": "丁毅",
@@ -871,8 +871,8 @@
     },
     {
       "playerCode": "392373",
-      "pos": "T37",
-      "rankNum": 37,
+      "pos": "T36",
+      "rankNum": 36,
       "nameKr": "조아위",
       "nameEn": "ZHAO Yawei",
       "nameCn": "赵亚威",
