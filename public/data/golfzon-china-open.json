@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 14:20 MYT",
+  "updatedAt": "2026-12-19 14:21 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1050,6 +1050,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392372",
+      "pos": "T49",
+      "rankNum": 49,
+      "nameKr": "위안일",
+      "nameEn": "YUAN Tian",
+      "nameCn": "元天",
+      "country": "CN",
+      "total": "+19",
+      "thru": "12",
+      "rounds": [
+        "77",
+        "81",
+        "53",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392448",
       "pos": "T49",
       "rankNum": 49,
@@ -1091,8 +1111,8 @@
     },
     {
       "playerCode": "392318",
-      "pos": "T53",
-      "rankNum": 53,
+      "pos": "T54",
+      "rankNum": 54,
       "nameKr": "왕효례",
       "nameEn": "WANG Xiaoli",
       "nameCn": "王孝礼",
@@ -1110,29 +1130,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392372",
-      "pos": "T53",
-      "rankNum": 53,
-      "nameKr": "위안일",
-      "nameEn": "YUAN Tian",
-      "nameCn": "元天",
-      "country": "CN",
-      "total": "+20",
-      "thru": "11",
-      "rounds": [
-        "77",
-        "81",
-        "51",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392311",
-      "pos": "T53",
-      "rankNum": 53,
+      "pos": "T54",
+      "rankNum": 54,
       "nameKr": "후덕건",
       "nameEn": "HOU Dejian",
       "nameCn": "侯德建",
@@ -1230,9 +1230,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392362",
+      "pos": "T58",
+      "rankNum": 58,
+      "nameKr": "포희",
+      "nameEn": "PU Xi",
+      "nameCn": "蒲禧",
+      "country": "CN",
+      "total": "+23",
+      "thru": "12",
+      "rounds": [
+        "78",
+        "80",
+        "57",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392296",
-      "pos": "T60",
-      "rankNum": 60,
+      "pos": "CUT",
+      "rankNum": 61,
       "nameKr": "서영견",
       "nameEn": "XU Yongjian",
       "nameCn": "徐永坚",
@@ -1246,27 +1266,7 @@
         "-"
       ],
       "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392362",
-      "pos": "T60",
-      "rankNum": 60,
-      "nameKr": "포희",
-      "nameEn": "PU Xi",
-      "nameCn": "蒲禧",
-      "country": "CN",
-      "total": "+24",
-      "thru": "11",
-      "rounds": [
-        "78",
-        "80",
-        "55",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
+      "isCut": true,
       "isStar": false
     }
   ],
