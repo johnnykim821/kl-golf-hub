@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 13:11 MYT",
+  "updatedAt": "2026-12-19 13:12 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -798,11 +798,11 @@
       "nameCn": "赵祉瑀",
       "country": "CN",
       "total": "+14",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "84",
         "76",
-        "18",
+        "21",
         "-"
       ],
       "startHole": 10,
@@ -858,11 +858,11 @@
       "nameCn": "武迪",
       "country": "CN",
       "total": "+15",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "82",
         "78",
-        "19",
+        "22",
         "-"
       ],
       "startHole": 10,
@@ -890,29 +890,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392448",
-      "pos": "T40",
-      "rankNum": 40,
-      "nameKr": "이주미",
-      "nameEn": "LEE Joomi",
-      "nameCn": "李珠美",
-      "country": "KR",
-      "total": "+15",
-      "thru": "5",
-      "rounds": [
-        "86",
-        "74",
-        "19",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392372",
-      "pos": "T44",
-      "rankNum": 44,
+      "pos": "T43",
+      "rankNum": 43,
       "nameKr": "위안일",
       "nameEn": "YUAN Tian",
       "nameCn": "元天",
@@ -931,18 +911,38 @@
     },
     {
       "playerCode": "392316",
-      "pos": "T44",
-      "rankNum": 44,
+      "pos": "T43",
+      "rankNum": 43,
       "nameKr": "위일우",
       "nameEn": "WEI Tianyou",
       "nameCn": "韦天佑",
       "country": "CN",
       "total": "+16",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "85",
         "74",
-        "21",
+        "24",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392448",
+      "pos": "T43",
+      "rankNum": 43,
+      "nameKr": "이주미",
+      "nameEn": "LEE Joomi",
+      "nameCn": "李珠美",
+      "country": "KR",
+      "total": "+16",
+      "thru": "6",
+      "rounds": [
+        "86",
+        "74",
+        "23",
         "-"
       ],
       "startHole": 10,
@@ -951,8 +951,8 @@
     },
     {
       "playerCode": "392317",
-      "pos": "T44",
-      "rankNum": 44,
+      "pos": "T43",
+      "rankNum": 43,
       "nameKr": "정의",
       "nameEn": "DING Yi",
       "nameCn": "丁毅",
