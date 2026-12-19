@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 14:26 MYT",
+  "updatedAt": "2026-12-19 14:29 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -51,18 +51,18 @@
   "leaderboard": [
     {
       "playerCode": "392242",
-      "pos": "T1",
+      "pos": "1",
       "rankNum": 1,
       "nameKr": "김홍택",
       "nameEn": "KIM Hongtaek",
       "nameCn": "金洪泽",
       "country": "KR",
-      "total": "-3",
-      "thru": "11",
+      "total": "-4",
+      "thru": "12",
       "rounds": [
         "72",
         "73",
-        "40",
+        "42",
         "-"
       ],
       "startHole": 1,
@@ -71,8 +71,8 @@
     },
     {
       "playerCode": "392258",
-      "pos": "T1",
-      "rankNum": 1,
+      "pos": "2",
+      "rankNum": 2,
       "nameKr": "배용준",
       "nameEn": "BAE Yongjun",
       "nameCn": "裴容俊",
@@ -118,11 +118,11 @@
       "nameCn": "金灿宇",
       "country": "KR",
       "total": "-1",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "73",
         "72",
-        "42",
+        "45",
         "-"
       ],
       "startHole": 1,
@@ -238,11 +238,11 @@
       "nameCn": "沈贤佑",
       "country": "KR",
       "total": "+3",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "71",
         "74",
-        "46",
+        "49",
         "-"
       ],
       "startHole": 1,
@@ -258,11 +258,11 @@
       "nameCn": "任成宰",
       "country": "KR",
       "total": "+3",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "74",
         "72",
-        "45",
+        "48",
         "-"
       ],
       "startHole": 1,
@@ -558,7 +558,7 @@
       "nameCn": "康静安",
       "country": "CN",
       "total": "+11",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "77",
         "77",
@@ -618,7 +618,7 @@
       "nameCn": "郭彩竹",
       "country": "CN",
       "total": "+13",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "80",
         "74",
@@ -958,7 +958,7 @@
       "nameCn": "比塞拉・弗洛伦斯・伊冯",
       "country": "PH",
       "total": "+19",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "80",
         "75",
