@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 14:29 MYT",
+  "updatedAt": "2026-12-19 14:30 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -310,8 +310,28 @@
       "isStar": false
     },
     {
+      "playerCode": "392453",
+      "pos": "T14",
+      "rankNum": 14,
+      "nameKr": "이동은",
+      "nameEn": "LEE Dongeun",
+      "nameCn": "李东恩",
+      "country": "KR",
+      "total": "+4",
+      "thru": "13",
+      "rounds": [
+        "77",
+        "72",
+        "51",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392252",
-      "pos": "14",
+      "pos": "T14",
       "rankNum": 14,
       "nameKr": "이정웅",
       "nameEn": "LEE Jeong ung",
@@ -330,29 +350,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392453",
-      "pos": "T15",
-      "rankNum": 15,
-      "nameKr": "이동은",
-      "nameEn": "LEE Dongeun",
-      "nameCn": "李东恩",
-      "country": "KR",
-      "total": "+5",
-      "thru": "12",
-      "rounds": [
-        "77",
-        "72",
-        "47",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392243",
-      "pos": "T15",
-      "rankNum": 15,
+      "pos": "16",
+      "rankNum": 16,
       "nameKr": "이태희",
       "nameEn": "LEE Taehee",
       "nameCn": "李泰熙",
@@ -370,28 +370,8 @@
       "isStar": true
     },
     {
-      "playerCode": "392265",
-      "pos": "T17",
-      "rankNum": 17,
-      "nameKr": "Jin Zihao",
-      "nameEn": "Jin Zihao",
-      "nameCn": "金子豪",
-      "country": "CN",
-      "total": "+6",
-      "thru": "12",
-      "rounds": [
-        "78",
-        "72",
-        "47",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392473",
-      "pos": "T17",
+      "pos": "17",
       "rankNum": 17,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
@@ -410,9 +390,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392265",
+      "pos": "T18",
+      "rankNum": 18,
+      "nameKr": "Jin Zihao",
+      "nameEn": "Jin Zihao",
+      "nameCn": "金子豪",
+      "country": "CN",
+      "total": "+7",
+      "thru": "13",
+      "rounds": [
+        "78",
+        "72",
+        "53",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392447",
-      "pos": "T19",
-      "rankNum": 19,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "유효주",
       "nameEn": "YOU Hyoju",
       "nameCn": "柳孝珠",
@@ -431,8 +431,8 @@
     },
     {
       "playerCode": "392289",
-      "pos": "T19",
-      "rankNum": 19,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "자오쯔쉬",
       "nameEn": "ZHAO Zixu",
       "nameCn": "赵梓旭",
@@ -451,8 +451,8 @@
     },
     {
       "playerCode": "392257",
-      "pos": "T19",
-      "rankNum": 19,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "최승빈",
       "nameEn": "CHOI Seungbin",
       "nameCn": "崔胜彬",
@@ -471,18 +471,18 @@
     },
     {
       "playerCode": "392451",
-      "pos": "T19",
-      "rankNum": 19,
+      "pos": "T22",
+      "rankNum": 22,
       "nameKr": "최운정",
       "nameEn": "CHOI Chella",
       "nameCn": "崔芸精",
       "country": "KR",
-      "total": "+7",
-      "thru": "12",
+      "total": "+8",
+      "thru": "13",
       "rounds": [
         "72",
         "76",
-        "50",
+        "56",
         "-"
       ],
       "startHole": 1,
@@ -491,8 +491,8 @@
     },
     {
       "playerCode": "392305",
-      "pos": "23",
-      "rankNum": 23,
+      "pos": "T22",
+      "rankNum": 22,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
       "nameCn": "沈楠楠",
@@ -562,7 +562,7 @@
       "rounds": [
         "77",
         "77",
-        "68",
+        "73",
         "-"
       ],
       "startHole": 10,
@@ -622,7 +622,7 @@
       "rounds": [
         "80",
         "74",
-        "70",
+        "75",
         "-"
       ],
       "startHole": 10,
@@ -698,11 +698,11 @@
       "nameCn": "李成勋",
       "country": "KR",
       "total": "+14",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "77",
         "72",
-        "56",
+        "61",
         "-"
       ],
       "startHole": 1,
@@ -962,7 +962,7 @@
       "rounds": [
         "80",
         "75",
-        "75",
+        "80",
         "-"
       ],
       "startHole": 10,
