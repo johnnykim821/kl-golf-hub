@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 15:21 MYT",
+  "updatedAt": "2026-12-19 15:22 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -150,9 +150,29 @@
       "isStar": true
     },
     {
-      "playerCode": "392251",
-      "pos": "T6",
+      "playerCode": "392449",
+      "pos": "6",
       "rankNum": 6,
+      "nameKr": "황유민",
+      "nameEn": "HWANG Youmin",
+      "nameCn": "黄裕敏",
+      "country": "KR",
+      "total": "E",
+      "thru": "16",
+      "rounds": [
+        "75",
+        "72",
+        "60",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
+      "playerCode": "392251",
+      "pos": "7",
+      "rankNum": 7,
       "nameKr": "김민수",
       "nameEn": "KIM Minsu",
       "nameCn": "金敏洙",
@@ -168,26 +188,6 @@
       "startHole": 1,
       "isCut": false,
       "isStar": false
-    },
-    {
-      "playerCode": "392449",
-      "pos": "T6",
-      "rankNum": 6,
-      "nameKr": "황유민",
-      "nameEn": "HWANG Youmin",
-      "nameCn": "黄裕敏",
-      "country": "KR",
-      "total": "+1",
-      "thru": "15",
-      "rounds": [
-        "75",
-        "72",
-        "57",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
     },
     {
       "playerCode": "392458",
@@ -338,11 +338,11 @@
       "nameCn": "李正雄",
       "country": "KR",
       "total": "+5",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "73",
         "74",
-        "61",
+        "65",
         "-"
       ],
       "startHole": 1,
@@ -418,11 +418,11 @@
       "nameCn": "柳孝珠",
       "country": "KR",
       "total": "+6",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "78",
         "70",
-        "61",
+        "65",
         "-"
       ],
       "startHole": 1,
@@ -443,26 +443,6 @@
         "78",
         "73",
         "71",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392457",
-      "pos": "T21",
-      "rankNum": 21,
-      "nameKr": "PATCHARAJUTAR Kongkraphan",
-      "nameEn": "PATCHARAJUTAR Kongkraphan",
-      "nameCn": "孔卡潘・帕查拉朱达",
-      "country": "TH",
-      "total": "+9",
-      "thru": "15",
-      "rounds": [
-        "73",
-        "75",
-        "64",
         "-"
       ],
       "startHole": 1,
@@ -508,6 +488,26 @@
       "startHole": 1,
       "isCut": false,
       "isStar": true
+    },
+    {
+      "playerCode": "392457",
+      "pos": "23",
+      "rankNum": 23,
+      "nameKr": "PATCHARAJUTAR Kongkraphan",
+      "nameEn": "PATCHARAJUTAR Kongkraphan",
+      "nameCn": "孔卡潘・帕查拉朱达",
+      "country": "TH",
+      "total": "+10",
+      "thru": "16",
+      "rounds": [
+        "73",
+        "75",
+        "69",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
     },
     {
       "playerCode": "392267",
@@ -818,11 +818,11 @@
       "nameCn": "李维瑄",
       "country": "CN",
       "total": "+15",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "80",
         "77",
-        "69",
+        "74",
         "-"
       ],
       "startHole": 10,
@@ -1178,31 +1178,11 @@
       "nameCn": "纪钰爱",
       "country": "CN",
       "total": "+25",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "77",
         "80",
-        "79",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392249",
-      "pos": "T57",
-      "rankNum": 57,
-      "nameKr": "강승현",
-      "nameEn": "KANG Seung Hyun",
-      "nameCn": "姜承贤",
-      "country": "KR",
-      "total": "+25",
-      "thru": "17",
-      "rounds": [
-        "82",
-        "76",
-        "78",
+        "84",
         "-"
       ],
       "startHole": 10,
@@ -1230,9 +1210,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392249",
+      "pos": "T59",
+      "rankNum": 59,
+      "nameKr": "강승현",
+      "nameEn": "KANG Seung Hyun",
+      "nameCn": "姜承贤",
+      "country": "KR",
+      "total": "+26",
+      "thru": "F",
+      "rounds": [
+        "82",
+        "76",
+        "84",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392362",
-      "pos": "60",
-      "rankNum": 60,
+      "pos": "T59",
+      "rankNum": 59,
       "nameKr": "포희",
       "nameEn": "PU Xi",
       "nameCn": "蒲禧",
