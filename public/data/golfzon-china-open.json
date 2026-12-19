@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-19 23:30 MYT",
-  "sourceUpdatedAt": "2026-12-19T10:10:58.238353815Z",
+  "updatedAt": "2026-12-20 01:35 MYT",
+  "sourceUpdatedAt": "2026-12-19T17:01:13.182487211Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "before",
   "currentRound": 4,
@@ -21,7 +21,7 @@
     "2026.12.17",
     "2026.12.18",
     "2026.12.19",
-    ""
+    "2026.12.20"
   ],
   "roundsMeta": [
     {
@@ -283,6 +283,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392261",
+      "pos": "T11",
+      "rankNum": 11,
+      "nameKr": "임성재",
+      "nameEn": "IM Sungjae",
+      "nameCn": "任成宰",
+      "country": "KR",
+      "total": "+4",
+      "thru": "11:45",
+      "rounds": [
+        "74",
+        "72",
+        "74",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392442",
       "pos": "T11",
       "rankNum": 11,
@@ -324,8 +344,8 @@
     },
     {
       "playerCode": "392250",
-      "pos": "T14",
-      "rankNum": 14,
+      "pos": "T15",
+      "rankNum": 15,
       "nameKr": "심현우",
       "nameEn": "SIM Hyunwoo",
       "nameCn": "沈贤佑",
@@ -344,8 +364,8 @@
     },
     {
       "playerCode": "392252",
-      "pos": "T14",
-      "rankNum": 14,
+      "pos": "T15",
+      "rankNum": 15,
       "nameKr": "이정웅",
       "nameEn": "LEE Jeong ung",
       "nameCn": "李正雄",
@@ -364,8 +384,8 @@
     },
     {
       "playerCode": "392243",
-      "pos": "T14",
-      "rankNum": 14,
+      "pos": "T15",
+      "rankNum": 15,
       "nameKr": "이태희",
       "nameEn": "LEE Taehee",
       "nameCn": "李泰熙",
@@ -376,26 +396,6 @@
         "78",
         "72",
         "71",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
-      "playerCode": "392261",
-      "pos": "T14",
-      "rankNum": 14,
-      "nameKr": "임성재",
-      "nameEn": "IM Sungjae",
-      "nameCn": "任成宰",
-      "country": "KR",
-      "total": "+5",
-      "thru": "11:45",
-      "rounds": [
-        "74",
-        "72",
-        "75",
         "-"
       ],
       "startHole": 1,
@@ -450,12 +450,12 @@
       "nameEn": "YOU Hyoju",
       "nameCn": "柳孝珠",
       "country": "KR",
-      "total": "+8",
+      "total": "+7",
       "thru": "11:15",
       "rounds": [
         "78",
         "70",
-        "76",
+        "75",
         "-"
       ],
       "startHole": 1,
@@ -464,7 +464,7 @@
     },
     {
       "playerCode": "392289",
-      "pos": "21",
+      "pos": "T21",
       "rankNum": 21,
       "nameKr": "자오쯔쉬",
       "nameEn": "ZHAO Zixu",
@@ -484,18 +484,18 @@
     },
     {
       "playerCode": "392451",
-      "pos": "22",
-      "rankNum": 22,
+      "pos": "T21",
+      "rankNum": 21,
       "nameKr": "최운정",
       "nameEn": "CHOI Chella",
       "nameCn": "崔芸精",
       "country": "KR",
-      "total": "+10",
+      "total": "+9",
       "thru": "11:00",
       "rounds": [
         "72",
         "76",
-        "78",
+        "77",
         "-"
       ],
       "startHole": 1,
@@ -1063,28 +1063,8 @@
       "isStar": false
     },
     {
-      "playerCode": "392461",
-      "pos": "T51",
-      "rankNum": 51,
-      "nameKr": "요코미네 사쿠라",
-      "nameEn": "YOKOMINE Sakura",
-      "nameCn": "横峯樱",
-      "country": "JP",
-      "total": "+23",
-      "thru": "11:45",
-      "rounds": [
-        "80",
-        "80",
-        "79",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392373",
-      "pos": "T51",
+      "pos": "51",
       "rankNum": 51,
       "nameKr": "조아위",
       "nameEn": "ZHAO Yawei",
@@ -1104,8 +1084,8 @@
     },
     {
       "playerCode": "392318",
-      "pos": "T53",
-      "rankNum": 53,
+      "pos": "T52",
+      "rankNum": 52,
       "nameKr": "왕효례",
       "nameEn": "WANG Xiaoli",
       "nameCn": "王孝礼",
@@ -1123,9 +1103,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392461",
+      "pos": "T52",
+      "rankNum": 52,
+      "nameKr": "요코미네 사쿠라",
+      "nameEn": "YOKOMINE Sakura",
+      "nameCn": "横峯樱",
+      "country": "JP",
+      "total": "+24",
+      "thru": "11:45",
+      "rounds": [
+        "80",
+        "80",
+        "80",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392311",
-      "pos": "T53",
-      "rankNum": 53,
+      "pos": "T52",
+      "rankNum": 52,
       "nameKr": "후덕건",
       "nameEn": "HOU Dejian",
       "nameCn": "侯德建",
