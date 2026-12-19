@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 10:42 MYT",
+  "updatedAt": "2026-12-19 10:54 MYT",
   "sourceUpdatedAt": "2026-12-19T01:07:07.904209795Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -638,11 +638,11 @@
       "nameCn": "康静安",
       "country": "CN",
       "total": "+10",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "77",
         "77",
-        "4",
+        "8",
         "-"
       ],
       "startHole": 10,
@@ -718,11 +718,11 @@
       "nameCn": "郭彩竹",
       "country": "CN",
       "total": "+11",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "80",
         "74",
-        "5",
+        "9",
         "-"
       ],
       "startHole": 10,
@@ -778,11 +778,11 @@
       "nameCn": "比塞拉・弗洛伦斯・伊冯",
       "country": "PH",
       "total": "+12",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "80",
         "75",
-        "5",
+        "9",
         "-"
       ],
       "startHole": 10,
