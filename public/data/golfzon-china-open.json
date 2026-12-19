@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 14:35 MYT",
+  "updatedAt": "2026-12-19 14:36 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -830,26 +830,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392262",
-      "pos": "T38",
-      "rankNum": 38,
-      "nameKr": "장유빈",
-      "nameEn": "JANG Yubin",
-      "nameCn": "张裕彬",
-      "country": "KR",
-      "total": "+15",
-      "thru": "10",
-      "rounds": [
-        "73",
-        "87",
-        "39",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392365",
       "pos": "T38",
       "rankNum": 38,
@@ -871,8 +851,8 @@
     },
     {
       "playerCode": "392342",
-      "pos": "T42",
-      "rankNum": 42,
+      "pos": "T41",
+      "rankNum": 41,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
@@ -891,8 +871,8 @@
     },
     {
       "playerCode": "392313",
-      "pos": "T42",
-      "rankNum": 42,
+      "pos": "T41",
+      "rankNum": 41,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
@@ -908,6 +888,26 @@
       "startHole": 1,
       "isCut": false,
       "isStar": false
+    },
+    {
+      "playerCode": "392262",
+      "pos": "T41",
+      "rankNum": 41,
+      "nameKr": "장유빈",
+      "nameEn": "JANG Yubin",
+      "nameCn": "张裕彬",
+      "country": "KR",
+      "total": "+16",
+      "thru": "10",
+      "rounds": [
+        "73",
+        "87",
+        "40",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": true
     },
     {
       "playerCode": "392317",
