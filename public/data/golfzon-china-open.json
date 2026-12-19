@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 12:31 MYT",
+  "updatedAt": "2026-12-19 12:32 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -450,44 +450,44 @@
       "isStar": false
     },
     {
-      "playerCode": "392289",
+      "playerCode": "392243",
       "pos": "T18",
       "rankNum": 18,
-      "nameKr": "자오쯔쉬",
-      "nameEn": "ZHAO Zixu",
-      "nameCn": "赵梓旭",
-      "country": "CN",
-      "total": "+6",
-      "thru": "6",
-      "rounds": [
-        "76",
-        "74",
-        "23",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392243",
-      "pos": "T22",
-      "rankNum": 22,
       "nameKr": "이태희",
       "nameEn": "LEE Taehee",
       "nameCn": "李泰熙",
       "country": "KR",
-      "total": "+7",
-      "thru": "6",
+      "total": "+6",
+      "thru": "7",
       "rounds": [
         "78",
         "72",
-        "24",
+        "27",
         "-"
       ],
       "startHole": 1,
       "isCut": false,
       "isStar": true
+    },
+    {
+      "playerCode": "392289",
+      "pos": "T22",
+      "rankNum": 22,
+      "nameKr": "자오쯔쉬",
+      "nameEn": "ZHAO Zixu",
+      "nameCn": "赵梓旭",
+      "country": "CN",
+      "total": "+7",
+      "thru": "7",
+      "rounds": [
+        "76",
+        "74",
+        "28",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
     },
     {
       "playerCode": "392257",
@@ -530,29 +530,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392360",
-      "pos": "25",
-      "rankNum": 25,
-      "nameKr": "장주",
-      "nameEn": "ZHUANG Zhu",
-      "nameCn": "庄主",
-      "country": "CN",
-      "total": "+9",
-      "thru": "6",
-      "rounds": [
-        "78",
-        "73",
-        "25",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392319",
-      "pos": "T26",
-      "rankNum": 26,
+      "pos": "T25",
+      "rankNum": 25,
       "nameKr": "강정안",
       "nameEn": "KANG Jing'an",
       "nameCn": "康静安",
@@ -571,18 +551,38 @@
     },
     {
       "playerCode": "392247",
-      "pos": "T26",
-      "rankNum": 26,
+      "pos": "T25",
+      "rankNum": 25,
       "nameKr": "염돈웅",
       "nameEn": "YOUM Donwoong",
       "nameCn": "廉敦雄",
       "country": "KR",
       "total": "+10",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
         "76",
         "74",
-        "27",
+        "31",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392360",
+      "pos": "T25",
+      "rankNum": 25,
+      "nameKr": "장주",
+      "nameEn": "ZHUANG Zhu",
+      "nameCn": "庄主",
+      "country": "CN",
+      "total": "+10",
+      "thru": "7",
+      "rounds": [
+        "78",
+        "73",
+        "30",
         "-"
       ],
       "startHole": 1,
@@ -591,8 +591,8 @@
     },
     {
       "playerCode": "392305",
-      "pos": "T26",
-      "rankNum": 26,
+      "pos": "T25",
+      "rankNum": 25,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
       "nameCn": "沈楠楠",
