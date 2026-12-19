@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 11:20 MYT",
+  "updatedAt": "2026-12-19 11:23 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -710,9 +710,29 @@
       "isStar": true
     },
     {
+      "playerCode": "392305",
+      "pos": "T30",
+      "rankNum": 30,
+      "nameKr": "침남남",
+      "nameEn": "SHEN Nannan",
+      "nameCn": "沈楠楠",
+      "country": "CN",
+      "total": "+11",
+      "thru": "1",
+      "rounds": [
+        "77",
+        "79",
+        "3",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392248",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T35",
+      "rankNum": 35,
       "nameKr": "서하빈",
       "nameEn": "SUH Habin",
       "nameCn": "徐河彬",
@@ -731,8 +751,8 @@
     },
     {
       "playerCode": "392373",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T35",
+      "rankNum": 35,
       "nameKr": "조아위",
       "nameEn": "ZHAO Yawei",
       "nameCn": "赵亚威",
@@ -750,29 +770,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392305",
-      "pos": "T34",
-      "rankNum": 34,
-      "nameKr": "침남남",
-      "nameEn": "SHEN Nannan",
-      "nameCn": "沈楠楠",
-      "country": "CN",
-      "total": "+12",
-      "thru": "11:15",
-      "rounds": [
-        "77",
-        "79",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392365",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T35",
+      "rankNum": 35,
       "nameKr": "하명명",
       "nameEn": "HE Mingming",
       "nameCn": "何明明",
