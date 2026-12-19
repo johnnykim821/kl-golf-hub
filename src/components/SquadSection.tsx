@@ -4,8 +4,6 @@ import {
   Trophy,
   TrendingDown,
   PlusCircle,
-  Copy,
-  Check,
   Flame,
   Calendar,
   Users,
@@ -93,7 +91,6 @@ export function SquadSection({
   const [savingPb, setSavingPb] = useState(false);
 
   const [feedback, setFeedback] = useState<string | null>(null);
-  const [copiedCmd, setCopiedCmd] = useState(false);
 
   // 7-Member Equipment Bag (WITB) Modal State
   const [localBags, setLocalBags] = useState<Record<string, Partial<MemberBagConfig>>>({});
@@ -435,17 +432,6 @@ export function SquadSection({
   };
 
   const latestScore = selectedRounds[selectedRounds.length - 1]?.score ?? selectedMember.pb;
-  const openclawCmd = `python3 scripts/log_round.py --player ${isAdmin ? roundTargetMemberId : myMemberId || 'jmh'} --course "${course}" --front9 ${front9} --back9 ${back9} --pars ${pars} --birdies ${birdies} --note "${note || '周六18洞战绩'}" --push`;
-
-  const handleCopyCmd = async () => {
-    try {
-      await navigator.clipboard.writeText(openclawCmd);
-      setCopiedCmd(true);
-      setTimeout(() => setCopiedCmd(false), 2000);
-    } catch {
-      // ignore
-    }
-  };
 
   // Dynamic Pure SVG Trend Chart dimensions adapting to member's score range
   const chartW = 640;
@@ -920,18 +906,6 @@ export function SquadSection({
                     : `${editingRoundId ? '更新' : '保存'}记录（总杆 ${(Number(front9) || 0) + (Number(back9) || 0)}）`}
                 </button>
               </div>
-            </div>
-
-            <div className="mt-3 flex flex-col gap-2 rounded-lg bg-[#0E3B2B]/5 p-2.5 sm:flex-row sm:items-center sm:justify-between">
-              <code className="overflow-x-auto text-[11px] text-[#0E3B2B]">{openclawCmd}</code>
-              <button
-                type="button"
-                onClick={handleCopyCmd}
-                className="cursor-pointer inline-flex shrink-0 items-center gap-1 rounded border border-[#14533C]/20 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0E3B2B] hover:bg-[#E8F0EC]"
-              >
-                {copiedCmd ? <Check className="h-3 w-3 text-emerald-700" /> : <Copy className="h-3 w-3" />}
-                {copiedCmd ? '已复制命令' : '复制 OpenClaw 命令'}
-              </button>
             </div>
           </form>
         )}
