@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 13:54 MYT",
+  "updatedAt": "2026-12-19 13:55 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -130,9 +130,29 @@
       "isStar": false
     },
     {
-      "playerCode": "392458",
-      "pos": "T5",
+      "playerCode": "392443",
+      "pos": "5",
       "rankNum": 5,
+      "nameKr": "홍현지",
+      "nameEn": "HONG Hyunji",
+      "nameCn": "洪贤智",
+      "country": "KR",
+      "total": "-1",
+      "thru": "8",
+      "rounds": [
+        "71",
+        "72",
+        "31",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
+      "playerCode": "392458",
+      "pos": "T6",
+      "rankNum": 6,
       "nameKr": "JARAVEE Boonchant",
       "nameEn": "JARAVEE Boonchant",
       "nameCn": "布昌特・贾拉维",
@@ -151,8 +171,8 @@
     },
     {
       "playerCode": "392259",
-      "pos": "T5",
-      "rankNum": 5,
+      "pos": "T6",
+      "rankNum": 6,
       "nameKr": "김찬우",
       "nameEn": "KIM Chanwoo",
       "nameCn": "金灿宇",
@@ -170,29 +190,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392443",
-      "pos": "T5",
-      "rankNum": 5,
-      "nameKr": "홍현지",
-      "nameEn": "HONG Hyunji",
-      "nameCn": "洪贤智",
-      "country": "KR",
-      "total": "E",
-      "thru": "7",
-      "rounds": [
-        "71",
-        "72",
-        "28",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392449",
-      "pos": "T5",
-      "rankNum": 5,
+      "pos": "T6",
+      "rankNum": 6,
       "nameKr": "황유민",
       "nameEn": "HWANG Youmin",
       "nameCn": "黄裕敏",
