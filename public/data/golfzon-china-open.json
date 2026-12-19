@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 14:47 MYT",
+  "updatedAt": "2026-12-19 14:49 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -878,11 +878,11 @@
       "nameCn": "张裕彬",
       "country": "KR",
       "total": "+16",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "73",
         "87",
-        "45",
+        "48",
         "-"
       ],
       "startHole": 10,
@@ -978,11 +978,11 @@
       "nameCn": "考坎亚纳·沙多姆",
       "country": "TH",
       "total": "+19",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "80",
         "80",
-        "48",
+        "51",
         "-"
       ],
       "startHole": 10,
@@ -1198,11 +1198,11 @@
       "nameCn": "横峯樱",
       "country": "JP",
       "total": "+23",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "80",
         "80",
-        "52",
+        "55",
         "-"
       ],
       "startHole": 10,
@@ -1211,7 +1211,7 @@
     },
     {
       "playerCode": "392456",
-      "pos": "59",
+      "pos": "T59",
       "rankNum": 59,
       "nameKr": "Ji Yuai",
       "nameEn": "Ji Yuai",
@@ -1231,18 +1231,18 @@
     },
     {
       "playerCode": "392296",
-      "pos": "T60",
-      "rankNum": 60,
+      "pos": "T59",
+      "rankNum": 59,
       "nameKr": "서영견",
       "nameEn": "XU Yongjian",
       "nameCn": "徐永坚",
       "country": "CN",
-      "total": "+25",
-      "thru": "11",
+      "total": "+24",
+      "thru": "12",
       "rounds": [
         "77",
         "83",
-        "54",
+        "56",
         "-"
       ],
       "startHole": 10,
@@ -1251,8 +1251,8 @@
     },
     {
       "playerCode": "392299",
-      "pos": "T60",
-      "rankNum": 60,
+      "pos": "CUT",
+      "rankNum": 61,
       "nameKr": "왕주성",
       "nameEn": "WANG Zhoucheng",
       "nameCn": "王周成",
@@ -1266,7 +1266,7 @@
         "-"
       ],
       "startHole": 10,
-      "isCut": false,
+      "isCut": true,
       "isStar": false
     }
   ],
