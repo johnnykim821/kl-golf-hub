@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 15:22 MYT",
+  "updatedAt": "2026-12-19 15:24 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -838,11 +838,11 @@
       "nameCn": "张裕彬",
       "country": "KR",
       "total": "+15",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "73",
         "87",
-        "55",
+        "58",
         "-"
       ],
       "startHole": 10,
@@ -998,11 +998,11 @@
       "nameCn": "考坎亚纳·沙多姆",
       "country": "TH",
       "total": "+20",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "80",
         "80",
-        "60",
+        "63",
         "-"
       ],
       "startHole": 10,
@@ -1078,11 +1078,11 @@
       "nameCn": "横峯樱",
       "country": "JP",
       "total": "+23",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "80",
         "80",
-        "63",
+        "66",
         "-"
       ],
       "startHole": 10,
@@ -1103,26 +1103,6 @@
         "77",
         "79",
         "83",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392296",
-      "pos": "T54",
-      "rankNum": 54,
-      "nameKr": "서영견",
-      "nameEn": "XU Yongjian",
-      "nameCn": "徐永坚",
-      "country": "CN",
-      "total": "+24",
-      "thru": "14",
-      "rounds": [
-        "77",
-        "83",
-        "64",
         "-"
       ],
       "startHole": 10,
@@ -1171,8 +1151,8 @@
     },
     {
       "playerCode": "392456",
-      "pos": "T57",
-      "rankNum": 57,
+      "pos": "T56",
+      "rankNum": 56,
       "nameKr": "Ji Yuai",
       "nameEn": "Ji Yuai",
       "nameCn": "纪钰爱",
@@ -1190,9 +1170,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392296",
+      "pos": "T56",
+      "rankNum": 56,
+      "nameKr": "서영견",
+      "nameEn": "XU Yongjian",
+      "nameCn": "徐永坚",
+      "country": "CN",
+      "total": "+25",
+      "thru": "15",
+      "rounds": [
+        "77",
+        "83",
+        "68",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392455",
-      "pos": "T57",
-      "rankNum": 57,
+      "pos": "T56",
+      "rankNum": 56,
       "nameKr": "슈이 샹",
       "nameEn": "Sui Xiang",
       "nameCn": "隋响",
