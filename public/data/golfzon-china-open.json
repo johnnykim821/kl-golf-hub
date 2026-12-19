@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 13:02 MYT",
+  "updatedAt": "2026-12-19 13:03 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -530,6 +530,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392319",
+      "pos": "T25",
+      "rankNum": 25,
+      "nameKr": "강정안",
+      "nameEn": "KANG Jing'an",
+      "nameCn": "康静安",
+      "country": "CN",
+      "total": "+10",
+      "thru": "12",
+      "rounds": [
+        "77",
+        "77",
+        "48",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392247",
       "pos": "T25",
       "rankNum": 25,
@@ -570,39 +590,19 @@
       "isStar": false
     },
     {
-      "playerCode": "392319",
-      "pos": "T27",
-      "rankNum": 27,
-      "nameKr": "강정안",
-      "nameEn": "KANG Jing'an",
-      "nameCn": "康静安",
-      "country": "CN",
-      "total": "+11",
-      "thru": "11",
-      "rounds": [
-        "77",
-        "77",
-        "46",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392470",
-      "pos": "T27",
-      "rankNum": 27,
+      "pos": "T28",
+      "rankNum": 28,
       "nameKr": "곽채죽",
       "nameEn": "GUO Caizhu",
       "nameCn": "郭彩竹",
       "country": "CN",
       "total": "+11",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "80",
         "74",
-        "46",
+        "49",
         "-"
       ],
       "startHole": 10,
@@ -611,8 +611,8 @@
     },
     {
       "playerCode": "392464",
-      "pos": "T27",
-      "rankNum": 27,
+      "pos": "T28",
+      "rankNum": 28,
       "nameKr": "유일일",
       "nameEn": "LIU Yiyi",
       "nameCn": "刘一一",
@@ -631,8 +631,8 @@
     },
     {
       "playerCode": "392246",
-      "pos": "T27",
-      "rankNum": 27,
+      "pos": "T28",
+      "rankNum": 28,
       "nameKr": "이성훈",
       "nameEn": "LEE Sunghoon",
       "nameCn": "李成勋",
@@ -1070,26 +1070,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392459",
-      "pos": "T52",
-      "rankNum": 52,
-      "nameKr": "FLORENCE Yvon Bisera",
-      "nameEn": "FLORENCE Yvon Bisera",
-      "nameCn": "比塞拉・弗洛伦斯・伊冯",
-      "country": "PH",
-      "total": "+18",
-      "thru": "11",
-      "rounds": [
-        "80",
-        "75",
-        "52",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392456",
       "pos": "T52",
       "rankNum": 52,
@@ -1170,9 +1150,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392459",
+      "pos": "T56",
+      "rankNum": 56,
+      "nameKr": "FLORENCE Yvon Bisera",
+      "nameEn": "FLORENCE Yvon Bisera",
+      "nameCn": "比塞拉・弗洛伦斯・伊冯",
+      "country": "PH",
+      "total": "+19",
+      "thru": "12",
+      "rounds": [
+        "80",
+        "75",
+        "56",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392461",
-      "pos": "57",
-      "rankNum": 57,
+      "pos": "T56",
+      "rankNum": 56,
       "nameKr": "요코미네 사쿠라",
       "nameEn": "YOKOMINE Sakura",
       "nameCn": "横峯樱",
