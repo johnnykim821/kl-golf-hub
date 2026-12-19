@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 13:03 MYT",
+  "updatedAt": "2026-12-19 13:05 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -90,24 +90,24 @@
       "isStar": true
     },
     {
-      "playerCode": "392258",
+      "playerCode": "392444",
       "pos": "T2",
       "rankNum": 2,
-      "nameKr": "배용준",
-      "nameEn": "BAE Yongjun",
-      "nameCn": "裴容俊",
+      "nameKr": "이진경",
+      "nameEn": "LEE Jinkyung",
+      "nameCn": "李真京",
       "country": "KR",
       "total": "-1",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
-        "76",
+        "75",
         "69",
-        "14",
+        "19",
         "-"
       ],
       "startHole": 1,
       "isCut": false,
-      "isStar": true
+      "isStar": false
     },
     {
       "playerCode": "392443",
@@ -130,24 +130,24 @@
       "isStar": true
     },
     {
-      "playerCode": "392444",
+      "playerCode": "392258",
       "pos": "T5",
       "rankNum": 5,
-      "nameKr": "이진경",
-      "nameEn": "LEE Jinkyung",
-      "nameCn": "李真京",
+      "nameKr": "배용준",
+      "nameEn": "BAE Yongjun",
+      "nameCn": "裴容俊",
       "country": "KR",
       "total": "E",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
-        "75",
+        "76",
         "69",
-        "16",
+        "19",
         "-"
       ],
       "startHole": 1,
       "isCut": false,
-      "isStar": false
+      "isStar": true
     },
     {
       "playerCode": "392442",
@@ -198,11 +198,11 @@
       "nameCn": "朴丹柔",
       "country": "KR",
       "total": "+1",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "72",
         "72",
-        "17",
+        "21",
         "-"
       ],
       "startHole": 1,
@@ -218,11 +218,11 @@
       "nameCn": "彭博",
       "country": "CN",
       "total": "+1",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "75",
         "70",
-        "16",
+        "20",
         "-"
       ],
       "startHole": 1,
