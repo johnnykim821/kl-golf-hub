@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 15:53 MYT",
+  "updatedAt": "2026-12-19 15:54 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -790,6 +790,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392343",
+      "pos": "T37",
+      "rankNum": 37,
+      "nameKr": "무적",
+      "nameEn": "WU Di2",
+      "nameCn": "武迪",
+      "country": "CN",
+      "total": "+15",
+      "thru": "F",
+      "rounds": [
+        "82",
+        "78",
+        "71",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392465",
       "pos": "T37",
       "rankNum": 37,
@@ -850,29 +870,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392343",
-      "pos": "T41",
-      "rankNum": 41,
-      "nameKr": "무적",
-      "nameEn": "WU Di2",
-      "nameCn": "武迪",
-      "country": "CN",
-      "total": "+16",
-      "thru": "17",
-      "rounds": [
-        "82",
-        "78",
-        "67",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392313",
-      "pos": "T41",
-      "rankNum": 41,
+      "pos": "42",
+      "rankNum": 42,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
@@ -978,11 +978,11 @@
       "nameCn": "赵祉瑀",
       "country": "CN",
       "total": "+20",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "84",
         "76",
-        "71",
+        "76",
         "-"
       ],
       "startHole": 10,
@@ -1018,31 +1018,11 @@
       "nameCn": "李珠美",
       "country": "KR",
       "total": "+21",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "86",
         "74",
-        "72",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392316",
-      "pos": "T50",
-      "rankNum": 50,
-      "nameKr": "위일우",
-      "nameEn": "WEI Tianyou",
-      "nameCn": "韦天佑",
-      "country": "CN",
-      "total": "+22",
-      "thru": "17",
-      "rounds": [
-        "85",
-        "74",
-        "74",
+        "77",
         "-"
       ],
       "startHole": 10,
@@ -1051,7 +1031,7 @@
     },
     {
       "playerCode": "392326",
-      "pos": "T50",
+      "pos": "50",
       "rankNum": 50,
       "nameKr": "이통훈",
       "nameEn": "LI Tongxun",
@@ -1071,8 +1051,8 @@
     },
     {
       "playerCode": "392461",
-      "pos": "T52",
-      "rankNum": 52,
+      "pos": "T51",
+      "rankNum": 51,
       "nameKr": "요코미네 사쿠라",
       "nameEn": "YOKOMINE Sakura",
       "nameCn": "横峯樱",
@@ -1091,8 +1071,8 @@
     },
     {
       "playerCode": "392373",
-      "pos": "T52",
-      "rankNum": 52,
+      "pos": "T51",
+      "rankNum": 51,
       "nameKr": "조아위",
       "nameEn": "ZHAO Yawei",
       "nameCn": "赵亚威",
@@ -1111,8 +1091,8 @@
     },
     {
       "playerCode": "392318",
-      "pos": "T54",
-      "rankNum": 54,
+      "pos": "T53",
+      "rankNum": 53,
       "nameKr": "왕효례",
       "nameEn": "WANG Xiaoli",
       "nameCn": "王孝礼",
@@ -1131,8 +1111,8 @@
     },
     {
       "playerCode": "392311",
-      "pos": "T54",
-      "rankNum": 54,
+      "pos": "T53",
+      "rankNum": 53,
       "nameKr": "후덕건",
       "nameEn": "HOU Dejian",
       "nameCn": "侯德建",
@@ -1151,8 +1131,8 @@
     },
     {
       "playerCode": "392456",
-      "pos": "T56",
-      "rankNum": 56,
+      "pos": "T55",
+      "rankNum": 55,
       "nameKr": "Ji Yuai",
       "nameEn": "Ji Yuai",
       "nameCn": "纪钰爱",
@@ -1171,8 +1151,8 @@
     },
     {
       "playerCode": "392455",
-      "pos": "T56",
-      "rankNum": 56,
+      "pos": "T55",
+      "rankNum": 55,
       "nameKr": "슈이 샹",
       "nameEn": "Sui Xiang",
       "nameCn": "隋响",
@@ -1183,6 +1163,26 @@
         "81",
         "76",
         "84",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392316",
+      "pos": "T55",
+      "rankNum": 55,
+      "nameKr": "위일우",
+      "nameEn": "WEI Tianyou",
+      "nameCn": "韦天佑",
+      "country": "CN",
+      "total": "+25",
+      "thru": "F",
+      "rounds": [
+        "85",
+        "74",
+        "82",
         "-"
       ],
       "startHole": 10,
