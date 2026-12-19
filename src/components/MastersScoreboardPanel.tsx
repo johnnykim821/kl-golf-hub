@@ -4,11 +4,13 @@ import {
   Check,
   Copy,
   Crown,
+  Flame,
   Loader2,
   Lock,
   Plus,
   Save,
   Settings2,
+  Shield,
   Sparkles,
   Trash2,
   Trophy,
@@ -66,6 +68,7 @@ interface MastersScoreboardPanelProps {
   handicapSummaryRows: HandicapSummaryRow[];
   topVotedDateId: string;
   topVotedFormatId: string;
+  topVotedDualRuleId?: 'dual-points' | 'dual-team-shield' | '';
   onOpenAuth: (mode: 'login' | 'register') => void;
   onRefreshState: () => Promise<void>;
   onFlash: (msg: string) => void;
@@ -113,7 +116,7 @@ const FORMAT_SCORING_HINTS: Record<string, string> = {
 function getNormalizedConfig(raw?: MastersConfig): MastersConfig {
   return {
     finalDate: raw?.finalDate ?? '',
-    finalFormat: raw?.finalFormat || 'net-stroke',
+    finalFormat: raw?.finalFormat || 'combo-dual',
     finalHandicaps: {
       ...DEFAULT_HANDICAPS,
       ...(raw?.finalHandicaps ?? {}),
@@ -135,11 +138,20 @@ export function MastersScoreboardPanel({
   handicapSummaryRows,
   topVotedDateId,
   topVotedFormatId,
+  topVotedDualRuleId = '',
   onOpenAuth,
   onRefreshState,
   onFlash,
 }: MastersScoreboardPanelProps) {
   const config = useMemo(() => getNormalizedConfig(state.config), [state.config]);
+  const [activeDualRule, setActiveDualRule] = useState<'dual-points' | 'dual-team-shield'>(() =>
+    topVotedDualRuleId === 'dual-team-shield' ? 'dual-team-shield' : 'dual-points',
+  );
+  useEffect(() => {
+    if (topVotedDualRuleId === 'dual-points' || topVotedDualRuleId === 'dual-team-shield') {
+      setActiveDualRule(topVotedDualRuleId);
+    }
+  }, [topVotedDualRuleId]);
   const scores = useMemo(() => state.scores ?? [], [state.scores]);
 
   const memberById = useMemo(() => {
@@ -513,6 +525,98 @@ export function MastersScoreboardPanel({
     }
   };
 
+  // Map each core member to their 1-on-1 off-course bettor (if any)
+  const betByTarget = useMemo(() => {
+    const map = new Map<CoreMemberId, { bettorName: string; joinDinner: boolean }>();
+    for (const b of state.bets ?? []) {
+      const label = b.bettorMemberId ? b.bettorMemberId.toUpperCase() : `@${b.bettorUsername}`;
+      map.set(b.targetMemberId, { bettorName: label, joinDinner: b.joinDinner });
+    }
+    return map;
+  }, [state.bets]);
+
+  // Dual-Track 3-Person Automatic Punishment Settlement (方案一 vs 方案三)
+  const dualTrackSettlement = useMemo(() => {
+    if (config.finalFormat !== 'combo-dual' || individualStandings.length < 3) {
+      return null;
+    }
+    const readyTeams = teamStandings.filter((t) => t.net !== null);
+    const teamRankByMember = new Map<CoreMemberId, { teamName: string; teamRank: number }>();
+    readyTeams.forEach((t, idx) => {
+      const rank = idx + 1;
+      for (const mId of t.team.members) {
+        teamRankByMember.set(mId, { teamName: t.team.name, teamRank: rank });
+      }
+    });
+    const championTeamMembers = new Set<CoreMemberId>(
+      readyTeams[0]?.team.members ?? [],
+    );
+
+    const rows = individualStandings.map((row, idx) => {
+      const indRank = idx + 1;
+      const tInfo = teamRankByMember.get(row.memberId) ?? null;
+      const teamRank = tInfo?.teamRank ?? null;
+      const teamPoints = teamRank !== null ? teamRank * 2 : null;
+      const compositeScore = teamPoints !== null ? indRank + teamPoints : null;
+      const isTeamShielded = championTeamMembers.has(row.memberId);
+      const bettor = betByTarget.get(row.memberId) ?? null;
+      return {
+        memberId: row.memberId,
+        indRank,
+        net: row.net,
+        gross: row.gross,
+        back9: row.back9,
+        hcp: row.hcp,
+        teamName: tInfo?.teamName ?? '未分组',
+        teamRank,
+        compositeScore,
+        isTeamShielded,
+        bettor,
+      };
+    });
+
+    const hasTeamsScored = readyTeams.length > 0 && rows.every((r) => r.teamRank !== null);
+
+    let punishedIds = new Set<CoreMemberId>();
+    let orderedForDisplay = rows;
+
+    if (activeDualRule === 'dual-points') {
+      // 方案一：综合分 = 个人净杆名次 + 团队名次 × 2（分数越大越差，取最高 3 人受罚；同分比个人净杆更高者）
+      const byWorst = [...rows].sort((a, b) => {
+        const ca = a.compositeScore ?? a.indRank;
+        const cb = b.compositeScore ?? b.indRank;
+        if (cb !== ca) return cb - ca;
+        if (b.net !== a.net) return b.net - a.net;
+        if (b.back9 !== a.back9) return b.back9 - a.back9;
+        return b.gross - a.gross;
+      });
+      punishedIds = new Set(byWorst.slice(0, 3).map((r) => r.memberId));
+      orderedForDisplay = [...byWorst].reverse(); // best -> worst for clean reading
+    } else {
+      // 方案三：团队第 1 名全员免死，其余按个人净杆从高到低取最差 3 人受罚
+      const eligible = rows.filter((r) => !r.isTeamShielded);
+      const byWorst = [...eligible].sort((a, b) => {
+        if (b.net !== a.net) return b.net - a.net;
+        if (b.back9 !== a.back9) return b.back9 - a.back9;
+        return b.gross - a.gross;
+      });
+      punishedIds = new Set(byWorst.slice(0, 3).map((r) => r.memberId));
+      orderedForDisplay = rows;
+    }
+
+    const punishedList = orderedForDisplay
+      .filter((r) => punishedIds.has(r.memberId))
+      .reverse();
+
+    return {
+      hasTeamsScored,
+      orderedForDisplay,
+      punishedIds,
+      punishedList,
+      championTeamName: readyTeams[0]?.team.name ?? null,
+    };
+  }, [config.finalFormat, individualStandings, teamStandings, activeDualRule, betByTarget]);
+
   const handleCopyAwardReport = async () => {
     const lines: string[] = [
       '🏆 Bukit Jalil Masters 2026 · 官方决赛成绩战报',
@@ -546,6 +650,22 @@ export function MastersScoreboardPanel({
         lines.push(
           `  ${medal} ${row.memberId.toUpperCase()}：净杆 ${row.net}（总杆 ${row.gross} [${row.front9}+${row.back9}]，让 ${row.hcp} 杆${ptsText}${birdieText}）`,
         );
+      });
+    }
+
+    if (dualTrackSettlement && dualTrackSettlement.punishedList.length > 0) {
+      const ruleName =
+        activeDualRule === 'dual-points'
+          ? '方案一 · 双榜综合排名积分'
+          : '方案三 · 团队冠军免死 + 个人榜定生死';
+      lines.push('', `🔥 双轨赛最终受罚 3 人（${ruleName}）：`);
+      dualTrackSettlement.punishedList.forEach((p, idx) => {
+        const detail =
+          activeDualRule === 'dual-points' && p.compositeScore !== null
+            ? `综合分 ${p.compositeScore}（个人#${p.indRank} + 团队#${p.teamRank}×2）`
+            : `个人净杆 ${p.net}（#${p.indRank}）`;
+        const betText = p.bettor ? ` · 押注同享惩罚 ${p.bettor.bettorName}` : '';
+        lines.push(`  ${idx + 1}. ${p.memberId.toUpperCase()}（${detail}${betText}）`);
       });
     }
 
@@ -1235,6 +1355,133 @@ export function MastersScoreboardPanel({
                   {id.toUpperCase()}
                 </span>
               ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Dual-Track 3-Person Automatic Punishment Settlement Panel */}
+      {config.finalFormat === 'combo-dual' && (
+        <div className="rounded-xl border-2 border-rose-200/90 bg-gradient-to-br from-rose-50/55 via-white to-[#FAF7EE] p-4 shadow-xs">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h4 className="flex items-center gap-1.5 text-xs font-extrabold text-rose-900 sm:text-sm">
+                <Flame className="h-4 w-4 text-rose-600" />
+                双轨赛 · 最终受罚 3 人自动结算
+              </h4>
+              <p className="mt-0.5 text-[11px] text-[#5B6E64]">
+                {activeDualRule === 'dual-points'
+                  ? '当前按「方案一 · 双榜综合排名积分」自动结算：综合分 = 个人净杆名次 + 团队名次 × 2（分数最高 3 人受罚）'
+                  : '当前按「方案三 · 团队冠军免死 + 个人榜定生死」自动结算：团队第 1 名全员免罚，其余个人净杆最差 3 人受罚'}
+              </p>
+            </div>
+            <div className="inline-flex self-start rounded-xl border border-rose-200 bg-white p-0.5 text-[11px] sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setActiveDualRule('dual-points')}
+                className={`cursor-pointer rounded-lg px-2.5 py-1 font-bold transition ${
+                  activeDualRule === 'dual-points'
+                    ? 'bg-rose-700 text-white shadow-2xs'
+                    : 'text-[#4B6156] hover:text-rose-800'
+                }`}
+              >
+                方案一 · 综合积分
+                {topVotedDualRuleId === 'dual-points' && ' ★'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveDualRule('dual-team-shield')}
+                className={`cursor-pointer rounded-lg px-2.5 py-1 font-bold transition ${
+                  activeDualRule === 'dual-team-shield'
+                    ? 'bg-rose-700 text-white shadow-2xs'
+                    : 'text-[#4B6156] hover:text-rose-800'
+                }`}
+              >
+                方案三 · 团队免死
+                {topVotedDualRuleId === 'dual-team-shield' && ' ★'}
+              </button>
+            </div>
+          </div>
+
+          {!dualTrackSettlement ? (
+            <p className="mt-2.5 rounded-lg border border-dashed border-rose-200 bg-white/80 px-3 py-2.5 text-xs text-[#5B6E64]">
+              ⏳ 待大家打完 18 洞在下方录入个人成绩（并完成管理员分组配置）后，系统将自动算出个人+团队双榜与最终受罚 3 人名单及对应场外押注搭档！
+            </p>
+          ) : (
+            <div className="mt-3 space-y-3">
+              {!dualTrackSettlement.hasTeamsScored && (
+                <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-900">
+                  ⚠️ 尚未在上方「敲定规则与分组」中配置完整分组，当前暂按个人净杆预览；配好双人分组后立即自动加入团队名次核算！
+                </div>
+              )}
+
+              {/* Highlighted 3 Punished Players Cards */}
+              <div className="grid gap-2 sm:grid-cols-3">
+                {dualTrackSettlement.punishedList.map((p, idx) => (
+                  <div
+                    key={p.memberId}
+                    className="rounded-xl border border-rose-300 bg-rose-50/80 p-3 shadow-2xs"
+                  >
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="font-mono-num text-sm font-extrabold text-rose-900">
+                        🔥 {p.memberId.toUpperCase()}
+                      </span>
+                      <span className="rounded-full bg-rose-700 px-2 py-0.5 text-[10px] font-extrabold text-white">
+                        受罚 #{idx + 1}
+                      </span>
+                    </div>
+                    <div className="font-mono-num mt-1.5 text-[11px] font-bold text-[#3C5045]">
+                      {activeDualRule === 'dual-points' && p.compositeScore !== null ? (
+                        <>
+                          综合分 <span className="text-rose-700">{p.compositeScore}</span>（个人 #
+                          {p.indRank} + 团队 #{p.teamRank}×2）
+                        </>
+                      ) : (
+                        <>
+                          个人净杆 <span className="text-rose-700">{p.net}</span>（个人 #{p.indRank}
+                          {p.teamRank ? ` · ${p.teamName} #${p.teamRank}` : ''}）
+                        </>
+                      )}
+                    </div>
+                    {p.bettor && (
+                      <div className="mt-1.5 inline-flex items-center gap-1 rounded bg-white px-2 py-0.5 text-[10px] font-bold text-rose-800 ring-1 ring-rose-200">
+                        🍽️ 押注同享惩罚：{p.bettor.bettorName}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* Full Breakdown Chips (Safe / Team Champion Shield / Punished) */}
+              <div className="flex flex-wrap gap-1.5 border-t border-rose-200/60 pt-2.5">
+                {dualTrackSettlement.orderedForDisplay.map((r) => {
+                  const isPunished = dualTrackSettlement.punishedIds.has(r.memberId);
+                  const showShield = activeDualRule === 'dual-team-shield' && r.isTeamShielded;
+                  return (
+                    <span
+                      key={r.memberId}
+                      className={`font-mono-num inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold ${
+                        isPunished
+                          ? 'bg-rose-100 text-rose-900 ring-1 ring-rose-300'
+                          : showShield
+                            ? 'bg-amber-100 text-amber-900 ring-1 ring-amber-300'
+                            : 'bg-emerald-50 text-emerald-900 ring-1 ring-emerald-200'
+                      }`}
+                    >
+                      {showShield && <Shield className="h-3 w-3 text-amber-700" />}
+                      <span>{r.memberId.toUpperCase()}</span>
+                      <span className="text-[10px] font-semibold opacity-80">
+                        {activeDualRule === 'dual-points' && r.compositeScore !== null
+                          ? `${r.compositeScore}分`
+                          : `净${r.net}`}
+                      </span>
+                      <span className="text-[10px]">
+                        {isPunished ? '🔥罚' : showShield ? '🛡️免死' : '✅安全'}
+                      </span>
+                    </span>
+                  );
+                })}
+              </div>
             </div>
           )}
         </div>

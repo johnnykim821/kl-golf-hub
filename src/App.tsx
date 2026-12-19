@@ -528,22 +528,24 @@ export default function App() {
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               {hasIncompleteMastersBallot ? (
                 <span>
-                  <strong>Bukit Jalil Masters 2026 投票未完成提醒：</strong>
+                  <strong>Bukit Jalil Masters 2026 投票补投提醒：</strong>
+                  赛制已敲定「个人+分组双轨赛」，你还有必投项待确认：
+                  {myMastersMissing.missingDate && <>「比赛日期（12/25 或 12/26）」；</>}
+                  {myMastersMissing.missingPairingStrategy && (
+                    <>「双轨赛 3 人受罚玩法（方案一 / 方案三）」；</>
+                  )}
                   {myMastersMissing.missingHandicapsCount > 0 && (
                     <>
-                      「个人赛 7 人让杆」仅投了{' '}
+                      「7 人让杆」仅投了{' '}
                       <strong className="font-mono-num">{myFilledHandicaps}/6</strong> 位；
                     </>
                   )}
-                  {myMastersMissing.missingPairingStrategy && (
-                    <>「分组赛分队方式」尚未选择（不能只投热门两两搭档）；</>
-                  )}
-                  未补投完暂不计入有效投票，请尽快补投并提交！
+                  补选并提交后即完成最终投票！
                 </span>
               ) : myMastersSignupStatus === 'in' ? (
                 <span>
                   <strong>Bukit Jalil Masters 2026 尚未投票提醒：</strong>
-                  你已确认参赛，但尚未提交年末总决赛匿名投票（含赛制、个人赛 7 人让杆、分组赛分队方式等），请在开赛前 2 天锁定前尽快完成投票！
+                  你已确认参赛，请尽快提交年终大赛匿名投票（12/25 或 12/26 日期、双轨赛受罚玩法、7 人让杆、推荐搭档），开赛前 2 天自动锁定！
                 </span>
               ) : (
                 <span>

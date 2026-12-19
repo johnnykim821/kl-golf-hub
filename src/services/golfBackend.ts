@@ -228,6 +228,10 @@ export const REQUIRED_MASTERS_HANDICAP_IDS: CoreMemberId[] = [
   'lj',
 ];
 
+export const MASTERS_ACTIVE_DATE_IDS = new Set(['2026-12-25', '2026-12-26']);
+
+export const MASTERS_DUAL_RULE_IDS = new Set(['dual-points', 'dual-team-shield']);
+
 export const MASTERS_TEAM_FORMAT_IDS = new Set([
   'scramble-2',
   'best-ball-2',
@@ -244,9 +248,9 @@ export function countFilledMastersHandicaps(ballot: MastersBallot | null | undef
   ).length;
 }
 
-export function ballotNeedsPairingStrategy(ballot: MastersBallot | null | undefined): boolean {
-  if (!ballot?.formats?.length) return false;
-  return ballot.formats.some((f) => MASTERS_TEAM_FORMAT_IDS.has(f));
+export function ballotNeedsPairingStrategy(_ballot: MastersBallot | null | undefined): boolean {
+  // Format is locked to 个人+分组双轨赛 (combo-dual); pairingStrategy now stores the required dual-track punishment rule
+  return true;
 }
 
 export function getMastersBallotMissingSummary(ballot: MastersBallot | null | undefined): {
@@ -258,17 +262,16 @@ export function getMastersBallotMissingSummary(ballot: MastersBallot | null | un
   if (!ballot) {
     return {
       missingDate: true,
-      missingFormat: true,
+      missingFormat: false,
       missingHandicapsCount: REQUIRED_MASTERS_HANDICAP_IDS.length,
-      missingPairingStrategy: false,
+      missingPairingStrategy: true,
     };
   }
-  const missingDate = (ballot.dates?.length ?? 0) < 1;
-  const missingFormat = (ballot.formats?.length ?? 0) < 1;
+  const missingDate = !(ballot.dates ?? []).some((d) => MASTERS_ACTIVE_DATE_IDS.has(d));
+  const missingFormat = false;
   const missingHandicapsCount =
     REQUIRED_MASTERS_HANDICAP_IDS.length - countFilledMastersHandicaps(ballot);
-  const missingPairingStrategy =
-    ballotNeedsPairingStrategy(ballot) && !(ballot.pairingStrategy ?? '').trim();
+  const missingPairingStrategy = !MASTERS_DUAL_RULE_IDS.has((ballot.pairingStrategy ?? '').trim());
   return {
     missingDate,
     missingFormat,
@@ -1281,7 +1284,7 @@ export async function submitMastersBallot(ballot: MastersBallot): Promise<Master
       );
     }
     if (missing.missingPairingStrategy) {
-      throw new Error('「分组赛分队方式」为必投项，请先选择分队方式（不能只投热门两两搭档）');
+      throw new Error('请先选择 1 种「双轨赛 3 人受罚玩法」（方案一或方案三）后再提交');
     }
     throw new Error('请完成全部必投项后再提交选票');
   }

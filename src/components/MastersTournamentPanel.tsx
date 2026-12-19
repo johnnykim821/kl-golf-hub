@@ -63,93 +63,50 @@ interface MastersTournamentPanelProps {
   onBallotUpdated?: (ballot: MastersBallot | null) => void;
 }
 
-type VoteTabId = 'dates' | 'formats' | 'handicaps' | 'pairings' | 'summary' | 'scores';
+type VoteTabId = 'dates' | 'dual-rule' | 'handicaps' | 'pairings' | 'summary' | 'scores';
 
 const MASTERS_DATE_OPTIONS = [
   { id: '2026-12-25', label: '12/25', full: '2026-12-25', day: '周五', tag: '圣诞节' },
   { id: '2026-12-26', label: '12/26', full: '2026-12-26', day: '周六', tag: '圣诞周末' },
-  { id: '2027-01-01', label: '01/01', full: '2027-01-01', day: '周五', tag: '元旦' },
-  { id: '2027-01-02', label: '01/02', full: '2027-01-02', day: '周六', tag: '元旦周末' },
-  { id: '2027-01-09', label: '01/09', full: '2027-01-09', day: '周六', tag: '新年次周' },
 ] as const;
 
+const MASTERS_ACTIVE_DATE_SET = new Set<string>(MASTERS_DATE_OPTIONS.map((d) => d.id));
+
 const MASTERS_FORMAT_OPTIONS = [
-  {
-    id: 'net-stroke',
-    name: '个人让杆比杆赛',
-    en: 'Net Stroke Play',
-    category: '个人赛',
-    needsHandicap: true,
-    needsPairing: false,
-    desc: '按匿名投票确定的让杆计算 18 洞净杆，净杆最低者披上绿夹克！',
-  },
-  {
-    id: 'scramble-2',
-    name: '两人最佳球位分组赛',
-    en: '2-Man Scramble',
-    category: '分组赛',
-    needsHandicap: false,
-    needsPairing: true,
-    desc: '两两一伙，每杆都选队内最好球位继续打，最容易狂抓小鸟、氛围最嗨！',
-  },
-  {
-    id: 'best-ball-2',
-    name: '两人最佳成绩分组赛',
-    en: '2-Man Best Ball',
-    category: '分组赛',
-    needsHandicap: true,
-    needsPairing: true,
-    desc: '两两一伙各自完赛，每洞取队内更好的一杆（可带让杆）计分，个人团队兼顾！',
-  },
   {
     id: 'combo-dual',
     name: '个人 + 分组双轨赛',
     en: 'Individual + Team Combo',
-    category: '混合赛',
+    category: '已敲定赛制',
     needsHandicap: true,
     needsPairing: true,
-    desc: '一轮 18 洞同时决出「个人净杆冠军」与「最佳双人搭档」，双倍悬念！',
-  },
-  {
-    id: 'skins',
-    name: '逐洞抓皮赛',
-    en: 'Skins Game',
-    category: '个人赛',
-    needsHandicap: true,
-    needsPairing: false,
-    desc: '每洞设 1 张皮，净杆独赢收皮，打平滚存至下一洞加倍刺激，悬念留到第 18 洞！',
-  },
-  {
-    id: 'stableford',
-    name: '史特伯福德积分赛',
-    en: 'Modified Stableford',
-    category: '个人赛',
-    needsHandicap: true,
-    needsPairing: false,
-    desc: '帕/鸟/柏忌换积分，偶发爆洞不至于满盘皆输，鼓励大胆攻果岭！',
-  },
-  {
-    id: 'match-play',
-    name: '净杆比洞擂台赛',
-    en: 'Match Play',
-    category: '对抗赛',
-    needsHandicap: true,
-    needsPairing: false,
-    desc: '按净杆逐洞 PK 胜负，输一洞只计一洞、下洞重来，对抗感拉满！',
-  },
-  {
-    id: 'vegas-wolf',
-    name: '拉斯维加斯 / 狼王赛',
-    en: 'Vegas / Wolf',
-    category: '趣味分组',
-    needsHandicap: false,
-    needsPairing: true,
-    desc: '每洞动态选队友或单挑翻倍计分，策略与节目效果直接拉满！',
+    desc: '一轮 18 洞同时排出「个人净杆榜」与「双人搭档净杆榜」，赛后按投票敲定的双轨玩法自动算出 3 位受罚球友！',
   },
 ] as const;
 
-const FORMAT_META_BY_ID: Record<string, (typeof MASTERS_FORMAT_OPTIONS)[number]> =
-  Object.fromEntries(MASTERS_FORMAT_OPTIONS.map((f) => [f.id, f]));
+const DUAL_TRACK_RULE_OPTIONS = [
+  {
+    id: 'dual-points',
+    badge: '方案一 · 综合积分',
+    tag: '最公平推荐',
+    name: '双榜综合排名积分',
+    formula: '综合分 = 个人净杆名次 + 团队名次 × 2（分数越小越好，最高 3 人受罚）',
+    desc: '个人与团队各占一半权重：个人打好能自保，团队垫底也会拉响警报（同分按个人净杆更高者受罚）。',
+    example: '例：个人第 4 + 团队第 1（×2）= 6 分安全上岸；个人第 6 + 团队第 3（×2）= 12 分铁定受罚。',
+  },
+  {
+    id: 'dual-team-shield',
+    badge: '方案三 · 冠军免死',
+    tag: '一秒算清',
+    name: '团队冠军免死 + 个人榜定生死',
+    formula: '团队第 1 名全员自动免罚 → 其余球友按个人净杆最差 3 人受罚',
+    desc: '先保团队冠军全员拿「免死金牌」，划掉冠军队后，在剩下球友中直接按个人净杆从高到低取最差 3 人受罚。',
+    example: '例：哪怕个人手感欠佳，只要抱紧搭档冲下团队第 1 就能安全逃生；规则零心算负担！',
+  },
+] as const;
+
+type DualTrackRuleId = (typeof DUAL_TRACK_RULE_OPTIONS)[number]['id'];
+const DUAL_RULE_SET = new Set<string>(DUAL_TRACK_RULE_OPTIONS.map((r) => r.id));
 
 const HANDICAP_CONFIG: {
   memberId: CoreMemberId;
@@ -166,44 +123,11 @@ const HANDICAP_CONFIG: {
   { memberId: 'lj', options: [25, 30, 35], note: '快乐冲冠档（25 / 30 / 35 杆）' },
 ];
 
-const PAIRING_STRATEGY_OPTIONS = [
-  {
-    id: 'snake-balanced',
-    name: '蛇形强弱均衡配对',
-    desc: '按 PB 实力首尾搭档（如头名带后排），每组实力最接近、悬念最大',
-  },
-  {
-    id: 'live-draw',
-    name: '发球台现场抽签盲盒',
-    desc: '比赛当天第一洞发球台现场抽扑克牌定搭档，全凭手气与缘分',
-  },
-  {
-    id: 'rivalry-fun',
-    name: '热门 CP 投票配对',
-    desc: '直接按下方匿名投票得票最高的两两搭档组合来分组，节目效果拉满',
-  },
-  {
-    id: 'tier-matched',
-    name: '实力相近同档搭伙',
-    desc: '前排强强联手拼极致低杆，后排默契搭档冲净杆黑马',
-  },
-] as const;
-
 const ALL_CORE_IDS: CoreMemberId[] = ['adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj'];
-const SNAKE_STRONG_IDS: CoreMemberId[] = ['adx', 'jhm', 'jmh'];
-const SNAKE_OTHER_IDS: CoreMemberId[] = ['csl', 'clt', 'lmz', 'lj'];
-
-function isValidSnakeBalancedPair(pairKey: string): boolean {
-  const [a, b] = pairKey.split('+') as [CoreMemberId | undefined, CoreMemberId | undefined];
-  if (!a || !b) return false;
-  const aStrong = SNAKE_STRONG_IDS.includes(a);
-  const bStrong = SNAKE_STRONG_IDS.includes(b);
-  return aStrong !== bStrong;
-}
 
 const EMPTY_BALLOT: MastersBallot = {
   dates: [],
-  formats: [],
+  formats: ['combo-dual'],
   handicaps: {},
   pairingStrategy: '',
   preferredPairs: [],
@@ -309,11 +233,15 @@ export function MastersTournamentPanel({
       if (!active) return;
       onBallotUpdated?.(ballot);
       if (ballot) {
+        const cleanDates = (ballot.dates ?? []).filter((d) => MASTERS_ACTIVE_DATE_SET.has(d)).slice(0, 1);
+        const cleanDualRule = DUAL_RULE_SET.has((ballot.pairingStrategy ?? '').trim())
+          ? ballot.pairingStrategy.trim()
+          : '';
         const normalized: MastersBallot = {
-          dates: (ballot.dates ?? []).slice(0, 1),
-          formats: (ballot.formats ?? []).slice(0, 1),
+          dates: cleanDates,
+          formats: ['combo-dual'],
           handicaps: ballot.handicaps ?? {},
-          pairingStrategy: ballot.pairingStrategy ?? '',
+          pairingStrategy: cleanDualRule,
           preferredPairs: (ballot.preferredPairs ?? []).slice(0, MASTERS_MAX_PREFERRED_PAIRS),
           updatedAt: ballot.updatedAt,
         };
@@ -323,22 +251,21 @@ export function MastersTournamentPanel({
           setIsEditingVote(false);
           setActiveTab((prev) => (prev === 'scores' ? 'scores' : 'summary'));
         } else {
-          // Previously submitted without completing mandatory handicaps or pairing strategy — force reopen & jump straight to first missing step!
+          // Previously voted before dual-track rule was added, or missing mandatory fields — jump straight to first missing step!
           const missing = getMastersBallotMissingSummary(normalized);
           setIsEditingVote(true);
           const nextTab: VoteTabId = missing.missingDate
             ? 'dates'
-            : missing.missingFormat
-              ? 'formats'
-              : missing.missingHandicapsCount > 0
-                ? 'handicaps'
-                : 'pairings';
+            : missing.missingPairingStrategy
+              ? 'dual-rule'
+              : 'handicaps';
           setActiveTab((prev) => (prev === 'scores' ? 'scores' : nextTab));
           const missingLabels: string[] = [];
-          if (missing.missingHandicapsCount > 0) missingLabels.push('「③ 个人赛 7 人让杆」');
-          if (missing.missingPairingStrategy) missingLabels.push('「④ 分组赛分队方式」');
+          if (missing.missingDate) missingLabels.push('「① 比赛日期（12/25 或 12/26）」');
+          if (missing.missingPairingStrategy) missingLabels.push('「② 双轨赛 3 人受罚玩法」');
+          if (missing.missingHandicapsCount > 0) missingLabels.push('「③ 7 人让杆」');
           onFlash(
-            `⚠️ 你的总决赛投票尚未完成：还差 ${missingLabels.join(' 与 ') || '必投项'} 未完成，请补投后重新提交才算完成！`,
+            `⚠️ 赛制已敲定个人+分组双轨，请补投 ${missingLabels.join(' 与 ') || '必投项'} 后重新提交！`,
           );
         }
       } else {
@@ -362,11 +289,15 @@ export function MastersTournamentPanel({
         const ballot = await fetchMyMastersBallot();
         onBallotUpdated?.(ballot);
         if (ballot) {
+          const cleanDates = (ballot.dates ?? []).filter((d) => MASTERS_ACTIVE_DATE_SET.has(d)).slice(0, 1);
+          const cleanDualRule = DUAL_RULE_SET.has((ballot.pairingStrategy ?? '').trim())
+            ? ballot.pairingStrategy.trim()
+            : '';
           const normalized: MastersBallot = {
-            dates: (ballot.dates ?? []).slice(0, 1),
-            formats: (ballot.formats ?? []).slice(0, 1),
+            dates: cleanDates,
+            formats: ['combo-dual'],
             handicaps: ballot.handicaps ?? {},
-            pairingStrategy: ballot.pairingStrategy ?? '',
+            pairingStrategy: cleanDualRule,
             preferredPairs: (ballot.preferredPairs ?? []).slice(0, MASTERS_MAX_PREFERRED_PAIRS),
             updatedAt: ballot.updatedAt,
           };
@@ -377,15 +308,14 @@ export function MastersTournamentPanel({
             setIsEditingVote(true);
             const nextTab: VoteTabId = missing.missingDate
               ? 'dates'
-              : missing.missingFormat
-                ? 'formats'
-                : missing.missingHandicapsCount > 0
-                  ? 'handicaps'
-                  : 'pairings';
+              : missing.missingPairingStrategy
+                ? 'dual-rule'
+                : 'handicaps';
             setActiveTab(nextTab);
             const missingLabels: string[] = [];
-            if (missing.missingHandicapsCount > 0) missingLabels.push('「③ 个人赛 7 人让杆」');
-            if (missing.missingPairingStrategy) missingLabels.push('「④ 分组赛分队方式」');
+            if (missing.missingDate) missingLabels.push('「① 比赛日期」');
+            if (missing.missingPairingStrategy) missingLabels.push('「② 双轨受罚玩法」');
+            if (missing.missingHandicapsCount > 0) missingLabels.push('「③ 7 人让杆」');
             onFlash(
               `⚠️ 检测到你还未完成 ${missingLabels.join(' 与 ') || '必投项'}，请补投并提交才算完成投票！`,
             );
@@ -428,28 +358,32 @@ export function MastersTournamentPanel({
     return found ? `${found.label} (${bestCnt}票)` : '等待投票';
   }, [state.tally.dateCounts]);
 
-  const topFormat = useMemo(() => {
+  const topDualRule = useMemo(() => {
     let bestId = '';
     let bestCnt = 0;
-    for (const opt of MASTERS_FORMAT_OPTIONS) {
-      const cnt = state.tally.formatCounts[opt.id] ?? 0;
+    for (const opt of DUAL_TRACK_RULE_OPTIONS) {
+      const cnt = state.tally.pairingStrategyCounts[opt.id] ?? 0;
       if (cnt > bestCnt) {
         bestCnt = cnt;
         bestId = opt.id;
       }
     }
-    const found = MASTERS_FORMAT_OPTIONS.find((o) => o.id === bestId);
-    return found ? `${found.name} (${bestCnt}票)` : '等待投票';
-  }, [state.tally.formatCounts]);
+    const found = DUAL_TRACK_RULE_OPTIONS.find((o) => o.id === bestId);
+    return found ? `${found.badge} (${bestCnt}票)` : '待投票 (2选1)';
+  }, [state.tally.pairingStrategyCounts]);
 
   const maxDateVotes = useMemo(
     () => Math.max(1, ...MASTERS_DATE_OPTIONS.map((o) => state.tally.dateCounts[o.id] ?? 0)),
     [state.tally.dateCounts],
   );
 
-  const maxFormatVotes = useMemo(
-    () => Math.max(1, ...MASTERS_FORMAT_OPTIONS.map((o) => state.tally.formatCounts[o.id] ?? 0)),
-    [state.tally.formatCounts],
+  const maxDualRuleVotes = useMemo(
+    () =>
+      Math.max(
+        1,
+        ...DUAL_TRACK_RULE_OPTIONS.map((o) => state.tally.pairingStrategyCounts[o.id] ?? 0),
+      ),
+    [state.tally.pairingStrategyCounts],
   );
 
   const rankedPairs = useMemo(
@@ -468,17 +402,9 @@ export function MastersTournamentPanel({
     [state.tally.dateCounts],
   );
 
-  const rankedFormats = useMemo(
+  const rankedDualRules = useMemo(
     () =>
-      [...MASTERS_FORMAT_OPTIONS]
-        .map((opt) => ({ ...opt, votes: state.tally.formatCounts[opt.id] ?? 0 }))
-        .sort((a, b) => b.votes - a.votes),
-    [state.tally.formatCounts],
-  );
-
-  const rankedStrategies = useMemo(
-    () =>
-      [...PAIRING_STRATEGY_OPTIONS]
+      [...DUAL_TRACK_RULE_OPTIONS]
         .map((opt) => ({ ...opt, votes: state.tally.pairingStrategyCounts[opt.id] ?? 0 }))
         .sort((a, b) => b.votes - a.votes),
     [state.tally.pairingStrategyCounts],
@@ -516,25 +442,18 @@ export function MastersTournamentPanel({
   const handleCopySummary = async () => {
     const dateLine =
       rankedDates
-        .filter((d) => d.votes > 0)
-        .slice(0, 3)
-        .map((d) => `${d.full}(${d.votes}票)`)
+        .map((d) => `${d.label}${d.day}(${d.votes}票)`)
         .join(' / ') || '暂无投票';
-    const formatLine =
-      rankedFormats
-        .filter((f) => f.votes > 0)
-        .slice(0, 3)
-        .map((f) => `${f.name}(${f.votes}票)`)
-        .join(' / ') || '暂无投票';
+    const dualRuleLine =
+      rankedDualRules
+        .map((r) => `${r.badge}(${r.votes}票)`)
+        .join(' vs ');
     const hcpLines = handicapSummaryRows.map((row) => {
       if (row.fixed === 0) return `  · ${row.memberId.toUpperCase()}: 固定 0 杆`;
       if (row.topOption === null) return `  · ${row.memberId.toUpperCase()}: 待投票`;
       const topLabel = row.topOption === 0 ? '0杆' : `+${row.topOption}杆`;
       return `  · ${row.memberId.toUpperCase()}: 票王 ${topLabel}（均值 ${row.avg}）`;
     });
-    const strategyTop = rankedStrategies[0]?.votes
-      ? `${rankedStrategies[0].name}(${rankedStrategies[0].votes}票)`
-      : '暂无投票';
     const pairsLine =
       rankedPairs
         .slice(0, 4)
@@ -542,15 +461,14 @@ export function MastersTournamentPanel({
         .join(' / ') || '暂无推荐';
 
     const text = [
-      '🏆 Bukit Jalil Masters 2026 · 匿名投票实时战报',
-      `👥 参赛报名：${confirmedCount}/7 人 | 已投票：${state.tally.totalVoters}/7 人`,
-      `📅 领先日期：${dateLine}`,
-      `⛳ 领先赛制：${formatLine}`,
-      '⚖️ 个人赛让杆参考：',
+      '🏆 Bukit Jalil Masters 2026 · 实时战报（赛制已定：个人+分组双轨赛）',
+      `👥 参赛报名：${confirmedCount}/7 人 | 已完投：${state.tally.totalVoters}/7 人`,
+      `📅 日期投票 (25/26)：${dateLine}`,
+      `🔥 双轨 3 人受罚玩法：${dualRuleLine}`,
+      '⚖️ 个人让杆参考：',
       ...hcpLines,
-      `🤝 分组方式领先：${strategyTop}`,
-      `🔥 热门搭伙组合：${pairsLine}`,
-      '👉 还没投票的球友快上网站投出你的匿名一票！',
+      `🤝 热门搭伙推荐：${pairsLine}`,
+      '👉 还没补投双轨玩法/让杆的球友快上网站投一票！',
     ].join('\n');
 
     try {
@@ -568,9 +486,11 @@ export function MastersTournamentPanel({
     [rankedDates],
   );
 
-  const topVotedFormatId = useMemo(
-    () => (rankedFormats[0]?.votes ? rankedFormats[0].id : ''),
-    [rankedFormats],
+  const topVotedFormatId = 'combo-dual';
+
+  const topVotedDualRuleId: DualTrackRuleId | '' = useMemo(
+    () => (rankedDualRules[0]?.votes ? rankedDualRules[0].id : ''),
+    [rankedDualRules],
   );
 
   const handleRsvp = async (
@@ -592,20 +512,18 @@ export function MastersTournamentPanel({
         const missing = getMastersBallotMissingSummary(draft);
         const resumeTab: VoteTabId = missing.missingDate
           ? 'dates'
-          : missing.missingFormat
-            ? 'formats'
+          : missing.missingPairingStrategy
+            ? 'dual-rule'
             : missing.missingHandicapsCount > 0
               ? 'handicaps'
-              : missing.missingPairingStrategy
-                ? 'pairings'
-                : 'dates';
+              : 'dates';
         setActiveTab(resumeTab);
         onFlash(
-          resumeTab === 'handicaps'
-            ? '🏆 报名成功！请直接补投「③ 个人赛 7 人让杆」并提交即可完成投票'
-            : resumeTab === 'pairings'
-              ? '🏆 报名成功！请直接补投「④ 分组赛分队方式」并提交即可完成投票'
-              : '🏆 报名成功！现在可以按 ①→④ 顺序开始匿名投票了',
+          resumeTab === 'dual-rule'
+            ? '🏆 报名成功！请直接补投「② 双轨赛 3 人受罚玩法」并提交即可完成投票'
+            : resumeTab === 'handicaps'
+              ? '🏆 报名成功！请直接补投「③ 7 人让杆」并提交即可完成投票'
+              : '🏆 报名成功！现在可以按 ①→④ 顺序完成匿名投票了',
         );
       } else {
         onFlash(
@@ -646,11 +564,11 @@ export function MastersTournamentPanel({
     setHasUnsavedVote(true);
   };
 
-  const toggleFormat = (formatId: string) => {
+  const pickDualRule = (ruleId: DualTrackRuleId) => {
     if (!requireVoterEligible()) return;
     setDraft((prev) => ({
       ...prev,
-      formats: prev.formats[0] === formatId ? [] : [formatId],
+      pairingStrategy: prev.pairingStrategy === ruleId ? '' : ruleId,
     }));
     setHasUnsavedVote(true);
   };
@@ -667,50 +585,11 @@ export function MastersTournamentPanel({
     setHasUnsavedVote(true);
   };
 
-  const isSnakeBalancedStrategy = draft.pairingStrategy === 'snake-balanced';
-
-  const pickStrategy = (strategyId: string) => {
-    if (!requireVoterEligible()) return;
-    const nextStrategy = draft.pairingStrategy === strategyId ? '' : strategyId;
-    let removedInvalid = 0;
-    setDraft((prev) => {
-      const nextPairs =
-        nextStrategy === 'snake-balanced'
-          ? prev.preferredPairs.filter((pk) => {
-              const ok = isValidSnakeBalancedPair(pk);
-              if (!ok) removedInvalid += 1;
-              return ok;
-            })
-          : prev.preferredPairs;
-      return {
-        ...prev,
-        pairingStrategy: nextStrategy,
-        preferredPairs: nextPairs,
-      };
-    });
-    if (nextStrategy === 'snake-balanced') {
-      if (pairPickA && !SNAKE_STRONG_IDS.includes(pairPickA)) setPairPickA('');
-      if (pairPickB && !SNAKE_OTHER_IDS.includes(pairPickB)) setPairPickB('');
-      if (removedInvalid > 0) {
-        onFlash(`⚖️ 已切换为蛇形强弱均衡配对，自动移除了 ${removedInvalid} 组非「强档+非强档」搭档`);
-      }
-    }
-    setHasUnsavedVote(true);
-  };
-
   const addPreferredPair = () => {
     if (!requireVoterEligible()) return;
     if (!pairPickA || !pairPickB || pairPickA === pairPickB) {
       onFlash('请选择两位不同的球友组成搭档');
       return;
-    }
-    if (isSnakeBalancedStrategy) {
-      const valid =
-        SNAKE_STRONG_IDS.includes(pairPickA) && SNAKE_OTHER_IDS.includes(pairPickB);
-      if (!valid) {
-        onFlash('⚖️ 蛇形强弱均衡配对需从强档（ADX/JHM/JMH）选 1 位，再从其余 4 位中选 1 位');
-        return;
-      }
     }
     const key = canonicalPair(pairPickA, pairPickB);
     if (draft.preferredPairs.includes(key)) {
@@ -744,7 +623,7 @@ export function MastersTournamentPanel({
   const showVotingWizard = !isVotingLocked && (!isLoadedBallotComplete || isEditingVote);
   const isWizardTab =
     activeTab === 'dates' ||
-    activeTab === 'formats' ||
+    activeTab === 'dual-rule' ||
     activeTab === 'handicaps' ||
     activeTab === 'pairings';
 
@@ -778,10 +657,12 @@ export function MastersTournamentPanel({
     if (!isLoadedBallotComplete) return;
     if (loadedBallot) {
       setDraft({
-        dates: (loadedBallot.dates ?? []).slice(0, 1),
-        formats: (loadedBallot.formats ?? []).slice(0, 1),
+        dates: (loadedBallot.dates ?? []).filter((d) => MASTERS_ACTIVE_DATE_SET.has(d)).slice(0, 1),
+        formats: ['combo-dual'],
         handicaps: loadedBallot.handicaps ?? {},
-        pairingStrategy: loadedBallot.pairingStrategy ?? '',
+        pairingStrategy: DUAL_RULE_SET.has((loadedBallot.pairingStrategy ?? '').trim())
+          ? loadedBallot.pairingStrategy.trim()
+          : '',
         preferredPairs: (loadedBallot.preferredPairs ?? []).slice(0, MASTERS_MAX_PREFERRED_PAIRS),
         updatedAt: loadedBallot.updatedAt,
       });
@@ -791,8 +672,8 @@ export function MastersTournamentPanel({
     setActiveTab('summary');
   };
 
-  const hasDateSelected = draft.dates.length > 0;
-  const hasFormatSelected = draft.formats.length > 0;
+  const hasDateSelected = draft.dates.some((d) => MASTERS_ACTIVE_DATE_SET.has(d));
+  const hasDualRuleSelected = DUAL_RULE_SET.has((draft.pairingStrategy ?? '').trim());
   const filledHandicapCount = countFilledMastersHandicaps(draft);
   const missingHandicapIds = useMemo(
     () =>
@@ -802,37 +683,16 @@ export function MastersTournamentPanel({
     [draft.handicaps],
   );
   const hasAllHandicaps = missingHandicapIds.length === 0;
-  // Every voter MUST vote on all 7 members' handicaps (ADX fixed 0 + 6 votable) regardless of chosen format
-  const needsHandicapStep = true;
-  const needsPairingStep = draft.formats.some((id) => FORMAT_META_BY_ID[id]?.needsPairing);
-  const hasPairingStrategy = Boolean(draft.pairingStrategy.trim());
-  const missingPairingStrategy = needsPairingStep && !hasPairingStrategy;
   const loadedMissingSummary = useMemo(
     () => getMastersBallotMissingSummary(loadedBallot),
     [loadedBallot],
   );
 
-  const canOpenFormats = hasDateSelected;
-  const canOpenHandicaps = hasDateSelected && hasFormatSelected;
-  const canOpenPairings = hasDateSelected && hasFormatSelected && hasAllHandicaps && needsPairingStep;
-
-  // Ordered sequence of active wizard steps: ①日期 → ②赛制 → ③个人让杆(必投) → ④分组搭伙(仅分组赛)
-  const activeWizardSteps: VoteTabId[] = useMemo(() => {
-    const steps: VoteTabId[] = ['dates', 'formats', 'handicaps'];
-    if (needsPairingStep) steps.push('pairings');
-    return steps;
-  }, [needsPairingStep]);
-
-  // If user unchecks formats/dates while viewing a now-disabled step, step back cleanly
-  useEffect(() => {
-    if (activeTab === 'pairings' && !canOpenPairings) {
-      setActiveTab(canOpenHandicaps ? 'handicaps' : canOpenFormats ? 'formats' : 'dates');
-    } else if (activeTab === 'handicaps' && !canOpenHandicaps) {
-      setActiveTab(canOpenFormats ? 'formats' : 'dates');
-    } else if (activeTab === 'formats' && !canOpenFormats) {
-      setActiveTab('dates');
-    }
-  }, [activeTab, canOpenFormats, canOpenHandicaps, canOpenPairings]);
+  // Ordered sequence: ① 日期(25/26) → ② 双轨受罚玩法(必投) → ③ 7人让杆(必投) → ④ 推荐搭伙(选填)
+  const activeWizardSteps: VoteTabId[] = useMemo(
+    () => ['dates', 'dual-rule', 'handicaps', 'pairings'],
+    [],
+  );
 
   const handleSelectTab = (tabId: VoteTabId) => {
     if (tabId === 'summary' || tabId === 'scores') {
@@ -855,52 +715,7 @@ export function MastersTournamentPanel({
       }
       return;
     }
-    if (tabId === 'dates') {
-      setActiveTab('dates');
-      return;
-    }
-    if (tabId === 'formats') {
-      if (!canOpenFormats) {
-        onFlash('请先在第 1 步选择 1 个比赛日期，再进入下一步');
-        return;
-      }
-      setActiveTab('formats');
-      return;
-    }
-    if (tabId === 'handicaps') {
-      if (!hasDateSelected) {
-        onFlash('请先在第 1 步选择比赛日期');
-        return;
-      }
-      if (!hasFormatSelected) {
-        onFlash('请先在第 2 步选择比赛方式');
-        return;
-      }
-      setActiveTab('handicaps');
-      return;
-    }
-    if (tabId === 'pairings') {
-      if (!hasDateSelected) {
-        onFlash('请先在第 1 步选择比赛日期');
-        return;
-      }
-      if (!hasFormatSelected) {
-        onFlash('请先在第 2 步选择比赛方式');
-        return;
-      }
-      if (!needsPairingStep) {
-        onFlash('当前只选了个人赛制，无需分组搭伙（如需分组请在「② 比赛方式」勾选分组赛）');
-        return;
-      }
-      if (!hasAllHandicaps) {
-        onFlash(
-          `请先在「③ 个人让杆」投满全部 6 位待投球友（还差：${missingHandicapIds.map((id) => id.toUpperCase()).join('、')}）`,
-        );
-        setActiveTab('handicaps');
-        return;
-      }
-      setActiveTab('pairings');
-    }
+    setActiveTab(tabId);
   };
 
   const currentStepIdx = activeWizardSteps.indexOf(activeTab);
@@ -911,39 +726,26 @@ export function MastersTournamentPanel({
   const prevWizardStep: VoteTabId | null =
     currentStepIdx > 0 ? activeWizardSteps[currentStepIdx - 1] : null;
 
-  const canGoNext =
-    (activeTab === 'dates' && hasDateSelected) ||
-    (activeTab === 'formats' && hasFormatSelected && nextWizardStep !== null) ||
-    (activeTab === 'handicaps' && hasAllHandicaps && nextWizardStep !== null);
-
-  const isOnFinalVoteStep =
-    isWizardTab &&
-    hasDateSelected &&
-    hasFormatSelected &&
-    nextWizardStep === null;
+  const canGoNext = nextWizardStep !== null;
+  const isReadyToSubmit = hasDateSelected && hasDualRuleSelected && hasAllHandicaps;
 
   const handleSubmitBallot = async () => {
     if (!requireVoterEligible()) return;
     if (!hasDateSelected) {
-      onFlash('请先在第 1 步选择 1 个比赛日期');
+      onFlash('请先在「① 比赛日期」选择 12/25 或 12/26');
       setActiveTab('dates');
       return;
     }
-    if (!hasFormatSelected) {
-      onFlash('请先在第 2 步选择 1 种比赛方式');
-      setActiveTab('formats');
+    if (!hasDualRuleSelected) {
+      onFlash('请先在「② 双轨玩法」二选一（方案一 · 综合积分 或 方案三 · 团队冠军免死）');
+      setActiveTab('dual-rule');
       return;
     }
     if (!hasAllHandicaps) {
       onFlash(
-        `「③ 个人让杆」为必投项，请先投满全部 6 位待投球友（还差：${missingHandicapIds.map((id) => id.toUpperCase()).join('、')}）`,
+        `「③ 7 人让杆」为必投项，请投满全部 6 位待投球友（还差：${missingHandicapIds.map((id) => id.toUpperCase()).join('、')}）`,
       );
       setActiveTab('handicaps');
-      return;
-    }
-    if (missingPairingStrategy) {
-      onFlash('「④ 分组赛分队方式」为必投项，请先选择分队方式（不能只投热门两两搭档）');
-      setActiveTab('pairings');
       return;
     }
     setSubmittingVote(true);
@@ -956,17 +758,15 @@ export function MastersTournamentPanel({
         }
       }
       const saved = await submitMastersBallot({
-        dates: draft.dates,
-        formats: draft.formats,
+        dates: draft.dates.filter((d) => MASTERS_ACTIVE_DATE_SET.has(d)).slice(0, 1),
+        formats: ['combo-dual'],
         handicaps: cleanedHandicaps,
-        pairingStrategy: needsPairingStep ? draft.pairingStrategy : '',
-        preferredPairs: needsPairingStep
-          ? draft.preferredPairs.slice(0, MASTERS_MAX_PREFERRED_PAIRS)
-          : [],
+        pairingStrategy: draft.pairingStrategy,
+        preferredPairs: draft.preferredPairs.slice(0, MASTERS_MAX_PREFERRED_PAIRS),
       });
       setDraft({
-        dates: (saved.dates ?? []).slice(0, 1),
-        formats: (saved.formats ?? []).slice(0, 1),
+        dates: (saved.dates ?? []).filter((d) => MASTERS_ACTIVE_DATE_SET.has(d)).slice(0, 1),
+        formats: ['combo-dual'],
         handicaps: saved.handicaps ?? {},
         pairingStrategy: saved.pairingStrategy ?? '',
         preferredPairs: (saved.preferredPairs ?? []).slice(0, MASTERS_MAX_PREFERRED_PAIRS),
@@ -978,7 +778,7 @@ export function MastersTournamentPanel({
       setHasUnsavedVote(false);
       await onRefreshState();
       setActiveTab('summary');
-      onFlash('🔒 你的 Bukit Jalil Masters 匿名选票已完成提交，已为你展示最新投票结果总览！');
+      onFlash('🔒 你的 Bukit Jalil Masters 匿名选票已提交，已为你展示最新汇总！');
     } catch (err) {
       onFlash(err instanceof Error ? err.message : '提交投票失败');
     } finally {
@@ -1003,9 +803,13 @@ export function MastersTournamentPanel({
                 <Crown className="h-3.5 w-3.5" />
                 2026 年终总决赛 · MAJOR
               </span>
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#E5C16C]/50 bg-[#E5C16C]/15 px-2.5 py-0.5 text-[11px] font-extrabold text-[#F4E3B2]">
+                <Trophy className="h-3 w-3 text-[#E5C16C]" />
+                已定赛制：个人 + 分组双轨赛
+              </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-[#E5C16C]/40 bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#F4E3B2]">
                 <EyeOff className="h-3 w-3" />
-                全项匿名投票
+                匿名投票
               </span>
             </div>
 
@@ -1066,15 +870,15 @@ export function MastersTournamentPanel({
               )}
             </div>
             <div className="rounded-xl border border-white/15 bg-white/12 px-3 py-2">
-              <div className="text-[10px] text-[#BFD8CA]">当前领先日期</div>
+              <div className="text-[10px] text-[#BFD8CA]">当前领先日期 (25/26)</div>
               <div className="font-mono-num mt-0.5 truncate text-xs font-bold text-[#F4E3B2]">
                 {topDate}
               </div>
             </div>
             <div className="rounded-xl border border-white/15 bg-white/12 px-3 py-2">
-              <div className="text-[10px] text-[#BFD8CA]">当前领先赛制</div>
+              <div className="text-[10px] text-[#BFD8CA]">双轨 3 人受罚玩法</div>
               <div className="mt-0.5 truncate text-xs font-bold text-[#F4E3B2]">
-                {topFormat}
+                {topDualRule}
               </div>
             </div>
           </div>
@@ -1194,52 +998,36 @@ export function MastersTournamentPanel({
         <div>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-1.5">
-              {/* Show sequential ①-④ voting tabs ONLY when user is participating and has not submitted (or clicked 重新投票) */}
+              {/* Show streamlined ①-④ voting tabs when user is participating and has not completed final ballot (or clicked 重新投票) */}
               {showVotingWizard && isParticipant && (
                 <>
                   {[
                     {
                       id: 'dates' as VoteTabId,
                       icon: Calendar,
-                      label: '① 日期投票',
-                      locked: false,
-                      skippedLabel: undefined as string | undefined,
-                      badge: draft.dates.length > 0 ? '✓ 已选' : undefined,
+                      label: '① 日期 (25/26)',
+                      badge: hasDateSelected ? '✓ 已选' : '必投',
                     },
                     {
-                      id: 'formats' as VoteTabId,
-                      icon: Trophy,
-                      label: '② 比赛方式',
-                      locked: !canOpenFormats,
-                      skippedLabel: undefined as string | undefined,
-                      badge: draft.formats.length > 0 ? '✓ 已选' : undefined,
+                      id: 'dual-rule' as VoteTabId,
+                      icon: Flame,
+                      label: '② 双轨玩法 (2选1)',
+                      badge: hasDualRuleSelected ? '✓ 已选' : '必投',
                     },
                     {
                       id: 'handicaps' as VoteTabId,
                       icon: Scale,
-                      label: '③ 个人让杆',
-                      locked: !canOpenHandicaps,
-                      skippedLabel: undefined as string | undefined,
-                      badge: canOpenHandicaps
-                        ? hasAllHandicaps
-                          ? '✓ 6/6'
-                          : `${filledHandicapCount}/6 必投`
-                        : undefined,
+                      label: '③ 7人让杆',
+                      badge: hasAllHandicaps ? '✓ 6/6' : `${filledHandicapCount}/6 必投`,
                     },
                     {
                       id: 'pairings' as VoteTabId,
                       icon: Handshake,
-                      label: '④ 分组搭伙',
-                      locked: !canOpenPairings,
-                      skippedLabel:
-                        hasDateSelected && hasFormatSelected && !needsPairingStep
-                          ? '个人赛免选'
-                          : undefined,
-                      badge: canOpenPairings
-                        ? hasPairingStrategy
-                          ? `✓${draft.preferredPairs.length > 0 ? ` +${draft.preferredPairs.length}组` : ''}`
-                          : '必投'
-                        : undefined,
+                      label: '④ 推荐搭伙',
+                      badge:
+                        draft.preferredPairs.length > 0
+                          ? `已选 ${draft.preferredPairs.length}组`
+                          : '选填',
                     },
                   ].map((tab) => {
                     const Icon = tab.icon;
@@ -1249,30 +1037,21 @@ export function MastersTournamentPanel({
                         key={tab.id}
                         type="button"
                         onClick={() => handleSelectTab(tab.id)}
-                        className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+                        className={`cursor-pointer inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
                           active
-                            ? 'cursor-pointer bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
-                            : tab.locked
-                              ? 'cursor-not-allowed border border-dashed border-[#14533C]/15 bg-[#F5F4EE] text-[#9AA8A0] opacity-75'
-                              : 'cursor-pointer border border-[#14533C]/15 bg-[#FAF8F2] text-[#354B40] hover:border-[#C59B42]'
+                            ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
+                            : 'border border-[#14533C]/15 bg-[#FAF8F2] text-[#354B40] hover:border-[#C59B42]'
                         }`}
                       >
-                        {tab.locked ? <Lock className="h-3 w-3" /> : <Icon className="h-3.5 w-3.5" />}
+                        <Icon className="h-3.5 w-3.5" />
                         <span>{tab.label}</span>
-                        {tab.skippedLabel && (
-                          <span className="rounded bg-stone-200/80 px-1.5 py-0.5 text-[9px] font-semibold text-stone-500">
-                            {tab.skippedLabel}
-                          </span>
-                        )}
-                        {!tab.skippedLabel && tab.badge && (
-                          <span
-                            className={`font-mono-num rounded px-1.5 py-0.5 text-[10px] ${
-                              active ? 'bg-white/15 text-white' : 'bg-[#E8F0EC] text-[#0E3B2B]'
-                            }`}
-                          >
-                            {tab.badge}
-                          </span>
-                        )}
+                        <span
+                          className={`font-mono-num rounded px-1.5 py-0.5 text-[10px] ${
+                            active ? 'bg-white/15 text-white' : 'bg-[#E8F0EC] text-[#0E3B2B]'
+                          }`}
+                        >
+                          {tab.badge}
+                        </span>
                       </button>
                     );
                   })}
@@ -1383,61 +1162,64 @@ export function MastersTournamentPanel({
               ) : (
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5B6E64]">
                   <Lock className="h-3.5 w-3.5 text-[#C59B42]" />
-                  <span>先确认参赛，再完成必投项（让杆 / 分队方式）</span>
+                  <span>赛制已定个人+分组双轨，请投日期 / 双轨玩法 / 7人让杆</span>
                 </div>
               )}
             </div>
           </div>
 
-          {/* Urgent Reminder Banner for Voters Who Previously Submitted Without All Mandatory Parts */}
+          {/* Reminder Banner for Voters Who Haven't Voted on the New Dual-Track Rule or Missing Mandatory Parts */}
           {!isVotingLocked && isIncompleteLegacyVote && (
             <div className="mt-3 flex flex-col gap-2.5 rounded-xl border-2 border-amber-400 bg-gradient-to-r from-amber-50 via-orange-50/70 to-amber-50 p-3.5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-2.5">
                 <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
                 <div>
                   <div className="text-xs font-extrabold text-amber-950 sm:text-sm">
-                    ⚠️ 你的总决赛匿名投票尚未完成（暂不计入有效票数）
+                    ⚠️ 赛制已敲定「个人 + 分组双轨赛」，请补投新加的必选项！
                   </div>
                   <p className="mt-0.5 text-[11px] leading-relaxed text-amber-900">
-                    {loadedMissingSummary.missingHandicapsCount > 0 && (
+                    你之前投的让杆与搭档均已保留，目前还差：
+                    {loadedMissingSummary.missingDate && (
                       <>
-                        还差「<strong>③ 个人赛 7 人让杆</strong>」未投满（目前{' '}
-                        <strong className="font-mono-num">{filledHandicapCount}/6</strong> 人
-                        {missingHandicapIds.length > 0 &&
-                          `，缺 ${missingHandicapIds.map((id) => id.toUpperCase()).join('、')}`}
-                        ）；
+                        「<strong>① 决赛日期（12/25 或 12/26）</strong>」；
                       </>
                     )}
                     {loadedMissingSummary.missingPairingStrategy && (
                       <>
-                        还差「<strong>④ 分组赛分队方式</strong>」未选择（不能只投热门两两搭档）；
+                        「<strong>② 双轨赛 3 人受罚玩法（方案一 / 方案三）</strong>」；
                       </>
                     )}
-                    请补投下方高亮必选项并点击「提交我的匿名选票」，完成后才算正式计入投票！
+                    {loadedMissingSummary.missingHandicapsCount > 0 && (
+                      <>
+                        「<strong>③ 7 人让杆</strong>」（目前{' '}
+                        <strong className="font-mono-num">{filledHandicapCount}/6</strong> 人）；
+                      </>
+                    )}
+                    补选后点击「提交我的匿名选票」即完成！
                   </p>
                 </div>
               </div>
-              {isParticipant &&
-                ((!hasAllHandicaps && activeTab !== 'handicaps') ||
-                  (hasAllHandicaps && missingPairingStrategy && activeTab !== 'pairings')) && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveTab(
-                        !hasDateSelected
-                          ? 'dates'
-                          : !hasFormatSelected
-                            ? 'formats'
-                            : !hasAllHandicaps
-                              ? 'handicaps'
-                              : 'pairings',
-                      )
-                    }
-                    className="cursor-pointer shrink-0 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-amber-700"
-                  >
-                    {!hasAllHandicaps ? '立即补投 7 人让杆' : '立即补投分队方式'}
-                  </button>
-                )}
+              {isParticipant && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveTab(
+                      !hasDateSelected
+                        ? 'dates'
+                        : !hasDualRuleSelected
+                          ? 'dual-rule'
+                          : 'handicaps',
+                    )
+                  }
+                  className="cursor-pointer shrink-0 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-amber-700"
+                >
+                  {!hasDateSelected
+                    ? '去选 25/26 日期'
+                    : !hasDualRuleSelected
+                      ? '去投双轨受罚玩法'
+                      : '去补投 7 人让杆'}
+                </button>
+              )}
             </div>
           )}
 
@@ -1494,13 +1276,13 @@ export function MastersTournamentPanel({
             </div>
           )}
 
-          {/* TAB 1: Date Voting */}
+          {/* TAB 1: Date Voting (12/25 or 12/26 ONLY) */}
           {showVotingWizard && isParticipant && activeTab === 'dates' && (
             <div className="mt-3 space-y-2.5">
               <p className="text-xs text-[#5B6E64]">
-                选择你最想参赛的 <strong>1 个日期（单选）</strong>，得票最多的日期将作为 Bukit Jalil Masters 2026 决赛日：
+                比赛日期聚焦在 <strong>12/25（周五）</strong> 与 <strong>12/26（周六）</strong> 二选一，请投出你最方便参赛的一天：
               </p>
-              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+              <div className="grid gap-3 sm:grid-cols-2">
                 {MASTERS_DATE_OPTIONS.map((opt) => {
                   const selected = draft.dates.includes(opt.id);
                   const votes = state.tally.dateCounts[opt.id] ?? 0;
@@ -1510,15 +1292,15 @@ export function MastersTournamentPanel({
                       key={opt.id}
                       type="button"
                       onClick={() => toggleDate(opt.id)}
-                      className={`cursor-pointer rounded-xl border p-3 text-left transition ${
+                      className={`cursor-pointer rounded-xl border p-4 text-left transition ${
                         selected
                           ? 'border-[#0E3B2B] bg-[#F4F8F5] ring-2 ring-[#C59B42]/50'
                           : 'border-[#14533C]/15 bg-[#FCFBF8] hover:border-[#C59B42]'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="rounded bg-[#FAF2DC] px-1.5 py-0.5 text-[10px] font-bold text-[#8E640C]">
-                          {opt.tag}
+                        <span className="rounded bg-[#FAF2DC] px-2 py-0.5 text-[11px] font-bold text-[#8E640C]">
+                          {opt.tag} · {opt.day}
                         </span>
                         <span
                           className={`flex h-5 w-5 items-center justify-center rounded-full border text-[11px] font-bold ${
@@ -1530,10 +1312,9 @@ export function MastersTournamentPanel({
                           <Check className="h-3 w-3" />
                         </span>
                       </div>
-                      <div className="font-mono-num mt-2 text-base font-extrabold text-[#0E3B2B]">
-                        {opt.full}
+                      <div className="font-mono-num mt-2 text-lg font-extrabold text-[#0E3B2B]">
+                        {opt.full} ({opt.day})
                       </div>
-                      <div className="text-[11px] font-semibold text-[#5B6E64]">{opt.day}</div>
 
                       <div className="mt-3">
                         <div className="flex items-center justify-between text-[11px]">
@@ -1542,7 +1323,7 @@ export function MastersTournamentPanel({
                             {votes} 票
                           </span>
                         </div>
-                        <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#E5ECE7]">
+                        <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#E5ECE7]">
                           <div
                             className="h-full rounded-full bg-gradient-to-r from-[#14533C] to-[#C59B42] transition-all duration-300"
                             style={{ width: `${pct}%` }}
@@ -1556,33 +1337,43 @@ export function MastersTournamentPanel({
             </div>
           )}
 
-          {/* TAB 2: Tournament Format Voting */}
-          {showVotingWizard && isParticipant && activeTab === 'formats' && (
-            <div className="mt-3 space-y-2.5">
-              <p className="text-xs text-[#5B6E64]">
-                选择你最想玩的 <strong>1 种赛制（单选）</strong>，包含个人赛、分组赛及各大巡回赛经典玩法：
-              </p>
-              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-                {MASTERS_FORMAT_OPTIONS.map((opt) => {
-                  const selected = draft.formats.includes(opt.id);
-                  const votes = state.tally.formatCounts[opt.id] ?? 0;
-                  const pct = votes > 0 ? Math.max(10, Math.round((votes / maxFormatVotes) * 100)) : 0;
+          {/* TAB 2: Dual-Track 3-Person Punishment Rule Voting (方案一 vs 方案三) */}
+          {showVotingWizard && isParticipant && activeTab === 'dual-rule' && (
+            <div className="mt-3 space-y-3">
+              <div className="rounded-xl border border-[#C59B42]/40 bg-[#FAF7EE] px-3.5 py-2.5 text-xs text-[#3C5045]">
+                <strong className="text-[#0E3B2B]">🏆 赛制已正式确定：个人 + 分组双轨赛</strong>
+                <span className="ml-1.5">
+                  —— 赛后大家录完各自 18 洞成绩，系统自动排出「个人净杆榜」与「双人搭档榜」并直接算出最终受罚的 <strong>3 位球友</strong>。请从下面 <strong>2 套玩法中二选一（必投）</strong>：
+                </span>
+              </div>
+
+              <div className="grid gap-3 lg:grid-cols-2">
+                {DUAL_TRACK_RULE_OPTIONS.map((opt) => {
+                  const selected = draft.pairingStrategy === opt.id;
+                  const votes = state.tally.pairingStrategyCounts[opt.id] ?? 0;
+                  const pct =
+                    votes > 0 ? Math.max(12, Math.round((votes / maxDualRuleVotes) * 100)) : 0;
                   return (
                     <button
                       key={opt.id}
                       type="button"
-                      onClick={() => toggleFormat(opt.id)}
-                      className={`cursor-pointer flex flex-col justify-between rounded-xl border p-3 text-left transition ${
+                      onClick={() => pickDualRule(opt.id)}
+                      className={`cursor-pointer flex flex-col justify-between rounded-xl border p-4 text-left transition ${
                         selected
-                          ? 'border-[#0E3B2B] bg-[#F4F8F5] ring-2 ring-[#C59B42]/50'
+                          ? 'border-[#0E3B2B] bg-[#F4F8F5] ring-2 ring-[#C59B42]/60'
                           : 'border-[#14533C]/15 bg-[#FCFBF8] hover:border-[#C59B42]'
                       }`}
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="rounded bg-[#E8F0EC] px-1.5 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
-                            {opt.category}
-                          </span>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="rounded-md bg-[#0E3B2B] px-2 py-0.5 text-[10px] font-extrabold text-[#E5C16C]">
+                              {opt.badge}
+                            </span>
+                            <span className="rounded-md bg-[#FAF2DC] px-2 py-0.5 text-[10px] font-bold text-[#8E640C]">
+                              {opt.tag}
+                            </span>
+                          </div>
                           <span
                             className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                               selected
@@ -1593,25 +1384,29 @@ export function MastersTournamentPanel({
                             <Check className="h-3 w-3" />
                           </span>
                         </div>
-                        <div className="mt-1.5 text-sm font-extrabold text-[#0E3B2B]">
+
+                        <div className="mt-2 text-base font-extrabold text-[#0E3B2B]">
                           {opt.name}
                         </div>
-                        <div className="font-mono-num text-[10px] font-semibold text-[#8E640C]">
-                          {opt.en}
+
+                        <div className="mt-2 rounded-lg border border-[#C59B42]/30 bg-white px-2.5 py-2 text-[11px] font-bold text-[#7A5913]">
+                          📐 {opt.formula}
                         </div>
-                        <p className="mt-1.5 text-[11px] leading-relaxed text-[#5B6E64]">
-                          {opt.desc}
+
+                        <p className="mt-2 text-xs leading-relaxed text-[#3C5045]">{opt.desc}</p>
+                        <p className="mt-1.5 text-[11px] leading-relaxed text-[#64786D]">
+                          💡 {opt.example}
                         </p>
                       </div>
 
-                      <div className="mt-3 pt-2 border-t border-[#14533C]/10">
+                      <div className="mt-3.5 border-t border-[#14533C]/10 pt-2.5">
                         <div className="flex items-center justify-between text-[11px]">
-                          <span className="text-[#64786D]">匿名得票</span>
+                          <span className="text-[#64786D]">当前匿名票数</span>
                           <span className="font-mono-num font-extrabold text-[#0E3B2B]">
                             {votes} 票
                           </span>
                         </div>
-                        <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#E5ECE7]">
+                        <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#E5ECE7]">
                           <div
                             className="h-full rounded-full bg-gradient-to-r from-[#14533C] to-[#C59B42] transition-all duration-300"
                             style={{ width: `${pct}%` }}
@@ -1686,6 +1481,11 @@ export function MastersTournamentPanel({
                                 PB {m.pb}
                               </span>
                             )}
+                            {state.signups[cfg.memberId]?.status === 'out' && (
+                              <span className="rounded bg-stone-200 px-1.5 py-0.5 text-[9px] font-bold text-stone-600">
+                                暂缺席
+                              </span>
+                            )}
                             {isMissingThis && (
                               <span className="rounded bg-amber-200/90 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-950">
                                 必投
@@ -1756,191 +1556,122 @@ export function MastersTournamentPanel({
             </div>
           )}
 
-          {/* TAB 4: Team Pairing Voting */}
+          {/* TAB 4: Preferred 2-Player Team Pairing Recommendations (Optional, Streamlined — No Snake/Draw Modes) */}
           {showVotingWizard && isParticipant && activeTab === 'pairings' && (
-            <div className="mt-3 grid gap-4 lg:grid-cols-12">
-              {/* Left: Overall Pairing Strategy (MANDATORY for team formats) */}
-              <div
-                className={`space-y-2 rounded-xl border p-3.5 lg:col-span-6 ${
-                  !hasPairingStrategy
-                    ? 'border-amber-400 bg-amber-50/35 ring-1 ring-amber-300/60'
-                    : 'border-emerald-300/70 bg-[#F7FBF8]'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0E3B2B]">
-                    <span>① 分组赛怎么两两分队？（单选）</span>
-                    {!hasPairingStrategy ? (
-                      <span className="rounded bg-amber-200 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-950">
-                        必投
-                      </span>
-                    ) : (
-                      <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800">
-                        ✓ 已选
-                      </span>
-                    )}
+            <div className="mt-3 rounded-xl border border-[#14533C]/15 bg-[#FAF9F4] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="text-xs font-extrabold text-[#0E3B2B]">
+                    🤝 热门两两搭伙推荐（选填，最多可投 {MASTERS_MAX_PREFERRED_PAIRS} 组）
                   </div>
+                  <p className="mt-0.5 text-[11px] text-[#5B6E64]">
+                    自由挑选任意两位球友推荐成组；如果不需要推荐搭伙，直接点击下方「提交我的匿名选票」即可完成投票。
+                  </p>
                 </div>
-                <p className="text-[11px] text-[#5B6E64]">
-                  必投项：选择分组赛制时<strong>必须选定 1 种分队方式</strong>（只投右侧热门搭档不算完成投票）。
-                </p>
-                <div className="space-y-2">
-                  {PAIRING_STRATEGY_OPTIONS.map((opt) => {
-                    const selected = draft.pairingStrategy === opt.id;
-                    const votes = state.tally.pairingStrategyCounts[opt.id] ?? 0;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => pickStrategy(opt.id)}
-                        className={`cursor-pointer flex w-full items-start justify-between gap-3 rounded-xl border p-3 text-left transition ${
-                          selected
-                            ? 'border-[#0E3B2B] bg-[#F4F8F5] ring-2 ring-[#C59B42]/50'
-                            : 'border-[#14533C]/15 bg-white hover:border-[#C59B42]'
-                        }`}
-                      >
-                        <div>
-                          <div className="text-xs font-extrabold text-[#0E3B2B]">{opt.name}</div>
-                          <div className="mt-0.5 text-[11px] text-[#5B6E64]">{opt.desc}</div>
-                        </div>
-                        <span
-                          className={`font-mono-num shrink-0 rounded-lg px-2 py-1 text-xs font-extrabold ${
-                            selected
-                              ? 'bg-[#0E3B2B] text-[#E5C16C]'
-                              : 'bg-[#E8F0EC] text-[#0E3B2B]'
-                          }`}
-                        >
-                          {votes} 票
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                <span className="font-mono-num rounded-full bg-[#E8F0EC] px-2.5 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
+                  已选 {draft.preferredPairs.length} / {MASTERS_MAX_PREFERRED_PAIRS} 组
+                </span>
               </div>
 
-              {/* Right: Custom 2-Player CP Pair Voting (up to 3 pairs) */}
-              <div className="rounded-xl border border-[#14533C]/15 bg-[#FAF9F4] p-3.5 lg:col-span-6">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="text-xs font-bold text-[#0E3B2B]">
-                    ② 热门两两搭档推荐（最多可投 3 组，选填）
-                  </div>
-                  <span className="font-mono-num rounded-full bg-[#E8F0EC] px-2 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
-                    已选 {draft.preferredPairs.length} / {MASTERS_MAX_PREFERRED_PAIRS} 组
-                  </span>
-                </div>
-
-                {/* Snake Balanced Tier Hint */}
-                {isSnakeBalancedStrategy && (
-                  <div className="mt-2 rounded-lg border border-[#C59B42]/45 bg-[#FAF7EE] px-2.5 py-1.5 text-[11px] font-medium text-[#6E4F0E]">
-                    ⚖️ <strong>蛇形强弱配对规则</strong>：强档（<span className="font-mono-num font-bold">ADX / JHM / JMH</span>）选 1 位 + 其余 4 位（<span className="font-mono-num font-bold">CSL / CLT / LMZ / LJ</span>）选 1 位。
-                  </div>
-                )}
-
-                {/* Pair Picker */}
-                <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                  <select
-                    value={pairPickA}
-                    onChange={(e) => {
-                      const nextA = e.target.value as CoreMemberId | '';
-                      setPairPickA(nextA);
-                      if (nextA && pairPickB === nextA) setPairPickB('');
-                    }}
-                    className="font-mono-num flex-1 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1.5 text-xs font-bold text-[#0E3B2B]"
-                  >
-                    <option value="">
-                      {isSnakeBalancedStrategy ? '选择强档 (ADX/JHM/JMH)' : '选择球友 A'}
+              {/* Pair Picker */}
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <select
+                  value={pairPickA}
+                  onChange={(e) => {
+                    const nextA = e.target.value as CoreMemberId | '';
+                    setPairPickA(nextA);
+                    if (nextA && pairPickB === nextA) setPairPickB('');
+                  }}
+                  className="font-mono-num flex-1 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-2 text-xs font-bold text-[#0E3B2B]"
+                >
+                  <option value="">选择球友 A</option>
+                  {ALL_CORE_IDS.map((id) => (
+                    <option key={id} value={id}>
+                      {id.toUpperCase()} (PB {memberById.get(id)?.pb ?? '-'}
+                      {state.signups[id]?.status === 'out' ? ' · 缺席' : ''})
                     </option>
-                    {(isSnakeBalancedStrategy ? SNAKE_STRONG_IDS : ALL_CORE_IDS).map((id) => (
-                      <option key={id} value={id}>
-                        {id.toUpperCase()} (PB {memberById.get(id)?.pb ?? '-'})
-                      </option>
-                    ))}
-                  </select>
-                  <span className="text-xs font-extrabold text-[#8E640C]">+</span>
-                  <select
-                    value={pairPickB}
-                    onChange={(e) => setPairPickB(e.target.value as CoreMemberId | '')}
-                    className="font-mono-num flex-1 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1.5 text-xs font-bold text-[#0E3B2B]"
-                  >
-                    <option value="">
-                      {isSnakeBalancedStrategy ? '选择搭档 (CSL/CLT/LMZ/LJ)' : '选择球友 B'}
+                  ))}
+                </select>
+                <span className="text-xs font-extrabold text-[#8E640C]">+</span>
+                <select
+                  value={pairPickB}
+                  onChange={(e) => setPairPickB(e.target.value as CoreMemberId | '')}
+                  className="font-mono-num flex-1 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-2 text-xs font-bold text-[#0E3B2B]"
+                >
+                  <option value="">选择球友 B</option>
+                  {ALL_CORE_IDS.filter((id) => id !== pairPickA).map((id) => (
+                    <option key={id} value={id}>
+                      {id.toUpperCase()} (PB {memberById.get(id)?.pb ?? '-'}
+                      {state.signups[id]?.status === 'out' ? ' · 缺席' : ''})
                     </option>
-                    {(isSnakeBalancedStrategy
-                      ? SNAKE_OTHER_IDS
-                      : ALL_CORE_IDS.filter((id) => id !== pairPickA)
-                    ).map((id) => (
-                      <option key={id} value={id}>
-                        {id.toUpperCase()} (PB {memberById.get(id)?.pb ?? '-'})
-                      </option>
-                    ))}
-                  </select>
-                  <button
-                    type="button"
-                    disabled={draft.preferredPairs.length >= MASTERS_MAX_PREFERRED_PAIRS}
-                    onClick={addPreferredPair}
-                    className="cursor-pointer inline-flex items-center gap-1 rounded-lg bg-[#0E3B2B] px-3 py-1.5 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C] disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                    {draft.preferredPairs.length >= MASTERS_MAX_PREFERRED_PAIRS
-                      ? '已满 3 组'
-                      : `添加这组 (${draft.preferredPairs.length}/${MASTERS_MAX_PREFERRED_PAIRS})`}
-                  </button>
-                </div>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  disabled={draft.preferredPairs.length >= MASTERS_MAX_PREFERRED_PAIRS}
+                  onClick={addPreferredPair}
+                  className="cursor-pointer inline-flex items-center gap-1 rounded-lg bg-[#0E3B2B] px-3.5 py-2 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C] disabled:cursor-not-allowed disabled:opacity-45"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  {draft.preferredPairs.length >= MASTERS_MAX_PREFERRED_PAIRS
+                    ? '已满 3 组'
+                    : `添加这组 (${draft.preferredPairs.length}/${MASTERS_MAX_PREFERRED_PAIRS})`}
+                </button>
+              </div>
 
-                {/* My Chosen Pairs */}
-                {draft.preferredPairs.length > 0 && (
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {draft.preferredPairs.map((pairKey) => (
-                      <span
-                        key={pairKey}
-                        className="inline-flex items-center gap-1 rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-[11px] font-bold text-[#E5C16C]"
+              {/* My Chosen Pairs */}
+              {draft.preferredPairs.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {draft.preferredPairs.map((pairKey) => (
+                    <span
+                      key={pairKey}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-[11px] font-bold text-[#E5C16C]"
+                    >
+                      <span className="font-mono-num">{formatPairLabel(pairKey)}</span>
+                      <button
+                        type="button"
+                        onClick={() => removePreferredPair(pairKey)}
+                        className="cursor-pointer rounded-full p-0.5 hover:bg-white/20"
                       >
-                        <span className="font-mono-num">{formatPairLabel(pairKey)}</span>
-                        <button
-                          type="button"
-                          onClick={() => removePreferredPair(pairKey)}
-                          className="cursor-pointer rounded-full p-0.5 hover:bg-white/20"
-                        >
-                          <X className="h-3 w-3" />
-                        </button>
-                      </span>
-                    ))}
-                  </div>
-                )}
+                        <X className="h-3 w-3" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
 
-                {/* Anonymous Popular Pair Leaderboard */}
-                <div className="mt-3 border-t border-[#14533C]/10 pt-3">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#3C5045]">
-                    <Flame className="h-3.5 w-3.5 text-orange-500" />
-                    <span>当前匿名热门两两搭伙榜</span>
-                  </div>
-                  {rankedPairs.length > 0 ? (
-                    <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
-                      {rankedPairs.slice(0, 8).map(([pairKey, cnt], idx) => (
-                        <div
-                          key={pairKey}
-                          className="flex items-center justify-between rounded-lg border border-[#14533C]/12 bg-white px-2.5 py-1.5 text-xs"
-                        >
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-mono-num text-[10px] font-bold text-[#8E640C]">
-                              #{idx + 1}
-                            </span>
-                            <span className="font-mono-num font-extrabold text-[#0E3B2B]">
-                              {formatPairLabel(pairKey)}
-                            </span>
-                          </div>
-                          <span className="font-mono-num rounded bg-[#FAF2DC] px-1.5 py-0.5 text-[10px] font-extrabold text-[#7A5913]">
-                            {cnt} 票
+              {/* Anonymous Popular Pair Leaderboard */}
+              <div className="mt-4 border-t border-[#14533C]/10 pt-3">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#3C5045]">
+                  <Flame className="h-3.5 w-3.5 text-orange-500" />
+                  <span>当前匿名热门两两搭伙榜</span>
+                </div>
+                {rankedPairs.length > 0 ? (
+                  <div className="mt-2 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
+                    {rankedPairs.slice(0, 8).map(([pairKey, cnt], idx) => (
+                      <div
+                        key={pairKey}
+                        className="flex items-center justify-between rounded-lg border border-[#14533C]/12 bg-white px-2.5 py-1.5 text-xs"
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-mono-num text-[10px] font-bold text-[#8E640C]">
+                            #{idx + 1}
+                          </span>
+                          <span className="font-mono-num font-extrabold text-[#0E3B2B]">
+                            {formatPairLabel(pairKey)}
                           </span>
                         </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="mt-1.5 text-[11px] text-[#7A8D82]">
-                      还没有人推荐两两组合，快选一对你最想看的梦幻搭档投出第一票！
-                    </p>
-                  )}
-                </div>
+                        <span className="font-mono-num rounded bg-[#FAF2DC] px-1.5 py-0.5 text-[10px] font-extrabold text-[#7A5913]">
+                          {cnt} 票
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="mt-1.5 text-[11px] text-[#7A8D82]">
+                    还没有人推荐两两组合，快选一对你最想看的梦幻搭档投出第一票！
+                  </p>
+                )}
               </div>
             </div>
           )}
@@ -2035,26 +1766,31 @@ export function MastersTournamentPanel({
                   </div>
                 </div>
 
-                {/* 2. Format Leaderboard */}
+                {/* 2. Dual-Track Punishment Rule Leaderboard (Locked Format: 个人+分组双轨赛) */}
                 <div className="rounded-xl border border-[#14533C]/15 bg-[#FCFBF8] p-3.5">
-                  <h4 className="flex items-center gap-1.5 text-xs font-extrabold text-[#0E3B2B]">
-                    <Trophy className="h-3.5 w-3.5 text-[#C59B42]" />
-                    ② 比赛方式得票排行
-                  </h4>
-                  <div className="mt-2.5 space-y-2">
-                    {rankedFormats.slice(0, 6).map((f, idx) => {
-                      const pct = f.votes > 0 ? Math.max(10, Math.round((f.votes / maxFormatVotes) * 100)) : 0;
-                      const isLeader = idx === 0 && f.votes > 0;
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <h4 className="flex items-center gap-1.5 text-xs font-extrabold text-[#0E3B2B]">
+                      <Flame className="h-3.5 w-3.5 text-rose-600" />
+                      ② 双轨赛 3 人受罚玩法投票（2 选 1）
+                    </h4>
+                    <span className="rounded bg-[#0E3B2B] px-2 py-0.5 text-[10px] font-bold text-[#E5C16C]">
+                      已定：个人+分组双轨
+                    </span>
+                  </div>
+                  <div className="mt-2.5 space-y-2.5">
+                    {rankedDualRules.map((r, idx) => {
+                      const pct =
+                        r.votes > 0 ? Math.max(10, Math.round((r.votes / maxDualRuleVotes) * 100)) : 0;
+                      const isLeader = idx === 0 && r.votes > 0;
                       return (
-                        <div key={f.id} className="space-y-1">
-                          <div className="flex items-center justify-between text-xs">
-                            <div className="flex items-center gap-1.5">
+                        <div key={r.id} className="space-y-1">
+                          <div className="flex items-center justify-between gap-2 text-xs">
+                            <div className="flex flex-wrap items-center gap-1.5">
                               <span className="font-mono-num text-[10px] font-bold text-[#8E640C]">
                                 #{idx + 1}
                               </span>
-                              <span className="font-bold text-[#0E3B2B]">{f.name}</span>
-                              <span className="rounded bg-[#E8F0EC] px-1.5 py-0.5 text-[9px] font-semibold text-[#3C5045]">
-                                {f.category}
+                              <span className="font-bold text-[#0E3B2B]">
+                                {r.badge} · {r.name}
                               </span>
                               {isLeader && (
                                 <span className="rounded bg-[#FAF2DC] px-1.5 py-0.5 text-[9px] font-extrabold text-[#8E640C]">
@@ -2062,10 +1798,11 @@ export function MastersTournamentPanel({
                                 </span>
                               )}
                             </div>
-                            <span className="font-mono-num font-extrabold text-[#0E3B2B]">
-                              {f.votes} 票
+                            <span className="font-mono-num shrink-0 font-extrabold text-[#0E3B2B]">
+                              {r.votes} 票
                             </span>
                           </div>
+                          <div className="text-[10.5px] text-[#5B6E64]">{r.formula}</div>
                           <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E5ECE7]">
                             <div
                               className={`h-full rounded-full ${
@@ -2135,54 +1872,32 @@ export function MastersTournamentPanel({
                   </div>
                 </div>
 
-                {/* 4. Pairing Strategy + Top Pairs */}
+                {/* 4. Top Preferred Pairs ONLY (Streamlined) */}
                 <div className="rounded-xl border border-[#14533C]/15 bg-[#FCFBF8] p-3.5">
                   <h4 className="flex items-center gap-1.5 text-xs font-extrabold text-[#0E3B2B]">
                     <Handshake className="h-3.5 w-3.5 text-[#C59B42]" />
-                    ④ 分组赛分队方式 & 热门两两搭档
+                    ④ 匿名热门两两搭伙 Top 榜
                   </h4>
 
-                  <div className="mt-2.5 space-y-1.5">
-                    {rankedStrategies.map((st, idx) => (
-                      <div
-                        key={st.id}
-                        className="flex items-center justify-between rounded-lg border border-[#14533C]/10 bg-white px-2.5 py-1.5 text-xs"
-                      >
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-mono-num text-[10px] font-bold text-[#8E640C]">
-                            #{idx + 1}
+                  {rankedPairs.length > 0 ? (
+                    <div className="mt-2.5 grid grid-cols-2 gap-2">
+                      {rankedPairs.slice(0, 8).map(([pairKey, cnt], idx) => (
+                        <div
+                          key={pairKey}
+                          className="flex items-center justify-between rounded-lg border border-[#C59B42]/30 bg-[#FAF7EE] px-2.5 py-1.5 text-xs"
+                        >
+                          <span className="font-mono-num font-extrabold text-[#0E3B2B]">
+                            #{idx + 1} {formatPairLabel(pairKey)}
                           </span>
-                          <span className="font-bold text-[#0E3B2B]">{st.name}</span>
+                          <span className="font-mono-num text-[10px] font-bold text-[#8E640C]">
+                            {cnt} 票
+                          </span>
                         </div>
-                        <span className="font-mono-num font-extrabold text-[#0E3B2B]">
-                          {st.votes} 票
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-3 border-t border-[#14533C]/10 pt-2.5">
-                    <div className="text-[11px] font-bold text-[#3C5045]">🔥 匿名热门搭伙 CP Top 6</div>
-                    {rankedPairs.length > 0 ? (
-                      <div className="mt-1.5 grid grid-cols-2 gap-1.5">
-                        {rankedPairs.slice(0, 6).map(([pairKey, cnt], idx) => (
-                          <div
-                            key={pairKey}
-                            className="flex items-center justify-between rounded-lg border border-[#C59B42]/30 bg-[#FAF7EE] px-2.5 py-1 text-xs"
-                          >
-                            <span className="font-mono-num font-extrabold text-[#0E3B2B]">
-                              #{idx + 1} {formatPairLabel(pairKey)}
-                            </span>
-                            <span className="font-mono-num text-[10px] font-bold text-[#8E640C]">
-                              {cnt} 票
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="mt-1 text-[11px] text-[#7A8D82]">暂无搭伙组合投票。</p>
-                    )}
-                  </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="mt-2.5 text-xs text-[#7A8D82]">暂无两两搭伙推荐。</p>
+                  )}
                 </div>
               </div>
             </div>
@@ -2200,40 +1915,36 @@ export function MastersTournamentPanel({
               handicapSummaryRows={handicapSummaryRows}
               topVotedDateId={topVotedDateId}
               topVotedFormatId={topVotedFormatId}
+              topVotedDualRuleId={topVotedDualRuleId}
               onOpenAuth={onOpenAuth}
               onRefreshState={onRefreshState}
               onFlash={onFlash}
             />
           )}
 
-          {/* Persistent Sequential Navigation & Anonymous Submit Bar (only while actively voting) */}
+          {/* Persistent Streamlined Navigation & Anonymous Submit Bar */}
           {showVotingWizard && isParticipant && activeTab !== 'scores' && (
           <div className="mt-4 flex flex-col gap-2.5 rounded-xl border border-[#C59B42]/45 bg-gradient-to-r from-[#FAF7EE] via-[#FCFBF7] to-[#F4F8F5] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#3C5045]">
               <Vote className="h-4 w-4 shrink-0 text-[#0E3B2B]" />
               <span>
-                我的匿名选票：日期 <strong>{draft.dates.length}</strong> 项 · 赛制{' '}
-                <strong>{draft.formats.length}</strong> 项
-                {needsHandicapStep && (
-                  <>
-                    {' '}· 让杆{' '}
-                    <strong className={hasAllHandicaps ? 'text-emerald-700' : 'text-amber-700'}>
-                      {filledHandicapCount}/6
-                    </strong>{' '}
-                    人{!hasAllHandicaps && <span className="text-[11px] text-amber-700">（必投）</span>}
-                  </>
-                )}
-                {needsPairingStep ? (
-                  <>
-                    {' '}· 分队{' '}
-                    <strong className={hasPairingStrategy ? 'text-emerald-700' : 'text-amber-700'}>
-                      {hasPairingStrategy ? '已选' : '必投'}
-                    </strong>
-                    {' '}· 搭档 <strong>{draft.preferredPairs.length}/{MASTERS_MAX_PREFERRED_PAIRS}</strong> 组
-                  </>
-                ) : hasFormatSelected ? (
-                  <span className="ml-1 text-[11px] text-[#64786D]">（纯个人赛 · 无需搭伙）</span>
-                ) : null}
+                我的选票：日期{' '}
+                <strong className={hasDateSelected ? 'text-emerald-700' : 'text-amber-700'}>
+                  {hasDateSelected ? draft.dates[0].slice(5) : '必选'}
+                </strong>{' '}
+                · 双轨玩法{' '}
+                <strong className={hasDualRuleSelected ? 'text-emerald-700' : 'text-amber-700'}>
+                  {draft.pairingStrategy === 'dual-points'
+                    ? '方案一'
+                    : draft.pairingStrategy === 'dual-team-shield'
+                      ? '方案三'
+                      : '必选'}
+                </strong>{' '}
+                · 让杆{' '}
+                <strong className={hasAllHandicaps ? 'text-emerald-700' : 'text-amber-700'}>
+                  {filledHandicapCount}/6
+                </strong>{' '}
+                · 搭伙 <strong>{draft.preferredPairs.length}/{MASTERS_MAX_PREFERRED_PAIRS}</strong> 组
                 {hasUnsavedVote && (
                   <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">
                     有未提交更改
@@ -2259,30 +1970,24 @@ export function MastersTournamentPanel({
                   type="button"
                   disabled={!canGoNext}
                   onClick={() => handleSelectTab(nextWizardStep)}
-                  className="cursor-pointer inline-flex items-center gap-1 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-extrabold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-[#0E3B2B]/25 bg-white px-3.5 py-2 text-xs font-extrabold text-[#0E3B2B] shadow-2xs transition hover:border-[#C59B42] hover:bg-[#FAF7EE] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <span>
                     下一步：
-                    {nextWizardStep === 'formats'
-                      ? '选比赛方式'
+                    {nextWizardStep === 'dual-rule'
+                      ? '双轨受罚玩法'
                       : nextWizardStep === 'handicaps'
-                        ? '个人赛让杆'
-                        : '分组赛搭伙'}
+                        ? '7人让杆'
+                        : '推荐搭伙'}
                   </span>
                   <ChevronRight className="h-3.5 w-3.5" />
                 </button>
               )}
 
-              {(isOnFinalVoteStep || (activeTab === 'summary' && (hasUnsavedVote || isIncompleteLegacyVote))) && (
+              {(isWizardTab || (activeTab === 'summary' && (hasUnsavedVote || isIncompleteLegacyVote))) && (
                 <button
                   type="button"
-                  disabled={
-                    submittingVote ||
-                    !hasDateSelected ||
-                    !hasFormatSelected ||
-                    !hasAllHandicaps ||
-                    missingPairingStrategy
-                  }
+                  disabled={submittingVote || !isReadyToSubmit}
                   onClick={() => void handleSubmitBallot()}
                   className="cursor-pointer inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-extrabold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C] disabled:cursor-not-allowed disabled:opacity-55"
                 >
@@ -2293,13 +1998,15 @@ export function MastersTournamentPanel({
                   )}
                   {submittingVote
                     ? '提交中...'
-                    : !hasAllHandicaps
-                      ? `还差 ${6 - filledHandicapCount} 人让杆待选`
-                      : missingPairingStrategy
-                        ? '请先选分组赛分队方式'
-                        : isLoadedBallotComplete
-                          ? '更新我的匿名选票'
-                          : '提交我的匿名选票'}
+                    : !hasDateSelected
+                      ? '请先选 25/26 日期'
+                      : !hasDualRuleSelected
+                        ? '请先选双轨受罚玩法'
+                        : !hasAllHandicaps
+                          ? `还差 ${6 - filledHandicapCount} 人让杆待选`
+                          : isLoadedBallotComplete
+                            ? '更新我的匿名选票'
+                            : '提交我的匿名选票'}
                 </button>
               )}
 
