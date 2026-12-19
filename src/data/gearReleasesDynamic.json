@@ -1,7 +1,20 @@
 {
-  "updatedAt": "2026-12-19 08:39 MYT",
+  "updatedAt": "2026-12-20 06:34 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-81d409a2594a",
+      "brand": "TaylorMade",
+      "category": "gear",
+      "categoryLabel": "球具新品",
+      "titleZh": "【TaylorMade · 球具新品】TaylorMade Set To Be Sold For Reported $2.85 Billion",
+      "titleEn": "TaylorMade Set To Be Sold For Reported $2.85 Billion",
+      "summaryZh": "The golf equipment manufacturer is set to return to US ownership after a big-money deal was agreed",
+      "publishedAt": "2026-12-19",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/news/taylormade-set-to-be-sold-for-reported-usd2-85-billion",
+      "image": "gear/81d409a2594a.jpg"
+    },
     {
       "id": "gear-d8445543a243",
       "brand": "TaylorMade",
@@ -20,9 +33,9 @@
       "brand": "TaylorMade",
       "category": "shaft",
       "categoryLabel": "杆身",
-      "titleZh": "【TaylorMade · 杆身】John Daly WITB 2026 (December)",
+      "titleZh": "TaylorMade John Daly 2026 WITB：Qi4D/Newton Motion/KBS Tour 120 S杆身配置",
       "titleEn": "John Daly WITB 2026 (December)",
-      "summaryZh": "Driver: TaylorMade Qi4D (9 degrees) Shaft: Newton Motion 6-Dot 3-wood: TaylorMade Qi4D (15 degrees) Shaft: Newton Motion 5-Dot Hybrids: Callaway Apex UW...",
+      "summaryZh": "本套WITB采用TaylorMade Qi4D驱动及3木，配Newton Motion 6-Dot/5-Dot可调配重系统；混合杆搭配Callaway Apex UW与Ping G430，铁杆选用Sub 70 669 MB，杆身以KBS Tour 120 S为主，兼顾稳定性与手感。",
       "publishedAt": "2026-12-18",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791399/john-daly-witb-2026-december/",
@@ -97,9 +110,9 @@
       "brand": "综合新品",
       "category": "driver",
       "categoryLabel": "一号木",
-      "titleZh": "【综合新品 · 一号木】From the GolfWRX archives: Members Choice, Best Drivers 2022-2026",
+      "titleZh": "GolfWRX档案回顾：成员首选 2022-2026最佳一号木球杆",
       "titleEn": "From the GolfWRX archives: Members Choice, Best Drivers 2022-2026",
-      "summaryZh": "Editor’s note: Looking ahead to where we take our golf equipment coverage in the future, we want to look behind us more frequently. What does that mean...",
+      "summaryZh": "编辑说明：为展望未来高尔夫装备报道方向，我们将频繁回顾历史。此举旨在将新品置于历史语境，并参考过往报道（如GolfWRX档案），以提供全面技术对比与趋势分析。",
       "publishedAt": "2026-12-16",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791201/from-the-golfwrx-archives-members-choice-best-drivers-2022-2026/",
@@ -117,6 +130,19 @@
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791209/tour-edge-launches-new-exotics-hb-forged-max-2-0-irons/",
       "image": "gear/e36fadd3b2e7.jpg"
+    },
+    {
+      "id": "gear-ee480789a4ef",
+      "brand": "Tour Edge",
+      "category": "iron",
+      "categoryLabel": "铁杆",
+      "titleZh": "Tour Edge Exotics HB锻造铁杆评测：空芯性能预算优选",
+      "titleEn": "Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
+      "summaryZh": "Tour Edge Exotics HB锻造铁杆采用空芯结构设计，通过精准配重与锻造工艺优化击球性能，兼顾预算与竞技表现。评测显示其在稳定性与距离控制上具备竞争力，适合追求性价比的球手。",
+      "publishedAt": "2026-12-15",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-hb-forged-iron-review",
+      "image": "gear/ee480789a4ef.png"
     },
     {
       "id": "gear-98a884f7b197",
@@ -145,19 +171,6 @@
       "image": "gear/385dfb3077f0.png"
     },
     {
-      "id": "gear-ee480789a4ef",
-      "brand": "Tour Edge",
-      "category": "iron",
-      "categoryLabel": "铁杆",
-      "titleZh": "【Tour Edge · 铁杆】Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
-      "titleEn": "Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
-      "summaryZh": "Can the Tour Edge Exotics HB Forged seriously compete in the hollow-body iron space? Sam De’Ath puts them to the test to find out",
-      "publishedAt": "2026-12-15",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-hb-forged-iron-review",
-      "image": "gear/ee480789a4ef.png"
-    },
-    {
       "id": "gear-ada4399cfffc",
       "brand": "Callaway",
       "category": "driver",
@@ -181,18 +194,6 @@
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791087/a-year-of-gear-the-best-2026-equipment-stories-that-stood-out/",
       "image": "gear/3081665e7eb8.png"
-    },
-    {
-      "id": "gear-308546589b9a",
-      "brand": "Titleist",
-      "category": "shaft",
-      "categoryLabel": "杆身",
-      "titleZh": "【Titleist · 杆身】BK’s Breakdowns: Lottie Woad & Alex Fitzpatrick: Winning WITBs",
-      "titleEn": "BK’s Breakdowns: Lottie Woad & Alex Fitzpatrick: Winning WITBs",
-      "summaryZh": "Lottie Woad She teamed up with Alex Fitzpatrick to win the 2026 Grant Thornton Invitational with a bag built around new Titleist woods and a blended iro...",
-      "publishedAt": "2026-12-15",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/791178/bks-breakdowns-lottie-woad-alex-fitzpatrick-winning-witbs/"
     }
   ]
 }

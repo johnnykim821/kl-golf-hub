@@ -1,7 +1,151 @@
 {
-  "updatedAt": "2026-12-19 06:31 MYT",
+  "updatedAt": "2026-12-20 06:30 MYT",
   "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
+    {
+      "id": "rss-8c318ea76aef",
+      "category": "GEAR",
+      "titleZh": "长铁、混合杆还是高 loft 球道木？如何抉择",
+      "titleEn": "Long iron, hybrid or fairway wood? Here's how to decide | Fully Equipped",
+      "summaryZh": "球速、最大飞行距离和球的飞行轨迹是决定装备配置的关键指标。这些参数能帮助你判断长铁杆、混合杆或高 loft 球道木中哪一种更适合放入你的球包。通过科学分析这些数据，业余球友可以更精准地优化自己的击球组合。",
+      "keyTakeaway": "别只看杆面硬度，实测你的飞行距离和弹道数据，才能选出真正适合你挥杆节奏的长距离利器。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-19",
+      "url": "https://golf.com/gear/fairway-woods/long-iron-replacement-hybrid-fairway-wood/",
+      "tags": [
+        "选杆指南",
+        "装备评测",
+        "实战技巧"
+      ]
+    },
+    {
+      "id": "rss-0fe494015ee0",
+      "category": "PGA",
+      "titleZh": "重返热爱：布罗克斯·科普卡告别 LIV 后再次爱上高尔夫",
+      "titleEn": "'Back in love': Brooks Koepka 'fell' for golf again after LIV exit",
+      "summaryZh": "在离开 LIV 高尔夫一年之际，布罗克斯·科普卡分享了他如何重新找回对这项运动的激情。这位前大满贯冠军表示，回归传统巡回赛让他真正‘坠入爱河’般地爱上了高尔夫球。这段经历标志着他职业生涯的重要转折与心态重塑。",
+      "keyTakeaway": "球友启示：有时候离开赛场一段时间，反而能帮你找回最初打球的那份纯粹快乐。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-19",
+      "url": "https://golf.com/news/brooks-koepka-liv-exit-made-him-love-golf-again/",
+      "tags": [
+        "PGA",
+        "球星动态",
+        "LIV"
+      ]
+    },
+    {
+      "id": "rss-f80150fe353b",
+      "category": "GEAR",
+      "titleZh": "Hyperice Normatec 3 腿套：长杆后保持腿部活力的利器",
+      "titleEn": "These recovery boots are a game-changer for keeping your legs fresh",
+      "summaryZh": "在高尔夫球场上度过漫长的一天后，使用 Hyperice Normatec 3 腿部恢复系统是让双腿保持新鲜状态的理想方式。这款设备作为恢复靴被推荐用于帮助球员快速从高强度的挥杆日中恢复体力。该报道指出其对于维持球员竞技状态具有变革性的意义。",
+      "keyTakeaway": "球友启示：若你常因腿部疲劳影响推杆手感，不妨考虑用专业腿套加速恢复，让身体跟上你的野心。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-19",
+      "url": "https://golf.com/gear/golf-accessories/hyperice-recovery-boots-keep-legs-fresh/",
+      "tags": [
+        "装备评测",
+        "Hyperice",
+        "体能恢复"
+      ]
+    },
+    {
+      "id": "rss-f4e0e96650d3",
+      "category": "PLAYERS",
+      "titleZh": "小老虎首战受挫：琼斯杯首轮艰难开局，查利·伍兹前路漫漫",
+      "titleEn": "Charlie Woods Endures Difficult Opening Round At Prestigious Junior Tournament",
+      "summaryZh": "在备受瞩目的琼斯杯青少年邀请赛上，泰格·伍兹之子查利·伍兹迎来了充满挑战的首轮比赛。尽管未能取得理想成绩，这位年轻选手仍需通过后续三天的努力来弥补开局失利的遗憾。此次表现虽不尽如人意，但也为他在 prestigious 赛事中的成长积累了宝贵经验。",
+      "keyTakeaway": "球友启示：高手过招首战失利并不可怕，关键在于能否像查利一样在逆境中保持专注，用后续轮次证明实力。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-19",
+      "url": "https://www.golfmonthly.com/news/charlie-woods-endures-difficult-opening-round-at-prestigious-junior-tournament",
+      "tags": [
+        "青少年赛事",
+        "伍兹家族",
+        "琼斯杯"
+      ]
+    },
+    {
+      "id": "rss-900267b1923b",
+      "category": "PLAYERS",
+      "titleZh": "向六位世界级球员取经：顶级教练亚历克斯·埃利奥特解析关键学习点",
+      "titleEn": "What Can You Learn From These 6 World Class Players? Our Top 50 Coach Alex Elliott Explains",
+      "summaryZh": "观看顶尖选手的比赛能为业余球友带来巨大收益，但关键在于学会识别并应用其中的技巧。本文特邀 PGA 认证教练、世界排名前 50 的亚历克斯·埃利奥特，深入剖析从六位职业球员身上可以汲取的实战智慧。文章旨在帮助读者明确观察重点，将职业赛场的高水平表现转化为自身球技的提升。",
+      "keyTakeaway": "别只盯着精彩击球看，要像教练一样拆解对手在压力下的决策逻辑与身体细节。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-19",
+      "url": "https://www.golfmonthly.com/tips/what-can-you-learn-from-these-6-world-class-players-our-top-50-coach-alex-elliott-explains",
+      "tags": [
+        "职业球员",
+        "技术解析",
+        "PLAYERS"
+      ]
+    },
+    {
+      "id": "rss-8f683389a701",
+      "category": "LPGA",
+      "titleZh": "内莉·科达揭秘：约翰·戴利如何重塑她的职业高尔夫生涯",
+      "titleEn": "Nelly Korda Reveals Why She Has John Daly To Thank For Her Golf Career",
+      "summaryZh": "两届大满贯冠军内莉·科达在 PNC 锦标赛前夕透露，传奇球星约翰·戴利对她的职业生涯产生了深远影响。这种影响力不仅体现在赛场成就上，更在于他对高尔夫运动的独特见解与精神传承。科达表示，戴利的存在让她对这项运动有了更深的理解与热爱。",
+      "keyTakeaway": "球友启示：真正的偶像不仅是技术标杆，更是点燃你爱上这项运动初心的那团火。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-19",
+      "url": "https://www.golfmonthly.com/news/nelly-korda-reveals-why-she-has-john-daly-to-thank-for-her-golf-career",
+      "tags": [
+        "LPGA",
+        "约翰·戴利",
+        "内莉·科达"
+      ]
+    },
+    {
+      "id": "rss-d89ccbcdbd22",
+      "category": "GEAR",
+      "titleZh": "约翰·戴利拥抱新技术：父子搭档亮相 2026 PNC 锦标赛",
+      "titleEn": "John Daly embraces newer technology… somewhat",
+      "summaryZh": "自 1990 年代以来，高尔夫装备发生了巨大变革，而约翰·戴利在 2026 年 PNC 锦标赛上的球包配置便是这一转变的绝佳例证。这位两届大满贯冠军与儿子约翰·戴利二世一同亮相，在奥兰多丽思卡尔顿高尔夫俱乐部参加了年度亲子赛季收官战。尽管原文未详述具体杆面细节，但其装备选择无疑反映了现代科技与传统风格的融合趋势。",
+      "keyTakeaway": "球友启示：不必盲目追求最新参数，适合自身挥杆习惯且能稳定发挥的现代化装备才是实战王道。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-19",
+      "url": "https://golfwrx.com/791511/john-daly-embraces-newer-technology-somewhat/",
+      "tags": [
+        "赛事",
+        "球星",
+        "球具"
+      ]
+    },
+    {
+      "id": "rss-d55a5ccbe50b",
+      "category": "GEAR",
+      "titleZh": "杆身扭矩解析：读懂数据背后的挥杆触感与适配逻辑",
+      "titleEn": "Golf Shaft Torque: What It Is And Why It Matters",
+      "summaryZh": "杆身是高尔夫装备中最常被误解的部件之一，而扭矩作为规格表上的关键参数，往往缺乏通俗解释。对于业余球手而言，理解扭矩的核心在于感知其带来的实际挥杆体感，而非死记硬背数值或盲目调整。本文旨在厘清这一概念，帮助球友建立更科学的选杆认知。",
+      "keyTakeaway": "别只盯着数字看，真正适合你的杆身是那种能让你在击球瞬间感觉“跟手”且无需刻意修正的触感。",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-19",
+      "url": "https://mygolfspy.com/news-opinion/golf-shaft-torque-what-it-is-and-why-it-matters/",
+      "tags": [
+        "装备评测",
+        "杆身技术",
+        "业余进阶"
+      ]
+    },
+    {
+      "id": "rss-1658cfa1f076",
+      "category": "PGA",
+      "titleZh": "告别 LIV 与科帕，斯滕森助阵奥兰多 PNC 锦标赛",
+      "titleEn": "Rid of LIV, Koepka, Stenson return to play at PNC Championship in Orlando",
+      "summaryZh": "前 LIV 高尔夫球员布罗克斯·科帕和亨里克·斯滕森的加盟，进一步提升了在奥兰多举行的 PNC 锦标赛的参赛阵容吸引力。这项为期 36 洞的赛事专为大满贯冠军、球员锦标赛冠军及其子女或父母设立，汇聚了来自全球的职业精英。两位选手的回归标志着他们正式重返传统巡回赛舞台，为这场家庭友好的特别赛事增添了重磅看点。",
+      "keyTakeaway": "球友启示：无论身处何种赛场环境，保持对高尔夫纯粹的热爱与专注，才是享受这项运动最本真的方式。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-18",
+      "url": "https://www.espn.com/golf/story/_/id/50821785/former-liv-players-koepka-stenson-playing-pnc-championship",
+      "tags": [
+        "PNC 锦标赛",
+        "LIV 回归",
+        "大满贯冠军"
+      ]
+    },
     {
       "id": "rss-3354ea6cb0b9",
       "category": "PLAYERS",
@@ -16,150 +160,6 @@
         "赛事前瞻",
         "年度盘点",
         "球员对决"
-      ]
-    },
-    {
-      "id": "rss-d8445543a243",
-      "category": "GEAR",
-      "titleZh": "泰勒梅酝酿易主：数十亿美元交易将重塑球具巨头格局",
-      "titleEn": "TaylorMade set to change ownership in multibillion-dollar deal",
-      "summaryZh": "知名高尔夫球具制造商泰勒梅（TaylorMade）正准备进行一笔价值数十亿美元的股权变更。此次重大交易的具体细节尚未完全披露，但市场普遍关注其对未来产品研发、品牌战略及行业竞争态势的深远影响。作为全球顶尖装备商之一，泰勒梅的所有权变动无疑将引发业界对供应链与技术创新走向的广泛讨论。",
-      "keyTakeaway": "球友启示：无论巨头易主与否，业余球友选杆的核心逻辑不变——只关注握把手感、杆面弹跳角及实际击球距离，不必过度受品牌资本变动的干扰。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-18",
-      "url": "https://golf.com/news/taylormade-sale-new-ownership/",
-      "tags": [
-        "泰勒梅",
-        "球具评测",
-        "行业动态"
-      ]
-    },
-    {
-      "id": "rss-f188943029b1",
-      "category": "PGA",
-      "titleZh": "《保护大学体育法案》新修正案拟限制国际球员名额，美巡预备役将受冲击",
-      "titleEn": "College golf faces major implications with new bill",
-      "summaryZh": "《保护大学体育法案》的一项新修正案提议对大学校队中的国际球员人数设定上限。此举若通过，将直接改变美国大学高尔夫的竞技格局，影响众多依赖国际选手提升竞争力的项目。该政策变动旨在重塑校园体育生态，其长远影响正引发业界的广泛讨论与评估。",
-      "keyTakeaway": "球友启示：大学赛事不仅是职业苗圃，更是全球人才流动的蓄水池，限制外援可能让本土球员过早面临残酷的生存竞争。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-18",
-      "url": "https://golf.com/news/new-bill-major-implications-college-golf/",
-      "tags": [
-        "PGA",
-        "大学高尔夫",
-        "国际球员"
-      ]
-    },
-    {
-      "id": "rss-7509cbee60f9",
-      "category": "PGA",
-      "titleZh": "政府抗议引发争议，汤姆·法齐奥放弃特朗普东波托马克球场翻新计划",
-      "titleEn": "Tom Fazio drops Trump's East Potomac project amid government backlash",
-      "summaryZh": "知名球场设计师汤姆·法齐奥（Tom Fazio）因面临关于重新开发市政球场的争议及政府强烈反对，已宣布放弃特朗普在东波托马克的翻新项目。该项目原计划对现有市政球场进行大规模改造，但相关规划引发了当地社区与政府的激烈反弹。目前该项目的未来走向尚不明朗，法齐奥方面未再就此事发表进一步声明。",
-      "keyTakeaway": "球友启示：球场设计与开发不仅是工程问题，更是社区共识的体现，任何忽视民意与公共利益的宏大蓝图都可能瞬间崩塌。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-18",
-      "url": "https://golf.com/news/tom-fazio-drops-east-potomac-project-government-backlash/",
-      "tags": [
-        "PGA",
-        "球场设计",
-        "特朗普"
-      ]
-    },
-    {
-      "id": "rss-07322d980335",
-      "category": "DP_WORLD",
-      "titleZh": "罗里·麦克罗伊透露与欧巡赛高层探讨财务可持续性方案",
-      "titleEn": "Rory McIlroy Reveals ‘Conversations’ With DP World Tour Officials Over Potential Financial Help",
-      "summaryZh": "高尔夫球手罗里·麦克罗伊近日表示，已与 DP World Tour（DP 世界巡回赛）官方进行过深入交流。双方讨论了麦克罗伊如何协助确保该赛事体系的长期财务稳定。此次对话旨在探索职业球员在维护赛事运营健康方面可发挥的积极作用。",
-      "keyTakeaway": "球友启示：顶级球星主动介入赛事生态建设，提醒我们关注联赛长远生存比单场奖金更关键。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-18",
-      "url": "https://www.golfmonthly.com/news/rory-mcilroy-reveals-conversations-with-dp-world-tour-officials-over-potential-financial-help",
-      "tags": [
-        "DP World Tour",
-        "罗里·麦克罗伊",
-        "赛事运营"
-      ]
-    },
-    {
-      "id": "rss-ec9093e9fda5",
-      "category": "PLAYERS",
-      "titleZh": "购入一套并不合脚的旧杆，为何Neil Tappin却毫无悔意",
-      "titleEn": "I Purchased A Set Of Clubs I Knew Weren't Right For Me... Here's Why I Don't Regret It",
-      "summaryZh": "前职业球手尼尔·塔平（Neil Tappin）分享了他购买一套上世纪90年代末球具的经历。尽管这套装备在技术参数上已不再适合他当前的挥杆特点，但他从中体会到了独特的打球乐趣。文章探讨了即便器材并非完美匹配，纯粹享受击球过程本身也能带来极大的满足感。",
-      "keyTakeaway": "球友启示：别总盯着参数是否“完美”，有时候用一套不那么顺手的老杆找回对高尔夫纯粹的热爱，比盲目追求最新科技更重要。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-18",
-      "url": "https://www.golfmonthly.com/features/i-purchased-a-set-of-clubs-i-knew-werent-right-for-me-heres-why-i-dont-regret-it",
-      "tags": [
-        "装备哲学",
-        "业余心态",
-        "怀旧"
-      ]
-    },
-    {
-      "id": "rss-d491332ca84c",
-      "category": "DP_WORLD",
-      "titleZh": "汉娜·斯克林：从恳求参赛邀请到直面职业代价，LPGA 新星揭秘欧巡幕后的真实生活",
-      "titleEn": "‘I Started The Year Begging For Invites’ - Hannah Screen On Sharing Rooms, Local Caddies, And the Real Cost Of Life On The Ladies European Tour",
-      "summaryZh": "英国 LET 新星汉娜·斯克林近日分享了她作为年轻职业选手在冲击世界顶级舞台过程中的幕后艰辛。她坦言职业生涯初期不得不与队友合住、依赖本地球童以及承受高昂生活成本的现实挑战。斯克林表示，自己曾一度为争取参赛资格而苦苦哀求，如今才逐渐适应并理解这份职业的真实代价。",
-      "keyTakeaway": "业余球友切记：职业赛场的光鲜背后是常人难以想象的生存压力，切勿盲目模仿顶尖选手的装备或生活方式而忽视自身经济基础。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-18",
-      "url": "https://www.golfmonthly.com/features/i-started-the-year-begging-for-invites-hannah-screen-on-sharing-rooms-local-caddies-and-the-real-cost-of-life-on-the-ladies-european-tour",
-      "tags": [
-        "欧巡赛",
-        "汉娜·斯克林",
-        "职业生活"
-      ]
-    },
-    {
-      "id": "rss-8af5cf442804",
-      "category": "GEAR",
-      "titleZh": "TaylorMade 易主：Centroid 完成收购，F&F 退出",
-      "titleEn": "Centroid sells TaylorMade to new investment group after F&F declines aquisition",
-      "summaryZh": "首尔私募巨头 Centroid Investment Partners 于 2026 年 12 月 18 日宣布达成交易，将 TaylorMade Golf Company 出售给由 Cynosure、Checketts Sports Capital 等机构组成的新投资集团。此次多亿美元级别的并购案标志着该品牌正式脱离 F&F 旗下，开启新的资本篇章。",
-      "keyTakeaway": "球友启示：无论巨头易主还是资本轮转，只要杆面科技扎实，业余选手的挥杆手感永远是最真实的试金石。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-18",
-      "url": "https://golfwrx.com/791506/centroid-sells-taylormade-to-new-investment-group-after-ff-declines-aquisition/",
-      "tags": [
-        "TaylorMade",
-        "并购",
-        "球具"
-      ]
-    },
-    {
-      "id": "rss-94936713bf81",
-      "category": "GEAR",
-      "titleZh": "PNC 锦标赛幕后：约翰·戴利领衔，球手们如何定制装备",
-      "titleEn": "John Daly leads the way — Lead Tape Report, PNC Championship",
-      "summaryZh": "随着 PNC 锦标赛在佛罗里达阳光下的火热进行，年度季前趣味赛事继续为球迷带来欢乐。职业摄影师格雷格·摩尔亲临现场，捕捉了家庭组合的精彩瞬间及他们在球包中的最新装备动态。本次报道深入揭示了包括约翰·戴利在内的多位球星如何对自家球杆进行个性化定制与调整。",
-      "keyTakeaway": "球友启示：别只盯着参数，像职业球员一样根据挥杆习惯给杆头贴胶带或微调握把，往往比盲目换杆更能提升击球信心。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-18",
-      "url": "https://golfwrx.com/791415/john-daly-leads-the-way-lead-tape-report-pnc-championship/",
-      "tags": [
-        "PNC 锦标赛",
-        "约翰·戴利",
-        "球具定制"
-      ]
-    },
-    {
-      "id": "rss-f35c2cec10b2",
-      "category": "GEAR",
-      "titleZh": "泰勒梅回归美国本土：FF 集团正式放弃收购",
-      "titleEn": "TaylorMade Is Going To U.S. Owners: F&F Officially Passes On Buying TaylorMade",
-      "summaryZh": "知名球具品牌泰勒梅（TaylorMade）将重新回到美国所有者手中。此前有意收购该品牌的 FF 集团已正式宣布放弃此次交易计划。这一消息标志着泰勒梅结束了被外资控股的时期，重返其发源地美国的掌控之下。",
-      "keyTakeaway": "球友启示：无论品牌归属如何变迁，扎实的基本功和正确的挥杆才是业余球友提升成绩的根本，选杆时更应关注自身适配度而非盲目追逐热点。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-18",
-      "url": "https://mygolfspy.com/news-opinion/taylormade-is-going-to-u-s-owners-ff-officially-passes-on-buying-taylormade/",
-      "tags": [
-        "泰勒梅",
-        "球具收购",
-        "行业动态"
       ]
     },
     {
