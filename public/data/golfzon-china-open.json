@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 12:18 MYT",
+  "updatedAt": "2026-12-19 12:20 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -138,11 +138,11 @@
       "nameCn": "金洪泽",
       "country": "KR",
       "total": "E",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "72",
         "73",
-        "8",
+        "11",
         "-"
       ],
       "startHole": 1,
@@ -218,11 +218,11 @@
       "nameCn": "金灿宇",
       "country": "KR",
       "total": "+1",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "73",
         "72",
-        "9",
+        "12",
         "-"
       ],
       "startHole": 1,
@@ -270,39 +270,19 @@
       "isStar": true
     },
     {
-      "playerCode": "392261",
-      "pos": "12",
-      "rankNum": 12,
-      "nameKr": "임성재",
-      "nameEn": "IM Sungjae",
-      "nameCn": "任成宰",
-      "country": "KR",
-      "total": "+2",
-      "thru": "2",
-      "rounds": [
-        "74",
-        "72",
-        "9",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392250",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "T12",
+      "rankNum": 12,
       "nameKr": "심현우",
       "nameEn": "SIM Hyunwoo",
       "nameCn": "沈贤佑",
       "country": "KR",
       "total": "+3",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "71",
         "74",
-        "11",
+        "14",
         "-"
       ],
       "startHole": 1,
@@ -311,8 +291,8 @@
     },
     {
       "playerCode": "392252",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "T12",
+      "rankNum": 12,
       "nameKr": "이정웅",
       "nameEn": "LEE Jeong ung",
       "nameCn": "李正雄",
@@ -330,9 +310,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392261",
+      "pos": "T14",
+      "rankNum": 14,
+      "nameKr": "임성재",
+      "nameEn": "IM Sungjae",
+      "nameCn": "任成宰",
+      "country": "KR",
+      "total": "+4",
+      "thru": "3",
+      "rounds": [
+        "74",
+        "72",
+        "14",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392451",
-      "pos": "15",
-      "rankNum": 15,
+      "pos": "T14",
+      "rankNum": 14,
       "nameKr": "최운정",
       "nameEn": "CHOI Chella",
       "nameCn": "崔芸精",
