@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 11:53 MYT",
+  "updatedAt": "2026-12-19 11:55 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -178,11 +178,11 @@
       "nameCn": "金灿宇",
       "country": "KR",
       "total": "+1",
-      "thru": "11:45",
+      "thru": "1",
       "rounds": [
         "73",
         "72",
-        "-",
+        "4",
         "-"
       ],
       "startHole": 1,
@@ -198,11 +198,11 @@
       "nameCn": "金洪泽",
       "country": "KR",
       "total": "+1",
-      "thru": "11:45",
+      "thru": "1",
       "rounds": [
         "72",
         "73",
-        "-",
+        "4",
         "-"
       ],
       "startHole": 1,
@@ -230,26 +230,6 @@
       "isStar": true
     },
     {
-      "playerCode": "392250",
-      "pos": "T7",
-      "rankNum": 7,
-      "nameKr": "심현우",
-      "nameEn": "SIM Hyunwoo",
-      "nameCn": "沈贤佑",
-      "country": "KR",
-      "total": "+1",
-      "thru": "11:45",
-      "rounds": [
-        "71",
-        "74",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392368",
       "pos": "T7",
       "rankNum": 7,
@@ -270,19 +250,39 @@
       "isStar": false
     },
     {
+      "playerCode": "392250",
+      "pos": "T11",
+      "rankNum": 11,
+      "nameKr": "심현우",
+      "nameEn": "SIM Hyunwoo",
+      "nameCn": "沈贤佑",
+      "country": "KR",
+      "total": "+2",
+      "thru": "1",
+      "rounds": [
+        "71",
+        "74",
+        "5",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392261",
-      "pos": "T12",
-      "rankNum": 12,
+      "pos": "T11",
+      "rankNum": 11,
       "nameKr": "임성재",
       "nameEn": "IM Sungjae",
       "nameCn": "任成宰",
       "country": "KR",
       "total": "+2",
-      "thru": "11:45",
+      "thru": "1",
       "rounds": [
         "74",
         "72",
-        "-",
+        "4",
         "-"
       ],
       "startHole": 1,
@@ -291,8 +291,8 @@
     },
     {
       "playerCode": "392449",
-      "pos": "T12",
-      "rankNum": 12,
+      "pos": "T11",
+      "rankNum": 11,
       "nameKr": "황유민",
       "nameEn": "HWANG Youmin",
       "nameCn": "黄裕敏",
@@ -630,26 +630,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392267",
-      "pos": "T30",
-      "rankNum": 30,
-      "nameKr": "RYAN Ang",
-      "nameEn": "RYAN Ang",
-      "nameCn": "洪孙达",
-      "country": "SG",
-      "total": "+11",
-      "thru": "7",
-      "rounds": [
-        "73",
-        "80",
-        "29",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392470",
       "pos": "T30",
       "rankNum": 30,
@@ -710,9 +690,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392267",
+      "pos": "T33",
+      "rankNum": 33,
+      "nameKr": "RYAN Ang",
+      "nameEn": "RYAN Ang",
+      "nameCn": "洪孙达",
+      "country": "SG",
+      "total": "+12",
+      "thru": "8",
+      "rounds": [
+        "73",
+        "80",
+        "34",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392450",
-      "pos": "34",
-      "rankNum": 34,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "최나연",
       "nameEn": "CHOI Nayeon",
       "nameCn": "崔罗莲",
@@ -846,46 +846,6 @@
         "-"
       ],
       "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392313",
-      "pos": "T38",
-      "rankNum": 38,
-      "nameKr": "방우",
-      "nameEn": "FANG Yu",
-      "nameCn": "方宇",
-      "country": "CN",
-      "total": "+14",
-      "thru": "7",
-      "rounds": [
-        "81",
-        "72",
-        "32",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392248",
-      "pos": "T38",
-      "rankNum": 38,
-      "nameKr": "서하빈",
-      "nameEn": "SUH Habin",
-      "nameCn": "徐河彬",
-      "country": "KR",
-      "total": "+14",
-      "thru": "7",
-      "rounds": [
-        "82",
-        "71",
-        "32",
-        "-"
-      ],
-      "startHole": 1,
       "isCut": false,
       "isStar": false
     },
@@ -1031,8 +991,8 @@
     },
     {
       "playerCode": "392249",
-      "pos": "T50",
-      "rankNum": 50,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "강승현",
       "nameEn": "KANG Seung Hyun",
       "nameCn": "姜承贤",
@@ -1050,9 +1010,49 @@
       "isStar": false
     },
     {
+      "playerCode": "392313",
+      "pos": "T48",
+      "rankNum": 48,
+      "nameKr": "방우",
+      "nameEn": "FANG Yu",
+      "nameCn": "方宇",
+      "country": "CN",
+      "total": "+15",
+      "thru": "8",
+      "rounds": [
+        "81",
+        "72",
+        "37",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392248",
+      "pos": "T48",
+      "rankNum": 48,
+      "nameKr": "서하빈",
+      "nameEn": "SUH Habin",
+      "nameCn": "徐河彬",
+      "country": "KR",
+      "total": "+15",
+      "thru": "8",
+      "rounds": [
+        "82",
+        "71",
+        "37",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392455",
-      "pos": "T50",
-      "rankNum": 50,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "슈이 샹",
       "nameEn": "Sui Xiang",
       "nameCn": "隋响",
@@ -1071,8 +1071,8 @@
     },
     {
       "playerCode": "392299",
-      "pos": "T50",
-      "rankNum": 50,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "왕주성",
       "nameEn": "WANG Zhoucheng",
       "nameCn": "王周成",
@@ -1091,8 +1091,8 @@
     },
     {
       "playerCode": "392316",
-      "pos": "T50",
-      "rankNum": 50,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "위일우",
       "nameEn": "WEI Tianyou",
       "nameCn": "韦天佑",
