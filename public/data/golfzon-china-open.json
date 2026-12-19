@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 12:32 MYT",
+  "updatedAt": "2026-12-19 12:34 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -138,11 +138,11 @@
       "nameCn": "金洪泽",
       "country": "KR",
       "total": "E",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "72",
         "73",
-        "11",
+        "15",
         "-"
       ],
       "startHole": 1,
@@ -218,11 +218,11 @@
       "nameCn": "金灿宇",
       "country": "KR",
       "total": "+1",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "73",
         "72",
-        "12",
+        "16",
         "-"
       ],
       "startHole": 1,
@@ -298,16 +298,36 @@
       "nameCn": "沈贤佑",
       "country": "KR",
       "total": "+3",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "71",
         "74",
-        "14",
+        "18",
         "-"
       ],
       "startHole": 1,
       "isCut": false,
       "isStar": false
+    },
+    {
+      "playerCode": "392261",
+      "pos": "T13",
+      "rankNum": 13,
+      "nameKr": "임성재",
+      "nameEn": "IM Sungjae",
+      "nameCn": "任成宰",
+      "country": "KR",
+      "total": "+3",
+      "thru": "4",
+      "rounds": [
+        "74",
+        "72",
+        "17",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
     },
     {
       "playerCode": "392451",
@@ -323,26 +343,6 @@
         "72",
         "76",
         "19",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
-      "playerCode": "392261",
-      "pos": "15",
-      "rankNum": 15,
-      "nameKr": "임성재",
-      "nameEn": "IM Sungjae",
-      "nameCn": "任成宰",
-      "country": "KR",
-      "total": "+4",
-      "thru": "3",
-      "rounds": [
-        "74",
-        "72",
-        "14",
         "-"
       ],
       "startHole": 1,
@@ -858,11 +858,11 @@
       "nameCn": "武迪",
       "country": "CN",
       "total": "+15",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "82",
         "78",
-        "7",
+        "10",
         "-"
       ],
       "startHole": 10,
@@ -938,11 +938,11 @@
       "nameCn": "李珠美",
       "country": "KR",
       "total": "+15",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "86",
         "74",
-        "7",
+        "10",
         "-"
       ],
       "startHole": 10,
@@ -978,11 +978,11 @@
       "nameCn": "赵祉瑀",
       "country": "CN",
       "total": "+15",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "84",
         "76",
-        "7",
+        "10",
         "-"
       ],
       "startHole": 10,
@@ -1098,11 +1098,11 @@
       "nameCn": "韦天佑",
       "country": "CN",
       "total": "+16",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "85",
         "74",
-        "9",
+        "12",
         "-"
       ],
       "startHole": 10,
