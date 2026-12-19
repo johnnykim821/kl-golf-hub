@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 13:30 MYT",
+  "updatedAt": "2026-12-19 13:31 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -451,7 +451,7 @@
     },
     {
       "playerCode": "392457",
-      "pos": "T21",
+      "pos": "21",
       "rankNum": 21,
       "nameKr": "PATCHARAJUTAR Kongkraphan",
       "nameEn": "PATCHARAJUTAR Kongkraphan",
@@ -470,29 +470,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392305",
-      "pos": "T21",
-      "rankNum": 21,
-      "nameKr": "침남남",
-      "nameEn": "SHEN Nannan",
-      "nameCn": "沈楠楠",
-      "country": "CN",
-      "total": "+8",
-      "thru": "9",
-      "rounds": [
-        "77",
-        "79",
-        "32",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392447",
-      "pos": "T23",
-      "rankNum": 23,
+      "pos": "T22",
+      "rankNum": 22,
       "nameKr": "유효주",
       "nameEn": "YOU Hyoju",
       "nameCn": "柳孝珠",
@@ -511,8 +491,8 @@
     },
     {
       "playerCode": "392289",
-      "pos": "T23",
-      "rankNum": 23,
+      "pos": "T22",
+      "rankNum": 22,
       "nameKr": "자오쯔쉬",
       "nameEn": "ZHAO Zixu",
       "nameCn": "赵梓旭",
@@ -526,6 +506,26 @@
         "-"
       ],
       "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392305",
+      "pos": "T22",
+      "rankNum": 22,
+      "nameKr": "침남남",
+      "nameEn": "SHEN Nannan",
+      "nameCn": "沈楠楠",
+      "country": "CN",
+      "total": "+9",
+      "thru": "10",
+      "rounds": [
+        "77",
+        "79",
+        "37",
+        "-"
+      ],
+      "startHole": 10,
       "isCut": false,
       "isStar": false
     },
@@ -1138,11 +1138,11 @@
       "nameCn": "王孝礼",
       "country": "CN",
       "total": "+19",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "83",
         "74",
-        "42",
+        "46",
         "-"
       ],
       "startHole": 10,
@@ -1158,11 +1158,11 @@
       "nameCn": "侯德建",
       "country": "CN",
       "total": "+19",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "81",
         "76",
-        "42",
+        "46",
         "-"
       ],
       "startHole": 10,
@@ -1178,11 +1178,11 @@
       "nameCn": "隋响",
       "country": "CN",
       "total": "+21",
-      "thru": "9",
+      "thru": "10",
       "rounds": [
         "81",
         "76",
-        "44",
+        "48",
         "-"
       ],
       "startHole": 10,
