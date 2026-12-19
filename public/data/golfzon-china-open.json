@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 14:16 MYT",
+  "updatedAt": "2026-12-19 14:18 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -690,26 +690,6 @@
       "isStar": true
     },
     {
-      "playerCode": "392286",
-      "pos": "T33",
-      "rankNum": 33,
-      "nameKr": "BARROWS Brandon",
-      "nameEn": "BARROWS Brandon",
-      "nameCn": "巴罗斯・布兰登",
-      "country": "US",
-      "total": "+14",
-      "thru": "16",
-      "rounds": [
-        "75",
-        "80",
-        "66",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392279",
       "pos": "T33",
       "rankNum": 33,
@@ -810,9 +790,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392286",
+      "pos": "T38",
+      "rankNum": 38,
+      "nameKr": "BARROWS Brandon",
+      "nameEn": "BARROWS Brandon",
+      "nameCn": "巴罗斯・布兰登",
+      "country": "US",
+      "total": "+15",
+      "thru": "17",
+      "rounds": [
+        "75",
+        "80",
+        "71",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392342",
-      "pos": "T39",
-      "rankNum": 39,
+      "pos": "T38",
+      "rankNum": 38,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
@@ -831,18 +831,18 @@
     },
     {
       "playerCode": "392333",
-      "pos": "T39",
-      "rankNum": 39,
+      "pos": "T38",
+      "rankNum": 38,
       "nameKr": "이윤신",
       "nameEn": "YI Yinchen",
       "nameCn": "伊胤臣",
       "country": "CN",
       "total": "+15",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "78",
         "77",
-        "67",
+        "71",
         "-"
       ],
       "startHole": 10,
@@ -851,8 +851,8 @@
     },
     {
       "playerCode": "392450",
-      "pos": "T39",
-      "rankNum": 39,
+      "pos": "T38",
+      "rankNum": 38,
       "nameKr": "최나연",
       "nameEn": "CHOI Nayeon",
       "nameCn": "崔罗莲",
