@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 13:38 MYT",
+  "updatedAt": "2026-12-19 13:40 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -990,26 +990,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392372",
-      "pos": "T46",
-      "rankNum": 46,
-      "nameKr": "위안일",
-      "nameEn": "YUAN Tian",
-      "nameCn": "元天",
-      "country": "CN",
-      "total": "+17",
-      "thru": "8",
-      "rounds": [
-        "77",
-        "81",
-        "34",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392326",
       "pos": "T46",
       "rankNum": 46,
@@ -1051,8 +1031,8 @@
     },
     {
       "playerCode": "392266",
-      "pos": "51",
-      "rankNum": 51,
+      "pos": "T50",
+      "rankNum": 50,
       "nameKr": "SADOM Kaewkanjana",
       "nameEn": "SADOM Kaewkanjana",
       "nameCn": "考坎亚纳·沙多姆",
@@ -1063,6 +1043,26 @@
         "80",
         "80",
         "25",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392372",
+      "pos": "T50",
+      "rankNum": 50,
+      "nameKr": "위안일",
+      "nameEn": "YUAN Tian",
+      "nameCn": "元天",
+      "country": "CN",
+      "total": "+18",
+      "thru": "9",
+      "rounds": [
+        "77",
+        "81",
+        "40",
         "-"
       ],
       "startHole": 10,
@@ -1231,18 +1231,18 @@
     },
     {
       "playerCode": "392299",
-      "pos": "60",
+      "pos": "T60",
       "rankNum": 60,
       "nameKr": "왕주성",
       "nameEn": "WANG Zhoucheng",
       "nameCn": "王周成",
       "country": "CN",
-      "total": "+23",
-      "thru": "8",
+      "total": "+24",
+      "thru": "9",
       "rounds": [
         "87",
         "72",
-        "39",
+        "45",
         "-"
       ],
       "startHole": 10,
@@ -1251,22 +1251,22 @@
     },
     {
       "playerCode": "392362",
-      "pos": "CUT",
-      "rankNum": 61,
+      "pos": "T60",
+      "rankNum": 60,
       "nameKr": "포희",
       "nameEn": "PU Xi",
       "nameCn": "蒲禧",
       "country": "CN",
       "total": "+24",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "78",
         "80",
-        "41",
+        "46",
         "-"
       ],
       "startHole": 10,
-      "isCut": true,
+      "isCut": false,
       "isStar": false
     }
   ],
