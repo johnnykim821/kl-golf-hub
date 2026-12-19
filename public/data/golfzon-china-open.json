@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 12:39 MYT",
+  "updatedAt": "2026-12-19 12:40 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -978,11 +978,11 @@
       "nameCn": "考坎亚纳·沙多姆",
       "country": "TH",
       "total": "+16",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "80",
         "80",
-        "4",
+        "8",
         "-"
       ],
       "startHole": 10,
@@ -1078,11 +1078,11 @@
       "nameCn": "张裕彬",
       "country": "KR",
       "total": "+16",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "73",
         "87",
-        "4",
+        "8",
         "-"
       ],
       "startHole": 10,
@@ -1150,26 +1150,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392296",
-      "pos": "T54",
-      "rankNum": 54,
-      "nameKr": "서영견",
-      "nameEn": "XU Yongjian",
-      "nameCn": "徐永坚",
-      "country": "CN",
-      "total": "+17",
-      "thru": "1",
-      "rounds": [
-        "77",
-        "83",
-        "5",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392248",
       "pos": "T54",
       "rankNum": 54,
@@ -1186,26 +1166,6 @@
         "-"
       ],
       "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392461",
-      "pos": "T54",
-      "rankNum": 54,
-      "nameKr": "요코미네 사쿠라",
-      "nameEn": "YOKOMINE Sakura",
-      "nameCn": "横峯樱",
-      "country": "JP",
-      "total": "+17",
-      "thru": "1",
-      "rounds": [
-        "80",
-        "80",
-        "5",
-        "-"
-      ],
-      "startHole": 10,
       "isCut": false,
       "isStar": false
     },
@@ -1230,9 +1190,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392296",
+      "pos": "T58",
+      "rankNum": 58,
+      "nameKr": "서영견",
+      "nameEn": "XU Yongjian",
+      "nameCn": "徐永坚",
+      "country": "CN",
+      "total": "+18",
+      "thru": "2",
+      "rounds": [
+        "77",
+        "83",
+        "10",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392299",
-      "pos": "T60",
-      "rankNum": 60,
+      "pos": "T58",
+      "rankNum": 58,
       "nameKr": "왕주성",
       "nameEn": "WANG Zhoucheng",
       "nameCn": "王周成",
@@ -1250,9 +1230,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392461",
+      "pos": "T58",
+      "rankNum": 58,
+      "nameKr": "요코미네 사쿠라",
+      "nameEn": "YOKOMINE Sakura",
+      "nameCn": "横峯樱",
+      "country": "JP",
+      "total": "+18",
+      "thru": "2",
+      "rounds": [
+        "80",
+        "80",
+        "10",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392362",
-      "pos": "T60",
-      "rankNum": 60,
+      "pos": "T58",
+      "rankNum": 58,
       "nameKr": "포희",
       "nameEn": "PU Xi",
       "nameCn": "蒲禧",
