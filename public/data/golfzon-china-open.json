@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 13:27 MYT",
+  "updatedAt": "2026-12-19 13:28 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -710,6 +710,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392286",
+      "pos": "T34",
+      "rankNum": 34,
+      "nameKr": "BARROWS Brandon",
+      "nameEn": "BARROWS Brandon",
+      "nameCn": "巴罗斯・布兰登",
+      "country": "US",
+      "total": "+14",
+      "thru": "14",
+      "rounds": [
+        "75",
+        "80",
+        "59",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392279",
       "pos": "T34",
       "rankNum": 34,
@@ -790,29 +810,9 @@
       "isStar": true
     },
     {
-      "playerCode": "392286",
-      "pos": "T38",
-      "rankNum": 38,
-      "nameKr": "BARROWS Brandon",
-      "nameEn": "BARROWS Brandon",
-      "nameCn": "巴罗斯・布兰登",
-      "country": "US",
-      "total": "+15",
-      "thru": "13",
-      "rounds": [
-        "75",
-        "80",
-        "56",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392342",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T39",
+      "rankNum": 39,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
@@ -831,8 +831,8 @@
     },
     {
       "playerCode": "392343",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T39",
+      "rankNum": 39,
       "nameKr": "무적",
       "nameEn": "WU Di2",
       "nameCn": "武迪",
@@ -851,8 +851,8 @@
     },
     {
       "playerCode": "392316",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T39",
+      "rankNum": 39,
       "nameKr": "위일우",
       "nameEn": "WEI Tianyou",
       "nameCn": "韦天佑",
@@ -871,8 +871,8 @@
     },
     {
       "playerCode": "392465",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T39",
+      "rankNum": 39,
       "nameKr": "이유선",
       "nameEn": "LI Weixuan",
       "nameCn": "李维瑄",
@@ -891,8 +891,8 @@
     },
     {
       "playerCode": "392300",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T39",
+      "rankNum": 39,
       "nameKr": "조지우",
       "nameEn": "ZHAO Zhiyu",
       "nameCn": "赵祉瑀",
