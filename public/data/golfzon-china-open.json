@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 14:21 MYT",
+  "updatedAt": "2026-12-19 14:22 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -58,11 +58,11 @@
       "nameCn": "金洪泽",
       "country": "KR",
       "total": "-3",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "72",
         "73",
-        "36",
+        "40",
         "-"
       ],
       "startHole": 1,
@@ -118,11 +118,11 @@
       "nameCn": "金灿宇",
       "country": "KR",
       "total": "-1",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "73",
         "72",
-        "38",
+        "42",
         "-"
       ],
       "startHole": 1,
@@ -230,6 +230,26 @@
       "isStar": true
     },
     {
+      "playerCode": "392250",
+      "pos": "T10",
+      "rankNum": 10,
+      "nameKr": "심현우",
+      "nameEn": "SIM Hyunwoo",
+      "nameCn": "沈贤佑",
+      "country": "KR",
+      "total": "+3",
+      "thru": "11",
+      "rounds": [
+        "71",
+        "74",
+        "46",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392261",
       "pos": "T10",
       "rankNum": 10,
@@ -238,11 +258,11 @@
       "nameCn": "任成宰",
       "country": "KR",
       "total": "+3",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "74",
         "72",
-        "41",
+        "45",
         "-"
       ],
       "startHole": 1,
@@ -290,29 +310,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392250",
-      "pos": "T13",
-      "rankNum": 13,
-      "nameKr": "심현우",
-      "nameEn": "SIM Hyunwoo",
-      "nameCn": "沈贤佑",
-      "country": "KR",
-      "total": "+4",
-      "thru": "10",
-      "rounds": [
-        "71",
-        "74",
-        "43",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392252",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "14",
+      "rankNum": 14,
       "nameKr": "이정웅",
       "nameEn": "LEE Jeong ung",
       "nameCn": "李正雄",
