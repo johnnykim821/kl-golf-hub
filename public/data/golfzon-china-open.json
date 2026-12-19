@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 12:54 MYT",
+  "updatedAt": "2026-12-19 12:56 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -331,18 +331,38 @@
     },
     {
       "playerCode": "392451",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "15",
+      "rankNum": 15,
       "nameKr": "최운정",
       "nameEn": "CHOI Chella",
       "nameCn": "崔芸精",
       "country": "KR",
-      "total": "+3",
-      "thru": "6",
+      "total": "+4",
+      "thru": "7",
       "rounds": [
         "72",
         "76",
-        "22",
+        "27",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
+      "playerCode": "392453",
+      "pos": "16",
+      "rankNum": 16,
+      "nameKr": "이동은",
+      "nameEn": "LEE Dongeun",
+      "nameCn": "李东恩",
+      "country": "KR",
+      "total": "+5",
+      "thru": "7",
+      "rounds": [
+        "77",
+        "72",
+        "27",
         "-"
       ],
       "startHole": 1,
@@ -351,18 +371,18 @@
     },
     {
       "playerCode": "392265",
-      "pos": "T16",
-      "rankNum": 16,
+      "pos": "T17",
+      "rankNum": 17,
       "nameKr": "Jin Zihao",
       "nameEn": "Jin Zihao",
       "nameCn": "金子豪",
       "country": "CN",
       "total": "+6",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
         "78",
         "72",
-        "23",
+        "27",
         "-"
       ],
       "startHole": 1,
@@ -370,29 +390,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392453",
-      "pos": "T16",
-      "rankNum": 16,
-      "nameKr": "이동은",
-      "nameEn": "LEE Dongeun",
-      "nameCn": "李东恩",
-      "country": "KR",
-      "total": "+6",
-      "thru": "6",
-      "rounds": [
-        "77",
-        "72",
-        "24",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392257",
-      "pos": "T16",
-      "rankNum": 16,
+      "pos": "T17",
+      "rankNum": 17,
       "nameKr": "최승빈",
       "nameEn": "CHOI Seungbin",
       "nameCn": "崔胜彬",
@@ -530,28 +530,8 @@
       "isStar": false
     },
     {
-      "playerCode": "392246",
-      "pos": "T25",
-      "rankNum": 25,
-      "nameKr": "이성훈",
-      "nameEn": "LEE Sunghoon",
-      "nameCn": "李成勋",
-      "country": "KR",
-      "total": "+10",
-      "thru": "6",
-      "rounds": [
-        "77",
-        "72",
-        "28",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392360",
-      "pos": "T25",
+      "pos": "25",
       "rankNum": 25,
       "nameKr": "장주",
       "nameEn": "ZHUANG Zhu",
@@ -571,8 +551,8 @@
     },
     {
       "playerCode": "392319",
-      "pos": "T27",
-      "rankNum": 27,
+      "pos": "T26",
+      "rankNum": 26,
       "nameKr": "강정안",
       "nameEn": "KANG Jing'an",
       "nameCn": "康静安",
@@ -591,8 +571,8 @@
     },
     {
       "playerCode": "392470",
-      "pos": "T27",
-      "rankNum": 27,
+      "pos": "T26",
+      "rankNum": 26,
       "nameKr": "곽채죽",
       "nameEn": "GUO Caizhu",
       "nameCn": "郭彩竹",
@@ -611,8 +591,8 @@
     },
     {
       "playerCode": "392247",
-      "pos": "T27",
-      "rankNum": 27,
+      "pos": "T26",
+      "rankNum": 26,
       "nameKr": "염돈웅",
       "nameEn": "YOUM Donwoong",
       "nameCn": "廉敦雄",
@@ -631,8 +611,8 @@
     },
     {
       "playerCode": "392464",
-      "pos": "T27",
-      "rankNum": 27,
+      "pos": "T26",
+      "rankNum": 26,
       "nameKr": "유일일",
       "nameEn": "LIU Yiyi",
       "nameCn": "刘一一",
@@ -643,6 +623,26 @@
         "75",
         "77",
         "39",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392246",
+      "pos": "T26",
+      "rankNum": 26,
+      "nameKr": "이성훈",
+      "nameEn": "LEE Sunghoon",
+      "nameCn": "李成勋",
+      "country": "KR",
+      "total": "+11",
+      "thru": "7",
+      "rounds": [
+        "77",
+        "72",
+        "33",
         "-"
       ],
       "startHole": 1,
