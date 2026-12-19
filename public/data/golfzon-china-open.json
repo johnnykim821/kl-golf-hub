@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 12:14 MYT",
+  "updatedAt": "2026-12-19 12:17 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -410,49 +410,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392243",
-      "pos": "T16",
-      "rankNum": 16,
-      "nameKr": "이태희",
-      "nameEn": "LEE Taehee",
-      "nameCn": "李泰熙",
-      "country": "KR",
-      "total": "+5",
-      "thru": "5",
-      "rounds": [
-        "78",
-        "72",
-        "19",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
-      "playerCode": "392289",
-      "pos": "T16",
-      "rankNum": 16,
-      "nameKr": "자오쯔쉬",
-      "nameEn": "ZHAO Zixu",
-      "nameCn": "赵梓旭",
-      "country": "CN",
-      "total": "+5",
-      "thru": "5",
-      "rounds": [
-        "76",
-        "74",
-        "19",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392265",
-      "pos": "T21",
-      "rankNum": 21,
+      "pos": "T19",
+      "rankNum": 19,
       "nameKr": "Jin Zihao",
       "nameEn": "Jin Zihao",
       "nameCn": "金子豪",
@@ -471,8 +431,8 @@
     },
     {
       "playerCode": "392457",
-      "pos": "T21",
-      "rankNum": 21,
+      "pos": "T19",
+      "rankNum": 19,
       "nameKr": "PATCHARAJUTAR Kongkraphan",
       "nameEn": "PATCHARAJUTAR Kongkraphan",
       "nameCn": "孔卡潘・帕查拉朱达",
@@ -490,24 +450,44 @@
       "isStar": false
     },
     {
-      "playerCode": "392247",
-      "pos": "T23",
-      "rankNum": 23,
-      "nameKr": "염돈웅",
-      "nameEn": "YOUM Donwoong",
-      "nameCn": "廉敦雄",
-      "country": "KR",
-      "total": "+8",
-      "thru": "5",
+      "playerCode": "392289",
+      "pos": "T19",
+      "rankNum": 19,
+      "nameKr": "자오쯔쉬",
+      "nameEn": "ZHAO Zixu",
+      "nameCn": "赵梓旭",
+      "country": "CN",
+      "total": "+6",
+      "thru": "6",
       "rounds": [
         "76",
         "74",
-        "22",
+        "23",
         "-"
       ],
       "startHole": 1,
       "isCut": false,
       "isStar": false
+    },
+    {
+      "playerCode": "392243",
+      "pos": "22",
+      "rankNum": 22,
+      "nameKr": "이태희",
+      "nameEn": "LEE Taehee",
+      "nameCn": "李泰熙",
+      "country": "KR",
+      "total": "+7",
+      "thru": "6",
+      "rounds": [
+        "78",
+        "72",
+        "24",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
     },
     {
       "playerCode": "392452",
@@ -551,8 +531,8 @@
     },
     {
       "playerCode": "392473",
-      "pos": "T26",
-      "rankNum": 26,
+      "pos": "T25",
+      "rankNum": 25,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
       "nameCn": "王梓萱",
@@ -571,18 +551,18 @@
     },
     {
       "playerCode": "392360",
-      "pos": "T26",
-      "rankNum": 26,
+      "pos": "T25",
+      "rankNum": 25,
       "nameKr": "장주",
       "nameEn": "ZHUANG Zhu",
       "nameCn": "庄主",
       "country": "CN",
       "total": "+9",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "78",
         "73",
-        "22",
+        "25",
         "-"
       ],
       "startHole": 1,
@@ -591,8 +571,8 @@
     },
     {
       "playerCode": "392319",
-      "pos": "T28",
-      "rankNum": 28,
+      "pos": "T27",
+      "rankNum": 27,
       "nameKr": "강정안",
       "nameEn": "KANG Jing'an",
       "nameCn": "康静安",
@@ -610,9 +590,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392247",
+      "pos": "T27",
+      "rankNum": 27,
+      "nameKr": "염돈웅",
+      "nameEn": "YOUM Donwoong",
+      "nameCn": "廉敦雄",
+      "country": "KR",
+      "total": "+10",
+      "thru": "6",
+      "rounds": [
+        "76",
+        "74",
+        "27",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392464",
-      "pos": "T28",
-      "rankNum": 28,
+      "pos": "T27",
+      "rankNum": 27,
       "nameKr": "유일일",
       "nameEn": "LIU Yiyi",
       "nameCn": "刘一一",
