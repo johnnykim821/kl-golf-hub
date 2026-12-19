@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 14:31 MYT",
+  "updatedAt": "2026-12-19 14:32 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -78,11 +78,11 @@
       "nameCn": "裴容俊",
       "country": "KR",
       "total": "-3",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "76",
         "69",
-        "36",
+        "40",
         "-"
       ],
       "startHole": 1,
@@ -98,11 +98,11 @@
       "nameCn": "李真京",
       "country": "KR",
       "total": "-2",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "75",
         "69",
-        "38",
+        "42",
         "-"
       ],
       "startHole": 1,
@@ -198,11 +198,11 @@
       "nameCn": "朴丹柔",
       "country": "KR",
       "total": "+1",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "72",
         "72",
-        "41",
+        "45",
         "-"
       ],
       "startHole": 1,
@@ -298,11 +298,11 @@
       "nameCn": "彭博",
       "country": "CN",
       "total": "+3",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "75",
         "70",
-        "42",
+        "46",
         "-"
       ],
       "startHole": 1,
@@ -498,11 +498,11 @@
       "nameCn": "沈楠楠",
       "country": "CN",
       "total": "+8",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "77",
         "79",
-        "52",
+        "55",
         "-"
       ],
       "startHole": 10,
@@ -1111,38 +1111,18 @@
     },
     {
       "playerCode": "392311",
-      "pos": "T52",
-      "rankNum": 52,
+      "pos": "54",
+      "rankNum": 54,
       "nameKr": "후덕건",
       "nameEn": "HOU Dejian",
       "nameCn": "侯德建",
       "country": "CN",
-      "total": "+20",
-      "thru": "14",
+      "total": "+21",
+      "thru": "15",
       "rounds": [
         "81",
         "76",
-        "63",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392318",
-      "pos": "55",
-      "rankNum": 55,
-      "nameKr": "왕효례",
-      "nameEn": "WANG Xiaoli",
-      "nameCn": "王孝礼",
-      "country": "CN",
-      "total": "+21",
-      "thru": "14",
-      "rounds": [
-        "83",
-        "74",
-        "64",
+        "67",
         "-"
       ],
       "startHole": 10,
@@ -1151,18 +1131,18 @@
     },
     {
       "playerCode": "392455",
-      "pos": "T56",
-      "rankNum": 56,
+      "pos": "T55",
+      "rankNum": 55,
       "nameKr": "슈이 샹",
       "nameEn": "Sui Xiang",
       "nameCn": "隋响",
       "country": "CN",
       "total": "+22",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "81",
         "76",
-        "65",
+        "68",
         "-"
       ],
       "startHole": 10,
@@ -1171,8 +1151,8 @@
     },
     {
       "playerCode": "392461",
-      "pos": "T56",
-      "rankNum": 56,
+      "pos": "T55",
+      "rankNum": 55,
       "nameKr": "요코미네 사쿠라",
       "nameEn": "YOKOMINE Sakura",
       "nameCn": "横峯樱",
@@ -1191,8 +1171,8 @@
     },
     {
       "playerCode": "392456",
-      "pos": "T58",
-      "rankNum": 58,
+      "pos": "T57",
+      "rankNum": 57,
       "nameKr": "Ji Yuai",
       "nameEn": "Ji Yuai",
       "nameCn": "纪钰爱",
@@ -1210,9 +1190,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392318",
+      "pos": "T57",
+      "rankNum": 57,
+      "nameKr": "왕효례",
+      "nameEn": "WANG Xiaoli",
+      "nameCn": "王孝礼",
+      "country": "CN",
+      "total": "+23",
+      "thru": "15",
+      "rounds": [
+        "83",
+        "74",
+        "69",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392362",
-      "pos": "T58",
-      "rankNum": 58,
+      "pos": "T57",
+      "rankNum": 57,
       "nameKr": "포희",
       "nameEn": "PU Xi",
       "nameCn": "蒲禧",
