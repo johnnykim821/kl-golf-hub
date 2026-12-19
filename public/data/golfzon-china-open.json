@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 13:00 MYT",
+  "updatedAt": "2026-12-19 13:02 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -790,9 +790,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392300",
+      "pos": "T35",
+      "rankNum": 35,
+      "nameKr": "조지우",
+      "nameEn": "ZHAO Zhiyu",
+      "nameCn": "赵祉瑀",
+      "country": "CN",
+      "total": "+14",
+      "thru": "5",
+      "rounds": [
+        "84",
+        "76",
+        "18",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392342",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T39",
+      "rankNum": 39,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
@@ -811,18 +831,18 @@
     },
     {
       "playerCode": "392343",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T39",
+      "rankNum": 39,
       "nameKr": "무적",
       "nameEn": "WU Di2",
       "nameCn": "武迪",
       "country": "CN",
       "total": "+15",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "82",
         "78",
-        "15",
+        "19",
         "-"
       ],
       "startHole": 10,
@@ -831,18 +851,18 @@
     },
     {
       "playerCode": "392448",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T39",
+      "rankNum": 39,
       "nameKr": "이주미",
       "nameEn": "LEE Joomi",
       "nameCn": "李珠美",
       "country": "KR",
       "total": "+15",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "86",
         "74",
-        "15",
+        "19",
         "-"
       ],
       "startHole": 10,
@@ -851,8 +871,8 @@
     },
     {
       "playerCode": "392373",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T39",
+      "rankNum": 39,
       "nameKr": "조아위",
       "nameEn": "ZHAO Yawei",
       "nameCn": "赵亚威",
@@ -863,26 +883,6 @@
         "77",
         "79",
         "34",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392300",
-      "pos": "T38",
-      "rankNum": 38,
-      "nameKr": "조지우",
-      "nameEn": "ZHAO Zhiyu",
-      "nameCn": "赵祉瑀",
-      "country": "CN",
-      "total": "+15",
-      "thru": "4",
-      "rounds": [
-        "84",
-        "76",
-        "15",
         "-"
       ],
       "startHole": 10,
@@ -978,11 +978,11 @@
       "nameCn": "韦天佑",
       "country": "CN",
       "total": "+16",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "85",
         "74",
-        "17",
+        "21",
         "-"
       ],
       "startHole": 10,
