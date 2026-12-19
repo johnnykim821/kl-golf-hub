@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 15:08 MYT",
+  "updatedAt": "2026-12-19 15:09 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -818,11 +818,11 @@
       "nameCn": "李维瑄",
       "country": "CN",
       "total": "+15",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "80",
         "77",
-        "65",
+        "69",
         "-"
       ],
       "startHole": 10,
@@ -1030,29 +1030,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392317",
-      "pos": "T48",
-      "rankNum": 48,
-      "nameKr": "정의",
-      "nameEn": "DING Yi",
-      "nameCn": "丁毅",
-      "country": "CN",
-      "total": "+20",
-      "thru": "16",
-      "rounds": [
-        "77",
-        "80",
-        "70",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392326",
-      "pos": "51",
-      "rankNum": 51,
+      "pos": "T50",
+      "rankNum": 50,
       "nameKr": "이통훈",
       "nameEn": "LI Tongxun",
       "nameCn": "李统勋",
@@ -1063,6 +1043,26 @@
         "81",
         "77",
         "66",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392317",
+      "pos": "T50",
+      "rankNum": 50,
+      "nameKr": "정의",
+      "nameEn": "DING Yi",
+      "nameCn": "丁毅",
+      "country": "CN",
+      "total": "+21",
+      "thru": "17",
+      "rounds": [
+        "77",
+        "80",
+        "75",
         "-"
       ],
       "startHole": 10,
@@ -1083,26 +1083,6 @@
         "80",
         "80",
         "58",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392249",
-      "pos": "T53",
-      "rankNum": 53,
-      "nameKr": "강승현",
-      "nameEn": "KANG Seung Hyun",
-      "nameCn": "姜承贤",
-      "country": "KR",
-      "total": "+23",
-      "thru": "16",
-      "rounds": [
-        "82",
-        "76",
-        "72",
         "-"
       ],
       "startHole": 10,
@@ -1170,29 +1150,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392456",
-      "pos": "T57",
-      "rankNum": 57,
-      "nameKr": "Ji Yuai",
-      "nameEn": "Ji Yuai",
-      "nameCn": "纪钰爱",
-      "country": "CN",
-      "total": "+24",
-      "thru": "16",
-      "rounds": [
-        "77",
-        "80",
-        "74",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392296",
-      "pos": "T57",
-      "rankNum": 57,
+      "pos": "T56",
+      "rankNum": 56,
       "nameKr": "서영견",
       "nameEn": "XU Yongjian",
       "nameCn": "徐永坚",
@@ -1211,8 +1171,8 @@
     },
     {
       "playerCode": "392455",
-      "pos": "T57",
-      "rankNum": 57,
+      "pos": "T56",
+      "rankNum": 56,
       "nameKr": "슈이 샹",
       "nameEn": "Sui Xiang",
       "nameCn": "隋响",
@@ -1231,8 +1191,8 @@
     },
     {
       "playerCode": "392318",
-      "pos": "T57",
-      "rankNum": 57,
+      "pos": "T56",
+      "rankNum": 56,
       "nameKr": "왕효례",
       "nameEn": "WANG Xiaoli",
       "nameCn": "王孝礼",
@@ -1242,6 +1202,46 @@
       "rounds": [
         "83",
         "74",
+        "78",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392456",
+      "pos": "T59",
+      "rankNum": 59,
+      "nameKr": "Ji Yuai",
+      "nameEn": "Ji Yuai",
+      "nameCn": "纪钰爱",
+      "country": "CN",
+      "total": "+25",
+      "thru": "17",
+      "rounds": [
+        "77",
+        "80",
+        "79",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392249",
+      "pos": "T59",
+      "rankNum": 59,
+      "nameKr": "강승현",
+      "nameEn": "KANG Seung Hyun",
+      "nameCn": "姜承贤",
+      "country": "KR",
+      "total": "+25",
+      "thru": "17",
+      "rounds": [
+        "82",
+        "76",
         "78",
         "-"
       ],
