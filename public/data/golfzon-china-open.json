@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 14:54 MYT",
+  "updatedAt": "2026-12-19 14:56 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -338,11 +338,11 @@
       "nameCn": "李东恩",
       "country": "KR",
       "total": "+4",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "77",
         "72",
-        "55",
+        "58",
         "-"
       ],
       "startHole": 1,
@@ -438,11 +438,11 @@
       "nameCn": "金子豪",
       "country": "CN",
       "total": "+7",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "78",
         "72",
-        "57",
+        "60",
         "-"
       ],
       "startHole": 1,
@@ -451,7 +451,7 @@
     },
     {
       "playerCode": "392289",
-      "pos": "21",
+      "pos": "T21",
       "rankNum": 21,
       "nameKr": "자오쯔쉬",
       "nameEn": "ZHAO Zixu",
@@ -470,9 +470,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392451",
+      "pos": "T21",
+      "rankNum": 21,
+      "nameKr": "최운정",
+      "nameEn": "CHOI Chella",
+      "nameCn": "崔芸精",
+      "country": "KR",
+      "total": "+8",
+      "thru": "15",
+      "rounds": [
+        "72",
+        "76",
+        "63",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392457",
-      "pos": "T22",
-      "rankNum": 22,
+      "pos": "23",
+      "rankNum": 23,
       "nameKr": "PATCHARAJUTAR Kongkraphan",
       "nameEn": "PATCHARAJUTAR Kongkraphan",
       "nameCn": "孔卡潘・帕查拉朱达",
@@ -488,26 +508,6 @@
       "startHole": 1,
       "isCut": false,
       "isStar": false
-    },
-    {
-      "playerCode": "392451",
-      "pos": "T22",
-      "rankNum": 22,
-      "nameKr": "최운정",
-      "nameEn": "CHOI Chella",
-      "nameCn": "崔芸精",
-      "country": "KR",
-      "total": "+9",
-      "thru": "14",
-      "rounds": [
-        "72",
-        "76",
-        "61",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
     },
     {
       "playerCode": "392305",
@@ -678,11 +678,11 @@
       "nameCn": "李成勋",
       "country": "KR",
       "total": "+13",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "77",
         "72",
-        "64",
+        "67",
         "-"
       ],
       "startHole": 1,
