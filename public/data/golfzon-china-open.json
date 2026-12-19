@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 13:17 MYT",
+  "updatedAt": "2026-12-19 13:18 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -778,11 +778,11 @@
       "nameCn": "张裕彬",
       "country": "KR",
       "total": "+14",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "73",
         "87",
-        "14",
+        "18",
         "-"
       ],
       "startHole": 10,
@@ -950,26 +950,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392266",
-      "pos": "T46",
-      "rankNum": 46,
-      "nameKr": "SADOM Kaewkanjana",
-      "nameEn": "SADOM Kaewkanjana",
-      "nameCn": "考坎亚纳·沙多姆",
-      "country": "TH",
-      "total": "+17",
-      "thru": "4",
-      "rounds": [
-        "80",
-        "80",
-        "17",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392249",
       "pos": "T46",
       "rankNum": 46,
@@ -1070,6 +1050,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392266",
+      "pos": "51",
+      "rankNum": 51,
+      "nameKr": "SADOM Kaewkanjana",
+      "nameEn": "SADOM Kaewkanjana",
+      "nameCn": "考坎亚纳·沙多姆",
+      "country": "TH",
+      "total": "+18",
+      "thru": "5",
+      "rounds": [
+        "80",
+        "80",
+        "22",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392459",
       "pos": "T52",
       "rankNum": 52,
@@ -1090,26 +1090,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392296",
-      "pos": "T52",
-      "rankNum": 52,
-      "nameKr": "서영견",
-      "nameEn": "XU Yongjian",
-      "nameCn": "徐永坚",
-      "country": "CN",
-      "total": "+19",
-      "thru": "4",
-      "rounds": [
-        "77",
-        "83",
-        "19",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392318",
       "pos": "T52",
       "rankNum": 52,
@@ -1123,26 +1103,6 @@
         "83",
         "74",
         "42",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392461",
-      "pos": "T52",
-      "rankNum": 52,
-      "nameKr": "요코미네 사쿠라",
-      "nameEn": "YOKOMINE Sakura",
-      "nameCn": "横峯樱",
-      "country": "JP",
-      "total": "+19",
-      "thru": "4",
-      "rounds": [
-        "80",
-        "80",
-        "19",
         "-"
       ],
       "startHole": 10,
@@ -1191,8 +1151,8 @@
     },
     {
       "playerCode": "392456",
-      "pos": "58",
-      "rankNum": 58,
+      "pos": "56",
+      "rankNum": 56,
       "nameKr": "Ji Yuai",
       "nameEn": "Ji Yuai",
       "nameCn": "纪钰爱",
@@ -1210,9 +1170,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392296",
+      "pos": "T57",
+      "rankNum": 57,
+      "nameKr": "서영견",
+      "nameEn": "XU Yongjian",
+      "nameCn": "徐永坚",
+      "country": "CN",
+      "total": "+21",
+      "thru": "5",
+      "rounds": [
+        "77",
+        "83",
+        "25",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392455",
-      "pos": "T59",
-      "rankNum": 59,
+      "pos": "T57",
+      "rankNum": 57,
       "nameKr": "슈이 샹",
       "nameEn": "Sui Xiang",
       "nameCn": "隋响",
@@ -1231,8 +1211,8 @@
     },
     {
       "playerCode": "392299",
-      "pos": "T59",
-      "rankNum": 59,
+      "pos": "T57",
+      "rankNum": 57,
       "nameKr": "왕주성",
       "nameEn": "WANG Zhoucheng",
       "nameCn": "王周成",
@@ -1243,6 +1223,26 @@
         "87",
         "72",
         "33",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392461",
+      "pos": "T57",
+      "rankNum": 57,
+      "nameKr": "요코미네 사쿠라",
+      "nameEn": "YOKOMINE Sakura",
+      "nameCn": "横峯樱",
+      "country": "JP",
+      "total": "+21",
+      "thru": "5",
+      "rounds": [
+        "80",
+        "80",
+        "25",
         "-"
       ],
       "startHole": 10,
