@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 13:25 MYT",
+  "updatedAt": "2026-12-19 13:26 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -418,7 +418,7 @@
       "nameCn": "李泰熙",
       "country": "KR",
       "total": "+7",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "78",
         "72",
@@ -428,26 +428,6 @@
       "startHole": 1,
       "isCut": false,
       "isStar": true
-    },
-    {
-      "playerCode": "392289",
-      "pos": "T18",
-      "rankNum": 18,
-      "nameKr": "자오쯔쉬",
-      "nameEn": "ZHAO Zixu",
-      "nameCn": "赵梓旭",
-      "country": "CN",
-      "total": "+7",
-      "thru": "10",
-      "rounds": [
-        "76",
-        "74",
-        "41",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
     },
     {
       "playerCode": "392257",
@@ -471,8 +451,8 @@
     },
     {
       "playerCode": "392457",
-      "pos": "T22",
-      "rankNum": 22,
+      "pos": "T21",
+      "rankNum": 21,
       "nameKr": "PATCHARAJUTAR Kongkraphan",
       "nameEn": "PATCHARAJUTAR Kongkraphan",
       "nameCn": "孔卡潘・帕查拉朱达",
@@ -491,8 +471,8 @@
     },
     {
       "playerCode": "392305",
-      "pos": "T22",
-      "rankNum": 22,
+      "pos": "T21",
+      "rankNum": 21,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
       "nameCn": "沈楠楠",
@@ -511,8 +491,8 @@
     },
     {
       "playerCode": "392447",
-      "pos": "24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "유효주",
       "nameEn": "YOU Hyoju",
       "nameCn": "柳孝珠",
@@ -523,6 +503,26 @@
         "78",
         "70",
         "36",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392289",
+      "pos": "T23",
+      "rankNum": 23,
+      "nameKr": "자오쯔쉬",
+      "nameEn": "ZHAO Zixu",
+      "nameCn": "赵梓旭",
+      "country": "CN",
+      "total": "+9",
+      "thru": "11",
+      "rounds": [
+        "76",
+        "74",
+        "41",
         "-"
       ],
       "startHole": 1,
@@ -558,7 +558,7 @@
       "nameCn": "廉敦雄",
       "country": "KR",
       "total": "+10",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "76",
         "74",
@@ -630,39 +630,19 @@
       "isStar": false
     },
     {
-      "playerCode": "392360",
-      "pos": "T27",
-      "rankNum": 27,
-      "nameKr": "장주",
-      "nameEn": "ZHUANG Zhu",
-      "nameCn": "庄主",
-      "country": "CN",
-      "total": "+11",
-      "thru": "10",
-      "rounds": [
-        "78",
-        "73",
-        "44",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392267",
-      "pos": "T31",
-      "rankNum": 31,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "RYAN Ang",
       "nameEn": "RYAN Ang",
       "nameCn": "洪孙达",
       "country": "SG",
       "total": "+12",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "73",
         "80",
-        "55",
+        "59",
         "-"
       ],
       "startHole": 1,
@@ -671,8 +651,8 @@
     },
     {
       "playerCode": "392365",
-      "pos": "T31",
-      "rankNum": 31,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "하명명",
       "nameEn": "HE Mingming",
       "nameCn": "何明明",
@@ -691,8 +671,8 @@
     },
     {
       "playerCode": "392452",
-      "pos": "33",
-      "rankNum": 33,
+      "pos": "T32",
+      "rankNum": 32,
       "nameKr": "이미향",
       "nameEn": "LEE Mihyang",
       "nameCn": "李美香",
@@ -708,6 +688,26 @@
       "startHole": 1,
       "isCut": false,
       "isStar": true
+    },
+    {
+      "playerCode": "392360",
+      "pos": "T32",
+      "rankNum": 32,
+      "nameKr": "장주",
+      "nameEn": "ZHUANG Zhu",
+      "nameCn": "庄主",
+      "country": "CN",
+      "total": "+13",
+      "thru": "11",
+      "rounds": [
+        "78",
+        "73",
+        "44",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
     },
     {
       "playerCode": "392279",
@@ -738,11 +738,11 @@
       "nameCn": "徐河彬",
       "country": "KR",
       "total": "+14",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "82",
         "71",
-        "57",
+        "61",
         "-"
       ],
       "startHole": 1,
@@ -938,11 +938,11 @@
       "nameCn": "方宇",
       "country": "CN",
       "total": "+17",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "81",
         "72",
-        "60",
+        "64",
         "-"
       ],
       "startHole": 1,
