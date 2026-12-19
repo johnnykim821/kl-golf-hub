@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 14:42 MYT",
+  "updatedAt": "2026-12-19 14:44 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -318,11 +318,11 @@
       "nameCn": "李东恩",
       "country": "KR",
       "total": "+4",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "77",
         "72",
-        "51",
+        "55",
         "-"
       ],
       "startHole": 1,
@@ -438,11 +438,11 @@
       "nameCn": "金子豪",
       "country": "CN",
       "total": "+7",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "78",
         "72",
-        "53",
+        "57",
         "-"
       ],
       "startHole": 1,
@@ -470,28 +470,8 @@
       "isStar": false
     },
     {
-      "playerCode": "392451",
-      "pos": "T22",
-      "rankNum": 22,
-      "nameKr": "최운정",
-      "nameEn": "CHOI Chella",
-      "nameCn": "崔芸精",
-      "country": "KR",
-      "total": "+8",
-      "thru": "13",
-      "rounds": [
-        "72",
-        "76",
-        "56",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392305",
-      "pos": "T22",
+      "pos": "22",
       "rankNum": 22,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
@@ -511,8 +491,8 @@
     },
     {
       "playerCode": "392457",
-      "pos": "24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "PATCHARAJUTAR Kongkraphan",
       "nameEn": "PATCHARAJUTAR Kongkraphan",
       "nameCn": "孔卡潘・帕查拉朱达",
@@ -528,6 +508,26 @@
       "startHole": 1,
       "isCut": false,
       "isStar": false
+    },
+    {
+      "playerCode": "392451",
+      "pos": "T23",
+      "rankNum": 23,
+      "nameKr": "최운정",
+      "nameEn": "CHOI Chella",
+      "nameCn": "崔芸精",
+      "country": "KR",
+      "total": "+9",
+      "thru": "14",
+      "rounds": [
+        "72",
+        "76",
+        "61",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
     },
     {
       "playerCode": "392267",
@@ -670,9 +670,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392246",
+      "pos": "T30",
+      "rankNum": 30,
+      "nameKr": "이성훈",
+      "nameEn": "LEE Sunghoon",
+      "nameCn": "李成勋",
+      "country": "KR",
+      "total": "+13",
+      "thru": "14",
+      "rounds": [
+        "77",
+        "72",
+        "64",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392286",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "BARROWS Brandon",
       "nameEn": "BARROWS Brandon",
       "nameCn": "巴罗斯・布兰登",
@@ -690,29 +710,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392246",
-      "pos": "T32",
-      "rankNum": 32,
-      "nameKr": "이성훈",
-      "nameEn": "LEE Sunghoon",
-      "nameCn": "李成勋",
-      "country": "KR",
-      "total": "+14",
-      "thru": "13",
-      "rounds": [
-        "77",
-        "72",
-        "61",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392465",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "이유선",
       "nameEn": "LI Weixuan",
       "nameCn": "李维瑄",
@@ -731,8 +731,8 @@
     },
     {
       "playerCode": "392333",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "이윤신",
       "nameEn": "YI Yinchen",
       "nameCn": "伊胤臣",
@@ -751,8 +751,8 @@
     },
     {
       "playerCode": "392360",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "장주",
       "nameEn": "ZHUANG Zhu",
       "nameCn": "庄主",
@@ -771,8 +771,8 @@
     },
     {
       "playerCode": "392450",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "최나연",
       "nameEn": "CHOI Nayeon",
       "nameCn": "崔罗莲",
