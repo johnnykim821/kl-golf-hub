@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 11:23 MYT",
+  "updatedAt": "2026-12-19 11:24 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -370,6 +370,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392246",
+      "pos": "T15",
+      "rankNum": 15,
+      "nameKr": "이성훈",
+      "nameEn": "LEE Sunghoon",
+      "nameCn": "李成勋",
+      "country": "KR",
+      "total": "+4",
+      "thru": "1",
+      "rounds": [
+        "77",
+        "72",
+        "3",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392451",
       "pos": "T15",
       "rankNum": 15,
@@ -391,8 +411,8 @@
     },
     {
       "playerCode": "392453",
-      "pos": "T18",
-      "rankNum": 18,
+      "pos": "19",
+      "rankNum": 19,
       "nameKr": "이동은",
       "nameEn": "LEE Dongeun",
       "nameCn": "李东恩",
@@ -408,26 +428,6 @@
       "startHole": 1,
       "isCut": false,
       "isStar": true
-    },
-    {
-      "playerCode": "392246",
-      "pos": "T18",
-      "rankNum": 18,
-      "nameKr": "이성훈",
-      "nameEn": "LEE Sunghoon",
-      "nameCn": "李成勋",
-      "country": "KR",
-      "total": "+5",
-      "thru": "11:15",
-      "rounds": [
-        "77",
-        "72",
-        "-",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
     },
     {
       "playerCode": "392265",
