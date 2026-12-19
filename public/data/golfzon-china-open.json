@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 10:41 MYT",
+  "updatedAt": "2026-12-19 10:42 MYT",
   "sourceUpdatedAt": "2026-12-19T01:07:07.904209795Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -638,31 +638,11 @@
       "nameCn": "康静安",
       "country": "CN",
       "total": "+10",
-      "thru": "10:30",
+      "thru": "1",
       "rounds": [
         "77",
         "77",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392470",
-      "pos": "T30",
-      "rankNum": 30,
-      "nameKr": "곽채죽",
-      "nameEn": "GUO Caizhu",
-      "nameCn": "郭彩竹",
-      "country": "CN",
-      "total": "+10",
-      "thru": "10:30",
-      "rounds": [
-        "80",
-        "74",
-        "-",
+        "4",
         "-"
       ],
       "startHole": 10,
@@ -691,8 +671,8 @@
     },
     {
       "playerCode": "392286",
-      "pos": "T33",
-      "rankNum": 33,
+      "pos": "T32",
+      "rankNum": 32,
       "nameKr": "BARROWS Brandon",
       "nameEn": "BARROWS Brandon",
       "nameCn": "巴罗斯・布兰登",
@@ -710,29 +690,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392459",
-      "pos": "T33",
-      "rankNum": 33,
-      "nameKr": "FLORENCE Yvon Bisera",
-      "nameEn": "FLORENCE Yvon Bisera",
-      "nameCn": "比塞拉・弗洛伦斯・伊冯",
-      "country": "PH",
-      "total": "+11",
-      "thru": "10:30",
-      "rounds": [
-        "80",
-        "75",
-        "-",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392267",
-      "pos": "T33",
-      "rankNum": 33,
+      "pos": "T32",
+      "rankNum": 32,
       "nameKr": "RYAN Ang",
       "nameEn": "RYAN Ang",
       "nameCn": "洪孙达",
@@ -750,9 +710,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392470",
+      "pos": "T32",
+      "rankNum": 32,
+      "nameKr": "곽채죽",
+      "nameEn": "GUO Caizhu",
+      "nameCn": "郭彩竹",
+      "country": "CN",
+      "total": "+11",
+      "thru": "1",
+      "rounds": [
+        "80",
+        "74",
+        "5",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392333",
-      "pos": "T33",
-      "rankNum": 33,
+      "pos": "T32",
+      "rankNum": 32,
       "nameKr": "이윤신",
       "nameEn": "YI Yinchen",
       "nameCn": "伊胤臣",
@@ -771,8 +751,8 @@
     },
     {
       "playerCode": "392450",
-      "pos": "T33",
-      "rankNum": 33,
+      "pos": "T32",
+      "rankNum": 32,
       "nameKr": "최나연",
       "nameEn": "CHOI Nayeon",
       "nameCn": "崔罗莲",
@@ -790,9 +770,29 @@
       "isStar": true
     },
     {
+      "playerCode": "392459",
+      "pos": "T37",
+      "rankNum": 37,
+      "nameKr": "FLORENCE Yvon Bisera",
+      "nameEn": "FLORENCE Yvon Bisera",
+      "nameCn": "比塞拉・弗洛伦斯・伊冯",
+      "country": "PH",
+      "total": "+12",
+      "thru": "1",
+      "rounds": [
+        "80",
+        "75",
+        "5",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392279",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T37",
+      "rankNum": 37,
       "nameKr": "WALLIS Barnes",
       "nameEn": "WALLIS Barnes",
       "nameCn": "沃利斯·巴恩斯",
@@ -811,8 +811,8 @@
     },
     {
       "playerCode": "392342",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T37",
+      "rankNum": 37,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
@@ -831,8 +831,8 @@
     },
     {
       "playerCode": "392373",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T37",
+      "rankNum": 37,
       "nameKr": "조아위",
       "nameEn": "ZHAO Yawei",
       "nameCn": "赵亚威",
@@ -851,8 +851,8 @@
     },
     {
       "playerCode": "392305",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T37",
+      "rankNum": 37,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
       "nameCn": "沈楠楠",
@@ -871,8 +871,8 @@
     },
     {
       "playerCode": "392365",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T37",
+      "rankNum": 37,
       "nameKr": "하명명",
       "nameEn": "HE Mingming",
       "nameCn": "何明明",
