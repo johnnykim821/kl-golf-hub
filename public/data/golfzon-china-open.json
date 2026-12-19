@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 16:05 MYT",
+  "updatedAt": "2026-12-19 16:07 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -78,11 +78,11 @@
       "nameCn": "洪贤智",
       "country": "KR",
       "total": "-3",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "71",
         "72",
-        "61",
+        "65",
         "-"
       ],
       "startHole": 1,
@@ -178,11 +178,11 @@
       "nameCn": "金敏洙",
       "country": "KR",
       "total": "+2",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "74",
         "69",
-        "66",
+        "70",
         "-"
       ],
       "startHole": 1,
@@ -218,11 +218,11 @@
       "nameCn": "布昌特・贾拉维",
       "country": "TH",
       "total": "+3",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "70",
         "74",
-        "66",
+        "70",
         "-"
       ],
       "startHole": 1,
@@ -250,29 +250,9 @@
       "isStar": true
     },
     {
-      "playerCode": "392442",
-      "pos": "T9",
-      "rankNum": 9,
-      "nameKr": "지한솔",
-      "nameEn": "JI Hansol",
-      "nameCn": "池韩率",
-      "country": "KR",
-      "total": "+3",
-      "thru": "16",
-      "rounds": [
-        "72",
-        "71",
-        "67",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392473",
-      "pos": "12",
-      "rankNum": 12,
+      "pos": "T11",
+      "rankNum": 11,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
       "nameCn": "王梓萱",
@@ -288,6 +268,26 @@
       "startHole": 1,
       "isCut": false,
       "isStar": false
+    },
+    {
+      "playerCode": "392442",
+      "pos": "T11",
+      "rankNum": 11,
+      "nameKr": "지한솔",
+      "nameEn": "JI Hansol",
+      "nameCn": "池韩率",
+      "country": "KR",
+      "total": "+4",
+      "thru": "17",
+      "rounds": [
+        "72",
+        "71",
+        "72",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
     },
     {
       "playerCode": "392250",
@@ -838,11 +838,11 @@
       "nameCn": "张裕彬",
       "country": "KR",
       "total": "+15",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "73",
         "87",
-        "66",
+        "71",
         "-"
       ],
       "startHole": 10,
@@ -958,11 +958,11 @@
       "nameCn": "考坎亚纳·沙多姆",
       "country": "TH",
       "total": "+20",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "80",
         "80",
-        "71",
+        "76",
         "-"
       ],
       "startHole": 10,
@@ -1058,11 +1058,11 @@
       "nameCn": "横峯樱",
       "country": "JP",
       "total": "+23",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "80",
         "80",
-        "74",
+        "79",
         "-"
       ],
       "startHole": 10,
@@ -1257,12 +1257,12 @@
       "nameEn": "XU Yongjian",
       "nameCn": "徐永坚",
       "country": "CN",
-      "total": "+30",
-      "thru": "17",
+      "total": "+29",
+      "thru": "F",
       "rounds": [
         "77",
         "83",
-        "81",
+        "85",
         "-"
       ],
       "startHole": 10,
