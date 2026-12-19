@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 14:23 MYT",
+  "updatedAt": "2026-12-19 14:24 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -218,11 +218,11 @@
       "nameCn": "黄裕敏",
       "country": "KR",
       "total": "+1",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "75",
         "72",
-        "42",
+        "45",
         "-"
       ],
       "startHole": 1,
@@ -318,11 +318,11 @@
       "nameCn": "李正雄",
       "country": "KR",
       "total": "+4",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "73",
         "74",
-        "45",
+        "48",
         "-"
       ],
       "startHole": 1,
@@ -410,6 +410,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392447",
+      "pos": "T19",
+      "rankNum": 19,
+      "nameKr": "유효주",
+      "nameEn": "YOU Hyoju",
+      "nameCn": "柳孝珠",
+      "country": "KR",
+      "total": "+7",
+      "thru": "12",
+      "rounds": [
+        "78",
+        "70",
+        "50",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392289",
       "pos": "T19",
       "rankNum": 19,
@@ -470,29 +490,9 @@
       "isStar": true
     },
     {
-      "playerCode": "392447",
-      "pos": "T22",
-      "rankNum": 22,
-      "nameKr": "유효주",
-      "nameEn": "YOU Hyoju",
-      "nameCn": "柳孝珠",
-      "country": "KR",
-      "total": "+8",
-      "thru": "11",
-      "rounds": [
-        "78",
-        "70",
-        "48",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392305",
-      "pos": "T22",
-      "rankNum": 22,
+      "pos": "23",
+      "rankNum": 23,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
       "nameCn": "沈楠楠",
@@ -518,11 +518,11 @@
       "nameCn": "孔卡潘・帕查拉朱达",
       "country": "TH",
       "total": "+9",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "73",
         "75",
-        "49",
+        "52",
         "-"
       ],
       "startHole": 1,
@@ -1091,18 +1091,18 @@
     },
     {
       "playerCode": "392326",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T53",
+      "rankNum": 53,
       "nameKr": "이통훈",
       "nameEn": "LI Tongxun",
       "nameCn": "李统勋",
       "country": "CN",
-      "total": "+19",
-      "thru": "11",
+      "total": "+20",
+      "thru": "12",
       "rounds": [
         "81",
         "77",
-        "50",
+        "54",
         "-"
       ],
       "startHole": 10,
@@ -1111,8 +1111,8 @@
     },
     {
       "playerCode": "392311",
-      "pos": "54",
-      "rankNum": 54,
+      "pos": "T53",
+      "rankNum": 53,
       "nameKr": "후덕건",
       "nameEn": "HOU Dejian",
       "nameCn": "侯德建",
@@ -1210,26 +1210,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392299",
-      "pos": "T58",
-      "rankNum": 58,
-      "nameKr": "왕주성",
-      "nameEn": "WANG Zhoucheng",
-      "nameCn": "王周成",
-      "country": "CN",
-      "total": "+23",
-      "thru": "11",
-      "rounds": [
-        "87",
-        "72",
-        "53",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392362",
       "pos": "T58",
       "rankNum": 58,
@@ -1251,8 +1231,8 @@
     },
     {
       "playerCode": "392296",
-      "pos": "CUT",
-      "rankNum": 61,
+      "pos": "T60",
+      "rankNum": 60,
       "nameKr": "서영견",
       "nameEn": "XU Yongjian",
       "nameCn": "徐永坚",
@@ -1266,7 +1246,27 @@
         "-"
       ],
       "startHole": 10,
-      "isCut": true,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392299",
+      "pos": "T60",
+      "rankNum": 60,
+      "nameKr": "왕주성",
+      "nameEn": "WANG Zhoucheng",
+      "nameCn": "王周成",
+      "country": "CN",
+      "total": "+24",
+      "thru": "12",
+      "rounds": [
+        "87",
+        "72",
+        "57",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
       "isStar": false
     }
   ],
