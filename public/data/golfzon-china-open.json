@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 13:59 MYT",
+  "updatedAt": "2026-12-19 14:00 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -758,11 +758,11 @@
       "nameCn": "李维瑄",
       "country": "CN",
       "total": "+14",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "80",
         "77",
-        "41",
+        "46",
         "-"
       ],
       "startHole": 10,
@@ -898,11 +898,11 @@
       "nameCn": "丁毅",
       "country": "CN",
       "total": "+16",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "77",
         "80",
-        "43",
+        "48",
         "-"
       ],
       "startHole": 10,
@@ -958,11 +958,11 @@
       "nameCn": "姜承贤",
       "country": "KR",
       "total": "+17",
-      "thru": "10",
+      "thru": "11",
       "rounds": [
         "82",
         "76",
-        "43",
+        "48",
         "-"
       ],
       "startHole": 10,
@@ -1050,26 +1050,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392456",
-      "pos": "T51",
-      "rankNum": 51,
-      "nameKr": "Ji Yuai",
-      "nameEn": "Ji Yuai",
-      "nameCn": "纪钰爱",
-      "country": "CN",
-      "total": "+19",
-      "thru": "10",
-      "rounds": [
-        "77",
-        "80",
-        "46",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392318",
       "pos": "T51",
       "rankNum": 51,
@@ -1131,8 +1111,8 @@
     },
     {
       "playerCode": "392459",
-      "pos": "T55",
-      "rankNum": 55,
+      "pos": "T54",
+      "rankNum": 54,
       "nameKr": "FLORENCE Yvon Bisera",
       "nameEn": "FLORENCE Yvon Bisera",
       "nameCn": "比塞拉・弗洛伦斯・伊冯",
@@ -1150,9 +1130,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392456",
+      "pos": "T54",
+      "rankNum": 54,
+      "nameKr": "Ji Yuai",
+      "nameEn": "Ji Yuai",
+      "nameCn": "纪钰爱",
+      "country": "CN",
+      "total": "+20",
+      "thru": "11",
+      "rounds": [
+        "77",
+        "80",
+        "52",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392448",
-      "pos": "T55",
-      "rankNum": 55,
+      "pos": "T54",
+      "rankNum": 54,
       "nameKr": "이주미",
       "nameEn": "LEE Joomi",
       "nameCn": "李珠美",
