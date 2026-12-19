@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 12:03 MYT",
+  "updatedAt": "2026-12-19 12:04 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -598,11 +598,11 @@
       "nameCn": "康静安",
       "country": "CN",
       "total": "+10",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "77",
         "77",
-        "27",
+        "31",
         "-"
       ],
       "startHole": 10,
@@ -638,11 +638,11 @@
       "nameCn": "郭彩竹",
       "country": "CN",
       "total": "+11",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "80",
         "74",
-        "28",
+        "32",
         "-"
       ],
       "startHole": 10,
@@ -1090,26 +1090,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392459",
-      "pos": "T53",
-      "rankNum": 53,
-      "nameKr": "FLORENCE Yvon Bisera",
-      "nameEn": "FLORENCE Yvon Bisera",
-      "nameCn": "比塞拉・弗洛伦斯・伊冯",
-      "country": "PH",
-      "total": "+16",
-      "thru": "7",
-      "rounds": [
-        "80",
-        "75",
-        "32",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392266",
       "pos": "T53",
       "rankNum": 53,
@@ -1267,6 +1247,26 @@
       ],
       "startHole": 10,
       "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392459",
+      "pos": "CUT",
+      "rankNum": 61,
+      "nameKr": "FLORENCE Yvon Bisera",
+      "nameEn": "FLORENCE Yvon Bisera",
+      "nameCn": "比塞拉・弗洛伦斯・伊冯",
+      "country": "PH",
+      "total": "+18",
+      "thru": "8",
+      "rounds": [
+        "80",
+        "75",
+        "38",
+        "-"
+      ],
+      "startHole": 10,
+      "isCut": true,
       "isStar": false
     }
   ],
