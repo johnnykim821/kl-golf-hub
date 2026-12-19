@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 12:04 MYT",
+  "updatedAt": "2026-12-19 12:07 MYT",
   "sourceUpdatedAt": "2026-12-19T03:09:33.581725902Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -630,6 +630,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392267",
+      "pos": "T30",
+      "rankNum": 30,
+      "nameKr": "RYAN Ang",
+      "nameEn": "RYAN Ang",
+      "nameCn": "洪孙达",
+      "country": "SG",
+      "total": "+11",
+      "thru": "9",
+      "rounds": [
+        "73",
+        "80",
+        "38",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392470",
       "pos": "T30",
       "rankNum": 30,
@@ -686,26 +706,6 @@
         "-"
       ],
       "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392267",
-      "pos": "33",
-      "rankNum": 33,
-      "nameKr": "RYAN Ang",
-      "nameEn": "RYAN Ang",
-      "nameCn": "洪孙达",
-      "country": "SG",
-      "total": "+12",
-      "thru": "8",
-      "rounds": [
-        "73",
-        "80",
-        "34",
-        "-"
-      ],
-      "startHole": 1,
       "isCut": false,
       "isStar": false
     },
@@ -958,31 +958,11 @@
       "nameCn": "方宇",
       "country": "CN",
       "total": "+15",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "81",
         "72",
-        "37",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392248",
-      "pos": "T44",
-      "rankNum": 44,
-      "nameKr": "서하빈",
-      "nameEn": "SUH Habin",
-      "nameCn": "徐河彬",
-      "country": "KR",
-      "total": "+15",
-      "thru": "8",
-      "rounds": [
-        "82",
-        "71",
-        "37",
+        "42",
         "-"
       ],
       "startHole": 1,
@@ -1091,8 +1071,8 @@
     },
     {
       "playerCode": "392266",
-      "pos": "T53",
-      "rankNum": 53,
+      "pos": "T52",
+      "rankNum": 52,
       "nameKr": "SADOM Kaewkanjana",
       "nameEn": "SADOM Kaewkanjana",
       "nameCn": "考坎亚纳·沙多姆",
@@ -1111,8 +1091,8 @@
     },
     {
       "playerCode": "392343",
-      "pos": "T53",
-      "rankNum": 53,
+      "pos": "T52",
+      "rankNum": 52,
       "nameKr": "무적",
       "nameEn": "WU Di2",
       "nameCn": "武迪",
@@ -1131,8 +1111,8 @@
     },
     {
       "playerCode": "392296",
-      "pos": "T53",
-      "rankNum": 53,
+      "pos": "T52",
+      "rankNum": 52,
       "nameKr": "서영견",
       "nameEn": "XU Yongjian",
       "nameCn": "徐永坚",
@@ -1150,9 +1130,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392248",
+      "pos": "T52",
+      "rankNum": 52,
+      "nameKr": "서하빈",
+      "nameEn": "SUH Habin",
+      "nameCn": "徐河彬",
+      "country": "KR",
+      "total": "+16",
+      "thru": "9",
+      "rounds": [
+        "82",
+        "71",
+        "43",
+        "-"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392299",
-      "pos": "T53",
-      "rankNum": 53,
+      "pos": "T52",
+      "rankNum": 52,
       "nameKr": "왕주성",
       "nameEn": "WANG Zhoucheng",
       "nameCn": "王周成",
@@ -1171,8 +1171,8 @@
     },
     {
       "playerCode": "392461",
-      "pos": "T53",
-      "rankNum": 53,
+      "pos": "T52",
+      "rankNum": 52,
       "nameKr": "요코미네 사쿠라",
       "nameEn": "YOKOMINE Sakura",
       "nameCn": "横峯樱",
@@ -1191,8 +1191,8 @@
     },
     {
       "playerCode": "392448",
-      "pos": "T53",
-      "rankNum": 53,
+      "pos": "T52",
+      "rankNum": 52,
       "nameKr": "이주미",
       "nameEn": "LEE Joomi",
       "nameCn": "李珠美",
@@ -1211,8 +1211,8 @@
     },
     {
       "playerCode": "392262",
-      "pos": "T53",
-      "rankNum": 53,
+      "pos": "T52",
+      "rankNum": 52,
       "nameKr": "장유빈",
       "nameEn": "JANG Yubin",
       "nameCn": "张裕彬",
@@ -1231,8 +1231,8 @@
     },
     {
       "playerCode": "392300",
-      "pos": "T53",
-      "rankNum": 53,
+      "pos": "T52",
+      "rankNum": 52,
       "nameKr": "조지우",
       "nameEn": "ZHAO Zhiyu",
       "nameCn": "赵祉瑀",
