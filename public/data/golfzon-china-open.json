@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 14:05 MYT",
+  "updatedAt": "2026-12-20 14:06 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -511,12 +511,12 @@
       "nameCn": "郭彩竹",
       "country": "CN",
       "total": "+13",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "80",
         "74",
         "75",
-        "63"
+        "67"
       ],
       "startHole": 1,
       "isCut": false,
@@ -591,12 +591,12 @@
       "nameCn": "孔卡潘・帕查拉朱达",
       "country": "TH",
       "total": "+15",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "73",
         "75",
         "81",
-        "65"
+        "69"
       ],
       "startHole": 1,
       "isCut": false,
@@ -763,26 +763,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392248",
-      "pos": "T35",
-      "rankNum": 35,
-      "nameKr": "서하빈",
-      "nameEn": "SUH Habin",
-      "nameCn": "徐河彬",
-      "country": "KR",
-      "total": "+19",
-      "thru": "16",
-      "rounds": [
-        "82",
-        "71",
-        "76",
-        "69"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392450",
       "pos": "T35",
       "rankNum": 35,
@@ -803,9 +783,29 @@
       "isStar": true
     },
     {
+      "playerCode": "392248",
+      "pos": "T37",
+      "rankNum": 37,
+      "nameKr": "서하빈",
+      "nameEn": "SUH Habin",
+      "nameCn": "徐河彬",
+      "country": "KR",
+      "total": "+20",
+      "thru": "17",
+      "rounds": [
+        "82",
+        "71",
+        "76",
+        "74"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392246",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T37",
+      "rankNum": 37,
       "nameKr": "이성훈",
       "nameEn": "LEE Sunghoon",
       "nameCn": "李成勋",
@@ -824,8 +824,8 @@
     },
     {
       "playerCode": "392333",
-      "pos": "T38",
-      "rankNum": 38,
+      "pos": "T37",
+      "rankNum": 37,
       "nameKr": "이윤신",
       "nameEn": "YI Yinchen",
       "nameCn": "伊胤臣",
