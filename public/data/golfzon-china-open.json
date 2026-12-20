@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 15:03 MYT",
+  "updatedAt": "2026-12-20 15:05 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -471,12 +471,12 @@
       "nameCn": "康静安",
       "country": "CN",
       "total": "+12",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "77",
         "77",
         "73",
-        "68"
+        "73"
       ],
       "startHole": 1,
       "isCut": false,
@@ -563,9 +563,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392289",
+      "pos": "T23",
+      "rankNum": 23,
+      "nameKr": "자오쯔쉬",
+      "nameEn": "ZHAO Zixu",
+      "nameCn": "赵梓旭",
+      "country": "CN",
+      "total": "+14",
+      "thru": "F",
+      "rounds": [
+        "76",
+        "74",
+        "75",
+        "77"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392279",
-      "pos": "T26",
-      "rankNum": 26,
+      "pos": "T27",
+      "rankNum": 27,
       "nameKr": "WALLIS Barnes",
       "nameEn": "WALLIS Barnes",
       "nameCn": "沃利斯·巴恩斯",
@@ -584,8 +604,8 @@
     },
     {
       "playerCode": "392452",
-      "pos": "T26",
-      "rankNum": 26,
+      "pos": "T27",
+      "rankNum": 27,
       "nameKr": "이미향",
       "nameEn": "LEE Mihyang",
       "nameCn": "李美香",
@@ -603,49 +623,9 @@
       "isStar": true
     },
     {
-      "playerCode": "392289",
-      "pos": "T26",
-      "rankNum": 26,
-      "nameKr": "자오쯔쉬",
-      "nameEn": "ZHAO Zixu",
-      "nameCn": "赵梓旭",
-      "country": "CN",
-      "total": "+15",
-      "thru": "17",
-      "rounds": [
-        "76",
-        "74",
-        "75",
-        "73"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392451",
-      "pos": "T26",
-      "rankNum": 26,
-      "nameKr": "최운정",
-      "nameEn": "CHOI Chella",
-      "nameCn": "崔芸精",
-      "country": "KR",
-      "total": "+15",
-      "thru": "17",
-      "rounds": [
-        "72",
-        "76",
-        "77",
-        "73"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392265",
-      "pos": "30",
-      "rankNum": 30,
+      "pos": "T29",
+      "rankNum": 29,
       "nameKr": "Jin Zihao",
       "nameEn": "Jin Zihao",
       "nameCn": "金子豪",
@@ -661,6 +641,26 @@
       "startHole": 1,
       "isCut": false,
       "isStar": false
+    },
+    {
+      "playerCode": "392451",
+      "pos": "T29",
+      "rankNum": 29,
+      "nameKr": "최운정",
+      "nameEn": "CHOI Chella",
+      "nameCn": "崔芸精",
+      "country": "KR",
+      "total": "+16",
+      "thru": "F",
+      "rounds": [
+        "72",
+        "76",
+        "77",
+        "79"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
     },
     {
       "playerCode": "392247",
@@ -911,12 +911,12 @@
       "nameCn": "沈楠楠",
       "country": "CN",
       "total": "+22",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "77",
         "79",
         "71",
-        "78"
+        "83"
       ],
       "startHole": 1,
       "isCut": false,
