@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 12:35 MYT",
+  "updatedAt": "2026-12-20 12:36 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -451,12 +451,12 @@
       "nameCn": "洪孙达",
       "country": "SG",
       "total": "+10",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "73",
         "80",
         "74",
-        "26"
+        "30"
       ],
       "startHole": 1,
       "isCut": false,
@@ -623,26 +623,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392247",
-      "pos": "T27",
-      "rankNum": 27,
-      "nameKr": "염돈웅",
-      "nameEn": "YOUM Donwoong",
-      "nameCn": "廉敦雄",
-      "country": "KR",
-      "total": "+14",
-      "thru": "7",
-      "rounds": [
-        "76",
-        "74",
-        "78",
-        "29"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392464",
       "pos": "T27",
       "rankNum": 27,
@@ -651,12 +631,12 @@
       "nameCn": "刘一一",
       "country": "CN",
       "total": "+14",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "75",
         "77",
         "75",
-        "30"
+        "34"
       ],
       "startHole": 1,
       "isCut": false,
@@ -684,8 +664,8 @@
     },
     {
       "playerCode": "392342",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T31",
+      "rankNum": 31,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
@@ -703,9 +683,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392247",
+      "pos": "T31",
+      "rankNum": 31,
+      "nameKr": "염돈웅",
+      "nameEn": "YOUM Donwoong",
+      "nameCn": "廉敦雄",
+      "country": "KR",
+      "total": "+15",
+      "thru": "8",
+      "rounds": [
+        "76",
+        "74",
+        "78",
+        "34"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392246",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T31",
+      "rankNum": 31,
       "nameKr": "이성훈",
       "nameEn": "LEE Sunghoon",
       "nameCn": "李成勋",
@@ -724,8 +724,8 @@
     },
     {
       "playerCode": "392450",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T31",
+      "rankNum": 31,
       "nameKr": "최나연",
       "nameEn": "CHOI Nayeon",
       "nameCn": "崔罗莲",
@@ -771,12 +771,12 @@
       "nameCn": "李美香",
       "country": "KR",
       "total": "+16",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "77",
         "75",
         "76",
-        "31"
+        "35"
       ],
       "startHole": 1,
       "isCut": false,
