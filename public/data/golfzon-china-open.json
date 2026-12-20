@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 13:49 MYT",
+  "updatedAt": "2026-12-20 13:50 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -603,6 +603,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392279",
+      "pos": "T27",
+      "rankNum": 27,
+      "nameKr": "WALLIS Barnes",
+      "nameEn": "WALLIS Barnes",
+      "nameCn": "沃利斯·巴恩斯",
+      "country": "GB-ENG",
+      "total": "+15",
+      "thru": "16",
+      "rounds": [
+        "79",
+        "77",
+        "74",
+        "64"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392248",
       "pos": "T27",
       "rankNum": 27,
@@ -683,29 +703,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392279",
-      "pos": "T32",
-      "rankNum": 32,
-      "nameKr": "WALLIS Barnes",
-      "nameEn": "WALLIS Barnes",
-      "nameCn": "沃利斯·巴恩斯",
-      "country": "GB-ENG",
-      "total": "+16",
-      "thru": "15",
-      "rounds": [
-        "79",
-        "77",
-        "74",
-        "61"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392342",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
@@ -724,8 +724,8 @@
     },
     {
       "playerCode": "392464",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "유일일",
       "nameEn": "LIU Yiyi",
       "nameCn": "刘一一",
@@ -791,12 +791,12 @@
       "nameCn": "崔罗莲",
       "country": "KR",
       "total": "+18",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "80",
         "75",
         "75",
-        "63"
+        "67"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1111,12 +1111,12 @@
       "nameCn": "巴罗斯・布兰登",
       "country": "US",
       "total": "+26",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "75",
         "80",
         "75",
-        "71"
+        "75"
       ],
       "startHole": 10,
       "isCut": false,
