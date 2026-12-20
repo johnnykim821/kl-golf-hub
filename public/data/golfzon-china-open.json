@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 11:50 MYT",
+  "updatedAt": "2026-12-20 11:52 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -583,26 +583,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392333",
-      "pos": "T26",
-      "rankNum": 26,
-      "nameKr": "이윤신",
-      "nameEn": "YI Yinchen",
-      "nameCn": "伊胤臣",
-      "country": "CN",
-      "total": "+13",
-      "thru": "6",
-      "rounds": [
-        "78",
-        "77",
-        "75",
-        "22"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392450",
       "pos": "T26",
       "rankNum": 26,
@@ -624,8 +604,8 @@
     },
     {
       "playerCode": "392470",
-      "pos": "T29",
-      "rankNum": 29,
+      "pos": "T28",
+      "rankNum": 28,
       "nameKr": "곽채죽",
       "nameEn": "GUO Caizhu",
       "nameCn": "郭彩竹",
@@ -644,8 +624,8 @@
     },
     {
       "playerCode": "392248",
-      "pos": "T29",
-      "rankNum": 29,
+      "pos": "T28",
+      "rankNum": 28,
       "nameKr": "서하빈",
       "nameEn": "SUH Habin",
       "nameCn": "徐河彬",
@@ -664,8 +644,8 @@
     },
     {
       "playerCode": "392452",
-      "pos": "T29",
-      "rankNum": 29,
+      "pos": "T28",
+      "rankNum": 28,
       "nameKr": "이미향",
       "nameEn": "LEE Mihyang",
       "nameCn": "李美香",
@@ -684,8 +664,8 @@
     },
     {
       "playerCode": "392305",
-      "pos": "T29",
-      "rankNum": 29,
+      "pos": "T28",
+      "rankNum": 28,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
       "nameCn": "沈楠楠",
@@ -704,8 +684,8 @@
     },
     {
       "playerCode": "392457",
-      "pos": "T33",
-      "rankNum": 33,
+      "pos": "T32",
+      "rankNum": 32,
       "nameKr": "PATCHARAJUTAR Kongkraphan",
       "nameEn": "PATCHARAJUTAR Kongkraphan",
       "nameCn": "孔卡潘・帕查拉朱达",
@@ -723,9 +703,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392343",
+      "pos": "T32",
+      "rankNum": 32,
+      "nameKr": "무적",
+      "nameEn": "WU Di2",
+      "nameCn": "武迪",
+      "country": "CN",
+      "total": "+15",
+      "thru": "7",
+      "rounds": [
+        "82",
+        "78",
+        "71",
+        "27"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392313",
-      "pos": "T33",
-      "rankNum": 33,
+      "pos": "T32",
+      "rankNum": 32,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
@@ -744,19 +744,39 @@
     },
     {
       "playerCode": "392246",
-      "pos": "T33",
-      "rankNum": 33,
+      "pos": "T32",
+      "rankNum": 32,
       "nameKr": "이성훈",
       "nameEn": "LEE Sunghoon",
       "nameCn": "李成勋",
       "country": "KR",
       "total": "+15",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
         "77",
         "72",
         "81",
-        "24"
+        "28"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392333",
+      "pos": "T32",
+      "rankNum": 32,
+      "nameKr": "이윤신",
+      "nameEn": "YI Yinchen",
+      "nameCn": "伊胤臣",
+      "country": "CN",
+      "total": "+15",
+      "thru": "7",
+      "rounds": [
+        "78",
+        "77",
+        "75",
+        "28"
       ],
       "startHole": 10,
       "isCut": false,
@@ -764,8 +784,8 @@
     },
     {
       "playerCode": "392279",
-      "pos": "T36",
-      "rankNum": 36,
+      "pos": "T37",
+      "rankNum": 37,
       "nameKr": "WALLIS Barnes",
       "nameEn": "WALLIS Barnes",
       "nameCn": "沃利斯·巴恩斯",
@@ -784,8 +804,8 @@
     },
     {
       "playerCode": "392342",
-      "pos": "T36",
-      "rankNum": 36,
+      "pos": "T37",
+      "rankNum": 37,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
@@ -803,29 +823,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392343",
-      "pos": "T36",
-      "rankNum": 36,
-      "nameKr": "무적",
-      "nameEn": "WU Di2",
-      "nameCn": "武迪",
-      "country": "CN",
-      "total": "+16",
-      "thru": "6",
-      "rounds": [
-        "82",
-        "78",
-        "71",
-        "24"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392262",
-      "pos": "T36",
-      "rankNum": 36,
+      "pos": "T37",
+      "rankNum": 37,
       "nameKr": "장유빈",
       "nameEn": "JANG Yubin",
       "nameCn": "张裕彬",
