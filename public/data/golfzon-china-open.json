@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 11:55 MYT",
+  "updatedAt": "2026-12-20 11:56 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -451,12 +451,12 @@
       "nameCn": "洪孙达",
       "country": "SG",
       "total": "+9",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "73",
         "80",
         "74",
-        "14"
+        "18"
       ],
       "startHole": 1,
       "isCut": false,
@@ -531,12 +531,12 @@
       "nameCn": "刘一一",
       "country": "CN",
       "total": "+11",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "75",
         "77",
         "75",
-        "16"
+        "20"
       ],
       "startHole": 1,
       "isCut": false,
@@ -563,28 +563,8 @@
       "isStar": false
     },
     {
-      "playerCode": "392247",
-      "pos": "T26",
-      "rankNum": 26,
-      "nameKr": "염돈웅",
-      "nameEn": "YOUM Donwoong",
-      "nameCn": "廉敦雄",
-      "country": "KR",
-      "total": "+13",
-      "thru": "4",
-      "rounds": [
-        "76",
-        "74",
-        "78",
-        "17"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392450",
-      "pos": "T26",
+      "pos": "26",
       "rankNum": 26,
       "nameKr": "최나연",
       "nameEn": "CHOI Nayeon",
@@ -604,8 +584,8 @@
     },
     {
       "playerCode": "392470",
-      "pos": "T28",
-      "rankNum": 28,
+      "pos": "T27",
+      "rankNum": 27,
       "nameKr": "곽채죽",
       "nameEn": "GUO Caizhu",
       "nameCn": "郭彩竹",
@@ -624,8 +604,8 @@
     },
     {
       "playerCode": "392248",
-      "pos": "T28",
-      "rankNum": 28,
+      "pos": "T27",
+      "rankNum": 27,
       "nameKr": "서하빈",
       "nameEn": "SUH Habin",
       "nameCn": "徐河彬",
@@ -643,29 +623,29 @@
       "isStar": false
     },
     {
-      "playerCode": "392452",
-      "pos": "T28",
-      "rankNum": 28,
-      "nameKr": "이미향",
-      "nameEn": "LEE Mihyang",
-      "nameCn": "李美香",
+      "playerCode": "392247",
+      "pos": "T27",
+      "rankNum": 27,
+      "nameKr": "염돈웅",
+      "nameEn": "YOUM Donwoong",
+      "nameCn": "廉敦雄",
       "country": "KR",
       "total": "+14",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
-        "77",
-        "75",
         "76",
-        "18"
+        "74",
+        "78",
+        "22"
       ],
       "startHole": 1,
       "isCut": false,
-      "isStar": true
+      "isStar": false
     },
     {
       "playerCode": "392305",
-      "pos": "T28",
-      "rankNum": 28,
+      "pos": "T27",
+      "rankNum": 27,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
       "nameCn": "沈楠楠",
@@ -684,8 +664,8 @@
     },
     {
       "playerCode": "392457",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T31",
+      "rankNum": 31,
       "nameKr": "PATCHARAJUTAR Kongkraphan",
       "nameEn": "PATCHARAJUTAR Kongkraphan",
       "nameCn": "孔卡潘・帕查拉朱达",
@@ -704,8 +684,8 @@
     },
     {
       "playerCode": "392343",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T31",
+      "rankNum": 31,
       "nameKr": "무적",
       "nameEn": "WU Di2",
       "nameCn": "武迪",
@@ -724,8 +704,8 @@
     },
     {
       "playerCode": "392313",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T31",
+      "rankNum": 31,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
@@ -743,9 +723,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392452",
+      "pos": "T31",
+      "rankNum": 31,
+      "nameKr": "이미향",
+      "nameEn": "LEE Mihyang",
+      "nameCn": "李美香",
+      "country": "KR",
+      "total": "+15",
+      "thru": "5",
+      "rounds": [
+        "77",
+        "75",
+        "76",
+        "23"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392246",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T31",
+      "rankNum": 31,
       "nameKr": "이성훈",
       "nameEn": "LEE Sunghoon",
       "nameCn": "李成勋",
@@ -764,8 +764,8 @@
     },
     {
       "playerCode": "392333",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T31",
+      "rankNum": 31,
       "nameKr": "이윤신",
       "nameEn": "YI Yinchen",
       "nameCn": "伊胤臣",
