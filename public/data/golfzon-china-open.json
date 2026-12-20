@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 15:06 MYT",
+  "updatedAt": "2026-12-20 15:07 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -311,12 +311,12 @@
       "nameCn": "沈贤佑",
       "country": "KR",
       "total": "+5",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "71",
         "74",
         "76",
-        "59"
+        "63"
       ],
       "startHole": 1,
       "isCut": false,
@@ -331,12 +331,12 @@
       "nameCn": "崔胜彬",
       "country": "KR",
       "total": "+5",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "78",
         "73",
         "71",
-        "58"
+        "62"
       ],
       "startHole": 1,
       "isCut": false,
@@ -411,12 +411,12 @@
       "nameCn": "柳孝珠",
       "country": "KR",
       "total": "+9",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "78",
         "70",
         "75",
-        "61"
+        "65"
       ],
       "startHole": 1,
       "isCut": false,
@@ -631,12 +631,12 @@
       "nameCn": "金子豪",
       "country": "CN",
       "total": "+16",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "78",
         "72",
         "72",
-        "69"
+        "73"
       ],
       "startHole": 1,
       "isCut": false,
@@ -823,6 +823,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392448",
+      "pos": "T37",
+      "rankNum": 37,
+      "nameKr": "이주미",
+      "nameEn": "LEE Joomi",
+      "nameCn": "李珠美",
+      "country": "KR",
+      "total": "+21",
+      "thru": "17",
+      "rounds": [
+        "86",
+        "74",
+        "77",
+        "67"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392317",
       "pos": "T37",
       "rankNum": 37,
@@ -844,8 +864,8 @@
     },
     {
       "playerCode": "392313",
-      "pos": "T40",
-      "rankNum": 40,
+      "pos": "T41",
+      "rankNum": 41,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
@@ -864,8 +884,8 @@
     },
     {
       "playerCode": "392465",
-      "pos": "T40",
-      "rankNum": 40,
+      "pos": "T41",
+      "rankNum": 41,
       "nameKr": "이유선",
       "nameEn": "LI Weixuan",
       "nameCn": "李维瑄",
@@ -883,29 +903,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392448",
-      "pos": "T40",
-      "rankNum": 40,
-      "nameKr": "이주미",
-      "nameEn": "LEE Joomi",
-      "nameCn": "李珠美",
-      "country": "KR",
-      "total": "+22",
-      "thru": "16",
-      "rounds": [
-        "86",
-        "74",
-        "77",
-        "64"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392305",
-      "pos": "T40",
-      "rankNum": 40,
+      "pos": "T41",
+      "rankNum": 41,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
       "nameCn": "沈楠楠",
@@ -984,7 +984,7 @@
     },
     {
       "playerCode": "392286",
-      "pos": "T47",
+      "pos": "47",
       "rankNum": 47,
       "nameKr": "BARROWS Brandon",
       "nameEn": "BARROWS Brandon",
@@ -1003,29 +1003,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392300",
-      "pos": "T47",
-      "rankNum": 47,
-      "nameKr": "조지우",
-      "nameEn": "ZHAO Zhiyu",
-      "nameCn": "赵祉瑀",
-      "country": "CN",
-      "total": "+26",
-      "thru": "16",
-      "rounds": [
-        "84",
-        "76",
-        "76",
-        "69"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392461",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "요코미네 사쿠라",
       "nameEn": "YOKOMINE Sakura",
       "nameCn": "横峯樱",
@@ -1044,8 +1024,8 @@
     },
     {
       "playerCode": "392326",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "이통훈",
       "nameEn": "LI Tongxun",
       "nameCn": "李统勋",
@@ -1064,8 +1044,8 @@
     },
     {
       "playerCode": "392373",
-      "pos": "T49",
-      "rankNum": 49,
+      "pos": "T48",
+      "rankNum": 48,
       "nameKr": "조아위",
       "nameEn": "ZHAO Yawei",
       "nameCn": "赵亚威",
@@ -1083,6 +1063,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392300",
+      "pos": "T48",
+      "rankNum": 48,
+      "nameKr": "조지우",
+      "nameEn": "ZHAO Zhiyu",
+      "nameCn": "赵祉瑀",
+      "country": "CN",
+      "total": "+27",
+      "thru": "17",
+      "rounds": [
+        "84",
+        "76",
+        "76",
+        "74"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392372",
       "pos": "T52",
       "rankNum": 52,
@@ -1091,12 +1091,12 @@
       "nameCn": "元天",
       "country": "CN",
       "total": "+28",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "77",
         "81",
         "79",
-        "70"
+        "74"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1117,26 +1117,6 @@
         "74",
         "82",
         "62"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392266",
-      "pos": "T54",
-      "rankNum": 54,
-      "nameKr": "SADOM Kaewkanjana",
-      "nameEn": "SADOM Kaewkanjana",
-      "nameCn": "考坎亚纳·沙多姆",
-      "country": "TH",
-      "total": "+30",
-      "thru": "16",
-      "rounds": [
-        "80",
-        "80",
-        "76",
-        "73"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1177,6 +1157,26 @@
         "80",
         "85",
         "55"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392266",
+      "pos": "56",
+      "rankNum": 56,
+      "nameKr": "SADOM Kaewkanjana",
+      "nameEn": "SADOM Kaewkanjana",
+      "nameCn": "考坎亚纳·沙多姆",
+      "country": "TH",
+      "total": "+31",
+      "thru": "17",
+      "rounds": [
+        "80",
+        "80",
+        "76",
+        "78"
       ],
       "startHole": 10,
       "isCut": false,
