@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 14:40 MYT",
+  "updatedAt": "2026-12-20 14:41 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -163,8 +163,28 @@
       "isStar": false
     },
     {
+      "playerCode": "392261",
+      "pos": "T6",
+      "rankNum": 6,
+      "nameKr": "임성재",
+      "nameEn": "IM Sungjae",
+      "nameCn": "任成宰",
+      "country": "KR",
+      "total": "+3",
+      "thru": "12",
+      "rounds": [
+        "74",
+        "72",
+        "74",
+        "46"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392368",
-      "pos": "6",
+      "pos": "T6",
       "rankNum": 6,
       "nameKr": "팽박",
       "nameEn": "PENG Bo",
@@ -183,29 +203,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392458",
-      "pos": "T7",
-      "rankNum": 7,
-      "nameKr": "JARAVEE Boonchant",
-      "nameEn": "JARAVEE Boonchant",
-      "nameCn": "布昌特・贾拉维",
-      "country": "TH",
-      "total": "+4",
-      "thru": "11",
-      "rounds": [
-        "70",
-        "74",
-        "75",
-        "45"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392259",
-      "pos": "T7",
-      "rankNum": 7,
+      "pos": "T8",
+      "rankNum": 8,
       "nameKr": "김찬우",
       "nameEn": "KIM Chanwoo",
       "nameCn": "金灿宇",
@@ -224,39 +224,19 @@
     },
     {
       "playerCode": "392453",
-      "pos": "T7",
-      "rankNum": 7,
+      "pos": "T8",
+      "rankNum": 8,
       "nameKr": "이동은",
       "nameEn": "LEE Dongeun",
       "nameCn": "李东恩",
       "country": "KR",
       "total": "+4",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "77",
         "72",
         "70",
-        "45"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
-      "playerCode": "392261",
-      "pos": "T7",
-      "rankNum": 7,
-      "nameKr": "임성재",
-      "nameEn": "IM Sungjae",
-      "nameCn": "任成宰",
-      "country": "KR",
-      "total": "+4",
-      "thru": "11",
-      "rounds": [
-        "74",
-        "72",
-        "74",
-        "44"
+        "48"
       ],
       "startHole": 1,
       "isCut": false,
@@ -264,8 +244,8 @@
     },
     {
       "playerCode": "392257",
-      "pos": "T7",
-      "rankNum": 7,
+      "pos": "T8",
+      "rankNum": 8,
       "nameKr": "최승빈",
       "nameEn": "CHOI Seungbin",
       "nameCn": "崔胜彬",
@@ -283,9 +263,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392458",
+      "pos": "T11",
+      "rankNum": 11,
+      "nameKr": "JARAVEE Boonchant",
+      "nameEn": "JARAVEE Boonchant",
+      "nameCn": "布昌特・贾拉维",
+      "country": "TH",
+      "total": "+5",
+      "thru": "12",
+      "rounds": [
+        "70",
+        "74",
+        "75",
+        "49"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392250",
-      "pos": "T12",
-      "rankNum": 12,
+      "pos": "T11",
+      "rankNum": 11,
       "nameKr": "심현우",
       "nameEn": "SIM Hyunwoo",
       "nameCn": "沈贤佑",
@@ -304,19 +304,19 @@
     },
     {
       "playerCode": "392473",
-      "pos": "T12",
-      "rankNum": 12,
+      "pos": "T11",
+      "rankNum": 11,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
       "nameCn": "王梓萱",
       "country": "CN",
       "total": "+5",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "77",
         "74",
         "69",
-        "45"
+        "48"
       ],
       "startHole": 1,
       "isCut": false,
@@ -324,8 +324,8 @@
     },
     {
       "playerCode": "392442",
-      "pos": "T12",
-      "rankNum": 12,
+      "pos": "T11",
+      "rankNum": 11,
       "nameKr": "지한솔",
       "nameEn": "JI Hansol",
       "nameCn": "池韩率",
@@ -344,8 +344,8 @@
     },
     {
       "playerCode": "392449",
-      "pos": "T12",
-      "rankNum": 12,
+      "pos": "T11",
+      "rankNum": 11,
       "nameKr": "황유민",
       "nameEn": "HWANG Youmin",
       "nameCn": "黄裕敏",
