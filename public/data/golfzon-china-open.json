@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 13:34 MYT",
+  "updatedAt": "2026-12-20 13:35 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -463,6 +463,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392319",
+      "pos": "T20",
+      "rankNum": 20,
+      "nameKr": "강정안",
+      "nameEn": "KANG Jing'an",
+      "nameCn": "康静安",
+      "country": "CN",
+      "total": "+11",
+      "thru": "12",
+      "rounds": [
+        "77",
+        "77",
+        "73",
+        "47"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392447",
       "pos": "T20",
       "rankNum": 20,
@@ -497,26 +517,6 @@
         "74",
         "75",
         "46"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392319",
-      "pos": "23",
-      "rankNum": 23,
-      "nameKr": "강정안",
-      "nameEn": "KANG Jing'an",
-      "nameCn": "康静安",
-      "country": "CN",
-      "total": "+12",
-      "thru": "11",
-      "rounds": [
-        "77",
-        "77",
-        "73",
-        "45"
       ],
       "startHole": 1,
       "isCut": false,
@@ -731,12 +731,12 @@
       "nameCn": "沃利斯·巴恩斯",
       "country": "GB-ENG",
       "total": "+16",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "79",
         "77",
         "74",
-        "58"
+        "61"
       ],
       "startHole": 10,
       "isCut": false,
@@ -791,12 +791,12 @@
       "nameCn": "崔罗莲",
       "country": "KR",
       "total": "+18",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "80",
         "75",
         "75",
-        "60"
+        "63"
       ],
       "startHole": 10,
       "isCut": false,
@@ -883,28 +883,8 @@
       "isStar": false
     },
     {
-      "playerCode": "392286",
-      "pos": "T42",
-      "rankNum": 42,
-      "nameKr": "BARROWS Brandon",
-      "nameEn": "BARROWS Brandon",
-      "nameCn": "巴罗斯・布兰登",
-      "country": "US",
-      "total": "+21",
-      "thru": "14",
-      "rounds": [
-        "75",
-        "80",
-        "75",
-        "63"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392465",
-      "pos": "T42",
+      "pos": "42",
       "rankNum": 42,
       "nameKr": "이유선",
       "nameEn": "LI Weixuan",
@@ -924,8 +904,8 @@
     },
     {
       "playerCode": "392459",
-      "pos": "T44",
-      "rankNum": 44,
+      "pos": "T43",
+      "rankNum": 43,
       "nameKr": "FLORENCE Yvon Bisera",
       "nameEn": "FLORENCE Yvon Bisera",
       "nameCn": "比塞拉・弗洛伦斯・伊冯",
@@ -944,8 +924,8 @@
     },
     {
       "playerCode": "392448",
-      "pos": "T44",
-      "rankNum": 44,
+      "pos": "T43",
+      "rankNum": 43,
       "nameKr": "이주미",
       "nameEn": "LEE Joomi",
       "nameCn": "李珠美",
@@ -964,8 +944,8 @@
     },
     {
       "playerCode": "392317",
-      "pos": "T44",
-      "rankNum": 44,
+      "pos": "T43",
+      "rankNum": 43,
       "nameKr": "정의",
       "nameEn": "DING Yi",
       "nameCn": "丁毅",
@@ -984,8 +964,8 @@
     },
     {
       "playerCode": "392456",
-      "pos": "T47",
-      "rankNum": 47,
+      "pos": "T46",
+      "rankNum": 46,
       "nameKr": "Ji Yuai",
       "nameEn": "Ji Yuai",
       "nameCn": "纪钰爱",
@@ -1004,8 +984,8 @@
     },
     {
       "playerCode": "392461",
-      "pos": "T47",
-      "rankNum": 47,
+      "pos": "T46",
+      "rankNum": 46,
       "nameKr": "요코미네 사쿠라",
       "nameEn": "YOKOMINE Sakura",
       "nameCn": "横峯樱",
@@ -1024,8 +1004,8 @@
     },
     {
       "playerCode": "392326",
-      "pos": "T47",
-      "rankNum": 47,
+      "pos": "T46",
+      "rankNum": 46,
       "nameKr": "이통훈",
       "nameEn": "LI Tongxun",
       "nameCn": "李统勋",
@@ -1044,8 +1024,8 @@
     },
     {
       "playerCode": "392373",
-      "pos": "T47",
-      "rankNum": 47,
+      "pos": "T46",
+      "rankNum": 46,
       "nameKr": "조아위",
       "nameEn": "ZHAO Yawei",
       "nameCn": "赵亚威",
@@ -1064,8 +1044,8 @@
     },
     {
       "playerCode": "392266",
-      "pos": "T51",
-      "rankNum": 51,
+      "pos": "T50",
+      "rankNum": 50,
       "nameKr": "SADOM Kaewkanjana",
       "nameEn": "SADOM Kaewkanjana",
       "nameCn": "考坎亚纳·沙多姆",
@@ -1084,8 +1064,8 @@
     },
     {
       "playerCode": "392318",
-      "pos": "T51",
-      "rankNum": 51,
+      "pos": "T50",
+      "rankNum": 50,
       "nameKr": "왕효례",
       "nameEn": "WANG Xiaoli",
       "nameCn": "王孝礼",
@@ -1104,8 +1084,8 @@
     },
     {
       "playerCode": "392372",
-      "pos": "T51",
-      "rankNum": 51,
+      "pos": "T50",
+      "rankNum": 50,
       "nameKr": "위안일",
       "nameEn": "YUAN Tian",
       "nameCn": "元天",
@@ -1124,8 +1104,8 @@
     },
     {
       "playerCode": "392300",
-      "pos": "T51",
-      "rankNum": 51,
+      "pos": "T50",
+      "rankNum": 50,
       "nameKr": "조지우",
       "nameEn": "ZHAO Zhiyu",
       "nameCn": "赵祉瑀",
@@ -1143,9 +1123,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392286",
+      "pos": "T54",
+      "rankNum": 54,
+      "nameKr": "BARROWS Brandon",
+      "nameEn": "BARROWS Brandon",
+      "nameCn": "巴罗斯・布兰登",
+      "country": "US",
+      "total": "+26",
+      "thru": "15",
+      "rounds": [
+        "75",
+        "80",
+        "75",
+        "71"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392455",
-      "pos": "55",
-      "rankNum": 55,
+      "pos": "T54",
+      "rankNum": 54,
       "nameKr": "슈이 샹",
       "nameEn": "Sui Xiang",
       "nameCn": "隋响",
