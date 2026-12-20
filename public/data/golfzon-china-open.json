@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 10:57 MYT",
+  "updatedAt": "2026-12-20 10:58 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -711,36 +711,16 @@
       "nameCn": "崔罗莲",
       "country": "KR",
       "total": "+14",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "80",
         "75",
         "75",
-        "8"
+        "11"
       ],
       "startHole": 10,
       "isCut": false,
       "isStar": true
-    },
-    {
-      "playerCode": "392286",
-      "pos": "T34",
-      "rankNum": 34,
-      "nameKr": "BARROWS Brandon",
-      "nameEn": "BARROWS Brandon",
-      "nameCn": "巴罗斯・布兰登",
-      "country": "US",
-      "total": "+15",
-      "thru": "2",
-      "rounds": [
-        "75",
-        "80",
-        "75",
-        "9"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
     },
     {
       "playerCode": "392457",
@@ -771,12 +751,12 @@
       "nameCn": "沃利斯·巴恩斯",
       "country": "GB-ENG",
       "total": "+15",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "79",
         "77",
         "74",
-        "9"
+        "12"
       ],
       "startHole": 10,
       "isCut": false,
@@ -883,9 +863,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392286",
+      "pos": "T41",
+      "rankNum": 41,
+      "nameKr": "BARROWS Brandon",
+      "nameEn": "BARROWS Brandon",
+      "nameCn": "巴罗斯・布兰登",
+      "country": "US",
+      "total": "+16",
+      "thru": "3",
+      "rounds": [
+        "75",
+        "80",
+        "75",
+        "13"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392313",
-      "pos": "42",
-      "rankNum": 42,
+      "pos": "T41",
+      "rankNum": 41,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
