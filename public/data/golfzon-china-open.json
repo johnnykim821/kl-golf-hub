@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 11:25 MYT",
+  "updatedAt": "2026-12-20 11:26 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -464,7 +464,7 @@
     },
     {
       "playerCode": "392267",
-      "pos": "T21",
+      "pos": "21",
       "rankNum": 21,
       "nameKr": "RYAN Ang",
       "nameEn": "RYAN Ang",
@@ -483,44 +483,44 @@
       "isStar": false
     },
     {
-      "playerCode": "392451",
-      "pos": "T21",
-      "rankNum": 21,
-      "nameKr": "최운정",
-      "nameEn": "CHOI Chella",
-      "nameCn": "崔芸精",
-      "country": "KR",
-      "total": "+9",
-      "thru": "1",
-      "rounds": [
-        "72",
-        "76",
-        "77",
-        "4"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392289",
-      "pos": "23",
-      "rankNum": 23,
+      "pos": "T22",
+      "rankNum": 22,
       "nameKr": "자오쯔쉬",
       "nameEn": "ZHAO Zixu",
       "nameCn": "赵梓旭",
       "country": "CN",
       "total": "+10",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "76",
         "74",
         "75",
-        "5"
+        "10"
       ],
       "startHole": 1,
       "isCut": false,
       "isStar": false
+    },
+    {
+      "playerCode": "392451",
+      "pos": "T22",
+      "rankNum": 22,
+      "nameKr": "최운정",
+      "nameEn": "CHOI Chella",
+      "nameCn": "崔芸精",
+      "country": "KR",
+      "total": "+10",
+      "thru": "2",
+      "rounds": [
+        "72",
+        "76",
+        "77",
+        "10"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
     },
     {
       "playerCode": "392319",
@@ -531,12 +531,12 @@
       "nameCn": "康静安",
       "country": "CN",
       "total": "+11",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "77",
         "77",
         "73",
-        "4"
+        "9"
       ],
       "startHole": 1,
       "isCut": false,
@@ -611,12 +611,12 @@
       "nameCn": "沈楠楠",
       "country": "CN",
       "total": "+13",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "77",
         "79",
         "71",
-        "6"
+        "11"
       ],
       "startHole": 1,
       "isCut": false,
