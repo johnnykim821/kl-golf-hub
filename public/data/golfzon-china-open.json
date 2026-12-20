@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 12:26 MYT",
+  "updatedAt": "2026-12-20 12:27 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -323,6 +323,26 @@
       "isStar": true
     },
     {
+      "playerCode": "392257",
+      "pos": "T12",
+      "rankNum": 12,
+      "nameKr": "최승빈",
+      "nameEn": "CHOI Seungbin",
+      "nameCn": "崔胜彬",
+      "country": "KR",
+      "total": "+5",
+      "thru": "4",
+      "rounds": [
+        "78",
+        "73",
+        "71",
+        "15"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392368",
       "pos": "T12",
       "rankNum": 12,
@@ -344,8 +364,8 @@
     },
     {
       "playerCode": "392252",
-      "pos": "T15",
-      "rankNum": 15,
+      "pos": "16",
+      "rankNum": 16,
       "nameKr": "이정웅",
       "nameEn": "LEE Jeong ung",
       "nameCn": "李正雄",
@@ -357,26 +377,6 @@
         "74",
         "74",
         "13"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392257",
-      "pos": "T15",
-      "rankNum": 15,
-      "nameKr": "최승빈",
-      "nameEn": "CHOI Seungbin",
-      "nameCn": "崔胜彬",
-      "country": "KR",
-      "total": "+6",
-      "thru": "4",
-      "rounds": [
-        "78",
-        "73",
-        "71",
-        "16"
       ],
       "startHole": 1,
       "isCut": false,
