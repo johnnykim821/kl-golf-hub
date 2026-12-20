@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 14:51 MYT",
+  "updatedAt": "2026-12-20 14:52 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -491,12 +491,12 @@
       "nameCn": "张裕彬",
       "country": "KR",
       "total": "+12",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "73",
         "87",
         "71",
-        "64"
+        "69"
       ],
       "startHole": 10,
       "isCut": false,
@@ -551,12 +551,12 @@
       "nameCn": "马名睿",
       "country": "CN",
       "total": "+14",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "78",
         "78",
         "75",
-        "66"
+        "71"
       ],
       "startHole": 10,
       "isCut": false,
@@ -863,6 +863,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392465",
+      "pos": "T40",
+      "rankNum": 40,
+      "nameKr": "이유선",
+      "nameEn": "LI Weixuan",
+      "nameCn": "李维瑄",
+      "country": "CN",
+      "total": "+22",
+      "thru": "F",
+      "rounds": [
+        "80",
+        "77",
+        "74",
+        "79"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392448",
       "pos": "T40",
       "rankNum": 40,
@@ -903,26 +923,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392365",
-      "pos": "T40",
-      "rankNum": 40,
-      "nameKr": "하명명",
-      "nameEn": "HE Mingming",
-      "nameCn": "何明明",
-      "country": "CN",
-      "total": "+22",
-      "thru": "17",
-      "rounds": [
-        "78",
-        "78",
-        "75",
-        "74"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392459",
       "pos": "T44",
       "rankNum": 44,
@@ -943,20 +943,20 @@
       "isStar": false
     },
     {
-      "playerCode": "392465",
+      "playerCode": "392365",
       "pos": "T44",
       "rankNum": 44,
-      "nameKr": "이유선",
-      "nameEn": "LI Weixuan",
-      "nameCn": "李维瑄",
+      "nameKr": "하명명",
+      "nameEn": "HE Mingming",
+      "nameCn": "何明明",
       "country": "CN",
       "total": "+23",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
-        "80",
-        "77",
-        "74",
-        "75"
+        "78",
+        "78",
+        "75",
+        "80"
       ],
       "startHole": 10,
       "isCut": false,
