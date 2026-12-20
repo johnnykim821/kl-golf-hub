@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 12:58 MYT",
+  "updatedAt": "2026-12-20 12:59 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -211,12 +211,12 @@
       "nameCn": "布昌特・贾拉维",
       "country": "TH",
       "total": "+4",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "70",
         "74",
         "75",
-        "17"
+        "21"
       ],
       "startHole": 1,
       "isCut": false,
@@ -231,12 +231,12 @@
       "nameCn": "任成宰",
       "country": "KR",
       "total": "+4",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "74",
         "72",
         "74",
-        "16"
+        "20"
       ],
       "startHole": 1,
       "isCut": false,
@@ -251,12 +251,12 @@
       "nameCn": "彭博",
       "country": "CN",
       "total": "+4",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "75",
         "70",
         "75",
-        "20"
+        "23"
       ],
       "startHole": 1,
       "isCut": false,
@@ -291,12 +291,12 @@
       "nameCn": "王梓萱",
       "country": "CN",
       "total": "+5",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "77",
         "74",
         "69",
-        "17"
+        "21"
       ],
       "startHole": 1,
       "isCut": false,
@@ -311,12 +311,12 @@
       "nameCn": "池韩率",
       "country": "KR",
       "total": "+5",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "72",
         "71",
         "77",
-        "21"
+        "24"
       ],
       "startHole": 1,
       "isCut": false,
@@ -351,36 +351,16 @@
       "nameCn": "李东恩",
       "country": "KR",
       "total": "+6",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "77",
         "72",
         "70",
-        "19"
+        "23"
       ],
       "startHole": 1,
       "isCut": false,
       "isStar": true
-    },
-    {
-      "playerCode": "392252",
-      "pos": "T14",
-      "rankNum": 14,
-      "nameKr": "이정웅",
-      "nameEn": "LEE Jeong ung",
-      "nameCn": "李正雄",
-      "country": "KR",
-      "total": "+6",
-      "thru": "5",
-      "rounds": [
-        "73",
-        "74",
-        "74",
-        "21"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
     },
     {
       "playerCode": "392257",
@@ -404,19 +384,19 @@
     },
     {
       "playerCode": "392243",
-      "pos": "18",
-      "rankNum": 18,
+      "pos": "17",
+      "rankNum": 17,
       "nameKr": "이태희",
       "nameEn": "LEE Taehee",
       "nameCn": "李泰熙",
       "country": "KR",
       "total": "+7",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "78",
         "72",
         "71",
-        "22"
+        "25"
       ],
       "startHole": 1,
       "isCut": false,
@@ -424,8 +404,8 @@
     },
     {
       "playerCode": "392265",
-      "pos": "19",
-      "rankNum": 19,
+      "pos": "18",
+      "rankNum": 18,
       "nameKr": "Jin Zihao",
       "nameEn": "Jin Zihao",
       "nameCn": "金子豪",
@@ -444,8 +424,8 @@
     },
     {
       "playerCode": "392267",
-      "pos": "20",
-      "rankNum": 20,
+      "pos": "T19",
+      "rankNum": 19,
       "nameKr": "RYAN Ang",
       "nameEn": "RYAN Ang",
       "nameCn": "洪孙达",
@@ -457,6 +437,26 @@
         "80",
         "74",
         "35"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392252",
+      "pos": "T19",
+      "rankNum": 19,
+      "nameKr": "이정웅",
+      "nameEn": "LEE Jeong ung",
+      "nameCn": "李正雄",
+      "country": "KR",
+      "total": "+10",
+      "thru": "6",
+      "rounds": [
+        "73",
+        "74",
+        "74",
+        "28"
       ],
       "startHole": 1,
       "isCut": false,
