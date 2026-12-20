@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-20 10:41 MYT",
-  "sourceUpdatedAt": "2026-12-19T17:01:13.182487211Z",
+  "updatedAt": "2026-12-20 10:50 MYT",
+  "sourceUpdatedAt": "2026-12-20T02:49:10.095495550Z",
   "gameName": "2026 골프존 차이나 오픈",
-  "status": "before",
+  "status": "live",
   "currentRound": 4,
   "activeScoreRound": 4,
   "scoreRounds": [
@@ -56,7 +56,7 @@
     },
     {
       "roundNo": 4,
-      "status": "before"
+      "status": "live"
     }
   ],
   "cutScore": 60,
@@ -711,12 +711,12 @@
       "nameCn": "崔罗莲",
       "country": "KR",
       "total": "+14",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "80",
         "75",
         "75",
-        "4"
+        "8"
       ],
       "startHole": 10,
       "isCut": false,
@@ -731,12 +731,12 @@
       "nameCn": "巴罗斯・布兰登",
       "country": "US",
       "total": "+15",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "75",
         "80",
         "75",
-        "5"
+        "9"
       ],
       "startHole": 10,
       "isCut": false,
@@ -771,12 +771,12 @@
       "nameCn": "沃利斯·巴恩斯",
       "country": "GB-ENG",
       "total": "+15",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "79",
         "77",
         "74",
-        "5"
+        "9"
       ],
       "startHole": 10,
       "isCut": false,
