@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 12:43 MYT",
+  "updatedAt": "2026-12-20 12:44 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -231,12 +231,12 @@
       "nameCn": "布昌特・贾拉维",
       "country": "TH",
       "total": "+4",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "70",
         "74",
         "75",
-        "13"
+        "17"
       ],
       "startHole": 1,
       "isCut": false,
@@ -263,26 +263,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392473",
-      "pos": "T9",
-      "rankNum": 9,
-      "nameKr": "왕재훤",
-      "nameEn": "WANG Zixuan",
-      "nameCn": "王梓萱",
-      "country": "CN",
-      "total": "+4",
-      "thru": "3",
-      "rounds": [
-        "77",
-        "74",
-        "69",
-        "12"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392261",
       "pos": "T9",
       "rankNum": 9,
@@ -291,12 +271,12 @@
       "nameCn": "任成宰",
       "country": "KR",
       "total": "+4",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "74",
         "72",
         "74",
-        "12"
+        "16"
       ],
       "startHole": 1,
       "isCut": false,
@@ -323,9 +303,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392473",
+      "pos": "T13",
+      "rankNum": 13,
+      "nameKr": "왕재훤",
+      "nameEn": "WANG Zixuan",
+      "nameCn": "王梓萱",
+      "country": "CN",
+      "total": "+5",
+      "thru": "4",
+      "rounds": [
+        "77",
+        "74",
+        "69",
+        "17"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392442",
-      "pos": "T14",
-      "rankNum": 14,
+      "pos": "T13",
+      "rankNum": 13,
       "nameKr": "지한솔",
       "nameEn": "JI Hansol",
       "nameCn": "池韩率",
@@ -344,8 +344,8 @@
     },
     {
       "playerCode": "392257",
-      "pos": "T14",
-      "rankNum": 14,
+      "pos": "T13",
+      "rankNum": 13,
       "nameKr": "최승빈",
       "nameEn": "CHOI Seungbin",
       "nameCn": "崔胜彬",
@@ -363,8 +363,28 @@
       "isStar": false
     },
     {
+      "playerCode": "392453",
+      "pos": "T16",
+      "rankNum": 16,
+      "nameKr": "이동은",
+      "nameEn": "LEE Dongeun",
+      "nameCn": "李东恩",
+      "country": "KR",
+      "total": "+6",
+      "thru": "4",
+      "rounds": [
+        "77",
+        "72",
+        "70",
+        "19"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392252",
-      "pos": "16",
+      "pos": "T16",
       "rankNum": 16,
       "nameKr": "이정웅",
       "nameEn": "LEE Jeong ung",
@@ -383,29 +403,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392453",
-      "pos": "T17",
-      "rankNum": 17,
-      "nameKr": "이동은",
-      "nameEn": "LEE Dongeun",
-      "nameCn": "李东恩",
-      "country": "KR",
-      "total": "+7",
-      "thru": "3",
-      "rounds": [
-        "77",
-        "72",
-        "70",
-        "16"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392243",
-      "pos": "T17",
-      "rankNum": 17,
+      "pos": "18",
+      "rankNum": 18,
       "nameKr": "이태희",
       "nameEn": "LEE Taehee",
       "nameCn": "李泰熙",
