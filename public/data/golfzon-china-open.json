@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 12:24 MYT",
+  "updatedAt": "2026-12-20 12:26 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -70,13 +70,13 @@
       "nameEn": "BAE Yongjun",
       "nameCn": "裴容俊",
       "country": "KR",
-      "total": "-6",
-      "thru": "12:15",
+      "total": "-5",
+      "thru": "1",
       "rounds": [
         "76",
         "69",
         "65",
-        "-"
+        "5"
       ],
       "startHole": 1,
       "isCut": false,
@@ -91,12 +91,12 @@
       "nameCn": "洪贤智",
       "country": "KR",
       "total": "-4",
-      "thru": "12:15",
+      "thru": "1",
       "rounds": [
         "71",
         "72",
         "69",
-        "-"
+        "4"
       ],
       "startHole": 1,
       "isCut": false,
@@ -110,13 +110,13 @@
       "nameEn": "LEE Jinkyung",
       "nameCn": "李真京",
       "country": "KR",
-      "total": "-2",
-      "thru": "12:15",
+      "total": "-3",
+      "thru": "1",
       "rounds": [
         "75",
         "69",
         "70",
-        "-"
+        "3"
       ],
       "startHole": 1,
       "isCut": false,
@@ -124,19 +124,19 @@
     },
     {
       "playerCode": "392259",
-      "pos": "4",
+      "pos": "T4",
       "rankNum": 4,
       "nameKr": "김찬우",
       "nameEn": "KIM Chanwoo",
       "nameCn": "金灿宇",
       "country": "KR",
-      "total": "-1",
-      "thru": "12:15",
+      "total": "E",
+      "thru": "1",
       "rounds": [
         "73",
         "72",
         "70",
-        "-"
+        "5"
       ],
       "startHole": 1,
       "isCut": false,
@@ -144,8 +144,8 @@
     },
     {
       "playerCode": "392242",
-      "pos": "5",
-      "rankNum": 5,
+      "pos": "T4",
+      "rankNum": 4,
       "nameKr": "김홍택",
       "nameEn": "KIM Hongtaek",
       "nameCn": "金洪泽",
@@ -1163,6 +1163,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392372",
+      "pos": "T52",
+      "rankNum": 52,
+      "nameKr": "위안일",
+      "nameEn": "YUAN Tian",
+      "nameCn": "元天",
+      "country": "CN",
+      "total": "+25",
+      "thru": "5",
+      "rounds": [
+        "77",
+        "81",
+        "79",
+        "24"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392316",
       "pos": "T52",
       "rankNum": 52,
@@ -1177,26 +1197,6 @@
         "74",
         "82",
         "8"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392372",
-      "pos": "57",
-      "rankNum": 57,
-      "nameKr": "위안일",
-      "nameEn": "YUAN Tian",
-      "nameCn": "元天",
-      "country": "CN",
-      "total": "+26",
-      "thru": "4",
-      "rounds": [
-        "77",
-        "81",
-        "79",
-        "21"
       ],
       "startHole": 10,
       "isCut": false,
