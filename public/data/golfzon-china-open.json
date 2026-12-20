@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 12:15 MYT",
+  "updatedAt": "2026-12-20 12:16 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -291,12 +291,12 @@
       "nameCn": "沈贤佑",
       "country": "KR",
       "total": "+5",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "71",
         "74",
         "76",
-        "12"
+        "16"
       ],
       "startHole": 1,
       "isCut": false,
@@ -371,12 +371,12 @@
       "nameCn": "崔胜彬",
       "country": "KR",
       "total": "+6",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "78",
         "73",
         "71",
-        "12"
+        "16"
       ],
       "startHole": 1,
       "isCut": false,
@@ -411,12 +411,12 @@
       "nameCn": "金子豪",
       "country": "CN",
       "total": "+8",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "78",
         "72",
         "72",
-        "14"
+        "18"
       ],
       "startHole": 1,
       "isCut": false,
@@ -443,29 +443,9 @@
       "isStar": true
     },
     {
-      "playerCode": "392447",
-      "pos": "20",
-      "rankNum": 20,
-      "nameKr": "유효주",
-      "nameEn": "YOU Hyoju",
-      "nameCn": "柳孝珠",
-      "country": "KR",
-      "total": "+9",
-      "thru": "3",
-      "rounds": [
-        "78",
-        "70",
-        "75",
-        "14"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392267",
-      "pos": "T21",
-      "rankNum": 21,
+      "pos": "T20",
+      "rankNum": 20,
       "nameKr": "RYAN Ang",
       "nameEn": "RYAN Ang",
       "nameCn": "洪孙达",
@@ -484,8 +464,8 @@
     },
     {
       "playerCode": "392319",
-      "pos": "T21",
-      "rankNum": 21,
+      "pos": "T20",
+      "rankNum": 20,
       "nameKr": "강정안",
       "nameEn": "KANG Jing'an",
       "nameCn": "康静安",
@@ -503,9 +483,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392447",
+      "pos": "T22",
+      "rankNum": 22,
+      "nameKr": "유효주",
+      "nameEn": "YOU Hyoju",
+      "nameCn": "柳孝珠",
+      "country": "KR",
+      "total": "+11",
+      "thru": "4",
+      "rounds": [
+        "78",
+        "70",
+        "75",
+        "20"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392289",
-      "pos": "T23",
-      "rankNum": 23,
+      "pos": "T22",
+      "rankNum": 22,
       "nameKr": "자오쯔쉬",
       "nameEn": "ZHAO Zixu",
       "nameCn": "赵梓旭",
@@ -524,8 +524,8 @@
     },
     {
       "playerCode": "392451",
-      "pos": "T23",
-      "rankNum": 23,
+      "pos": "T22",
+      "rankNum": 22,
       "nameKr": "최운정",
       "nameEn": "CHOI Chella",
       "nameCn": "崔芸精",
