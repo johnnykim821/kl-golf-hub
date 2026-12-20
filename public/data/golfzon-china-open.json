@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 12:23 MYT",
+  "updatedAt": "2026-12-20 12:24 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1103,6 +1103,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392249",
+      "pos": "T52",
+      "rankNum": 52,
+      "nameKr": "강승현",
+      "nameEn": "KANG Seung Hyun",
+      "nameCn": "姜承贤",
+      "country": "KR",
+      "total": "+25",
+      "thru": "1",
+      "rounds": [
+        "82",
+        "76",
+        "84",
+        "3"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392455",
       "pos": "T52",
       "rankNum": 52,
@@ -1163,29 +1183,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392249",
-      "pos": "T56",
-      "rankNum": 56,
-      "nameKr": "강승현",
-      "nameEn": "KANG Seung Hyun",
-      "nameCn": "姜承贤",
-      "country": "KR",
-      "total": "+26",
-      "thru": "12:15",
-      "rounds": [
-        "82",
-        "76",
-        "84",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392372",
-      "pos": "T56",
-      "rankNum": 56,
+      "pos": "57",
+      "rankNum": 57,
       "nameKr": "위안일",
       "nameEn": "YUAN Tian",
       "nameCn": "元天",
