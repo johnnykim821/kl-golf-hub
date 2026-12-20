@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 11:05 MYT",
+  "updatedAt": "2026-12-20 11:07 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -643,6 +643,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392465",
+      "pos": "T29",
+      "rankNum": 29,
+      "nameKr": "이유선",
+      "nameEn": "LI Weixuan",
+      "nameCn": "李维瑄",
+      "country": "CN",
+      "total": "+14",
+      "thru": "1",
+      "rounds": [
+        "80",
+        "77",
+        "74",
+        "3"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392333",
       "pos": "T29",
       "rankNum": 29,
@@ -684,8 +704,8 @@
     },
     {
       "playerCode": "392279",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "WALLIS Barnes",
       "nameEn": "WALLIS Barnes",
       "nameCn": "沃利斯·巴恩斯",
@@ -704,8 +724,8 @@
     },
     {
       "playerCode": "392470",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "곽채죽",
       "nameEn": "GUO Caizhu",
       "nameCn": "郭彩竹",
@@ -724,8 +744,8 @@
     },
     {
       "playerCode": "392342",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
@@ -744,8 +764,8 @@
     },
     {
       "playerCode": "392343",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "무적",
       "nameEn": "WU Di2",
       "nameCn": "武迪",
@@ -764,8 +784,8 @@
     },
     {
       "playerCode": "392248",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "서하빈",
       "nameEn": "SUH Habin",
       "nameCn": "徐河彬",
@@ -783,29 +803,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392465",
-      "pos": "T32",
-      "rankNum": 32,
-      "nameKr": "이유선",
-      "nameEn": "LI Weixuan",
-      "nameCn": "李维瑄",
-      "country": "CN",
-      "total": "+15",
-      "thru": "11:00",
-      "rounds": [
-        "80",
-        "77",
-        "74",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392262",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "장유빈",
       "nameEn": "JANG Yubin",
       "nameCn": "张裕彬",
@@ -824,8 +824,8 @@
     },
     {
       "playerCode": "392365",
-      "pos": "T32",
-      "rankNum": 32,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "하명명",
       "nameEn": "HE Mingming",
       "nameCn": "何明明",
