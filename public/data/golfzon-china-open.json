@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 13:55 MYT",
+  "updatedAt": "2026-12-20 13:56 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -451,12 +451,12 @@
       "nameCn": "康静安",
       "country": "CN",
       "total": "+11",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "77",
         "77",
         "73",
-        "47"
+        "52"
       ],
       "startHole": 1,
       "isCut": false,
@@ -484,19 +484,19 @@
     },
     {
       "playerCode": "392289",
-      "pos": "T19",
-      "rankNum": 19,
+      "pos": "22",
+      "rankNum": 22,
       "nameKr": "자오쯔쉬",
       "nameEn": "ZHAO Zixu",
       "nameCn": "赵梓旭",
       "country": "CN",
-      "total": "+11",
-      "thru": "12",
+      "total": "+12",
+      "thru": "13",
       "rounds": [
         "76",
         "74",
         "75",
-        "49"
+        "55"
       ],
       "startHole": 1,
       "isCut": false,
@@ -551,12 +551,12 @@
       "nameCn": "崔芸精",
       "country": "KR",
       "total": "+13",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "72",
         "76",
         "77",
-        "51"
+        "56"
       ],
       "startHole": 1,
       "isCut": false,
@@ -691,12 +691,12 @@
       "nameCn": "沈楠楠",
       "country": "CN",
       "total": "+15",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "77",
         "79",
         "71",
-        "51"
+        "56"
       ],
       "startHole": 1,
       "isCut": false,
