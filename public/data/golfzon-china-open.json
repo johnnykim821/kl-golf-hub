@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 16:06 MYT",
+  "updatedAt": "2026-12-20 16:08 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1131,12 +1131,12 @@
       "nameCn": "蒲禧",
       "country": "CN",
       "total": "+30",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "78",
         "80",
         "85",
-        "70"
+        "75"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1171,12 +1171,12 @@
       "nameCn": "姜承贤",
       "country": "KR",
       "total": "+34",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "82",
         "76",
         "84",
-        "75"
+        "80"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1250,13 +1250,13 @@
       "nameEn": "XU Yongjian",
       "nameCn": "徐永坚",
       "country": "CN",
-      "total": "+39",
-      "thru": "17",
+      "total": "+41",
+      "thru": "F",
       "rounds": [
         "77",
         "83",
         "85",
-        "77"
+        "84"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1271,12 +1271,12 @@
       "nameCn": "王周成",
       "country": "CN",
       "total": "+43",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "87",
         "72",
         "84",
-        "83"
+        "88"
       ],
       "startHole": 10,
       "isCut": true,
