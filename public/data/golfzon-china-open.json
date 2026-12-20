@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 11:11 MYT",
+  "updatedAt": "2026-12-20 11:12 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -771,12 +771,12 @@
       "nameCn": "马名睿",
       "country": "CN",
       "total": "+15",
-      "thru": "11:00",
+      "thru": "1",
       "rounds": [
         "78",
         "78",
         "75",
-        "-"
+        "4"
       ],
       "startHole": 10,
       "isCut": false,
@@ -823,26 +823,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392262",
-      "pos": "T33",
-      "rankNum": 33,
-      "nameKr": "장유빈",
-      "nameEn": "JANG Yubin",
-      "nameCn": "张裕彬",
-      "country": "KR",
-      "total": "+15",
-      "thru": "11:00",
-      "rounds": [
-        "73",
-        "87",
-        "71",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392450",
       "pos": "T33",
       "rankNum": 33,
@@ -871,12 +851,12 @@
       "nameCn": "何明明",
       "country": "CN",
       "total": "+15",
-      "thru": "11:00",
+      "thru": "1",
       "rounds": [
         "78",
         "78",
         "75",
-        "-"
+        "4"
       ],
       "startHole": 10,
       "isCut": false,
@@ -884,8 +864,8 @@
     },
     {
       "playerCode": "392313",
-      "pos": "42",
-      "rankNum": 42,
+      "pos": "41",
+      "rankNum": 41,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
@@ -903,9 +883,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392262",
+      "pos": "T42",
+      "rankNum": 42,
+      "nameKr": "장유빈",
+      "nameEn": "JANG Yubin",
+      "nameCn": "张裕彬",
+      "country": "KR",
+      "total": "+17",
+      "thru": "1",
+      "rounds": [
+        "73",
+        "87",
+        "71",
+        "6"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392360",
-      "pos": "43",
-      "rankNum": 43,
+      "pos": "T42",
+      "rankNum": 42,
       "nameKr": "장주",
       "nameEn": "ZHUANG Zhu",
       "nameCn": "庄主",
