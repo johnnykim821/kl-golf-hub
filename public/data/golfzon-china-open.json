@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 14:34 MYT",
+  "updatedAt": "2026-12-20 14:35 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -464,7 +464,7 @@
     },
     {
       "playerCode": "392319",
-      "pos": "21",
+      "pos": "T21",
       "rankNum": 21,
       "nameKr": "강정안",
       "nameEn": "KANG Jing'an",
@@ -484,19 +484,19 @@
     },
     {
       "playerCode": "392262",
-      "pos": "22",
-      "rankNum": 22,
+      "pos": "T21",
+      "rankNum": 21,
       "nameKr": "장유빈",
       "nameEn": "JANG Yubin",
       "nameCn": "张裕彬",
       "country": "KR",
-      "total": "+13",
-      "thru": "16",
+      "total": "+12",
+      "thru": "17",
       "rounds": [
         "73",
         "87",
         "71",
-        "61"
+        "64"
       ],
       "startHole": 10,
       "isCut": false,
@@ -571,12 +571,12 @@
       "nameCn": "马名睿",
       "country": "CN",
       "total": "+14",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "78",
         "78",
         "75",
-        "62"
+        "66"
       ],
       "startHole": 10,
       "isCut": false,
@@ -911,12 +911,12 @@
       "nameCn": "何明明",
       "country": "CN",
       "total": "+22",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "78",
         "78",
         "75",
-        "70"
+        "74"
       ],
       "startHole": 10,
       "isCut": false,
