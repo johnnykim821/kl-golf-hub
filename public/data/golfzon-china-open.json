@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 12:14 MYT",
+  "updatedAt": "2026-12-20 12:15 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -283,29 +283,9 @@
       "isStar": true
     },
     {
-      "playerCode": "392442",
-      "pos": "T8",
-      "rankNum": 8,
-      "nameKr": "지한솔",
-      "nameEn": "JI Hansol",
-      "nameCn": "池韩率",
-      "country": "KR",
-      "total": "+4",
-      "thru": "2",
-      "rounds": [
-        "72",
-        "71",
-        "77",
-        "9"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392250",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "T12",
+      "rankNum": 12,
       "nameKr": "심현우",
       "nameEn": "SIM Hyunwoo",
       "nameCn": "沈贤佑",
@@ -323,20 +303,40 @@
       "isStar": false
     },
     {
+      "playerCode": "392442",
+      "pos": "T12",
+      "rankNum": 12,
+      "nameKr": "지한솔",
+      "nameEn": "JI Hansol",
+      "nameCn": "池韩率",
+      "country": "KR",
+      "total": "+5",
+      "thru": "3",
+      "rounds": [
+        "72",
+        "71",
+        "77",
+        "13"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392368",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "T12",
+      "rankNum": 12,
       "nameKr": "팽박",
       "nameEn": "PENG Bo",
       "nameCn": "彭博",
       "country": "CN",
       "total": "+5",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "75",
         "70",
         "75",
-        "10"
+        "13"
       ],
       "startHole": 1,
       "isCut": false,
@@ -351,12 +351,12 @@
       "nameCn": "李正雄",
       "country": "KR",
       "total": "+6",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "73",
         "74",
         "74",
-        "10"
+        "13"
       ],
       "startHole": 1,
       "isCut": false,
@@ -384,7 +384,7 @@
     },
     {
       "playerCode": "392453",
-      "pos": "T17",
+      "pos": "17",
       "rankNum": 17,
       "nameKr": "이동은",
       "nameEn": "LEE Dongeun",
@@ -403,29 +403,9 @@
       "isStar": true
     },
     {
-      "playerCode": "392243",
-      "pos": "T17",
-      "rankNum": 17,
-      "nameKr": "이태희",
-      "nameEn": "LEE Taehee",
-      "nameCn": "李泰熙",
-      "country": "KR",
-      "total": "+7",
-      "thru": "2",
-      "rounds": [
-        "78",
-        "72",
-        "71",
-        "11"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392265",
-      "pos": "19",
-      "rankNum": 19,
+      "pos": "T18",
+      "rankNum": 18,
       "nameKr": "Jin Zihao",
       "nameEn": "Jin Zihao",
       "nameCn": "金子豪",
@@ -441,6 +421,26 @@
       "startHole": 1,
       "isCut": false,
       "isStar": false
+    },
+    {
+      "playerCode": "392243",
+      "pos": "T18",
+      "rankNum": 18,
+      "nameKr": "이태희",
+      "nameEn": "LEE Taehee",
+      "nameCn": "李泰熙",
+      "country": "KR",
+      "total": "+8",
+      "thru": "3",
+      "rounds": [
+        "78",
+        "72",
+        "71",
+        "15"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
     },
     {
       "playerCode": "392447",
@@ -731,12 +731,12 @@
       "nameCn": "李成勋",
       "country": "KR",
       "total": "+15",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "77",
         "72",
         "81",
-        "32"
+        "37"
       ],
       "startHole": 10,
       "isCut": false,
@@ -811,12 +811,12 @@
       "nameCn": "伊胤臣",
       "country": "CN",
       "total": "+16",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "78",
         "77",
         "75",
-        "33"
+        "38"
       ],
       "startHole": 10,
       "isCut": false,
@@ -831,12 +831,12 @@
       "nameCn": "武迪",
       "country": "CN",
       "total": "+17",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "82",
         "78",
         "71",
-        "33"
+        "38"
       ],
       "startHole": 10,
       "isCut": false,
