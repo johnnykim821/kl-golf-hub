@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 14:00 MYT",
+  "updatedAt": "2026-12-20 14:02 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -611,12 +611,12 @@
       "nameCn": "沃利斯·巴恩斯",
       "country": "GB-ENG",
       "total": "+15",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "79",
         "77",
         "74",
-        "64"
+        "68"
       ],
       "startHole": 10,
       "isCut": false,
@@ -743,29 +743,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392450",
-      "pos": "35",
-      "rankNum": 35,
-      "nameKr": "최나연",
-      "nameEn": "CHOI Nayeon",
-      "nameCn": "崔罗莲",
-      "country": "KR",
-      "total": "+18",
-      "thru": "16",
-      "rounds": [
-        "80",
-        "75",
-        "75",
-        "67"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392313",
-      "pos": "T36",
-      "rankNum": 36,
+      "pos": "T35",
+      "rankNum": 35,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
@@ -784,8 +764,8 @@
     },
     {
       "playerCode": "392248",
-      "pos": "T36",
-      "rankNum": 36,
+      "pos": "T35",
+      "rankNum": 35,
       "nameKr": "서하빈",
       "nameEn": "SUH Habin",
       "nameCn": "徐河彬",
@@ -801,6 +781,26 @@
       "startHole": 1,
       "isCut": false,
       "isStar": false
+    },
+    {
+      "playerCode": "392450",
+      "pos": "T35",
+      "rankNum": 35,
+      "nameKr": "최나연",
+      "nameEn": "CHOI Nayeon",
+      "nameCn": "崔罗莲",
+      "country": "KR",
+      "total": "+19",
+      "thru": "17",
+      "rounds": [
+        "80",
+        "75",
+        "75",
+        "72"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": true
     },
     {
       "playerCode": "392246",
@@ -1111,12 +1111,12 @@
       "nameCn": "巴罗斯・布兰登",
       "country": "US",
       "total": "+26",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "75",
         "80",
         "75",
-        "75"
+        "79"
       ],
       "startHole": 10,
       "isCut": false,
