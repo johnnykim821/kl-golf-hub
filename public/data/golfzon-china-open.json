@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 11:12 MYT",
+  "updatedAt": "2026-12-20 11:13 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -603,6 +603,26 @@
       "isStar": true
     },
     {
+      "playerCode": "392333",
+      "pos": "T27",
+      "rankNum": 27,
+      "nameKr": "이윤신",
+      "nameEn": "YI Yinchen",
+      "nameCn": "伊胤臣",
+      "country": "CN",
+      "total": "+13",
+      "thru": "3",
+      "rounds": [
+        "78",
+        "77",
+        "75",
+        "10"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392305",
       "pos": "T27",
       "rankNum": 27,
@@ -624,8 +644,8 @@
     },
     {
       "playerCode": "392279",
-      "pos": "T29",
-      "rankNum": 29,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "WALLIS Barnes",
       "nameEn": "WALLIS Barnes",
       "nameCn": "沃利斯·巴恩斯",
@@ -644,19 +664,19 @@
     },
     {
       "playerCode": "392246",
-      "pos": "T29",
-      "rankNum": 29,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "이성훈",
       "nameEn": "LEE Sunghoon",
       "nameCn": "李成勋",
       "country": "KR",
       "total": "+14",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "77",
         "72",
         "81",
-        "8"
+        "11"
       ],
       "startHole": 10,
       "isCut": false,
@@ -664,8 +684,8 @@
     },
     {
       "playerCode": "392465",
-      "pos": "T29",
-      "rankNum": 29,
+      "pos": "T30",
+      "rankNum": 30,
       "nameKr": "이유선",
       "nameEn": "LI Weixuan",
       "nameCn": "李维瑄",
@@ -677,26 +697,6 @@
         "77",
         "74",
         "3"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392333",
-      "pos": "T29",
-      "rankNum": 29,
-      "nameKr": "이윤신",
-      "nameEn": "YI Yinchen",
-      "nameCn": "伊胤臣",
-      "country": "CN",
-      "total": "+14",
-      "thru": "2",
-      "rounds": [
-        "78",
-        "77",
-        "75",
-        "8"
       ],
       "startHole": 10,
       "isCut": false,
@@ -791,12 +791,12 @@
       "nameCn": "武迪",
       "country": "CN",
       "total": "+15",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "82",
         "78",
         "71",
-        "8"
+        "11"
       ],
       "startHole": 10,
       "isCut": false,
