@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 11:56 MYT",
+  "updatedAt": "2026-12-20 11:57 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1071,12 +1071,12 @@
       "nameCn": "赵亚威",
       "country": "CN",
       "total": "+23",
-      "thru": "11:45",
+      "thru": "1",
       "rounds": [
         "77",
         "79",
         "83",
-        "-"
+        "4"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1111,32 +1111,12 @@
       "nameCn": "横峯樱",
       "country": "JP",
       "total": "+24",
-      "thru": "11:45",
+      "thru": "1",
       "rounds": [
         "80",
         "80",
         "80",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392311",
-      "pos": "T52",
-      "rankNum": 52,
-      "nameKr": "후덕건",
-      "nameEn": "HOU Dejian",
-      "nameCn": "侯德建",
-      "country": "CN",
-      "total": "+24",
-      "thru": "11:45",
-      "rounds": [
-        "81",
-        "76",
-        "83",
-        "-"
+        "4"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1144,8 +1124,8 @@
     },
     {
       "playerCode": "392456",
-      "pos": "T55",
-      "rankNum": 55,
+      "pos": "T54",
+      "rankNum": 54,
       "nameKr": "Ji Yuai",
       "nameEn": "Ji Yuai",
       "nameCn": "纪钰爱",
@@ -1164,8 +1144,8 @@
     },
     {
       "playerCode": "392455",
-      "pos": "T55",
-      "rankNum": 55,
+      "pos": "T54",
+      "rankNum": 54,
       "nameKr": "슈이 샹",
       "nameEn": "Sui Xiang",
       "nameCn": "隋响",
@@ -1184,8 +1164,8 @@
     },
     {
       "playerCode": "392316",
-      "pos": "T55",
-      "rankNum": 55,
+      "pos": "T54",
+      "rankNum": 54,
       "nameKr": "위일우",
       "nameEn": "WEI Tianyou",
       "nameCn": "韦天佑",
@@ -1197,6 +1177,26 @@
         "74",
         "82",
         "-"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392311",
+      "pos": "T54",
+      "rankNum": 54,
+      "nameKr": "후덕건",
+      "nameEn": "HOU Dejian",
+      "nameCn": "侯德建",
+      "country": "CN",
+      "total": "+25",
+      "thru": "1",
+      "rounds": [
+        "81",
+        "76",
+        "83",
+        "5"
       ],
       "startHole": 10,
       "isCut": false,
