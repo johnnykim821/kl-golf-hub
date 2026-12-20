@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 12:32 MYT",
+  "updatedAt": "2026-12-20 12:34 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -671,12 +671,12 @@
       "nameCn": "张裕彬",
       "country": "KR",
       "total": "+14",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "73",
         "87",
         "71",
-        "26"
+        "30"
       ],
       "startHole": 10,
       "isCut": false,
@@ -691,12 +691,12 @@
       "nameCn": "马名睿",
       "country": "CN",
       "total": "+15",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "78",
         "78",
         "75",
-        "27"
+        "31"
       ],
       "startHole": 10,
       "isCut": false,
@@ -823,6 +823,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392465",
+      "pos": "T38",
+      "rankNum": 38,
+      "nameKr": "이유선",
+      "nameEn": "LI Weixuan",
+      "nameCn": "李维瑄",
+      "country": "CN",
+      "total": "+17",
+      "thru": "8",
+      "rounds": [
+        "80",
+        "77",
+        "74",
+        "33"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392360",
       "pos": "T38",
       "rankNum": 38,
@@ -851,12 +871,12 @@
       "nameCn": "何明明",
       "country": "CN",
       "total": "+17",
-      "thru": "7",
+      "thru": "8",
       "rounds": [
         "78",
         "78",
         "75",
-        "29"
+        "33"
       ],
       "startHole": 10,
       "isCut": false,
@@ -864,8 +884,8 @@
     },
     {
       "playerCode": "392313",
-      "pos": "T41",
-      "rankNum": 41,
+      "pos": "42",
+      "rankNum": 42,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
@@ -877,26 +897,6 @@
         "72",
         "79",
         "29"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392465",
-      "pos": "T41",
-      "rankNum": 41,
-      "nameKr": "이유선",
-      "nameEn": "LI Weixuan",
-      "nameCn": "李维瑄",
-      "country": "CN",
-      "total": "+18",
-      "thru": "7",
-      "rounds": [
-        "80",
-        "77",
-        "74",
-        "30"
       ],
       "startHole": 10,
       "isCut": false,
