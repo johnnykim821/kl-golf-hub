@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 15:02 MYT",
+  "updatedAt": "2026-12-20 15:03 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -971,12 +971,12 @@
       "nameCn": "纪钰爱",
       "country": "CN",
       "total": "+25",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "77",
         "80",
         "84",
-        "56"
+        "59"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1043,26 +1043,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392316",
-      "pos": "T49",
-      "rankNum": 49,
-      "nameKr": "위일우",
-      "nameEn": "WEI Tianyou",
-      "nameCn": "韦天佑",
-      "country": "CN",
-      "total": "+27",
-      "thru": "14",
-      "rounds": [
-        "85",
-        "74",
-        "82",
-        "58"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392326",
       "pos": "T49",
       "rankNum": 49,
@@ -1103,29 +1083,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392455",
-      "pos": "T53",
-      "rankNum": 53,
-      "nameKr": "슈이 샹",
-      "nameEn": "Sui Xiang",
-      "nameCn": "隋响",
-      "country": "CN",
-      "total": "+28",
-      "thru": "14",
-      "rounds": [
-        "81",
-        "76",
-        "84",
-        "59"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392372",
-      "pos": "T53",
-      "rankNum": 53,
+      "pos": "T52",
+      "rankNum": 52,
       "nameKr": "위안일",
       "nameEn": "YUAN Tian",
       "nameCn": "元天",
@@ -1143,20 +1103,20 @@
       "isStar": false
     },
     {
-      "playerCode": "392318",
-      "pos": "55",
-      "rankNum": 55,
-      "nameKr": "왕효례",
-      "nameEn": "WANG Xiaoli",
-      "nameCn": "王孝礼",
+      "playerCode": "392316",
+      "pos": "T52",
+      "rankNum": 52,
+      "nameKr": "위일우",
+      "nameEn": "WEI Tianyou",
+      "nameCn": "韦天佑",
       "country": "CN",
-      "total": "+29",
-      "thru": "14",
+      "total": "+28",
+      "thru": "15",
       "rounds": [
-        "83",
+        "85",
         "74",
-        "83",
-        "61"
+        "82",
+        "62"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1164,8 +1124,8 @@
     },
     {
       "playerCode": "392266",
-      "pos": "T56",
-      "rankNum": 56,
+      "pos": "T54",
+      "rankNum": 54,
       "nameKr": "SADOM Kaewkanjana",
       "nameEn": "SADOM Kaewkanjana",
       "nameCn": "考坎亚纳·沙多姆",
@@ -1183,9 +1143,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392318",
+      "pos": "T54",
+      "rankNum": 54,
+      "nameKr": "왕효례",
+      "nameEn": "WANG Xiaoli",
+      "nameCn": "王孝礼",
+      "country": "CN",
+      "total": "+30",
+      "thru": "15",
+      "rounds": [
+        "83",
+        "74",
+        "83",
+        "65"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392362",
-      "pos": "T56",
-      "rankNum": 56,
+      "pos": "T54",
+      "rankNum": 54,
       "nameKr": "포희",
       "nameEn": "PU Xi",
       "nameCn": "蒲禧",
@@ -1204,8 +1184,8 @@
     },
     {
       "playerCode": "392311",
-      "pos": "58",
-      "rankNum": 58,
+      "pos": "57",
+      "rankNum": 57,
       "nameKr": "후덕건",
       "nameEn": "HOU Dejian",
       "nameCn": "侯德建",
@@ -1224,8 +1204,8 @@
     },
     {
       "playerCode": "392249",
-      "pos": "59",
-      "rankNum": 59,
+      "pos": "58",
+      "rankNum": 58,
       "nameKr": "강승현",
       "nameEn": "KANG Seung Hyun",
       "nameCn": "姜承贤",
@@ -1237,6 +1217,26 @@
         "76",
         "84",
         "56"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392455",
+      "pos": "59",
+      "rankNum": 59,
+      "nameKr": "슈이 샹",
+      "nameEn": "Sui Xiang",
+      "nameCn": "隋响",
+      "country": "CN",
+      "total": "+35",
+      "thru": "15",
+      "rounds": [
+        "81",
+        "76",
+        "84",
+        "69"
       ],
       "startHole": 10,
       "isCut": false,
