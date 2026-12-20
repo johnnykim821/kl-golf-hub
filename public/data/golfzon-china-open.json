@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 15:57 MYT",
+  "updatedAt": "2026-12-20 15:58 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -196,11 +196,31 @@
         "74",
         "72",
         "74",
-        "62"
+        "66"
       ],
       "startHole": 1,
       "isCut": false,
       "isStar": true
+    },
+    {
+      "playerCode": "392368",
+      "pos": "T6",
+      "rankNum": 6,
+      "nameKr": "팽박",
+      "nameEn": "PENG Bo",
+      "nameCn": "彭博",
+      "country": "CN",
+      "total": "+3",
+      "thru": "F",
+      "rounds": [
+        "75",
+        "70",
+        "75",
+        "71"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
     },
     {
       "playerCode": "392449",
@@ -224,8 +244,8 @@
     },
     {
       "playerCode": "392250",
-      "pos": "T9",
-      "rankNum": 9,
+      "pos": "T10",
+      "rankNum": 10,
       "nameKr": "심현우",
       "nameEn": "SIM Hyunwoo",
       "nameCn": "沈贤佑",
@@ -244,8 +264,8 @@
     },
     {
       "playerCode": "392473",
-      "pos": "T9",
-      "rankNum": 9,
+      "pos": "T10",
+      "rankNum": 10,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
       "nameCn": "王梓萱",
@@ -256,7 +276,7 @@
         "77",
         "74",
         "69",
-        "63"
+        "67"
       ],
       "startHole": 1,
       "isCut": false,
@@ -264,43 +284,23 @@
     },
     {
       "playerCode": "392442",
-      "pos": "T9",
-      "rankNum": 9,
+      "pos": "T10",
+      "rankNum": 10,
       "nameKr": "지한솔",
       "nameEn": "JI Hansol",
       "nameCn": "池韩率",
       "country": "KR",
       "total": "+4",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "72",
         "71",
         "77",
-        "67"
+        "72"
       ],
       "startHole": 1,
       "isCut": false,
       "isStar": true
-    },
-    {
-      "playerCode": "392368",
-      "pos": "T9",
-      "rankNum": 9,
-      "nameKr": "팽박",
-      "nameEn": "PENG Bo",
-      "nameCn": "彭博",
-      "country": "CN",
-      "total": "+4",
-      "thru": "17",
-      "rounds": [
-        "75",
-        "70",
-        "75",
-        "67"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
     },
     {
       "playerCode": "392458",
@@ -316,7 +316,7 @@
         "70",
         "74",
         "75",
-        "65"
+        "69"
       ],
       "startHole": 1,
       "isCut": false,
@@ -336,7 +336,7 @@
         "77",
         "72",
         "70",
-        "65"
+        "70"
       ],
       "startHole": 1,
       "isCut": false,
@@ -391,12 +391,12 @@
       "nameCn": "李泰熙",
       "country": "KR",
       "total": "+7",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "78",
         "72",
         "71",
-        "69"
+        "74"
       ],
       "startHole": 1,
       "isCut": false,
@@ -424,7 +424,7 @@
     },
     {
       "playerCode": "392267",
-      "pos": "19",
+      "pos": "T19",
       "rankNum": 19,
       "nameKr": "RYAN Ang",
       "nameEn": "RYAN Ang",
@@ -443,9 +443,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392252",
+      "pos": "T19",
+      "rankNum": 19,
+      "nameKr": "이정웅",
+      "nameEn": "LEE Jeong ung",
+      "nameCn": "李正雄",
+      "country": "KR",
+      "total": "+11",
+      "thru": "F",
+      "rounds": [
+        "73",
+        "74",
+        "74",
+        "78"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392319",
-      "pos": "T20",
-      "rankNum": 20,
+      "pos": "T21",
+      "rankNum": 21,
       "nameKr": "강정안",
       "nameEn": "KANG Jing'an",
       "nameCn": "康静安",
@@ -463,29 +483,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392252",
-      "pos": "T20",
-      "rankNum": 20,
-      "nameKr": "이정웅",
-      "nameEn": "LEE Jeong ung",
-      "nameCn": "李正雄",
-      "country": "KR",
-      "total": "+12",
-      "thru": "17",
-      "rounds": [
-        "73",
-        "74",
-        "74",
-        "74"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392262",
-      "pos": "T20",
-      "rankNum": 20,
+      "pos": "T21",
+      "rankNum": 21,
       "nameKr": "장유빈",
       "nameEn": "JANG Yubin",
       "nameCn": "张裕彬",
