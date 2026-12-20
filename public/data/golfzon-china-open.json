@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 13:37 MYT",
+  "updatedAt": "2026-12-20 13:39 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -511,12 +511,12 @@
       "nameCn": "赵梓旭",
       "country": "CN",
       "total": "+11",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "76",
         "74",
         "75",
-        "46"
+        "49"
       ],
       "startHole": 1,
       "isCut": false,
@@ -551,12 +551,12 @@
       "nameCn": "崔芸精",
       "country": "KR",
       "total": "+13",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "72",
         "76",
         "77",
-        "48"
+        "51"
       ],
       "startHole": 1,
       "isCut": false,
@@ -711,12 +711,12 @@
       "nameCn": "沈楠楠",
       "country": "CN",
       "total": "+15",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "77",
         "79",
         "71",
-        "48"
+        "51"
       ],
       "startHole": 1,
       "isCut": false,
@@ -751,32 +751,32 @@
       "nameCn": "庄主",
       "country": "CN",
       "total": "+17",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "78",
         "73",
         "82",
-        "45"
+        "48"
       ],
       "startHole": 10,
       "isCut": false,
       "isStar": false
     },
     {
-      "playerCode": "392333",
+      "playerCode": "392246",
       "pos": "T36",
       "rankNum": 36,
-      "nameKr": "이윤신",
-      "nameEn": "YI Yinchen",
-      "nameCn": "伊胤臣",
-      "country": "CN",
+      "nameKr": "이성훈",
+      "nameEn": "LEE Sunghoon",
+      "nameCn": "李成勋",
+      "country": "KR",
       "total": "+18",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
-        "78",
         "77",
-        "75",
-        "60"
+        "72",
+        "81",
+        "63"
       ],
       "startHole": 10,
       "isCut": false,
@@ -811,32 +811,32 @@
       "nameCn": "方宇",
       "country": "CN",
       "total": "+19",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "81",
         "72",
         "79",
-        "48"
+        "51"
       ],
       "startHole": 10,
       "isCut": false,
       "isStar": false
     },
     {
-      "playerCode": "392246",
+      "playerCode": "392333",
       "pos": "T38",
       "rankNum": 38,
-      "nameKr": "이성훈",
-      "nameEn": "LEE Sunghoon",
-      "nameCn": "李成勋",
-      "country": "KR",
+      "nameKr": "이윤신",
+      "nameEn": "YI Yinchen",
+      "nameCn": "伊胤臣",
+      "country": "CN",
       "total": "+19",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
+        "78",
         "77",
-        "72",
-        "81",
-        "61"
+        "75",
+        "64"
       ],
       "startHole": 10,
       "isCut": false,
@@ -851,12 +851,12 @@
       "nameCn": "武迪",
       "country": "CN",
       "total": "+20",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "82",
         "78",
         "71",
-        "61"
+        "64"
       ],
       "startHole": 10,
       "isCut": false,
@@ -911,12 +911,12 @@
       "nameCn": "比塞拉・弗洛伦斯・伊冯",
       "country": "PH",
       "total": "+22",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "80",
         "75",
         "80",
-        "48"
+        "51"
       ],
       "startHole": 10,
       "isCut": false,
@@ -951,12 +951,12 @@
       "nameCn": "丁毅",
       "country": "CN",
       "total": "+22",
-      "thru": "11",
+      "thru": "12",
       "rounds": [
         "77",
         "80",
         "78",
-        "48"
+        "51"
       ],
       "startHole": 10,
       "isCut": false,
