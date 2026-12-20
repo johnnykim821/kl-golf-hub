@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 11:30 MYT",
+  "updatedAt": "2026-12-20 11:33 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -671,12 +671,12 @@
       "nameCn": "郭彩竹",
       "country": "CN",
       "total": "+14",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "80",
         "74",
         "75",
-        "21"
+        "24"
       ],
       "startHole": 1,
       "isCut": false,
@@ -691,12 +691,12 @@
       "nameCn": "徐河彬",
       "country": "KR",
       "total": "+14",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "82",
         "71",
         "76",
-        "21"
+        "24"
       ],
       "startHole": 1,
       "isCut": false,
@@ -771,12 +771,12 @@
       "nameCn": "孔卡潘・帕查拉朱达",
       "country": "TH",
       "total": "+15",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "73",
         "75",
         "81",
-        "22"
+        "25"
       ],
       "startHole": 1,
       "isCut": false,
