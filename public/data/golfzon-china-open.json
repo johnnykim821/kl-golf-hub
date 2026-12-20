@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 15:11 MYT",
+  "updatedAt": "2026-12-20 15:12 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -251,12 +251,12 @@
       "nameCn": "池韩率",
       "country": "KR",
       "total": "+4",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "72",
         "71",
         "77",
-        "56"
+        "59"
       ],
       "startHole": 1,
       "isCut": false,
@@ -271,12 +271,12 @@
       "nameCn": "彭博",
       "country": "CN",
       "total": "+4",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "75",
         "70",
         "75",
-        "56"
+        "59"
       ],
       "startHole": 1,
       "isCut": false,
@@ -370,13 +370,13 @@
       "nameEn": "LEE Taehee",
       "nameCn": "李泰熙",
       "country": "KR",
-      "total": "+6",
-      "thru": "14",
+      "total": "+7",
+      "thru": "15",
       "rounds": [
         "78",
         "72",
         "71",
-        "57"
+        "61"
       ],
       "startHole": 1,
       "isCut": false,
@@ -451,12 +451,12 @@
       "nameCn": "李正雄",
       "country": "KR",
       "total": "+11",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "73",
         "74",
         "74",
-        "62"
+        "65"
       ],
       "startHole": 1,
       "isCut": false,
