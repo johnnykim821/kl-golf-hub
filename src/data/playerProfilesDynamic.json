@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 06:31 MYT",
+  "updatedAt": "2026-12-21 06:31 MYT",
   "profiles": {
     "a-lim-kim": {
       "slug": "a-lim-kim",
@@ -6042,13 +6042,13 @@
       "country": "CHN",
       "countryZh": "中国",
       "tour": "LPGA / 女子中巡",
-      "dob": "",
-      "heightCm": "",
+      "dob": "2002-10-01",
+      "heightCm": "157 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #1788（0.00分）（中国球手）",
       "hasLocalPhoto": false,
-      "espnId": "5203544",
-      "lastSynced": "2026-12-12",
+      "espnId": "9557",
+      "lastSynced": "2026-12-21",
       "bioZh": "Li Lu 是来自中国的职业高尔夫球手，目前征战 LPGA / 女子中巡。最新排名与赛况：女子世界排名 Rolex #1781（0.00分）（中国球手）。",
       "tags": [
         "中国",
@@ -7964,12 +7964,12 @@
       "countryZh": "丹麦",
       "tour": "LPGA Tour",
       "dob": "1994-10-23",
-      "heightCm": "",
+      "heightCm": "170 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #78（1.41分）",
-      "hasLocalPhoto": false,
-      "espnId": "10171",
-      "lastSynced": "2026-12-12",
+      "hasLocalPhoto": true,
+      "espnId": "4939783",
+      "lastSynced": "2026-12-21",
       "bioZh": "Nanna Koerstz Madsen 是来自丹麦的职业高尔夫球手，目前征战 LPGA Tour。最新排名与赛况：女子世界排名 Rolex #77（1.44分）。",
       "tags": [
         "丹麦",

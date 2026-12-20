@@ -1,197 +1,197 @@
 {
-  "updatedAt": "2026-12-20 06:30 MYT",
+  "updatedAt": "2026-12-21 06:31 MYT",
   "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-8c318ea76aef",
-      "category": "GEAR",
-      "titleZh": "长铁、混合杆还是高 loft 球道木？如何抉择",
-      "titleEn": "Long iron, hybrid or fairway wood? Here's how to decide | Fully Equipped",
-      "summaryZh": "球速、最大飞行距离和球的飞行轨迹是决定装备配置的关键指标。这些参数能帮助你判断长铁杆、混合杆或高 loft 球道木中哪一种更适合放入你的球包。通过科学分析这些数据，业余球友可以更精准地优化自己的击球组合。",
-      "keyTakeaway": "别只看杆面硬度，实测你的飞行距离和弹道数据，才能选出真正适合你挥杆节奏的长距离利器。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-19",
-      "url": "https://golf.com/gear/fairway-woods/long-iron-replacement-hybrid-fairway-wood/",
+      "id": "rss-dade7d11c2be",
+      "category": "PLAYERS",
+      "titleZh": "伍兹回归与科帕首秀：TGL 第三赛季揭幕战双头大戏",
+      "titleEn": "Tiger returns, Koepka debuts when TGL opens third season",
+      "summaryZh": "12 月 27 日，TGL 室内高尔夫赛事迎来第三赛季的开幕双赛。老虎伍兹在此役中正式重返赛场，而布罗克斯·科帕则完成了他的首次亮相。这场备受瞩目的对决由伍兹的回归与科帕的首秀共同构成赛季开篇的高光时刻。",
+      "keyTakeaway": "球友启示：无论职业还是业余，敢于在关键时刻走出舒适区、迎接新挑战的心态往往比单纯的技术打磨更能带来突破。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-20",
+      "url": "https://www.espn.com/golf/story/_/id/50838066/tiger-woods-brooks-koepka-announced-tgl-season-opener",
       "tags": [
-        "选杆指南",
-        "装备评测",
-        "实战技巧"
+        "TGL 赛事",
+        "伍兹回归",
+        "科帕首秀"
       ]
     },
     {
-      "id": "rss-0fe494015ee0",
+      "id": "rss-34d30f8accbf",
+      "category": "DP_WORLD",
+      "titleZh": "纽约高尔夫俱乐部首夺 WTGL 决赛席位，查莉·赫尔的亚特兰大车队遗憾出局",
+      "titleEn": "Hull's Atlanta Drive knocked out of WTGL as New York seal first final spot",
+      "summaryZh": "周日晚上，在 WTGL 半决赛中，纽约高尔夫俱乐部以 6-2 的比分击败了查莉·赫尔执教的亚特兰大驱动 GC。这场失利使得亚特兰大车队无缘该项赛事的最终决赛阶段。与此同时，纽约队成功锁定了首个决赛参赛名额，展现了强劲的竞技状态。",
+      "keyTakeaway": "业余球友在逐洞赛或团体对抗中，心态往往比技术更关键，面对逆境时保持专注才能守住胜果。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-20",
+      "url": "https://www.skysports.com/golf/news/12176/13626183/wtgl-charley-hulls-atlanta-drive-gc-knocked-out-as-new-york-golf-club-seal-6-2-victory-to-make-inaugural-finals",
+      "tags": [
+        "DP World Tour",
+        "WTGL",
+        "查莉·赫尔"
+      ]
+    },
+    {
+      "id": "rss-d11b6e116aaf",
       "category": "PGA",
-      "titleZh": "重返热爱：布罗克斯·科普卡告别 LIV 后再次爱上高尔夫",
-      "titleEn": "'Back in love': Brooks Koepka 'fell' for golf again after LIV exit",
-      "summaryZh": "在离开 LIV 高尔夫一年之际，布罗克斯·科普卡分享了他如何重新找回对这项运动的激情。这位前大满贯冠军表示，回归传统巡回赛让他真正‘坠入爱河’般地爱上了高尔夫球。这段经历标志着他职业生涯的重要转折与心态重塑。",
-      "keyTakeaway": "球友启示：有时候离开赛场一段时间，反而能帮你找回最初打球的那份纯粹快乐。",
+      "titleZh": "2027 谁能撼动斯科蒂·谢费尔王座？盘点潜在挑战者与巡赛变数",
+      "titleEn": "Tour Confidential: Who can dethrone Scottie Scheffler in 2027?",
+      "summaryZh": "本期《巡回机密》深入探讨了斯科蒂·谢费尔连续荣膺年度最佳球员的统治力，并分析其未来可能面临的强劲挑战者。节目还特别提及了 2028 年冠军系列赛阵容中令人意外的新面孔加入情况。",
+      "keyTakeaway": "球友启示：业余球手不必死磕顶级数据，找到适合自己挥杆节奏的“舒适区”往往比盲目模仿大师更能稳定发挥。",
       "source": "Golf.com",
-      "publishedAt": "2026-12-19",
-      "url": "https://golf.com/news/brooks-koepka-liv-exit-made-him-love-golf-again/",
+      "publishedAt": "2026-12-20",
+      "url": "https://golf.com/news/tour-confidential-dethrone-scottie-scheffler-2027/",
       "tags": [
         "PGA",
-        "球星动态",
-        "LIV"
+        "斯科蒂·谢费尔",
+        "冠军系列赛"
       ]
     },
     {
-      "id": "rss-f80150fe353b",
-      "category": "GEAR",
-      "titleZh": "Hyperice Normatec 3 腿套：长杆后保持腿部活力的利器",
-      "titleEn": "These recovery boots are a game-changer for keeping your legs fresh",
-      "summaryZh": "在高尔夫球场上度过漫长的一天后，使用 Hyperice Normatec 3 腿部恢复系统是让双腿保持新鲜状态的理想方式。这款设备作为恢复靴被推荐用于帮助球员快速从高强度的挥杆日中恢复体力。该报道指出其对于维持球员竞技状态具有变革性的意义。",
-      "keyTakeaway": "球友启示：若你常因腿部疲劳影响推杆手感，不妨考虑用专业腿套加速恢复，让身体跟上你的野心。",
+      "id": "rss-6a0b6337eaae",
+      "category": "PGA",
+      "titleZh": "骨盆骨折也要扛：CBS 主播多蒂·佩珀讲述带伤坚守美巡大师赛的幕后故事",
+      "titleEn": "'Just suck it up': How Dottie Pepper survived the Masters with a broken pelvis",
+      "summaryZh": "在 GOLF 的 Subpar 播客节目中，CBS 高尔夫主播多蒂·佩珀分享了她在 2026 年大师赛期间带着骨盆骨折痛苦坚持工作的经历。她坦言面对剧痛时唯一的办法就是‘硬扛’，展现了职业体育媒体人超越身体极限的职业素养。",
+      "keyTakeaway": "球友启示：真正的热爱不仅是挥杆时的专注，更是像佩珀那样在身体受限时依然选择完成使命的韧性。",
       "source": "Golf.com",
-      "publishedAt": "2026-12-19",
-      "url": "https://golf.com/gear/golf-accessories/hyperice-recovery-boots-keep-legs-fresh/",
+      "publishedAt": "2026-12-20",
+      "url": "https://golf.com/news/how-dottie-pepper-survived-masters-broken-pelvis/",
       "tags": [
-        "装备评测",
-        "Hyperice",
-        "体能恢复"
+        "大师赛",
+        "CBS",
+        "职业素养"
       ]
     },
     {
-      "id": "rss-f4e0e96650d3",
+      "id": "rss-05b6d7019d0a",
+      "category": "PGA",
+      "titleZh": "前世界第一之子布拉迪·杜瓦尔震撼 PNC 锦标赛，爆发德尚博式恐怖力量",
+      "titleEn": "'An absolute beast': No. 1's son shocks major champ with Bryson-like power",
+      "summaryZh": "在 2026 年 PNC 锦标赛上，前世界第一大卫·杜瓦尔的儿子布拉迪·杜瓦尔展现了惊人的击球实力，令众多职业选手印象深刻。他的挥杆威力和体型特征引发了媒体将其与布雷森·德尚博相提并论的讨论。",
+      "keyTakeaway": "业余球友不必执着于小一号木，当身体条件允许时，追求极致的杆面力量和低弹道同样能带来惊喜。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-20",
+      "url": "https://golf.com/news/no1-son-shocks-major-champ-bryson-like-power/",
+      "tags": [
+        "PGA",
+        "PNC 锦标赛",
+        "布雷森·德尚博"
+      ]
+    },
+    {
+      "id": "rss-b4c337c0e1e7",
       "category": "PLAYERS",
-      "titleZh": "小老虎首战受挫：琼斯杯首轮艰难开局，查利·伍兹前路漫漫",
-      "titleEn": "Charlie Woods Endures Difficult Opening Round At Prestigious Junior Tournament",
-      "summaryZh": "在备受瞩目的琼斯杯青少年邀请赛上，泰格·伍兹之子查利·伍兹迎来了充满挑战的首轮比赛。尽管未能取得理想成绩，这位年轻选手仍需通过后续三天的努力来弥补开局失利的遗憾。此次表现虽不尽如人意，但也为他在 prestigious 赛事中的成长积累了宝贵经验。",
-      "keyTakeaway": "球友启示：高手过招首战失利并不可怕，关键在于能否像查利一样在逆境中保持专注，用后续轮次证明实力。",
+      "titleZh": "PNC 锦标赛落幕：传奇表现、温情瞬间与新星崛起",
+      "titleEn": "Age-Defying Performances, Heartwarming Moments And Emerging Talent: 7 Key Takeaways From The PNC Championship",
+      "summaryZh": "备受瞩目的家庭赛事 PNC 锦标赛在奥兰多圆满落幕。本次为期两天的比赛不仅见证了多位球手超越年龄的卓越发挥，更涌现出令人动容的温情时刻与崭露头角的新秀。Golf Monthly 梳理了此次赛事的七个关键看点，为球迷呈现了一场精彩绝伦的高尔夫盛宴。",
+      "keyTakeaway": "无论职业赛场还是业余练习场，保持对比赛的热爱与专注往往比单纯追求低杆数更能带来长久的成就感。",
       "source": "Golf Monthly",
-      "publishedAt": "2026-12-19",
-      "url": "https://www.golfmonthly.com/news/charlie-woods-endures-difficult-opening-round-at-prestigious-junior-tournament",
+      "publishedAt": "2026-12-20",
+      "url": "https://www.golfmonthly.com/news/age-defying-performances-heartwarming-moments-and-emerging-talent-7-key-takeaways-from-the-pnc-championship",
+      "tags": [
+        "PLAYERS",
+        "PNC 锦标赛",
+        "赛事回顾"
+      ]
+    },
+    {
+      "id": "rss-f26906aa3d9f",
+      "category": "PLAYERS",
+      "titleZh": "伍兹之子查利在琼斯杯逆境反弹，次轮净胜六杆逆转",
+      "titleEn": "Charlie Woods Rallies After Opening-Round Struggles At Prestigious Junior Tournament",
+      "summaryZh": "17 岁的查利·伍兹在备受瞩目的琼斯杯青少年邀请赛首轮遭遇挣扎后，次轮交出 72 杆的佳绩。这一成绩较首轮大幅提升了六个标准杆，展现了他在压力下的调整能力与稳定发挥。",
+      "keyTakeaway": "球友启示：开局不顺时别慌，专注下一洞的节奏，用稳定的击球找回手感往往比盲目加力更有效。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-20",
+      "url": "https://www.golfmonthly.com/news/charlie-woods-rallies-after-opening-round-struggles-at-prestigious-junior-tournament",
       "tags": [
         "青少年赛事",
         "伍兹家族",
-        "琼斯杯"
+        "逆境反弹"
       ]
     },
     {
-      "id": "rss-900267b1923b",
+      "id": "rss-e25a84f94595",
       "category": "PLAYERS",
-      "titleZh": "向六位世界级球员取经：顶级教练亚历克斯·埃利奥特解析关键学习点",
-      "titleEn": "What Can You Learn From These 6 World Class Players? Our Top 50 Coach Alex Elliott Explains",
-      "summaryZh": "观看顶尖选手的比赛能为业余球友带来巨大收益，但关键在于学会识别并应用其中的技巧。本文特邀 PGA 认证教练、世界排名前 50 的亚历克斯·埃利奥特，深入剖析从六位职业球员身上可以汲取的实战智慧。文章旨在帮助读者明确观察重点，将职业赛场的高水平表现转化为自身球技的提升。",
-      "keyTakeaway": "别只盯着精彩击球看，要像教练一样拆解对手在压力下的决策逻辑与身体细节。",
+      "titleZh": "伍兹确认出战 TGL 第三赛季揭幕战，将率队对阵卫冕冠军洛杉矶高尔夫俱乐部",
+      "titleEn": "Tiger Woods’ Next Appearance Confirmed Less Than A Month After Competitive Comeback",
+      "summaryZh": "老虎·伍兹将在 TGL 第三赛季的揭幕日双头赛中登场，率领木星链接高尔夫俱乐部迎战卫冕冠军洛杉矶高尔夫俱乐部。这场备受瞩目的对决将在伍兹完成竞技状态回归不到一个月后举行。比赛地点为木星链接高尔夫俱乐部，届时伍兹将亲自挂帅出战。",
+      "keyTakeaway": "球友启示：真正的传奇不在于从未跌倒，而在于每次重新站起时都能找到属于自己的新赛场。",
       "source": "Golf Monthly",
-      "publishedAt": "2026-12-19",
-      "url": "https://www.golfmonthly.com/tips/what-can-you-learn-from-these-6-world-class-players-our-top-50-coach-alex-elliott-explains",
+      "publishedAt": "2026-12-20",
+      "url": "https://www.golfmonthly.com/news/tiger-woods-next-appearance-confirmed-less-than-a-month-after-competitive-comeback",
       "tags": [
-        "职业球员",
-        "技术解析",
-        "PLAYERS"
+        "TGL",
+        "伍兹",
+        "赛事前瞻"
       ]
     },
     {
-      "id": "rss-8f683389a701",
-      "category": "LPGA",
-      "titleZh": "内莉·科达揭秘：约翰·戴利如何重塑她的职业高尔夫生涯",
-      "titleEn": "Nelly Korda Reveals Why She Has John Daly To Thank For Her Golf Career",
-      "summaryZh": "两届大满贯冠军内莉·科达在 PNC 锦标赛前夕透露，传奇球星约翰·戴利对她的职业生涯产生了深远影响。这种影响力不仅体现在赛场成就上，更在于他对高尔夫运动的独特见解与精神传承。科达表示，戴利的存在让她对这项运动有了更深的理解与热爱。",
-      "keyTakeaway": "球友启示：真正的偶像不仅是技术标杆，更是点燃你爱上这项运动初心的那团火。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-19",
-      "url": "https://www.golfmonthly.com/news/nelly-korda-reveals-why-she-has-john-daly-to-thank-for-her-golf-career",
-      "tags": [
-        "LPGA",
-        "约翰·戴利",
-        "内莉·科达"
-      ]
-    },
-    {
-      "id": "rss-d89ccbcdbd22",
+      "id": "rss-4516a603b279",
       "category": "GEAR",
-      "titleZh": "约翰·戴利拥抱新技术：父子搭档亮相 2026 PNC 锦标赛",
-      "titleEn": "John Daly embraces newer technology… somewhat",
-      "summaryZh": "自 1990 年代以来，高尔夫装备发生了巨大变革，而约翰·戴利在 2026 年 PNC 锦标赛上的球包配置便是这一转变的绝佳例证。这位两届大满贯冠军与儿子约翰·戴利二世一同亮相，在奥兰多丽思卡尔顿高尔夫俱乐部参加了年度亲子赛季收官战。尽管原文未详述具体杆面细节，但其装备选择无疑反映了现代科技与传统风格的融合趋势。",
-      "keyTakeaway": "球友启示：不必盲目追求最新参数，适合自身挥杆习惯且能稳定发挥的现代化装备才是实战王道。",
+      "titleZh": "大卫·杜瓦尔父子 PNC 夺冠装备全揭秘：Callaway Elyte 与 Fujikura 的制胜组合",
+      "titleEn": "David Duval’s winning WITB (Team Duval): 2026 PNC Championship",
+      "summaryZh": "大卫·杜瓦尔与其子布雷迪共同赢得 PNC 锦标赛冠军，其中业余选手布雷迪使用 Callaway 球具但具体参数未公开。本文详细解析了职业球员大卫·杜瓦尔（Double D）在本次夺冠赛事中使用的完整球杆配置。其一号木选用 Callaway Elyte Triple Diamond Max，搭配 Fujikura Ventus TR Blue 6 杆身，展现出稳健的进攻姿态。",
+      "keyTakeaway": "球友启示：当职业球员选择高容错性的 Elyte 系列而非极致距离型杆头时，往往暗示着在保持精准度与稳定性之间寻找平衡才是业余进阶的关键。",
       "source": "GolfWRX",
-      "publishedAt": "2026-12-19",
-      "url": "https://golfwrx.com/791511/john-daly-embraces-newer-technology-somewhat/",
+      "publishedAt": "2026-12-20",
+      "url": "https://golfwrx.com/791519/david-duvals-winning-witb-team-duval-2026-pnc-championship/",
       "tags": [
-        "赛事",
-        "球星",
-        "球具"
+        "赛事装备",
+        "Callaway",
+        "Fujikura"
       ]
     },
     {
-      "id": "rss-d55a5ccbe50b",
+      "id": "rss-ce4ba857779c",
       "category": "GEAR",
-      "titleZh": "杆身扭矩解析：读懂数据背后的挥杆触感与适配逻辑",
-      "titleEn": "Golf Shaft Torque: What It Is And Why It Matters",
-      "summaryZh": "杆身是高尔夫装备中最常被误解的部件之一，而扭矩作为规格表上的关键参数，往往缺乏通俗解释。对于业余球手而言，理解扭矩的核心在于感知其带来的实际挥杆体感，而非死记硬背数值或盲目调整。本文旨在厘清这一概念，帮助球友建立更科学的选杆认知。",
-      "keyTakeaway": "别只盯着数字看，真正适合你的杆身是那种能让你在击球瞬间感觉“跟手”且无需刻意修正的触感。",
+      "titleZh": "提升上果岭率：8 大实战策略助你突破业余瓶颈",
+      "titleEn": "Hit More Greens in Regulation (8 Strategies to Try Today)",
+      "summaryZh": "本文基于最新数据更新了 2024 年发布的策略，旨在帮助球友提高上果岭率（GIR）。数据显示职业球员的上果岭率约为 65%，而业余球手该数值随杆数增加而显著下降。文章提供了八种具体方法，协助球友通过提升上果岭能力来稳定抓帕并创造小鸟推机会。",
+      "keyTakeaway": "球友启示：别只盯着推杆练，先把一号木和铁杆的精准度提上来，让果岭成为你的得分区而非障碍区。",
       "source": "MyGolfSpy",
-      "publishedAt": "2026-12-19",
-      "url": "https://mygolfspy.com/news-opinion/golf-shaft-torque-what-it-is-and-why-it-matters/",
+      "publishedAt": "2026-12-20",
+      "url": "https://mygolfspy.com/news-opinion/hit-more-greens-in-regulation-8-strategies-to-try-today/",
       "tags": [
-        "装备评测",
-        "杆身技术",
+        "技术提升",
+        "策略分析",
         "业余进阶"
       ]
     },
     {
-      "id": "rss-1658cfa1f076",
-      "category": "PGA",
-      "titleZh": "告别 LIV 与科帕，斯滕森助阵奥兰多 PNC 锦标赛",
-      "titleEn": "Rid of LIV, Koepka, Stenson return to play at PNC Championship in Orlando",
-      "summaryZh": "前 LIV 高尔夫球员布罗克斯·科帕和亨里克·斯滕森的加盟，进一步提升了在奥兰多举行的 PNC 锦标赛的参赛阵容吸引力。这项为期 36 洞的赛事专为大满贯冠军、球员锦标赛冠军及其子女或父母设立，汇聚了来自全球的职业精英。两位选手的回归标志着他们正式重返传统巡回赛舞台，为这场家庭友好的特别赛事增添了重磅看点。",
-      "keyTakeaway": "球友启示：无论身处何种赛场环境，保持对高尔夫纯粹的热爱与专注，才是享受这项运动最本真的方式。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-18",
-      "url": "https://www.espn.com/golf/story/_/id/50821785/former-liv-players-koepka-stenson-playing-pnc-championship",
+      "id": "rss-a264cd7bb6ef",
+      "category": "GEAR",
+      "titleZh": "二手性价比大考：800 美元入手美津浓 JPX 925 热金属铁杆组值不值",
+      "titleEn": "Worth It Used? Mizuno JPX 925 Hot Metal Irons For $800",
+      "summaryZh": "本期《二手值得买吗》栏目聚焦一套售价 800 美元的 Mizuno JPX 925 Hot Metal 铁杆组，旨在探讨该二手套装的购买价值。编辑团队将把这套二手球具与当前市场的新品价格及性能进行对比，为读者提供客观的购杆建议。",
+      "keyTakeaway": "对于预算有限的业余球友，若追求美系铁杆的扎实手感且非职业级需求，趁二手季入手热金属系列往往能以更低成本获得接近新品的体验。",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-20",
+      "url": "https://mygolfspy.com/news-opinion/worth-it-used-mizuno-jpx-925-hot-metal-irons-for-800/",
+      "tags": [
+        "球具评测",
+        "二手市场",
+        "Mizuno"
+      ]
+    },
+    {
+      "id": "rss-563d8eefb854",
+      "category": "DP_WORLD",
+      "titleZh": "达瓦父子领跑 PNC 锦标赛，科帕与科达激战正酣",
+      "titleEn": "Team Duval take one shot lead at PNC Championship, as Koepka, Korda battle",
+      "summaryZh": "在 PNC 锦标赛首日比赛中，大卫·杜瓦尔与其子布雷迪搭档表现出色，以低于标准杆 14 杆的成绩取得一杆领先优势。两位选手的默契配合为赛事定下基调，而科帕和科达等名将也在场上展开激烈角逐。",
+      "keyTakeaway": "业余球友学艺：父子档或老带新的组合不仅能互相监督提升专注度，更能通过共同复盘每一洞决策来优化实战心态。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-19",
+      "url": "https://www.skysports.com/golf/news/12176/13625745/pnc-championship-david-duval-and-son-brady-take-overnight-lead-as-nelly-korda-and-brooks-koepka-battle-at-team-event",
       "tags": [
         "PNC 锦标赛",
-        "LIV 回归",
-        "大满贯冠军"
-      ]
-    },
-    {
-      "id": "rss-3354ea6cb0b9",
-      "category": "PLAYERS",
-      "titleZh": "菲茨帕特里克能否超越谢勒？盘点 2026 高尔夫年度高光时刻",
-      "titleEn": "Fitzpatrick over Scheffler?! Have your say on golf's 2026 highlights",
-      "summaryZh": "过去一年，高尔夫运动见证了历史性的精彩表现、令人动容的逆转胜利以及诸多难忘的故事线。面对即将到来的 2026 赛季，业界与球迷正热烈讨论哪些瞬间将定义未来的年度最佳时刻。Sky Sports Golf 发起互动，邀请球友分享对明年赛事高光的预测与期待。",
-      "keyTakeaway": "选杆如选人，心态决定上限：业余球友在追求装备升级时，更应关注自身技术短板而非盲目追逐顶级品牌，扎实的基本功才是应对职业赛场复杂局面的根本。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-18",
-      "url": "https://www.skysports.com/golf/news/12176/13625002/golfs-2026-awards-have-you-say-as-ryan-fox-joins-sky-sports-golf-podcast-team-to-debate-biggest-moments-of-the-year",
-      "tags": [
-        "赛事前瞻",
-        "年度盘点",
-        "球员对决"
-      ]
-    },
-    {
-      "id": "rss-8c3531c955b6",
-      "category": "PGA",
-      "titleZh": "帕特里克·里德将在美国运通赛重返美巡赛场",
-      "titleEn": "Reed to make PGA Tour return at American Express",
-      "summaryZh": "前美巡赛明星帕特里克·里德确认将于下月在美国运通公开赛迎来其重返美巡赛的亮相。这位备受瞩目的选手将带着全新的竞技状态，在加州的锦标赛中向球迷展示回归后的风采。此次复出标志着里德在经历长期休整后，正式重新开启其职业巡回赛征程。",
-      "keyTakeaway": "球友启示：无论遭遇何种低谷或伤病，只要保持对高尔夫纯粹的热爱与耐心，终有重返巅峰的一天。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-17",
-      "url": "https://www.espn.com/golf/story/_/id/50814200/patrick-reed-make-pga-tour-return-american-express",
-      "tags": [
-        "美巡赛",
-        "帕特里克·里德",
-        "复出"
-      ]
-    },
-    {
-      "id": "rss-94684aa1a1c4",
-      "category": "LPGA",
-      "titleZh": "欧巡宣布 2027 赛程：引入新赛事、新场地及与美巡联办项目",
-      "titleEn": "'A diverse and compelling season' - LET reveal 2027 schedule",
-      "summaryZh": "欧洲女子职业高尔夫巡回赛（LET）正式公布了其 2027 赛季的国际赛程，其中包括多项全新赛事与新举办场地。此外，该巡回赛还宣布将与美国女子职业高尔夫协会（LPGA）共同主办一项联合赛事，旨在打造更加多元且引人入胜的赛季。",
-      "keyTakeaway": "球友启示：关注顶级巡回赛的赛程调整与联办动态，有助于我们提前规划观赛路线并了解未来球具技术风向。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-17",
-      "url": "https://www.skysports.com/golf/news/12176/13624777/ladies-european-tour-2027-schedule-dates-tournaments-venues-new-partnership-with-golf-saudi-and-other-big-changes",
-      "tags": [
-        "欧巡赛",
-        "LPGA",
-        "2027 赛程"
+        "杜瓦尔父子",
+        "欧巡赛"
       ]
     }
   ]

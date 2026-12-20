@@ -1,7 +1,33 @@
 {
-  "updatedAt": "2026-12-20 07:55 MYT",
+  "updatedAt": "2026-12-21 06:36 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-4516a603b279",
+      "brand": "Callaway",
+      "category": "shaft",
+      "categoryLabel": "杆身",
+      "titleZh": "【Callaway · 杆身】David Duval’s winning WITB (Team Duval): 2026 PNC Championship",
+      "titleEn": "David Duval’s winning WITB (Team Duval): 2026 PNC Championship",
+      "summaryZh": "David Duval and son Brady Duval won the PNC Championship. Brady, who also plays Callaway clubs, is an amateur; we did not have access to his equipment d...",
+      "publishedAt": "2026-12-21",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791519/david-duvals-winning-witb-team-duval-2026-pnc-championship/",
+      "image": "gear/4516a603b279.jpg"
+    },
+    {
+      "id": "gear-a264cd7bb6ef",
+      "brand": "Mizuno",
+      "category": "iron",
+      "categoryLabel": "铁杆",
+      "titleZh": "【Mizuno · 铁杆】Worth It Used? Mizuno JPX 925 Hot Metal Irons For $800",
+      "titleEn": "Worth It Used? Mizuno JPX 925 Hot Metal Irons For $800",
+      "summaryZh": "Welcome back to Worth It Used?, our used-club edition of “Deal or No Deal.” Each week, we take one used club at a real asking price and ask whether it’s...",
+      "publishedAt": "2026-12-20",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/worth-it-used-mizuno-jpx-925-hot-metal-irons-for-800/",
+      "image": "gear/a264cd7bb6ef.jpg"
+    },
     {
       "id": "gear-81d409a2594a",
       "brand": "TaylorMade",
@@ -14,19 +40,6 @@
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/news/taylormade-set-to-be-sold-for-reported-usd2-85-billion",
       "image": "gear/81d409a2594a.jpg"
-    },
-    {
-      "id": "gear-d8445543a243",
-      "brand": "TaylorMade",
-      "category": "gear",
-      "categoryLabel": "球具新品",
-      "titleZh": "【TaylorMade · 球具新品】TaylorMade set to change ownership in multibillion-dollar deal",
-      "titleEn": "TaylorMade set to change ownership in multibillion-dollar deal",
-      "summaryZh": "TaylorMade is set to change ownership in a multibillion-dollar deal. Here's what the sale could mean for the golf equipment manufacturer. The post Taylo...",
-      "publishedAt": "2026-12-19",
-      "source": "Golf.com",
-      "url": "https://golf.com/news/taylormade-sale-new-ownership/",
-      "image": "gear/d8445543a243.webp"
     },
     {
       "id": "gear-8cb3188afabc",
@@ -130,45 +143,6 @@
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791209/tour-edge-launches-new-exotics-hb-forged-max-2-0-irons/",
       "image": "gear/e36fadd3b2e7.jpg"
-    },
-    {
-      "id": "gear-98a884f7b197",
-      "brand": "Tour Edge",
-      "category": "iron",
-      "categoryLabel": "铁杆",
-      "titleZh": "Tour Edge Exotics Max 2.0铁杆套装：高端外观与强劲击球表现",
-      "titleEn": "This New Iron Set Delivers Premium Looks And Powerful Ball Flights For Under $800",
-      "summaryZh": "Tour Edge Exotics Max 2.0铁杆采用优化重心设计与高韧性钢材，邀请式造型提升击球容错性，助力中高差点球员实现稳定距离与精准落点，售价低于800美元。",
-      "publishedAt": "2026-12-15",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-max-2.0-iron-review",
-      "image": "gear/98a884f7b197.png"
-    },
-    {
-      "id": "gear-385dfb3077f0",
-      "brand": "Tour Edge",
-      "category": "tech",
-      "categoryLabel": "高球电子",
-      "titleZh": "Tour Edge Exotics Lite铁杆评测：轻松速度与高弹道",
-      "titleEn": "Tour Edge Exotics Lite Iron Review: Effortless Speed And Towering Launch",
-      "summaryZh": "Tour Edge Exotics Lite铁杆通过轻量化设计与优化重心分布，结合TrackMan发射器精准测距分析，帮助球手实现更远的击球距离与更高弹道。专业测试验证其在球场上的卓越表现，适合追求稳定提升的进阶球员。",
-      "publishedAt": "2026-12-15",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-lite-iron-review",
-      "image": "gear/385dfb3077f0.png"
-    },
-    {
-      "id": "gear-ee480789a4ef",
-      "brand": "Tour Edge",
-      "category": "iron",
-      "categoryLabel": "铁杆",
-      "titleZh": "Tour Edge Exotics HB锻造铁杆评测：空芯性能预算优选",
-      "titleEn": "Tour Edge Exotics HB Forged Iron Review: Hollow Body Performance On A Budget",
-      "summaryZh": "Tour Edge Exotics HB锻造铁杆采用空芯结构设计，通过精准配重与锻造工艺优化击球性能，兼顾预算与竞技表现。评测显示其在稳定性与距离控制上具备竞争力，适合追求性价比的球手。",
-      "publishedAt": "2026-12-15",
-      "source": "Golf Monthly",
-      "url": "https://www.golfmonthly.com/reviews/irons/tour-edge-exotics-hb-forged-iron-review",
-      "image": "gear/ee480789a4ef.png"
     },
     {
       "id": "gear-ada4399cfffc",
