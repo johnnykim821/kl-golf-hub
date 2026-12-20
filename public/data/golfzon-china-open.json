@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 14:52 MYT",
+  "updatedAt": "2026-12-20 14:53 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -891,12 +891,12 @@
       "nameCn": "李珠美",
       "country": "KR",
       "total": "+22",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "86",
         "74",
         "77",
-        "60"
+        "64"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1011,12 +1011,12 @@
       "nameCn": "纪钰爱",
       "country": "CN",
       "total": "+25",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "77",
         "80",
         "84",
-        "52"
+        "56"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1063,26 +1063,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392316",
-      "pos": "T50",
-      "rankNum": 50,
-      "nameKr": "위일우",
-      "nameEn": "WEI Tianyou",
-      "nameCn": "韦天佑",
-      "country": "CN",
-      "total": "+26",
-      "thru": "13",
-      "rounds": [
-        "85",
-        "74",
-        "82",
-        "53"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392300",
       "pos": "T50",
       "rankNum": 50,
@@ -1091,32 +1071,32 @@
       "nameCn": "赵祉瑀",
       "country": "CN",
       "total": "+26",
-      "thru": "15",
+      "thru": "16",
       "rounds": [
         "84",
         "76",
         "76",
-        "65"
+        "69"
       ],
       "startHole": 10,
       "isCut": false,
       "isStar": false
     },
     {
-      "playerCode": "392372",
-      "pos": "53",
-      "rankNum": 53,
-      "nameKr": "위안일",
-      "nameEn": "YUAN Tian",
-      "nameCn": "元天",
+      "playerCode": "392316",
+      "pos": "52",
+      "rankNum": 52,
+      "nameKr": "위일우",
+      "nameEn": "WEI Tianyou",
+      "nameCn": "韦天佑",
       "country": "CN",
       "total": "+27",
-      "thru": "15",
+      "thru": "14",
       "rounds": [
-        "77",
-        "81",
-        "79",
-        "65"
+        "85",
+        "74",
+        "82",
+        "58"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1124,19 +1104,39 @@
     },
     {
       "playerCode": "392455",
-      "pos": "T54",
-      "rankNum": 54,
+      "pos": "T53",
+      "rankNum": 53,
       "nameKr": "슈이 샹",
       "nameEn": "Sui Xiang",
       "nameCn": "隋响",
       "country": "CN",
       "total": "+28",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "81",
         "76",
         "84",
-        "55"
+        "59"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392372",
+      "pos": "T53",
+      "rankNum": 53,
+      "nameKr": "위안일",
+      "nameEn": "YUAN Tian",
+      "nameCn": "元天",
+      "country": "CN",
+      "total": "+28",
+      "thru": "16",
+      "rounds": [
+        "77",
+        "81",
+        "79",
+        "70"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1144,19 +1144,19 @@
     },
     {
       "playerCode": "392318",
-      "pos": "T54",
-      "rankNum": 54,
+      "pos": "55",
+      "rankNum": 55,
       "nameKr": "왕효례",
       "nameEn": "WANG Xiaoli",
       "nameCn": "王孝礼",
       "country": "CN",
-      "total": "+28",
-      "thru": "13",
+      "total": "+29",
+      "thru": "14",
       "rounds": [
         "83",
         "74",
         "83",
-        "56"
+        "61"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1164,19 +1164,19 @@
     },
     {
       "playerCode": "392266",
-      "pos": "56",
+      "pos": "T56",
       "rankNum": 56,
       "nameKr": "SADOM Kaewkanjana",
       "nameEn": "SADOM Kaewkanjana",
       "nameCn": "考坎亚纳·沙多姆",
       "country": "TH",
-      "total": "+29",
-      "thru": "15",
+      "total": "+30",
+      "thru": "16",
       "rounds": [
         "80",
         "80",
         "76",
-        "68"
+        "73"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1184,8 +1184,8 @@
     },
     {
       "playerCode": "392362",
-      "pos": "57",
-      "rankNum": 57,
+      "pos": "T56",
+      "rankNum": 56,
       "nameKr": "포희",
       "nameEn": "PU Xi",
       "nameCn": "蒲禧",
