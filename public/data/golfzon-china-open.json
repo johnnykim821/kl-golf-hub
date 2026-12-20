@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 15:24 MYT",
+  "updatedAt": "2026-12-20 15:25 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -964,7 +964,7 @@
     },
     {
       "playerCode": "392286",
-      "pos": "T46",
+      "pos": "46",
       "rankNum": 46,
       "nameKr": "BARROWS Brandon",
       "nameEn": "BARROWS Brandon",
@@ -983,29 +983,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392461",
-      "pos": "T46",
-      "rankNum": 46,
-      "nameKr": "요코미네 사쿠라",
-      "nameEn": "YOKOMINE Sakura",
-      "nameCn": "横峯樱",
-      "country": "JP",
-      "total": "+26",
-      "thru": "16",
-      "rounds": [
-        "80",
-        "80",
-        "80",
-        "65"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392456",
-      "pos": "T48",
-      "rankNum": 48,
+      "pos": "T47",
+      "rankNum": 47,
       "nameKr": "Ji Yuai",
       "nameEn": "Ji Yuai",
       "nameCn": "纪钰爱",
@@ -1023,20 +1003,20 @@
       "isStar": false
     },
     {
-      "playerCode": "392373",
-      "pos": "T48",
-      "rankNum": 48,
-      "nameKr": "조아위",
-      "nameEn": "ZHAO Yawei",
-      "nameCn": "赵亚威",
-      "country": "CN",
+      "playerCode": "392461",
+      "pos": "T47",
+      "rankNum": 47,
+      "nameKr": "요코미네 사쿠라",
+      "nameEn": "YOKOMINE Sakura",
+      "nameCn": "横峯樱",
+      "country": "JP",
       "total": "+27",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
-        "77",
-        "79",
-        "83",
-        "67"
+        "80",
+        "80",
+        "80",
+        "70"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1044,8 +1024,8 @@
     },
     {
       "playerCode": "392300",
-      "pos": "T48",
-      "rankNum": 48,
+      "pos": "T47",
+      "rankNum": 47,
       "nameKr": "조지우",
       "nameEn": "ZHAO Zhiyu",
       "nameCn": "赵祉瑀",
@@ -1064,8 +1044,8 @@
     },
     {
       "playerCode": "392372",
-      "pos": "51",
-      "rankNum": 51,
+      "pos": "T50",
+      "rankNum": 50,
       "nameKr": "위안일",
       "nameEn": "YUAN Tian",
       "nameCn": "元天",
@@ -1077,6 +1057,26 @@
         "81",
         "79",
         "79"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392373",
+      "pos": "T50",
+      "rankNum": 50,
+      "nameKr": "조아위",
+      "nameEn": "ZHAO Yawei",
+      "nameCn": "赵亚威",
+      "country": "CN",
+      "total": "+28",
+      "thru": "17",
+      "rounds": [
+        "77",
+        "79",
+        "83",
+        "72"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1151,12 +1151,12 @@
       "nameCn": "李统勋",
       "country": "CN",
       "total": "+32",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "81",
         "77",
         "80",
-        "73"
+        "77"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1184,7 +1184,7 @@
     },
     {
       "playerCode": "392249",
-      "pos": "T57",
+      "pos": "57",
       "rankNum": 57,
       "nameKr": "강승현",
       "nameEn": "KANG Seung Hyun",
@@ -1203,29 +1203,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392311",
-      "pos": "T57",
-      "rankNum": 57,
-      "nameKr": "후덕건",
-      "nameEn": "HOU Dejian",
-      "nameCn": "侯德建",
-      "country": "CN",
-      "total": "+34",
-      "thru": "16",
-      "rounds": [
-        "81",
-        "76",
-        "83",
-        "73"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392455",
-      "pos": "59",
-      "rankNum": 59,
+      "pos": "T58",
+      "rankNum": 58,
       "nameKr": "슈이 샹",
       "nameEn": "Sui Xiang",
       "nameCn": "隋响",
@@ -1237,6 +1217,26 @@
         "76",
         "84",
         "73"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392311",
+      "pos": "T58",
+      "rankNum": 58,
+      "nameKr": "후덕건",
+      "nameEn": "HOU Dejian",
+      "nameCn": "侯德建",
+      "country": "CN",
+      "total": "+35",
+      "thru": "17",
+      "rounds": [
+        "81",
+        "76",
+        "83",
+        "78"
       ],
       "startHole": 10,
       "isCut": false,
