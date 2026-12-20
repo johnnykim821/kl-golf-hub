@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 11:15 MYT",
+  "updatedAt": "2026-12-20 11:20 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -463,8 +463,28 @@
       "isStar": false
     },
     {
+      "playerCode": "392267",
+      "pos": "T21",
+      "rankNum": 21,
+      "nameKr": "RYAN Ang",
+      "nameEn": "RYAN Ang",
+      "nameCn": "洪孙达",
+      "country": "SG",
+      "total": "+9",
+      "thru": "3",
+      "rounds": [
+        "73",
+        "80",
+        "74",
+        "10"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392451",
-      "pos": "21",
+      "pos": "T21",
       "rankNum": 21,
       "nameKr": "최운정",
       "nameEn": "CHOI Chella",
@@ -483,29 +503,9 @@
       "isStar": true
     },
     {
-      "playerCode": "392267",
-      "pos": "T22",
-      "rankNum": 22,
-      "nameKr": "RYAN Ang",
-      "nameEn": "RYAN Ang",
-      "nameCn": "洪孙达",
-      "country": "SG",
-      "total": "+10",
-      "thru": "2",
-      "rounds": [
-        "73",
-        "80",
-        "74",
-        "8"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392289",
-      "pos": "T22",
-      "rankNum": 22,
+      "pos": "23",
+      "rankNum": 23,
       "nameKr": "자오쯔쉬",
       "nameEn": "ZHAO Zixu",
       "nameCn": "赵梓旭",
@@ -631,12 +631,12 @@
       "nameCn": "沃利斯·巴恩斯",
       "country": "GB-ENG",
       "total": "+14",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "79",
         "77",
         "74",
-        "16"
+        "20"
       ],
       "startHole": 10,
       "isCut": false,
@@ -711,12 +711,12 @@
       "nameCn": "巴罗斯・布兰登",
       "country": "US",
       "total": "+15",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "75",
         "80",
         "75",
-        "17"
+        "21"
       ],
       "startHole": 10,
       "isCut": false,
@@ -831,12 +831,12 @@
       "nameCn": "崔罗莲",
       "country": "KR",
       "total": "+15",
-      "thru": "4",
+      "thru": "5",
       "rounds": [
         "80",
         "75",
         "75",
-        "17"
+        "21"
       ],
       "startHole": 10,
       "isCut": false,
