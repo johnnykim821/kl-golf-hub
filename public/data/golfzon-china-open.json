@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 14:09 MYT",
+  "updatedAt": "2026-12-20 14:10 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -243,6 +243,26 @@
       "isStar": true
     },
     {
+      "playerCode": "392250",
+      "pos": "T10",
+      "rankNum": 10,
+      "nameKr": "심현우",
+      "nameEn": "SIM Hyunwoo",
+      "nameCn": "沈贤佑",
+      "country": "KR",
+      "total": "+5",
+      "thru": "12",
+      "rounds": [
+        "71",
+        "74",
+        "76",
+        "47"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392473",
       "pos": "T10",
       "rankNum": 10,
@@ -343,26 +363,6 @@
       "isStar": true
     },
     {
-      "playerCode": "392250",
-      "pos": "15",
-      "rankNum": 15,
-      "nameKr": "심현우",
-      "nameEn": "SIM Hyunwoo",
-      "nameCn": "沈贤佑",
-      "country": "KR",
-      "total": "+6",
-      "thru": "11",
-      "rounds": [
-        "71",
-        "74",
-        "76",
-        "45"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392243",
       "pos": "16",
       "rankNum": 16,
@@ -431,12 +431,12 @@
       "nameCn": "洪孙达",
       "country": "SG",
       "total": "+11",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "73",
         "80",
         "74",
-        "56"
+        "59"
       ],
       "startHole": 1,
       "isCut": false,
@@ -651,12 +651,12 @@
       "nameCn": "廉敦雄",
       "country": "KR",
       "total": "+15",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "76",
         "74",
         "78",
-        "59"
+        "62"
       ],
       "startHole": 1,
       "isCut": false,
@@ -671,12 +671,12 @@
       "nameCn": "李美香",
       "country": "KR",
       "total": "+15",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "77",
         "75",
         "76",
-        "59"
+        "62"
       ],
       "startHole": 1,
       "isCut": false,
@@ -704,19 +704,19 @@
     },
     {
       "playerCode": "392464",
-      "pos": "33",
+      "pos": "T33",
       "rankNum": 33,
       "nameKr": "유일일",
       "nameEn": "LIU Yiyi",
       "nameCn": "刘一一",
       "country": "CN",
-      "total": "+16",
-      "thru": "14",
+      "total": "+17",
+      "thru": "15",
       "rounds": [
         "75",
         "77",
         "75",
-        "61"
+        "65"
       ],
       "startHole": 1,
       "isCut": false,
@@ -724,8 +724,8 @@
     },
     {
       "playerCode": "392360",
-      "pos": "34",
-      "rankNum": 34,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "장주",
       "nameEn": "ZHUANG Zhu",
       "nameCn": "庄主",
