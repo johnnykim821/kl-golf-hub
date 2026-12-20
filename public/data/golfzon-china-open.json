@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 14:07 MYT",
+  "updatedAt": "2026-12-20 14:08 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -103,8 +103,28 @@
       "isStar": true
     },
     {
+      "playerCode": "392242",
+      "pos": "T3",
+      "rankNum": 3,
+      "nameKr": "김홍택",
+      "nameEn": "KIM Hongtaek",
+      "nameCn": "金洪泽",
+      "country": "KR",
+      "total": "-1",
+      "thru": "9",
+      "rounds": [
+        "72",
+        "73",
+        "71",
+        "35"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392258",
-      "pos": "3",
+      "pos": "T3",
       "rankNum": 3,
       "nameKr": "배용준",
       "nameEn": "BAE Yongjun",
@@ -123,29 +143,29 @@
       "isStar": true
     },
     {
-      "playerCode": "392242",
-      "pos": "4",
-      "rankNum": 4,
-      "nameKr": "김홍택",
-      "nameEn": "KIM Hongtaek",
-      "nameCn": "金洪泽",
+      "playerCode": "392445",
+      "pos": "5",
+      "rankNum": 5,
+      "nameKr": "박단유",
+      "nameEn": "PARK Danyu",
+      "nameCn": "朴丹柔",
       "country": "KR",
-      "total": "E",
-      "thru": "8",
+      "total": "+1",
+      "thru": "9",
       "rounds": [
         "72",
-        "73",
-        "71",
-        "31"
+        "72",
+        "74",
+        "35"
       ],
       "startHole": 1,
       "isCut": false,
-      "isStar": true
+      "isStar": false
     },
     {
       "playerCode": "392458",
-      "pos": "T5",
-      "rankNum": 5,
+      "pos": "6",
+      "rankNum": 6,
       "nameKr": "JARAVEE Boonchant",
       "nameEn": "JARAVEE Boonchant",
       "nameCn": "布昌特・贾拉维",
@@ -157,26 +177,6 @@
         "74",
         "75",
         "35"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392445",
-      "pos": "T5",
-      "rankNum": 5,
-      "nameKr": "박단유",
-      "nameEn": "PARK Danyu",
-      "nameCn": "朴丹柔",
-      "country": "KR",
-      "total": "+2",
-      "thru": "8",
-      "rounds": [
-        "72",
-        "72",
-        "74",
-        "31"
       ],
       "startHole": 1,
       "isCut": false,
@@ -323,9 +323,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392449",
+      "pos": "T9",
+      "rankNum": 9,
+      "nameKr": "황유민",
+      "nameEn": "HWANG Youmin",
+      "nameCn": "黄裕敏",
+      "country": "KR",
+      "total": "+5",
+      "thru": "9",
+      "rounds": [
+        "75",
+        "72",
+        "70",
+        "40"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392250",
-      "pos": "T14",
-      "rankNum": 14,
+      "pos": "15",
+      "rankNum": 15,
       "nameKr": "심현우",
       "nameEn": "SIM Hyunwoo",
       "nameCn": "沈贤佑",
@@ -341,26 +361,6 @@
       "startHole": 1,
       "isCut": false,
       "isStar": false
-    },
-    {
-      "playerCode": "392449",
-      "pos": "T14",
-      "rankNum": 14,
-      "nameKr": "황유민",
-      "nameEn": "HWANG Youmin",
-      "nameCn": "黄裕敏",
-      "country": "KR",
-      "total": "+6",
-      "thru": "8",
-      "rounds": [
-        "75",
-        "72",
-        "70",
-        "36"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
     },
     {
       "playerCode": "392243",
@@ -391,12 +391,12 @@
       "nameCn": "金敏洙",
       "country": "KR",
       "total": "+8",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "74",
         "69",
         "74",
-        "38"
+        "43"
       ],
       "startHole": 1,
       "isCut": false,
@@ -731,12 +731,12 @@
       "nameCn": "庄主",
       "country": "CN",
       "total": "+17",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "78",
         "73",
         "82",
-        "52"
+        "56"
       ],
       "startHole": 10,
       "isCut": false,
@@ -751,12 +751,12 @@
       "nameCn": "方宇",
       "country": "CN",
       "total": "+19",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "81",
         "72",
         "79",
-        "55"
+        "59"
       ],
       "startHole": 10,
       "isCut": false,
@@ -843,6 +843,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392459",
+      "pos": "T40",
+      "rankNum": 40,
+      "nameKr": "FLORENCE Yvon Bisera",
+      "nameEn": "FLORENCE Yvon Bisera",
+      "nameCn": "比塞拉・弗洛伦斯・伊冯",
+      "country": "PH",
+      "total": "+21",
+      "thru": "14",
+      "rounds": [
+        "80",
+        "75",
+        "80",
+        "58"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392343",
       "pos": "T40",
       "rankNum": 40,
@@ -891,12 +911,12 @@
       "nameCn": "丁毅",
       "country": "CN",
       "total": "+21",
-      "thru": "13",
+      "thru": "14",
       "rounds": [
         "77",
         "80",
         "78",
-        "54"
+        "58"
       ],
       "startHole": 10,
       "isCut": false,
@@ -917,26 +937,6 @@
         "78",
         "75",
         "62"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392459",
-      "pos": "44",
-      "rankNum": 44,
-      "nameKr": "FLORENCE Yvon Bisera",
-      "nameEn": "FLORENCE Yvon Bisera",
-      "nameCn": "比塞拉・弗洛伦斯・伊冯",
-      "country": "PH",
-      "total": "+22",
-      "thru": "13",
-      "rounds": [
-        "80",
-        "75",
-        "80",
-        "55"
       ],
       "startHole": 10,
       "isCut": false,
