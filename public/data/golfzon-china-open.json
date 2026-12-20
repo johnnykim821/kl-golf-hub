@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 14:10 MYT",
+  "updatedAt": "2026-12-20 14:12 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1191,12 +1191,12 @@
       "nameCn": "蒲禧",
       "country": "CN",
       "total": "+28",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "78",
         "80",
         "85",
-        "32"
+        "37"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1230,13 +1230,13 @@
       "nameEn": "KANG Seung Hyun",
       "nameCn": "姜承贤",
       "country": "KR",
-      "total": "+32",
-      "thru": "8",
+      "total": "+33",
+      "thru": "9",
       "rounds": [
         "82",
         "76",
         "84",
-        "37"
+        "43"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1244,19 +1244,19 @@
     },
     {
       "playerCode": "392296",
-      "pos": "T60",
+      "pos": "60",
       "rankNum": 60,
       "nameKr": "서영견",
       "nameEn": "XU Yongjian",
       "nameCn": "徐永坚",
       "country": "CN",
       "total": "+36",
-      "thru": "8",
+      "thru": "9",
       "rounds": [
         "77",
         "83",
         "85",
-        "38"
+        "43"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1264,22 +1264,22 @@
     },
     {
       "playerCode": "392299",
-      "pos": "T60",
-      "rankNum": 60,
+      "pos": "CUT",
+      "rankNum": 61,
       "nameKr": "왕주성",
       "nameEn": "WANG Zhoucheng",
       "nameCn": "王周成",
       "country": "CN",
-      "total": "+36",
-      "thru": "8",
+      "total": "+38",
+      "thru": "9",
       "rounds": [
         "87",
         "72",
         "84",
-        "40"
+        "47"
       ],
       "startHole": 10,
-      "isCut": false,
+      "isCut": true,
       "isStar": false
     }
   ],
