@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 11:49 MYT",
+  "updatedAt": "2026-12-20 11:50 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -603,9 +603,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392450",
+      "pos": "T26",
+      "rankNum": 26,
+      "nameKr": "최나연",
+      "nameEn": "CHOI Nayeon",
+      "nameCn": "崔罗莲",
+      "country": "KR",
+      "total": "+13",
+      "thru": "8",
+      "rounds": [
+        "80",
+        "75",
+        "75",
+        "30"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392470",
-      "pos": "T28",
-      "rankNum": 28,
+      "pos": "T29",
+      "rankNum": 29,
       "nameKr": "곽채죽",
       "nameEn": "GUO Caizhu",
       "nameCn": "郭彩竹",
@@ -624,8 +644,8 @@
     },
     {
       "playerCode": "392248",
-      "pos": "T28",
-      "rankNum": 28,
+      "pos": "T29",
+      "rankNum": 29,
       "nameKr": "서하빈",
       "nameEn": "SUH Habin",
       "nameCn": "徐河彬",
@@ -644,8 +664,8 @@
     },
     {
       "playerCode": "392452",
-      "pos": "T28",
-      "rankNum": 28,
+      "pos": "T29",
+      "rankNum": 29,
       "nameKr": "이미향",
       "nameEn": "LEE Mihyang",
       "nameCn": "李美香",
@@ -663,29 +683,9 @@
       "isStar": true
     },
     {
-      "playerCode": "392450",
-      "pos": "T28",
-      "rankNum": 28,
-      "nameKr": "최나연",
-      "nameEn": "CHOI Nayeon",
-      "nameCn": "崔罗莲",
-      "country": "KR",
-      "total": "+14",
-      "thru": "7",
-      "rounds": [
-        "80",
-        "75",
-        "75",
-        "27"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392305",
-      "pos": "T28",
-      "rankNum": 28,
+      "pos": "T29",
+      "rankNum": 29,
       "nameKr": "침남남",
       "nameEn": "SHEN Nannan",
       "nameCn": "沈楠楠",
@@ -703,49 +703,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392365",
-      "pos": "T28",
-      "rankNum": 28,
-      "nameKr": "하명명",
-      "nameEn": "HE Mingming",
-      "nameCn": "何明明",
-      "country": "CN",
-      "total": "+14",
-      "thru": "3",
-      "rounds": [
-        "78",
-        "78",
-        "75",
-        "10"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392286",
-      "pos": "T34",
-      "rankNum": 34,
-      "nameKr": "BARROWS Brandon",
-      "nameEn": "BARROWS Brandon",
-      "nameCn": "巴罗斯・布兰登",
-      "country": "US",
-      "total": "+15",
-      "thru": "7",
-      "rounds": [
-        "75",
-        "80",
-        "75",
-        "28"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392457",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "PATCHARAJUTAR Kongkraphan",
       "nameEn": "PATCHARAJUTAR Kongkraphan",
       "nameCn": "孔卡潘・帕查拉朱达",
@@ -763,29 +723,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392279",
-      "pos": "T34",
-      "rankNum": 34,
-      "nameKr": "WALLIS Barnes",
-      "nameEn": "WALLIS Barnes",
-      "nameCn": "沃利斯·巴恩斯",
-      "country": "GB-ENG",
-      "total": "+15",
-      "thru": "7",
-      "rounds": [
-        "79",
-        "77",
-        "74",
-        "28"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392313",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
@@ -804,8 +744,8 @@
     },
     {
       "playerCode": "392246",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T33",
+      "rankNum": 33,
       "nameKr": "이성훈",
       "nameEn": "LEE Sunghoon",
       "nameCn": "李成勋",
@@ -823,20 +763,40 @@
       "isStar": false
     },
     {
+      "playerCode": "392279",
+      "pos": "T36",
+      "rankNum": 36,
+      "nameKr": "WALLIS Barnes",
+      "nameEn": "WALLIS Barnes",
+      "nameCn": "沃利斯·巴恩斯",
+      "country": "GB-ENG",
+      "total": "+16",
+      "thru": "8",
+      "rounds": [
+        "79",
+        "77",
+        "74",
+        "33"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392342",
-      "pos": "T39",
-      "rankNum": 39,
+      "pos": "T36",
+      "rankNum": 36,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
       "country": "CN",
       "total": "+16",
-      "thru": "3",
+      "thru": "4",
       "rounds": [
         "78",
         "78",
         "75",
-        "12"
+        "17"
       ],
       "startHole": 10,
       "isCut": false,
@@ -844,8 +804,8 @@
     },
     {
       "playerCode": "392343",
-      "pos": "T39",
-      "rankNum": 39,
+      "pos": "T36",
+      "rankNum": 36,
       "nameKr": "무적",
       "nameEn": "WU Di2",
       "nameCn": "武迪",
@@ -863,49 +823,89 @@
       "isStar": false
     },
     {
-      "playerCode": "392465",
-      "pos": "T41",
-      "rankNum": 41,
-      "nameKr": "이유선",
-      "nameEn": "LI Weixuan",
-      "nameCn": "李维瑄",
-      "country": "CN",
-      "total": "+17",
-      "thru": "3",
-      "rounds": [
-        "80",
-        "77",
-        "74",
-        "13"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392262",
-      "pos": "T41",
-      "rankNum": 41,
+      "pos": "T36",
+      "rankNum": 36,
       "nameKr": "장유빈",
       "nameEn": "JANG Yubin",
       "nameCn": "张裕彬",
       "country": "KR",
-      "total": "+17",
-      "thru": "3",
+      "total": "+16",
+      "thru": "4",
       "rounds": [
         "73",
         "87",
         "71",
-        "13"
+        "17"
       ],
       "startHole": 10,
       "isCut": false,
       "isStar": true
     },
     {
+      "playerCode": "392286",
+      "pos": "T40",
+      "rankNum": 40,
+      "nameKr": "BARROWS Brandon",
+      "nameEn": "BARROWS Brandon",
+      "nameCn": "巴罗斯・布兰登",
+      "country": "US",
+      "total": "+17",
+      "thru": "8",
+      "rounds": [
+        "75",
+        "80",
+        "75",
+        "34"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392365",
+      "pos": "T40",
+      "rankNum": 40,
+      "nameKr": "하명명",
+      "nameEn": "HE Mingming",
+      "nameCn": "何明明",
+      "country": "CN",
+      "total": "+17",
+      "thru": "4",
+      "rounds": [
+        "78",
+        "78",
+        "75",
+        "18"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392465",
+      "pos": "T42",
+      "rankNum": 42,
+      "nameKr": "이유선",
+      "nameEn": "LI Weixuan",
+      "nameCn": "李维瑄",
+      "country": "CN",
+      "total": "+18",
+      "thru": "4",
+      "rounds": [
+        "80",
+        "77",
+        "74",
+        "19"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392360",
-      "pos": "43",
-      "rankNum": 43,
+      "pos": "T42",
+      "rankNum": 42,
       "nameKr": "장주",
       "nameEn": "ZHUANG Zhu",
       "nameCn": "庄主",
