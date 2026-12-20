@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 15:35 MYT",
+  "updatedAt": "2026-12-20 15:36 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -111,12 +111,12 @@
       "nameCn": "金洪泽",
       "country": "KR",
       "total": "-1",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "72",
         "73",
         "71",
-        "55"
+        "58"
       ],
       "startHole": 1,
       "isCut": false,
@@ -151,12 +151,12 @@
       "nameCn": "朴丹柔",
       "country": "KR",
       "total": "+2",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "72",
         "72",
         "74",
-        "56"
+        "59"
       ],
       "startHole": 1,
       "isCut": false,
@@ -223,9 +223,29 @@
       "isStar": true
     },
     {
+      "playerCode": "392449",
+      "pos": "T6",
+      "rankNum": 6,
+      "nameKr": "황유민",
+      "nameEn": "HWANG Youmin",
+      "nameCn": "黄裕敏",
+      "country": "KR",
+      "total": "+3",
+      "thru": "15",
+      "rounds": [
+        "75",
+        "72",
+        "70",
+        "61"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
+    },
+    {
       "playerCode": "392259",
-      "pos": "T9",
-      "rankNum": 9,
+      "pos": "T10",
+      "rankNum": 10,
       "nameKr": "김찬우",
       "nameEn": "KIM Chanwoo",
       "nameCn": "金灿宇",
@@ -244,8 +264,8 @@
     },
     {
       "playerCode": "392473",
-      "pos": "T9",
-      "rankNum": 9,
+      "pos": "T10",
+      "rankNum": 10,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
       "nameCn": "王梓萱",
@@ -264,8 +284,8 @@
     },
     {
       "playerCode": "392368",
-      "pos": "T9",
-      "rankNum": 9,
+      "pos": "T10",
+      "rankNum": 10,
       "nameKr": "팽박",
       "nameEn": "PENG Bo",
       "nameCn": "彭博",
@@ -281,26 +301,6 @@
       "startHole": 1,
       "isCut": false,
       "isStar": false
-    },
-    {
-      "playerCode": "392449",
-      "pos": "T9",
-      "rankNum": 9,
-      "nameKr": "황유민",
-      "nameEn": "HWANG Youmin",
-      "nameCn": "黄裕敏",
-      "country": "KR",
-      "total": "+4",
-      "thru": "14",
-      "rounds": [
-        "75",
-        "72",
-        "70",
-        "59"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
     },
     {
       "playerCode": "392458",
@@ -391,12 +391,12 @@
       "nameCn": "金敏洙",
       "country": "KR",
       "total": "+8",
-      "thru": "14",
+      "thru": "15",
       "rounds": [
         "74",
         "69",
         "74",
-        "63"
+        "66"
       ],
       "startHole": 1,
       "isCut": false,
