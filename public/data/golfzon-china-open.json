@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 11:36 MYT",
+  "updatedAt": "2026-12-20 11:37 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -963,6 +963,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392448",
+      "pos": "T45",
+      "rankNum": 45,
+      "nameKr": "이주미",
+      "nameEn": "LEE Joomi",
+      "nameCn": "李珠美",
+      "country": "KR",
+      "total": "+20",
+      "thru": "1",
+      "rounds": [
+        "86",
+        "74",
+        "77",
+        "3"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392317",
       "pos": "T45",
       "rankNum": 45,
@@ -1004,8 +1024,8 @@
     },
     {
       "playerCode": "392372",
-      "pos": "T48",
-      "rankNum": 48,
+      "pos": "49",
+      "rankNum": 49,
       "nameKr": "위안일",
       "nameEn": "YUAN Tian",
       "nameCn": "元天",
@@ -1016,26 +1036,6 @@
         "77",
         "81",
         "79",
-        "-"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392448",
-      "pos": "T48",
-      "rankNum": 48,
-      "nameKr": "이주미",
-      "nameEn": "LEE Joomi",
-      "nameCn": "李珠美",
-      "country": "KR",
-      "total": "+21",
-      "thru": "11:30",
-      "rounds": [
-        "86",
-        "74",
-        "77",
         "-"
       ],
       "startHole": 10,
