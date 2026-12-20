@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 12:17 MYT",
+  "updatedAt": "2026-12-20 12:19 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -211,12 +211,12 @@
       "nameCn": "布昌特・贾拉维",
       "country": "TH",
       "total": "+4",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "70",
         "74",
         "75",
-        "5"
+        "10"
       ],
       "startHole": 1,
       "isCut": false,
@@ -251,12 +251,12 @@
       "nameCn": "王梓萱",
       "country": "CN",
       "total": "+4",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "77",
         "74",
         "69",
-        "4"
+        "9"
       ],
       "startHole": 1,
       "isCut": false,
@@ -271,12 +271,12 @@
       "nameCn": "任成宰",
       "country": "KR",
       "total": "+4",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "74",
         "72",
         "74",
-        "4"
+        "9"
       ],
       "startHole": 1,
       "isCut": false,
@@ -391,12 +391,12 @@
       "nameCn": "李东恩",
       "country": "KR",
       "total": "+7",
-      "thru": "1",
+      "thru": "2",
       "rounds": [
         "77",
         "72",
         "70",
-        "8"
+        "13"
       ],
       "startHole": 1,
       "isCut": false,
@@ -783,26 +783,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392313",
-      "pos": "T36",
-      "rankNum": 36,
-      "nameKr": "방우",
-      "nameEn": "FANG Yu",
-      "nameCn": "方宇",
-      "country": "CN",
-      "total": "+16",
-      "thru": "5",
-      "rounds": [
-        "81",
-        "72",
-        "79",
-        "20"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392333",
       "pos": "T36",
       "rankNum": 36,
@@ -824,8 +804,8 @@
     },
     {
       "playerCode": "392343",
-      "pos": "T39",
-      "rankNum": 39,
+      "pos": "T38",
+      "rankNum": 38,
       "nameKr": "무적",
       "nameEn": "WU Di2",
       "nameCn": "武迪",
@@ -843,20 +823,40 @@
       "isStar": false
     },
     {
+      "playerCode": "392313",
+      "pos": "T38",
+      "rankNum": 38,
+      "nameKr": "방우",
+      "nameEn": "FANG Yu",
+      "nameCn": "方宇",
+      "country": "CN",
+      "total": "+17",
+      "thru": "6",
+      "rounds": [
+        "81",
+        "72",
+        "79",
+        "24"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392360",
-      "pos": "T39",
-      "rankNum": 39,
+      "pos": "T38",
+      "rankNum": 38,
       "nameKr": "장주",
       "nameEn": "ZHUANG Zhu",
       "nameCn": "庄主",
       "country": "CN",
       "total": "+17",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "78",
         "73",
         "82",
-        "20"
+        "23"
       ],
       "startHole": 10,
       "isCut": false,
@@ -864,8 +864,8 @@
     },
     {
       "playerCode": "392365",
-      "pos": "T39",
-      "rankNum": 39,
+      "pos": "T38",
+      "rankNum": 38,
       "nameKr": "하명명",
       "nameEn": "HE Mingming",
       "nameCn": "何明明",
@@ -911,12 +911,12 @@
       "nameCn": "比塞拉・弗洛伦斯・伊冯",
       "country": "PH",
       "total": "+19",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "80",
         "75",
         "80",
-        "20"
+        "23"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1031,12 +1031,12 @@
       "nameCn": "丁毅",
       "country": "CN",
       "total": "+22",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "77",
         "80",
         "78",
-        "23"
+        "26"
       ],
       "startHole": 10,
       "isCut": false,
