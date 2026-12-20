@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 12:11 MYT",
+  "updatedAt": "2026-12-20 12:13 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -444,7 +444,7 @@
     },
     {
       "playerCode": "392447",
-      "pos": "T20",
+      "pos": "20",
       "rankNum": 20,
       "nameKr": "유효주",
       "nameEn": "YOU Hyoju",
@@ -463,29 +463,9 @@
       "isStar": false
     },
     {
-      "playerCode": "392451",
-      "pos": "T20",
-      "rankNum": 20,
-      "nameKr": "최운정",
-      "nameEn": "CHOI Chella",
-      "nameCn": "崔芸精",
-      "country": "KR",
-      "total": "+9",
-      "thru": "5",
-      "rounds": [
-        "72",
-        "76",
-        "77",
-        "20"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": true
-    },
-    {
       "playerCode": "392267",
-      "pos": "T22",
-      "rankNum": 22,
+      "pos": "T21",
+      "rankNum": 21,
       "nameKr": "RYAN Ang",
       "nameEn": "RYAN Ang",
       "nameCn": "洪孙达",
@@ -504,19 +484,19 @@
     },
     {
       "playerCode": "392319",
-      "pos": "T22",
-      "rankNum": 22,
+      "pos": "T21",
+      "rankNum": 21,
       "nameKr": "강정안",
       "nameEn": "KANG Jing'an",
       "nameCn": "康静安",
       "country": "CN",
       "total": "+10",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "77",
         "77",
         "73",
-        "19"
+        "22"
       ],
       "startHole": 1,
       "isCut": false,
@@ -524,23 +504,43 @@
     },
     {
       "playerCode": "392289",
-      "pos": "24",
-      "rankNum": 24,
+      "pos": "T23",
+      "rankNum": 23,
       "nameKr": "자오쯔쉬",
       "nameEn": "ZHAO Zixu",
       "nameCn": "赵梓旭",
       "country": "CN",
       "total": "+11",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "76",
         "74",
         "75",
-        "22"
+        "25"
       ],
       "startHole": 1,
       "isCut": false,
       "isStar": false
+    },
+    {
+      "playerCode": "392451",
+      "pos": "T23",
+      "rankNum": 23,
+      "nameKr": "최운정",
+      "nameEn": "CHOI Chella",
+      "nameCn": "崔芸精",
+      "country": "KR",
+      "total": "+11",
+      "thru": "6",
+      "rounds": [
+        "72",
+        "76",
+        "77",
+        "25"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": true
     },
     {
       "playerCode": "392470",
@@ -583,9 +583,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392305",
+      "pos": "T25",
+      "rankNum": 25,
+      "nameKr": "침남남",
+      "nameEn": "SHEN Nannan",
+      "nameCn": "沈楠楠",
+      "country": "CN",
+      "total": "+13",
+      "thru": "6",
+      "rounds": [
+        "77",
+        "79",
+        "71",
+        "25"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392457",
-      "pos": "T27",
-      "rankNum": 27,
+      "pos": "T28",
+      "rankNum": 28,
       "nameKr": "PATCHARAJUTAR Kongkraphan",
       "nameEn": "PATCHARAJUTAR Kongkraphan",
       "nameCn": "孔卡潘・帕查拉朱达",
@@ -604,8 +624,8 @@
     },
     {
       "playerCode": "392248",
-      "pos": "T27",
-      "rankNum": 27,
+      "pos": "T28",
+      "rankNum": 28,
       "nameKr": "서하빈",
       "nameEn": "SUH Habin",
       "nameCn": "徐河彬",
@@ -624,8 +644,8 @@
     },
     {
       "playerCode": "392247",
-      "pos": "T27",
-      "rankNum": 27,
+      "pos": "T28",
+      "rankNum": 28,
       "nameKr": "염돈웅",
       "nameEn": "YOUM Donwoong",
       "nameCn": "廉敦雄",
@@ -644,8 +664,8 @@
     },
     {
       "playerCode": "392450",
-      "pos": "T27",
-      "rankNum": 27,
+      "pos": "T28",
+      "rankNum": 28,
       "nameKr": "최나연",
       "nameEn": "CHOI Nayeon",
       "nameCn": "崔罗莲",
@@ -661,26 +681,6 @@
       "startHole": 10,
       "isCut": false,
       "isStar": true
-    },
-    {
-      "playerCode": "392305",
-      "pos": "T27",
-      "rankNum": 27,
-      "nameKr": "침남남",
-      "nameEn": "SHEN Nannan",
-      "nameCn": "沈楠楠",
-      "country": "CN",
-      "total": "+14",
-      "thru": "5",
-      "rounds": [
-        "77",
-        "79",
-        "71",
-        "23"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
     },
     {
       "playerCode": "392342",
