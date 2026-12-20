@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 15:49 MYT",
+  "updatedAt": "2026-12-20 15:50 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1270,13 +1270,13 @@
       "nameEn": "WANG Zhoucheng",
       "nameCn": "王周成",
       "country": "CN",
-      "total": "+44",
-      "thru": "16",
+      "total": "+43",
+      "thru": "17",
       "rounds": [
         "87",
         "72",
         "84",
-        "80"
+        "83"
       ],
       "startHole": 10,
       "isCut": true,
