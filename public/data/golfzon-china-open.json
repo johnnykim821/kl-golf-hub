@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 12:50 MYT",
+  "updatedAt": "2026-12-20 12:51 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -1123,26 +1123,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392249",
-      "pos": "T54",
-      "rankNum": 54,
-      "nameKr": "강승현",
-      "nameEn": "KANG Seung Hyun",
-      "nameCn": "姜承贤",
-      "country": "KR",
-      "total": "+25",
-      "thru": "2",
-      "rounds": [
-        "82",
-        "76",
-        "84",
-        "7"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392455",
       "pos": "T54",
       "rankNum": 54,
@@ -1177,6 +1157,26 @@
         "81",
         "79",
         "27"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392249",
+      "pos": "56",
+      "rankNum": 56,
+      "nameKr": "강승현",
+      "nameEn": "KANG Seung Hyun",
+      "nameCn": "姜承贤",
+      "country": "KR",
+      "total": "+26",
+      "thru": "3",
+      "rounds": [
+        "82",
+        "76",
+        "84",
+        "11"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1231,12 +1231,12 @@
       "nameCn": "蒲禧",
       "country": "CN",
       "total": "+28",
-      "thru": "2",
+      "thru": "3",
       "rounds": [
         "78",
         "80",
         "85",
-        "9"
+        "12"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1250,13 +1250,13 @@
       "nameEn": "WANG Zhoucheng",
       "nameCn": "王周成",
       "country": "CN",
-      "total": "+29",
-      "thru": "2",
+      "total": "+30",
+      "thru": "3",
       "rounds": [
         "87",
         "72",
         "84",
-        "10"
+        "14"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1270,13 +1270,13 @@
       "nameEn": "XU Yongjian",
       "nameCn": "徐永坚",
       "country": "CN",
-      "total": "+30",
-      "thru": "2",
+      "total": "+31",
+      "thru": "3",
       "rounds": [
         "77",
         "83",
         "85",
-        "9"
+        "13"
       ],
       "startHole": 10,
       "isCut": true,
