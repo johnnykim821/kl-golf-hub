@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 10:58 MYT",
+  "updatedAt": "2026-12-20 11:04 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -623,46 +623,6 @@
       "isStar": true
     },
     {
-      "playerCode": "392470",
-      "pos": "T29",
-      "rankNum": 29,
-      "nameKr": "곽채죽",
-      "nameEn": "GUO Caizhu",
-      "nameCn": "郭彩竹",
-      "country": "CN",
-      "total": "+14",
-      "thru": "2",
-      "rounds": [
-        "80",
-        "74",
-        "75",
-        "10"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
-      "playerCode": "392248",
-      "pos": "T29",
-      "rankNum": 29,
-      "nameKr": "서하빈",
-      "nameEn": "SUH Habin",
-      "nameCn": "徐河彬",
-      "country": "KR",
-      "total": "+14",
-      "thru": "2",
-      "rounds": [
-        "82",
-        "71",
-        "76",
-        "10"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392246",
       "pos": "T29",
       "rankNum": 29,
@@ -723,29 +683,9 @@
       "isStar": true
     },
     {
-      "playerCode": "392457",
-      "pos": "T34",
-      "rankNum": 34,
-      "nameKr": "PATCHARAJUTAR Kongkraphan",
-      "nameEn": "PATCHARAJUTAR Kongkraphan",
-      "nameCn": "孔卡潘・帕查拉朱达",
-      "country": "TH",
-      "total": "+15",
-      "thru": "2",
-      "rounds": [
-        "73",
-        "75",
-        "81",
-        "11"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392279",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T32",
+      "rankNum": 32,
       "nameKr": "WALLIS Barnes",
       "nameEn": "WALLIS Barnes",
       "nameCn": "沃利斯·巴恩斯",
@@ -763,9 +703,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392470",
+      "pos": "T32",
+      "rankNum": 32,
+      "nameKr": "곽채죽",
+      "nameEn": "GUO Caizhu",
+      "nameCn": "郭彩竹",
+      "country": "CN",
+      "total": "+15",
+      "thru": "3",
+      "rounds": [
+        "80",
+        "74",
+        "75",
+        "14"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392342",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T32",
+      "rankNum": 32,
       "nameKr": "마명예",
       "nameEn": "MA Mingrui",
       "nameCn": "马名睿",
@@ -784,8 +744,8 @@
     },
     {
       "playerCode": "392343",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T32",
+      "rankNum": 32,
       "nameKr": "무적",
       "nameEn": "WU Di2",
       "nameCn": "武迪",
@@ -803,9 +763,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392248",
+      "pos": "T32",
+      "rankNum": 32,
+      "nameKr": "서하빈",
+      "nameEn": "SUH Habin",
+      "nameCn": "徐河彬",
+      "country": "KR",
+      "total": "+15",
+      "thru": "3",
+      "rounds": [
+        "82",
+        "71",
+        "76",
+        "14"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392465",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T32",
+      "rankNum": 32,
       "nameKr": "이유선",
       "nameEn": "LI Weixuan",
       "nameCn": "李维瑄",
@@ -824,8 +804,8 @@
     },
     {
       "playerCode": "392262",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T32",
+      "rankNum": 32,
       "nameKr": "장유빈",
       "nameEn": "JANG Yubin",
       "nameCn": "张裕彬",
@@ -844,8 +824,8 @@
     },
     {
       "playerCode": "392365",
-      "pos": "T34",
-      "rankNum": 34,
+      "pos": "T32",
+      "rankNum": 32,
       "nameKr": "하명명",
       "nameEn": "HE Mingming",
       "nameCn": "何明明",
@@ -864,8 +844,8 @@
     },
     {
       "playerCode": "392286",
-      "pos": "T41",
-      "rankNum": 41,
+      "pos": "T40",
+      "rankNum": 40,
       "nameKr": "BARROWS Brandon",
       "nameEn": "BARROWS Brandon",
       "nameCn": "巴罗斯・布兰登",
@@ -883,9 +863,29 @@
       "isStar": false
     },
     {
+      "playerCode": "392457",
+      "pos": "T40",
+      "rankNum": 40,
+      "nameKr": "PATCHARAJUTAR Kongkraphan",
+      "nameEn": "PATCHARAJUTAR Kongkraphan",
+      "nameCn": "孔卡潘・帕查拉朱达",
+      "country": "TH",
+      "total": "+16",
+      "thru": "3",
+      "rounds": [
+        "73",
+        "75",
+        "81",
+        "15"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392313",
-      "pos": "T41",
-      "rankNum": 41,
+      "pos": "T40",
+      "rankNum": 40,
       "nameKr": "방우",
       "nameEn": "FANG Yu",
       "nameCn": "方宇",
