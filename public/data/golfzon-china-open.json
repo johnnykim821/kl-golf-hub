@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 15:54 MYT",
+  "updatedAt": "2026-12-20 15:57 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -70,13 +70,13 @@
       "nameEn": "LEE Jinkyung",
       "nameCn": "李真京",
       "country": "KR",
-      "total": "-5",
-      "thru": "15",
+      "total": "-6",
+      "thru": "16",
       "rounds": [
         "75",
         "69",
         "70",
-        "56"
+        "59"
       ],
       "startHole": 1,
       "isCut": false,
@@ -90,13 +90,13 @@
       "nameEn": "HONG Hyunji",
       "nameCn": "洪贤智",
       "country": "KR",
-      "total": "-4",
-      "thru": "15",
+      "total": "-5",
+      "thru": "16",
       "rounds": [
         "71",
         "72",
         "69",
-        "59"
+        "62"
       ],
       "startHole": 1,
       "isCut": false,
@@ -130,13 +130,13 @@
       "nameEn": "BAE Yongjun",
       "nameCn": "裴容俊",
       "country": "KR",
-      "total": "-1",
-      "thru": "15",
+      "total": "E",
+      "thru": "16",
       "rounds": [
         "76",
         "69",
         "65",
-        "64"
+        "69"
       ],
       "startHole": 1,
       "isCut": false,
@@ -163,6 +163,26 @@
       "isStar": false
     },
     {
+      "playerCode": "392259",
+      "pos": "T6",
+      "rankNum": 6,
+      "nameKr": "김찬우",
+      "nameEn": "KIM Chanwoo",
+      "nameCn": "金灿宇",
+      "country": "KR",
+      "total": "+3",
+      "thru": "16",
+      "rounds": [
+        "73",
+        "72",
+        "70",
+        "67"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392261",
       "pos": "T6",
       "rankNum": 6,
@@ -171,7 +191,7 @@
       "nameCn": "任成宰",
       "country": "KR",
       "total": "+3",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "74",
         "72",
@@ -203,29 +223,9 @@
       "isStar": true
     },
     {
-      "playerCode": "392259",
-      "pos": "T8",
-      "rankNum": 8,
-      "nameKr": "김찬우",
-      "nameEn": "KIM Chanwoo",
-      "nameCn": "金灿宇",
-      "country": "KR",
-      "total": "+4",
-      "thru": "15",
-      "rounds": [
-        "73",
-        "72",
-        "70",
-        "64"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392250",
-      "pos": "T8",
-      "rankNum": 8,
+      "pos": "T9",
+      "rankNum": 9,
       "nameKr": "심현우",
       "nameEn": "SIM Hyunwoo",
       "nameCn": "沈贤佑",
@@ -244,14 +244,14 @@
     },
     {
       "playerCode": "392473",
-      "pos": "T8",
-      "rankNum": 8,
+      "pos": "T9",
+      "rankNum": 9,
       "nameKr": "왕재훤",
       "nameEn": "WANG Zixuan",
       "nameCn": "王梓萱",
       "country": "CN",
       "total": "+4",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "77",
         "74",
@@ -264,8 +264,8 @@
     },
     {
       "playerCode": "392442",
-      "pos": "T8",
-      "rankNum": 8,
+      "pos": "T9",
+      "rankNum": 9,
       "nameKr": "지한솔",
       "nameEn": "JI Hansol",
       "nameCn": "池韩率",
@@ -284,8 +284,8 @@
     },
     {
       "playerCode": "392368",
-      "pos": "T8",
-      "rankNum": 8,
+      "pos": "T9",
+      "rankNum": 9,
       "nameKr": "팽박",
       "nameEn": "PENG Bo",
       "nameCn": "彭博",
@@ -304,14 +304,14 @@
     },
     {
       "playerCode": "392458",
-      "pos": "T13",
+      "pos": "13",
       "rankNum": 13,
       "nameKr": "JARAVEE Boonchant",
       "nameEn": "JARAVEE Boonchant",
       "nameCn": "布昌特・贾拉维",
       "country": "TH",
       "total": "+5",
-      "thru": "16",
+      "thru": "17",
       "rounds": [
         "70",
         "74",
@@ -324,14 +324,14 @@
     },
     {
       "playerCode": "392453",
-      "pos": "T13",
-      "rankNum": 13,
+      "pos": "T14",
+      "rankNum": 14,
       "nameKr": "이동은",
       "nameEn": "LEE Dongeun",
       "nameCn": "李东恩",
       "country": "KR",
-      "total": "+5",
-      "thru": "16",
+      "total": "+6",
+      "thru": "17",
       "rounds": [
         "77",
         "72",
@@ -344,8 +344,8 @@
     },
     {
       "playerCode": "392257",
-      "pos": "15",
-      "rankNum": 15,
+      "pos": "T14",
+      "rankNum": 14,
       "nameKr": "최승빈",
       "nameEn": "CHOI Seungbin",
       "nameCn": "崔胜彬",
