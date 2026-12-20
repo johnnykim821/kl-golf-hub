@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 14:58 MYT",
+  "updatedAt": "2026-12-20 14:59 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -744,7 +744,7 @@
     },
     {
       "playerCode": "392248",
-      "pos": "35",
+      "pos": "T35",
       "rankNum": 35,
       "nameKr": "서하빈",
       "nameEn": "SUH Habin",
@@ -764,19 +764,19 @@
     },
     {
       "playerCode": "392360",
-      "pos": "36",
-      "rankNum": 36,
+      "pos": "T35",
+      "rankNum": 35,
       "nameKr": "장주",
       "nameEn": "ZHUANG Zhu",
       "nameCn": "庄主",
       "country": "CN",
-      "total": "+20",
-      "thru": "17",
+      "total": "+19",
+      "thru": "F",
       "rounds": [
         "78",
         "73",
         "82",
-        "70"
+        "74"
       ],
       "startHole": 10,
       "isCut": false,
@@ -831,12 +831,12 @@
       "nameCn": "丁毅",
       "country": "CN",
       "total": "+21",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "77",
         "80",
         "78",
-        "69"
+        "74"
       ],
       "startHole": 10,
       "isCut": false,
@@ -851,12 +851,12 @@
       "nameCn": "方宇",
       "country": "CN",
       "total": "+22",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "81",
         "72",
         "79",
-        "73"
+        "78"
       ],
       "startHole": 10,
       "isCut": false,
@@ -931,12 +931,12 @@
       "nameCn": "比塞拉・弗洛伦斯・伊冯",
       "country": "PH",
       "total": "+23",
-      "thru": "17",
+      "thru": "F",
       "rounds": [
         "80",
         "75",
         "80",
-        "71"
+        "76"
       ],
       "startHole": 10,
       "isCut": false,
