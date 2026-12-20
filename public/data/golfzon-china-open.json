@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 11:28 MYT",
+  "updatedAt": "2026-12-20 11:30 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -343,26 +343,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392250",
-      "pos": "T15",
-      "rankNum": 15,
-      "nameKr": "심현우",
-      "nameEn": "SIM Hyunwoo",
-      "nameCn": "沈贤佑",
-      "country": "KR",
-      "total": "+5",
-      "thru": "11:15",
-      "rounds": [
-        "71",
-        "74",
-        "76",
-        "-"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392252",
       "pos": "T15",
       "rankNum": 15,
@@ -403,40 +383,60 @@
       "isStar": true
     },
     {
-      "playerCode": "392265",
-      "pos": "T18",
-      "rankNum": 18,
-      "nameKr": "Jin Zihao",
-      "nameEn": "Jin Zihao",
-      "nameCn": "金子豪",
-      "country": "CN",
-      "total": "+6",
-      "thru": "11:15",
+      "playerCode": "392257",
+      "pos": "T15",
+      "rankNum": 15,
+      "nameKr": "최승빈",
+      "nameEn": "CHOI Seungbin",
+      "nameCn": "崔胜彬",
+      "country": "KR",
+      "total": "+5",
+      "thru": "1",
       "rounds": [
         "78",
-        "72",
-        "72",
-        "-"
+        "73",
+        "71",
+        "3"
       ],
       "startHole": 1,
       "isCut": false,
       "isStar": false
     },
     {
-      "playerCode": "392257",
-      "pos": "T18",
+      "playerCode": "392250",
+      "pos": "18",
       "rankNum": 18,
-      "nameKr": "최승빈",
-      "nameEn": "CHOI Seungbin",
-      "nameCn": "崔胜彬",
+      "nameKr": "심현우",
+      "nameEn": "SIM Hyunwoo",
+      "nameCn": "沈贤佑",
       "country": "KR",
       "total": "+6",
-      "thru": "11:15",
+      "thru": "1",
+      "rounds": [
+        "71",
+        "74",
+        "76",
+        "5"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392265",
+      "pos": "T19",
+      "rankNum": 19,
+      "nameKr": "Jin Zihao",
+      "nameEn": "Jin Zihao",
+      "nameCn": "金子豪",
+      "country": "CN",
+      "total": "+8",
+      "thru": "1",
       "rounds": [
         "78",
-        "73",
-        "71",
-        "-"
+        "72",
+        "72",
+        "6"
       ],
       "startHole": 1,
       "isCut": false,
@@ -444,19 +444,19 @@
     },
     {
       "playerCode": "392447",
-      "pos": "20",
-      "rankNum": 20,
+      "pos": "T19",
+      "rankNum": 19,
       "nameKr": "유효주",
       "nameEn": "YOU Hyoju",
       "nameCn": "柳孝珠",
       "country": "KR",
-      "total": "+7",
-      "thru": "11:15",
+      "total": "+8",
+      "thru": "1",
       "rounds": [
         "78",
         "70",
         "75",
-        "-"
+        "5"
       ],
       "startHole": 1,
       "isCut": false,
