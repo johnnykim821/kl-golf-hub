@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 13:12 MYT",
+  "updatedAt": "2026-12-20 13:14 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -743,26 +743,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392246",
-      "pos": "T34",
-      "rankNum": 34,
-      "nameKr": "이성훈",
-      "nameEn": "LEE Sunghoon",
-      "nameCn": "李成勋",
-      "country": "KR",
-      "total": "+17",
-      "thru": "12",
-      "rounds": [
-        "77",
-        "72",
-        "81",
-        "51"
-      ],
-      "startHole": 10,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392465",
       "pos": "T34",
       "rankNum": 34,
@@ -823,9 +803,29 @@
       "isStar": true
     },
     {
+      "playerCode": "392333",
+      "pos": "T38",
+      "rankNum": 38,
+      "nameKr": "이윤신",
+      "nameEn": "YI Yinchen",
+      "nameCn": "伊胤臣",
+      "country": "CN",
+      "total": "+18",
+      "thru": "13",
+      "rounds": [
+        "78",
+        "77",
+        "75",
+        "56"
+      ],
+      "startHole": 10,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392365",
-      "pos": "39",
-      "rankNum": 39,
+      "pos": "T38",
+      "rankNum": 38,
       "nameKr": "하명명",
       "nameEn": "HE Mingming",
       "nameCn": "何明明",
@@ -863,20 +863,20 @@
       "isStar": false
     },
     {
-      "playerCode": "392333",
+      "playerCode": "392246",
       "pos": "T40",
       "rankNum": 40,
-      "nameKr": "이윤신",
-      "nameEn": "YI Yinchen",
-      "nameCn": "伊胤臣",
-      "country": "CN",
+      "nameKr": "이성훈",
+      "nameEn": "LEE Sunghoon",
+      "nameCn": "李成勋",
+      "country": "KR",
       "total": "+19",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
-        "78",
         "77",
-        "75",
-        "53"
+        "72",
+        "81",
+        "57"
       ],
       "startHole": 10,
       "isCut": false,
@@ -911,12 +911,12 @@
       "nameCn": "武迪",
       "country": "CN",
       "total": "+20",
-      "thru": "12",
+      "thru": "13",
       "rounds": [
         "82",
         "78",
         "71",
-        "53"
+        "57"
       ],
       "startHole": 10,
       "isCut": false,
@@ -991,12 +991,12 @@
       "nameCn": "纪钰爱",
       "country": "CN",
       "total": "+23",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
         "77",
         "80",
         "84",
-        "21"
+        "25"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1131,12 +1131,12 @@
       "nameCn": "王孝礼",
       "country": "CN",
       "total": "+25",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
         "83",
         "74",
         "83",
-        "24"
+        "28"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1151,12 +1151,12 @@
       "nameCn": "隋响",
       "country": "CN",
       "total": "+26",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
         "81",
         "76",
         "84",
-        "24"
+        "28"
       ],
       "startHole": 10,
       "isCut": false,
@@ -1171,12 +1171,12 @@
       "nameCn": "韦天佑",
       "country": "CN",
       "total": "+27",
-      "thru": "6",
+      "thru": "7",
       "rounds": [
         "85",
         "74",
         "82",
-        "25"
+        "29"
       ],
       "startHole": 10,
       "isCut": false,
