@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 12:06 MYT",
+  "updatedAt": "2026-12-20 12:08 MYT",
   "sourceUpdatedAt": "2026-12-20T02:52:44.078837235Z",
   "gameName": "2026 골프존 차이나 오픈",
   "status": "live",
@@ -443,26 +443,6 @@
       "isStar": false
     },
     {
-      "playerCode": "392267",
-      "pos": "T20",
-      "rankNum": 20,
-      "nameKr": "RYAN Ang",
-      "nameEn": "RYAN Ang",
-      "nameCn": "洪孙达",
-      "country": "SG",
-      "total": "+9",
-      "thru": "5",
-      "rounds": [
-        "73",
-        "80",
-        "74",
-        "18"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392447",
       "pos": "T20",
       "rankNum": 20,
@@ -503,9 +483,29 @@
       "isStar": true
     },
     {
+      "playerCode": "392267",
+      "pos": "T22",
+      "rankNum": 22,
+      "nameKr": "RYAN Ang",
+      "nameEn": "RYAN Ang",
+      "nameCn": "洪孙达",
+      "country": "SG",
+      "total": "+10",
+      "thru": "6",
+      "rounds": [
+        "73",
+        "80",
+        "74",
+        "22"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
       "playerCode": "392319",
-      "pos": "23",
-      "rankNum": 23,
+      "pos": "T22",
+      "rankNum": 22,
       "nameKr": "강정안",
       "nameEn": "KANG Jing'an",
       "nameCn": "康静安",
@@ -523,28 +523,8 @@
       "isStar": false
     },
     {
-      "playerCode": "392464",
-      "pos": "T24",
-      "rankNum": 24,
-      "nameKr": "유일일",
-      "nameEn": "LIU Yiyi",
-      "nameCn": "刘一一",
-      "country": "CN",
-      "total": "+11",
-      "thru": "5",
-      "rounds": [
-        "75",
-        "77",
-        "75",
-        "20"
-      ],
-      "startHole": 1,
-      "isCut": false,
-      "isStar": false
-    },
-    {
       "playerCode": "392289",
-      "pos": "T24",
+      "pos": "24",
       "rankNum": 24,
       "nameKr": "자오쯔쉬",
       "nameEn": "ZHAO Zixu",
@@ -564,8 +544,8 @@
     },
     {
       "playerCode": "392470",
-      "pos": "26",
-      "rankNum": 26,
+      "pos": "T25",
+      "rankNum": 25,
       "nameKr": "곽채죽",
       "nameEn": "GUO Caizhu",
       "nameCn": "郭彩竹",
@@ -577,6 +557,26 @@
         "74",
         "75",
         "36"
+      ],
+      "startHole": 1,
+      "isCut": false,
+      "isStar": false
+    },
+    {
+      "playerCode": "392464",
+      "pos": "T25",
+      "rankNum": 25,
+      "nameKr": "유일일",
+      "nameEn": "LIU Yiyi",
+      "nameCn": "刘一一",
+      "country": "CN",
+      "total": "+13",
+      "thru": "6",
+      "rounds": [
+        "75",
+        "77",
+        "75",
+        "25"
       ],
       "startHole": 1,
       "isCut": false,
@@ -651,12 +651,12 @@
       "nameCn": "廉敦雄",
       "country": "KR",
       "total": "+14",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "76",
         "74",
         "78",
-        "22"
+        "25"
       ],
       "startHole": 1,
       "isCut": false,
@@ -731,12 +731,12 @@
       "nameCn": "李美香",
       "country": "KR",
       "total": "+15",
-      "thru": "5",
+      "thru": "6",
       "rounds": [
         "77",
         "75",
         "76",
-        "23"
+        "26"
       ],
       "startHole": 1,
       "isCut": false,
