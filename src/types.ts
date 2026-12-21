@@ -180,6 +180,8 @@ export interface BookingSignupEntry {
 }
 
 export interface BookingSyncedPlayer {
+  // 年终赛同一天有两组，发球信息分别挂在各组主订人名下。
+  flight?: { teeTime: string; teeBox: string };
   counter: number;
   guestType: string;
   name: string;

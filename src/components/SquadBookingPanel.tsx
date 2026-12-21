@@ -37,6 +37,7 @@ import {
   adminUpdateBookingMeta,
   saveBookingRsvp,
 } from '../services/golfBackend';
+import { bookingCycle, weeklyDates } from '../utils/bookingDates';
 import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
 
 interface SquadBookingPanelProps {
@@ -52,48 +53,6 @@ interface SquadBookingPanelProps {
 }
 
 const PARTNER_CANDIDATE_IDS: CoreMemberId[] = ['adx', 'jhm', 'csl', 'clt', 'lmz', 'lj'];
-
-/**
- * Returns current wall-clock date/time in Malaysia Time (MYT = UTC+8).
- */
-function getMytClock(): { isoDate: string; dayOfWeek: number; hour: number } {
-  const myt = new Date(Date.now() + 8 * 60 * 60 * 1000);
-  const y = myt.getUTCFullYear();
-  const m = String(myt.getUTCMonth() + 1).padStart(2, '0');
-  const d = String(myt.getUTCDate()).padStart(2, '0');
-  return {
-    isoDate: `${y}-${m}-${d}`,
-    dayOfWeek: myt.getUTCDay(), // 0=Sun, 1=Mon .. 6=Sat
-    hour: myt.getUTCHours(),
-  };
-}
-
-function addDaysIso(isoDate: string, delta: number): string {
-  const [y, m, d] = isoDate.split('-').map(Number);
-  const dt = new Date(Date.UTC(y, m - 1, d + delta));
-  return dt.toISOString().slice(0, 10);
-}
-
-/**
- * Weekly cycle anchor Saturday (rolls over to next Saturday at Monday 00:00 MYT):
- * - Mon(1)..Sat(6): this week's Saturday (+(6 - day))
- * - Sun(0): still yesterday's Saturday (-1), until Monday 00:00 MYT!
- */
-function getActiveCycleSaturdayIso(): string {
-  const { isoDate, dayOfWeek } = getMytClock();
-  const delta = dayOfWeek === 0 ? -1 : 6 - dayOfWeek;
-  return addDaysIso(isoDate, delta);
-}
-
-/**
- * A Saturday match becomes "Finished (已完赛)" starting at 15:00 MYT on that match day.
- */
-function isBookingDateFinished(playDateIso: string): boolean {
-  const { isoDate, hour } = getMytClock();
-  if (isoDate > playDateIso) return true;
-  if (isoDate === playDateIso && hour >= 15) return true;
-  return false;
-}
 
 function getWeekdayLabel(isoDate: string): string {
   const parts = isoDate.split('-').map(Number);
@@ -146,29 +105,23 @@ export function SquadBookingPanel({
   const myMemberId = currentUser?.squadMemberId ?? null;
   const isAdmin = myMemberId === 'jmh';
 
-  const defaultSat = useMemo(() => getActiveCycleSaturdayIso(), []);
-  const nextCycleSat = useMemo(() => addDaysIso(defaultSat, 7), [defaultSat]);
-
-  // Build selectable date tabs: active cycle Saturday (flips Mon 00:00 MYT) + any synced future bookings
-  const dateOptions = useMemo(() => {
-    const set = new Set<string>([defaultSat]);
-    for (const b of weeklyBookings) {
-      if (b.playDate >= defaultSat || b.editStatus === 'pending' || b.editStatus === 'running') {
-        set.add(b.playDate);
-      }
-    }
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [defaultSat, weeklyBookings]);
-
-  const [selectedDate, setSelectedDate] = useState<string>(defaultSat);
-  const isFinished = isBookingDateFinished(selectedDate);
-
-  // If there is an active synced/pending booking and defaultSat has no bookingId yet, keep defaultSat selectable
+  const [cycle, setCycle] = useState(() => bookingCycle());
   useEffect(() => {
-    if (!dateOptions.includes(selectedDate)) {
-      setSelectedDate(defaultSat);
-    }
-  }, [dateOptions, selectedDate, defaultSat]);
+    // 已打开的网页跨过午夜或从后台回来时，也要切换到正确的场次。
+    const update = () => setCycle(bookingCycle());
+    const timer = window.setInterval(update, 60_000);
+    window.addEventListener('focus', update);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', update);
+    };
+  }, []);
+  const { defaultSat, nextCycleSat, mastersWeek, today, hour } = cycle;
+  const dateOptions = weeklyDates(weeklyBookings, cycle);
+  const [chosenDate, setSelectedDate] = useState<string>(defaultSat);
+  const selectedDate = dateOptions.includes(chosenDate) ? chosenDate : defaultSat;
+  const dateLabel = mastersWeek ? `${selectedDate.slice(0, 4)}/${formatDateShort(selectedDate)}` : formatDateShort(selectedDate);
+  const isFinished = today > selectedDate || (today === selectedDate && hour >= 15);
 
   const activeRecord: WeeklyBookingRecord = useMemo(() => {
     const found = weeklyBookings.find((b) => b.playDate === selectedDate);
@@ -297,6 +250,8 @@ export function SquadBookingPanel({
       setRefreshingBooking(false);
     }
   };
+
+  useEffect(() => setShowMetaEditor(false), [selectedDate]);
 
   const openMetaEditor = () => {
     setMetaBookingId(activeRecord.bookingId || '');
@@ -519,7 +474,7 @@ export function SquadBookingPanel({
 
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <h3 className="text-lg font-bold text-[#0E3B2B]">
-                {activeRecord.courseName || 'Bukit Jalil'} · {formatDateShort(selectedDate)}
+                {activeRecord.courseName || 'Bukit Jalil'} · {dateLabel}
               </h3>
               {hasBooking && activeRecord.teeTime && (
                 <span className="font-mono-num rounded-lg bg-[#E8F0EC] px-2 py-0.5 text-xs font-extrabold text-[#0E3B2B]">
@@ -686,7 +641,7 @@ export function SquadBookingPanel({
 
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <h3 className="text-lg font-bold text-[#0E3B2B]">
-              {activeRecord.courseName || 'Bukit Jalil'} · {formatDateShort(selectedDate)}
+              {activeRecord.courseName || 'Bukit Jalil'} · {dateLabel}
             </h3>
             {hasBooking ? (
               <>
@@ -1023,7 +978,7 @@ export function SquadBookingPanel({
             </div>
           ) : (
             <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-dashed border-[#14533C]/20 bg-[#FAF9F4] px-3 py-2 text-[11px] text-[#5B6E64]">
-              <span>登录后一键报名本周六下场，方便管理员选人提交球场</span>
+              <span>登录后可报名 {formatDateShort(selectedDate)} 的球局</span>
               <button
                 type="button"
                 onClick={() => onOpenAuth('login')}
@@ -1115,7 +1070,7 @@ export function SquadBookingPanel({
             <div className="flex items-start gap-2 rounded-xl border border-orange-200/80 bg-orange-50/75 px-3 py-2.5 text-[11px] leading-relaxed text-orange-950">
               <Flame className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-500" />
               <div>
-                <span className="font-bold text-orange-800">本周调侃督战：</span>
+                <span className="font-bold text-orange-800">赛前调侃：</span>
                 <span>{weeklyQuote.banter}</span>
               </div>
             </div>
@@ -1270,7 +1225,7 @@ export function SquadBookingPanel({
             </div>
           ) : (
             <div className="mt-3 rounded-xl border border-[#14533C]/12 bg-[#FAF9F4] px-3 py-2.5 text-[11px] text-[#5B6E64]">
-              本周阵容由管理员 <strong className="font-mono-num text-[#0E3B2B]">JMH</strong> 统一确认并登记开球名单。
+              本场阵容由管理员 <strong className="font-mono-num text-[#0E3B2B]">JMH</strong> 统一确认并登记开球名单。
             </div>
           )}
 
@@ -1295,7 +1250,7 @@ export function SquadBookingPanel({
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#0E3B2B]">
                   <Sparkles className="h-3.5 w-3.5 text-[#C59B42]" />
-                  本周实战激励 · {weeklyQuote.title}
+                  本场实战激励 · {weeklyQuote.title}
                 </span>
                 <span className="font-mono-num rounded-full bg-[#E8F0EC] px-2 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
                   W{weeklyQuote.week}
@@ -1319,7 +1274,7 @@ export function SquadBookingPanel({
           eventCheers={eventCheers}
           currentUser={currentUser}
           isCoreNonParticipant={isCoreNonParticipant}
-          coreNeedRsvpOutHint="如你本周六不参加，先在上方点击「🙅 请假」即可解锁为参赛队友点赞助威！"
+          coreNeedRsvpOutHint="如你本场不参加，先在上方点击「🙅 请假」即可解锁为参赛队友点赞助威！"
           onOpenAuth={onOpenAuth}
           onRefreshState={onRefreshState}
           onFlash={onFlash}

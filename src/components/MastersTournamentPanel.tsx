@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { RefreshCw, Trophy } from 'lucide-react';
 import type {
-  AuthUser, EventCheerEntry, MastersPublicState, SquadMember,
+  AuthUser, EventCheerEntry, MastersPublicState, SquadMember, WeeklyBookingRecord,
 } from '../types';
 import { computeMastersLockInfo, STORAGE_MODE } from '../services/golfBackend';
 import { COMPETITORS, FINAL_CONFIG } from '../utils/mastersFinals';
+import { MastersTeeTimes } from './MastersTeeTimes';
 import { MastersScoreboardPanel } from './MastersScoreboardPanel';
 import { MastersBettingPanel } from './MastersBettingPanel';
 import { EventCheersPanel } from './EventCheersPanel';
@@ -12,6 +13,7 @@ import { EventCheersPanel } from './EventCheersPanel';
 interface MastersTournamentPanelProps {
   members: (SquadMember & { isClaimed: boolean; roundCount: number })[];
   mastersState?: MastersPublicState;
+  booking?: WeeklyBookingRecord;
   eventCheers: EventCheerEntry[];
   currentUser: AuthUser | null;
   onOpenAuth: (mode: 'login' | 'register') => void;
@@ -26,7 +28,7 @@ const EMPTY_TALLY = {
 };
 
 export function MastersTournamentPanel({
-  members, mastersState, eventCheers, currentUser, onOpenAuth, onRefreshState,
+  members, mastersState, booking, eventCheers, currentUser, onOpenAuth, onRefreshState,
   onFlash, onScoresUpdated, onScoreDraftChange,
 }: MastersTournamentPanelProps) {
   const [refreshing, setRefreshing] = useState(false);
@@ -54,7 +56,7 @@ export function MastersTournamentPanel({
             setRefreshing(true);
             try { await onRefreshState(); } finally { setRefreshing(false); }
           }} className="inline-flex items-center gap-1.5 rounded-lg border border-white/30 px-3 py-2 text-xs hover:bg-white/10">
-            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} /> 刷新成绩
+            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} /> 刷新成绩与订场
           </button>
         </div>
         <p className="mt-3 text-sm font-semibold text-[#F4E3B2]">6 人参赛 · 3 支双人队 · LJ 同场打球，不计排名及奖罚</p>
@@ -62,6 +64,7 @@ export function MastersTournamentPanel({
         <p className="mt-1 text-xs leading-relaxed text-[#D1E4D9]">同净杆先比后九，再比让杆，均为低者优先。团队同分比两人后九合计。仍同分且影响奖罚时待裁定。</p>
       </div>
       <div className="space-y-5 p-3 sm:p-5">
+        <MastersTeeTimes booking={booking} />
         {STORAGE_MODE === 'local' && (
           <p className="text-xs text-amber-800">当前为本机模式，成绩仅保存在本浏览器。</p>
         )}

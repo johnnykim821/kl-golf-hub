@@ -60,6 +60,7 @@ from golf_edit_booking import (  # noqa: E402
 
 DEFAULT_BOOKING_LOG_PATH = Path("/Users/minhao/bin/golf_booking.log")
 LOG_SYNC_STATE_PATH = Path("/tmp/kl-golf-booking-log-state.json")
+MASTERS_DATE = "2026-12-26"
 
 RE_TARGET_DATE = re.compile(r"目标日期[:：]\s*(\d{4}[/-]\d{2}[/-]\d{2})")
 RE_LOCK_TARGET = re.compile(
@@ -67,7 +68,7 @@ RE_LOCK_TARGET = re.compile(
     re.IGNORECASE,
 )
 RE_SUCCESS = re.compile(
-    r"预约大获成功.*?时间[:：]\s*([^\s,，]+).*?订单号[:：]\s*([A-Za-z0-9\-]+)"
+    r"(?P<leader>预约大获成功|LMZ 预约成功).*?时间[:：]\s*(?P<time>[^\s,，]+).*?订单号[:：]\s*(?P<bid>[A-Za-z0-9\-]+)"
 )
 RE_INLINE_TEEBOX = re.compile(r"Tee\s*Box[:：]?\s*([0-9A-Za-z]+)", re.IGNORECASE)
 RE_BOOKING_ID_DATE = re.compile(r"^(\d{2})(\d{2})(\d{4})-")
@@ -87,10 +88,10 @@ def date_from_booking_id(booking_id: str) -> str | None:
     return f"{yyyy}-{mm}-{dd}"
 
 
-def parse_booking_log(log_path: Path) -> list[dict[str, str]]:
+def parse_booking_log(log_path: Path) -> list[dict[str, Any]]:
     """
     解析 /Users/minhao/bin/golf_booking.log 中的抢坑成功记录。
-    返回按出现顺序排列的列表，每项包含：playDate, bookingId, teeTime, teeBox, sessionName。
+    按日期汇总成功记录。年终赛额外按主订人保留两组，锁位和待核实日志不算成交。
     """
     if not log_path.exists():
         return []
@@ -98,7 +99,7 @@ def parse_booking_log(log_path: Path) -> list[dict[str, str]]:
     current_target_date: str | None = None
     last_lock_time: str | None = None
     last_lock_teebox: str | None = None
-    records_by_date: dict[str, dict[str, str]] = {}
+    records_by_date: dict[str, dict[str, Any]] = {}
 
     for raw_line in log_path.read_text(encoding="utf-8", errors="ignore").splitlines():
         line = raw_line.strip()
@@ -120,8 +121,9 @@ def parse_booking_log(log_path: Path) -> list[dict[str, str]]:
 
         m_ok = RE_SUCCESS.search(line)
         if m_ok:
-            raw_time = m_ok.group(1).strip()
-            booking_id = m_ok.group(2).strip()
+            raw_time = m_ok["time"]
+            booking_id = m_ok["bid"]
+            is_lmz = m_ok["leader"].startswith("LMZ")
             tee_time = format_tee_time(raw_time)
 
             m_inline_tb = RE_INLINE_TEEBOX.search(line)
@@ -135,7 +137,20 @@ def parse_booking_log(log_path: Path) -> list[dict[str, str]]:
                 tee_box = last_lock_teebox or ""
 
             play_date = date_from_booking_id(booking_id) or current_target_date
-            if not play_date:
+            if not play_date or (is_lmz and play_date != MASTERS_DATE):
+                continue
+
+            if play_date == MASTERS_DATE:
+                if not m_inline_tb or not re.fullmatch(r"[0-9]{2}:[0-9]{2}", tee_time):
+                    continue
+                record = records_by_date.setdefault(play_date, {
+                    "playDate": play_date, "bookingId": "", "teeTime": "", "teeBox": "",
+                    "sessionName": "Morning", "mastersFlights": {},
+                })
+                flight = {"bookingId": booking_id, "teeTime": tee_time, "teeBox": tee_box}
+                record["mastersFlights"]["lmz" if is_lmz else "jmh"] = flight
+                if not is_lmz:
+                    record.update(flight)
                 continue
 
             hour_str = tee_time.split(":")[0] if ":" in tee_time else "07"
@@ -300,6 +315,7 @@ def sync_from_booking_log(
 
     records = parse_booking_log(log_path)
     synced_ids = set(state.get("syncedIds") or [])
+    synced_masters = state.get("mastersFlights")
 
     # 同步所有未来的订单 + 最近 7 天内的最新订单（方便周日也能看到刚打完的记录）
     cutoff_iso = (datetime.now() - timedelta(days=7)).strftime("%Y-%m-%d")
@@ -307,6 +323,29 @@ def sync_from_booking_log(
 
     changed = False
     for rec in candidates:
+        if rec["playDate"] == MASTERS_DATE:
+            # 同一日期只有一行。两组一次写入，次组稍后到达时也会重新同步。
+            flights = rec["mastersFlights"]
+            # 同一订单号不能证明两组成交。只保留第一组，另一组留待核实。
+            if len(flights) == 2 and flights["jmh"]["bookingId"] == flights["lmz"]["bookingId"]:
+                flights = {"jmh": flights["jmh"]}
+            players = [
+                {
+                    "counter": index, "guestType": "MEMBER", "name": code.upper(),
+                    "squadMemberId": code,
+                    "flight": {"teeTime": flights[code]["teeTime"], "teeBox": flights[code]["teeBox"]},
+                }
+                for index, code in enumerate(("jmh", "lmz"), start=1) if code in flights
+            ]
+            if not force and players == synced_masters:
+                continue
+            # 公共状态只发布主订人代号和发球信息。留空订单号，避免触发普通改单。
+            sb.report_sync(play_date=MASTERS_DATE, pax=3 * len(players), synced_players=players)
+            synced_masters = players
+            changed = True
+            log(f"年终赛已同步 {len(players)} 组开球信息。")
+            continue
+
         bid = rec["bookingId"]
         if not force and bid in synced_ids:
             continue
@@ -338,6 +377,7 @@ def sync_from_booking_log(
             "mtime": stat.st_mtime,
             "size": stat.st_size,
             "syncedIds": sorted(synced_ids)[-50:],
+            "mastersFlights": synced_masters,
         }
     )
     if force and not changed:
@@ -354,6 +394,11 @@ def execute_edit_task(
 ) -> None:
     play_date = str(task.get("playDate") or "").strip()
     requested_booking_id = str(task.get("bookingId") or "").strip() or None
+    if play_date == MASTERS_DATE or date_from_booking_id(requested_booking_id or "") == MASTERS_DATE:
+        # 保护已在旧页面排队的任务，禁止按普通单组名单改写大赛订单。
+        sb.report_sync(play_date=play_date, edit_status="failed",
+                       edit_message="年终赛采用独立双组订场，未执行周六约球改单。")
+        return
     selected_partners = [str(x).strip().lower() for x in (task.get("selectedPartners") or []) if str(x).strip()]
     require_buggy = bool(task.get("requireBuggy", False))
 

@@ -24,6 +24,7 @@ import {
   type MemberBagConfig,
 } from '../data/equipmentCatalog';
 import { EquipmentBagModal } from './EquipmentBagModal';
+import { MASTERS_BOOKING_DATE } from '../utils/bookingDates';
 import { SquadBookingPanel } from './SquadBookingPanel';
 import { MastersTournamentPanel } from './MastersTournamentPanel';
 import { getMemberCultivation } from '../data/martialArts';
@@ -942,6 +943,7 @@ export function SquadSection({
       <MastersTournamentPanel
         members={mergedMembers}
         mastersState={syncState.masters2026}
+        booking={syncState.weeklyBookings?.find((b) => b.playDate === MASTERS_BOOKING_DATE)}
         eventCheers={syncState.eventCheers ?? []}
         currentUser={currentUser}
         onOpenAuth={onOpenAuth}
