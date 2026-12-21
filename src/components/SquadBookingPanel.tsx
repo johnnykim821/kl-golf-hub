@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  Calendar,
   Check,
   CheckCircle2,
   Clock,
@@ -37,6 +36,7 @@ import {
   adminUpdateBookingMeta,
   saveBookingRsvp,
 } from '../services/golfBackend';
+import { ScoreLaunchButton } from './ScoreDialog';
 import { bookingCycle, weeklyDates } from '../utils/bookingDates';
 import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
 
@@ -49,6 +49,7 @@ interface SquadBookingPanelProps {
   onOpenAuth: (mode: 'login' | 'register') => void;
   onRefreshState: () => Promise<void>;
   onFlash: (msg: string) => void;
+  scoreNotice?: { date: string; message: string } | null;
   onPrefillRound: (prefill: { date: string; course: string; note: string }) => void;
 }
 
@@ -101,6 +102,7 @@ export function SquadBookingPanel({
   onRefreshState,
   onFlash,
   onPrefillRound,
+  scoreNotice,
 }: SquadBookingPanelProps) {
   const myMemberId = currentUser?.squadMemberId ?? null;
   const isAdmin = myMemberId === 'jmh';
@@ -439,7 +441,7 @@ export function SquadBookingPanel({
     }
   };
 
-  const handleJumpScorecard = () => {
+  const openScorecard = () => {
     const teammates = activeFlightIds.map((id) => id.toUpperCase()).join('/');
     const slotNote = [
       activeRecord.teeTime ? `${activeRecord.teeTime}` : '',
@@ -454,6 +456,18 @@ export function SquadBookingPanel({
       note: slotNote,
     });
   };
+
+  const scoreLauncher = (myMemberId || !currentUser) && (
+    <div className="mt-4">
+      <ScoreLaunchButton
+        label={myMemberId ? '完赛录成绩' : '登录后录入本场成绩'}
+        onClick={myMemberId ? openScorecard : () => onOpenAuth('login')}
+      />
+      {myMemberId && scoreNotice?.date === selectedDate && (
+        <p role="status" className="mt-2 text-sm font-medium text-[#0E3B2B]">{scoreNotice.message}</p>
+      )}
+    </div>
+  );
 
   if (isFinished) {
     return (
@@ -512,28 +526,10 @@ export function SquadBookingPanel({
                 })}
               </div>
             )}
-
-            {myMemberId ? (
-              <button
-                type="button"
-                onClick={handleJumpScorecard}
-                className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-extrabold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C] active:scale-95"
-              >
-                <Calendar className="h-4 w-4" />
-                完赛录成绩
-              </button>
-            ) : !currentUser ? (
-              <button
-                type="button"
-                onClick={() => onOpenAuth('login')}
-                className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-3.5 py-2 text-xs font-bold text-[#E5C16C] shadow-sm transition hover:bg-[#14533C]"
-              >
-                <Calendar className="h-3.5 w-3.5" />
-                登录录入本场成绩
-              </button>
-            ) : null}
           </div>
         </div>
+
+        {scoreLauncher}
 
         {/* Post-Round Lineup Recap + Next-Week Rollover Notice */}
         <div className="mt-4 rounded-xl border border-[#14533C]/12 bg-white p-3.5">
@@ -711,17 +707,6 @@ export function SquadBookingPanel({
             {copiedRecap ? '已复制接龙' : '复制群接龙'}
           </button>
 
-          {myMemberId && (
-            <button
-              type="button"
-              onClick={handleJumpScorecard}
-              className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-[#C59B42]/60 bg-[#FAF7EE] px-3 py-1.5 text-xs font-bold text-[#6E4F0E] transition hover:bg-[#F2E9CF]"
-            >
-              <Calendar className="h-3.5 w-3.5" />
-              完赛录成绩
-            </button>
-          )}
-
           {isAdmin && (
             <button
               type="button"
@@ -734,6 +719,8 @@ export function SquadBookingPanel({
           )}
         </div>
       </div>
+
+      {scoreLauncher}
 
       {/* 4-Step Weekly Workflow Progress Strip */}
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">

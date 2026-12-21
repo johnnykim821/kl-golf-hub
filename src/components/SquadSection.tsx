@@ -25,6 +25,7 @@ import {
 } from '../data/equipmentCatalog';
 import { EquipmentBagModal } from './EquipmentBagModal';
 import { MASTERS_BOOKING_DATE } from '../utils/bookingDates';
+import { WeeklyScoreDialog, type WeeklyDraft } from './WeeklyScoreDialog';
 import { SquadBookingPanel } from './SquadBookingPanel';
 import { MastersTournamentPanel } from './MastersTournamentPanel';
 import { getMemberCultivation } from '../data/martialArts';
@@ -84,6 +85,16 @@ export function SquadSection({
   const [birdies, setBirdies] = useState('0');
   const [note, setNote] = useState('');
   const [savingRound, setSavingRound] = useState(false);
+
+  // Keep the Saturday card independent of any open profile editor.
+  const [weeklyCard, setWeeklyCard] = useState<Pick<WeeklyDraft, 'date' | 'course' | 'note'> | null>(null);
+  const [scoreNotice, setScoreNotice] = useState<{ date: string; message: string } | null>(null);
+
+  useEffect(() => {
+    if (!scoreNotice) return;
+    const timer = window.setTimeout(() => setScoreNotice(null), 8000);
+    return () => window.clearTimeout(timer);
+  }, [scoreNotice]);
 
   // PB / Target / Motto edit states (supports multi-member batch editing for JMH admin)
   const [showPbEditor, setShowPbEditor] = useState(false);
@@ -306,29 +317,6 @@ export function SquadSection({
     scrollToRoundForm();
   };
 
-  const openPrefilledRoundForm = (prefill: { date: string; course: string; note: string }) => {
-    if (!myMemberId) {
-      onOpenAuth('login');
-      return;
-    }
-    const defaultTarget: CoreMemberId = isAdmin
-      ? !isAllView
-        ? (selectedMember.id as CoreMemberId)
-        : 'jmh'
-      : myMemberId;
-    setRoundTargetMemberId(defaultTarget);
-    setEditingRoundId(null);
-    setRoundDate(prefill.date || new Date().toISOString().slice(0, 10));
-    setCourse(prefill.course || 'Bukit Jalil');
-    setFront9('46');
-    setBack9('46');
-    setPars('5');
-    setBirdies('0');
-    setNote(prefill.note || '');
-    setShowRoundForm(true);
-    scrollToRoundForm();
-  };
-
   const openEditRoundForm = (r: RoundRecord) => {
     if (!myMemberId) return;
     if (!isAdmin && r.playerId !== myMemberId) return;
@@ -345,41 +333,57 @@ export function SquadSection({
     scrollToRoundForm();
   };
 
+  const persistRound = async (target: CoreMemberId, input: Parameters<typeof saveMemberRound>[1]) => {
+    if (!myMemberId || (!isAdmin && target !== myMemberId) || !memberById.has(target)) {
+      throw new Error('请先登录有权录入本场成绩的球友账号。');
+    }
+    await saveMemberRound(target, input);
+    const total = input.front9 + input.back9;
+    const name = target.toUpperCase();
+    const profile = memberById.get(target);
+    let message = input.id
+      ? `已更新 ${name} 的下场记录！`
+      : `已保存 ${name} 本场 ${total} 杆实战记录！`;
+    // The round has already been saved. A PB sync failure must not invite a duplicate submission.
+    if (profile && total < profile.pb) {
+      try {
+        await saveMemberProfile(target, total, profile.target, profile.motto);
+        message = `🎉 ${name} 刷新个人 PB 至 ${total} 杆！下场记录已保存`;
+      } catch {
+        message = `已保存 ${name} 本场 ${total} 杆，个人 PB 未能同步，请核对个人档案。`;
+      }
+    }
+    await onRefreshState();
+    return message;
+  };
+
+  const saveWeeklyScore = async (target: CoreMemberId, draft: WeeklyDraft) => {
+    const message = await persistRound(target, {
+      date: draft.date, course: draft.course, note: draft.note,
+      front9: Number(draft.front), back9: Number(draft.back),
+      pars: Number(draft.pars), birdies: Number(draft.birdies), putts: 34,
+    });
+    setScoreNotice({ date: weeklyCard?.date ?? draft.date, message: `${draft.date} · ${message}` });
+  };
+
   const handleSaveRound = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!myMemberId) return;
     const targetId: CoreMemberId = isAdmin ? roundTargetMemberId : myMemberId;
     setSavingRound(true);
     try {
-      const f9 = Number(front9) || 47;
-      const b9 = Number(back9) || 47;
-      const total = f9 + b9;
-      await saveMemberRound(targetId, {
+      const message = await persistRound(targetId, {
         id: editingRoundId || undefined,
         date: roundDate || new Date().toISOString().slice(0, 10),
         course,
-        front9: f9,
-        back9: b9,
+        front9: Number(front9) || 47,
+        back9: Number(back9) || 47,
         pars: Number(pars) || 0,
         birdies: Number(birdies) || 0,
         putts: 34,
         note,
       });
-
-      // If this round beats the target member's current PB, automatically refresh their PB!
-      const targetProfile = memberById.get(targetId);
-      if (targetProfile && total < targetProfile.pb) {
-        await saveMemberProfile(targetId, total, targetProfile.target, targetProfile.motto);
-        flash(`🎉 ${targetId.toUpperCase()} 刷新个人 PB 至 ${total} 杆！下场记录已保存`);
-      } else {
-        flash(
-          editingRoundId
-            ? `已更新 ${targetId.toUpperCase()} 的下场记录！`
-            : `已保存 ${targetId.toUpperCase()} 本场 ${total} 杆实战记录！`,
-        );
-      }
-
-      await onRefreshState();
+      flash(message);
       setShowRoundForm(false);
       setEditingRoundId(null);
       setNote('');
@@ -935,8 +939,22 @@ export function SquadSection({
           onOpenAuth={onOpenAuth}
           onRefreshState={onRefreshState}
           onFlash={flash}
-          onPrefillRound={openPrefilledRoundForm}
+          scoreNotice={scoreNotice}
+          onPrefillRound={(prefill) => {
+            setScoreNotice(null);
+            setWeeklyCard(prefill);
+          }}
         />
+        {weeklyCard && myMemberId && (
+          <WeeklyScoreDialog
+            initial={weeklyCard}
+            initialTarget={isAdmin && !isAllView ? selectedMember.id as CoreMemberId : myMemberId}
+            targets={isAdmin ? mergedMembers.map((m) => m.id as CoreMemberId) : [myMemberId]}
+            onSave={saveWeeklyScore}
+            onClose={() => setWeeklyCard(null)}
+            onScoreDraftChange={onScoreDraftChange}
+          />
+        )}
       </div>
 
       {/* 2026 Year-End Championship: Bukit Jalil Masters */}

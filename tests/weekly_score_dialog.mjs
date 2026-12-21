@@ -1,0 +1,51 @@
+// Offline render checks for both weekly layouts. No login or backend requests.
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { build } from 'esbuild';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+const { outputFiles } = await build({
+  stdin: {
+    contents: `
+      export { SquadBookingPanel } from './src/components/SquadBookingPanel';
+      export { WeeklyScoreDialog } from './src/components/WeeklyScoreDialog';
+      export { default as squad } from './src/data/squad.json';
+    `, resolveDir: process.cwd(),
+  },
+  bundle: true, write: false, platform: 'node', format: 'cjs', jsx: 'automatic',
+  external: ['react', 'react/*'], define: { 'import.meta.env': '{}' },
+});
+const bundle = { exports: {} };
+new Function('module', 'exports', 'require', outputFiles[0].text)(
+  bundle, bundle.exports, createRequire(import.meta.url),
+);
+const { SquadBookingPanel, WeeklyScoreDialog, squad } = bundle.exports;
+const weekly = (currentUser) => renderToStaticMarkup(createElement(SquadBookingPanel, {
+  members: squad.members, weeklyBookings: [], eventCheers: [], currentUser, storageMode: 'local',
+}));
+const now = Date.now;
+try {
+  for (const time of ['14:59', '15:00']) {
+    Date.now = () => Date.parse('2027-01-02T' + time + ':00+08:00');
+    const member = weekly({ squadMemberId: 'lmz' });
+    assert.equal(member.includes('本周已完赛'), time === '15:00');
+    assert.equal(member.match(/完赛录成绩/g)?.length, 1);
+    assert.match(member, /aria-haspopup="dialog"[^>]*min-h-\[56px\][^>]*w-full/);
+    assert.doesNotMatch(member, /<dialog|squad-round-form/);
+    assert.match(weekly(null), /登录后录入本场成绩/);
+    assert.doesNotMatch(weekly({ squadMemberId: null }), /完赛录成绩|登录后录入本场成绩/);
+  }
+} finally { Date.now = now; }
+
+for (const targets of [['lmz'], ['jmh', 'lmz']]) {
+  const html = renderToStaticMarkup(createElement(WeeklyScoreDialog, {
+    initial: { date: '2027-01-02', course: 'Demo Golf', note: '07:33 · Tee 1' },
+    initialTarget: targets[0], targets,
+  }));
+  assert.match(html, /<dialog.*完赛录成绩/);
+  assert.equal(html.includes('<select'), targets.length > 1);
+  assert.equal(html.match(/<form/g)?.length, 1);
+  assert.match(html, /2027-01-02.*Demo Golf.*name="front".*name="back".*07:33 · Tee 1.*取消.*保存成绩/);
+}
+console.log('Weekly launcher roles, layouts, prefill and dialog passed.');
