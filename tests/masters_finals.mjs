@@ -1,0 +1,126 @@
+// Run with node tests/masters_finals.mjs. All state is synthetic and all network access is blocked.
+import assert from 'node:assert/strict';
+import { build } from 'esbuild';
+import { createRequire } from 'node:module';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+globalThis.fetch = () => { throw new Error('Unexpected network request'); };
+const { outputFiles } = await build({
+  stdin: {
+    contents: `
+      export * from './src/utils/mastersFinals';
+      export { MastersTournamentPanel } from './src/components/MastersTournamentPanel';
+      export { upsertMastersScore, deleteMastersScore } from './src/services/golfBackend';
+      export { default as squad } from './src/data/squad.json';
+    `,
+    resolveDir: process.cwd(),
+  },
+  bundle: true, write: false, platform: 'node', format: 'cjs', jsx: 'automatic',
+  external: ['react', 'react/*'], define: { 'import.meta.env': '{}' },
+});
+const bundle = { exports: {} };
+new Function('module', 'exports', 'require', outputFiles[0].text)(
+  bundle, bundle.exports, createRequire(import.meta.url),
+);
+const { calculateFinals, FINAL_CONFIG, finalsReport, MastersTournamentPanel, squad,
+  upsertMastersScore, deleteMastersScore } = bundle.exports;
+const hcp = { adx: 0, jhm: 0, jmh: 5, csl: 7, clt: 12, lmz: 22 };
+const ids = Object.keys(hcp);
+assert.equal(FINAL_CONFIG.finalDate, '2026-12-26');
+assert.deepEqual(FINAL_CONFIG.finalHandicaps, hcp);
+assert.deepEqual(FINAL_CONFIG.teams.map((t) => t.members), [['adx','lmz'], ['clt','jhm'], ['jmh','csl']]);
+
+function cards(nets, backs = []) {
+  return ids.map((memberId, i) => {
+    const back9 = backs[i] ?? 36;
+    const gross = nets[i] + hcp[memberId];
+    return { memberId, front9: gross - back9, back9, gross };
+  });
+}
+const fixture = cards([63, 72, 73, 75, 76, 80]);
+const guest = { memberId: 'lj', front9: 30, back9: 30, gross: 60 };
+const board = calculateFinals(fixture);
+assert.deepEqual(calculateFinals([...fixture].reverse().concat(guest)), board);
+assert.deepEqual(board.teams.map((t) => t.total), [143, 148, 148]);
+assert.deepEqual(board.teams.map((t) => t.rank), [1, 2, 2]);
+assert.deepEqual(board.players.filter((p) => p.result === '免罚').map((p) => p.id), ['adx', 'lmz']);
+assert.deepEqual(board.players.filter((p) => p.result === '受罚').map((p) => p.id), ['jmh', 'csl', 'clt']);
+assert.equal(board.players[1].result, '安全');
+assert.equal(board.complete, true);
+assert.match(finalsReport(board), /免罚.*受罚 JMH、CSL、CLT/);
+
+// Every partial subset, including any number of non-ranking cards, stays provisional.
+for (let mask = 0; mask < 63; mask++) {
+  const subset = fixture.filter((_, i) => mask & (1 << i));
+  const partial = calculateFinals([...subset, guest]);
+  assert.equal(partial.complete, false);
+  assert.equal(partial.players.filter((p) => p.rank).length, subset.length);
+  assert.ok(!partial.teams.some((t) => t.champion));
+  for (const t of partial.teams) {
+    const ready = t.members.every((id) => subset.some((s) => s.memberId === id));
+    assert.equal(t.total !== null, ready);
+    assert.equal(t.rank !== null, ready);
+  }
+  assert.doesNotMatch(finalsReport(partial).split('LJ')[0], /受罚|免罚|冠军/);
+}
+for (const front9 of [0, 24, 96, 32.5, null, NaN]) {
+  assert.equal(calculateFinals([{...fixture[0], front9}, ...fixture.slice(1)]).complete, false);
+}
+assert.equal(calculateFinals([...fixture, fixture[0]]).complete, false);
+
+// Same team net. Back nine sum decides, never the team name or insertion order.
+const teamTie = cards([66, 72, 75, 79, 74, 80]);
+assert.match(calculateFinals(teamTie).summary, /团队榜首.*待裁定/);
+teamTie[1].back9--;
+teamTie[1].front9++;
+assert.equal(calculateFinals(teamTie).teams[0].id, 'clt-jhm');
+const individual = calculateFinals(cards([75, 78, 74, 74, 74, 79], [38, 38, 34, 33, 34, 40]));
+assert.deepEqual(individual.players.slice(0, 3).map((p) => p.id), ['csl', 'jmh', 'clt']);
+const cutoff = calculateFinals(cards([73, 73, 68, 70, 78, 79]));
+assert.equal(cutoff.complete, false);
+assert.deepEqual(cutoff.players.filter((p) => p.result === '待裁定').map((p) => p.id), ['adx','jhm']);
+assert.match(cutoff.summary, /受罚分界同分/);
+const top = calculateFinals(cards([68, 68, 73, 74, 79, 70]));
+assert.match(top.summary, /个人冠军待裁定/);
+assert.equal(top.complete, false);
+const irrelevantTie = calculateFinals(cards([75, 75, 67, 68, 72, 81]));
+assert.equal(irrelevantTie.complete, true);
+assert.equal(irrelevantTie.players.filter((p) => p.result === '受罚').length, 3);
+
+function render(scores, id) {
+  return renderToStaticMarkup(createElement(MastersTournamentPanel, {
+    members: squad.members, mastersState: {
+      eventId: 'masters-2026', scores, signups: { lj: { status: 'in' } },
+      config: { finalDate: '2026-12-25', finalHandicaps: { lmz: 1 }, teams: [] },
+    }, currentUser: id ? {squadMemberId: id} : null, eventCheers: [],
+  }));
+}
+const visitor = render([...fixture, guest]);
+assert.match(visitor, /团队冠军 ADX \+ LMZ 免罚/);
+assert.match(visitor, /LJ · 同场不排名.*总杆 60/);
+assert.doesNotMatch(visitor, /<form|12\/25|匿名投票|敲定规则|双榜综合/);
+assert.equal(render([], 'jmh').match(/<option /g)?.length, 7);
+assert.doesNotMatch(render([], 'lmz'), /<select/);
+assert.match(render([], 'lj'), /同场记录，不参与排名/);
+assert.match(render([], 'lmz'), /让杆 22/);
+assert.match(render(fixture.slice(1)), /暂榜/);
+
+// Exercise the app's existing local write/update/delete path without touching real accounts.
+const memory = new Map([
+  ['kl_golf_session_token_v2', 'fixture'],
+  ['kl_golf_local_users_v2', JSON.stringify([{ id: 'fixture', squadMemberId: 'jmh' }])],
+]);
+globalThis.localStorage = { getItem: (k) => memory.get(k) ?? null, setItem: (k,v) => memory.set(k,v) };
+let state;
+for (const row of [...fixture, guest]) state = await upsertMastersScore({...row, targetMemberId: row.memberId});
+assert.deepEqual(calculateFinals(state.scores), board);
+state = await upsertMastersScore({front9: 49, back9: 43, targetMemberId: 'adx'});
+assert.equal(state.scores.length, 7);
+assert.notEqual(calculateFinals(state.scores).teams[0].id, 'adx-lmz');
+state = await deleteMastersScore('adx');
+assert.equal(calculateFinals(state.scores).complete, false);
+memory.set('kl_golf_local_users_v2', JSON.stringify([{ id: 'fixture', squadMemberId: 'lmz' }]));
+await assert.rejects(upsertMastersScore({front9: 40, back9: 40, targetMemberId: 'jmh'}));
+await assert.rejects(deleteMastersScore('jmh'));
+console.log('Passed: roster, 63 partial fields, tiebreaks, exemption, reports, roles, local scoring round trip.');

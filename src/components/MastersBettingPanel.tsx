@@ -122,7 +122,7 @@ export function MastersBettingPanel({
       onFlash(
         isCoreParticipant
           ? '🏆 你是本次年终大赛参赛选手，无法参与押注，静候场外球友押注与你同享奖惩！'
-          : '如本次年终大赛不参加，请先在上方点击「🙅 遗憾缺席」，即可解锁押注与晚饭局报名！',
+          : '本次同场球友不参与场外押注。',
       );
       return;
     }
@@ -263,7 +263,7 @@ export function MastersBettingPanel({
               <Lock className="h-4 w-4 shrink-0 text-rose-600" />
               <span>
                 <strong>开赛前 2 天已自动锁定截止</strong>（{formatMonthDay(lockInfo.lockDate)} 00:00 MYT）：
-                年终大赛各项投票与押注均已封盘，静待开杆揭晓最终奖惩与晚饭局狂欢！
+                本届大赛押注已截止。
               </span>
             </div>
             {myBet && (
@@ -366,7 +366,7 @@ export function MastersBettingPanel({
           <div className="flex items-center gap-2">
             <Target className="h-4 w-4 shrink-0 text-[#C59B42]" />
             <span>
-              如你本次年终大赛不参加、但想押注一位队友并参加赛后晚饭局，请先在上方点击「🙅 遗憾缺席」即可解锁押注！
+              本次同场球友不参与场外押注。
             </span>
           </div>
         ) : (
@@ -402,7 +402,7 @@ export function MastersBettingPanel({
       {/* Confirmed Participants 1-on-1 Betting Grid */}
       {confirmedParticipants.length === 0 ? (
         <div className="mt-3 rounded-xl border border-dashed border-[#C59B42]/45 bg-white/80 px-3 py-4 text-center text-xs text-[#64786D]">
-          目前暂未有核心球友点击「🏆 确认参赛」，待参赛球友报名后即可在此开放 1对1 独家押注！
+          正在读取参赛名单。
         </div>
       ) : (
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">

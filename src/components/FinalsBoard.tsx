@@ -1,0 +1,304 @@
+import type { ChangeEvent } from 'react';
+import { Award, Flag, Users } from 'lucide-react';
+
+export interface BoardProps {
+  players: {
+    id: string;
+    rank: number | null;
+    handicap: number;
+    front: number | null;
+    back: number | null;
+    gross: number | null;
+    net: number | null;
+    result: string;
+  }[];
+  teams: {
+    id: string;
+    rank: number | null;
+    names: string;
+    breakdown: string;
+    total: number | null;
+    champion: boolean;
+  }[];
+  summary: string;
+  complete: boolean;
+}
+
+export interface Fields {
+  front: string;
+  back: string;
+  pars: string;
+  birdies: string;
+  note: string;
+}
+
+function formatNum(value: number | null): string {
+  return value === null ? '—' : String(value);
+}
+
+function formatRank(rank: number | null): string {
+  return rank === null ? '—' : `第${rank}名`;
+}
+
+export function FinalsBoard(props: BoardProps) {
+  const { players, teams, summary, complete } = props;
+
+  return (
+    <section
+      aria-label="高尔夫比赛成绩榜"
+      className="w-full max-w-full bg-white text-[#0E3B2B] antialiased"
+    >
+      <div className="border-b border-[#0E3B2B]/15 pb-3 mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Flag className="w-4 h-4 text-[#C59B42] shrink-0" aria-hidden="true" />
+          <h2 className="text-base font-semibold tracking-tight text-[#0E3B2B]">
+            决赛成绩榜
+          </h2>
+        </div>
+        <span
+          className={`inline-flex items-center px-2 py-0.5 text-xs font-medium rounded-sm border ${
+            complete
+              ? 'bg-[#0E3B2B] text-white border-[#0E3B2B]'
+              : 'bg-[#C59B42]/15 text-[#0E3B2B] border-[#C59B42]'
+          }`}
+        >
+          {complete ? '终榜' : '暂榜'}
+        </span>
+      </div>
+
+      {summary ? (
+        <p className="mb-4 text-xs sm:text-sm leading-relaxed text-[#0E3B2B]/90 bg-[#0E3B2B]/[0.03] border-l-2 border-[#C59B42] px-3 py-2">
+          {summary}
+        </p>
+      ) : null}
+
+      <div className="mb-5">
+        <div className="flex items-center gap-1.5 mb-2">
+          <Users className="w-4 h-4 text-[#0E3B2B] shrink-0" aria-hidden="true" />
+          <h3 className="text-sm font-semibold text-[#0E3B2B]">团队净杆榜</h3>
+        </div>
+
+        <ul className="divide-y divide-[#0E3B2B]/10 border border-[#0E3B2B]/15 rounded-sm">
+          {teams.map((team) => (
+            <li
+              key={team.id}
+              className={`px-3 py-2.5 flex items-center justify-between gap-2 ${
+                team.champion ? 'bg-[#C59B42]/10' : 'bg-white'
+              }`}
+            >
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span className="text-xs font-semibold tabular-nums text-[#0E3B2B]">
+                    {formatRank(team.rank)}
+                  </span>
+                  <span className="text-sm font-medium text-[#0E3B2B] truncate">
+                    {team.names}
+                  </span>
+                  {team.champion ? (
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-medium bg-[#F4E3B2] text-[#0E3B2B] rounded-sm shrink-0">
+                      <Award className="w-3 h-3" aria-hidden="true" />
+                      冠军免罚
+                    </span>
+                  ) : null}
+                </div>
+                <p className="text-xs text-[#0E3B2B]/70 mt-0.5 tabular-nums break-words">
+                  {team.breakdown}
+                </p>
+              </div>
+              <div className="text-right shrink-0 pl-2">
+                <span className="block text-[11px] text-[#0E3B2B]/60">净杆和</span>
+                <span className="text-base font-bold tabular-nums text-[#0E3B2B]">
+                  {formatNum(team.total)}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 className="text-sm font-semibold text-[#0E3B2B] mb-2">个人净杆榜</h3>
+        <div className="w-full overflow-x-auto border border-[#0E3B2B]/15 rounded-sm">
+          <table className="w-full border-collapse text-left text-xs">
+            <thead>
+              <tr className="bg-[#0E3B2B] text-white">
+                <th scope="col" className="py-2 px-2 font-medium whitespace-nowrap">
+                  名次
+                </th>
+                <th scope="col" className="py-2 px-2 font-medium whitespace-nowrap">
+                  代号
+                </th>
+                <th scope="col" className="py-2 px-1.5 font-medium text-right whitespace-nowrap">
+                  前九
+                </th>
+                <th scope="col" className="py-2 px-1.5 font-medium text-right whitespace-nowrap">
+                  后九
+                </th>
+                <th scope="col" className="py-2 px-1.5 font-medium text-right whitespace-nowrap">
+                  总杆
+                </th>
+                <th scope="col" className="py-2 px-1.5 font-medium text-right whitespace-nowrap">
+                  让杆
+                </th>
+                <th scope="col" className="py-2 px-1.5 font-medium text-right whitespace-nowrap">
+                  净杆
+                </th>
+                <th scope="col" className="py-2 px-2 font-medium text-right whitespace-nowrap">
+                  状态
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#0E3B2B]/10 tabular-nums">
+              {players.map((player) => (
+                <tr key={player.id} className="bg-white hover:bg-[#0E3B2B]/[0.02]">
+                  <td className="py-2 px-2 font-medium text-[#0E3B2B] whitespace-nowrap">
+                    {formatNum(player.rank)}
+                  </td>
+                  <td className="py-2 px-2 font-semibold text-[#0E3B2B] whitespace-nowrap">
+                    {player.id.toUpperCase()}
+                  </td>
+                  <td className="py-2 px-1.5 text-right text-[#0E3B2B]/85 whitespace-nowrap">
+                    {formatNum(player.front)}
+                  </td>
+                  <td className="py-2 px-1.5 text-right text-[#0E3B2B]/85 whitespace-nowrap">
+                    {formatNum(player.back)}
+                  </td>
+                  <td className="py-2 px-1.5 text-right text-[#0E3B2B]/85 whitespace-nowrap">
+                    {formatNum(player.gross)}
+                  </td>
+                  <td className="py-2 px-1.5 text-right text-[#0E3B2B]/70 whitespace-nowrap">
+                    {player.handicap}
+                  </td>
+                  <td className="py-2 px-1.5 text-right font-semibold text-[#0E3B2B] whitespace-nowrap">
+                    {formatNum(player.net)}
+                  </td>
+                  <td className="py-2 px-2 text-right whitespace-nowrap">
+                    <span className={`inline-block px-1.5 py-0.5 text-[11px] font-semibold rounded-sm ${
+                      player.result === '受罚' ? 'bg-rose-50 text-rose-800' :
+                      player.result === '免罚' ? 'bg-[#F4E3B2] text-[#0E3B2B]' :
+                      'bg-[#0E3B2B]/[0.06] text-[#0E3B2B]'
+                    }`}>
+                      {player.result}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ScoreFields(props: {
+  values: Fields;
+  onChange: (fields: Fields) => void;
+  disabled: boolean;
+}) {
+  const { values, onChange, disabled } = props;
+
+  const handleChange =
+    (key: keyof Fields) =>
+    (e: ChangeEvent<HTMLInputElement>) => {
+      onChange({
+        ...values,
+        [key]: e.target.value,
+      });
+    };
+
+  const inputClass =
+    'mt-1 block w-full min-w-0 rounded-md border border-[#0E3B2B]/25 bg-white px-2.5 py-2 text-base text-[#0E3B2B] tabular-nums placeholder:text-[#0E3B2B]/40 focus:border-[#C59B42] focus:outline-none focus:ring-1 focus:ring-[#C59B42] disabled:bg-[#0E3B2B]/5 disabled:text-[#0E3B2B]/50 disabled:cursor-not-allowed';
+
+  return (
+    <div className="grid grid-cols-2 gap-3 w-full max-w-full">
+      <label className="block text-xs font-medium text-[#0E3B2B]">
+        <span>
+          前九 <span className="text-[#C59B42]">*</span>
+        </span>
+        <input
+          type="number"
+          name="front"
+          inputMode="numeric"
+          required
+          min={25}
+          max={95}
+          step={1}
+          disabled={disabled}
+          value={values.front}
+          onChange={handleChange('front')}
+          placeholder="25-95"
+          className={inputClass}
+        />
+      </label>
+
+      <label className="block text-xs font-medium text-[#0E3B2B]">
+        <span>
+          后九 <span className="text-[#C59B42]">*</span>
+        </span>
+        <input
+          type="number"
+          name="back"
+          inputMode="numeric"
+          required
+          min={25}
+          max={95}
+          step={1}
+          disabled={disabled}
+          value={values.back}
+          onChange={handleChange('back')}
+          placeholder="25-95"
+          className={inputClass}
+        />
+      </label>
+
+      <label className="block text-xs font-medium text-[#0E3B2B]">
+        <span>保帕数</span>
+        <input
+          type="number"
+          name="pars"
+          inputMode="numeric"
+          min={0}
+          max={18}
+          step={1}
+          disabled={disabled}
+          value={values.pars}
+          onChange={handleChange('pars')}
+          placeholder="0-18"
+          className={inputClass}
+        />
+      </label>
+
+      <label className="block text-xs font-medium text-[#0E3B2B]">
+        <span>小鸟数</span>
+        <input
+          type="number"
+          name="birdies"
+          inputMode="numeric"
+          min={0}
+          max={18}
+          step={1}
+          disabled={disabled}
+          value={values.birdies}
+          onChange={handleChange('birdies')}
+          placeholder="0-18"
+          className={inputClass}
+        />
+      </label>
+
+      <label className="col-span-2 block text-xs font-medium text-[#0E3B2B]">
+        <span>备注</span>
+        <input
+          type="text"
+          name="note"
+          maxLength={80}
+          disabled={disabled}
+          value={values.note}
+          onChange={handleChange('note')}
+          placeholder="最多80字"
+          className={inputClass}
+        />
+      </label>
+    </div>
+  );
+}

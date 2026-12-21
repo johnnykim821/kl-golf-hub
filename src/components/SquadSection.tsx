@@ -31,7 +31,7 @@ import type {
   AuthUser,
   ClubSyncState,
   CoreMemberId,
-  MastersBallot,
+  MastersPublicState,
   RangeLog,
   RoundRecord,
   SquadData,
@@ -51,7 +51,8 @@ interface SquadSectionProps {
   storageMode: StorageMode;
   onOpenAuth: (mode: 'login' | 'register') => void;
   onRefreshState: () => Promise<void>;
-  onMastersBallotUpdated?: (ballot: MastersBallot | null) => void;
+  onScoresUpdated: (state: MastersPublicState) => void;
+  onScoreDraftChange: (dirty: boolean) => void;
 }
 
 const RANGE_STORAGE_KEY = 'kl_golf_custom_range_v1';
@@ -63,7 +64,8 @@ export function SquadSection({
   storageMode,
   onOpenAuth,
   onRefreshState,
-  onMastersBallotUpdated,
+  onScoresUpdated,
+  onScoreDraftChange,
 }: SquadSectionProps) {
   const myMemberId = currentUser?.squadMemberId ?? null;
   const [selectedMemberId, setSelectedMemberId] = useState<string>('ALL');
@@ -945,7 +947,8 @@ export function SquadSection({
         onOpenAuth={onOpenAuth}
         onRefreshState={onRefreshState}
         onFlash={flash}
-        onBallotUpdated={onMastersBallotUpdated}
+        onScoresUpdated={onScoresUpdated}
+        onScoreDraftChange={onScoreDraftChange}
       />
 
       {/* Main Analytics + Leaderboard */}

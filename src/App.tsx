@@ -14,8 +14,6 @@ import {
   Shield,
   BarChart3,
   RefreshCw,
-  AlertTriangle,
-  ArrowRight,
   ChevronLeft,
   ChevronsRight,
   Wrench,
@@ -31,7 +29,7 @@ import type {
   BukitJalilData,
   ClubSyncState,
   CoursesData,
-  MastersBallot,
+  MastersPublicState,
   NewsData,
   RankingsData,
   SquadData,
@@ -53,12 +51,7 @@ import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { scrollToElementBelowHeader } from './utils/scrollToElement';
 import {
   STORAGE_MODE,
-  computeMastersLockInfo,
-  countFilledMastersHandicaps,
   fetchClubSyncState,
-  fetchMyMastersBallot,
-  getMastersBallotMissingSummary,
-  isMastersBallotComplete,
   logoutUser,
   restoreSession,
   trackPageView,
@@ -121,9 +114,8 @@ export default function App() {
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
   const [sessionReady, setSessionReady] = useState(false);
   const [reloadingSite, setReloadingSite] = useState(false);
-  const [clubStateLoaded, setClubStateLoaded] = useState(false);
-  const [myMastersBallot, setMyMastersBallot] = useState<MastersBallot | null>(null);
-  const [mastersBallotLoaded, setMastersBallotLoaded] = useState(false);
+  const refreshSequence = useRef(0);
+  const [scoreDraftOpen, setScoreDraftOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const navRef = useRef<HTMLElement | null>(null);
   const [canScrollNavLeft, setCanScrollNavLeft] = useState(false);
@@ -174,29 +166,29 @@ export default function App() {
   const squadData = squadJson as SquadData;
 
   const refreshClubState = useCallback(async () => {
+    const request = ++refreshSequence.current;
     try {
       const next = await fetchClubSyncState();
-      setSyncState(next);
-      setClubStateLoaded(true);
+      if (request === refreshSequence.current) setSyncState(next);
     } catch {
-      // keep existing state on transient error
+      // Preserve the last confirmed state on transient errors.
     }
   }, []);
 
-  const refreshMyMastersBallot = useCallback(async () => {
-    if (!currentUser?.squadMemberId) {
-      setMyMastersBallot(null);
-      setMastersBallotLoaded(false);
-      return;
+  const acceptMastersScores = (updated: MastersPublicState) => {
+    // An earlier refresh must not undo a newly acknowledged score.
+    ++refreshSequence.current;
+    setSyncState((prev) => ({
+      ...prev,
+      masters2026: { ...(prev.masters2026 ?? updated), scores: updated.scores },
+    }));
+  };
+
+  useEffect(() => {
+    if (activeTab === 'squad' && window.location.hash === '#masters-2026-panel') {
+      scrollToElementBelowHeader('masters-2026-panel');
     }
-    try {
-      const ballot = await fetchMyMastersBallot();
-      setMyMastersBallot(ballot);
-      setMastersBallotLoaded(true);
-    } catch {
-      // keep previous ballot state on transient error
-    }
-  }, [currentUser?.squadMemberId]);
+  }, [activeTab]);
 
   const activeTabRef = useRef<TabId>(activeTab);
   activeTabRef.current = activeTab;
@@ -207,10 +199,9 @@ export default function App() {
   const lastTabTrackAtRef = useRef(0);
 
   const { updateAvailable, reloadNow } = useAutoAppUpdate({
-    isBusy: activeTab === 'game' || authModalOpen,
+    isBusy: activeTab === 'game' || authModalOpen || scoreDraftOpen,
     onTabResume: () => {
       void refreshClubState();
-      void refreshMyMastersBallot();
       // Count returning mobile/background tab visits after >= 10 min away
       const now = Date.now();
       if (sessionReadyRef.current && now - lastTabTrackAtRef.current >= 10 * 60_000) {
@@ -237,53 +228,6 @@ export default function App() {
     lastTabTrackAtRef.current = Date.now();
     void trackPageView(activeTab, currentUser);
   }, [sessionReady, activeTab, currentUser]);
-
-  // Check logged-in core member's Masters ballot status (not voted yet OR incomplete)
-  useEffect(() => {
-    setMastersBallotLoaded(false);
-    void refreshMyMastersBallot();
-  }, [refreshMyMastersBallot]);
-
-  const mastersState = syncState.masters2026;
-  const mastersLockInfo = mastersState
-    ? mastersState.lockInfo ?? computeMastersLockInfo(mastersState)
-    : null;
-  const isMastersVotingLocked = Boolean(mastersLockInfo?.isLocked);
-  const myMastersSignupStatus =
-    currentUser?.squadMemberId && mastersState
-      ? mastersState.signups[currentUser.squadMemberId]?.status ?? null
-      : null;
-  const isMastersAbsent = myMastersSignupStatus === 'out';
-
-  const hasIncompleteMastersBallot = Boolean(
-    currentUser?.squadMemberId &&
-      clubStateLoaded &&
-      mastersBallotLoaded &&
-      !isMastersVotingLocked &&
-      !isMastersAbsent &&
-      myMastersBallot &&
-      !isMastersBallotComplete(myMastersBallot),
-  );
-  const hasNotVotedMastersYet = Boolean(
-    currentUser?.squadMemberId &&
-      clubStateLoaded &&
-      mastersBallotLoaded &&
-      !isMastersVotingLocked &&
-      !isMastersAbsent &&
-      !myMastersBallot,
-  );
-  const showMastersVoteReminder = hasIncompleteMastersBallot || hasNotVotedMastersYet;
-  const myMastersMissing = getMastersBallotMissingSummary(myMastersBallot);
-  const myFilledHandicaps = countFilledMastersHandicaps(myMastersBallot);
-
-  const handleJumpToMastersVote = () => {
-    setActiveTab('squad');
-    if (typeof window !== 'undefined') {
-      window.setTimeout(() => {
-        scrollToElementBelowHeader('masters-2026-panel', 14);
-      }, 120);
-    }
-  };
 
   const handleOpenAuth = (mode: 'login' | 'register') => {
     void refreshClubState();
@@ -520,56 +464,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Site-wide reminder banner for core members who haven't voted or have an incomplete Masters ballot */}
-      {showMastersVoteReminder && (
-        <div className="border-b-2 border-amber-400 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 px-4 py-2.5 shadow-sm">
-          <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:px-2">
-            <div className="flex items-start gap-2 text-xs text-amber-950">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-              {hasIncompleteMastersBallot ? (
-                <span>
-                  <strong>Bukit Jalil Masters 2026 投票补投提醒：</strong>
-                  赛制已敲定「个人+分组双轨赛」，你还有必投项待确认：
-                  {myMastersMissing.missingDate && <>「比赛日期（12/25 或 12/26）」；</>}
-                  {myMastersMissing.missingPairingStrategy && (
-                    <>「双轨赛 3 人受罚玩法（方案一 / 方案三）」；</>
-                  )}
-                  {myMastersMissing.missingHandicapsCount > 0 && (
-                    <>
-                      「7 人让杆」仅投了{' '}
-                      <strong className="font-mono-num">{myFilledHandicaps}/6</strong> 位；
-                    </>
-                  )}
-                  补选并提交后即完成最终投票！
-                </span>
-              ) : myMastersSignupStatus === 'in' ? (
-                <span>
-                  <strong>Bukit Jalil Masters 2026 尚未投票提醒：</strong>
-                  你已确认参赛，请尽快提交年终大赛匿名投票（12/25 或 12/26 日期、双轨赛受罚玩法、7 人让杆、推荐搭档），开赛前 2 天自动锁定！
-                </span>
-              ) : (
-                <span>
-                  <strong>Bukit Jalil Masters 2026 报名与投票提醒：</strong>
-                  你尚未确认年末总决赛参赛并提交匿名投票，请尽快前往确认参赛并完成投票（若不参赛也可标为「不参加」并参与押注/助威）！
-                </span>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={handleJumpToMastersVote}
-              className="cursor-pointer inline-flex shrink-0 items-center justify-center gap-1 self-start rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-amber-700 sm:self-auto"
-            >
-              {hasIncompleteMastersBallot
-                ? '立即去补投'
-                : myMastersSignupStatus === 'in'
-                  ? '立即去投票'
-                  : '立即去报名投票'}
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Main Content */}
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         {activeTab === 'news' && <NewsSection data={newsData} />}
@@ -599,7 +493,8 @@ export default function App() {
             storageMode={STORAGE_MODE}
             onOpenAuth={handleOpenAuth}
             onRefreshState={refreshClubState}
-            onMastersBallotUpdated={setMyMastersBallot}
+            onScoresUpdated={acceptMastersScores}
+            onScoreDraftChange={setScoreDraftOpen}
           />
         )}
         {activeTab === 'game' && (

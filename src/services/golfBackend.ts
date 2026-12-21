@@ -428,7 +428,7 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
             : localMasters.bets ?? [],
           lockInfo: cloud.masters2026.lockInfo ?? computeMastersLockInfo(cloud.masters2026),
         }
-      : localMasters;
+      : undefined; // Never present an offline trial as a shared championship score.
     return {
       ...cloud,
       avatars: { ...localAvatars, ...cloudAvatars },
