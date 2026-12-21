@@ -10,6 +10,7 @@ const { outputFiles } = await build({
   stdin: {
     contents: `
       export * from './src/utils/mastersFinals';
+      export { ScoreActions } from './src/components/FinalsBoard';
       export { MastersTournamentPanel } from './src/components/MastersTournamentPanel';
       export { upsertMastersScore, deleteMastersScore } from './src/services/golfBackend';
       export { default as squad } from './src/data/squad.json';
@@ -23,7 +24,7 @@ const bundle = { exports: {} };
 new Function('module', 'exports', 'require', outputFiles[0].text)(
   bundle, bundle.exports, createRequire(import.meta.url),
 );
-const { calculateFinals, FINAL_CONFIG, finalsReport, MastersTournamentPanel, squad,
+const { ScoreActions, calculateFinals, FINAL_CONFIG, finalsReport, MastersTournamentPanel, squad,
   upsertMastersScore, deleteMastersScore } = bundle.exports;
 const hcp = { adx: 0, jhm: 0, jmh: 5, csl: 7, clt: 12, lmz: 22 };
 const ids = Object.keys(hcp);
@@ -48,6 +49,7 @@ assert.deepEqual(board.players.filter((p) => p.result === '免罚').map((p) => p
 assert.deepEqual(board.players.filter((p) => p.result === '受罚').map((p) => p.id), ['jmh', 'csl', 'clt']);
 assert.equal(board.players[1].result, '安全');
 assert.equal(board.complete, true);
+assert.equal(board.allSubmitted, true);
 assert.match(finalsReport(board), /免罚.*受罚 JMH、CSL、CLT/);
 
 // Every partial subset, including any number of non-ranking cards, stays provisional.
@@ -55,12 +57,17 @@ for (let mask = 0; mask < 63; mask++) {
   const subset = fixture.filter((_, i) => mask & (1 << i));
   const partial = calculateFinals([...subset, guest]);
   assert.equal(partial.complete, false);
-  assert.equal(partial.players.filter((p) => p.rank).length, subset.length);
+  assert.equal(partial.allSubmitted, false);
+  assert.ok(partial.players.every((p) => p.rank === null));
+  assert.deepEqual(partial.players.map((p) => p.id), ids);
+  assert.deepEqual(partial.teams.map((t) => t.id), FINAL_CONFIG.teams.map((t) => t.id));
+  assert.equal(partial.players.filter((p) => p.net !== null).length, subset.length);
+  assert.doesNotMatch(finalsReport(partial), /#|暂榜|第[0-9]+名/);
   assert.ok(!partial.teams.some((t) => t.champion));
   for (const t of partial.teams) {
     const ready = t.members.every((id) => subset.some((s) => s.memberId === id));
     assert.equal(t.total !== null, ready);
-    assert.equal(t.rank !== null, ready);
+    assert.equal(t.rank, null);
   }
   assert.doesNotMatch(finalsReport(partial).split('LJ')[0], /受罚|免罚|冠军/);
 }
@@ -104,7 +111,31 @@ assert.equal(render([], 'jmh').match(/<option /g)?.length, 7);
 assert.doesNotMatch(render([], 'lmz'), /<select/);
 assert.match(render([], 'lj'), /同场记录，不参与排名/);
 assert.match(render([], 'lmz'), /让杆 22/);
-assert.match(render(fixture.slice(1)), /暂榜/);
+const waiting = render([...fixture.slice(1), guest], 'lmz');
+assert.match(waiting, /交卡进度.*等待交齐.*已交卡 5\/6/);
+assert.doesNotMatch(waiting, /名次|第[0-9]+名|暂榜|冠军免罚|净杆榜/);
+assert.match(waiting, /取消.*更新成绩.*删除成绩/);
+assert.match(render([], 'lmz'), /取消.*提交成绩/);
+assert.match(render(cards([73, 73, 68, 70, 78, 79])), /待裁定.*名次/);
+assert.match(visitor, /终榜.*团队净杆榜.*个人净杆榜.*名次/);
+
+// A cancellation must be a separate button and cannot submit or delete a card.
+for (const hasCard of [false, true]) {
+  for (const conflict of [false, true]) {
+    const calls = [];
+    const actions = { hasCard, conflict, dirty: true, busy: false,
+      onCancel: () => calls.push('cancel'), onDelete: () => calls.push('delete') };
+    const [cancel, submit, remove] = ScoreActions(actions).props.children;
+    assert.equal(cancel.props.type, 'button');
+    assert.equal(cancel.props.disabled, false);
+    assert.equal(submit.props.disabled, conflict);
+    assert.equal(remove, null);
+    cancel.props.onClick();
+    assert.deepEqual(calls, ['cancel']);
+    assert.ok(ScoreActions({ ...actions, busy: true }).props.children[0].props.disabled);
+    assert.ok(ScoreActions({ ...actions, dirty: false }).props.children[0].props.disabled);
+  }
+}
 
 // Exercise the app's existing local write/update/delete path without touching real accounts.
 const memory = new Map([
@@ -119,7 +150,10 @@ state = await upsertMastersScore({front9: 49, back9: 43, targetMemberId: 'adx'})
 assert.equal(state.scores.length, 7);
 assert.notEqual(calculateFinals(state.scores).teams[0].id, 'adx-lmz');
 state = await deleteMastersScore('adx');
-assert.equal(calculateFinals(state.scores).complete, false);
+assert.equal(calculateFinals(state.scores).allSubmitted, false);
+assert.ok(calculateFinals(state.scores).players.every((p) => p.rank === null));
+state = await upsertMastersScore({ ...fixture[0], targetMemberId: 'adx' });
+assert.deepEqual(calculateFinals(state.scores), board);
 memory.set('kl_golf_local_users_v2', JSON.stringify([{ id: 'fixture', squadMemberId: 'lmz' }]));
 await assert.rejects(upsertMastersScore({front9: 40, back9: 40, targetMemberId: 'jmh'}));
 await assert.rejects(deleteMastersScore('jmh'));

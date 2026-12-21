@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Copy, PencilLine, Trash2 } from 'lucide-react';
+import { Copy, PencilLine } from 'lucide-react';
 import type { AuthUser, CoreMemberId, MastersPublicState, MastersScoreEntry } from '../types';
 import { deleteMastersScore, upsertMastersScore } from '../services/golfBackend';
 import { calculateFinals, COMPETITORS, finalsReport, HANDICAPS, validNine } from '../utils/mastersFinals';
-import { FinalsBoard, ScoreFields, type Fields } from './FinalsBoard';
+import { FinalsBoard, ScoreActions, ScoreFields, type Fields } from './FinalsBoard';
 
 interface Props {
   state: MastersPublicState;
@@ -46,7 +46,8 @@ function ScoreEditor({ state, viewer, onScoresUpdated, onScoreDraftChange }: Pic
     const pars = Number(values.pars);
     const birdies = Number(values.birdies);
     if (remove) {
-      if (!card || !window.confirm(`确定删除 ${code} 的年终赛成绩？删除后将重新计算排名。`)) return;
+      const hint = target === 'lj' ? '' : '六人重新交齐前将暂停排名。';
+      if (!card || !window.confirm(`确定删除 ${code} 的年终赛成绩？${hint}`)) return;
     } else {
       if (gross === null) return setMessage('请填写前九和后九杆数，各为 25 至 95 的整数。');
       if (![pars, birdies].every((n) => Number.isInteger(n) && n >= 0) || pars + birdies > 18) {
@@ -100,25 +101,20 @@ function ScoreEditor({ state, viewer, onScoresUpdated, onScoreDraftChange }: Pic
         setDraft({ fields, original: card?.updatedAt });
         setMessage('');
       }} />
-      {conflict && <p role="alert">这张成绩卡已有更新，请放弃草稿并核对最新成绩。</p>}
+      {conflict && <p role="alert">这张成绩卡已有更新，请点击「取消」并核对最新成绩。</p>}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="text-xs font-bold tabular-nums">
           总杆 {gross ?? '—'} · {target === 'lj' ? '同场记录，不参与排名' :
             `让杆 ${HANDICAPS[target]} · 净杆 ${gross === null ? '—' : gross - HANDICAPS[target]}`}
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
-          {dirty ? (
-            <button type="button" disabled={busy} onClick={() => { setDraft(null); setMessage(''); }}>放弃草稿</button>
-          ) : card && (
-            <button type="button" disabled={busy} onClick={() => void save(true)} className="inline-flex items-center gap-1 text-rose-800">
-              <Trash2 className="h-3.5 w-3.5" /> 删除成绩
-            </button>
-          )}
-          <button type="submit" disabled={busy || conflict || !dirty}
-            className="rounded-lg bg-[#0E3B2B] px-4 py-2.5 text-white disabled:opacity-50">
-            {busy ? '处理中…' : card ? '更新成绩' : '提交成绩'}
-          </button>
-        </div>
+        <ScoreActions
+          hasCard={Boolean(card)} dirty={dirty} busy={busy} conflict={conflict}
+          onCancel={() => {
+            setDraft(null);
+            setMessage(card ? '已取消修改，保留已提交的成绩。' : '已取消填写。');
+          }}
+          onDelete={() => void save(true)}
+        />
       </div>
       {message && <p role="status" className="text-xs font-semibold">{message}</p>}
     </form>
@@ -134,7 +130,7 @@ export function MastersScoreboardPanel(props: Props) {
   async function copyReport() {
     try {
       await navigator.clipboard.writeText(finalsReport(board));
-      onFlash('已复制大赛成绩和排名。');
+      onFlash(board.allSubmitted ? '已复制大赛成绩和排名。' : '已复制交卡进度。');
     } catch {
       onFlash('无法复制，请检查剪贴板权限。');
     }
@@ -145,7 +141,7 @@ export function MastersScoreboardPanel(props: Props) {
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#385645]">
         <span>LJ · 同场不排名{guest ? ` · 总杆 ${guest.front9 + guest.back9}` : ''}</span>
         <button type="button" onClick={copyReport} className="inline-flex items-center gap-1 rounded-lg border border-[#14533C]/25 px-3 py-2 font-semibold">
-          <Copy className="h-3.5 w-3.5" /> 复制{board.complete ? '最终战报' : '暂榜'}
+          <Copy className="h-3.5 w-3.5" /> 复制{!board.allSubmitted ? '交卡进度' : board.complete ? '最终战报' : '待裁定成绩'}
         </button>
       </div>
       {viewer ? (
