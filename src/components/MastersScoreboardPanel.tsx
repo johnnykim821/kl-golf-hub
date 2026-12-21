@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Copy, PencilLine } from 'lucide-react';
+import { Copy } from 'lucide-react';
 import type { AuthUser, CoreMemberId, MastersPublicState, MastersScoreEntry } from '../types';
 import { deleteMastersScore, upsertMastersScore } from '../services/golfBackend';
 import { calculateFinals, COMPETITORS, finalsReport, HANDICAPS, validNine } from '../utils/mastersFinals';
+import { ScoreDialog, ScoreLaunchButton } from './ScoreDialog';
 import { FinalsBoard, ScoreActions, ScoreFields, type Fields } from './FinalsBoard';
 
 interface Props {
@@ -21,8 +22,8 @@ function fieldsFor(card?: MastersScoreEntry): Fields {
   };
 }
 
-function ScoreEditor({ state, viewer, onScoresUpdated, onScoreDraftChange }: Pick<Props,
-  'state' | 'onScoresUpdated' | 'onScoreDraftChange'> & { viewer: CoreMemberId }) {
+function ScoreEditor({ state, viewer, onScoresUpdated, onScoreDraftChange, onClose }: Pick<Props,
+  'state' | 'onScoresUpdated' | 'onScoreDraftChange'> & { viewer: CoreMemberId; onClose: (message?: string) => void }) {
   const [target, setTarget] = useState(viewer);
   const [draft, setDraft] = useState<{ fields: Fields; original?: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -42,7 +43,7 @@ function ScoreEditor({ state, viewer, onScoresUpdated, onScoreDraftChange }: Pic
   }, [onScoreDraftChange, dirty, busy]);
 
   async function save(remove = false) {
-    if (busy || conflict) return;
+    if (busy || conflict || (!remove && !dirty)) return;
     const pars = Number(values.pars);
     const birdies = Number(values.birdies);
     if (remove) {
@@ -66,8 +67,7 @@ function ScoreEditor({ state, viewer, onScoresUpdated, onScoreDraftChange }: Pic
         throw new Error('未能核实提交结果，请刷新成绩后核对。');
       }
       onScoresUpdated(updated);
-      setDraft(null);
-      setMessage(remove ? `已删除 ${code} 的成绩。` : `已保存 ${code} 的成绩，共 ${gross} 杆。`);
+      onClose(remove ? `已删除 ${code} 的成绩。` : `已保存 ${code} 的成绩，共 ${gross} 杆。`);
     } catch (err) {
       setMessage(err instanceof Error ? err.message : '未能核实成绩，请刷新后核对。');
     } finally {
@@ -75,15 +75,16 @@ function ScoreEditor({ state, viewer, onScoresUpdated, onScoreDraftChange }: Pic
     }
   }
 
+  function dismiss() {
+    if (!busy && (!dirty || window.confirm('关闭后会放弃本次填写的内容，确定关闭吗？'))) onClose();
+  }
+
   return (
-    <form onSubmit={(e) => { e.preventDefault(); void save(); }}
-      className="space-y-3 rounded-xl border border-[#14533C]/20 bg-[#F3F8F5] p-3 text-sm text-[#0E3B2B] sm:p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="inline-flex items-center gap-2 font-bold">
-          <PencilLine className="h-4 w-4" /> 赛后交卡 · {code}
-        </h3>
+    <ScoreDialog title={`${card ? '修改成绩' : '提交成绩'} · ${code}`} busy={busy} onDismiss={dismiss}>
+      <form onSubmit={(e) => { e.preventDefault(); void save(); }}
+        className="space-y-4 text-sm text-[#0E3B2B]">
         {viewer === 'jmh' && (
-          <label className="text-xs">录入球友
+          <label className="flex items-center text-xs font-bold">录入球友
             <select className="ml-2 rounded border border-[#14533C]/30 bg-white p-2" value={target} disabled={busy}
               onChange={(e) => {
                 if (dirty && !window.confirm('切换球友会放弃未保存的成绩，继续吗？')) return;
@@ -96,28 +97,47 @@ function ScoreEditor({ state, viewer, onScoresUpdated, onScoreDraftChange }: Pic
             </select>
           </label>
         )}
-      </div>
-      <ScoreFields values={values} disabled={busy || conflict} onChange={(fields) => {
-        setDraft({ fields, original: card?.updatedAt });
-        setMessage('');
-      }} />
-      {conflict && <p role="alert">这张成绩卡已有更新，请点击「取消」并核对最新成绩。</p>}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="text-xs font-bold tabular-nums">
-          总杆 {gross ?? '—'} · {target === 'lj' ? '同场记录，不参与排名' :
-            `让杆 ${HANDICAPS[target]} · 净杆 ${gross === null ? '—' : gross - HANDICAPS[target]}`}
+        <ScoreFields values={values} disabled={busy || conflict} onChange={(fields) => {
+          setDraft({ fields, original: card?.updatedAt });
+          setMessage('');
+        }} />
+        {conflict && <p role="alert">这张成绩卡已有更新，请点击「取消」并核对最新成绩。</p>}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs font-bold tabular-nums">
+            总杆 {gross ?? '—'} · {target === 'lj' ? '同场记录，不参与排名' :
+              `让杆 ${HANDICAPS[target]} · 净杆 ${gross === null ? '—' : gross - HANDICAPS[target]}`}
+          </div>
+          <ScoreActions
+            hasCard={Boolean(card)} dirty={dirty} busy={busy} conflict={conflict}
+            onCancel={() => onClose()}
+            onDelete={() => void save(true)}
+          />
         </div>
-        <ScoreActions
-          hasCard={Boolean(card)} dirty={dirty} busy={busy} conflict={conflict}
-          onCancel={() => {
-            setDraft(null);
-            setMessage(card ? '已取消修改，保留已提交的成绩。' : '已取消填写。');
-          }}
-          onDelete={() => void save(true)}
-        />
-      </div>
-      {message && <p role="status" className="text-xs font-semibold">{message}</p>}
-    </form>
+        {message && <p role="status" className="text-xs font-semibold">{message}</p>}
+      </form>
+    </ScoreDialog>
+  );
+}
+
+function ScoreEntry({ viewer, state, onScoresUpdated, onScoreDraftChange }: Pick<Props,
+  'state' | 'onScoresUpdated' | 'onScoreDraftChange'> & { viewer: CoreMemberId }) {
+  const [open, setOpen] = useState(false);
+  const [notice, setNotice] = useState('');
+  const submitted = state.scores?.some((s) => s.memberId === viewer);
+
+  return (
+    <div>
+      <ScoreLaunchButton
+        label={submitted ? '修改成绩' : '提交成绩'}
+        onClick={() => { setNotice(''); setOpen(true); }}
+      />
+      {notice && <p role="status" className="mt-2 text-center text-sm font-semibold text-[#14533C]">{notice}</p>}
+      {open && (
+        <ScoreEditor state={state} viewer={viewer} onScoresUpdated={onScoresUpdated}
+          onScoreDraftChange={onScoreDraftChange}
+          onClose={(msg) => { setOpen(false); setNotice(msg ?? ''); }} />
+      )}
+    </div>
   );
 }
 
@@ -137,6 +157,12 @@ export function MastersScoreboardPanel(props: Props) {
   }
   return (
     <>
+      {viewer ? (
+        <ScoreEntry key={viewer} viewer={viewer} state={state} onScoresUpdated={props.onScoresUpdated}
+          onScoreDraftChange={props.onScoreDraftChange} />
+      ) : !currentUser && (
+        <ScoreLaunchButton label="登录后提交成绩" onClick={() => onOpenAuth('login')} />
+      )}
       <FinalsBoard {...board} />
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#385645]">
         <span>LJ · 同场不排名{guest ? ` · 总杆 ${guest.front9 + guest.back9}` : ''}</span>
@@ -144,14 +170,6 @@ export function MastersScoreboardPanel(props: Props) {
           <Copy className="h-3.5 w-3.5" /> 复制{!board.allSubmitted ? '交卡进度' : board.complete ? '最终战报' : '待裁定成绩'}
         </button>
       </div>
-      {viewer ? (
-        <ScoreEditor key={viewer} viewer={viewer} state={state} onScoresUpdated={props.onScoresUpdated}
-          onScoreDraftChange={props.onScoreDraftChange} />
-      ) : !currentUser && (
-        <button type="button" onClick={() => onOpenAuth('login')} className="rounded-lg bg-[#0E3B2B] px-4 py-2 text-sm font-semibold text-white">
-          球友登录后交卡
-        </button>
-      )}
     </>
   );
 }

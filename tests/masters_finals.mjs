@@ -107,15 +107,17 @@ const visitor = render([...fixture, guest]);
 assert.match(visitor, /团队冠军 ADX \+ LMZ 免罚/);
 assert.match(visitor, /LJ · 同场不排名.*总杆 60/);
 assert.doesNotMatch(visitor, /<form|12\/25|匿名投票|敲定规则|双榜综合/);
-assert.equal(render([], 'jmh').match(/<option /g)?.length, 7);
-assert.doesNotMatch(render([], 'lmz'), /<select/);
-assert.match(render([], 'lj'), /同场记录，不参与排名/);
-assert.match(render([], 'lmz'), /让杆 22/);
+assert.match(visitor, /登录后提交成绩/);
+for (const viewer of ['jmh', 'lmz', 'lj']) {
+  const page = render([], viewer);
+  assert.match(page, /aria-haspopup="dialog"[^>]*>.*提交成绩/);
+  assert.doesNotMatch(page, /<dialog|<form|录入球友|删除成绩/);
+}
 const waiting = render([...fixture.slice(1), guest], 'lmz');
 assert.match(waiting, /交卡进度.*等待交齐.*已交卡 5\/6/);
 assert.doesNotMatch(waiting, /名次|第[0-9]+名|暂榜|冠军免罚|净杆榜/);
-assert.match(waiting, /取消.*更新成绩.*删除成绩/);
-assert.match(render([], 'lmz'), /取消.*提交成绩/);
+assert.match(waiting, /aria-haspopup="dialog"[^>]*>.*修改成绩/);
+assert.doesNotMatch(waiting, /<dialog|<form|删除成绩/);
 assert.match(render(cards([73, 73, 68, 70, 78, 79])), /待裁定.*名次/);
 assert.match(visitor, /终榜.*团队净杆榜.*个人净杆榜.*名次/);
 
@@ -133,7 +135,7 @@ for (const hasCard of [false, true]) {
     cancel.props.onClick();
     assert.deepEqual(calls, ['cancel']);
     assert.ok(ScoreActions({ ...actions, busy: true }).props.children[0].props.disabled);
-    assert.ok(ScoreActions({ ...actions, dirty: false }).props.children[0].props.disabled);
+    assert.equal(ScoreActions({ ...actions, dirty: false }).props.children[0].props.disabled, false);
   }
 }
 

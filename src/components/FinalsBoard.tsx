@@ -217,7 +217,7 @@ export function ScoreActions(props: {
     <div className="flex flex-wrap items-center gap-2">
       <button
         type="button"
-        disabled={!dirty || busy}
+        disabled={busy}
         onClick={onCancel}
         className="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-sm border border-[#C59B42] bg-white text-[#0E3B2B] hover:bg-[#C59B42]/10 disabled:opacity-45 disabled:cursor-not-allowed"
       >
@@ -228,7 +228,7 @@ export function ScoreActions(props: {
         disabled={!dirty || busy || conflict}
         className="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-sm border border-[#0E3B2B] bg-[#0E3B2B] text-white hover:bg-[#0E3B2B]/90 disabled:opacity-45 disabled:cursor-not-allowed"
       >
-        {hasCard ? '更新成绩' : '提交成绩'}
+        {busy ? '处理中…' : hasCard ? '更新成绩' : '提交成绩'}
       </button>
       {hasCard && !dirty ? (
         <button
