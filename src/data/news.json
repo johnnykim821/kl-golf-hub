@@ -1,197 +1,197 @@
 {
-  "updatedAt": "2026-12-22 06:31 MYT",
+  "updatedAt": "2026-12-23 06:31 MYT",
   "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-4752d35e773c",
+      "id": "rss-cfc3610c5d16",
       "category": "PGA",
-      "titleZh": "美巡赛缩减 2027 年秋季赛程至六站，为 2028 年新模式铺路",
-      "titleEn": "PGA Tour trims '27 fall schedule to 6 events ahead of new model in '28",
-      "summaryZh": "美国职业高尔夫球巡回赛（PGA Tour）已正式调整其 2027 年秋季赛事日程，将比赛场次精简为六站。这一举措旨在为球队和球员在 2028 年全面过渡至全新的运营模式做好充分准备。此次赛程压缩标志着美巡赛在商业战略与赛制改革上的重要一步。",
-      "keyTakeaway": "球友启示：职业赛场都在通过精简赛事优化资源，业余球友选杆时也应学会做减法，只保留真正适合自身击球习惯的几支核心装备。",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-21",
-      "url": "https://www.espn.com/golf/story/_/id/50849768/pga-tour-trims-fall-schedule-6-events-ahead-new-model",
-      "tags": [
-        "美巡赛",
-        "赛程调整",
-        "2028 新模式"
-      ]
-    },
-    {
-      "id": "rss-201c5676f09b",
-      "category": "PGA",
-      "titleZh": "Garmin Approach S70：兼顾专业球具建议与日常健身追踪",
-      "titleEn": "The Garmin Approach S70 is built for the best of both worlds",
-      "summaryZh": "Garmin Approach S70 高尔夫智能手表专为平衡专业需求与生活健康而打造。该设备提供个性化的球杆推荐功能，帮助用户优化击球选择。同时，它还具备日常健身追踪能力，让球员在球场内外都能获得全面支持。",
-      "keyTakeaway": "业余球友选表时不必二选一，这款设备能同时解决‘怎么打更好’和‘如何保持体能’两个核心痛点。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-21",
-      "url": "https://golf.com/gear/golf-accessories/garmin-approach-s70-gps-golf-watch/",
-      "tags": [
-        "科技装备",
-        "PGA",
-        "Garmin"
-      ]
-    },
-    {
-      "id": "rss-6391c9a3f3c1",
-      "category": "PGA",
-      "titleZh": "Brad Dalke 的教练乔伊·乌尔特姆伯格：每位球手必须领悟的四点关键",
-      "titleEn": "4 things Brad Dalke’s coach wants every golfer to understand",
-      "summaryZh": "布拉德·达尔克近期与资深教练乔伊·乌尔特姆伯格进行了指导课程，后者作为 GOLF Top 100 Teacher 分享了其执教理念。文章重点阐述了该教练希望所有高尔夫球手深入理解的四个核心要点。这些建议旨在帮助业余及职业球员优化技术理解与心态建设。",
-      "keyTakeaway": "球友启示：真正的进步往往源于对基础原理的深刻领悟，而非盲目追求单一数据的提升。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-21",
-      "url": "https://golf.com/instruction/four-things-brad-dalke-coach-wants-you-to-understand/",
-      "tags": [
-        "PGA",
-        "教练指导",
-        "Brad Dalke"
-      ]
-    },
-    {
-      "id": "rss-04b492f7cf6d",
-      "category": "PGA",
-      "titleZh": "科帕开启疗愈之旅：重返美巡赛引爆 2027 年连锁变革",
-      "titleEn": "2026 was a year of healing — kick-started by Brooks Koepka",
-      "summaryZh": "布鲁克斯·科帕去年离开 LIV 高尔夫回归美巡赛，这一举动成为了引发全年一系列事件的导火索。作为 PGA 巡回赛的重要转折点，他的回归不仅重塑了赛事格局，更象征着整个行业在动荡后寻求重建与愈合的开始。",
-      "keyTakeaway": "球友启示：职业生涯的转折往往始于一次勇敢的决定，心态的重建比单纯的胜负更能定义传奇。",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-21",
-      "url": "https://golf.com/news/2026-year-healing-kick-started-brooks-koepka/",
-      "tags": [
-        "PGA",
-        "布鲁克斯·科帕",
-        "美巡赛回归"
-      ]
-    },
-    {
-      "id": "rss-d183f87254fc",
-      "category": "PLAYERS",
-      "titleZh": "SkyTrak ST Pro 评测：若带着目的练习，这价值得付",
-      "titleEn": "SkyTrak ST Pro Launch Monitor Review: Worth the Price If You Practice With Purpose",
-      "summaryZh": "Conor Keenan 对 SkyTrak 最新推出的 ST Pro 发射监测器进行了测试，该设备兼具模拟器功能。评测旨在帮助球友了解在室内模拟环境中练习时能获得的实际效果与价值。文章重点探讨了当练习具有明确目标时，这款高端设备的投入是否物有所值。",
-      "keyTakeaway": "球友启示：只有带着明确的战术目标去练，昂贵的模拟器才能帮你把挥杆细节真正转化为下场成绩。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-21",
-      "url": "https://www.golfmonthly.com/reviews/golf-tech-and-training-aids/skytrak-st-pro-launch-monitor-review",
-      "tags": [
-        "球具评测",
-        "室内练习",
-        "SkyTrak"
-      ]
-    },
-    {
-      "id": "rss-e402bb26bbf0",
-      "category": "PLAYERS",
-      "titleZh": "2026 业余球手数据揭秘：你以为的球场认知，往往与现实偏差巨大",
-      "titleEn": "5 Eye-Catching Amateur Golf Stats From 2026",
-      "summaryZh": "Golf Monthly 发布的 2026 年五项令人瞩目的业余高尔夫数据显示，球手对自我实力的感知常与实际表现存在显著落差。这些关键统计数据不仅揭示了常见的认知误区，更为业余爱好者指明了提升成绩需要重点关注的技术盲区。文章旨在帮助球友打破固有思维定式，建立更客观的球场评估体系。",
-      "keyTakeaway": "别被‘感觉良好’蒙蔽双眼，用数据照镜子才能发现真正该练的一号木或挖起杆击球点。",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-21",
-      "url": "https://www.golfmonthly.com/features/5-eye-catching-2026-amateur-stats",
-      "tags": [
-        "2026 赛事前瞻",
-        "业余提升指南",
-        "Golf Monthly"
-      ]
-    },
-    {
-      "id": "rss-d819572f3188",
-      "category": "GEAR",
-      "titleZh": "USGA 年度藏品大公开：Rory McIlroy 大师赛用 TaylorMade 挖起杆成焦点",
-      "titleEn": "USGA shares recap of major 2026 museum acquisitions",
-      "summaryZh": "美国高尔夫球协会（USGA）发布了其博物馆与图书馆在 2026 年新增的馆藏物品清单，展示了过去一年间的重要收藏。此次展出的亮点包括 Rory McIlroy 在 2025 年美国大师赛上使用的 TaylorMade Gap Wedge MG4 50-09SB 型号挖起杆。该球杆的具体参数及更多藏品细节已在官方回顾中详细呈现。",
-      "keyTakeaway": "球友启示：顶级职业选手的实战选杆往往隐藏着独特的技术秘密，业余爱好者不妨关注这些细节来优化自己的短杆击球策略。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-21",
-      "url": "https://golfwrx.com/791520/usga-shares-recap-of-major-2026-museum-acquisitions/",
+      "titleZh": "连庄大师赛冠军麦吉洛伊荣膺北爱尔兰年度最佳运动员",
+      "titleEn": "McIlroy wins BBC NI Sports Personality of the Year",
+      "summaryZh": "背靠背大师赛冠军罗里·麦克罗伊（Rory McIlroy）连续第二年当选 BBC 北爱尔兰年度体育人物。这一荣誉再次肯定了他在高尔夫领域的卓越成就与持续统治力。",
+      "keyTakeaway": "球友启示：业余球手在遭遇瓶颈时，不妨像他一样用一场场扎实的比赛积累信心，而非空谈天赋。",
+      "source": "BBC Golf",
+      "publishedAt": "2026-12-22",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/cr9335eqkllwo?at_medium=RSS&at_campaign=rss",
       "tags": [
         "赛事",
         "球星",
-        "球具评测"
+        "职业荣誉"
       ]
     },
     {
-      "id": "rss-60d4e2c1cd68",
-      "category": "LPGA",
-      "titleZh": "内莉·科达锁定 2026 阵容：泰勒美迪全木杆领衔，PING 混合杆加持",
-      "titleEn": "Nelly Korda WITB 2026 (December)",
-      "summaryZh": "LPGA 世界第一内莉·科达正式公布其 2026 年球包配置。她继续选用泰勒美迪 Qi4D DRS 作为一号木，并搭配 Stealth 2 系列球道木与 PING G425 混合杆构建长铁阵容。铁杆组则采用 P770 五号铁及 P7CB 六号至挖起杆的混编组合，整体配置兼顾力量与精准度。",
-      "keyTakeaway": "职业球员敢于在长杆头中混搭不同品牌（如泰勒美迪木杆配 PING 混合杆），业余球友选杆时不必拘泥于单一品牌，应优先选择最适合自己击球习惯的组合。",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-21",
-      "url": "https://golfwrx.com/791489/nelly-korda-witb-2026-december/",
+      "id": "rss-eb611c71a105",
+      "category": "PGA",
+      "titleZh": "WTGL 揭幕战打响：纽约高尔夫俱乐部迎战底特律",
+      "titleEn": "WTGL final matchup set: New York Golf Club vs. Motor City Golf Club",
+      "summaryZh": "世界高尔夫联赛（WTGL）首届杯赛 SoFi Cup 将于周二晚在美国东部时间晚上 8 点于 ESPN2 播出。比赛将在纽约高尔夫俱乐部与底特律的 Motor City Golf Club 之间展开对决。这是该赛事的首场正式较量，备受全球球迷关注。",
+      "keyTakeaway": "业余球友在周末练习时不妨模拟高压逐洞赛心态，专注每一杆的决策质量而非单纯追求距离。",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-22",
+      "url": "https://www.espn.com/golf/story/_/id/50849934/wtgl-sofi-cup-matchup-new-york-golf-club-vs-motor-city-golf-club",
       "tags": [
-        "LPGA",
-        "内莉·科达",
-        "球包配置"
+        "WTGL",
+        "PGA",
+        "赛事前瞻"
       ]
     },
     {
-      "id": "rss-e6275a87a3f1",
-      "category": "GEAR",
-      "titleZh": "高尔夫巨头版图揭秘：谁真正掌控着顶级品牌？",
-      "titleEn": "Who Owns Golf’s Biggest Brands?",
-      "summaryZh": "本文详细梳理了全球高尔夫行业最顶尖品牌的归属权，从球具制造商到赛事运营方，逐一剖析背后的资本脉络。文章旨在厘清大众对各大品牌所有者的常见误解，并揭示行业整合的最新动态。通过这份详尽的清单，读者能清晰了解谁在幕后主导着这项运动的装备与赛事生态。",
-      "keyTakeaway": "下次讨论球杆时，不妨多聊聊品牌背后的资本故事，或许能帮你避开营销陷阱，选到真正适合你的性价比之选。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-21",
-      "url": "https://mygolfspy.com/news-opinion/who-owns-golfs-biggest-brands/",
+      "id": "rss-88ebead49b88",
+      "category": "DP_WORLD",
+      "titleZh": "亨德森最后一洞制胜，底特律俱乐部晋级 WTGL 总决赛决战纽约",
+      "titleEn": "Motor City set up New York final in WTGL after last-gasp LA win",
+      "summaryZh": "在首届 WTGL 世界高尔夫联赛半决赛中，布鲁克·亨德森于最后一洞成功推杆，助底特律高尔夫俱乐部以 8-4 击败洛杉矶高尔夫俱乐部。这场胜利让底特律队挺进决赛，将在纽约高尔夫俱乐部迎接最终的挑战。",
+      "keyTakeaway": "业余球友在逐洞赛或比杆赛中，面对最后几洞的落后局面时，更要保持冷静专注，像亨德森那样抓住每一个得分机会逆转局势。",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-22",
+      "url": "https://www.skysports.com/golf/news/12176/13626670/wtgl-motor-city-golf-club-to-play-new-york-golf-club-in-finals-after-brooke-henderson-putt-seals-win-in-los-angeles-semi-final",
       "tags": [
-        "品牌解析",
-        "行业揭秘",
-        "商业版图"
+        "WTGL",
+        "布鲁克·亨德森",
+        "底特律高尔夫俱乐部"
       ]
     },
     {
-      "id": "rss-1d126a7ce600",
+      "id": "rss-8bea1bb12f89",
+      "category": "PGA",
+      "titleZh": "温德姆·克拉克再演美国公开赛大赢家，长岛球迷见证其又一次“破坏者”之旅",
+      "titleEn": "Wyndham Clark played spoiler again in 2026. We shouldn't be surprised",
+      "summaryZh": "在 2026 年美国公开赛中，温德姆·克拉克再次凭借顽强斗志战胜多位强劲挑战者，成功捧起冠军奖杯。这场胜利不仅发生在著名的辛尼科克山高尔夫俱乐部，也赢得了长岛当地球迷的热烈欢呼。正如标题所言，面对如此强大的对手阵容，克拉克的夺冠表现并不令人意外。",
+      "keyTakeaway": "球友启示：业余场上遇到大比分落后或强敌环伺时，像克拉克那样专注每一杆、稳住心态往往能创造奇迹。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-22",
+      "url": "https://golf.com/news/wyndham-clark-spoiler-again-2026/",
+      "tags": [
+        "美国公开赛",
+        "温德姆·克拉克",
+        "PGA"
+      ]
+    },
+    {
+      "id": "rss-35970a2f6ac1",
       "category": "GEAR",
-      "titleZh": "一号木与铁杆挥杆是否一致？职业球员实测揭秘",
-      "titleEn": "“Your Driver And Iron Swings Are The Same”: Myth Or Fact? Here’s What Tour Players Do",
-      "summaryZh": "尽管‘一号木只是加长版铁杆’的说法在业余球友中颇具吸引力，但 MyGolfSpy 通过数据测量指出这一观点存在争议。文章深入分析了职业巡回赛球员的挥杆特征，旨在厘清不同球具下的技术差异。该研究为业余爱好者优化选杆与练习重点提供了科学依据。",
-      "keyTakeaway": "别盲目追求‘单一挥杆’，职业球员在不同长度和重心的球具间会做出细微却关键的调整，精准适配比死记硬背更重要。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-21",
-      "url": "https://mygolfspy.com/news-opinion/your-driver-and-iron-swings-are-the-same-myth-or-fact-heres-what-tour-players-do/",
+      "titleZh": "PING G Le4 系列助低挥速女球手实现混合杆组梦想",
+      "titleEn": "PING's G Le4 family of clubs made my hybrid-set dream a reality",
+      "summaryZh": "专为挥速 80 英里/小时或更低的女球手设计的 PING G Le4 系列球具，成功帮助一位业余爱好者实现了组建混合杆组的愿望。该系列通过优化杆头设计与杆身特性，显著提升了击球容错率与飞行稳定性。",
+      "keyTakeaway": "选杆不必盲目追求高参数，找到匹配自身挥速的专属装备才是提升成绩的关键。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-22",
+      "url": "https://golf.com/gear/ping-g-le4-family-clubs-hybrid-set-dream-reality/",
       "tags": [
         "球具评测",
-        "技术解析",
-        "MyGolfSpy"
+        "PING",
+        "女球手"
       ]
     },
     {
-      "id": "rss-dade7d11c2be",
+      "id": "rss-6ecbecc0094c",
+      "category": "GEAR",
+      "titleZh": "短打一团糟？这款挖起杆让业余球手重拾信心",
+      "titleEn": "My short game is a mess. This wedge has given me hope",
+      "summaryZh": "作者坦言自己的切球表现曾是一团糟，但通过改进站位并换用新款挖起杆后，成绩已显著提升。文章重点介绍了该球具如何帮助解决短距离击球的痛点，为寻求提升的业余球友提供了实用参考。",
+      "keyTakeaway": "选对一款适合自身挥杆特点的挖起杆，往往比盲目苦练更能快速改善短打表现。",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-22",
+      "url": "https://golf.com/gear/wedges/short-game-mess-wedge-hope/",
+      "tags": [
+        "球具评测",
+        "挖起杆",
+        "短打技巧"
+      ]
+    },
+    {
+      "id": "rss-2e879900fef5",
       "category": "PLAYERS",
-      "titleZh": "伍兹回归与科帕首秀：TGL 第三赛季揭幕战双头大戏",
-      "titleEn": "Tiger returns, Koepka debuts when TGL opens third season",
-      "summaryZh": "12 月 27 日，TGL 室内高尔夫赛事迎来第三赛季的开幕双赛。老虎伍兹在此役中正式重返赛场，而布罗克斯·科帕则完成了他的首次亮相。这场备受瞩目的对决由伍兹的回归与科帕的首秀共同构成赛季开篇的高光时刻。",
-      "keyTakeaway": "球友启示：无论职业还是业余，敢于在关键时刻走出舒适区、迎接新挑战的心态往往比单纯的技术打磨更能带来突破。",
+      "titleZh": "坎贝尔直言生涯仅一冠：虽曾击败巅峰老虎，但承认自己只是‘非常平庸’",
+      "titleEn": "'To This Day, I Still Think About It' - US Open Champion Shares Brutal Assessment Of 'Very, Very Average' Career Major Record",
+      "summaryZh": "美国公开赛冠军迈克尔·坎贝尔近日回顾其职业生涯，坦率地称自己仅为“非常、非常平庸”的球员。尽管他在 52 次大满贯参赛中仅有 1 次晋级决赛轮（其余 31 次未能通过首轮筛选），但他仍凭借在当年美国公开赛中击败巅峰时期的泰格·伍兹夺冠，成就了绝大多数球手梦寐以求的伟业。坎贝尔表示，即便时光流逝，他至今仍时常回味那段经历与自我评估。",
+      "keyTakeaway": "球友启示：业余球友不必被“平庸”定义，像坎贝尔一样在有限机会中抓住一次击败强敌的机会，本身就是超越常人的伟大胜利。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-22",
+      "url": "https://www.golfmonthly.com/news/us-open-champion-shares-brutal-assessment-of-very-very-average-career-major-record",
+      "tags": [
+        "大满贯",
+        "美国公开赛",
+        "迈克尔·坎贝尔"
+      ]
+    },
+    {
+      "id": "rss-d549988a9673",
+      "category": "PLAYERS",
+      "titleZh": "告别“折纸”运动内衣：Golf Monthly 呼吁改善业余球友背负装备舒适度",
+      "titleEn": "Golf’s Most Overlooked Equipment Change Isn’t In Your Bag",
+      "summaryZh": "针对许多业余球友长期遭受肩带不适、身体疲劳及昂贵运动内衣困扰的现状，相关研究人员正寻求普通高尔夫球手的意见。他们希望借此向零售商施压，推动市场推出更舒适且价格亲民的专用运动装备。此次行动旨在解决球员在球场上的实际痛点，而非仅仅关注高端职业选手的需求。",
+      "keyTakeaway": "选杆不仅看数据，更要关注那些被忽视的穿戴细节，毕竟再好的挥杆也抵不过肩膀的抗议。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-22",
+      "url": "https://www.golfmonthly.com/features/golfs-most-overlooked-equipment-change-isnt-in-your-bag",
+      "tags": [
+        "球具评测",
+        "业余球友",
+        "PLAYERS"
+      ]
+    },
+    {
+      "id": "rss-bad34df848b8",
+      "category": "PLAYERS",
+      "titleZh": "2026 年度终极球包：专为 10 杆差点球手打造的完美装备",
+      "titleEn": "We Built The Ultimate Bag For A 10-Handicap Golfer",
+      "summaryZh": "Golf Monthly 专家团队耗时测试，为中级至低差点（约 10 杆）球手量身打造了一款理想球包。该球包精选了经过严格验证的一号木、球道木、铁杆、挖起杆及推杆，旨在满足进阶业余球友对精准度与距离控制的严苛需求。所有装备均基于 2026 年最新技术规格，确保在实战中提供最佳表现。",
+      "keyTakeaway": "选杆不应盲目追求极致参数，而应针对自身差点区间寻找能稳定发挥的‘甜点’组合。",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-22",
+      "url": "https://www.golfmonthly.com/features/we-built-the-ultimate-bag-for-a-10-handicap-golfer",
+      "tags": [
+        "球具评测",
+        "进阶球手",
+        "2026 新品"
+      ]
+    },
+    {
+      "id": "rss-39330aa774c6",
+      "category": "GEAR",
+      "titleZh": "大卫·杜瓦尔夺冠球包解析：罕见定制一号木亮相 PNC 锦标赛",
+      "titleEn": "BK’s Breakdowns: David Duval’s winning WITB, 2026 PNC Championship",
+      "summaryZh": "在 2026 年 PNC 锦标赛中，前美巡赛冠军大卫·杜瓦尔使用 Callaway Elyte Triple Diamond Max 一号木（8.5 度）成功夺冠。该球杆配备 Fujikura Ventus TR Blue 6X 杆身，其 8.5 度的 loft 为市面零售版所不常见的定制规格。此配置展示了职业选手如何通过非标准角度优化击球表现以应对特定赛事挑战。",
+      "keyTakeaway": "业余球友若追求极致精准度，可尝试在专业指导下微调一号木角度，而非盲目追随大众化的 9 度或 10.5 度设定。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-22",
+      "url": "https://golfwrx.com/791551/bks-breakdowns-david-duvals-winning-witb-2026-pnc-championship/",
+      "tags": [
+        "装备评测",
+        "大卫·杜瓦尔",
+        "PNC 锦标赛"
+      ]
+    },
+    {
+      "id": "rss-3111db932410",
+      "category": "GEAR",
+      "titleZh": "美津浓 Pro S-4 首战哈伯港：球友告别低旋转困境的实战初体验",
+      "titleEn": "Mizuno S-4 first round @ Harbor Town (review) — GolfWRXers discuss",
+      "summaryZh": "在高尔夫 WRX 论坛中，一位会员分享了其在新购美津浓 Pro S-4 挖起杆上的首轮实战心得。该球友因厌倦了与低旋转特性的 Srixon ZXi7 球难以掌控的局面，遂在希尔顿黑德度假期间购入这套新铁杆。他随后在哈伯港球场进行了首次开球测试，并在社区中引发了关于新杆表现的热议。",
+      "keyTakeaway": "当现有装备无法匹配你的击球风格时，果断换杆往往比单纯调整策略更能找回信心。",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-22",
+      "url": "https://golfwrx.com/791203/mizuno-s-4-first-round-harbor-town-review-golfwrxers-discuss/",
+      "tags": [
+        "美津浓",
+        "铁杆评测",
+        "实战心得"
+      ]
+    },
+    {
+      "id": "rss-7807e9f1251d",
+      "category": "PGA",
+      "titleZh": "亨德森击败维埃晋级 WTGL 总决赛，底特律将迎战纽约",
+      "titleEn": "Henderson beats Wie to lead Motor City to WTGL finals over Los Angeles",
+      "summaryZh": "在 WTGL 系列赛中，亨德森战胜维埃，助底特律（Motor City）队锁定决赛席位。接下来，底特律队将在周二于 SoFi Center 开启与纽约队的三局两胜制总决赛争夺。",
+      "keyTakeaway": "业余球友启示：面对强敌时，关键一洞的专注力往往比整体实力更能决定最终胜负。",
       "source": "ESPN Golf",
-      "publishedAt": "2026-12-20",
-      "url": "https://www.espn.com/golf/story/_/id/50838066/tiger-woods-brooks-koepka-announced-tgl-season-opener",
+      "publishedAt": "2026-12-21",
+      "url": "https://www.espn.com/golf/story/_/id/50854185/motor-city-beats-los-angeles-reach-wtgl-finals-new-york",
       "tags": [
-        "TGL 赛事",
-        "伍兹回归",
-        "科帕首秀"
-      ]
-    },
-    {
-      "id": "rss-9e818eeffc19",
-      "category": "PLAYERS",
-      "titleZh": "老虎确认出战 TGL 揭幕战，周日亮相木星球场",
-      "titleEn": "Woods to make next appearance in TGL season opener",
-      "summaryZh": "泰格·伍兹已入选木星 Links 高尔夫俱乐部（Jupiter Links GC）的首发阵容。他将在本周日 12 月 27 日对阵洛杉矶高尔夫俱乐部的 TGL 赛季揭幕战中登场，比赛将通过 Sky Sports Golf 进行直播。",
-      "keyTakeaway": "球友启示：职业巨星的回归不仅是视觉盛宴，更提醒我们在练习场多模拟高压击球，毕竟心态稳定比单纯追求距离更重要。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-20",
-      "url": "https://www.skysports.com/golf/news/12176/13626328/tiger-woods-set-to-make-next-appearance-in-tgl-season-opener-for-jupiter-links-after-pga-tour-comeback",
-      "tags": [
-        "TGL",
-        "泰格·伍兹",
-        "赛事前瞻"
+        "PGA",
+        "WTGL",
+        "亨德森"
       ]
     }
   ]
