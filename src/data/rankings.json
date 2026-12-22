@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 06:31 MYT",
+  "updatedAt": "2026-12-22 10:43 MYT",
   "updatedBy": "KL Fairway 赛事与世界排名同步引擎",
   "menRankingAsOf": "2026-12-22 (OWGR 官方实时同步)",
   "womenRankingAsOf": "2026-12-21 (Rolex WWGR 官方实时同步)",
@@ -3985,17 +3985,17 @@
     },
     {
       "rank": 2730,
-      "player": "Liu Jiashuo",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼2"
-    },
-    {
-      "rank": 2730,
       "player": "Jiale Zhu",
       "country": "CHN",
       "points": "0.00",
       "change": "▲9"
+    },
+    {
+      "rank": 2730,
+      "player": "Liu Jiashuo",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼2"
     },
     {
       "rank": 2771,
@@ -4006,14 +4006,14 @@
     },
     {
       "rank": 2771,
-      "player": "Ma Mingrui",
+      "player": "Xu Wang",
       "country": "CHN",
       "points": "0.00",
       "change": "▼6"
     },
     {
       "rank": 2771,
-      "player": "Xu Wang",
+      "player": "Ma Mingrui",
       "country": "CHN",
       "points": "0.00",
       "change": "▼6"
@@ -4083,14 +4083,14 @@
     },
     {
       "rank": 3091,
-      "player": "Jian Chuan-lin",
+      "player": "Xiang Hong",
       "country": "CHN",
       "points": "0.00",
       "change": "▼17"
     },
     {
       "rank": 3091,
-      "player": "Xiang Hong",
+      "player": "Jian Chuan-lin",
       "country": "CHN",
       "points": "0.00",
       "change": "▼17"
@@ -4139,6 +4139,13 @@
     },
     {
       "rank": 3291,
+      "player": "Reggie Zhu(Am)",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲13"
+    },
+    {
+      "rank": 3291,
       "player": "Xu Qin",
       "country": "CHN",
       "points": "0.00",
@@ -4147,13 +4154,6 @@
     {
       "rank": 3291,
       "player": "Chen Yilong",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲13"
-    },
-    {
-      "rank": 3291,
-      "player": "Reggie Zhu(Am)",
       "country": "CHN",
       "points": "0.00",
       "change": "▲13"
@@ -4202,17 +4202,17 @@
     },
     {
       "rank": 3565,
-      "player": "Qiu Yongqi",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲8"
-    },
-    {
-      "rank": 3565,
       "player": "Zhang Jia",
       "country": "CHN",
       "points": "0.00",
       "change": "▼33"
+    },
+    {
+      "rank": 3565,
+      "player": "Qiu Yongqi",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲8"
     },
     {
       "rank": 3565,
@@ -4230,14 +4230,21 @@
     },
     {
       "rank": 3695,
-      "player": "Ren Yufan",
+      "player": "Chenxing Jin",
       "country": "CHN",
       "points": "0.00",
       "change": "▲12"
     },
     {
       "rank": 3695,
-      "player": "Chenxing Jin",
+      "player": "Fu Yihao",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼64"
+    },
+    {
+      "rank": 3695,
+      "player": "ZHANG Zhanpeng",
       "country": "CHN",
       "points": "0.00",
       "change": "▲12"
@@ -4251,17 +4258,10 @@
     },
     {
       "rank": 3695,
-      "player": "ZHANG Zhanpeng",
+      "player": "Ren Yufan",
       "country": "CHN",
       "points": "0.00",
       "change": "▲12"
-    },
-    {
-      "rank": 3695,
-      "player": "Fu Yihao",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼64"
     },
     {
       "rank": 3779,
@@ -4279,7 +4279,7 @@
     },
     {
       "rank": 3986,
-      "player": "Liang Wenchong",
+      "player": "Kaichen Xia(Am)",
       "country": "CHN",
       "points": "0.00",
       "change": "▲14"
@@ -4293,35 +4293,21 @@
     },
     {
       "rank": 3986,
-      "player": "Xing Luo(Am)",
+      "player": "Liang Wenchong",
       "country": "CHN",
       "points": "0.00",
       "change": "▲14"
     },
     {
       "rank": 3986,
-      "player": "Kaichen Xia(Am)",
+      "player": "Xing Luo(Am)",
       "country": "CHN",
       "points": "0.00",
       "change": "▲14"
     },
     {
       "rank": 4124,
-      "player": "Jiang Songge",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼124"
-    },
-    {
-      "rank": 4124,
       "player": "Zining Huang(Am)",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲7"
-    },
-    {
-      "rank": 4124,
-      "player": "Chengxi Li(Am)",
       "country": "CHN",
       "points": "0.00",
       "change": "▲7"
@@ -4335,6 +4321,13 @@
     },
     {
       "rank": 4124,
+      "player": "Chen Xinda",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲7"
+    },
+    {
+      "rank": 4124,
       "player": "Yi Chen",
       "country": "CHN",
       "points": "0.00",
@@ -4342,49 +4335,21 @@
     },
     {
       "rank": 4124,
-      "player": "Chen Xinda",
+      "player": "Jiang Songge",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼124"
+    },
+    {
+      "rank": 4124,
+      "player": "Chengxi Li(Am)",
       "country": "CHN",
       "points": "0.00",
       "change": "▲7"
     },
     {
       "rank": 4268,
-      "player": "Zuxu Wu(Am)",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲16"
-    },
-    {
-      "rank": 4268,
-      "player": "Zhou Huawei",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲16"
-    },
-    {
-      "rank": 4268,
-      "player": "Liangliang Gu(Am)",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼137"
-    },
-    {
-      "rank": 4268,
       "player": "Sun Yan",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲16"
-    },
-    {
-      "rank": 4268,
-      "player": "Rikang Lin",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲16"
-    },
-    {
-      "rank": 4268,
-      "player": "Zhongyang Cao",
       "country": "CHN",
       "points": "0.00",
       "change": "▲16"
@@ -4398,7 +4363,42 @@
     },
     {
       "rank": 4268,
+      "player": "Liangliang Gu(Am)",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼137"
+    },
+    {
+      "rank": 4268,
+      "player": "Zhongyang Cao",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲16"
+    },
+    {
+      "rank": 4268,
       "player": "Enze Miao(Am)",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲16"
+    },
+    {
+      "rank": 4268,
+      "player": "Rikang Lin",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲16"
+    },
+    {
+      "rank": 4268,
+      "player": "Zhou Huawei",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲16"
+    },
+    {
+      "rank": 4268,
+      "player": "Zuxu Wu(Am)",
       "country": "CHN",
       "points": "0.00",
       "change": "▲16"
@@ -4433,14 +4433,7 @@
     },
     {
       "rank": 4485,
-      "player": "Chen Dinggen",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲7"
-    },
-    {
-      "rank": 4485,
-      "player": "Ma Bingwen(Am)",
+      "player": "Chen Zhang Haolong Yihe",
       "country": "CHN",
       "points": "0.00",
       "change": "▲7"
@@ -4454,14 +4447,42 @@
     },
     {
       "rank": 4485,
-      "player": "Chen Zhang Haolong Yihe",
+      "player": "Ma Bingwen(Am)",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲7"
+    },
+    {
+      "rank": 4485,
+      "player": "Chen Dinggen",
       "country": "CHN",
       "points": "0.00",
       "change": "▲7"
     },
     {
       "rank": 4755,
+      "player": "Gu Cui-lin",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▼263"
+    },
+    {
+      "rank": 4755,
       "player": "Qiu Zihang(Am)",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲11"
+    },
+    {
+      "rank": 4755,
+      "player": "Xiaobin Peng(Am)",
+      "country": "CHN",
+      "points": "0.00",
+      "change": "▲11"
+    },
+    {
+      "rank": 4755,
+      "player": "Tan Peiyi",
       "country": "CHN",
       "points": "0.00",
       "change": "▲11"
@@ -4475,7 +4496,7 @@
     },
     {
       "rank": 4755,
-      "player": "Xiaobin Peng(Am)",
+      "player": "Yunmeng Miao(Am)",
       "country": "CHN",
       "points": "0.00",
       "change": "▲11"
@@ -4496,28 +4517,7 @@
     },
     {
       "rank": 4755,
-      "player": "Gu Cui-lin",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▼263"
-    },
-    {
-      "rank": 4755,
-      "player": "Pu Xi",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲11"
-    },
-    {
-      "rank": 4755,
-      "player": "Yunmeng Miao(Am)",
-      "country": "CHN",
-      "points": "0.00",
-      "change": "▲11"
-    },
-    {
-      "rank": 4755,
-      "player": "Tan Peiyi",
+      "player": "Juan Yu Weng",
       "country": "CHN",
       "points": "0.00",
       "change": "▲11"
@@ -4531,7 +4531,7 @@
     },
     {
       "rank": 4755,
-      "player": "Juan Yu Weng",
+      "player": "Pu Xi",
       "country": "CHN",
       "points": "0.00",
       "change": "▲11"
