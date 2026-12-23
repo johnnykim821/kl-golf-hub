@@ -44,27 +44,32 @@ function render(records, currentUser = null) {
   }));
   const [before, after] = content.split('id="masters-2026-panel"');
   const weekly = before.split('id="squad-sec-booking"')[1];
-  const masters = after.split('aria-label="年终赛订场"')[1].split('</section>')[0];
+  const masters = after.split('aria-label="出发安排"')[1].split('</section>')[0];
   assert.match(weekly, /2027\/01\/02 周六/);
   assert.doesNotMatch(weekly, /12\/26|hidden-id|07:33|07:39|本周已完赛/);
-  assert.doesNotMatch(masters, /jan-id|hidden-id|07:51/);
+  assert.doesNotMatch(masters, /jan-id|hidden-id|待确认|待核实|嘉宾|相隔|请核对/);
+  const text = masters.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.deepEqual(text.match(/\d\d:\d\d/g), ['07:33']);
+  assert.deepEqual(text.match(/Tee \d+/g), ['Tee 10']);
+  assert.match(text, /出发时间 07:33 Tee 10 出发分组/);
+  const groups = [...masters.matchAll(/<li\b[^>]*>(.*?)<\/li>/gs)].map(([, html]) =>
+    html.replace(/<[^>]+>/g, ' ').trim().split(/\s+/));
+  assert.deepEqual(groups, [['第一组', 'ADX', 'LMZ', 'LJ'], ['第二组', 'JMH', 'JHM', 'CLT', 'CSL']]);
   return { weekly, masters };
 }
 const originalNow = Date.now;
 try {
+  Date.now = () => Date.parse('2026-12-23T17:00:00+08:00');
+  const published = render([]).masters;
+  // Neither stale single bookings nor conflicting synced flights can change the announced start.
+  const conflict = { ...first, flight: { teeTime: '07:45', teeBox: '1' } };
+  for (const syncedPlayers of [[], [second], [second, first], [conflict, second]]) {
+    assert.equal(render([{ ...event, syncedPlayers }]).masters, published);
+  }
   Date.now = () => Date.parse('2026-12-26T16:00:00+08:00');
-  const empty = render([]);
-  assert.match(empty.masters, /待确认/);
-  assert.doesNotMatch(empty.masters, /07:33|07:39/);
-  assert.match(render([event]).masters, /已确认 1 组/);
-  const partial = render([{ ...event, bookingId: '', teeTime: '', syncedPlayers: [second] }]);
-  assert.match(partial.masters, /07:39/);
-  assert.doesNotMatch(partial.masters, /07:33/);
-  const both = render([{ ...event, syncedPlayers: [second, first] }, jan], { squadMemberId: 'jmh' });
-  assert.match(both.masters, /同一发球台.*JMH.*07:33.*Tee 10.*LMZ.*07:39.*Tee 10/);
-  assert.match(both.weekly, /jan-id/);
-  const conflict = render([{ ...event, syncedPlayers: [first, { ...second, flight: { teeTime: '07:45', teeBox: '10' } }] }]);
-  assert.match(conflict.masters, /请核对/);
+  const admin = render([event, jan], { squadMemberId: 'jmh' });
+  assert.equal(admin.masters, published);
+  assert.match(admin.weekly, /jan-id/);
 } finally {
   Date.now = originalNow;
 }
