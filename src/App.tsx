@@ -180,7 +180,10 @@ export default function App() {
     ++refreshSequence.current;
     setSyncState((prev) => ({
       ...prev,
-      masters2026: { ...(prev.masters2026 ?? updated), scores: updated.scores },
+      masters2026: {
+        ...(prev.masters2026 ?? updated), scores: updated.scores,
+        submittedIds: updated.submittedIds, scorePrivacy: updated.scorePrivacy,
+      },
     }));
   };
 

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Copy } from 'lucide-react';
 import type { AuthUser, CoreMemberId, MastersPublicState, MastersScoreEntry } from '../types';
-import { deleteMastersScore, upsertMastersScore } from '../services/golfBackend';
-import { calculateFinals, COMPETITORS, finalsReport, HANDICAPS, validNine } from '../utils/mastersFinals';
+import { deleteMastersScore, getMyMastersScore, STORAGE_MODE, upsertMastersScore } from '../services/golfBackend';
+import { calculateFinals, COMPETITORS, finalsReport, HANDICAPS, publicCards, validNine } from '../utils/mastersFinals';
 import { ScoreDialog, ScoreLaunchButton } from './ScoreDialog';
 import { FinalsBoard, ScoreActions, ScoreFields, type Fields } from './FinalsBoard';
 
@@ -11,6 +11,7 @@ interface Props {
   currentUser: AuthUser | null;
   onOpenAuth: (mode: 'login') => void;
   onFlash: (msg: string) => void;
+  onRefreshState: () => Promise<void>;
   onScoresUpdated: (state: MastersPublicState) => void;
   onScoreDraftChange: (dirty: boolean) => void;
 }
@@ -28,13 +29,34 @@ function ScoreEditor({ state, viewer, onScoresUpdated, onScoreDraftChange, onClo
   const [draft, setDraft] = useState<{ fields: Fields; original?: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const card = state.scores?.find((s) => s.memberId === target);
+  const published = Boolean(state.scores?.length);
+  const submitted = state.submittedIds?.includes(target);
+  const privateEntry = !published && submitted && viewer === target;
+  const [ownCard, setOwnCard] = useState<MastersScoreEntry | null>(null);
+  const [readError, setReadError] = useState(false);
+  useEffect(() => {
+    if (!privateEntry) return;
+    let active = true;
+    setReadError(false);
+    setOwnCard(null);
+    void getMyMastersScore().then((own) => {
+      if (!active) return;
+      if (own?.memberId === viewer) setOwnCard(own);
+      else setReadError(true);
+    }).catch(() => { if (active) setReadError(true); });
+    return () => { active = false; };
+  }, [privateEntry, viewer]);
+
+  const card = published ? state.scores?.find((s) => s.memberId === target)
+    : privateEntry ? ownCard ?? undefined : undefined;
   const values = draft?.fields ?? fieldsFor(card);
   const front9 = Number(values.front);
   const back9 = Number(values.back);
   const gross = validNine(front9) && validNine(back9) ? front9 + back9 : null;
   const dirty = draft !== null;
+  const proxyBlocked = !published && viewer !== target && submitted;
   const conflict = dirty && draft.original !== card?.updatedAt;
+  const blocked = Boolean(proxyBlocked || (privateEntry && !card) || conflict);
   const code = target.toUpperCase();
 
   useEffect(() => {
@@ -43,11 +65,11 @@ function ScoreEditor({ state, viewer, onScoresUpdated, onScoreDraftChange, onClo
   }, [onScoreDraftChange, dirty, busy]);
 
   async function save(remove = false) {
-    if (busy || conflict || (!remove && !dirty)) return;
+    if (busy || blocked || (remove && published) || (!remove && !dirty)) return;
     const pars = Number(values.pars);
     const birdies = Number(values.birdies);
     if (remove) {
-      const hint = target === 'lj' ? '' : '六人重新交齐前将暂停排名。';
+      const hint = target === 'lj' ? '' : '删除后需要重新交卡。';
       if (!card || !window.confirm(`确定删除 ${code} 的年终赛成绩？${hint}`)) return;
     } else {
       if (gross === null) return setMessage('请填写前九和后九杆数，各为 25 至 95 的整数。');
@@ -62,12 +84,13 @@ function ScoreEditor({ state, viewer, onScoresUpdated, onScoreDraftChange, onClo
         ? await deleteMastersScore(target)
         : await upsertMastersScore({ targetMemberId: target, front9, back9, pars, birdies, note: values.note });
       const saved = updated?.scores?.find((s) => s.memberId === target);
-      if (!updated || updated.eventId !== 'masters-2026' || !Array.isArray(updated.scores) ||
-          (remove ? Boolean(saved) : saved?.front9 !== front9 || saved?.back9 !== back9)) {
+      if (!updated || updated.eventId !== 'masters-2026' || updated.scorePrivacy !== 'sealed-v1' ||
+          !updated.submittedIds || updated.submittedIds.includes(target) === remove ||
+          (updated.scores?.length && !remove && (saved?.front9 !== front9 || saved?.back9 !== back9))) {
         throw new Error('未能核实提交结果，请刷新成绩后核对。');
       }
       onScoresUpdated(updated);
-      onClose(remove ? `已删除 ${code} 的成绩。` : `已保存 ${code} 的成绩，共 ${gross} 杆。`);
+      onClose(remove ? `已删除 ${code} 的成绩。` : `已保存 ${code} 的成绩。`);
     } catch (err) {
       setMessage(err instanceof Error ? err.message : '未能核实成绩，请刷新后核对。');
     } finally {
@@ -92,12 +115,19 @@ function ScoreEditor({ state, viewer, onScoresUpdated, onScoreDraftChange, onClo
                 setDraft(null);
                 setMessage('');
               }}>
-              {COMPETITORS.map((id) => <option key={id} value={id}>{id.toUpperCase()}</option>)}
-              <option value="lj">LJ（不排名）</option>
+              {[...COMPETITORS, 'lj' as const].map((id) => (
+                <option key={id} value={id} disabled={!published && id !== viewer && state.submittedIds?.includes(id)}>
+                  {id.toUpperCase()}{id === 'lj' ? '（不排名）' : ''}
+                </option>
+              ))}
             </select>
           </label>
         )}
-        <ScoreFields values={values} disabled={busy || conflict} onChange={(fields) => {
+        {privateEntry && !card && <p role="status">{readError
+          ? '无法读取本人成绩，请关闭并刷新后重试。' : '正在读取本人成绩…'}</p>}
+        {proxyBlocked && <p role="alert">该球友已经交卡，公布前仅本人可以修改。</p>}
+        {!published && <p className="text-xs text-[#385645]">交齐前只有本人能查看和修改已交成绩。六人交齐后公布并锁定，仅 JMH 可纠错。</p>}
+        <ScoreFields values={values} disabled={busy || blocked} onChange={(fields) => {
           setDraft({ fields, original: card?.updatedAt });
           setMessage('');
         }} />
@@ -108,9 +138,9 @@ function ScoreEditor({ state, viewer, onScoresUpdated, onScoreDraftChange, onClo
               `让杆 ${HANDICAPS[target]} · 净杆 ${gross === null ? '—' : gross - HANDICAPS[target]}`}
           </div>
           <ScoreActions
-            hasCard={Boolean(card)} dirty={dirty} busy={busy} conflict={conflict}
+            hasCard={Boolean(card)} dirty={dirty} busy={busy} conflict={blocked}
             onCancel={() => onClose()}
-            onDelete={() => void save(true)}
+            onDelete={published ? undefined : () => void save(true)}
           />
         </div>
         {message && <p role="status" className="text-xs font-semibold">{message}</p>}
@@ -123,7 +153,7 @@ function ScoreEntry({ viewer, state, onScoresUpdated, onScoreDraftChange }: Pick
   'state' | 'onScoresUpdated' | 'onScoreDraftChange'> & { viewer: CoreMemberId }) {
   const [open, setOpen] = useState(false);
   const [notice, setNotice] = useState('');
-  const submitted = state.scores?.some((s) => s.memberId === viewer);
+  const submitted = state.submittedIds?.includes(viewer);
 
   return (
     <div>
@@ -144,9 +174,21 @@ function ScoreEntry({ viewer, state, onScoresUpdated, onScoreDraftChange }: Pick
 export function MastersScoreboardPanel(props: Props) {
   const { state, currentUser, onOpenAuth, onFlash } = props;
   const viewer = currentUser?.squadMemberId;
-  const scores = state.scores ?? [];
-  const board = calculateFinals(scores);
-  const guest = scores.find((s) => s.memberId === 'lj');
+  const cards = publicCards(state.scores ?? [], state.submittedIds);
+  const board = calculateFinals(cards.scores, cards.submittedIds);
+  const guest = cards.scores.find((s) => s.memberId === 'lj');
+  const secure = STORAGE_MODE === 'local' || state.scorePrivacy === 'sealed-v1';
+  const canEdit = viewer && (!board.allSubmitted || viewer === 'jmh' || (viewer === 'lj' && !guest));
+  const { onRefreshState } = props;
+  useEffect(() => {
+    if (STORAGE_MODE !== 'supabase' || board.allSubmitted || !secure) return;
+    // Update open scoreboards on match day, even for a spectator waiting for the last card.
+    const timer = window.setInterval(() => {
+      const date = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+      if (!document.hidden && (date === '2026-12-26' || cards.submittedIds.length > 0)) void onRefreshState();
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, [board.allSubmitted, cards.submittedIds.length, onRefreshState, secure]);
   async function copyReport() {
     try {
       await navigator.clipboard.writeText(finalsReport(board));
@@ -157,10 +199,17 @@ export function MastersScoreboardPanel(props: Props) {
   }
   return (
     <>
-      {viewer ? (
-        <ScoreEntry key={viewer} viewer={viewer} state={state} onScoresUpdated={props.onScoresUpdated}
+      {secure && board.allSubmitted && (
+        <p className="text-sm font-semibold text-[#14533C]">六人已交齐，成绩已锁定。如需纠错，请联系 JMH。</p>
+      )}
+      {!secure ? (
+        <p role="status" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-950">
+          正在等待数据库启用成绩保密，暂不能交卡。请稍后刷新。
+        </p>
+      ) : canEdit ? (
+        <ScoreEntry key={viewer} viewer={viewer} state={{ ...state, ...cards }} onScoresUpdated={props.onScoresUpdated}
           onScoreDraftChange={props.onScoreDraftChange} />
-      ) : !currentUser && (
+      ) : !currentUser && !board.allSubmitted && (
         <ScoreLaunchButton label="登录后提交成绩" onClick={() => onOpenAuth('login')} />
       )}
       <FinalsBoard {...board} />

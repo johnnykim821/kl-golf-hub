@@ -1,4 +1,5 @@
 import type { ChangeEvent } from 'react';
+import { CardProgress } from './CardProgress';
 import { Award, Flag, Users } from 'lucide-react';
 
 export interface BoardProps {
@@ -43,7 +44,8 @@ function formatRank(rank: number | null): string {
 
 export function FinalsBoard(props: BoardProps) {
   const { players, teams, summary, complete, allSubmitted } = props;
-  const badgeLabel = !allSubmitted ? '等待交齐' : complete ? '终榜' : '待裁定';
+  if (!allSubmitted) return <CardProgress players={players} teams={teams} summary={summary} />;
+  const badgeLabel = complete ? '终榜' : '待裁定';
 
   return (
     <section
@@ -54,12 +56,12 @@ export function FinalsBoard(props: BoardProps) {
         <div className="flex items-center gap-2">
           <Flag className="w-4 h-4 text-[#C59B42] shrink-0" aria-hidden="true" />
           <h2 className="text-base font-semibold tracking-tight text-[#0E3B2B]">
-            {allSubmitted ? '决赛成绩榜' : '交卡进度'}
+            决赛成绩榜
           </h2>
         </div>
         <span
           className={`inline-flex items-center px-2 py-0.5 text-xs font-medium rounded-sm border ${
-            allSubmitted && complete
+            complete
               ? 'bg-[#0E3B2B] text-white border-[#0E3B2B]'
               : 'bg-[#C59B42]/15 text-[#0E3B2B] border-[#C59B42]'
           }`}
@@ -78,7 +80,7 @@ export function FinalsBoard(props: BoardProps) {
         <div className="flex items-center gap-1.5 mb-2">
           <Users className="w-4 h-4 text-[#0E3B2B] shrink-0" aria-hidden="true" />
           <h3 className="text-sm font-semibold text-[#0E3B2B]">
-            {allSubmitted ? '团队净杆榜' : '团队成绩'}
+            团队净杆榜
           </h3>
         </div>
 
@@ -87,20 +89,18 @@ export function FinalsBoard(props: BoardProps) {
             <li
               key={team.id}
               className={`px-3 py-2.5 flex items-center justify-between gap-2 ${
-                allSubmitted && team.champion ? 'bg-[#C59B42]/10' : 'bg-white'
+                team.champion ? 'bg-[#C59B42]/10' : 'bg-white'
               }`}
             >
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                  {allSubmitted ? (
-                    <span className="text-xs font-semibold tabular-nums text-[#0E3B2B]">
-                      {formatRank(team.rank)}
-                    </span>
-                  ) : null}
+                  <span className="text-xs font-semibold tabular-nums text-[#0E3B2B]">
+                    {formatRank(team.rank)}
+                  </span>
                   <span className="text-sm font-medium text-[#0E3B2B] truncate">
                     {team.names}
                   </span>
-                  {allSubmitted && team.champion ? (
+                  {team.champion ? (
                     <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-medium bg-[#F4E3B2] text-[#0E3B2B] rounded-sm shrink-0">
                       <Award className="w-3 h-3" aria-hidden="true" />
                       冠军免罚
@@ -124,17 +124,15 @@ export function FinalsBoard(props: BoardProps) {
 
       <div>
         <h3 className="text-sm font-semibold text-[#0E3B2B] mb-2">
-          {allSubmitted ? '个人净杆榜' : '个人成绩'}
+          个人净杆榜
         </h3>
         <div className="w-full overflow-x-auto border border-[#0E3B2B]/15 rounded-sm">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
               <tr className="bg-[#0E3B2B] text-white">
-                {allSubmitted ? (
-                  <th scope="col" className="py-2 px-2 font-medium whitespace-nowrap">
-                    名次
-                  </th>
-                ) : null}
+                <th scope="col" className="py-2 px-2 font-medium whitespace-nowrap">
+                  名次
+                </th>
                 <th scope="col" className="py-2 px-2 font-medium whitespace-nowrap">
                   代号
                 </th>
@@ -161,11 +159,9 @@ export function FinalsBoard(props: BoardProps) {
             <tbody className="divide-y divide-[#0E3B2B]/10 tabular-nums">
               {players.map((player) => (
                 <tr key={player.id} className="bg-white hover:bg-[#0E3B2B]/[0.02]">
-                  {allSubmitted ? (
-                    <td className="py-2 px-2 font-medium text-[#0E3B2B] whitespace-nowrap">
-                      {formatNum(player.rank)}
-                    </td>
-                  ) : null}
+                  <td className="py-2 px-2 font-medium text-[#0E3B2B] whitespace-nowrap">
+                    {formatNum(player.rank)}
+                  </td>
                   <td className="py-2 px-2 font-semibold text-[#0E3B2B] whitespace-nowrap">
                     {player.id.toUpperCase()}
                   </td>
@@ -209,7 +205,7 @@ export function ScoreActions(props: {
   busy: boolean;
   conflict: boolean;
   onCancel: () => void;
-  onDelete: () => void;
+  onDelete?: () => void;
 }) {
   const { hasCard, dirty, busy, conflict, onCancel, onDelete } = props;
 
@@ -230,7 +226,7 @@ export function ScoreActions(props: {
       >
         {busy ? '处理中…' : hasCard ? '更新成绩' : '提交成绩'}
       </button>
-      {hasCard && !dirty ? (
+      {hasCard && !dirty && onDelete ? (
         <button
           type="button"
           disabled={busy}

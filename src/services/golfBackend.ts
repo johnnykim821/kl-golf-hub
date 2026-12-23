@@ -1,3 +1,4 @@
+import { publicCards } from '../utils/mastersFinals';
 import type {
   AuthUser,
   BookingRsvpStatus,
@@ -398,7 +399,8 @@ function buildLocalMastersState(): MastersPublicState {
     signups,
     tally,
     config,
-    scores: [...scores].sort((a, b) => a.gross - b.gross),
+    scorePrivacy: 'sealed-v1',
+    ...publicCards(scores),
     bets,
   };
   return {
@@ -423,6 +425,7 @@ export async function fetchClubSyncState(): Promise<ClubSyncState> {
     const mergedMasters = cloud.masters2026
       ? {
           ...cloud.masters2026,
+          ...publicCards(cloud.masters2026.scores ?? [], cloud.masters2026.submittedIds),
           bets: Array.isArray(cloud.masters2026.bets)
             ? cloud.masters2026.bets
             : localMasters.bets ?? [],
@@ -1327,6 +1330,31 @@ export async function saveMastersConfig(
   return buildLocalMastersState();
 }
 
+// Personal cards stay in the editor, never in the shared application state.
+export async function getMyMastersScore(): Promise<MastersScoreEntry | null> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请重新登录后查看自己的成绩卡。');
+  if (STORAGE_MODE === 'supabase') {
+    return supabaseRpc<MastersScoreEntry | null>('kl_masters_my_score', { p_token: token });
+  }
+  const caller = readJson<LocalUserRecord[]>(LOCAL_USERS_KEY, []).find((u) => u.id === token)?.squadMemberId;
+  return readJson<MastersScoreEntry[]>(LOCAL_MASTERS_SCORES_KEY, []).find((s) => s.memberId === caller) ?? null;
+}
+
+function authorizeLocalCard(caller: CoreMemberId, target: CoreMemberId, removing: boolean) {
+  if (target !== caller && caller !== 'jmh') throw new Error('无权操作这张成绩卡');
+  const scores = readJson<MastersScoreEntry[]>(LOCAL_MASTERS_SCORES_KEY, []);
+  const ready = publicCards(scores).scores.length > 0;
+  const submitted = scores.some((s) => s.memberId === target);
+  if (ready && (removing || (caller !== 'jmh' && (target !== 'lj' || submitted)))) {
+    throw new Error('成绩已公布并锁定，仅 JMH 可更正，不能删除');
+  }
+  if (!ready && target !== caller && (submitted || removing)) {
+    throw new Error('交齐前仅可代录尚未提交的成绩，已交卡由本人修改');
+  }
+  return scores;
+}
+
 export async function upsertMastersScore(input: {
   front9: number;
   back9: number;
@@ -1363,10 +1391,7 @@ export async function upsertMastersScore(input: {
   const caller = users.find((u) => u.id === token)?.squadMemberId ?? null;
   if (!caller) throw new Error('仅 7 位核心球友登录后可录入成绩');
   const target = input.targetMemberId ?? caller;
-  if (target !== caller && caller !== 'jmh') {
-    throw new Error('只能录入自己的成绩（仅 JMH 管理员可代录其他人）');
-  }
-  const scores = readJson<MastersScoreEntry[]>(LOCAL_MASTERS_SCORES_KEY, []);
+  const scores = authorizeLocalCard(caller, target, false);
   const nextEntry: MastersScoreEntry = {
     memberId: target,
     front9: f9,
@@ -1400,10 +1425,7 @@ export async function deleteMastersScore(
   const caller = users.find((u) => u.id === token)?.squadMemberId ?? null;
   if (!caller) throw new Error('仅 7 位核心球友可管理成绩');
   const target = targetMemberId ?? caller;
-  if (target !== caller && caller !== 'jmh') {
-    throw new Error('无权删除其他球友成绩');
-  }
-  const scores = readJson<MastersScoreEntry[]>(LOCAL_MASTERS_SCORES_KEY, []);
+  const scores = authorizeLocalCard(caller, target, true);
   writeJson(
     LOCAL_MASTERS_SCORES_KEY,
     scores.filter((s) => s.memberId !== target),

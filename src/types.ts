@@ -282,6 +282,9 @@ export interface MastersPublicState {
   signups: Partial<Record<CoreMemberId, BookingSignupEntry>>;
   tally: MastersAnonymousTally;
   config?: MastersConfig;
+  // Before all six competitors submit, the public snapshot contains IDs only.
+  scorePrivacy?: 'sealed-v1';
+  submittedIds?: CoreMemberId[];
   scores?: MastersScoreEntry[];
   bets?: MastersBetEntry[];
   lockInfo?: MastersLockInfo;

@@ -12,7 +12,7 @@ const { outputFiles } = await build({
       export * from './src/utils/mastersFinals';
       export { ScoreActions } from './src/components/FinalsBoard';
       export { MastersTournamentPanel } from './src/components/MastersTournamentPanel';
-      export { upsertMastersScore, deleteMastersScore } from './src/services/golfBackend';
+      export { upsertMastersScore, deleteMastersScore, getMyMastersScore } from './src/services/golfBackend';
       export { default as squad } from './src/data/squad.json';
     `,
     resolveDir: process.cwd(),
@@ -25,7 +25,7 @@ new Function('module', 'exports', 'require', outputFiles[0].text)(
   bundle, bundle.exports, createRequire(import.meta.url),
 );
 const { ScoreActions, calculateFinals, FINAL_CONFIG, finalsReport, MastersTournamentPanel, squad,
-  upsertMastersScore, deleteMastersScore } = bundle.exports;
+  upsertMastersScore, deleteMastersScore, getMyMastersScore, publicCards } = bundle.exports;
 const hcp = { adx: 0, jhm: 0, jmh: 5, csl: 7, clt: 12, lmz: 22 };
 const ids = Object.keys(hcp);
 assert.equal(FINAL_CONFIG.finalDate, '2026-12-26');
@@ -61,12 +61,17 @@ for (let mask = 0; mask < 63; mask++) {
   assert.ok(partial.players.every((p) => p.rank === null));
   assert.deepEqual(partial.players.map((p) => p.id), ids);
   assert.deepEqual(partial.teams.map((t) => t.id), FINAL_CONFIG.teams.map((t) => t.id));
-  assert.equal(partial.players.filter((p) => p.net !== null).length, subset.length);
+  assert.equal(partial.players.filter((p) => p.result === '已交卡').length, subset.length);
+  assert.ok(partial.players.every((p) => [p.front,p.back,p.gross,p.net].every((n) => n === null)));
+  const masked = publicCards([...subset, guest]);
+  assert.deepEqual(masked.scores, []);
+  assert.deepEqual(calculateFinals(masked.scores, masked.submittedIds), partial);
+  assert.doesNotMatch(finalsReport(partial), /后九|前九|净杆|总杆|合计|[0-9]+ 杆/);
   assert.doesNotMatch(finalsReport(partial), /#|暂榜|第[0-9]+名/);
   assert.ok(!partial.teams.some((t) => t.champion));
   for (const t of partial.teams) {
-    const ready = t.members.every((id) => subset.some((s) => s.memberId === id));
-    assert.equal(t.total !== null, ready);
+    assert.equal(t.total, null);
+    assert.equal(t.back, null);
     assert.equal(t.rank, null);
   }
   assert.doesNotMatch(finalsReport(partial).split('LJ')[0], /受罚|免罚|冠军/);
@@ -107,7 +112,11 @@ const visitor = render([...fixture, guest]);
 assert.match(visitor, /团队冠军 ADX \+ LMZ 免罚/);
 assert.match(visitor, /LJ · 同场不排名.*总杆 60/);
 assert.doesNotMatch(visitor, /<form|12\/25|匿名投票|敲定规则|双榜综合/);
-assert.match(visitor, /登录后提交成绩/);
+assert.doesNotMatch(visitor, /登录后提交成绩/);
+assert.match(visitor, /成绩已锁定/);
+assert.doesNotMatch(render(fixture, 'lmz'), /修改成绩|提交成绩|删除成绩/);
+assert.match(render(fixture, 'jmh'), /修改成绩/);
+assert.match(render([], null), /登录后提交成绩/);
 for (const viewer of ['jmh', 'lmz', 'lj']) {
   const page = render([], viewer);
   assert.match(page, /aria-haspopup="dialog"[^>]*>.*提交成绩/);
@@ -116,6 +125,12 @@ for (const viewer of ['jmh', 'lmz', 'lj']) {
 const waiting = render([...fixture.slice(1), guest], 'lmz');
 assert.match(waiting, /交卡进度.*等待交齐.*已交卡 5\/6/);
 assert.doesNotMatch(waiting, /名次|第[0-9]+名|暂榜|冠军免罚|净杆榜/);
+assert.doesNotMatch(waiting, /总杆 60|后九合计 [0-9]|<table|净杆和|<td/);
+for (const viewer of ['jmh', 'lj', undefined]) {
+  const privatePage = render([...fixture.slice(1), guest], viewer);
+  assert.doesNotMatch(privatePage, /总杆 60|<table|<td/);
+  assert.match(privatePage, /交齐前成绩保密/);
+}
 assert.match(waiting, /aria-haspopup="dialog"[^>]*>.*修改成绩/);
 assert.doesNotMatch(waiting, /<dialog|<form|删除成绩/);
 assert.match(render(cards([73, 73, 68, 70, 78, 79])), /待裁定.*名次/);
@@ -145,18 +160,32 @@ const memory = new Map([
   ['kl_golf_local_users_v2', JSON.stringify([{ id: 'fixture', squadMemberId: 'jmh' }])],
 ]);
 globalThis.localStorage = { getItem: (k) => memory.get(k) ?? null, setItem: (k,v) => memory.set(k,v) };
+const login = (member) => memory.set('kl_golf_local_users_v2', JSON.stringify([{ id: 'fixture', squadMemberId: member }]));
 let state;
-for (const row of [...fixture, guest]) state = await upsertMastersScore({...row, targetMemberId: row.memberId});
+for (const row of [guest,...fixture.slice(0,5)]) {
+  state = await upsertMastersScore({...row, targetMemberId: row.memberId});
+  assert.deepEqual(state.scores, []);
+}
+assert.equal((await getMyMastersScore()).memberId, 'jmh');
+await assert.rejects(upsertMastersScore({front9: 41, back9: 40, targetMemberId: 'adx'}));
+await assert.rejects(deleteMastersScore('adx'));
+login('adx');
+await upsertMastersScore({front9: 42, back9: 40});
+assert.equal((await getMyMastersScore()).gross, 82);
+state = await deleteMastersScore();
+assert.equal(state.submittedIds.includes('adx'), false);
+assert.equal(await getMyMastersScore(), null);
+await upsertMastersScore(fixture[0]);
+login('lmz');
+assert.equal(await getMyMastersScore(), null);
+state = await upsertMastersScore(fixture[5]);
 assert.deepEqual(calculateFinals(state.scores), board);
+await assert.rejects(upsertMastersScore({front9: 40, back9: 40}));
+await assert.rejects(deleteMastersScore());
+await assert.rejects(upsertMastersScore({front9: 40, back9: 40, targetMemberId: 'jmh'}));
+login('jmh');
+await assert.rejects(deleteMastersScore('adx'));
 state = await upsertMastersScore({front9: 49, back9: 43, targetMemberId: 'adx'});
 assert.equal(state.scores.length, 7);
 assert.notEqual(calculateFinals(state.scores).teams[0].id, 'adx-lmz');
-state = await deleteMastersScore('adx');
-assert.equal(calculateFinals(state.scores).allSubmitted, false);
-assert.ok(calculateFinals(state.scores).players.every((p) => p.rank === null));
-state = await upsertMastersScore({ ...fixture[0], targetMemberId: 'adx' });
-assert.deepEqual(calculateFinals(state.scores), board);
-memory.set('kl_golf_local_users_v2', JSON.stringify([{ id: 'fixture', squadMemberId: 'lmz' }]));
-await assert.rejects(upsertMastersScore({front9: 40, back9: 40, targetMemberId: 'jmh'}));
-await assert.rejects(deleteMastersScore('jmh'));
-console.log('Passed: roster, 63 partial fields, tiebreaks, exemption, reports, roles, local scoring round trip.');
+console.log('Passed: sealed progress and reports for 63 partial fields, sixth-card reveal, correction permissions, standings.');

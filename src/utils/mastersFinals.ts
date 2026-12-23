@@ -24,6 +24,19 @@ export function validNine(n: number) {
   return Number.isInteger(n) && n >= 25 && n <= 95;
 }
 
+// Public state must never carry a partial card, even in the offline preview.
+export function publicCards(scores: MastersScoreEntry[], submittedIds?: CoreMemberId[]) {
+  const ids = (['lj', ...COMPETITORS] as CoreMemberId[]).filter((id) => {
+    const cards = scores.filter((card) => card.memberId === id);
+    return cards.length === 1 && validNine(cards[0].front9) && validNine(cards[0].back9);
+  });
+  const ready = COMPETITORS.every((id) => ids.includes(id));
+  return {
+    submittedIds: ready ? ids : (submittedIds ?? ids),
+    scores: ready ? scores.filter((card) => ids.includes(card.memberId)) : [],
+  };
+}
+
 // Until all six cards are valid, preserve roster order and never compute places.
 function ranked<T>(rows: T[], allSubmitted: boolean, compare: (a: T, b: T) => number) {
   if (!allSubmitted) return rows.map((row) => ({ ...row, rank: null }));
@@ -34,7 +47,7 @@ function ranked<T>(rows: T[], allSubmitted: boolean, compare: (a: T, b: T) => nu
   });
 }
 
-export function calculateFinals(scores: MastersScoreEntry[]) {
+export function calculateFinals(scores: MastersScoreEntry[], submittedIds: CoreMemberId[] = []) {
   const rows = COMPETITORS.map((id) => {
     const cards = scores.filter((s) => s.memberId === id);
     const card = cards.length === 1 && validNine(cards[0].front9) && validNine(cards[0].back9)
@@ -43,12 +56,15 @@ export function calculateFinals(scores: MastersScoreEntry[]) {
     return {
       id, handicap: HANDICAPS[id], front: card?.front9 ?? null, back: card?.back9 ?? null,
       gross, net: gross === null ? null : gross - HANDICAPS[id],
-      result: card ? '已交卡' : cards.length ? '需核对' : '待交卡',
+      result: card ? '已交卡' : cards.length ? '需核对' : submittedIds.includes(id) ? '已交卡' : '待交卡',
     };
   });
-  const missing = rows.filter((p) => p.net === null);
-  const allSubmitted = missing.length === 0;
-  const players = ranked(rows, allSubmitted,
+  const allSubmitted = rows.every((p) => p.net !== null);
+  // Status IDs alone never release a board. Do not even compute team totals from partial cards.
+  const visible = allSubmitted ? rows : rows.map((row) => ({
+    ...row, front: null, back: null, gross: null, net: null,
+  }));
+  const players = ranked(visible, allSubmitted,
     (a, b) => a.net! - b.net! || a.back! - b.back! || a.handicap - b.handicap);
   const teams = ranked(FINAL_CONFIG.teams.map(({ id, name, members }) => {
     const [a, b] = members.map((member) => players.find((p) => p.id === member)!);
@@ -57,15 +73,17 @@ export function calculateFinals(scores: MastersScoreEntry[]) {
     return {
       id, names: name, members, total, back, champion: false,
       breakdown: total === null
-        ? `${a.id.toUpperCase()} 让 ${a.handicap} · ${b.id.toUpperCase()} 让 ${b.handicap} · 已交卡 ${Number(a.net !== null) + Number(b.net !== null)}/2`
+        ? `${a.id.toUpperCase()} 让 ${a.handicap} · ${b.id.toUpperCase()} 让 ${b.handicap} · 已交卡 ${Number(a.result === '已交卡') + Number(b.result === '已交卡')}/2`
         : `${a.net} + ${b.net} · 后九合计 ${back}`,
     };
   }), allSubmitted, (a, b) => a.total! - b.total! || a.back! - b.back!);
 
   const board = { players, teams, allSubmitted, complete: false };
   if (!allSubmitted) {
+    const missing = players.filter((p) => p.result !== '已交卡');
     const names = missing.map((p) => p.id.toUpperCase()).join('、');
-    return { ...board, summary: `已交卡 ${players.length - missing.length}/6 · 等待 ${names} 提交有效成绩。六人交齐后公布个人和团队排名。` };
+    const progress = names ? `等待 ${names} 交卡。` : '请刷新核对成绩。';
+    return { ...board, summary: `已交卡 ${players.length - missing.length}/6 · ${progress}交齐前成绩保密，六人交齐后一次公布成绩和排名。` };
   }
   if (teams[1].rank === 1) {
     return { ...board, summary: '团队榜首的净杆和与后九合计均相同，冠军及奖罚待裁定。' };
@@ -95,7 +113,14 @@ export function calculateFinals(scores: MastersScoreEntry[]) {
 }
 
 export function finalsReport(board: ReturnType<typeof calculateFinals>) {
-  const stage = !board.allSubmitted ? '交卡进度' : board.complete ? '终榜' : '待裁定';
+  if (!board.allSubmitted) {
+    return [
+      `Bukit Jalil Masters · ${FINAL_CONFIG.finalDate} · 交卡进度`,
+      board.summary,
+      ...board.players.map((p) => `${p.id.toUpperCase()} · ${p.result}`),
+    ].join('\n');
+  }
+  const stage = board.complete ? '终榜' : '待裁定';
   const place = (rank: number | null) => rank === null ? '' : `#${rank} `;
   const lines = [
     `Bukit Jalil Masters · ${FINAL_CONFIG.finalDate} · ${stage}`,
