@@ -1,7 +1,45 @@
 {
-  "updatedAt": "2026-12-23 09:28 MYT",
+  "updatedAt": "2026-12-24 06:37 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-845a3abd9f06",
+      "brand": "Graphite Design",
+      "category": "shaft",
+      "categoryLabel": "杆身",
+      "titleZh": "Graphite Design AD VF与AD FI杆身实验对比—GolfWRX用户热议",
+      "titleEn": "AD VF vs AD FI experiment — GolfWRXers discuss",
+      "summaryZh": "Graphite Design推出AD VF与AD FI两款碳纤维杆身，通过用户实测对比其动态配重与扭矩特性，助力球员优化挥杆节奏与击球精准度，满足进阶选手个性化需求。",
+      "publishedAt": "2026-12-23",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791030/ad-vf-vs-ad-fi-experiment-golfwrxers-discuss/"
+    },
+    {
+      "id": "gear-ed54a2df4831",
+      "brand": "Callaway",
+      "category": "shaft",
+      "categoryLabel": "杆身",
+      "titleZh": "Callaway Elyte驱动杆身：Fujikura Atmos Tour Spec Black 5TX",
+      "titleEn": "Qass Singh WITB 2026 (December)",
+      "summaryZh": "Driver采用Fujikura Atmos Tour Spec Black 5TX，Mini driver配Ventus Black 7X，Hybrid搭载Atmos HB Tour Spec Black 9X，铁杆使用Nippon Modus3 Tour105 X。优化配重与稳定性，提升击球精准度与动态平衡性能，适配2026赛季专业需求。",
+      "publishedAt": "2026-12-23",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791381/qass-singh-witb-2026-december/",
+      "image": "gear/ed54a2df4831.jpg"
+    },
+    {
+      "id": "gear-6ba5afd6640c",
+      "brand": "综合新品",
+      "category": "wedge",
+      "categoryLabel": "挖起杆",
+      "titleZh": "【综合新品 · 挖起杆】5 Golf Game Tips We Shared In 2026 That Are Worth Bringing With You In 2027",
+      "titleEn": "5 Golf Game Tips We Shared In 2026 That Are Worth Bringing With You In 2027",
+      "summaryZh": "We shared a lot of golf tips in 2026. These are the five I’d bring with you into 2027. A couple of them have readers who told us they worked which is th...",
+      "publishedAt": "2026-12-23",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/instruction/5-golf-game-tips-we-shared-in-2026-that-are-worth-bringing-with-you-in-2027/",
+      "image": "gear/6ba5afd6640c.jpg"
+    },
     {
       "id": "gear-39330aa774c6",
       "brand": "Callaway",
@@ -70,9 +108,9 @@
       "brand": "综合新品",
       "category": "wedge",
       "categoryLabel": "挖起杆",
-      "titleZh": "【综合新品 · 挖起杆】My short game is a mess. This wedge has given me hope",
+      "titleZh": "新一代挖起杆重塑短杆技术，告别混乱击球",
       "titleEn": "My short game is a mess. This wedge has given me hope",
-      "summaryZh": "My chipping was a disaster, but an improved setup (and handy new wedge) has already led to improved results. The post My short game is a mess. This wedg...",
+      "summaryZh": "针对切球难题优化设计，通过精准配重与改进重心配置，显著提升短距离击球稳定性与精准度。新挖起杆采用轻量化杆身材料，结合创新面型结构，帮助球员快速改善chipper表现，实现更流畅的击球轨迹与更高得分效率，适合追求技术进阶的高尔夫爱好者。",
       "publishedAt": "2026-12-22",
       "source": "Golf.com",
       "url": "https://golf.com/gear/wedges/short-game-mess-wedge-hope/",
@@ -92,19 +130,6 @@
       "image": "gear/ef229f297aab.jpg"
     },
     {
-      "id": "gear-d294451944b0",
-      "brand": "综合新品",
-      "category": "tech",
-      "categoryLabel": "高球电子",
-      "titleZh": "4项发射监测功能让练习如实战般真实",
-      "titleEn": "4 Launch Monitor Features That Make Practice Feel Like A Round",
-      "summaryZh": "通过多传感器融合技术模拟真实球场环境，包括障碍区、果岭坡度与沙坑地形，提供球速、角度及旋转率等关键数据反馈。结合虚拟发球台与动态练习模式，让日常训练更贴近实战体验，提升击球精准度与战术决策能力。",
-      "publishedAt": "2026-12-22",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/4-launch-monitor-features-that-make-practice-feel-like-a-round/",
-      "image": "gear/d294451944b0.jpg"
-    },
-    {
       "id": "gear-41adc787a19a",
       "brand": "综合新品",
       "category": "iron",
@@ -118,26 +143,13 @@
       "image": "gear/41adc787a19a.jpg"
     },
     {
-      "id": "gear-201c5676f09b",
-      "brand": "Garmin (佳明)",
-      "category": "tech",
-      "categoryLabel": "高球电子",
-      "titleZh": "佳明Approach S70：兼顾专业球技与日常健身的完美结合",
-      "titleEn": "The Garmin Approach S70 is built for the best of both worlds",
-      "summaryZh": "佳明Approach S70融合个性化球杆推荐与日常健身追踪功能，通过高精度传感器技术提供实时数据反馈，帮助球员优化挥杆动作并提升体能表现。其智能算法结合球场环境分析，为不同水平用户定制训练方案，实现高尔夫技术与健康管理的无缝衔接。",
-      "publishedAt": "2026-12-22",
-      "source": "Golf.com",
-      "url": "https://golf.com/gear/golf-accessories/garmin-approach-s70-gps-golf-watch/",
-      "image": "gear/201c5676f09b.webp"
-    },
-    {
       "id": "gear-d183f87254fc",
       "brand": "FlightScope / Uneekor / SkyTrak / Rapsodo",
       "category": "tech",
       "categoryLabel": "高球电子",
-      "titleZh": "【FlightScope / Uneekor / SkyTrak / Rapsodo · 高球电子】SkyTrak ST Pro Launch Monitor Review: Worth the Price If You Practice With Purpose",
+      "titleZh": "SkyTrak ST Pro发射器评测：有明确练习目的时物有所值",
       "titleEn": "SkyTrak ST Pro Launch Monitor Review: Worth the Price If You Practice With Purpose",
-      "summaryZh": "Conor Keenan tests out the latest launch monitor from SkyTrak, which also doubles up as a simulator, to see what golfers can expect.",
+      "summaryZh": "SkyTrak ST Pro搭载高精度雷达传感技术，支持室内外全场景数据追踪。集成模拟器功能，提供实时挥杆分析与击球参数反馈。适合追求精准训练的球手，助力提升练习效率与成绩。",
       "publishedAt": "2026-12-21",
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/reviews/golf-tech-and-training-aids/skytrak-st-pro-launch-monitor-review",
@@ -181,18 +193,6 @@
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791476/steve-stricker-witb-2026-december/",
       "image": "gear/c208939f1046.jpg"
-    },
-    {
-      "id": "gear-20ffe77c4d36",
-      "brand": "Mizuno",
-      "category": "putter",
-      "categoryLabel": "推杆",
-      "titleZh": "【Mizuno · 推杆】Inside the Skins Game with ShipSticks co-founder Jonathan Marsico + Mizuno & Takomo Putter Reviews",
-      "titleEn": "Inside the Skins Game with ShipSticks co-founder Jonathan Marsico + Mizuno & Takomo Putter Reviews",
-      "summaryZh": "ShipSticks Co-Founder Jonathan Marsico joins the podcast to share behind-the-scenes stories from caddying at the 2026 Skins Game, breaking down the deci...",
-      "publishedAt": "2026-12-21",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/791438/inside-the-skins-game-with-shipsticks-co-founder-jonathan-marsico-mizuno-takomo-putter-reviews/"
     }
   ]
 }
