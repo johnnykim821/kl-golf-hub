@@ -1,3 +1,5 @@
+import { Bell } from 'lucide-react';
+
 // 出发顺序独立于计分搭档和球场订单的主订人。
 const GROUPS = [
   { label: '第一组', players: ['ADX', 'LMZ', 'LJ'] },
@@ -10,6 +12,10 @@ export function MastersTeeTimes() {
       aria-label="出发安排"
       className="w-full min-w-0 overflow-hidden rounded-xl border border-[#C9A227]/40 bg-white text-[#0E3B2B] shadow-sm"
     >
+      <p className="flex items-center gap-2 bg-[#FFF3D6] px-4 py-2 text-sm font-semibold text-[#694408]">
+        <Bell aria-hidden="true" className="size-4 shrink-0" />
+        <span>请于 <time dateTime="2026-12-26T07:10:00+08:00" className="text-lg font-bold tabular-nums">07:10</time> 集合</span>
+      </p>
       <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0E3B2B] px-4 py-3 text-white">
         <div className="flex flex-wrap items-baseline gap-x-2">
           <span className="text-sm font-semibold">出发时间</span>

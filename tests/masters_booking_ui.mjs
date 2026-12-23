@@ -49,9 +49,9 @@ function render(records, currentUser = null) {
   assert.doesNotMatch(weekly, /12\/26|hidden-id|07:33|07:39|本周已完赛/);
   assert.doesNotMatch(masters, /jan-id|hidden-id|待确认|待核实|嘉宾|相隔|请核对/);
   const text = masters.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  assert.deepEqual(text.match(/\d\d:\d\d/g), ['07:33']);
+  assert.deepEqual(text.match(/\d\d:\d\d/g), ['07:10', '07:33']);
   assert.deepEqual(text.match(/Tee \d+/g), ['Tee 10']);
-  assert.match(text, /出发时间 07:33 Tee 10 出发分组/);
+  assert.match(text, /请于 07:10 集合 出发时间 07:33 Tee 10 出发分组/);
   const groups = [...masters.matchAll(/<li\b[^>]*>(.*?)<\/li>/gs)].map(([, html]) =>
     html.replace(/<[^>]+>/g, ' ').trim().split(/\s+/));
   assert.deepEqual(groups, [['第一组', 'ADX', 'LMZ', 'LJ'], ['第二组', 'JMH', 'JHM', 'CLT', 'CSL']]);
