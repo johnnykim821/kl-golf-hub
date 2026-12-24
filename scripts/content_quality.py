@@ -1,8 +1,49 @@
 """Publication checks shared by both feeds and the independent daily audit."""
+import hashlib
+import http.client
 import json
 import re
 from difflib import SequenceMatcher
 from urllib.parse import urlsplit
+
+
+def generate_local(payload, timeout):
+    """Translation stays on this machine. No HTTP proxies or redirected requests."""
+    if not local_model(payload.get("model")):
+        raise ValueError("A local Ollama model is required")
+    conn = http.client.HTTPConnection("127.0.0.1", 11434, timeout=timeout)
+    try:
+        conn.request("POST", "/api/generate", json.dumps(payload).encode("utf-8"),
+                     {"Content-Type": "application/json"})
+        response = conn.getresponse()
+        if response.status != 200:
+            raise ValueError(f"Local Ollama returned HTTP {response.status}")
+        result = json.loads(response.read())
+        if not result.get("done") or result.get("remote_host") or result.get("remote_model"):
+            raise ValueError("Expected a completed local response")
+        return result["response"]
+    finally:
+        conn.close()
+
+
+def local_model(model):
+    return (isinstance(model, str) and bool(model.strip()) and "cloud" not in model.lower()
+            and "://" not in model)
+
+
+def translation_record(row, model):
+    # Detect edited text and legacy caches. This is a change detector, not a signature.
+    fields = ("url", "titleEn", "titleZh", "summaryZh", "keyTakeaway", "tags")
+    content = json.dumps([model, *(row.get(k) for k in fields)], ensure_ascii=False)
+    return {"provider": "local-ollama", "model": model,
+            "checksum": hashlib.sha256(content.encode("utf-8")).hexdigest()}
+
+
+def local_translation(row):
+    record = row.get("translation")
+    if not isinstance(record, dict) or not local_model(record.get("model")):
+        return False
+    return record == translation_record(row, record["model"]) and translated(row)
 
 
 def translated(row):
@@ -114,19 +155,3 @@ def parse_bag(text):
         else:
             bag.append(dict(category=label, club=value))
     return bag
-
-
-def bag_summary(title, text):
-    match = re.match(r"^(?:BK.s Breakdowns: )?(.+?)(?:.s winning)? WITB\b", title, re.I)
-    bag = parse_bag(text)
-    if not match or not bag:
-        return None
-    lines = []
-    for item in bag[:3]:
-        line = item['category'] + '为 ' + item['club']
-        if 'shaft' in item:
-            line += '，搭配 ' + item['shaft'] + ' 杆身'
-        if lines and len(''.join(lines)) + len(line) > 180:
-            break
-        lines.append(line)
-    return match[1] + ' 的球包配置', '这套球包中，' + '。'.join(lines) + '。'

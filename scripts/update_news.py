@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-from content_quality import faithful, publish, translated, unique
+from content_quality import faithful, generate_local, local_translation, publish, translated, translation_record, unique
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 NEWS_JSON_PATH = ROOT_DIR / "src" / "data" / "news.json"
@@ -113,7 +113,7 @@ def fetch_feed(feed_cfg: dict, limit_per_feed: int = 4) -> list[dict]:
     return items
 
 
-def summarize_with_ollama(item: dict, model: str, endpoint: str) -> dict | None:
+def summarize_with_ollama(item: dict, model: str) -> dict | None:
     prompt = (
         "你是一位专业中文高尔夫媒体主编，精通 PGA、LPGA、DP World Tour（欧巡赛）与球具评测。\n"
         "高尔夫中文标准术语要求：driver 译为“一号木”，fairway wood 译为“球道木”，iron 译为“铁杆”，wedge 译为“挖起杆”，putter 译为“推杆”，shaft 译为“杆身”，skins game 译为“逐洞赛”。\n"
@@ -127,36 +127,27 @@ def summarize_with_ollama(item: dict, model: str, endpoint: str) -> dict | None:
         f"英文标题: {item['titleEn']}\n"
         f"英文简介: {item['rawDesc']}\n"
     )
-    payload = json.dumps(
-        {
-            "model": model,
-            "prompt": prompt,
-            "stream": False,
-            "think": False,
-            "format": "json",
-            "options": {"temperature": 0.3},
-        }
-    ).encode("utf-8")
-
-    req = urllib.request.Request(
-        f"{endpoint.rstrip('/')}/api/generate",
-        data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
+    payload = {
+        "model": model,
+        "prompt": prompt,
+        "stream": False,
+        "think": False,
+        "format": "json",
+        "options": {"temperature": 0.3},
+    }
     try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-            raw_resp = body.get("response", "{}")
-            raw_resp = re.sub(r"<think>.*?</think>", "", raw_resp, flags=re.DOTALL).strip()
-            parsed = json.loads(raw_resp)
-            if parsed.get("titleZh") and parsed.get("summaryZh"):
-                return {
-                    "titleZh": str(parsed["titleZh"]).strip(),
-                    "summaryZh": str(parsed["summaryZh"]).strip(),
-                    "keyTakeaway": str(parsed.get("keyTakeaway") or "球友启示：关注巡回赛节奏与球具趋势，周末下场稳健发挥。").strip(),
-                    "tags": [str(t).strip() for t in parsed.get("tags", [])[:3]] or [item["category"], item["source"]],
-                }
+        raw_resp = generate_local(payload, timeout=90)
+        raw_resp = re.sub(r"<think>.*?</think>", "", raw_resp, flags=re.DOTALL).strip()
+        parsed = json.loads(raw_resp)
+        fields = ("titleZh", "summaryZh", "keyTakeaway")
+        tags = parsed.get("tags")
+        if (all(isinstance(parsed.get(k), str) and parsed[k].strip() for k in fields)
+                and isinstance(tags, list) and tags
+                and all(isinstance(t, str) and t.strip() for t in tags)):
+            return {
+                **{k: parsed[k].strip() for k in fields},
+                "tags": [t.strip() for t in tags[:3]],
+            }
     except Exception as exc:
         print(f"[WARN] Ollama summarize failed for {item['id']}: {exc}", file=sys.stderr)
     return None
@@ -166,7 +157,6 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Update KL Fairway daily golf news JSON.")
     parser.add_argument("--use-ollama", action="store_true", help="Translate and summarize using local Ollama")
     parser.add_argument("--model", default="qwen3.5:9b", help="Ollama model name (default: qwen3.5:9b)")
-    parser.add_argument("--ollama-url", default="http://localhost:11434", help="Ollama base URL")
     parser.add_argument("--max-items", type=int, default=12, help="Max total news items to keep")
     parser.add_argument("--force", action="store_true", help="Re-translate even if item ID exists in cache")
     args = parser.parse_args()
@@ -220,15 +210,17 @@ def main() -> int:
     results = []
     for raw in fetched:
         cached = existing_by_id.get(raw["id"])
-        if (not args.force and cached and translated(cached) and cached["titleEn"] == raw["titleEn"]
+        if (not args.force and cached and local_translation(cached) and cached["titleEn"] == raw["titleEn"]
                 and faithful(raw, cached)):
             results.append({**cached, "category": raw["category"]})
             continue
 
         for attempt in range(2):
-            result = summarize_with_ollama(raw, args.model, args.ollama_url)
+            result = summarize_with_ollama(raw, args.model)
             if result and translated(result) and faithful(raw, result):
-                results.append({**{k: v for k, v in raw.items() if k != "rawDesc"}, **result})
+                row = {**{k: v for k, v in raw.items() if k != "rawDesc"}, **result}
+                row["translation"] = translation_record(row, args.model)
+                results.append(row)
                 break
             print(f"[WARN] News translation {raw['id']} attempt {attempt+1} failed.", file=sys.stderr)
         else:

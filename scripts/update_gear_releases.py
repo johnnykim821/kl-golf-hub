@@ -26,7 +26,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from content_quality import bag_summary, publish, translated, unique
+from content_quality import generate_local, local_translation, publish, translated, translation_record, unique
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_JSON = ROOT_DIR / "src" / "data" / "gearReleasesDynamic.json"
@@ -268,32 +268,23 @@ def translate_with_ollama(title_en: str, summary_en: str, brand: str, category_l
         '{"titleZh":"中文标题","summaryZh":"一句中文摘要"}。\n'
         f"品牌: {brand}\n品类: {category_label}\n英文标题: {title_en}\n英文摘要: {summary_en[:600]}"
     )
-    payload = json.dumps(
-        {
-            "model": model,
-            "prompt": prompt,
-            "stream": False,
-            "format": "json",
-            "options": {"temperature": 0.25},
-        }
-    ).encode("utf-8")
-    req = urllib.request.Request(
-        "http://127.0.0.1:11434/api/generate",
-        data=payload,
-        headers={"Content-Type": "application/json"},
-    )
+    payload = {
+        "model": model,
+        "prompt": prompt,
+        "stream": False,
+        "format": "json",
+        "options": {"temperature": 0.25},
+    }
     try:
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        raw_out = (data.get("response") or "").strip()
+        raw_out = generate_local(payload, timeout=120).strip()
         m = re.search(r"\{.*\}", raw_out, flags=re.S)
         if not m:
             return None
         parsed = json.loads(m.group(0))
-        t_zh = str(parsed.get("titleZh") or "").strip()
-        s_zh = str(parsed.get("summaryZh") or "").strip()
+        t_zh = parsed["titleZh"].strip()
+        s_zh = parsed["summaryZh"].strip()
         if t_zh and s_zh:
-            return t_zh[:80], s_zh[:220]
+            return t_zh, s_zh
     except Exception as exc:
         print(f"[WARN] Gear translator: {type(exc).__name__}", file=sys.stderr)
     return None
@@ -406,18 +397,17 @@ def main() -> int:
         slug = hashlib.sha1(entry["url"].encode("utf-8")).hexdigest()[:12]
         cached = existing_by_url.get(entry["url"])
 
-        bag = bag_summary(entry["titleEn"], entry["summaryEn"]) if entry["category"] == "witb" else None
-        if bag:
-            title_zh, summary_zh = bag
-        elif (cached and translated(cached) and cached["titleEn"] == entry["titleEn"]
+        if (cached and local_translation(cached) and cached["titleEn"] == entry["titleEn"]
                 and cached["category"] == entry["category"]):
             title_zh, summary_zh = cached["titleZh"], cached["summaryZh"]
+            record = cached["translation"]
         else:
             for attempt in range(2):
                 result = translate_with_ollama(entry["titleEn"], entry["summaryEn"][:600 if attempt == 0 else 180],
                                                entry["brand"], entry["categoryLabel"], args.model)
                 if result and translated(dict(titleZh=result[0], summaryZh=result[1], titleEn=entry["titleEn"])):
                     title_zh, summary_zh = result
+                    record = None
                     break
                 print(f"[WARN] Gear translation {slug} attempt {attempt + 1} failed.", file=sys.stderr)
             else:
@@ -441,7 +431,10 @@ def main() -> int:
             }
         )
 
-    if failed or len(final_items) < min(3, args.max_items) or not all(map(translated, final_items)):
+        row = final_items[-1]
+        row["translation"] = record or translation_record(row, args.model)
+
+    if failed or len(final_items) < min(3, args.max_items) or not all(map(local_translation, final_items)):
         print(f"[ERROR] Untranslated gear: {failed}, usable: {len(final_items)}. Keeping previous edition.", file=sys.stderr)
         return 1
 

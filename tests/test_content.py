@@ -83,12 +83,71 @@ class ContentTest(unittest.TestCase):
                 self.assertEqual(gear.main(), 0)
             self.assertEqual(gear.OUTPUT_JSON.read_bytes(), saved)
 
+    def test_local_cache_integrity(self):
+        row = story('Example')
+        self.assertFalse(quality.local_translation(row))
+        row['translation'] = quality.translation_record(row, 'fixture')
+        self.assertTrue(quality.local_translation(row))
+        for field in ('titleZh', 'summaryZh', 'titleEn', 'url', 'keyTakeaway', 'tags'):
+            with self.subTest(field=field):
+                self.assertFalse(quality.local_translation({**row, field: 'edited'}))
+        row['translation'] = quality.translation_record(row, 'fixture:cloud')
+        self.assertFalse(quality.local_translation(row))
+
+    def test_local_only(self):
+        with patch.object(quality.http.client, 'HTTPConnection') as connection:
+            with self.assertRaises(ValueError):
+                quality.generate_local({'model': 'example:cloud'}, 1)
+            connection.assert_not_called()
+            response = connection.return_value.getresponse.return_value
+            response.status = 302
+            with self.assertRaises(ValueError):
+                quality.generate_local({'model': 'fixture'}, 1)
+            connection.assert_called_once_with('127.0.0.1', 11434, timeout=1)
+            response.status = 200
+            response.read.return_value = b'{"done":true,"remote_host":"example.org","response":"test"}'
+            with self.assertRaises(ValueError):
+                quality.generate_local({'model': 'fixture'}, 1)
+            response.read.return_value = b'{"done":true,"response":"test"}'
+            self.assertEqual(quality.generate_local({'model': 'fixture'}, 1), 'test')
+
+    def test_bag_story_needs_model_even_for_labelled_clubs(self):
+        xml = (b'<rss><item><title>Demo WITB</title><link>https://example.org/story/0</link>'
+               b'<description>Driver: A Shaft: B Irons: C Putter: D</description></item></rss>')
+        with tempfile.TemporaryDirectory() as folder, patch.object(gear, 'fetch_bytes', return_value=xml), \
+             patch.object(gear, 'OUTPUT_JSON', Path(folder)/'gear.json'), \
+             patch.object(sys, 'argv', ['gear', '--use-ollama', '--max-items', '1']):
+            row = {**story('Demo WITB'), 'category': 'witb'}
+            gear.OUTPUT_JSON.write_text(json.dumps({'items': [row]}))
+            fixture = (row['titleZh'], row['summaryZh'])
+            with patch.object(gear, 'translate_with_ollama', return_value=fixture) as call:
+                self.assertEqual(gear.main(), 0)
+                call.assert_called_once()
+                fresh = json.loads(gear.OUTPUT_JSON.read_text())['items'][0]
+                self.assertTrue(quality.local_translation(fresh))
+                self.assertEqual(gear.main(), 0)
+                call.assert_called_once()
+
+    def test_news_failure_preserves_edition(self):
+        items = [dict(story(f'Event {i}',i), rawDesc='example') for i in range(3)]
+        with tempfile.TemporaryDirectory() as folder, patch.object(news, 'fetch_feed', return_value=items), \
+             patch.object(news, 'NEWS_JSON_PATH', Path(folder)/'news.json'), \
+             patch.object(sys, 'argv', ['news', '--use-ollama']), \
+             patch.object(news, 'summarize_with_ollama', return_value=None) as model:
+            old = json.dumps({'items': items})
+            news.NEWS_JSON_PATH.write_text(old)
+            self.assertNotEqual(news.main(), 0)
+            self.assertEqual(model.call_count, 2)
+            self.assertEqual(news.NEWS_JSON_PATH.read_text(), old)
+
     def test_audit(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             data = root / 'src/data'
             data.mkdir(parents=True)
             items = [story(f'Model {i}', i) for i in range(6)]
+            for row in items:
+                row["translation"] = quality.translation_record(row, "fixture")
             scores = [dict(player=str(i)) for i in range(100)]
             def write(name, **payload):
                 (data / (name+'.json')).write_text(json.dumps(dict(updatedAt='2026-12-24 06:30 MYT',**payload)))

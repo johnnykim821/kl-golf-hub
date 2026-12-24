@@ -9,7 +9,7 @@ import sys
 import time
 import urllib.request
 
-from content_quality import translated, unique
+from content_quality import local_translation, unique
 
 ROOT = Path(__file__).resolve().parents[1]
 MYT = dt.timezone(dt.timedelta(hours=8))
@@ -40,8 +40,8 @@ def issues(root, today, grace=0):
             if len({r['url'] for r in rows}) < len(rows) or len(unique(rows)) < len(rows):
                 errors.append(f'{name} 存在重复报道')
             for i, row in enumerate(rows, 1):
-                if not translated(row):
-                    errors.append(f'{name} 第 {i} 条中文标题或摘要缺失')
+                if not local_translation(row):
+                    errors.append(f'{name} 第 {i} 条本机翻译记录缺失、内容被修改或译文不完整')
                 if not row['url'].startswith(('https://', 'http://')):
                     errors.append(f'{name} 第 {i} 条来源地址异常')
                 if row.get('image') and not (root / 'public' / row['image']).is_file():
