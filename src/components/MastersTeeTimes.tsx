@@ -2,8 +2,8 @@ import { Bell } from 'lucide-react';
 
 // 出发顺序独立于计分搭档和球场订单的主订人。
 const GROUPS = [
-  { label: '第一组', players: ['ADX', 'LMZ', 'LJ'] },
-  { label: '第二组', players: ['JMH', 'JHM', 'CLT', 'CSL'] },
+  { label: '第一组', players: ['ADX', 'JHM', 'LJ'] },
+  { label: '第二组', players: ['JMH', 'CLT', 'CSL', 'LMZ'] },
 ] as const;
 
 export function MastersTeeTimes() {

@@ -54,7 +54,7 @@ function render(records, currentUser = null) {
   assert.match(text, /请于 07:10 集合 出发时间 07:33 Tee 10 出发分组/);
   const groups = [...masters.matchAll(/<li\b[^>]*>(.*?)<\/li>/gs)].map(([, html]) =>
     html.replace(/<[^>]+>/g, ' ').trim().split(/\s+/));
-  assert.deepEqual(groups, [['第一组', 'ADX', 'LMZ', 'LJ'], ['第二组', 'JMH', 'JHM', 'CLT', 'CSL']]);
+  assert.deepEqual(groups, [['第一组', 'ADX', 'JHM', 'LJ'], ['第二组', 'JMH', 'CLT', 'CSL', 'LMZ']]);
   return { weekly, masters };
 }
 const originalNow = Date.now;
