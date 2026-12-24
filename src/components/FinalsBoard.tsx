@@ -263,7 +263,7 @@ export function ScoreFields(props: {
     <div className="grid grid-cols-2 gap-3 w-full max-w-full">
       <label className="block text-xs font-medium text-[#0E3B2B]">
         <span>
-          前九 <span className="text-[#C59B42]">*</span>
+          前九（1–9 洞）<span className="text-[#C59B42]">*</span>
         </span>
         <input
           type="number"
@@ -283,7 +283,7 @@ export function ScoreFields(props: {
 
       <label className="block text-xs font-medium text-[#0E3B2B]">
         <span>
-          后九 <span className="text-[#C59B42]">*</span>
+          后九（10–18 洞）<span className="text-[#C59B42]">*</span>
         </span>
         <input
           type="number"
