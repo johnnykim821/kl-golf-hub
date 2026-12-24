@@ -1,59 +1,38 @@
 {
-  "updatedAt": "2026-12-24 16:19 MYT",
+  "updatedAt": "2026-12-25 06:31 MYT",
   "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-73c80e882470",
-      "category": "LPGA",
-      "titleEn": "WTGL Full Prize Money Breakdown 2026: How Much Will Each Team Earn?",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-24",
-      "url": "https://www.golfmonthly.com/news/wtgl-full-prize-money-breakdown-payout-2026",
-      "titleZh": "WTGL 首赛季收官：纽约与底特律决战 SoFi 杯奖金揭晓",
-      "summaryZh": "世界团队高尔夫联赛（WTGL）首届赛季今晚落下帷幕，纽约队与底特律队将在 SoFi 杯争夺战中展开最后对决。随着赛事结束，各参赛队伍的最终奖金分配方案即将公布。",
-      "keyTakeaway": "球友启示：团队赛不仅是技术的较量，更是战术协作与临场应变的终极考验。",
-      "tags": [
-        "WTGL",
-        "LPGA",
-        "SoFi 杯"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "02aa734548b4e7aacb6d3f9b83c4865b6f4e3266974262f545b6b008c4f62534"
-      }
-    },
-    {
-      "id": "rss-489a18d8cd30",
-      "category": "PGA",
-      "titleEn": "Woods to use career money exemption to play on 2027 Tour",
-      "source": "BBC Golf",
-      "publishedAt": "2026-12-23",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/c5n442ze87xdo?at_medium=RSS&at_campaign=rss",
-      "titleZh": "伍兹激活生涯奖金豁免权，确认出战 2027 年 PGA 巡回赛",
-      "summaryZh": "老虎·伍兹选择激活其职业生涯奖金排名前 25 位的豁免资格，以参加 2027 年的 PGA 巡回赛。他需在周三的截止日期前完成此操作以确保参赛身份。",
-      "keyTakeaway": "球友启示：无论资历多深，只要保持对赛事的热情与合规准备，总有机会重返赛场追逐梦想。",
-      "tags": [
-        "PGA",
-        "老虎伍兹",
-        "生涯奖金豁免"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "f00b74c61724613a5f264b284523d6c5b1e751c2a5ad3a85b578abc1b803043d"
-      }
-    },
-    {
-      "id": "rss-8dc1424677b9",
-      "category": "LPGA",
-      "titleEn": "Wilson clutch again to lead New York to 1st WTGL title",
+      "id": "rss-ac6091ee04ca",
+      "category": "PLAYERS",
+      "titleEn": "Third TGL season starts Sunday with Woods, McIlroy and others in action",
       "source": "ESPN Golf",
-      "publishedAt": "2026-12-23",
-      "url": "https://www.espn.com/golf/story/_/id/50870653/yana-wilson-clutch-again-lead-new-york-first-wtgl-title",
+      "publishedAt": "2026-12-24",
+      "url": "https://www.espn.com/golf/story/_/id/50858957/third-tgl-season-tiger-woods-rory-mcilroy-others-action",
+      "titleZh": "TGL 第三赛季周日开幕，伍兹与麦克罗伊领衔出战",
+      "summaryZh": "TGL 高尔夫联赛第三赛季将于周日拉开帷幕，首场比赛由波士顿共同高尔夫俱乐部对阵底特律城高尔夫俱乐部，随后是朱庇特林克斯高尔夫俱乐部对阵洛杉矶高尔夫俱乐部。赛事将在 ESPN 和 ABC 播出。",
+      "keyTakeaway": "球友启示：顶级联赛的赛程安排提醒业余球友，关注赛事节奏与转播平台同样重要，保持对新技术的敏感度能提升观赛体验。",
+      "tags": [
+        "TGL",
+        "伍兹",
+        "麦克罗伊"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "099b700f7ef26fedaf41853b14db137419e849c1f33c1ca4842bac31b7d4fc08"
+      }
+    },
+    {
+      "id": "rss-75596707cf08",
+      "category": "LPGA",
+      "titleEn": "Wilson clutch again to lead New York to first WTGL title over Motor City",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-24",
+      "url": "https://www.skysports.com/golf/news/12176/13627176/wtgl-yana-wilson-delivers-another-clutch-putt-as-new-york-win-the-inaugural-title-with-victory-over-motor-city",
       "titleZh": "威尔逊再显神威助纽约队首夺 WTGL 冠军",
-      "summaryZh": "在首届 WTGL 赛事中，纽约队凭借雅娜·威尔逊的关键推杆以及张罗丝在第 14 洞将球击上果岭的表现，最终击败底特律队夺冠。",
-      "keyTakeaway": "业余球友下场时，关键时刻的心态与精准选杆往往比单纯的力量更能决定胜负。",
+      "summaryZh": "雅娜·威尔逊再次贡献关键推杆，帮助纽约队在周三晚间以 7-3 的比分战胜底特律队，夺得首届 WTGL 锦标赛冠军。",
+      "keyTakeaway": "业余球友在逐洞赛或高压时刻，心态比技术更决定胜负，稳住呼吸往往能打出制胜一推。",
       "tags": [
         "WTGL",
         "威尔逊",
@@ -62,196 +41,217 @@
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "d466e743d17ad2d2eec3c5b8f48017a721273f6cfbe879e48e872140a07f4394"
+        "checksum": "a7c6583d5c911a56cc852cc2bdb5c7bf03aee313c3159cadabe6f9815da8b03e"
       }
     },
     {
-      "id": "rss-cea73cc647a0",
-      "category": "LPGA",
-      "titleEn": "Wilson, New York take down Motor City in feisty start to WTGL Finals",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-23",
-      "url": "https://www.espn.com/golf/story/_/id/50864231/new-york-beats-motor-city-take-lead-wtgl-finals",
-      "titleZh": "扬娜·威尔逊保帕推杆锁定胜局，纽约队强势开启 WTGL 总决赛",
-      "summaryZh": "在 WTGL 总决赛的激烈开局中，扬娜·威尔逊为纽约队贡献了一记关键的 18 英尺保帕推杆。此举帮助球队以 4-1 的比分击败对手 Motor City 队。",
-      "keyTakeaway": "业余球友在关键洞面对长距离推杆时，保持专注完成保帕机会往往比盲目进攻更能锁定胜势。",
+      "id": "rss-134af89023d3",
+      "category": "PLAYERS",
+      "titleEn": "TGL is back this weekend! Line-ups, schedule and all you need to know",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-24",
+      "url": "https://www.skysports.com/golf/news/12176/13624889/tgl-golf-2027-schedule-fixtures-results-and-how-to-watch-as-tiger-woods-rory-mcilroy-and-pga-tour-stars-feature",
+      "titleZh": "TGL 周末回归！伍兹与麦吉洛伊领衔，完整赛程及观赛指南",
+      "summaryZh": "2027 赛季 TGL 联赛本周六正式回归，老虎伍兹与罗里·麦克罗伊将重返赛场。所有比赛均将在 Sky Sports 进行直播，呈现科技融合的高尔夫对决。",
+      "keyTakeaway": "球友启示：关注赛事本身即可享受精彩，无需纠结于业余场地的设备差异。",
       "tags": [
-        "WTGL",
-        "LPGA",
-        "纽约队"
+        "TGL",
+        "伍兹",
+        "麦吉洛伊"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "52c430f4d056d534d1b886c89e4151832a0a504ef77d452f02740f67ee859338"
+        "checksum": "708ccaa546e41e2c4fa44024c42acc10dd0f9162df9c6a076b53182a372cbecd"
       }
     },
     {
-      "id": "rss-399ebb997c99",
-      "category": "GEAR",
-      "titleEn": "My favorite item of 2026? It took lots of testing to find it",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-23",
-      "url": "https://golf.com/gear/golf-balls/2026-favorite-callaway-chrome-tour-x/",
-      "titleZh": "Callaway Chrome Tour X 成为舍夫勒赛季主力，多轮测试验证其表现",
-      "summaryZh": "Callaway Chrome Tour X 高尔夫球在本赛季成为斯科蒂·舍夫勒的主力用球，其成绩单数据因此受益。该球并非立即被纳入球包，而是经过大量测试后才确立地位。",
-      "keyTakeaway": "选球不必盲目跟风，像舍夫勒一样通过充分测试找到最适合自己击球风格的“本命球”才是关键。",
-      "tags": [
-        "装备评测",
-        "斯科蒂·舍夫勒",
-        "Callaway"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "88b76d5c1dc4c6073902a70be8f486bbbc599c8fc2d002dd888cb468b0d32072"
-      }
-    },
-    {
-      "id": "rss-d5e680d7f095",
+      "id": "rss-3c8785f53f37",
       "category": "PGA",
-      "titleEn": "Scottie Scheffler's 2026 should tell you something about his 2027",
+      "titleEn": "I finally played this New England gem. It was even better than I'd imagined",
       "source": "Golf.com",
-      "publishedAt": "2026-12-23",
-      "url": "https://golf.com/news/scottie-schefflers-2026-prediction-2027/",
-      "titleZh": "斯科蒂·舍夫勒的 2026 赛季表现超乎预期，或将为 2027 年埋下伏笔",
-      "summaryZh": "Scottie Scheffler 的 2026 赛季表现优于此前认知，这一成绩或许能预示其 2027 年的走势。该报道最初发布于 Golf.com。",
-      "keyTakeaway": "球友启示：顶级选手的进阶往往源于对细节的极致打磨，业余球手在选杆或心态调整时也应关注那些被忽视的微小进步。",
+      "publishedAt": "2026-12-24",
+      "url": "https://golf.com/travel/why-taconic-was-my-favorite-course-2026/",
+      "titleZh": "终于打卡新英格兰这颗瑰宝，塔科尼克高尔夫俱乐部远超想象",
+      "summaryZh": "塔科尼克高尔夫俱乐部长期位列作者心愿清单，实地体验后其表现甚至优于预期。作者表示在享受完这场逐洞赛般的完美体验后，迫不及待渴望再次重返球场。",
+      "keyTakeaway": "球友启示：有时候不必执着于顶级排名，那些被低估的宝藏球场往往能带来更纯粹的击球乐趣和心态放松。",
       "tags": [
         "PGA",
-        "斯科蒂·舍夫勒",
-        "赛季展望"
+        "新英格兰",
+        "塔科尼克"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "dba162a0939c4eef67d368773a7dc3a7d5985910f5969ed7e3869df7530f6664"
+        "checksum": "4bc62fb638d305c86be90fd1fefce55a1b6e84b3e07c6097c95f77257bccd4cb"
       }
     },
     {
-      "id": "rss-d8d7f59721e7",
-      "category": "PGA",
-      "titleEn": "3 things *every* golfer should do this offseason to shoot lower scores",
+      "id": "rss-ed53781b4f8f",
+      "category": "LPGA",
+      "titleEn": "LPGA veteran questions rookie's 'gimme' etiquette at WTGL finals",
       "source": "Golf.com",
-      "publishedAt": "2026-12-23",
-      "url": "https://golf.com/instruction/three-things-every-golfer-do-lower-scores/",
-      "titleZh": "休赛期三大关键动作助你在 2027 年打出更低杆数",
-      "summaryZh": "休赛期是完善高尔夫球技、备战新赛季的绝佳时机。Golf.com 指出，若想在未来提升成绩，每位球手都应在此阶段专注完成三项核心任务。",
-      "keyTakeaway": "别等开球才想问题，趁现在把技术短板和体能储备补齐，下场时才能少打几个救抛杆。",
+      "publishedAt": "2026-12-24",
+      "url": "https://golf.com/news/brooke-henderson-questions-yana-wilson-gimme-etiquette/",
+      "titleZh": "LPGA 老将质疑新人推杆让球礼仪",
+      "summaryZh": "在 WTGL 总决赛周三的比赛后，LPGA 资深选手布鲁克·亨德森对新秀雅娜·威尔逊处理推杆让球（gimme）的方式表示不满。这一事件引发了关于赛场礼仪的讨论。",
+      "keyTakeaway": "球友启示：业余场上无论对手水平如何，主动争取每一杆而非默认让球，是保持竞技状态的最佳心态。",
+      "tags": [
+        "LPGA",
+        "赛事礼仪",
+        "布鲁克·亨德森"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "938eab5d6d68caf5cb94c4f94ba674a4eaf57027c8fe757874bfbb7a26d3438c"
+      }
+    },
+    {
+      "id": "rss-72a1ca47f784",
+      "category": "PGA",
+      "titleEn": "Wyndam Clark's coach explains the secrets to his major-winning swing",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-24",
+      "url": "https://golf.com/instruction/wyndham-clark-explains-secrets-major-winning-swing/",
+      "titleZh": "克劳奇夺冠挥杆揭秘：教练详解六大关键站位",
+      "summaryZh": "GOLF 百大名师帕特·科伊纳解析了温德姆·克劳奇在重大赛事中制胜挥杆的六个关键位置。该分析旨在拆解其明星弟子的标志性动作细节。",
+      "keyTakeaway": "球友启示：职业选手的制胜往往源于对基础站位与身体协调性的极致打磨，而非单纯依赖天赋。",
+      "tags": [
+        "PGA",
+        "温德姆·克劳奇",
+        "挥杆技术"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "66c031d917735f0248f26a0d978e5bb43e6b0d6e2aa32753b140da46ff52ae00"
+      }
+    },
+    {
+      "id": "rss-b1290af55d5f",
+      "category": "PGA",
+      "titleEn": "The smart way to spend your 'golf money' in the off season",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-24",
+      "url": "https://golf.com/gear/golf-accessories/how-to-spend-your-golf-money-in-off-season/",
+      "titleZh": "休赛期如何明智投入“高尔夫资金”：化沮丧为优势",
+      "summaryZh": "休赛期常让许多球手感到沮丧，但可通过调整策略将这段空白期转化为提升自我的契机。文章建议利用此阶段进行针对性训练或装备调整，以在赛季初取得更好表现。",
+      "keyTakeaway": "别把休赛期当空窗期，用这笔钱投资体能短板或新杆面技术，让开球距离和推杆稳定性在首轮就追上对手。",
       "tags": [
         "休赛期训练",
-        "成绩提升",
-        "PGA"
+        "装备升级",
+        "心态调整"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "e035901428c811efd273a2a9e2c968f99dc4cec2a874637e183089296db02793"
+        "checksum": "6fe709d5a4a57851f6d38c034f2d02c473037d746151d4919ba8e2fba0aa7361"
       }
     },
     {
-      "id": "rss-7e72862cb831",
+      "id": "rss-c469d23abc22",
       "category": "PGA",
-      "titleEn": "How Trump's new sports bill creates a surprising shift for American golf",
+      "titleEn": "2026 gave us big clues about Team USA golf for 2027",
       "source": "Golf.com",
-      "publishedAt": "2026-12-23",
-      "url": "https://golf.com/news/trump-college-sports-bill-reveals-surprising-change-american-golf/",
-      "titleZh": "特朗普新体育法案拟重塑美国大学高尔夫格局",
-      "summaryZh": "一项即将提交给特朗普总统签署的大学体育法案将改变美国大学高尔夫的现状。一位知名教练指出，该法案将对行业带来意想不到的转变。",
-      "keyTakeaway": "规则与政策的变动往往比装备升级更能影响业余球友的职业规划路径",
+      "publishedAt": "2026-12-24",
+      "url": "https://golf.com/news/2026-big-clues-team-usa-golf-2027/",
+      "titleZh": "总统杯神迹预示未来：美国队 2027 征程已现端倪",
+      "summaryZh": "周日在总统杯上演的高尔夫年度最佳表现之一，为美国队在 2027 年的前景提供了重要线索。该报道探讨了过去一年的卓越战绩是否揭示了美国高尔夫未来的走向。",
+      "keyTakeaway": "球友启示：顶级赛场上的高光时刻往往不仅是实力的证明，更是团队战术与个人状态在特定压力下的完美共振，业余球友可从中学习如何在关键洞调整心态。",
       "tags": [
-        "PGA",
-        "大学高尔夫",
-        "政策"
+        "总统杯",
+        "美国队",
+        "赛事前瞻"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "eda369c195eb26e0c1181a3c96f62d129fc7bdaec1a176e8800111729265ec71"
+        "checksum": "fc8d82456000b0a2df3abbafe256a375e41abd07bfd97c7cd55af1bf2f183869"
       }
     },
     {
-      "id": "rss-c655ee217029",
+      "id": "rss-9666b4ead12c",
       "category": "PLAYERS",
-      "titleEn": "Ultimate Golf Quiz Of The Year: How Well Do You Remember 2026?",
+      "titleEn": "I Switched To A Half Set For 5 Rounds This Winter. I've Never Scored Better",
       "source": "Golf Monthly",
-      "publishedAt": "2026-12-23",
-      "url": "https://www.golfmonthly.com/news/ultimate-golf-quiz-of-the-year-how-well-do-you-remember-2026",
-      "titleZh": "终极高尔夫测验：你记得住 2026 赛季的多少？",
-      "summaryZh": "Golf Monthly 推出年度终极高尔夫测验，邀请球友测试对 2026 赛季的了解程度。参与者需凭借记忆判断各项赛事细节，挑战能否达到满分 20 分。",
-      "keyTakeaway": "球友启示：与其死记硬背赛程，不如多关注那些改变格局的关键时刻与人物故事。",
-      "tags": [
-        "测验",
-        "2026赛季",
-        "Golf Monthly"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "886c93f9933e620df87211f0d9a5b9c46595d24e618dc974508124b07a668259"
-      }
-    },
-    {
-      "id": "rss-71143df0f2a4",
-      "category": "PLAYERS",
-      "titleEn": "I’m A Staunch Advocate Of General Play Cards… But People Not Following (Or Knowing) The Rules Is A Problem",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-23",
-      "url": "https://www.golfmonthly.com/features/im-a-staunch-advocate-of-general-play-cards-but-people-not-following-or-knowing-the-rules-is-a-problem",
-      "titleZh": "支持通用记分卡多年，但规则执行不力成忧",
-      "summaryZh": "作者长期倡导世界 handicap 系统并支持通用记分卡的使用，但对今年目睹到的规则遵循情况表示担忧。尽管取得资格不代表确认参赛，该观点反映了当前业余高尔夫在规则认知与执行层面存在的实际问题。",
-      "keyTakeaway": "球友启示：手握通用记分卡只是第一步，真正考验的是对规则的敬畏与严格执行。",
+      "publishedAt": "2026-12-24",
+      "url": "https://www.golfmonthly.com/features/i-switched-to-a-half-set-for-5-rounds-this-winter-ive-never-scored-better",
+      "titleZh": "斯科蒂·舍夫勒冬季仅用七支球杆打满五轮，生涯奖金排名豁免资格未变但成绩显著提升",
+      "summaryZh": "在冬季的逐洞赛中，斯科蒂·舍夫勒尝试仅携带一支一号木、一支球道木、四支铁杆和两支挖起杆共七支球杆进行比赛。这种限制装备的练习方式让他感到解放，并显著改善了其得分表现。",
+      "keyTakeaway": "球友启示：精简球包能强迫你在实战中更精准地选择击球距离与落点，从而提升整体稳定性。",
       "tags": [
         "PLAYERS",
-        "世界 handicap 系统",
-        "规则执行"
+        "斯科蒂·舍夫勒",
+        "选杆策略"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "8fa5163859010905a5310840c65b633c5266c186bca787b1848a23235f53cd9f"
+        "checksum": "6feb7417eb7c7b7bbdafbb7a8c4555a982f70b18578aeb1e986ad016918b83d6"
       }
     },
     {
-      "id": "rss-22557516e330",
+      "id": "rss-97606a1df1d2",
       "category": "LPGA",
-      "titleEn": "How Well Do You Actually Remember The 2026 Women’s Golf Season?",
+      "titleEn": "Has The WTGL Just Revolutionised Women’s Golf Forever?",
       "source": "Golf Monthly",
-      "publishedAt": "2026-12-23",
-      "url": "https://www.golfmonthly.com/features/how-well-do-you-actually-remember-the-2026-womens-golf-season",
-      "titleZh": "LPGA 年终大考：你记得住 2026 赛季的哪些高光时刻？",
-      "summaryZh": "Golf Monthly 推出 LPGA 赛季末特别问答，邀请球友重温本年度难忘赛事中的经典瞬间、新星崛起及头条胜利。通过这场测试，回顾在 LPGA 巡回赛及其延伸赛场中创造的辉煌战绩。",
-      "keyTakeaway": "球友启示：无论职业还是业余，定期复盘赛季高光能帮你更清晰地识别自身技术短板与心态波动。",
+      "publishedAt": "2026-12-24",
+      "url": "https://www.golfmonthly.com/features/has-the-wtgl-just-revolutionised-womens-golf-forever",
+      "titleZh": "WTGL 首秀能否彻底重塑女子高尔夫？快慢赛制与麦克风球员带来全新观赛体验",
+      "summaryZh": "WTGL 首届赛事通过快节奏的比洞赛、佩戴麦克风的球员以及大型场馆娱乐形式，展现出可能永久改变女子高尔夫格局的潜力。本文深入解析了这些创新元素为何被视为推动女子高尔夫发展的终极变革力量。",
+      "keyTakeaway": "球友启示：当职业赛场开始像电竞赛事一样紧凑刺激时，业余爱好者或许也该重新审视自己的比赛节奏与观赛心态。",
       "tags": [
         "LPGA",
-        "赛季回顾",
-        "问答测试"
+        "WTGL",
+        "赛事创新"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "50473c364b5b851af868ddb8df0f1bd405fa8907da12d09679cdf503e9a90408"
+        "checksum": "a16b00b4a2628b890d54cc1f9289407dd0ecfb9816a6a76c42bdb3c4de3792ba"
       }
     },
     {
-      "id": "rss-a7c719e8f75f",
-      "category": "DP_WORLD",
-      "titleEn": "‘Augusta Of Europe’ Launches 2035 Ryder Cup Bid",
+      "id": "rss-73c80e882470",
+      "category": "LPGA",
+      "titleEn": "WTGL Full Prize Money Breakdown 2026: How Much Did Each Team Earn?",
       "source": "Golf Monthly",
-      "publishedAt": "2026-12-23",
-      "url": "https://www.golfmonthly.com/news/luton-hoo-launches-2035-ryder-cup-bid",
-      "titleZh": "欧洲奥古斯塔”卢顿胡推进 2035 莱德杯申办",
-      "summaryZh": "卢顿胡庄园本周迈出关键一步，旨在成为三十多年来首位主办莱德杯的英格兰球场。此举标志着其争取 2035 年莱德杯举办权的进程取得实质性进展。",
-      "keyTakeaway": "球友启示：业余赛场虽无莱德杯之重，但每一次推杆练习都是通往大师赛场的必经之路，保持耐心与专注比单纯追求低杆数更重要。",
+      "publishedAt": "2026-12-24",
+      "url": "https://www.golfmonthly.com/news/wtgl-full-prize-money-breakdown-payout-2026",
+      "titleZh": "WTGL 首届赛季奖金全解析：纽约与底特律激战 SoFi 杯",
+      "summaryZh": "世界女子高尔夫联赛（WTGL）首届赛季于周三落幕，随着纽约队与底特律队在 SoFi 杯的激烈对决中决出胜负，赛事公布了各队的巨额奖金分配详情。",
+      "keyTakeaway": "球友启示：团队赛制下，每一杆的战术选择都直接关乎集体奖金池的厚度，业余四人组实战更需提前规划攻守分工。",
       "tags": [
-        "欧巡赛",
-        "莱德杯",
-        "球场"
+        "WTGL",
+        "女子高尔夫",
+        "SoFi 杯"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "65c1e7b38824eaf71ab45c79b835e9dcd467a5225095bb10dab15b5835dfc772"
+        "checksum": "477b4237fe32cfdca4c16240df82a6112d6057f34d6072496ae5c7052531d101"
+      }
+    },
+    {
+      "id": "rss-a55741c2ed2f",
+      "category": "GEAR",
+      "titleEn": "Costco’s KS2 Mallet Putter Is Finally Here, Nearly Three Years After We Spotted It",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-24",
+      "url": "https://mygolfspy.com/news-opinion/costcos-ks2-mallet-putter-is-finally-here-nearly-three-years-after-we-spotted-it/",
+      "titleZh": "阔步登场：Costco KS2 挖起杆终于上市，距首次曝光已近三年",
+      "summaryZh": "阔步登场：Costco KS2 挖起杆终于上市，距首次曝光已近三年。这款 Kirkland Signature 系列带翼型推杆于 2024 年 2 月以泄露照片形式现身，经过漫长等待后现已正式在 Costco.com 开售。评测显示其外形、配重及 SuperStroke 握把与预期一致，但具体材质表现仍有待验证。",
+      "keyTakeaway": "球友启示：好推杆往往需要耐心守候，与其盲目追逐新品，不如关注那些经过时间考验的可靠选择。",
+      "tags": [
+        "推杆评测",
+        "Costco",
+        "Kirkland Signature"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "23febaef858ffa0b8324fcdd9edcbcec2dfaf3fb4befcbc5d80830b7f1e44f9b"
       }
     }
   ]

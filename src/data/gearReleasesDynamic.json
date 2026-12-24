@@ -1,36 +1,72 @@
 {
-  "updatedAt": "2026-12-24 16:19 MYT",
+  "updatedAt": "2026-12-25 06:36 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-a55741c2ed2f",
+      "brand": "综合装备",
+      "category": "putter",
+      "categoryLabel": "推杆",
+      "titleZh": "好市多的 KS2 推杆终于上市，距离我们首次发现已近三年",
+      "titleEn": "Costco’s KS2 Mallet Putter Is Finally Here, Nearly Three Years After We Spotted It",
+      "summaryZh": "早在 2024 年 2 月我们就展示了 KS2 这款带翼 Kirkland Signature 推杆的泄露照片，随后等待许久，如今它已在 Costco.com 上架，当时我们确认了推杆形状、配重和 SuperStroke 握把，但材质方面则不然",
+      "publishedAt": "2026-12-25",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/costcos-ks2-mallet-putter-is-finally-here-nearly-three-years-after-we-spotted-it/",
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "67bbf3a50cb811066320a5aae0a3bba23c130b961120d7bd8fa8929f8502aeee"
+      },
+      "image": "gear/a55741c2ed2f.jpg"
+    },
+    {
+      "id": "gear-4ad476caf279",
+      "brand": "综合装备",
+      "category": "putter",
+      "categoryLabel": "推杆",
+      "titleZh": "如何选择合适的推杆握把尺寸",
+      "titleEn": "How To Pick The Right Size Putter Grip",
+      "summaryZh": "较大的推杆握把主要是为了改变挥杆过程中手部的参与程度，合适的大小取决于您希望手部动作更安静还是更积极，推杆握把的选择很多且尺寸不断增加，如果您不确定该选择哪一个 [...] 这篇文章《如何选择合适的推杆握把尺寸》首次发布于 MyGolfSpy。",
+      "publishedAt": "2026-12-24",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/how-to-pick-the-right-size-putter-grip/",
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "420bfd8f71ca64f273fc1d6ff4f8d1e3571663d68a83af5e50238277b2cf054a"
+      },
+      "image": "gear/4ad476caf279.jpg"
+    },
     {
       "id": "gear-6e4a754fa9ba",
       "brand": "综合装备",
       "category": "tech",
       "categoryLabel": "高球电子",
+      "titleZh": "PGA Tour Superstore 教你用有限预算打造终极室内高尔夫模拟器",
       "titleEn": "Building the ultimate golf simulator on a budget with PGA Tour Superstore",
+      "summaryZh": "作者分享其作为高尔夫媒体人的工作日常，包括与球员及品牌代表交流球杆、检查装备包并前往各地采访。尽管工作充满乐趣，但频繁的差旅导致他长期无法陪伴家人，因此正考虑利用 PGA Tour Superstore 的资源在预算范围内搭建家庭模拟器以平衡生活与工作。",
       "publishedAt": "2026-12-24",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791584/building-the-ultimate-golf-simulator-on-a-budget-with-pga-tour-superstore/",
-      "image": "gear/6e4a754fa9ba.jpg",
-      "titleZh": "PGA Tour Superstore 教你用有限预算打造终极室内高尔夫模拟器",
-      "summaryZh": "作者分享其作为高尔夫媒体人的工作日常，包括与球员及品牌代表交流球杆、检查装备包并前往各地采访。尽管工作充满乐趣，但频繁的差旅导致他长期无法陪伴家人，因此正考虑利用 PGA Tour Superstore 的资源在预算范围内搭建家庭模拟器以平衡生活与工作。",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
         "checksum": "90cafc782db789dbbbd56c28396d951a9560bfbeecd2235fd2c4e43308c9da53"
-      }
+      },
+      "image": "gear/6e4a754fa9ba.jpg"
     },
     {
       "id": "gear-5591ea2869c0",
       "brand": "多品牌",
       "category": "witb",
       "categoryLabel": "球员球包",
+      "titleZh": "2026 赛季收官装备：Ghost Golf Anyday Stand 与 Titleist 混编球包全解析",
       "titleEn": "Club Junkie WITB, week 48: The final gamer bag of 2026!",
+      "summaryZh": "本周发布的“最终玩家”球包由 Ghost Golf Anyday Stand 一号木领衔，搭配 Ping G440 Max 及 Titleist GTS300、GTS2 系列球道木与铁杆。该配置融合了 Graphite Design Tour AD EK-6s Mini、Fujikura Ventus Red+ 7-S 等定制杆身，并选用 Mizuno Pro Fi Hi 挖起杆作为补充。",
       "publishedAt": "2026-12-23",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791562/club-junkie-witb-week-48-the-final-gamer-bag-of-2026/",
-      "titleZh": "2026 赛季收官装备：Ghost Golf Anyday Stand 与 Titleist 混编球包全解析",
-      "summaryZh": "本周发布的“最终玩家”球包由 Ghost Golf Anyday Stand 一号木领衔，搭配 Ping G440 Max 及 Titleist GTS300、GTS2 系列球道木与铁杆。该配置融合了 Graphite Design Tour AD EK-6s Mini、Fujikura Ventus Red+ 7-S 等定制杆身，并选用 Mizuno Pro Fi Hi 挖起杆作为补充。",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
@@ -42,12 +78,12 @@
       "brand": "Graphite Design",
       "category": "shaft",
       "categoryLabel": "杆身",
+      "titleZh": "杆身实验：Graphite Design Tour AD VF 与 FI 孰优孰劣？",
       "titleEn": "AD VF vs AD FI experiment — GolfWRXers discuss",
+      "summaryZh": "GolfWRX 论坛用户 jph4387 发起了一项对比测试，计划同时使用 Graphite Design 的 Tour AD VF 和 Tour AD FI 两款杆身进行实战体验。尽管用户坦言自己可能有些过度思考，但仍希望集合社区智慧来评估这两款不同特性的杆身在表现上的差异。",
       "publishedAt": "2026-12-23",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791030/ad-vf-vs-ad-fi-experiment-golfwrxers-discuss/",
-      "titleZh": "杆身实验：Graphite Design Tour AD VF 与 FI 孰优孰劣？",
-      "summaryZh": "GolfWRX 论坛用户 jph4387 发起了一项对比测试，计划同时使用 Graphite Design 的 Tour AD VF 和 Tour AD FI 两款杆身进行实战体验。尽管用户坦言自己可能有些过度思考，但仍希望集合社区智慧来评估这两款不同特性的杆身在表现上的差异。",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
@@ -59,84 +95,84 @@
       "brand": "多品牌",
       "category": "witb",
       "categoryLabel": "球员球包",
+      "titleZh": "Qass Singh 2026 冬令装备清单：Callaway 一号木领衔，Srixon 铁杆与挖起杆成核心",
       "titleEn": "Qass Singh WITB 2026 (December)",
+      "summaryZh": "职业球手 Qass Singh 公布了其 2026 年 12 月的球包配置，选用 Callaway Elyte 作为主备一号木，并搭配 Srixon ZXi RKT 及 ZX7 铁杆组。整套装备以 Fujikura Atmos 系列杆身为主，辅以 Ping G425 混合杆，展现了其在冬季赛事中的选杆策略。",
       "publishedAt": "2026-12-23",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791381/qass-singh-witb-2026-december/",
-      "image": "gear/ed54a2df4831.jpg",
-      "titleZh": "Qass Singh 2026 冬令装备清单：Callaway 一号木领衔，Srixon 铁杆与挖起杆成核心",
-      "summaryZh": "职业球手 Qass Singh 公布了其 2026 年 12 月的球包配置，选用 Callaway Elyte 作为主备一号木，并搭配 Srixon ZXi RKT 及 ZX7 铁杆组。整套装备以 Fujikura Atmos 系列杆身为主，辅以 Ping G425 混合杆，展现了其在冬季赛事中的选杆策略。",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
         "checksum": "a9d0220733af7f7041c5b00f3935dc2b7e13af824daa76d54a253ed8b5a6ffd5"
-      }
+      },
+      "image": "gear/ed54a2df4831.jpg"
     },
     {
       "id": "gear-0b02695d9cb6",
       "brand": "综合装备",
       "category": "ball",
       "categoryLabel": "高尔夫球",
+      "titleZh": "Vice Pro Air 2025 球测：数据揭示这款 35 美元乌雷坦球的品质真相",
       "titleEn": "Vice Pro Air (2025) Ball Lab: What The Data Says About This $35 Urethane Ball",
+      "summaryZh": "2025 款 Vice Pro Air 是一款售价 34.99 美元一打的双层乌雷坦高尔夫球，在 MyGolfSpy 球具实验室测试中获得 87 分及 B+ 评级，获有条件推荐。该批次共检测 36 颗球，缺陷率为零，完美达成 100% 的高品质率，但在直径与重量一致性方面表现尚待观察。",
       "publishedAt": "2026-12-23",
       "source": "MyGolfSpy",
       "url": "https://mygolfspy.com/labs/vice-pro-air-2025-ball-lab-what-the-data-says-about-this-35-urethane-ball/",
-      "image": "gear/0b02695d9cb6.jpg",
-      "titleZh": "Vice Pro Air 2025 球测：数据揭示这款 35 美元乌雷坦球的品质真相",
-      "summaryZh": "2025 款 Vice Pro Air 是一款售价 34.99 美元一打的双层乌雷坦高尔夫球，在 MyGolfSpy 球具实验室测试中获得 87 分及 B+ 评级，获有条件推荐。该批次共检测 36 颗球，缺陷率为零，完美达成 100% 的高品质率，但在直径与重量一致性方面表现尚待观察。",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
         "checksum": "18bee8ca00a66dad9ae14f67eeb8a681ba1d5329f6b4ef106874d75ef6a53813"
-      }
+      },
+      "image": "gear/0b02695d9cb6.jpg"
     },
     {
       "id": "gear-44ac13711552",
       "brand": "综合装备",
       "category": "tech",
       "categoryLabel": "高球电子",
+      "titleZh": "亮屏测距仪是刚需吗？戴眼镜球友的真实体验",
       "titleEn": "Do You Need A Rangefinder With A Bright Display?",
+      "summaryZh": "部分测距仪在屏幕显示效果上表现更佳，但核心问题在于谁真正需要这种功能。对于佩戴近十年眼镜的测试者而言，昏暗的屏幕无法满足其阅读需求，必须选择更明亮、色彩更鲜艳的显示界面。",
       "publishedAt": "2026-12-23",
       "source": "MyGolfSpy",
       "url": "https://mygolfspy.com/news-opinion/do-you-need-a-rangefinder-with-a-bright-display/",
-      "image": "gear/44ac13711552.jpg",
-      "titleZh": "亮屏测距仪是刚需吗？戴眼镜球友的真实体验",
-      "summaryZh": "部分测距仪在屏幕显示效果上表现更佳，但核心问题在于谁真正需要这种功能。对于佩戴近十年眼镜的测试者而言，昏暗的屏幕无法满足其阅读需求，必须选择更明亮、色彩更鲜艳的显示界面。",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
         "checksum": "64546a3c8c9a3a7a2c8b7bc1289a8606fe29c76fc87813e495df45409bad9e12"
-      }
+      },
+      "image": "gear/44ac13711552.jpg"
     },
     {
       "id": "gear-e2e68d7ff146",
       "brand": "综合装备",
       "category": "driver",
       "categoryLabel": "一号木",
+      "titleZh": "一号木击球点实测：不同部位误击对距离与精准度的影响远超预期",
       "titleEn": "What Is The Best Driver Mishit? We Tested Every Part Of The Clubface To Find Out",
+      "summaryZh": "我们前往性能实验室，对一号木杆面各个区域进行逐一测试，以评估误击位置对击球距离和准确性的具体影响。测试结果令人意外……",
       "publishedAt": "2026-12-23",
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/features/what-is-the-best-driver-mishit-we-tested-every-part-of-the-clubface-to-find-out",
-      "image": "gear/e2e68d7ff146.jpg",
-      "titleZh": "一号木击球点实测：不同部位误击对距离与精准度的影响远超预期",
-      "summaryZh": "我们前往性能实验室，对一号木杆面各个区域进行逐一测试，以评估误击位置对击球距离和准确性的具体影响。测试结果令人意外……",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
         "checksum": "6c02c838f7f9e21b6f0ccdf687e84dc7d3e293a413634dde6f3b65d4b87bcfe1"
-      }
+      },
+      "image": "gear/e2e68d7ff146.jpg"
     },
     {
       "id": "gear-39330aa774c6",
       "brand": "多品牌",
       "category": "witb",
       "categoryLabel": "球员球包",
+      "titleZh": "大卫·杜瓦尔 PNC 冠军制胜装备：罕见 8.5 度一号木搭配 Ventus TR Blue",
       "titleEn": "BK’s Breakdowns: David Duval’s winning WITB, 2026 PNC Championship",
+      "summaryZh": "David Duval 在 2026 PNC Championship 夺冠时使用了 Callaway Elyte Triple Diamond Max 一号木，该型号仅提供 8.5 度和 10.5 度两种 loft，其中 8.5 度仅面向职业球员发售。其杆身选用 Fujikura Ventus TR Blue 6 X，并安装在 D/S  hosel 位置。",
       "publishedAt": "2026-12-22",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791551/bks-breakdowns-david-duvals-winning-witb-2026-pnc-championship/",
-      "titleZh": "大卫·杜瓦尔 PNC 冠军制胜装备：罕见 8.5 度一号木搭配 Ventus TR Blue",
-      "summaryZh": "David Duval 在 2026 PNC Championship 夺冠时使用了 Callaway Elyte Triple Diamond Max 一号木，该型号仅提供 8.5 度和 10.5 度两种 loft，其中 8.5 度仅面向职业球员发售。其杆身选用 Fujikura Ventus TR Blue 6 X，并安装在 D/S  hosel 位置。",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
@@ -148,12 +184,12 @@
       "brand": "Mizuno",
       "category": "iron",
       "categoryLabel": "铁杆",
+      "titleZh": "美津浓 S-4 首战哈伯港：球友告别低旋转 Srixon ZXi7 的实战初体验",
       "titleEn": "Mizuno S-4 first round @ Harbor Town (review) — GolfWRXers discuss",
+      "summaryZh": "GolfWRX 论坛成员分享了在哈伯港（Harbor Town）使用新购的美津浓 Pro S-4 铁杆组完成首轮比赛的经历。该球友表示因厌倦了与低旋转特性的 Srixon ZXi7 球难以配合，遂在希尔顿黑德度假期间购入 S-4 进行测试。",
       "publishedAt": "2026-12-22",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791203/mizuno-s-4-first-round-harbor-town-review-golfwrxers-discuss/",
-      "titleZh": "美津浓 S-4 首战哈伯港：球友告别低旋转 Srixon ZXi7 的实战初体验",
-      "summaryZh": "GolfWRX 论坛成员分享了在哈伯港（Harbor Town）使用新购的美津浓 Pro S-4 铁杆组完成首轮比赛的经历。该球友表示因厌倦了与低旋转特性的 Srixon ZXi7 球难以配合，遂在希尔顿黑德度假期间购入 S-4 进行测试。",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
@@ -165,108 +201,72 @@
       "brand": "多品牌",
       "category": "witb",
       "categoryLabel": "球员球包",
+      "titleZh": "丹尼尔·特雷维诺 2026 年一号木至挖起杆装备清单",
       "titleEn": "Daniel Trevino WITB 2026 (December)",
+      "summaryZh": "职业球手丹尼尔·特雷维诺公布了其 2026 年 12 月的球杆配置，在驱动区混合使用了 Ping G440 K 与 Callaway Elyte Mini，并在铁杆组搭配了 Titleist TSR2。整套装备的杆身均经过精心定制，涵盖 UST Mamiya LIN-Q PowerCore Red 6X、ATTAS CoooL 6X 以及 Fujikura Ventus HB Blue 9 等多种规格。",
       "publishedAt": "2026-12-22",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791317/daniel-trevino-witb-2026-december/",
-      "image": "gear/65df79a79737.jpg",
-      "titleZh": "丹尼尔·特雷维诺 2026 年一号木至挖起杆装备清单",
-      "summaryZh": "职业球手丹尼尔·特雷维诺公布了其 2026 年 12 月的球杆配置，在驱动区混合使用了 Ping G440 K 与 Callaway Elyte Mini，并在铁杆组搭配了 Titleist TSR2。整套装备的杆身均经过精心定制，涵盖 UST Mamiya LIN-Q PowerCore Red 6X、ATTAS CoooL 6X 以及 Fujikura Ventus HB Blue 9 等多种规格。",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
         "checksum": "382de60384a97fbdce73f3b1ebe98691f527b29eb6cf83e25fedb7857e7a4694"
-      }
+      },
+      "image": "gear/65df79a79737.jpg"
     },
     {
       "id": "gear-8795a554c724",
       "brand": "多品牌",
       "category": "witb",
       "categoryLabel": "球员球包",
+      "titleZh": "约翰·戴利二世 2026 年球包配置揭晓，TaylorMade 与 Fujikura 再度携手",
       "titleEn": "John Daly II WITB 2026 (December)",
+      "summaryZh": "职业高尔夫球手约翰·戴利二世公布了其 2026 年 12 月的装备清单（WITB），全套杆头由 TaylorMade 提供，杆身则主要选用 Fujikura Ventus 系列。该配置涵盖了一号木、球道木、铁杆及挖起杆等核心装备，展现了其对特定型号与杆身特性的偏好。",
       "publishedAt": "2026-12-22",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791365/john-daly-ii-witb-2026-december/",
-      "image": "gear/8795a554c724.jpg",
-      "titleZh": "约翰·戴利二世 2026 年球包配置揭晓，TaylorMade 与 Fujikura 再度携手",
-      "summaryZh": "职业高尔夫球手约翰·戴利二世公布了其 2026 年 12 月的装备清单（WITB），全套杆头由 TaylorMade 提供，杆身则主要选用 Fujikura Ventus 系列。该配置涵盖了一号木、球道木、铁杆及挖起杆等核心装备，展现了其对特定型号与杆身特性的偏好。",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
         "checksum": "e83ada2be02b6a717395633b6107746e9ae5954561540371d0ed95b12a59a08d"
-      }
-    },
-    {
-      "id": "gear-35970a2f6ac1",
-      "brand": "PING",
-      "category": "hybrid",
-      "categoryLabel": "小鸡腿",
-      "titleEn": "PING's G Le4 family of clubs made my hybrid-set dream a reality",
-      "publishedAt": "2026-12-22",
-      "source": "Golf.com",
-      "url": "https://golf.com/gear/ping-g-le4-family-clubs-hybrid-set-dream-reality/",
-      "image": "gear/35970a2f6ac1.webp",
-      "titleZh": "PING G Le4 系列助我实现混合杆组梦想",
-      "summaryZh": "专为挥速 80 英里/小时或更低的女性设计的 PING G Le4 系列球杆，帮助作者实现了组建混合杆组的愿望。该系列产品相关信息首发于 Golf.com。",
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "ad8d33d7e4a6e8222d49232f454580c046b292de3e4aba3eaca7885e55c7fac2"
-      }
-    },
-    {
-      "id": "gear-ef229f297aab",
-      "brand": "综合装备",
-      "category": "wedge",
-      "categoryLabel": "挖起杆",
-      "titleEn": "If Your Short Game Needs Upgrading, Here Are Three Packages From Our Wedge And Ball Data",
-      "publishedAt": "2026-12-22",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/if-your-short-game-needs-upgrading-here-are-three-packages-from-our-wedge-and-ball-data/",
-      "image": "gear/ef229f297aab.jpg",
-      "titleZh": "短打升级指南：挖起杆与球需完美匹配，否则再好的装备也白搭",
-      "summaryZh": "若您的短距离击球表现不佳，问题往往不在于单一装备，而是挖起杆与球的搭配不当。即使购买了全新的高性能挖起杆，若搭配低旋转的离子聚合物球，也无法获得预期的倒旋效果；反之，即便使用顶级高尔夫球，若挖起杆本身精准度不足，同样无法实现有效击球。",
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "b73679bf5803e2ab7436e1330847481570a6d364e1f64c2719d6f999930905b8"
-      }
-    },
-    {
-      "id": "gear-af05053e4fa4",
-      "brand": "综合装备",
-      "category": "ball",
-      "categoryLabel": "高尔夫球",
-      "titleEn": "MGS Mailbag: Should You Switch Golf Balls When It Gets Cold?",
-      "publishedAt": "2026-12-22",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/mgs-mailbag-should-you-switch-golf-balls-when-it-gets-cold/",
-      "image": "gear/af05053e4fa4.jpg",
-      "titleZh": "气温转凉该换球吗？MGS 本期邮件问答解析低温选球策略",
-      "summaryZh": "本月 MGS 邮件袋栏目针对低温环境下是否应更换高尔夫球的提问进行了详细解答。文章旨在帮助球友理解不同温度条件对飞行表现的影响，并提供相应的应对建议。",
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "e48be3a36074465ee99b1cfae3dc081a2dc9f440237f84437ef657be33cb7e97"
-      }
+      },
+      "image": "gear/8795a554c724.jpg"
     },
     {
       "id": "gear-41adc787a19a",
       "brand": "综合装备",
       "category": "iron",
       "categoryLabel": "铁杆",
+      "titleZh": "Avoda 412VB 铁杆评测：锻造工艺与卓越击球表现的完美结合",
       "titleEn": "Avoda 412VB Iron Review: The Gear Nerd's Dream Set",
+      "summaryZh": "Avoda 最新推出的 412VB 球员级铁杆系列，将锻造工艺的简洁性与出色的草地互动能力相结合。该套杆在前后方向上的散布控制表现尤为出色，展现了其在实战中的精准度。",
       "publishedAt": "2026-12-22",
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/reviews/irons/avoda-412vb-iron-review",
-      "image": "gear/41adc787a19a.jpg",
-      "titleZh": "Avoda 412VB 铁杆评测：锻造工艺与卓越击球表现的完美结合",
-      "summaryZh": "Avoda 最新推出的 412VB 球员级铁杆系列，将锻造工艺的简洁性与出色的草地互动能力相结合。该套杆在前后方向上的散布控制表现尤为出色，展现了其在实战中的精准度。",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
         "checksum": "a1fafd7569c652f4efcba619d4d19f23c8d5592c5cf332bbd179ff9dc0244794"
-      }
+      },
+      "image": "gear/41adc787a19a.jpg"
+    },
+    {
+      "id": "gear-d183f87254fc",
+      "brand": "FlightScope / Uneekor / SkyTrak / Rapsodo",
+      "category": "tech",
+      "categoryLabel": "高球电子",
+      "titleZh": "SkyTrak ST Pro 击球监测仪评测：若你有目的地练习，则物有所值",
+      "titleEn": "SkyTrak ST Pro Launch Monitor Review: Worth the Price If You Practice With Purpose",
+      "summaryZh": "康纳·基南测试了 SkyTrak 最新推出的兼具模拟器功能的击球监测仪，旨在让高尔夫球手了解其预期表现。",
+      "publishedAt": "2026-12-21",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/reviews/golf-tech-and-training-aids/skytrak-st-pro-launch-monitor-review",
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "4058de5b66ae181727b6558df9e573e4b472ecf75a40f746552eafda6354aca2"
+      },
+      "image": "gear/d183f87254fc.jpg"
     }
   ]
 }
