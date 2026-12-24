@@ -1,0 +1,26 @@
+name: Daily content health
+on:
+  schedule:
+    # 12:43 MYT. Independent of both refresh jobs, including a sleeping Mac.
+    - cron: '43 4 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/check_content.py'
+      - 'scripts/content_quality.py'
+      - 'tests/test_content.py'
+      - '.github/workflows/content-health.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s tests -p test_content.py
+      - if: github.event_name != 'push'
+        run: python3 scripts/check_content.py --live

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22 06:31 MYT",
+  "updatedAt": "2026-12-24 13:09 MYT",
   "profiles": {
     "a-lim-kim": {
       "slug": "a-lim-kim",
@@ -174,6 +174,38 @@
       "hasLocalPhoto": true,
       "espnId": "10839",
       "lastSynced": "2026-12-14",
+      "witbAsOf": "2024-06-07",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Ping G430 Max (10.5° @ 9.5°)",
+          "shaft": "Fujikura Speeder Evolution VI 661 TX"
+        },
+        {
+          "category": "3号木",
+          "club": "Ping 425 Max (14.5°)",
+          "shaft": "Fujikura Speeder Evolution VI 757 TX"
+        },
+        {
+          "category": "铁木杆",
+          "club": "Ping G430 (19° @20)",
+          "shaft": "Ping Tour 85 X"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Ping iBlade (3-PW)",
+          "shaft": "True Temper Dynamic Gold Tour Issue X100 (4-PW)"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM10 (50-12F, 54-10S, 60-10S)",
+          "shaft": "True Temper Dynamic Gold Tour Issue X100"
+        },
+        {
+          "category": "推杆",
+          "club": "Ping Vault 2.0 Ketsch"
+        }
+      ],
       "bioZh": "Adrian Meronk 是来自波兰的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #95。",
       "tags": [
         "波兰",
@@ -467,6 +499,47 @@
       "hasLocalPhoto": true,
       "espnId": "9484",
       "lastSynced": "2026-12-14",
+      "witbAsOf": "2026-08-25",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Ping G440 LST (10.5°)",
+          "shaft": "Mitsubishi Tensei 1K Blue 60 TX"
+        },
+        {
+          "category": "4号木",
+          "club": "Ping G440 Max (17°)",
+          "shaft": "Graphite Design Tour AD DI-8 X"
+        },
+        {
+          "category": "7号木",
+          "club": "Ping G440 Max (21°)",
+          "shaft": "Mitsubishi Diamana BB 83 TX"
+        },
+        {
+          "category": "长铁",
+          "club": "Ping iDi (3)",
+          "shaft": "Fujikura Ventus Black HB 9 X"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Ping i240 (4-5), Ping Blueprint S (6-PW)",
+          "shaft": "Nippon N.S. Modus3 Tour130 X (4-PW)"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Ping S259 (50 S-12, 56 S-12, 60 T-6)",
+          "shaft": "True Temper Dynamic Gold Tour Issue S400"
+        },
+        {
+          "category": "推杆",
+          "club": "Ping PLD Ally Blue H Prototype"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1x"
+        }
+      ],
       "bioZh": "Alex Smalley 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #49。",
       "tags": [
         "美国",
@@ -928,6 +1001,42 @@
       "hasLocalPhoto": true,
       "espnId": "11056",
       "lastSynced": "2026-12-12",
+      "witbAsOf": "2026-10-04",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Titleist GT3 (10°)",
+          "shaft": "Project X HZRDUS Smoke RDX Black TX 60g"
+        },
+        {
+          "category": "3号木",
+          "club": "TaylorMade Qi10 (15°)",
+          "shaft": "Graphite Design Tour AD IZ-7 X"
+        },
+        {
+          "category": "铁木杆",
+          "club": "TaylorMade SIM Max (19°)",
+          "shaft": "Graphite Design Tour AD DI Hybrid"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist T100 (4-9)",
+          "shaft": "KBS Tour 125 S+"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM10 (46-10F, 50-08F @50.5, 54-12D @54.5), Titleist Vokey Design WedgeWorks (60-L @59.5)",
+          "shaft": "KBS Tour 125 S+ (46), True Temper Dynamic Gold Tour Issue S400 (50-60)"
+        },
+        {
+          "category": "推杆",
+          "club": "L.A.B. Golf VZN.1i"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1x"
+        }
+      ],
       "bioZh": "Austin Smotherman 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #51。",
       "tags": [
         "美国",
@@ -1084,6 +1193,42 @@
       "hasLocalPhoto": true,
       "espnId": "6922",
       "lastSynced": "2026-12-12",
+      "witbAsOf": "2024-05-05",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Titleist TSR3 (9°, D1 SureFit setting)",
+          "shaft": "Fujikura Ventus Blue 6 X"
+        },
+        {
+          "category": "3号木",
+          "club": "TaylorMade Stealth Plus (15°)",
+          "shaft": "Fujikura Ventus Blue 8 X"
+        },
+        {
+          "category": "铁木杆",
+          "club": "Titleist TSR3 (19°, D1 SureFit setting)",
+          "shaft": "Fujikura Ventus Blue HB 9 X"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist T200 (4, 5), Titleist 620 CB (6-9)",
+          "shaft": "Project X 6.0"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM10 (46-10F, 50-12F, 54-12D, 60)",
+          "shaft": "Project X 6.0"
+        },
+        {
+          "category": "推杆",
+          "club": "Scotty Cameron P5 prototype"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1"
+        }
+      ],
       "bioZh": "Ben Kohles 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #69。",
       "tags": [
         "美国",
@@ -1105,6 +1250,42 @@
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
+      "witbAsOf": "2026-11-08",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Titleist GT3 (9°, SureFit D2 setting)",
+          "shaft": "Fujikura Ventus Black 7 X"
+        },
+        {
+          "category": "3号木",
+          "club": "Cobra Darkspeed X (15°)",
+          "shaft": "Project X HZRDUS Smoke 6.5 TX 70g"
+        },
+        {
+          "category": "铁木杆",
+          "club": "Titleist TSR3 (21°)",
+          "shaft": "Fujikura Ventus Blue HB 9 X"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist U500 (4), Titleist T100 [2019] (5), Titleist CB 620 (6-9)",
+          "shaft": "True Temper AMT Tour White X100 (4-5), True Temper Dynamic Gold Tour Issue X100 120 (6-9)"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM11 (46-10F, 50-12F, 54-12D, 56-12D), Titleist Vokey Design WedgeWorks (60-K)",
+          "shaft": "True Temper Dynamic Gold Mid 115 X100"
+        },
+        {
+          "category": "推杆",
+          "club": "TaylorMade Spider Tour"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1x Double Dot"
+        }
+      ],
       "bioZh": "Benjamin James 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #54。",
       "tags": [
         "美国",
@@ -1168,6 +1349,42 @@
       "hasLocalPhoto": true,
       "espnId": "5211425",
       "lastSynced": "2026-12-14",
+      "witbAsOf": "2026-11-08",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Callaway Quantum Triple Diamond (9°)",
+          "shaft": "Mitsubishi Kai’li White 70 TX"
+        },
+        {
+          "category": "3号木",
+          "club": "Callaway Quantum Ti (15°)",
+          "shaft": "Fujikura Ventus Red 8 X"
+        },
+        {
+          "category": "长铁",
+          "club": "Callaway X Forged UT (3)",
+          "shaft": "Mitsubishi MMT 100 Hybrid TX"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Callaway Apex TCB (4), Callaway Apex MB (5-PW)",
+          "shaft": "Project X 6.5"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Callaway Opus SP (50, 54, 58)",
+          "shaft": "True Temper Dynamic Gold S400"
+        },
+        {
+          "category": "推杆",
+          "club": "Odyssey Ai-One Double Wide Golf"
+        },
+        {
+          "category": "用球",
+          "club": "Callaway Chrome Tour"
+        }
+      ],
       "bioZh": "Blades Brown 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #57。",
       "tags": [
         "美国",
@@ -1408,6 +1625,42 @@
       "hasLocalPhoto": true,
       "espnId": "5338",
       "lastSynced": "2026-12-12",
+      "witbAsOf": "2026-08-14",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Titleist GTS2 (8°)",
+          "shaft": "Fujikura Ventus Black 6 X"
+        },
+        {
+          "category": "3号木",
+          "club": "Titleist GTS3 (15°, B1 SureFit setting)",
+          "shaft": "Mitsubishi Tensei 1K Pro Red 70 TX"
+        },
+        {
+          "category": "5号木",
+          "club": "Titleist GTS3 (18°, D4 SureFit setting)",
+          "shaft": "Fujikura Ventus TR Black 8 X"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist U505 (3), Titleist T250 (4), Titleist 620 MB (5-9)",
+          "shaft": "Fujikura Ventus Black HB 8 X (3), True Temper Dynamic Gold S300 (4-9)"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM11 (48-10F, 52-12F, 56-14F), Titleist Vokey Design WedgeWorks (60-K*)",
+          "shaft": "True Temper Dynamic Gold S300"
+        },
+        {
+          "category": "推杆",
+          "club": "Scotty Cameron GOLO 7 S1 Tour Prototype"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1x"
+        }
+      ],
       "bioZh": "Bud Cauley 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #48。",
       "tags": [
         "美国",
@@ -1738,6 +1991,42 @@
       "hasLocalPhoto": true,
       "espnId": "10057",
       "lastSynced": "2026-12-14",
+      "witbAsOf": "2026-11-16",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "PXG Black Ops Tour 5 (9°)",
+          "shaft": "Graphite Design Tour AD XC 6 X"
+        },
+        {
+          "category": "3号木",
+          "club": "PXG Lightning (15°)",
+          "shaft": "Graphite Design Tour AD XC 7 X"
+        },
+        {
+          "category": "5号木",
+          "club": "PXG Black Ops (18°)",
+          "shaft": "Fujikura Ventus Red 8 X"
+        },
+        {
+          "category": "铁杆组",
+          "club": "PXG 0311 T Gen 8 (4), PXG 0317 ST (5-PW)",
+          "shaft": "True Temper Dynamic Gold Tour Issue 120 X100 (4-PW)"
+        },
+        {
+          "category": "挖起杆",
+          "club": "PXG Sugar Daddy III (50-10, 54-10, 60-10)",
+          "shaft": "True Temper Dynamic Gold Tour Issue S400"
+        },
+        {
+          "category": "推杆",
+          "club": "TaylorMade Spider GT"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1"
+        }
+      ],
       "bioZh": "Chad Ramey 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #96。",
       "tags": [
         "美国",
@@ -2342,6 +2631,42 @@
       "hasLocalPhoto": true,
       "espnId": "4895429",
       "lastSynced": "2026-12-14",
+      "witbAsOf": "2026-06-23",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Titleist GTS4 (10°)",
+          "shaft": "Fujikura Ventus Black 7 X"
+        },
+        {
+          "category": "4号木",
+          "club": "Ping G440 MAX (17°)",
+          "shaft": "Fujikura Ventus Black 8 X, Project X HZRDUS Smoke Green 85 TX"
+        },
+        {
+          "category": "7号木",
+          "club": "TaylorMade Qi4D (21°)",
+          "shaft": "Project X HZRDUS Smoke Green 85 TX"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist 620 CB (4-9)",
+          "shaft": "True Temper Dynamic Gold Tour Issue X100"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM11 (46-10F, 50-08F, 54-10S) Titleist Vokey WedgeWorks (58L)",
+          "shaft": "True Temper Dynamic Gold Tour Issue S400"
+        },
+        {
+          "category": "推杆",
+          "club": "Scotty Cameron Phantom 9.2A Prototype"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1"
+        }
+      ],
       "bioZh": "David Puig 是来自西班牙的职业高尔夫球手，目前征战 DP World Tour。最新排名与赛况：莱利银行高尔夫挑战赛 暂列 T3 (-5)。",
       "tags": [
         "西班牙",
@@ -2604,6 +2929,42 @@
       "hasLocalPhoto": true,
       "espnId": "11456",
       "lastSynced": "2026-12-14",
+      "witbAsOf": "2026-10-05",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Titleist GTS2 (10°, SureFit C1 setting)",
+          "shaft": "Mitsubishi Diamana BB 63 TX"
+        },
+        {
+          "category": "3号木",
+          "club": "Titleist GTS3 (15°, SureFit D1 setting)",
+          "shaft": "Mitsubishi Diamana BB 73 TX"
+        },
+        {
+          "category": "7号木",
+          "club": "Titleist GTS3 (21°, SureFit D1 setting)",
+          "shaft": "Mitsubishi Diamana BB 73 TX"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist T250 (4), Titleist T100 (5-9)",
+          "shaft": "Project X Rifle 6.5"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM11 (46-10F, 50-08F, 54-12D), Titleist Vokey Design WedgeWorks (60-L)",
+          "shaft": "Project X Rifle 6.5"
+        },
+        {
+          "category": "推杆",
+          "club": "Scotty Cameron Phantom 9R Prototype"
+        },
+        {
+          "category": "用球",
+          "club": "2027 Titleist Pro V1x"
+        }
+      ],
       "bioZh": "Doug Ghim 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #88。",
       "tags": [
         "美国",
@@ -3565,6 +3926,47 @@
       "hasLocalPhoto": true,
       "espnId": "4589438",
       "lastSynced": "2026-12-12",
+      "witbAsOf": "2026-08-12",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Ping G430 LST (10.5°)",
+          "shaft": "Fujikura Ventus Black 7 TX"
+        },
+        {
+          "category": "迷你一号木",
+          "club": "Callaway Paradym Ai Smoke Ti 340 (13.5° @12.5)",
+          "shaft": "Mitsubishi Tensei 1K Orange"
+        },
+        {
+          "category": "铁木杆",
+          "club": "Titleist GT1 (18°, SureFit D2 setting)",
+          "shaft": "Fujikura Ventus Blue TR 8 X"
+        },
+        {
+          "category": "7号木",
+          "club": "Callaway Quantum Triple Diamond (21°)",
+          "shaft": "Mitsubishi Tensei 1K Orange 80 TX"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist T250 (3), Titleist 620 CB (4-5), Titleist 620 MB (5-9)",
+          "shaft": "Project X Rifle 7.0"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM11 (48-10F, 54-10S), Titleist Vokey Design WedgeWorks (60-K*)",
+          "shaft": "Project X Rifle 6.5 Wedge"
+        },
+        {
+          "category": "推杆",
+          "club": "Odyssey O-Works #7 W"
+        },
+        {
+          "category": "用球",
+          "club": "Bridgestone Tour B X"
+        }
+      ],
       "bioZh": "Harry Hall 是来自英格兰的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #71。",
       "tags": [
         "英格兰",
@@ -5077,6 +5479,42 @@
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
+      "witbAsOf": "2026-10-01",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Titleist GTS2 (10°)",
+          "shaft": "Project X Titan Black TX 60g"
+        },
+        {
+          "category": "3号木",
+          "club": "Titleist GT1 (14.5°)",
+          "shaft": "Project X Titan Black TX 80g"
+        },
+        {
+          "category": "7号木",
+          "club": "Titleist GTS3 (21°, D1 SureFit setting)",
+          "shaft": "Project X Titan Black TX 90g"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist T250 (3), Titleist T100 (4-5), Titleist CB 620 (6-9)",
+          "shaft": "Fujikura Ventus Black HB 10 TX (3), Project X Rifle 6.5 (4-9)"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM11 (46-10F, 50-12F, 54-10S), Titleist Vokey Design WedgeWorks (60-L)",
+          "shaft": "True Temper Dynamic Gold Tour Issue S400"
+        },
+        {
+          "category": "推杆",
+          "club": "Piretti Prototype"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1x"
+        }
+      ],
       "bioZh": "John Keefer 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #76。",
       "tags": [
         "美国",
@@ -5179,6 +5617,47 @@
       "hasLocalPhoto": true,
       "espnId": "9506",
       "lastSynced": "2026-12-14",
+      "witbAsOf": "2026-10-02",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Titleist GTS3 (8°, SureFit B1 setting)",
+          "shaft": "Mitsubishi Kai’li Prototype 70 TX"
+        },
+        {
+          "category": "3号木",
+          "club": "Titleist GTS Prototype (SureFit C1 setting)",
+          "shaft": "Mitsubishi Kai’li Prototype 80 TX"
+        },
+        {
+          "category": "5号木",
+          "club": "TaylorMade Qi4D (18°)",
+          "shaft": "Mitsubishi Kai’li Prototype 90 TX"
+        },
+        {
+          "category": "长铁",
+          "club": "Titleist U505 (2)",
+          "shaft": "Graphite Design Tour AD VF Hybrid 105 X"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Titleist T100 (4), Titleist 620 CB (5-9)",
+          "shaft": "Graphite Design Tour AD DI-105 Hybrid X (4), True Temper Dynamic Gold Tour Issue X100 (5-9)"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM11 (46-10F @45.5, 50-08F, 56-12D @55.5), Titleist Vokey WedgeWorks (60-K*)",
+          "shaft": "True Temper Dynamic Gold Tour Issue X100 (46-56), True Temper Dynamic Gold Tour Issue S400"
+        },
+        {
+          "category": "推杆",
+          "club": "Scotty Cameron Tour Prototype"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1"
+        }
+      ],
       "bioZh": "Jordan Smith 是来自英格兰的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #63。",
       "tags": [
         "英格兰",
@@ -6796,6 +7275,36 @@
       "hasLocalPhoto": true,
       "espnId": "4585549",
       "lastSynced": "2026-12-14",
+      "witbAsOf": "2025-07-14",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Mizuno ST-X (9.5°)",
+          "shaft": "Fujikura Ventus TR Blue 7 X"
+        },
+        {
+          "category": "迷你一号木",
+          "club": "TaylorMade BRNR Copper (13°)",
+          "shaft": "Fujikura Ventus TR Blue 7 X"
+        },
+        {
+          "category": "长铁",
+          "club": "Mizuno Pro Fli Hi (2)",
+          "shaft": "Fujikura Ventus Blue HB 10 TX"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Mizuno Pro S-3 (4-PW)"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM10 (50, 56), WedgeWorks (60-A+)"
+        },
+        {
+          "category": "推杆",
+          "club": "Titleist T 5.2 Tour Prototype"
+        }
+      ],
       "bioZh": "Marco Penge 是来自英格兰的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #40。",
       "tags": [
         "英格兰",
@@ -6910,6 +7419,38 @@
       "hasLocalPhoto": true,
       "espnId": "4901368",
       "lastSynced": "2026-12-14",
+      "witbAsOf": "2024-10-03",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Ping G430 LST (10.5°)",
+          "shaft": "Fujikura Ventus Blue 6 X"
+        },
+        {
+          "category": "3号木",
+          "club": "Ping G410 (14.5°)",
+          "shaft": "Fujikura Ventus Blue 7 X"
+        },
+        {
+          "category": "5号木",
+          "club": "Ping G430 Max (21°)",
+          "shaft": "Fujikura Ventus Black 8 X"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Ping Blueprint S (4-PW)",
+          "shaft": "True Temper Dynamic Gold 120 X100"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Ping Glide Forged Pro (50-S10, 54-S10, 60T6)",
+          "shaft": "True Temper Dynamic Gold Tour Issue S400"
+        },
+        {
+          "category": "推杆",
+          "club": "Ping PLD Tyne 4"
+        }
+      ],
       "bioZh": "Matt McCarty 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #91。",
       "tags": [
         "美国",
@@ -8060,7 +8601,44 @@
       "recentFormZh": "女子世界排名 Rolex #1（11.76分） · LPGA 女子美巡 积分榜 #1（12.52 均分） · CME 巡回锦标赛（LPGA 年度总决赛） 完赛 3 (-20)",
       "hasLocalPhoto": true,
       "espnId": "9012",
-      "lastSynced": "2026-12-07"
+      "lastSynced": "2026-12-07",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "TaylorMade Qi4D DRS (10°)",
+          "shaft": "Graphite Design Tour AD FI 6-S"
+        },
+        {
+          "category": "3号木",
+          "club": "TaylorMade Stealth 2 (15°)",
+          "shaft": "Fujikura Ventus Red 7 S"
+        },
+        {
+          "category": "7号木",
+          "club": "TaylorMade Stealth 2 (21°)",
+          "shaft": "Fujikura Ventus Black 7 S"
+        },
+        {
+          "category": "铁木杆",
+          "club": "Ping G425 (26° @25)",
+          "shaft": "Fujikura Ventus Blue HB 7 S"
+        },
+        {
+          "category": "铁杆组",
+          "club": "TaylorMade P770 (5), TaylorMade P7CB (6-PW)",
+          "shaft": "AeroTech SteelFiber i80 cw"
+        },
+        {
+          "category": "挖起杆",
+          "club": "TaylorMade MG5 (50-SB09, 54-HB13), Titleist Vokey Design SM11 (58-04T)",
+          "shaft": "AeroTech SteelFiber i95 cw"
+        },
+        {
+          "category": "推杆",
+          "club": "TaylorMade NK Proto"
+        }
+      ],
+      "witbAsOf": "2026-12-21"
     },
     "nicolai-hojgaard": {
       "slug": "nicolai-hojgaard",
@@ -8138,6 +8716,47 @@
       "hasLocalPhoto": false,
       "espnId": "",
       "lastSynced": "2026-12-12",
+      "witbAsOf": "2026-08-24",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Titleist GTS2 (9°, D4 SureFit setting)",
+          "shaft": "Mitsubishi Diamana BB 73 TX"
+        },
+        {
+          "category": "迷你一号木",
+          "club": "Ping Prototype (13°)",
+          "shaft": "Mitsubishi Tensei 1K Red 70 TX"
+        },
+        {
+          "category": "3号木",
+          "club": "TaylorMade Qi4D Tour (15°)",
+          "shaft": "Project X HZRDUS SmokeRed RDX 70 TX"
+        },
+        {
+          "category": "5号木",
+          "club": "TaylorMade Qi4D Tour (18°)",
+          "shaft": "Project X HZRDUS SmokeRed RDX 80 TX"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Srixon ZXi5 (4-5), Srixon ZXi7 (6-PW)",
+          "shaft": "Nippon N.S. Pro Modus3 Tour 120 X (4-5), Nippon N.S. Pro Modus3 Tour 125 X (6-PW)"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Cleveland RTZ 2 (50 MID-10, 54 MID-10, 58-588)",
+          "shaft": "Nippon N.S. Pro Modus3 Tour 125 X (50), True Temper Dynamic Gold Tour Issue S400 (54, 58)"
+        },
+        {
+          "category": "推杆",
+          "club": "Odyssey Tri-Hot 5K Seven"
+        },
+        {
+          "category": "用球",
+          "club": "Srixon Z-Star Diamond"
+        }
+      ],
       "bioZh": "Nicolas Echavarria 是来自哥伦比亚的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #81。",
       "tags": [
         "哥伦比亚",
@@ -8483,6 +9102,42 @@
       "hasLocalPhoto": true,
       "espnId": "4837368",
       "lastSynced": "2026-12-12",
+      "witbAsOf": "2026-08-13",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "TaylorMade Qi10 (9°)",
+          "shaft": "Mitsubishi Tensei 1K White 70 TX"
+        },
+        {
+          "category": "3号木",
+          "club": "TaylorMade Qi4D (15°)",
+          "shaft": "Project X HZRDUS Green 6.5 TX 80 g"
+        },
+        {
+          "category": "7号木",
+          "club": "TaylorMade Qi4D (21°)",
+          "shaft": "Project X Titan Black TX 90 g"
+        },
+        {
+          "category": "铁杆组",
+          "club": "TaylorMade P7CB (4-PW)",
+          "shaft": "Project X Rifle 6.5"
+        },
+        {
+          "category": "挖起杆",
+          "club": "TaylorMade MG5 (50 SB-10, 56 SB-12, 60 LV-07)",
+          "shaft": "True Temper Dynamic Gold Tour Issue S400"
+        },
+        {
+          "category": "推杆",
+          "club": "TaylorMade Spider Tour F"
+        },
+        {
+          "category": "用球",
+          "club": "TaylorMade TP5x"
+        }
+      ],
       "bioZh": "Pierceson Coody 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #72。",
       "tags": [
         "美国",
@@ -8609,6 +9264,42 @@
       "hasLocalPhoto": true,
       "espnId": "11253",
       "lastSynced": "2026-12-14",
+      "witbAsOf": "2026-07-28",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Callaway Paradym Ai Smoke Triple Diamond (10.5° @9.5)",
+          "shaft": "Mitsubishi Tensei 1K Blue 60 TX"
+        },
+        {
+          "category": "3号木",
+          "club": "Callaway Quantum Ti (15°)",
+          "shaft": "Project X Titan 6.5 70g"
+        },
+        {
+          "category": "铁木杆",
+          "club": "Callaway Apex UW (21°)",
+          "shaft": "Nippon N.S. Pro Prototype"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Callaway X Forged UT (3) , Callaway X Forged (4-PW)",
+          "shaft": "Nippon N.S.Pro Modus3 Hybrid Graphite On Steel Technology 10X Prototype (3), KBS $-Taper 130"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Callaway Opus Raw (52-10S), Callaway Opus SP (56-10S, 60-6T)",
+          "shaft": "KBS Tour 130 X (52, 56), KBS Tour-V 130 (60)"
+        },
+        {
+          "category": "推杆",
+          "club": "Odyssey Ai-ONE Milled Jailbird Mini T Versa 90 DB"
+        },
+        {
+          "category": "用球",
+          "club": "Callaway Chrome Tour X"
+        }
+      ],
       "bioZh": "Rasmus Hojgaard 是来自丹麦的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #79。",
       "tags": [
         "丹麦",
@@ -9209,6 +9900,33 @@
       "hasLocalPhoto": true,
       "espnId": "4858572",
       "lastSynced": "2026-12-07",
+      "witbAsOf": "2026-08-18",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "TaylorMade Qi4D LS (10.5°)",
+          "shaft": "Fujikura Ventus Red 7 X"
+        },
+        {
+          "category": "3号木",
+          "club": "TaylorMade Qi4D Tour (15°)",
+          "shaft": "Fujikura Ventus TR Black 8 X"
+        },
+        {
+          "category": "铁杆组",
+          "club": "TaylorMade P7CB (4), TaylorMade P7MC (4-PW)",
+          "shaft": "Project X Rifle 6.5 (4-PW)"
+        },
+        {
+          "category": "挖起杆",
+          "club": "TaylorMade MG4 (52 SB-09), Titleist Vokey Design SM11 (56-10S), Titleist Vokey Design WedgeWorks (60-K @61°)",
+          "shaft": "Project X Rifle 6.5 (52), True Temper Dynamic Gold Tour Issue X100 (56-60)"
+        },
+        {
+          "category": "推杆",
+          "club": "Scotty Cameron Titleist Del Mar Prototype, TaylorMade TP Collection Soto, Odyssey Black Series iX #9"
+        }
+      ],
       "bioZh": "日本职业高尔夫球手，征战 DP World Tour 多年。以稳健的推杆技术和出色的短杆控制著称。近期在 Capital.com Australian Open 交出 T1 佳绩，展现顶尖水准。",
       "playStyle": "擅长长铁杆精准度与果岭攻果能力，击球稳定且具备强抗压心态。",
       "tags": [
@@ -9324,6 +10042,42 @@
       "hasLocalPhoto": true,
       "espnId": "4585548",
       "lastSynced": "2026-12-12",
+      "witbAsOf": "2026-11-16",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Titleist GTS3 (9°)",
+          "shaft": "Project X Titan Black TX 60g"
+        },
+        {
+          "category": "迷你一号木",
+          "club": "TaylorMade R7 Quad (13.5°)",
+          "shaft": "Project X HZRDUS Smoke Red RDX TX 70g"
+        },
+        {
+          "category": "7号木",
+          "club": "TaylorMade Qi35 (21°)",
+          "shaft": "Project X HZRDUS Smoke Red RDX TX 80g"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Ping Blueprint S (4-9)",
+          "shaft": "True Temper Dynamic Gold Tour Issue Mid X100"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Titleist Vokey Design SM10 (46-10F, 50-08F), Titleist Vokey Design SM11 (56-10S @55), Titleist Vokey Design WedgeWorks (58-L)",
+          "shaft": "True Temper Dynamic Gold Tour Issue X100 (46, 50), True Temper Dynamic Gold Tour Issue S400 (56, 58)"
+        },
+        {
+          "category": "推杆",
+          "club": "Scotty Cameron GoLo 6.2R Proto, Odyssey White Hot OG 2-Ball"
+        },
+        {
+          "category": "用球",
+          "club": "Titleist Pro V1x"
+        }
+      ],
       "bioZh": "Sami Valimaki 是来自芬兰的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #82。",
       "tags": [
         "芬兰",
@@ -9366,6 +10120,38 @@
       "hasLocalPhoto": true,
       "espnId": "11149",
       "lastSynced": "2026-12-14",
+      "witbAsOf": "2025-09-19",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "TaylorMade Qi35 LS (10.5°)",
+          "shaft": "Accra TZ Six 60 M5"
+        },
+        {
+          "category": "3号木",
+          "club": "TaylorMade Stealth 2 (16.5°)",
+          "shaft": "Accra TZ RPG 372 M5"
+        },
+        {
+          "category": "长铁",
+          "club": "TaylorMade P790",
+          "shaft": "True Temper AMT Tour White X100"
+        },
+        {
+          "category": "铁杆组",
+          "club": "TaylorMade P760 (4-9)",
+          "shaft": "True Temper AMT Tour White X100"
+        },
+        {
+          "category": "挖起杆",
+          "club": "TaylorMade MG4 (46-SB09, 50-SB09, 56-SB12, 60-SB10)",
+          "shaft": "True Temper AMT Tour White X100 (46), True Temper Dynamic Gold Tour Issue S400 (50-60)"
+        },
+        {
+          "category": "推杆",
+          "club": "TaylorMade Spider Tour X"
+        }
+      ],
       "bioZh": "Sandy Scott 是来自苏格兰的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #92。",
       "tags": [
         "苏格兰",
@@ -10059,6 +10845,36 @@
       "hasLocalPhoto": true,
       "espnId": "4426182",
       "lastSynced": "2026-12-12",
+      "witbAsOf": "2024-12-10",
+      "witb": [
+        {
+          "category": "一号木",
+          "club": "Mizuno ST-Z 230 (9.5°)",
+          "shaft": "Mitsubishi Kuro Kage White XD 70 TX"
+        },
+        {
+          "category": "3号木",
+          "club": "Ping G430 Max (15°)",
+          "shaft": "Mitsubishi Tensei 1K Blue 70 TX"
+        },
+        {
+          "category": "7号木",
+          "club": "Ping G430 Max (21°)",
+          "shaft": "Mitsubishi Tensei 1K Blue 80 TX"
+        },
+        {
+          "category": "铁杆组",
+          "club": "Mizuno Pro Fli-Hi (3), Mizuno Pro 245 (4), Mizuno Pro 243 (5), Mizuno MP-20 (6-9)"
+        },
+        {
+          "category": "挖起杆",
+          "club": "Mizuno T-22 (46-06, 50-07, 56-10 @55), Titleist Vokey Design SM10 (60)"
+        },
+        {
+          "category": "推杆",
+          "club": "Odyssey White Hot OG Rossie"
+        }
+      ],
       "bioZh": "Steven Fisk 是来自美国的职业高尔夫球手，目前征战 PGA Tour。最新排名与赛况：男子世界排名 OWGR #70。",
       "tags": [
         "美国",

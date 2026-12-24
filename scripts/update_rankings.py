@@ -678,31 +678,32 @@ def main() -> int:
         return 1
 
     data = json.loads(RANKINGS_JSON_PATH.read_text(encoding="utf-8"))
-    any_updated = False
+    failed = []
 
     for tour in data.get("tours", []):
         url = TOUR_ENDPOINTS.get(tour["id"])
         if not url:
             continue
         espn = fetch_json(url)
-        if espn and sync_tour_events(tour, espn):
-            any_updated = True
+        if not espn:
+            failed.append(tour["id"])
+        else:
+            sync_tour_events(tour, espn)
 
-    if sync_owgr_men_rankings(data):
-        any_updated = True
+    if not sync_owgr_men_rankings(data):
+        failed.append("OWGR")
+    if not sync_wwgr_women_rankings(data):
+        failed.append("WWGR")
 
-    if sync_wwgr_women_rankings(data):
-        any_updated = True
-
-    if any_updated:
-        myt = datetime.timezone(datetime.timedelta(hours=8))
-        data["updatedAt"] = datetime.datetime.now(myt).strftime("%Y-%m-%d %H:%M MYT")
-        RANKINGS_JSON_PATH.write_text(
-            json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
-        print(f"[OK] Updated live leaderboards, OWGR rankings & events in {RANKINGS_JSON_PATH}")
-    else:
-        print("[WARN] No upstream feeds reachable; kept existing rankings.json.")
+    if failed:
+        print("[ERROR] Ranking feed failed, retained previous snapshot:", failed, file=sys.stderr)
+        return 1
+    myt = datetime.timezone(datetime.timedelta(hours=8))
+    data["updatedAt"] = datetime.datetime.now(myt).strftime("%Y-%m-%d %H:%M MYT")
+    RANKINGS_JSON_PATH.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"[OK] Updated live leaderboards, OWGR rankings & events in {RANKINGS_JSON_PATH}")
     return 0
 
 

@@ -1,14 +1,30 @@
 {
-  "updatedAt": "2026-12-24 06:31 MYT",
+  "updatedAt": "2026-12-24 13:07 MYT",
   "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
+      "id": "rss-73c80e882470",
+      "category": "LPGA",
+      "titleEn": "WTGL Full Prize Money Breakdown 2026: How Much Will Each Team Earn?",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-24",
+      "url": "https://www.golfmonthly.com/news/wtgl-full-prize-money-breakdown-payout-2026",
+      "titleZh": "首届 WTGL 奖金如何分配？",
+      "summaryZh": "随着纽约队和底特律队进入首届 WTGL 的 SoFi 杯决赛，Golf Monthly 梳理了各队的奖金分配方案。",
+      "keyTakeaway": "职业巡回赛的巨额奖金池虽令人瞩目，但业余球友更应关注团队战术配合与关键洞的心理抗压能力。",
+      "tags": [
+        "WTGL",
+        "LPGA",
+        "SoFi 杯"
+      ]
+    },
+    {
       "id": "rss-489a18d8cd30",
       "category": "PGA",
-      "titleZh": "伍兹激活生涯奖金豁免权，确认出战 2027 年美巡赛",
+      "titleZh": "伍兹启用职业生涯奖金排名豁免，为 2027 年美巡赛保留参赛资格",
       "titleEn": "Woods to use career money exemption to play on 2027 Tour",
-      "summaryZh": "老虎·伍兹已正式决定激活其职业生涯前 25 名奖金排名豁免权，以备战 2027 年的美国职业高尔夫球巡回赛。此举确保了这位传奇人物在周三截止日期前锁定参赛资格，无需再依赖临时外卡或积分排名。",
-      "keyTakeaway": "球友启示：真正的实力是硬通货，哪怕暂时隐退，只要过往战绩够硬，重返赛场的大门永远为你敞开。",
+      "summaryZh": "伍兹选择使用职业生涯奖金排名豁免，为 2027 年参加更多美巡赛保留选择。具体出赛场次仍未确定。",
+      "keyTakeaway": "球友提示：获得参赛资格和确认出赛是两回事，实际赛程以报名名单为准。",
       "source": "BBC Golf",
       "publishedAt": "2026-12-23",
       "url": "https://www.bbc.co.uk/sport/golf/articles/c5n442ze87xdo?at_medium=RSS&at_campaign=rss",
@@ -19,83 +35,99 @@
       ]
     },
     {
-      "id": "rss-85f222d5d3db",
-      "category": "PGA",
-      "titleZh": "伍兹启用终身豁免权征战 2027 赛季，为更多参赛铺平道路",
-      "titleEn": "Tiger to use exemption in '27, opening the door for more tournament play",
-      "summaryZh": "老虎伍兹已确认将使用其职业生涯奖金豁免权参加 2027 年 PGA 巡回赛。这一决定旨在保留他的参赛资格，使他能够根据自身意愿灵活选择出战更多赛事。此举标志着这位传奇球手在逐步恢复竞技状态后，正式重返职业赛场的重要一步。",
-      "keyTakeaway": "球友启示：无论伤病还是低谷，只要保持对比赛的热爱并善用规则资源，复出的大门永远为你敞开。",
+      "id": "rss-8dc1424677b9",
+      "category": "LPGA",
+      "titleEn": "Wilson clutch again to lead New York to 1st WTGL title",
       "source": "ESPN Golf",
       "publishedAt": "2026-12-23",
-      "url": "https://www.espn.com/golf/story/_/id/50868735/tiger-use-exemption-27-possibly-play-more-tournaments",
+      "url": "https://www.espn.com/golf/story/_/id/50870653/yana-wilson-clutch-again-lead-new-york-first-wtgl-title",
+      "titleZh": "威尔逊再立功，纽约队夺得首届 WTGL 冠军",
+      "summaryZh": "继总决赛首战获胜后，纽约队击败底特律队，赢得首届 WTGL 冠军。雅娜·威尔逊再次在关键时刻为球队得分。",
+      "keyTakeaway": "业余球友常忽略心理战，关键时刻的冷静一击往往比单纯的技术优势更能决定胜负。",
       "tags": [
-        "PGA",
-        "伍兹",
-        "赛事资格"
+        "WTGL",
+        "LPGA",
+        "威尔逊"
       ]
     },
     {
       "id": "rss-cea73cc647a0",
-      "category": "PGA",
-      "titleZh": "威尔逊队与纽约联队以 4-1 强势开局，终结底特律城队挑战",
+      "category": "LPGA",
+      "titleZh": "威尔逊保帕锁定胜局，纽约队拿下 WTGL 总决赛首战",
       "titleEn": "Wilson, New York take down Motor City in feisty start to WTGL Finals",
-      "summaryZh": "在 WTGL 总决赛的首轮交锋中，威尔逊队（Wilson）与纽约联队（New York）展现了激烈的对抗。最终，威尔逊队的雅娜·威尔逊（Yana Wilson）以一记关键的 18 英尺标准杆推杆锁定胜局，帮助球队以 4-1 的比分击败底特律城队（Motor City）。这场胜利为总决赛系列赛奠定了充满火药味的基调。",
-      "keyTakeaway": "业余球友在关键洞面对长距离保帕机会时，保持冷静执行标准推杆往往比盲目进攻更能锁定胜局。",
+      "summaryZh": "雅娜·威尔逊在 18 英尺外推杆保帕，帮助纽约队以 4 比 1 击败底特律队，取得系列赛首胜。",
+      "keyTakeaway": "球友提示：长距离保帕推杆也能决定比赛，练习时不妨给自己设定必须推进的情境。",
       "source": "ESPN Golf",
       "publishedAt": "2026-12-23",
       "url": "https://www.espn.com/golf/story/_/id/50864231/new-york-beats-motor-city-take-lead-wtgl-finals",
       "tags": [
-        "WTGL 总决赛",
-        "威尔逊队",
-        "雅娜·威尔逊"
-      ]
-    },
-    {
-      "id": "rss-3d54ad172c15",
-      "category": "PGA",
-      "titleZh": "伍兹将获长期豁免权，有望明年征战美巡赛延长赛程",
-      "titleEn": "Woods could play extended PGA Tour schedule after taking up exemption",
-      "summaryZh": "老虎·伍兹计划利用其职业生涯前 25 名奖金排名获得的豁免权，参加明年的 PGA 巡回赛。在经历长时间休整后，伍兹正在考虑是否采取更为密集的参赛日程安排。此举标志着这位传奇球手有望重返赛场并挑战更广泛的赛事版图。",
-      "keyTakeaway": "启示：休整是为了更好地出发，但复出节奏需量力而行，切勿盲目追求数量而忽视身体恢复。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-23",
-      "url": "https://www.skysports.com/golf/news/12176/13627158/tiger-woods-could-play-extended-pga-tour-schedule-in-2027-after-taking-up-career-money-exemption",
-      "tags": [
-        "伍兹",
-        "PGA 巡回赛",
-        "职业复出"
-      ]
-    },
-    {
-      "id": "rss-3e08273eff81",
-      "category": "DP_WORLD",
-      "titleZh": "威尔逊助纽约队首战告捷，18 英尺关键推杆锁定 WTGL 总决赛开门红",
-      "titleEn": "Wilson seals win for New York in feisty first WTGL Final",
-      "summaryZh": "在 WTGL 总决赛的首轮对决中，纽约队以 4-1 的比分战胜了对手 Motor City 队。雅娜·威尔逊凭借充满活力的表现和独特的个性，贡献了至关重要的 18 英尺小鸟推，帮助球队拿下胜利。这场激烈的较量为整个总决赛系列赛拉开了精彩的序幕。",
-      "keyTakeaway": "业余球友在高压决赛或关键洞时，往往需要像威尔逊那样保持情绪张力，用一颗大心脏的长距离推杆来终结比赛悬念。",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-23",
-      "url": "https://www.skysports.com/golf/news/12176/13626955/wtgl-yana-wilson-secures-victory-for-new-york-over-motor-city-in-feisty-start-to-finals",
-      "tags": [
-        "WTGL 总决赛",
-        "雅娜·威尔逊",
-        "纽约队"
+        "WTGL",
+        "威尔逊",
+        "保帕"
       ]
     },
     {
       "id": "rss-399ebb997c99",
       "category": "GEAR",
-      "titleZh": "Callaway Chrome Tour X 荣登 2026 年最爱：历经严苛测试方成赛季主力",
+      "titleZh": "反复试打后，作者把 Callaway Chrome Tour X 选为年度最爱",
       "titleEn": "My favorite item of 2026? It took lots of testing to find it",
-      "summaryZh": "卡拉威 Chrome Tour X 在本赛季成为作者的主力球杆，其表现显著提升了成绩单。然而，这款球杆并非一出场就立即入选球包，而是经过了大量的实地测试与筛选过程。最终，它凭借稳定的击球反馈赢得了编辑的青睐，确立了其在 2026 年的核心地位。",
-      "keyTakeaway": "选杆别急着跟风，多给新杆一些实战磨合期，往往能发现被低估的潜力股。",
+      "summaryZh": "Golf.com 作者回顾了自己选择比赛用球的过程。经过多次测试，Callaway Chrome Tour X 才成为他本赛季的常用球。",
+      "keyTakeaway": "试球时可以在同一片果岭旁交替用两种球切杆，比较落地后的滚动距离。",
       "source": "Golf.com",
       "publishedAt": "2026-12-23",
       "url": "https://golf.com/gear/golf-balls/2026-favorite-callaway-chrome-tour-x/",
       "tags": [
-        "球具评测",
+        "高尔夫球",
         "卡拉威",
-        "一号木"
+        "球具评测"
+      ]
+    },
+    {
+      "id": "rss-d5e680d7f095",
+      "category": "PGA",
+      "titleEn": "Scottie Scheffler's 2026 should tell you something about his 2027",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-23",
+      "url": "https://golf.com/news/scottie-schefflers-2026-prediction-2027/",
+      "titleZh": "从舍夫勒的 2026 赛季看他明年的表现",
+      "summaryZh": "Golf.com 回顾了斯科蒂·舍夫勒在 2026 赛季的表现，并分析哪些特点可能影响他在 2027 年的发挥。",
+      "keyTakeaway": "球友启示：当职业选手在常规赛季交出超预期答卷时，往往意味着下一年他们已准备好冲击更高目标。",
+      "tags": [
+        "PGA",
+        "Scottie Scheffler",
+        "赛事前瞻"
+      ]
+    },
+    {
+      "id": "rss-d8d7f59721e7",
+      "category": "PGA",
+      "titleEn": "3 things *every* golfer should do this offseason to shoot lower scores",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-23",
+      "url": "https://golf.com/instruction/three-things-every-golfer-do-lower-scores/",
+      "titleZh": "休赛期三大关键动作助你在 2027 年打出更低杆数",
+      "summaryZh": "休赛期是提升高尔夫水平的黄金窗口，Golf.com 指出三项核心训练建议能帮助球手在 2027 年实现更低的杆数。这些针对性练习旨在为即将到来的赛季做好充分准备。",
+      "keyTakeaway": "别等开球才练，利用休赛期打磨弱项才是业余球友提升成绩的正道。",
+      "tags": [
+        "PGA",
+        "训练建议",
+        "业余提升"
+      ]
+    },
+    {
+      "id": "rss-7e72862cb831",
+      "category": "PGA",
+      "titleEn": "How Trump's new sports bill creates a surprising shift for American golf",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-23",
+      "url": "https://golf.com/news/trump-college-sports-bill-reveals-surprising-change-american-golf/",
+      "titleZh": "特朗普新体育法案拟重塑美国大学高尔夫格局",
+      "summaryZh": "一项即将提交给特朗普总统签署的大学体育法案将显著改变美国大学高尔夫的发展路径。一位知名教练指出，该法案的通过将对行业生态带来意想不到的转变。",
+      "keyTakeaway": "政策风向标已变，业余球友需重新审视校园赛事体系与职业晋升通道的潜在关联。",
+      "tags": [
+        "PGA",
+        "大学高尔夫",
+        "政策"
       ]
     },
     {
@@ -117,17 +149,17 @@
     {
       "id": "rss-71143df0f2a4",
       "category": "PLAYERS",
-      "titleZh": "支持通用记分卡多年，但今年规则执行乱象令人担忧",
+      "titleZh": "支持日常打球成绩计入差点，也要遵守交卡规则",
       "titleEn": "I’m A Staunch Advocate Of General Play Cards… But People Not Following (Or Knowing) The Rules Is A Problem",
-      "summaryZh": "作者长期大力倡导世界 handicap 系统（WHS）及通用记分卡模式，认为其能有效规范业余比赛。然而，他坦言今年目睹的违规现象频发，对球员不遵守或不知晓现行规则感到深切忧虑。",
+      "summaryZh": "作者支持在世界差点系统（WHS）中提交日常打球的记分卡，也担心部分球友不熟悉或没有遵守相关规则。",
       "keyTakeaway": "球友启示：选杆和心态固然重要，但若不熟稔 WHS 规则细节，再好的装备也难保成绩真实有效。",
       "source": "Golf Monthly",
       "publishedAt": "2026-12-23",
       "url": "https://www.golfmonthly.com/features/im-a-staunch-advocate-of-general-play-cards-but-people-not-following-or-knowing-the-rules-is-a-problem",
       "tags": [
-        "世界 handicap 系统",
-        "业余赛事",
-        "规则执行"
+        "世界差点系统",
+        "记分卡",
+        "规则"
       ]
     },
     {
@@ -147,51 +179,19 @@
       ]
     },
     {
-      "id": "rss-9b8038a10de4",
-      "category": "GEAR",
-      "titleZh": "2026 赛季收官：欧巡与 PGA 巡回赛背后的装备大换血与新品布局",
-      "titleEn": "Equipment storylines you may have missed to close out 2026",
-      "summaryZh": "随着 FedExCup 赛事结束，职业球手们并未停下脚步，反而在秋季巡回赛中进入装备测试的关键期。各大厂商的巡回车队正加班加点测试原型杆、悄然更换旧装备，并为明年的零售市场新品发布奠定基础。本文将回顾本赛季末最受关注的装备故事、球员换杆动态以及即将引爆市场的技术革新。",
-      "keyTakeaway": "球友启示：别只盯着开球距离，职业选手在赛季末的“静默换杆”往往比新出的网红杆更能提升实战稳定性。",
-      "source": "GolfWRX",
+      "id": "rss-a7c719e8f75f",
+      "category": "DP_WORLD",
+      "titleEn": "‘Augusta Of Europe’ Launches 2035 Ryder Cup Bid",
+      "source": "Golf Monthly",
       "publishedAt": "2026-12-23",
-      "url": "https://golfwrx.com/791542/equipment-storylines-you-may-have-missed-to-close-out-2026/",
+      "url": "https://www.golfmonthly.com/news/luton-hoo-launches-2035-ryder-cup-bid",
+      "titleZh": "被誉为“欧洲奥古斯塔”的卢顿胡庄园申办 2035 年莱德杯",
+      "summaryZh": "英格兰的卢顿胡庄园已启动申办程序，希望获得 2035 年莱德杯的举办权。",
+      "keyTakeaway": "球友启示：顶级赛事落户往往始于当地俱乐部对传统与设施的极致坚守，业余球友亦可从维护自家草场中体会职业赛场背后的匠心。",
       "tags": [
-        "装备评测",
-        "巡回赛动态",
-        "选杆指南"
-      ]
-    },
-    {
-      "id": "rss-0b02695d9cb6",
-      "category": "GEAR",
-      "titleZh": "Vice Pro Air 2025 球道实验室报告：完美良品率与 B+ 评级背后的数据真相",
-      "titleEn": "Vice Pro Air (2025) Ball Lab: What The Data Says About This $35 Urethane Ball",
-      "summaryZh": "MyGolfSpy 对 Vice Pro Air (2025) 进行了深度球道实验室测试，这款售价 34.99 美元/打的双层乌雷thane 三层结构高尔夫球获得了 87 分的质量评分及 B+ 等级，评级为“有条件推荐”。测试数据显示其良品率（Good Ball Rate）达到完美的 100%，在检测的 36 颗球中未发现任何缺陷，直径与重量的一致性表现优异。尽管整体质量令人印象深刻，但评测报告指出部分数据指标存在波动，导致最终评分未能进入 A 级行列。",
-      "keyTakeaway": "对于追求极致性价比且不愿承担开球时遇到次品风险的业余球友而言，这款球的零缺陷良品率意味着每一杆都能获得稳定的飞行表现，是替代昂贵大牌球的绝佳选择。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-23",
-      "url": "https://mygolfspy.com/labs/vice-pro-air-2025-ball-lab-what-the-data-says-about-this-35-urethane-ball/",
-      "tags": [
-        "球具评测",
-        "Vice Pro Air",
-        "高性价比"
-      ]
-    },
-    {
-      "id": "rss-44ac13711552",
-      "category": "GEAR",
-      "titleZh": "亮屏测距仪真有必要吗？近视球友的真实体验",
-      "titleEn": "Do You Need A Rangefinder With A Bright Display?",
-      "summaryZh": "并非所有测距仪的显示屏都同样出色，鲜艳明亮的屏幕对于视力不佳的球友至关重要。作者佩戴眼镜近十年，认为昏暗的显示效果无法满足其观赛需求，因此更倾向于高亮度屏幕的设备。文章探讨了在选购测距仪时，是否应优先考虑具备明亮显示功能的型号。",
-      "keyTakeaway": "选杆别只看参数，近视或老花球友务必把“屏幕亮度”作为首要考量指标。",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-23",
-      "url": "https://mygolfspy.com/news-opinion/do-you-need-a-rangefinder-with-a-bright-display/",
-      "tags": [
-        "球具评测",
-        "测距仪",
-        "选购指南"
+        "DP World Tour",
+        "莱德杯",
+        "卢顿胡"
       ]
     }
   ]

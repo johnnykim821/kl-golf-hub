@@ -19,44 +19,12 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Fetch latest golf RSS feeds, tour schedules, player profiles & gear releases
+      # Only the Mac can translate new stories. Never replace its edition with English.
+      - name: Update rankings and player profiles, validate last Chinese edition
         run: |
-          TODAY_MYT=$(TZ=Asia/Kuala_Lumpur date '+%Y-%m-%d')
-          echo "[INFO] Today (MYT): ${TODAY_MYT}"
-
-          # Guard: never overwrite today's local Mac Ollama Chinese edition with English fallback
-          SKIP_NEWS=$(python3 -c "
-          import json, pathlib
-          p = pathlib.Path('src/data/news.json')
-          if p.exists():
-              d = json.loads(p.read_text(encoding='utf-8'))
-              if str(d.get('updatedAt','')).startswith('${TODAY_MYT}') and 'Ollama' in str(d.get('updatedBy','')):
-                  print('1')
-          ")
-          if [ "$SKIP_NEWS" = "1" ]; then
-            echo "[SKIP] news.json already updated today by local Ollama Chinese edition."
-          else
-            python3 scripts/update_news.py --max-items 12
-          fi
-
           python3 scripts/update_rankings.py
-          python3 scripts/update_player_profiles.py || true
-
-          SKIP_GEAR=$(python3 -c "
-          import json, pathlib
-          p = pathlib.Path('src/data/gearReleasesDynamic.json')
-          if p.exists():
-              d = json.loads(p.read_text(encoding='utf-8'))
-              items = d.get('items', [])
-              has_en_fallback = any(str(i.get('titleZh','')).startswith('【') for i in items[:5])
-              if str(d.get('updatedAt','')).startswith('${TODAY_MYT}') and items and not has_en_fallback:
-                  print('1')
-          ")
-          if [ "$SKIP_GEAR" = "1" ]; then
-            echo "[SKIP] gearReleasesDynamic.json already updated today with Chinese summaries."
-          else
-            python3 scripts/update_gear_releases.py --max-items 15 || true
-          fi
+          python3 scripts/update_player_profiles.py
+          python3 scripts/check_content.py --allow-yesterday
       - name: Keep Supabase Free Tier active (prevent 7-day inactivity pause)
         env:
           SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
@@ -72,17 +40,18 @@ jobs:
               -H "Content-Type: application/json" \
               -d '{}' || echo "000")
             echo "[Keep-Alive] Supabase ping HTTP status: ${HTTP_CODE}"
+            test "$HTTP_CODE" = 200
           else
             echo "[Keep-Alive] Supabase secrets not configured; skipping ping."
           fi
-      - name: Commit and push updated news, rankings, player profiles & gear releases
+      - name: Commit rankings and player profiles
         run: |
           git config user.name "KL Fairway Bot"
           git config user.email "bot@kl-golf-hub.local"
-          if [ -n "$(git status --porcelain src/data/news.json src/data/rankings.json src/data/playerProfilesDynamic.json src/data/gearReleasesDynamic.json public/players public/gear)" ]; then
-            git add src/data/news.json src/data/rankings.json src/data/playerProfilesDynamic.json src/data/gearReleasesDynamic.json public/players public/gear
-            git commit -m "chore(data): scheduled daily golf news, rankings, profiles & gear update"
+          if [ -n "$(git status --porcelain src/data/rankings.json src/data/playerProfilesDynamic.json public/players)" ]; then
+            git add src/data/rankings.json src/data/playerProfilesDynamic.json public/players
+            git commit -m "chore(data): scheduled rankings and player profile update"
             git push
           else
-            echo "No news, rankings, player profile, or gear updates."
+            echo "No ranking or player profile changes."
           fi

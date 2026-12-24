@@ -169,13 +169,12 @@ BEGIN
   END IF;
 
   -- 1. 判定玩家身份与榜上展示名
-  IF NULLIF(btrim(coalesce(p_token, '')), '') IS NOT NULL THEN
-    SELECT u.id, u.username, u.squad_member_id
-    INTO v_user
-    FROM public.kl_sessions s
-    JOIN public.kl_users u ON u.id = s.user_id
-    WHERE s.token = p_token;
-  END IF;
+  -- SELECT INTO sets the record shape even when there is no guest session.
+  SELECT u.id, u.username, u.squad_member_id
+  INTO v_user
+  FROM public.kl_sessions s
+  JOIN public.kl_users u ON u.id = s.user_id
+  WHERE s.token = NULLIF(btrim(p_token), '');
 
   IF v_user.id IS NOT NULL THEN
     IF v_user.squad_member_id IS NOT NULL THEN

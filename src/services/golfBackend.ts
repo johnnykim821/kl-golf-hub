@@ -480,7 +480,9 @@ export async function submitGameScore(params: {
       const res = await supabaseRpc<{ isNewPb: boolean; entry: GamePbEntry }>(
         'kl_submit_game_score',
         {
-          p_token: token ?? null,
+          // Older RPCs leave the user record uninitialized for a null token.
+          // A non-session marker selects the guest branch on both versions.
+          p_token: token || 'guest:no-session',
           p_guest_id: guestId,
           p_course_id: params.courseId,
           p_hole_count: params.holeCount,

@@ -17,6 +17,7 @@ import {
   Search,
 } from 'lucide-react';
 import type { AuthUser, RankingsData, TourId } from '../types';
+import { scheduleExpired } from '../utils/tourSchedule';
 import { trackPageView } from '../services/golfBackend';
 import { scrollToElementBelowHeader } from '../utils/scrollToElement';
 
@@ -357,7 +358,10 @@ export function GTourSection({ data, currentUser = null }: GTourSectionProps) {
 
   const chinaOpenPosterUrl = `${import.meta.env.BASE_URL}gtour/golfzon-china-open-2026.jpg`;
 
-  const activeBoards = activeTour.liveTournaments ?? [];
+  const upcoming = activeTour.upcomingEvents.filter((event) => !scheduleExpired(event.dates));
+  const activeBoards = (activeTour.liveTournaments ?? []).filter(
+    (board) => board.state === 'FINAL' || !scheduleExpired(board.dates),
+  );
   const activeBoard = activeBoards[selectedBoardIdx] ?? activeBoards[0] ?? null;
   const visibleLeaders = activeBoard
     ? showAllLeaders
@@ -1319,6 +1323,11 @@ export function GTourSection({ data, currentUser = null }: GTourSectionProps) {
       ) : (
         <>
           {/* Latest / Featured GTOUR Leaderboard Card */}
+      {!activeBoard && (
+        <div id="gtour-sec-live" className="scroll-mt-36 rounded-2xl border border-[#14533C]/15 bg-white p-5 text-sm text-[#14533C]">
+          최근 대회가 종료되었습니다. <a className="font-bold underline" target="_blank" rel="noreferrer" href="https://www.gtour.com/">공식 결과 확인</a>
+        </div>
+      )}
       {activeBoard && (
         <div
           id="gtour-sec-live"
@@ -1329,7 +1338,7 @@ export function GTourSection({ data, currentUser = null }: GTourSectionProps) {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#C59B42] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0E3B2B]">
-                    {activeBoard.state === 'FINAL' ? '대회 종료 · FINAL' : '개최 예정 · UPCOMING'}
+                    {activeBoard.state === 'FINAL' ? '대회 종료 · FINAL' : activeBoard.state === 'UPCOMING' ? '개최 예정 · UPCOMING' : activeBoard.state}
                   </span>
                   <span className="rounded-full bg-white/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#E5C16C]">
                     {activeBoard.statusLabel}
@@ -1569,12 +1578,13 @@ export function GTourSection({ data, currentUser = null }: GTourSectionProps) {
                   {activeTour.nameZh} · 예정 대회 일정
                 </h3>
                 <span className="rounded-full bg-[#FAF2DC] px-2.5 py-0.5 text-[11px] font-bold text-[#7A5913]">
-                  {activeTour.upcomingEvents.length}개 대회 예정
+                  {upcoming.length}개 대회 예정
                 </span>
               </div>
 
               <div className="mt-4 space-y-3">
-                {activeTour.upcomingEvents.map((ev) => (
+                {upcoming.length === 0 && <p className="text-sm text-[#64786D]">다음 대회 일정 발표 대기 중</p>}
+                {upcoming.map((ev) => (
                   <div
                     key={ev.id}
                     className="rounded-xl border border-[#C59B42]/30 bg-[#FAF9F3] p-4"
@@ -1618,7 +1628,7 @@ export function GTourSection({ data, currentUser = null }: GTourSectionProps) {
                 {activeTour.standingsTitle}
               </h3>
             </div>
-            <p className="mt-1 text-[11px] text-[#64786D]">{activeTour.seasonLabel}</p>
+            <p className="mt-1 text-[11px] text-[#64786D]">{activeTour.seasonLabel.replace(/\s+D-\d+$/, '')}</p>
 
             <div className="mt-4 space-y-2.5">
               {activeTour.standings.map((row) => (

@@ -295,11 +295,11 @@ export function PlayerProfileModal({
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#14533C]/10 bg-[#FAF7EE] px-3.5 py-2.5">
                   <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0E3B2B]">
                     <Briefcase className="h-3.5 w-3.5 text-[#9B7218]" />
-                    <span>完整球包装备与杆身明细（WITB）</span>
+                    <span>球包装备与杆身明细（WITB）</span>
                   </div>
                   {profile.witbAsOf && (
                     <span className="font-mono-num rounded-full bg-[#0E3B2B] px-2 py-0.5 text-[10px] font-bold text-[#E5C16C]">
-                      {profile.witbAsOf} 同步
+                      资料日期 {profile.witbAsOf}
                     </span>
                   )}
                 </div>

@@ -413,7 +413,7 @@ export function GearEncyclopediaSection({
 
   return (
     <div className="min-w-0 space-y-5">
-      {/* Top Quick-Jump Bar (Only 2 Clean Buttons: 最新新品速递 & 装备查询) */}
+      {/* Top Quick-Jump Bar (Only 2 Clean Buttons: 装备速递 & 装备查询) */}
       <nav
         aria-label="球具百科板块快速直达"
         className="flex items-center gap-2 rounded-2xl border border-[#14533C]/15 bg-white p-2.5 shadow-xs"
@@ -423,7 +423,7 @@ export function GearEncyclopediaSection({
           onClick={() => handleQuickJump('releases')}
           className="flex-1 rounded-xl bg-amber-50 px-3 py-2 text-xs font-extrabold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-100 sm:flex-none sm:px-5 sm:text-sm"
         >
-          ✨ 最新新品速递
+          ✨ 装备速递
         </button>
         <button
           type="button"
@@ -447,7 +447,7 @@ export function GearEncyclopediaSection({
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-emerald-100">
                 <Clock className="h-3 w-3" />
-                新品速递更新：{GEAR_RELEASES.updatedAt}
+                装备速递更新：{GEAR_RELEASES.updatedAt}
               </span>
             </div>
             <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
@@ -500,10 +500,10 @@ export function GearEncyclopediaSection({
               </span>
               <div>
                 <h3 className="text-base font-extrabold text-slate-900 sm:text-lg">
-                  最新球具 & 杆身发布速递
+                  球具新品、评测与球员球包
                 </h3>
                 <p className="text-[11px] text-slate-500 sm:text-xs">
-                  每日 06:00 / 06:30 自动追踪全球主流球具媒体新品发布，官图本地化托管（国内直连可见）
+                  每日追踪球具媒体，按装备种类和球员球包分类整理
                 </p>
               </div>
             </div>
@@ -515,7 +515,7 @@ export function GearEncyclopediaSection({
               >
                 {showAllReleases
                   ? '收起部分速递'
-                  : `展开全部 ${GEAR_RELEASES.items.length} 条新品`}
+                  : `展开全部 ${GEAR_RELEASES.items.length} 条资讯`}
               </button>
             )}
           </div>
@@ -547,7 +547,7 @@ export function GearEncyclopediaSection({
                           {item.brand.toUpperCase()}
                         </span>
                         <span className="mt-1 text-[11px] font-semibold text-white/80">
-                          {item.categoryLabel} 新品速递
+                          {item.categoryLabel}
                         </span>
                       </div>
                     )}

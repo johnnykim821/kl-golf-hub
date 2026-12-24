@@ -27,8 +27,11 @@ import subprocess
 import sys
 import unicodedata
 import urllib.parse
+import xml.etree.ElementTree as ET
 import urllib.request
 from pathlib import Path
+
+from content_quality import parse_bag
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 RANKINGS_JSON_PATH = ROOT_DIR / "src" / "data" / "rankings.json"
@@ -42,7 +45,8 @@ USER_AGENT = (
 )
 
 WITB_RSS_FEEDS = [
-    "https://www.golfmonthly.com/feeds.xml",
+    "https://www.golfmonthly.com/feeds/all",
+    "https://www.golfwrx.com/feed/",
     "https://golf.com/feed/",
     "https://www.nationalclubgolfer.com/feed/",
 ]
@@ -293,15 +297,31 @@ PGACLUBTRACKER_SLUG_ALIASES = {
 }
 
 
-def fetch_pgaclubtracker_witb(name_en: str) -> tuple[str, list[dict]] | None:
-    """
-    Fetches structured 5-column WITB table + official date from pgaclubtracker.com.
-    Returns (witb_date_iso, witb_items) or None.
-    """
-    slug_part = re.sub(r"[^a-z0-9]+", "-", strip_accents(clean_player_name(name_en)).lower()).strip("-")
-    if not slug_part:
-        return None
-    slug_part = PGACLUBTRACKER_SLUG_ALIASES.get(slug_part, slug_part)
+# Public tour names differ from the long forms in the ranking feed.
+BAG_NAMES = {
+    "benjamin-james": "ben-james",
+    "nicolas-echavarria": "nico-echavarria",
+    "john-keefer": "johnny-keefer",
+}
+
+
+def tracker_key(name):
+    return re.sub(r"[^a-z0-9]+", "-", strip_accents(clean_player_name(name)).lower().replace("ø", "o")).strip("-")
+
+
+def tracker_directory():
+    # The player selector covers more people than the site's XML sitemap.
+    page = fetch_text("https://www.pgaclubtracker.com/players") or ""
+    directory = {}
+    for slug, name in re.findall(
+        r"""<option\s+value=["']/?players/([a-z0-9-]+)-witb-whats-in-the-bag["'][^>]*>([^<]+)""", page, re.I
+    ):
+        directory[tracker_key(html.unescape(name))] = slug
+        directory[slug] = slug
+    return directory
+
+
+def fetch_pgaclubtracker_witb(slug_part: str) -> tuple[str, list[dict]] | None:
     url = f"https://www.pgaclubtracker.com/players/{slug_part}-witb-whats-in-the-bag"
     page = fetch_text(url, timeout=9)
     if not page:
@@ -358,38 +378,60 @@ def fetch_pgaclubtracker_witb(name_en: str) -> tuple[str, list[dict]] | None:
 
     if len(bag_items) < 3:
         return None
-    return (latest_date or "2026-01-01", bag_items)
+    return (latest_date, bag_items) if latest_date else None
+
+
+def archive_candidates():
+    """Only use links actually listed by the publisher, newest index pages first."""
+    root = fetch_text('https://golfwrx.com/wp-sitemap.xml') or ''
+    pages = re.findall(r'<loc>(https://golfwrx.com/wp-sitemap-posts-post-\d+\.xml)</loc>', root)
+    candidates = {}
+    for page in reversed(pages[-3:]):
+        xml = fetch_text(page) or ''
+        for url, key in reversed(re.findall(
+            r'<loc>(https://golfwrx.com/\d+/([a-z0-9-]+?)-(?:winning-)?witb-20\d\d-[a-z0-9-]+/)</loc>', xml
+        )):
+            candidates.setdefault(key, url)
+    return candidates
+
+
+def read_archive(key, url):
+    page = fetch_text(url) or ''
+    title = re.search(r'<h1[^>]*>(.*?)</h1>', page, re.S)
+    date = re.search(r'itemprop="datePublished" datetime="(\d{4}-\d{2}-\d{2})"', page)
+    body = re.search(r'id="mvp-content-main"[^>]*>(.*?)<!--mvp-content-main-->', page, re.S)
+    if not (title and date and body):
+        return None
+    headline = tracker_key(html.unescape(re.sub('<[^>]*>', '', title[1])))
+    if not re.match(rf'^{re.escape(key)}-(?:s-)?(?:winning-)?witb\b', headline):
+        return None
+    # Bound the extraction to the first article, excluding related players below it.
+    text = html.unescape(re.sub(r'<[^>]+>', ' ', body[1]))
+    text = re.sub(r'\s+', ' ', text).replace(' :', ':')
+    items = parse_bag(text)
+    as_of = parse_human_date_to_iso(date[1])
+    if as_of and len(items) >= 4 and items[0]['category'] == '一号木':
+        return as_of, items
+    return None
 
 
 def fetch_rss_witb_articles() -> list[dict]:
-    """Scans major golf RSS feeds for fresh WITB articles (title, pubDate ISO, plain text)."""
-    found: list[dict] = []
+    found = []
     for feed_url in WITB_RSS_FEEDS:
-        xml_text = fetch_text(feed_url, timeout=9)
-        if not xml_text:
+        try:
+            root = ET.fromstring(fetch_text(feed_url, timeout=12) or "")
+        except ET.ParseError:
             continue
-        for item_xml in re.findall(r"<item>(.*?)</item>", xml_text, re.S)[:35]:
-            m_title = re.search(r"<title>(.*?)</title>", item_xml, re.S)
-            if not m_title:
-                continue
-            title = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", m_title.group(1))).strip()
+        for item in root.findall(".//item")[:35]:
+            title = html.unescape(item.findtext("title") or "").strip()
             if not re.search(r"\bWITB\b|What.?s In The Bag|Winning Bag", title, re.I):
                 continue
-            m_pub = re.search(r"<pubDate>(.*?)</pubDate>", item_xml, re.S)
-            pub_iso = parse_human_date_to_iso(m_pub.group(1) if m_pub else "")
-            m_content = re.search(
-                r"<content:encoded>(.*?)</content:encoded>|<description>(.*?)</description>",
-                item_xml,
-                re.S,
-            )
-            raw_body = ""
-            if m_content:
-                raw_body = m_content.group(1) or m_content.group(2) or ""
-                raw_body = re.sub(r"<!\[CDATA\[|\]\]>", "", raw_body)
-            plain = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw_body))).strip()
-            if len(plain) > 120:
-                found.append({"title": title, "date": pub_iso, "text": plain[:3200]})
-    return found
+            published = parse_human_date_to_iso(item.findtext("pubDate") or "")
+            body = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or item.findtext("description") or ""
+            plain = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body))).strip()
+            if len(plain) > 120 and published:
+                found.append({"title": title, "date": published, "text": plain[:3200]})
+    return sorted(found, key=lambda a: a["date"], reverse=True)
 
 
 def extract_witb_from_article_with_ollama(
@@ -563,6 +605,7 @@ def main() -> int:
     parser.add_argument("--model", default="qwen3.5:9b", help="Ollama model name")
     parser.add_argument("--force", action="store_true", help="Force refresh ESPN bios even if not Monday")
     parser.add_argument("--sync-witb", action="store_true", help="Force run weekly WITB check today")
+    parser.add_argument("--backfill-bags", action="store_true", help="Look up missing bags in the public archive")
     args = parser.parse_args()
 
     if not RANKINGS_JSON_PATH.exists():
@@ -586,7 +629,7 @@ def main() -> int:
     run_witb_sweep = is_monday or args.sync_witb
 
     ranked_players = collect_ranked_players(rankings)
-    rss_witb_articles = fetch_rss_witb_articles() if run_witb_sweep else []
+    rss_witb_articles = fetch_rss_witb_articles() if args.use_ollama else []
 
     changed = False
     downloaded_photos = 0
@@ -595,41 +638,6 @@ def main() -> int:
 
     # Pre-fetch ESPN bios & headshots concurrently for newly ranked players so 400+ players sync fast!
     espn_tasks: list[tuple[str, str, Path, bool]] = []
-    # Pre-fetch pgaclubtracker.com WITB concurrently for Men's Top 100, top China Men, & Women's Top 60
-    witb_tasks: list[tuple[str, str]] = []
-    for slug, info in ranked_players.items():
-        if not slug:
-            continue
-        existing = profiles_map.get(slug) or {}
-        is_curated = slug in curated_meta
-        men_rank = int(info.get("menRank") or 9999)
-        women_rank = int(info.get("womenRank") or 9999)
-        is_chn = (info.get("country") or "").upper() == "CHN"
-        is_witb_priority = (
-            (is_curated and women_rank > 1000)
-            or men_rank <= 100
-            or (is_chn and men_rank <= 800)
-        )
-        need_witb_check = is_witb_priority and ((not is_curated and not existing.get("witb")) or run_witb_sweep)
-        if need_witb_check:
-            witb_tasks.append((slug, info["nameEn"]))
-
-    tracker_results: dict[str, tuple[str, list[dict]] | None] = {}
-    if witb_tasks:
-        print(f"[INFO] Checking pgaclubtracker WITB for {len(witb_tasks)} priority players concurrently...")
-        def _fetch_witb(task: tuple[str, str]) -> tuple[str, tuple[str, list[dict]] | None]:
-            return task[0], fetch_pgaclubtracker_witb(task[1])
-
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            futs = [pool.submit(_fetch_witb, t) for t in witb_tasks]
-            for fut in as_completed(futs):
-                try:
-                    w_slug, w_res = fut.result()
-                    if w_res:
-                        tracker_results[w_slug] = w_res
-                except Exception:
-                    pass
-
     for slug, info in ranked_players.items():
         if not slug:
             continue
@@ -669,40 +677,49 @@ def main() -> int:
                 except Exception:
                     pass
 
-    # Pre-fetch pgaclubtracker.com WITB concurrently for Men's Top 100, top China Men, & Women's Top 60
-    witb_tasks: list[tuple[str, str]] = []
+    # Resolve exact names against the source index before making any player requests.
+    directory = tracker_directory()
+    tracker_tasks = {}
+    missing = set()
     for slug, info in ranked_players.items():
-        if not slug:
+        rank = int(info.get("menRank") or 9999)
+        priority = (rank <= 100 or (info.get("country") == "CHN" and rank <= 800)
+                    or (slug in curated_meta and not info.get("womenRank")))
+        if not priority:
             continue
-        existing = profiles_map.get(slug) or {}
-        is_curated = slug in curated_meta
-        men_rank = int(info.get("menRank") or 9999)
-        women_rank = int(info.get("womenRank") or 9999)
-        is_chn = (info.get("country") or "").upper() == "CHN"
-        is_witb_priority = (
-            (is_curated and women_rank > 1000)
-            or men_rank <= 100
-            or (is_chn and men_rank <= 800)
-        )
-        need_witb_check = is_witb_priority and ((not is_curated and not existing.get("witb")) or run_witb_sweep)
-        if need_witb_check:
-            witb_tasks.append((slug, info["nameEn"]))
+        if slug not in curated_meta and not profiles_map.get(slug, {}).get("witb"):
+            missing.add(slug)
+        if run_witb_sweep or slug in missing:
+            key = tracker_key(info["nameEn"])
+            source = directory.get(key) or directory.get(PGACLUBTRACKER_SLUG_ALIASES.get(key)) or directory.get(BAG_NAMES.get(key))
+            if source:
+                tracker_tasks[slug] = source
 
-    tracker_results: dict[str, tuple[str, list[dict]] | None] = {}
-    if witb_tasks:
-        print(f"[INFO] Checking pgaclubtracker WITB for {len(witb_tasks)} priority players concurrently...")
-        def _fetch_witb(task: tuple[str, str]) -> tuple[str, tuple[str, list[dict]] | None]:
-            return task[0], fetch_pgaclubtracker_witb(task[1])
-
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            futs = [pool.submit(_fetch_witb, t) for t in witb_tasks]
-            for fut in as_completed(futs):
-                try:
-                    w_slug, w_res = fut.result()
-                    if w_res:
-                        tracker_results[w_slug] = w_res
-                except Exception:
-                    pass
+    tracker_results = {}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        jobs = {pool.submit(fetch_pgaclubtracker_witb, source): source for source in set(tracker_tasks.values())}
+        for job in as_completed(jobs):
+            tracker_results[jobs[job]] = job.result()
+    errors = sum(not result for result in tracker_results.values())
+    archives = {}
+    if missing and (args.backfill_bags or run_witb_sweep):
+        candidates = archive_candidates()
+        if not candidates:
+            errors += 1
+            print("[ERROR] No GolfWRX archive index.", file=sys.stderr)
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            jobs = {}
+            for slug in sorted(missing):
+                key = tracker_key(ranked_players[slug]["nameEn"])
+                key = BAG_NAMES.get(key, key)
+                if key in candidates:
+                    jobs[pool.submit(read_archive, key, candidates[key])] = slug
+            for job in as_completed(jobs):
+                result = job.result()
+                if result:
+                    archives[jobs[job]] = result
+        print(f"[INFO] Verified {len(archives)} of {len(jobs)} archived WITB candidates.")
+    print(f"[INFO] WITB directory matches {len(tracker_tasks)}, invalid pages {errors}, RSS articles {len(rss_witb_articles)}")
 
     for slug, info in ranked_players.items():
         if not slug:
@@ -750,31 +767,26 @@ def main() -> int:
 
         # Weekly WITB Sync (Men's Top 100, Women's Top 60, top China players & curated stars)
         baseline_witb_date = max(curated_witb_asof, entry.get("witbAsOf", ""))
-        men_rank = int(info.get("menRank") or 9999)
-        women_rank = int(info.get("womenRank") or 9999)
-        is_chn = (info.get("country") or "").upper() == "CHN"
-        is_witb_priority = (
-            (is_curated and women_rank > 1000)
-            or men_rank <= 100
-            or (is_chn and men_rank <= 800)
-        )
-        need_witb_check = is_witb_priority and ((not is_curated and not entry.get("witb")) or run_witb_sweep)
-
-        if need_witb_check:
-            # 1) Check fresh RSS WITB articles (especially with Ollama on M4 Pro)
-            name_lower = strip_accents(info["nameEn"]).lower()
-            matched_article = next(
-                (a for a in rss_witb_articles if name_lower in strip_accents(a["title"]).lower()),
-                None,
-            )
+        key = tracker_key(info["nameEn"])
+        names = {key, BAG_NAMES.get(key, key)}
+        matched_article = next((a for a in rss_witb_articles if any(
+            name and re.search(rf"(?:^|-){re.escape(name)}-(?:s-)?(?:winning-)?witb(?:-|$)", tracker_key(a["title"]))
+            for name in names)), None)
+        if slug in archives and archives[slug][0] > baseline_witb_date:
+            entry["witbAsOf"], entry["witb"] = archives[slug]
+            baseline_witb_date = entry["witbAsOf"]
+            witb_updated += 1
+        if matched_article or slug in tracker_tasks:
             if (
                 matched_article
                 and args.use_ollama
                 and (not baseline_witb_date or (matched_article["date"] and matched_article["date"] > baseline_witb_date))
             ):
-                parsed_witb = extract_witb_from_article_with_ollama(
-                    args.model, info["nameEn"], matched_article["text"]
-                )
+                parsed_witb = parse_bag(matched_article["text"])
+                if len(parsed_witb) < 4:
+                    parsed_witb = extract_witb_from_article_with_ollama(
+                        args.model, info["nameEn"], matched_article["text"]
+                    )
                 if parsed_witb:
                     entry["witb"] = parsed_witb
                     entry["witbAsOf"] = matched_article["date"] or today_iso
@@ -782,7 +794,7 @@ def main() -> int:
                     witb_updated += 1
 
             # 2) Use pre-fetched pgaclubtracker.com structured 5-column table (strict anti-downgrade date guard!)
-            tracker_res = tracker_results.get(slug)
+            tracker_res = tracker_results.get(tracker_tasks.get(slug))
             if tracker_res:
                 tracker_date, tracker_items = tracker_res
                 if (not is_curated and not entry.get("witb")) or (
@@ -850,7 +862,13 @@ def main() -> int:
             f"{ollama_enriched} Ollama bios) at {dynamic_doc['updatedAt']}"
         )
     else:
-        print(f"[OK] All {len(ranked_players)} ranked player profiles & WITBs already up to date.")
+        print(f"[INFO] No verified changes among {len(ranked_players)} ranked player profiles.")
+
+    uncovered = sum(not profiles_map.get(slug, {}).get("witb") for slug in missing)
+    print(f"[INFO] WITB still unavailable for {uncovered} priority players. No placeholder equipment added.")
+    if not directory or errors:
+        print("[ERROR] WITB directory or listed player data unavailable.", file=sys.stderr)
+        return 1
 
     return 0
 

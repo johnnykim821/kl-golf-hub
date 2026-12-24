@@ -4,7 +4,7 @@ KL Fairway · 球具与杆身新品每日自动追踪脚本
 - 定时扫描全球主流高尔夫装备媒体 RSS (MyGolfSpy / GolfWRX / Golf Monthly / Golf.com / National Club Golfer / Driving Range Heroes)
 - 精准筛选各大品牌球杆（一号木/球道木/小鸡腿/铁杆/挖起杆/推杆）与杆身（Ventus / Tour AD / Diamana / Tensei / HZRDUS / Modus / KBS 等）最新新品发布
 - 自动将新品实拍官图下载至 public/gear/ 本地托管（中国免梯直连可见），并自动清理过期旧图防止仓库膨胀
-- 支持 --use-ollama --model qwen3.5:9b 本地精编中文技术解读，GitHub Actions 环境下自动回退轻量规则翻译
+- 支持 --use-ollama --model qwen3.5:9b 本地精编中文技术解读，云端保留最近中文版本
 """
 
 from __future__ import annotations
@@ -25,6 +25,8 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+from content_quality import bag_summary, publish, translated, unique
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_JSON = ROOT_DIR / "src" / "data" / "gearReleasesDynamic.json"
@@ -80,6 +82,7 @@ BRAND_RULES: list[tuple[str, list[str]]] = [
 ]
 
 CATEGORY_RULES: list[tuple[str, str, list[str]]] = [
+    ("ball", "高尔夫球", ["golf balls", "golf ball", "ball lab"]),
     ("tech", "高球电子", [
         "launch monitor", "golf simulator", "simulator", "rangefinder", "laser rangefinder",
         "gps watch", "golf watch", "golf gps", "electric trolley", "electric caddy",
@@ -90,7 +93,7 @@ CATEGORY_RULES: list[tuple[str, str, list[str]]] = [
         "voice caddie", "shot scope", "blue tees", "motocaddy", "powakaddy",
         "stewart golf", "mgi zip", "mgi ai", "caddytrek", "arccos", "hackmotion",
     ]),
-    ("shaft", "杆身", ["shaft", "ventus", "velocore", "tour ad", "diamana", "tensei", "hzrdus", "denali", "modus", "dynamic gold", "steelfiber", "lin-q", "recoil", "graphite design", "fujikura", "nippon", "axiom"]),
+    ("shaft", "杆身", ["shaft", "shafts", "ventus", "velocore", "tour ad", "diamana", "tensei", "hzrdus", "denali", "modus", "dynamic gold", "steelfiber", "lin-q", "recoil", "graphite design", "fujikura", "nippon", "axiom"]),
     ("shoe", "球鞋", ["golf shoe", "golf shoes", "spikeless", "footjoy", "premiere series", "pro/slx", "tour360", "codechaos", "biom c4", "biom h5", "biom g5", "victory tour", "infinity tour", "gallivanter", "payntr"]),
     ("putter", "推杆", ["putter", "putters", "mallet", "zero torque", "zero-torque", "scotty cameron", "odyssey", "spider", "jailbird", "df3", "oz.1", "toulon", "studio style", "bettinardi"]),
     ("wedge", "挖起杆", ["wedge", "wedges", "vokey", "sm10", "sm11", "opus", "mg4", "mg5", "rtz", "s159", "s259"]),
@@ -98,21 +101,6 @@ CATEGORY_RULES: list[tuple[str, str, list[str]]] = [
     ("hybrid", "小鸡腿", ["hybrid", "hybrids", "rescue", "utility wood", "apex uw", "driving iron", "utility iron"]),
     ("iron", "铁杆", [r"\biron\b", r"\birons\b", "forged iron", "p790", "p770", "jpx", "zxi", "t100", "t150", "t200", "t250", "3dp tour"]),
     ("driver", "一号木", [r"\bdriver\b", r"\bdrivers\b", "mini driver", "460cc", "qi4d", "qi35", "elyte driver", "quantum driver", "ds-adapt"]),
-]
-
-GEAR_INCLUDE_KEYWORDS = [
-    "driver", "fairway", "hybrid", "rescue", "iron", "irons", "wedge", "wedges",
-    "putter", "putters", "shaft", "shafts", "ventus", "tour ad", "diamana",
-    "tensei", "hzrdus", "denali", "modus", "vokey", "scotty cameron", "odyssey",
-    "toulon", "qi4d", "qi35", "g440", "elyte", "quantum", "ds-adapt", "zxi",
-    "jpx", "p790", "p770", "spider", "ai-one", "df3", "oz.1", "axiom",
-    "launch monitor", "golf simulator", "rangefinder", "gps watch", "golf watch",
-    "electric trolley", "electric caddy", "garmin", "bushnell", "trackman",
-    "foresight", "golfzon", "flightscope", "uneekor", "skytrak", "rapsodo",
-    "square golf", "protee", "voice caddie", "shot scope", "motocaddy", "powakaddy",
-    "stewart golf", "caddytrek", "mgi", "arccos", "hackmotion",
-    "unreleased", "spotted testing", "first look", "review", "unveils",
-    "announces", "introduces", "launch", "release", "equipment", "witb",
 ]
 
 EXCLUDE_KEYWORDS = [
@@ -191,7 +179,7 @@ def extract_image_url(item: ET.Element, html_blobs: list[str]) -> str | None:
 def _matches_pattern(text_lower: str, pat: str) -> bool:
     if pat.startswith(r"\b"):
         return bool(re.search(pat, text_lower))
-    return pat in text_lower
+    return bool(re.search(r"(?<![a-z0-9])" + re.escape(pat) + r"(?![a-z0-9])", text_lower))
 
 
 def detect_brand(text_lower: str) -> str | None:
@@ -211,21 +199,21 @@ def detect_category(text_lower: str) -> tuple[str, str]:
 
 
 def is_gear_article(title: str, summary: str) -> tuple[bool, str | None, str, str]:
-    combined = f"{title} {summary}".lower()
-    for bad in EXCLUDE_KEYWORDS:
-        if bad in combined:
-            return False, None, "gear", "球具新品"
-    brand = detect_brand(combined)
-    cat_id, cat_label = detect_category(combined)
-    has_gear_kw = any(kw in combined for kw in GEAR_INCLUDE_KEYWORDS)
-    # Require either a recognized equipment brand + gear keyword, or explicit club/shaft category + gear keyword
-    if brand and (cat_id != "gear" or has_gear_kw):
-        return True, brand, cat_id, cat_label
-    if cat_id in ("driver", "fairway", "hybrid", "iron", "wedge", "putter", "shaft", "shoe", "tech") and any(
-        w in combined for w in ("new ", "launch", "release", "unveil", "announce", "introduce", "first look", "2026", "2025", "review", "spotted")
+    headline = title.lower()
+    combined = f"{headline} {summary.lower()}"
+    if any(_matches_pattern(headline, bad) for bad in EXCLUDE_KEYWORDS) or re.search(
+        r"\b(museum|game tips|golf tips|swing tips|lessons?|drills?|how to (?:hit|swing|play|fix)|podcast|acquisitions)\b", headline
     ):
-        return True, brand or "综合新品", cat_id, cat_label
-    return False, None, cat_id, cat_label
+        return False, None, "gear", "装备"
+    if re.search(r"\b(witb|what.s in (?:the|my|his|her) bag|winning bag)\b", headline):
+        return True, "多品牌", "witb", "球员球包"
+    brand = detect_brand(headline) or detect_brand(combined)
+    category, label = detect_category(headline)
+    if category == "gear":
+        category, label = detect_category(summary.lower())
+        if not re.search(r"\b(review|test|experiment|gear|equipment|unveils?|introduces?|launches?|first look|new)\b", headline):
+            return False, None, category, label
+    return category != "gear", brand or "综合装备", category, label
 
 
 def download_gear_image(img_url: str, slug: str) -> str | None:
@@ -276,8 +264,8 @@ def download_gear_image(img_url: str, slug: str) -> str | None:
 
 def translate_with_ollama(title_en: str, summary_en: str, brand: str, category_label: str, model: str) -> tuple[str, str] | None:
     prompt = (
-        "你是资深高尔夫球具与高球电子编辑。请将下面这条英文高尔夫球具/杆身/球鞋/高球电子新品资讯翻译并精编为专业中文，返回严格 JSON："
-        '{"titleZh":"中文标题(28字以内，保留英文型号如Qi4D/GT3/Ventus/Approach S72/TrackMan)","summaryZh":"中文技术要点摘要(70-110字，突出材质、配重、杆身、传感测距或核心技术卖点)"}。\n'
+        "翻译成中文，只输出 JSON。不可编造参数、评价或新品发布。保留型号。driver 是一号木，launch monitor 是击球监测仪。"
+        '{"titleZh":"中文标题","summaryZh":"一句中文摘要"}。\n'
         f"品牌: {brand}\n品类: {category_label}\n英文标题: {title_en}\n英文摘要: {summary_en[:600]}"
     )
     payload = json.dumps(
@@ -295,7 +283,7 @@ def translate_with_ollama(title_en: str, summary_en: str, brand: str, category_l
         headers={"Content-Type": "application/json"},
     )
     try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
+        with urllib.request.urlopen(req, timeout=120) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         raw_out = (data.get("response") or "").strip()
         m = re.search(r"\{.*\}", raw_out, flags=re.S)
@@ -306,20 +294,9 @@ def translate_with_ollama(title_en: str, summary_en: str, brand: str, category_l
         s_zh = str(parsed.get("summaryZh") or "").strip()
         if t_zh and s_zh:
             return t_zh[:80], s_zh[:220]
-    except Exception:
-        return None
+    except Exception as exc:
+        print(f"[WARN] Gear translator: {type(exc).__name__}", file=sys.stderr)
     return None
-
-
-def fallback_chinese(title_en: str, summary_en: str, brand: str, category_label: str) -> tuple[str, str]:
-    clean_t = title_en.strip()
-    title_zh = f"【{brand} · {category_label}】{clean_t}"
-    snippet = summary_en.strip()
-    if len(snippet) > 155:
-        snippet = snippet[:152].rstrip(" ,.;:") + "..."
-    if not snippet:
-        snippet = f"{brand} 最新 {category_label} 装备资讯，点击查看原文完整技术拆解与实测参数。"
-    return title_zh, snippet
 
 
 def load_existing_cache() -> dict[str, dict]:
@@ -339,6 +316,9 @@ def main() -> int:
     parser.add_argument("--model", default="qwen3.5:9b")
     args = parser.parse_args()
 
+    if not args.use_ollama:
+        print("[SKIP] Keeping the Chinese edition until local translation runs.")
+        return 0
     existing_by_url = load_existing_cache()
     raw_candidates: list[dict] = []
     seen_urls: set[str] = set()
@@ -415,50 +395,36 @@ def main() -> int:
 
     # Sort newest first and cap to max_items
     raw_candidates.sort(key=lambda x: x["pubDt"], reverse=True)
-    selected = raw_candidates[: args.max_items]
+    selected = unique(raw_candidates)[: args.max_items]
+    failed = 0
 
     final_items: list[dict] = []
     kept_image_files: set[str] = set()
+    pending_images = {}
 
     for entry in selected:
         slug = hashlib.sha1(entry["url"].encode("utf-8")).hexdigest()[:12]
         cached = existing_by_url.get(entry["url"])
 
-        # Reuse cached Ollama translation if it already has Chinese summary (no 【Brand】 fallback prefix)
-        title_zh = ""
-        summary_zh = ""
-        if cached and cached.get("titleZh") and not str(cached["titleZh"]).startswith("【"):
-            title_zh = cached["titleZh"]
-            summary_zh = cached.get("summaryZh", "")
-        elif args.use_ollama:
-            translated = translate_with_ollama(
-                entry["titleEn"],
-                entry["summaryEn"],
-                entry["brand"],
-                entry["categoryLabel"],
-                args.model,
-            )
-            if translated:
-                title_zh, summary_zh = translated
+        bag = bag_summary(entry["titleEn"], entry["summaryEn"]) if entry["category"] == "witb" else None
+        if bag:
+            title_zh, summary_zh = bag
+        elif (cached and translated(cached) and cached["titleEn"] == entry["titleEn"]
+                and cached["category"] == entry["category"]):
+            title_zh, summary_zh = cached["titleZh"], cached["summaryZh"]
+        else:
+            for attempt in range(2):
+                result = translate_with_ollama(entry["titleEn"], entry["summaryEn"][:600 if attempt == 0 else 180],
+                                               entry["brand"], entry["categoryLabel"], args.model)
+                if result and translated(dict(titleZh=result[0], summaryZh=result[1], titleEn=entry["titleEn"])):
+                    title_zh, summary_zh = result
+                    break
+                print(f"[WARN] Gear translation {slug} attempt {attempt + 1} failed.", file=sys.stderr)
+            else:
+                failed += 1
+                continue
 
-        if not title_zh or not summary_zh:
-            title_zh, summary_zh = fallback_chinese(
-                entry["titleEn"],
-                entry["summaryEn"],
-                entry["brand"],
-                entry["categoryLabel"],
-            )
-
-        local_img = None
-        if cached and cached.get("image"):
-            existing_path = ROOT_DIR / "public" / cached["image"]
-            if existing_path.exists():
-                local_img = cached["image"]
-        if not local_img and entry["imgUrl"]:
-            local_img = download_gear_image(entry["imgUrl"], slug)
-        if local_img:
-            kept_image_files.add(Path(local_img).name)
-
+        pending_images[entry["url"]] = (slug, entry["imgUrl"])
         myt_dt = entry["pubDt"].astimezone(dt.timezone(dt.timedelta(hours=8)))
         final_items.append(
             {
@@ -472,20 +438,22 @@ def main() -> int:
                 "publishedAt": myt_dt.strftime("%Y-%m-%d"),
                 "source": entry["source"],
                 "url": entry["url"],
-                **({"image": local_img} if local_img else {}),
             }
         )
 
-    # Preserve existing items if network totally failed
-    if not final_items and existing_by_url:
-        print("[WARN] No new gear items fetched; keeping existing cache.", file=sys.stderr)
-        return 0
+    if failed or len(final_items) < min(3, args.max_items) or not all(map(translated, final_items)):
+        print(f"[ERROR] Untranslated gear: {failed}, usable: {len(final_items)}. Keeping previous edition.", file=sys.stderr)
+        return 1
 
-    # Prune stale gear images no longer referenced
-    if PUBLIC_GEAR_DIR.exists():
-        for file_path in PUBLIC_GEAR_DIR.iterdir():
-            if file_path.is_file() and file_path.name not in kept_image_files:
-                file_path.unlink(missing_ok=True)
+    # Only touch image files once the complete Chinese edition has passed validation.
+    for row in final_items:
+        slug, url = pending_images[row["url"]]
+        image = existing_by_url.get(row["url"], {}).get("image")
+        if not image or not (ROOT_DIR / "public" / image).is_file():
+            image = download_gear_image(url, slug) if url else None
+        if image:
+            row["image"] = image
+            kept_image_files.add(Path(image).name)
 
     now_myt = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M MYT")
     payload = {
@@ -493,7 +461,11 @@ def main() -> int:
         "sourceCount": active_sources or len(RSS_FEEDS),
         "items": final_items,
     }
-    OUTPUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    publish(OUTPUT_JSON, payload)
+    for old in existing_by_url.values():
+        image = old.get("image", "")
+        if re.fullmatch(r"gear/[a-f0-9]{12}\.(?:jpg|png|webp)", image) and Path(image).name not in kept_image_files:
+            (ROOT_DIR / "public" / image).unlink(missing_ok=True)
     print(f"[OK] Saved {len(final_items)} gear releases ({len(kept_image_files)} local images) -> {OUTPUT_JSON}")
     return 0
 
