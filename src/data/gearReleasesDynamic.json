@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24 06:37 MYT",
+  "updatedAt": "2026-12-24 09:33 MYT",
   "sourceCount": 5,
   "items": [
     {
@@ -104,19 +104,6 @@
       "image": "gear/35970a2f6ac1.webp"
     },
     {
-      "id": "gear-6ecbecc0094c",
-      "brand": "综合新品",
-      "category": "wedge",
-      "categoryLabel": "挖起杆",
-      "titleZh": "新一代挖起杆重塑短杆技术，告别混乱击球",
-      "titleEn": "My short game is a mess. This wedge has given me hope",
-      "summaryZh": "针对切球难题优化设计，通过精准配重与改进重心配置，显著提升短距离击球稳定性与精准度。新挖起杆采用轻量化杆身材料，结合创新面型结构，帮助球员快速改善chipper表现，实现更流畅的击球轨迹与更高得分效率，适合追求技术进阶的高尔夫爱好者。",
-      "publishedAt": "2026-12-22",
-      "source": "Golf.com",
-      "url": "https://golf.com/gear/wedges/short-game-mess-wedge-hope/",
-      "image": "gear/6ecbecc0094c.webp"
-    },
-    {
       "id": "gear-ef229f297aab",
       "brand": "综合新品",
       "category": "wedge",
@@ -193,6 +180,18 @@
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791476/steve-stricker-witb-2026-december/",
       "image": "gear/c208939f1046.jpg"
+    },
+    {
+      "id": "gear-20ffe77c4d36",
+      "brand": "Mizuno",
+      "category": "putter",
+      "categoryLabel": "推杆",
+      "titleZh": "【Mizuno · 推杆】Inside the Skins Game with ShipSticks co-founder Jonathan Marsico + Mizuno & Takomo Putter Reviews",
+      "titleEn": "Inside the Skins Game with ShipSticks co-founder Jonathan Marsico + Mizuno & Takomo Putter Reviews",
+      "summaryZh": "ShipSticks Co-Founder Jonathan Marsico joins the podcast to share behind-the-scenes stories from caddying at the 2026 Skins Game, breaking down the deci...",
+      "publishedAt": "2026-12-21",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791438/inside-the-skins-game-with-shipsticks-co-founder-jonathan-marsico-mizuno-takomo-putter-reviews/"
     }
   ]
 }
