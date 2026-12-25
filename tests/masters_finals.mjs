@@ -72,6 +72,8 @@ for (let mask = 0; mask < 63; mask++) {
   for (const t of partial.teams) {
     assert.equal(t.total, null);
     assert.equal(t.back, null);
+    assert.equal(t.backNet, null);
+    assert.equal(t.frontNet, null);
     assert.equal(t.rank, null);
   }
   assert.doesNotMatch(finalsReport(partial).split('LJ')[0], /受罚|免罚|冠军/);
@@ -81,14 +83,35 @@ for (const front9 of [0, 24, 96, 32.5, null, NaN]) {
 }
 assert.equal(calculateFinals([...fixture, fixture[0]]).complete, false);
 
-// Same team net. Back nine sum decides, never the team name or insertion order.
-const teamTie = cards([66, 72, 75, 79, 74, 80]);
+// Team tie-breaker: total net -> back9 net (back9 - hcp/2) -> front9 net -> team handicap.
+// clt+jhm (hcp 12) vs jmh+csl (hcp 12) both total 146, backNet 66, frontNet 80, handicap 12 -> genuine tie.
+const teamTie = cards([76, 72, 73, 73, 74, 80], [36, 36, 35, 37, 36, 41]);
 assert.match(calculateFinals(teamTie).summary, /团队榜首.*待裁定/);
 teamTie[1].back9--;
 teamTie[1].front9++;
 assert.equal(calculateFinals(teamTie).teams[0].id, 'clt-jhm');
+// adx+lmz (hcp 22) vs clt+jhm (hcp 12) tied on total (146), backNet (66), frontNet (80): lower team handicap wins.
+const teamHcpTie = cards([66, 72, 75, 79, 74, 80], [36, 36, 36, 36, 36, 41]);
+assert.equal(calculateFinals(teamHcpTie).teams[0].id, 'clt-jhm');
+
+// Individual tie-breaker: net -> back9 net (half handicap, e.g. JMH 2.5) -> front9 net -> handicap.
+// ADX (hcp 0, front 40, back 35 -> net 75, backNet 35) vs JMH (hcp 5, front 43, back 37 -> net 75, backNet 34.5): JMH wins.
+const adxVsJmh = calculateFinals(cards([75, 78, 75, 79, 80, 81], [35, 38, 37, 40, 42, 46]));
+assert.deepEqual(adxVsJmh.players.slice(0, 2).map((p) => p.id), ['jmh', 'adx']);
+assert.equal(adxVsJmh.players[0].backNet, 34.5);
+assert.equal(adxVsJmh.players[1].backNet, 35);
+
+// Tied on net (75), backNet (35), frontNet (40): ADX (hcp 0) beats CLT (hcp 12) on handicap.
+const hcpTie = calculateFinals(cards([75, 78, 79, 80, 75, 82], [35, 38, 39, 40, 41, 46]));
+assert.deepEqual(hcpTie.players.slice(0, 2).map((p) => p.id), ['adx', 'clt']);
+assert.equal(hcpTie.players[0].backNet, 35);
+assert.equal(hcpTie.players[1].backNet, 35);
+assert.equal(hcpTie.players[0].frontNet, 40);
+assert.equal(hcpTie.players[1].frontNet, 40);
+
+// Three-way net tie broken by half-handicap back9 net: clt (34-6=28) < csl (33-3.5=29.5) < jmh (34-2.5=31.5).
 const individual = calculateFinals(cards([75, 78, 74, 74, 74, 79], [38, 38, 34, 33, 34, 40]));
-assert.deepEqual(individual.players.slice(0, 3).map((p) => p.id), ['csl', 'jmh', 'clt']);
+assert.deepEqual(individual.players.slice(0, 3).map((p) => p.id), ['clt', 'csl', 'jmh']);
 const cutoff = calculateFinals(cards([73, 73, 68, 70, 78, 79]));
 assert.equal(cutoff.complete, false);
 assert.deepEqual(cutoff.players.filter((p) => p.result === '待裁定').map((p) => p.id), ['adx','jhm']);
@@ -125,7 +148,7 @@ for (const viewer of ['jmh', 'lmz', 'lj']) {
 const waiting = render([...fixture.slice(1), guest], 'lmz');
 assert.match(waiting, /交卡进度.*等待交齐.*已交卡 5\/6/);
 assert.doesNotMatch(waiting, /名次|第[0-9]+名|暂榜|冠军免罚|净杆榜/);
-assert.doesNotMatch(waiting, /总杆 60|后九合计 [0-9]|<table|净杆和|<td/);
+assert.doesNotMatch(waiting, /总杆 60|后九净 [0-9]|前九净 [0-9]|<table|净杆和|<td/);
 for (const viewer of ['jmh', 'lj', undefined]) {
   const privatePage = render([...fixture.slice(1), guest], viewer);
   assert.doesNotMatch(privatePage, /总杆 60|<table|<td/);

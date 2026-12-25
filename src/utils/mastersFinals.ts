@@ -53,8 +53,11 @@ export function calculateFinals(scores: MastersScoreEntry[], submittedIds: CoreM
     const card = cards.length === 1 && validNine(cards[0].front9) && validNine(cards[0].back9)
       ? cards[0] : null;
     const gross = card ? card.front9 + card.back9 : null;
+    const halfHandicap = HANDICAPS[id] / 2;
     return {
       id, handicap: HANDICAPS[id], front: card?.front9 ?? null, back: card?.back9 ?? null,
+      frontNet: card ? card.front9 - halfHandicap : null,
+      backNet: card ? card.back9 - halfHandicap : null,
       gross, net: gross === null ? null : gross - HANDICAPS[id],
       result: card ? '已交卡' : cards.length ? '需核对' : submittedIds.includes(id) ? '已交卡' : '待交卡',
     };
@@ -62,21 +65,32 @@ export function calculateFinals(scores: MastersScoreEntry[], submittedIds: CoreM
   const allSubmitted = rows.every((p) => p.net !== null);
   // Status IDs alone never release a board. Do not even compute team totals from partial cards.
   const visible = allSubmitted ? rows : rows.map((row) => ({
-    ...row, front: null, back: null, gross: null, net: null,
+    ...row, front: null, back: null, frontNet: null, backNet: null, gross: null, net: null,
   }));
   const players = ranked(visible, allSubmitted,
-    (a, b) => a.net! - b.net! || a.back! - b.back! || a.handicap - b.handicap);
+    (a, b) =>
+      a.net! - b.net! ||
+      a.backNet! - b.backNet! ||
+      a.frontNet! - b.frontNet! ||
+      a.handicap - b.handicap);
   const teams = ranked(FINAL_CONFIG.teams.map(({ id, name, members }) => {
     const [a, b] = members.map((member) => players.find((p) => p.id === member)!);
     const total = a.net !== null && b.net !== null ? a.net + b.net : null;
     const back = a.back !== null && b.back !== null ? a.back + b.back : null;
+    const frontNet = a.frontNet !== null && b.frontNet !== null ? a.frontNet + b.frontNet : null;
+    const backNet = a.backNet !== null && b.backNet !== null ? a.backNet + b.backNet : null;
+    const handicap = a.handicap + b.handicap;
     return {
-      id, names: name, members, total, back, champion: false,
+      id, names: name, members, total, back, frontNet, backNet, handicap, champion: false,
       breakdown: total === null
         ? `${a.id.toUpperCase()} 让 ${a.handicap} · ${b.id.toUpperCase()} 让 ${b.handicap} · 已交卡 ${Number(a.result === '已交卡') + Number(b.result === '已交卡')}/2`
-        : `${a.net} + ${b.net} · 后九合计 ${back}`,
+        : `${a.net} + ${b.net} · 后九净 ${backNet} · 前九净 ${frontNet}`,
     };
-  }), allSubmitted, (a, b) => a.total! - b.total! || a.back! - b.back!);
+  }), allSubmitted, (a, b) =>
+    a.total! - b.total! ||
+    a.backNet! - b.backNet! ||
+    a.frontNet! - b.frontNet! ||
+    a.handicap - b.handicap);
 
   const board = { players, teams, allSubmitted, complete: false };
   if (!allSubmitted) {
@@ -86,7 +100,7 @@ export function calculateFinals(scores: MastersScoreEntry[], submittedIds: CoreM
     return { ...board, summary: `已交卡 ${players.length - missing.length}/6 · ${progress}交齐前成绩保密，六人交齐后一次公布成绩和排名。` };
   }
   if (teams[1].rank === 1) {
-    return { ...board, summary: '团队榜首的净杆和与后九合计均相同，冠军及奖罚待裁定。' };
+    return { ...board, summary: '团队榜首的净杆和、后九净杆、前九净杆与让杆合计均相同，冠军及奖罚待裁定。' };
   }
 
   const winner = teams[0];
@@ -129,7 +143,7 @@ export function finalsReport(board: ReturnType<typeof calculateFinals>) {
     '', '个人净杆',
     ...board.players.map((p) => p.net === null
       ? `${p.id.toUpperCase()} · ${p.result}`
-      : `${place(p.rank)}${p.id.toUpperCase()} · ${p.gross} − ${p.handicap} = ${p.net}（后九 ${p.back}）· ${p.result}`),
+      : `${place(p.rank)}${p.id.toUpperCase()} · ${p.gross} − ${p.handicap} = ${p.net}（后九净 ${p.backNet} / 前九净 ${p.frontNet}）· ${p.result}`),
     '', 'LJ 同场，不计排名与奖罚。',
   ];
   return lines.join('\n');

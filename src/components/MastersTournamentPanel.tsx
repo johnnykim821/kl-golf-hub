@@ -60,7 +60,7 @@ export function MastersTournamentPanel({
         </div>
         <p className="mt-3 text-sm font-semibold text-[#F4E3B2]">6 人参赛 · 3 支双人队 · LJ 同场打球，不计排名及奖罚</p>
         <p className="mt-2 text-sm leading-relaxed">个人净杆 = 总杆 − 让杆。团队按两人净杆之和从低到高排名。冠军队两人免罚，其余四人中个人排名靠后的三人受罚。</p>
-        <p className="mt-1 text-xs leading-relaxed text-[#D1E4D9]">同净杆先比后九，再比让杆，均为低者优先。团队同分比两人后九合计。仍同分且影响奖罚时待裁定。</p>
+        <p className="mt-1 text-xs leading-relaxed text-[#D1E4D9]">同净杆先比后九净杆（后九 − 让杆一半），仍同再比前九净杆（前九 − 让杆一半），再同则比让杆数，均为低者优先。团队同分同理按两人净杆合计依次比较。仍同分且影响奖罚时待裁定。</p>
       </div>
       <div className="space-y-5 p-3 sm:p-5">
         <MastersTeeTimes />

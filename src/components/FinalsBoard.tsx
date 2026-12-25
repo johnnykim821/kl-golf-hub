@@ -9,6 +9,8 @@ export interface BoardProps {
     handicap: number;
     front: number | null;
     back: number | null;
+    frontNet?: number | null;
+    backNet?: number | null;
     gross: number | null;
     net: number | null;
     result: string;
@@ -166,10 +168,16 @@ export function FinalsBoard(props: BoardProps) {
                     {player.id.toUpperCase()}
                   </td>
                   <td className="py-2 px-1.5 text-right text-[#0E3B2B]/85 whitespace-nowrap">
-                    {formatNum(player.front)}
+                    <div>{formatNum(player.front)}</div>
+                    {player.frontNet != null && (
+                      <div className="text-[10px] text-[#0E3B2B]/55">净{player.frontNet}</div>
+                    )}
                   </td>
                   <td className="py-2 px-1.5 text-right text-[#0E3B2B]/85 whitespace-nowrap">
-                    {formatNum(player.back)}
+                    <div>{formatNum(player.back)}</div>
+                    {player.backNet != null && (
+                      <div className="text-[10px] text-[#0E3B2B]/55">净{player.backNet}</div>
+                    )}
                   </td>
                   <td className="py-2 px-1.5 text-right text-[#0E3B2B]/85 whitespace-nowrap">
                     {formatNum(player.gross)}
