@@ -442,12 +442,40 @@ export interface WorldRankingEntry {
   change?: string;
 }
 
+export interface TglMatch {
+  id: number;
+  away: string;
+  home: string;
+  start?: string;
+  dateET?: string;
+  score?: [number, number];
+  stage?: string;
+}
+
+export interface TglSeason {
+  year: number;
+  asOf: string;
+  teams: {
+    rank: number;
+    code: string;
+    name: string;
+    played: number;
+    points: number;
+    won: number;
+    lost: number;
+    otLost: number;
+    holesWon: number;
+  }[];
+  matches: TglMatch[];
+}
+
 export interface RankingsData {
   updatedAt: string;
   updatedBy: string;
   menRankingAsOf: string;
   womenRankingAsOf: string;
   tours: TourData[];
+  tgl?: TglSeason[];
   menWorldRanking: WorldRankingEntry[];
   menChinaOutsideTop100?: WorldRankingEntry[];
   womenWorldRanking: WorldRankingEntry[];

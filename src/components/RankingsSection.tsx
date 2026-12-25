@@ -44,6 +44,7 @@ import {
   type ResolvedPlayerProfile,
 } from '../services/playerProfileService';
 import { PlayerProfileModal } from './PlayerProfileModal';
+import { TglLeague } from './TglLeague';
 import { acquireDesktopScrollLock } from '../utils/scrollLock';
 import { scrollToElementBelowHeader } from '../utils/scrollToElement';
 
@@ -143,7 +144,7 @@ function eventNamesOverlap(a: string, b: string): boolean {
   return na === nb || na.includes(nb) || nb.includes(na);
 }
 
-type RankingsSubTab = TourId | 'MEN_WORLD' | 'WOMEN_WORLD';
+type RankingsSubTab = TourId | 'TGL' | 'MEN_WORLD' | 'WOMEN_WORLD';
 
 export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSectionProps) {
   // Only global tours (PGA / DP World Tour / LPGA); GTOUR & WGTOUR live in their own dedicated tab!
@@ -154,6 +155,7 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
 
   const [activeSubTab, setActiveSubTab] = useState<RankingsSubTab>('PGA');
   const isWorldTab = activeSubTab === 'MEN_WORLD' || activeSubTab === 'WOMEN_WORLD';
+  const isTourTab = !isWorldTab && activeSubTab !== 'TGL';
   const [worldFilter, setWorldFilter] = useState<'ALL' | 'FAVORITES' | 'CHINA'>('ALL');
   const [worldSearch, setWorldSearch] = useState('');
 
@@ -304,7 +306,7 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
   }, []);
 
   useEffect(() => {
-    if (isWorldTab || !activeTour) return;
+    if (!isTourTab || !activeTour) return;
     setSelectedBoardIdx(0);
     setShowAllLeaders(false);
     setShowOffSeasonFinalBoard(false);
@@ -313,7 +315,7 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
       void refreshLiveBoard(activeTour);
     }, 60000);
     return () => window.clearInterval(intervalId);
-  }, [isWorldTab, activeTour, refreshLiveBoard]);
+  }, [isTourTab, activeTour, refreshLiveBoard]);
 
   const activeBoards = liveBoardsByTour[activeTour.id] ?? activeTour.liveTournaments ?? [];
   const activeBoard = activeBoards[selectedBoardIdx] ?? activeBoards[0] ?? null;
@@ -438,13 +440,13 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F0EC] px-3 py-1 text-xs font-bold text-[#0E3B2B]">
               <Globe className="h-3.5 w-3.5 text-[#14533C]" />
-              <span>全球三大巡回赛 · 世界排名中心</span>
+              <span>巡回赛 · 团队联赛 · 世界排名</span>
             </div>
             <h2 className="mt-2 text-xl font-bold text-[#0E3B2B] sm:text-2xl">
-              PGA / 欧巡 / LPGA 赛事与世界排名
+              PGA / 欧巡 / LPGA / TGL 赛事与世界排名
             </h2>
             <p className="mt-1 text-xs text-[#54685D]">
-              实时赛事领先榜每 60 秒自动刷新；点击任意已完赛或即将开赛卡片可查看完整排名与参赛选手名单
+              巡回赛实时领先榜每 60 秒刷新，TGL 球队积分和赛程每日同步。
             </p>
           </div>
           <div className="rounded-xl border border-[#C59B42]/40 bg-[#FAF7EE] px-3.5 py-2.5 text-left text-xs md:text-right">
@@ -488,6 +490,19 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
                 </button>
               );
             })}
+
+            <button
+              type="button"
+              aria-pressed={activeSubTab === 'TGL'}
+              onClick={() => setActiveSubTab('TGL')}
+              className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-bold transition sm:px-4 ${
+                activeSubTab === 'TGL'
+                  ? 'bg-[#0E3B2B] text-[#E5C16C] shadow-sm'
+                  : 'border border-[#14533C]/15 bg-[#FAF8F2] text-[#354B40] hover:border-[#C59B42]'
+              }`}
+            >
+              TGL 联赛
+            </button>
 
             {/* Dedicated Men's & Women's World Ranking Tabs */}
             <button
@@ -540,7 +555,8 @@ export function RankingsSection({ data, currentUser, onOpenAuth }: RankingsSecti
       </div>
 
       {/* Tour Live Leaderboard + Events + Tour Standings (only when a Tour tab is active) */}
-      {!isWorldTab && (
+      {activeSubTab === 'TGL' && <TglLeague seasons={data.tgl ?? []} />}
+      {isTourTab && (
         <>
           {/* Quick-Jump Bar between 1st Block (Header/Tabs) and 2nd Block (Live/Off-season & Schedule) */}
           <div className="rounded-2xl border border-[#C59B42]/45 bg-gradient-to-r from-[#FAF7EE] via-white to-[#F4F8F5] px-3.5 py-2.5 shadow-xs sm:px-4">

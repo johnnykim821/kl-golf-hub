@@ -18,6 +18,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from tgl import sync_tgl
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 RANKINGS_JSON_PATH = ROOT_DIR / "src" / "data" / "rankings.json"
 
@@ -698,6 +700,7 @@ def main() -> int:
     if failed:
         print("[ERROR] Ranking feed failed, retained previous snapshot:", failed, file=sys.stderr)
         return 1
+    sync_tgl(data, fetch_text)
     myt = datetime.timezone(datetime.timedelta(hours=8))
     data["updatedAt"] = datetime.datetime.now(myt).strftime("%Y-%m-%d %H:%M MYT")
     RANKINGS_JSON_PATH.write_text(
