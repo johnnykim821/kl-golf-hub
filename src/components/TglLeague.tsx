@@ -5,11 +5,59 @@ import type { IndoorSectionProps } from './IndoorSection';
 import { resolveLocalPlayerProfile } from '../services/playerProfileService';
 import { scrollToElementBelowHeader } from '../utils/scrollToElement';
 import { RosterCard } from './IndoorNav';
+import { WatchLinks, type WatchLinkItem } from './WatchLinks';
 import { COUNTRY_FLAG, usePlayerCard } from './usePlayerCard';
 
-export function TglLeague({ data, currentUser, onOpenAuth }: IndoorSectionProps) {
-  const seasons = data.tgl ?? [];
-  const roster = data.tglRoster;
+const LEAGUES = {
+  tgl: { title: '男子 TGL', name: 'TGL', site: 'https://tglgolf.com' },
+  wtgl: { title: '女子 WTGL', name: 'WTGL', site: 'https://wtglgolf.com' },
+} as const;
+type League = keyof typeof LEAGUES;
+
+const CHANNELS: WatchLinkItem[] = [
+  { label: '直播排期', kind: 'watch', href: 'https://www.spotvnow.com/upcoming/6875046bd3127919ef7f6fc2' },
+  { label: '爱奇艺回看', kind: 'replay', href: 'https://sports.iqiyi.com/resource/pc/index_pc.html#/specialProgramNew/880459781' },
+  { label: 'YouTube', kind: 'youtube', href: 'https://www.youtube.com/@TGL' },
+];
+
+const FINALS: Record<League, string> = {
+  tgl: 'https://www.youtube.com/playlist?list=PLMmPzrHqSGUrSopM5Fc3byG77y0Mavqwc',
+  wtgl: 'https://www.youtube.com/watch?v=BhFoNF-Zb28',
+};
+
+// Match IDs and replay pages verified against the 2026 WTGL schedule on iQIYI Sports.
+const WTGL_REPLAYS: Record<number, string> = {
+  200: '2586kofow9g', 201: '2cvhju2xyvg', 202: '11lfrd1dumw', 205: '15i0wq0dx9o',
+};
+
+function replayUrl(league: League, year: number, match: TglMatch) {
+  const id = league === 'wtgl' && year === 2026 && match.score && WTGL_REPLAYS[match.id];
+  return id ? `https://sports.iqiyi.com/resource/pcw/play/${id}` : undefined;
+}
+
+export function TglLeague(props: IndoorSectionProps) {
+  const [league, setLeague] = useState<League>('tgl');
+  return (
+    <div className="space-y-4">
+      <div role="group" aria-label="选择联赛" className="flex gap-1 rounded-xl border border-[#14533C]/15 bg-white p-1 sm:w-fit">
+        {(['tgl', 'wtgl'] as const).map((key) => (
+          <button key={key} type="button" aria-pressed={league === key} onClick={() => setLeague(key)}
+            className={`flex-1 cursor-pointer whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-bold sm:px-7 ${
+              league === key ? 'bg-[#0E3B2B] text-[#E5C16C]' : 'text-[#354B40] hover:bg-[#E8F0EC]'
+            }`}>
+            {LEAGUES[key].title}
+          </button>
+        ))}
+      </div>
+      <LeagueBoard key={league} {...props} league={league} />
+    </div>
+  );
+}
+
+export function LeagueBoard({ data, currentUser, onOpenAuth, league }: IndoorSectionProps & { league: League }) {
+  const { name: leagueName, site } = LEAGUES[league];
+  const seasons = data[league] ?? [];
+  const roster = league === 'wtgl' ? data.wtglRoster : data.tglRoster;
   const rosterSeason = seasons.find((season) => season.year === roster?.year);
   const { handleOpenPlayerProfile, playerCard } = usePlayerCard(currentUser, onOpenAuth);
   const [selectedYear, setSelectedYear] = useState<number | null>(
@@ -48,8 +96,28 @@ export function TglLeague({ data, currentUser, onOpenAuth }: IndoorSectionProps)
 
   const activeSeason =
     seasons.find((season) => season.year === selectedYear) ?? seasons[0];
+  const replays = activeSeason.matches.flatMap((match) => {
+    const href = replayUrl(league, activeSeason.year, match);
+    return href ? [{ match, href }] : [];
+  });
   return (
     <div className="space-y-4">
+      <WatchLinks
+        links={[...CHANNELS, { label: '决赛集锦', kind: 'highlights', href: FINALS[league] }]}
+        note="直播排期以 SPOTV NOW 当地节目表为准。YouTube 为男女联赛官方频道，播放可能受地区或订阅限制。"
+      >
+        {replays.length > 0 && (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="mr-auto w-full py-1 font-bold text-[#0E3B2B] sm:w-auto">爱奇艺 · 单场回放</span>
+            {replays.map(({ match, href }) => (
+              <a key={match.id} href={href} target="_blank" rel="noopener noreferrer"
+                className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-[#FAF7EE] px-2.5 font-semibold text-[#745211] hover:underline">
+                {match.away} vs {match.home} <ArrowUpRight size={13} />
+              </a>
+            ))}
+          </div>
+        )}
+      </WatchLinks>
       <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#0E3B2B]">
         {rosterSeason && (
           <button type="button" onClick={() => scrollToElementBelowHeader('tgl-roster')}
@@ -64,20 +132,20 @@ export function TglLeague({ data, currentUser, onOpenAuth }: IndoorSectionProps)
         <span className="text-[11px] font-medium text-[#54685D] sm:ml-auto">每日同步 · {data.updatedAt}</span>
       </div>
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(20rem,1fr)]">
-        <Standings seasons={seasons} activeSeason={activeSeason} onSelect={setSelectedYear}
+        <Standings league={league} seasons={seasons} activeSeason={activeSeason} onSelect={setSelectedYear}
           rosterYear={rosterSeason?.year} />
-        <MatchList key={activeSeason.year} season={activeSeason} />
+        <MatchList league={league} key={activeSeason.year} season={activeSeason} />
       </div>
       {roster && rosterSeason && (
-        <section id="tgl-roster" aria-label="TGL 球队阵容">
+        <section id="tgl-roster" aria-label={`${leagueName} 球队阵容`}>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 pt-2">
             <div>
-              <h2 className="text-lg font-bold text-[#0E3B2B]">{roster.year} 赛季球队阵容</h2>
+              <h2 className="text-lg font-bold text-[#0E3B2B]">{roster.year} {leagueName} 球队阵容</h2>
               <p className="mt-1 text-xs text-[#54685D]">点击球员查看个人档案</p>
             </div>
-            <a href="https://tglgolf.com/players" target="_blank" rel="noopener noreferrer"
+            <a href={`${site}/players`} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-xs font-bold text-[#14533C] hover:underline">
-              TGL 官方名单 <ArrowUpRight size={14} />
+              {leagueName} 官方名单 <ArrowUpRight size={14} />
             </a>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -88,7 +156,7 @@ export function TglLeague({ data, currentUser, onOpenAuth }: IndoorSectionProps)
                   <RosterCard code={code} name={name}
                     players={members.map((member) => profiles.get(member.name)!)}
                     onPlayer={(index) => void handleOpenPlayerProfile({
-                      ...members[index], tourLabel: 'TGL', rankBadge: `TGL · ${name}`,
+                      ...members[index], tourLabel: leagueName, rankBadge: `${leagueName} · ${name}`,
                     })}
                   />
                 </div>
@@ -102,7 +170,8 @@ export function TglLeague({ data, currentUser, onOpenAuth }: IndoorSectionProps)
   );
 }
 
-function Standings({ seasons, activeSeason, onSelect, rosterYear }: {
+function Standings({ league, seasons, activeSeason, onSelect, rosterYear }: {
+  league: League;
   rosterYear?: number;
   seasons: TglSeason[];
   activeSeason: TglSeason;
@@ -122,7 +191,7 @@ function Standings({ seasons, activeSeason, onSelect, rosterYear }: {
             <div className="flex items-center gap-2 text-[#E5C16C]">
               <Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="text-xs font-semibold tracking-wide">
-                TGL 联赛排名
+                {LEAGUES[league].name} 联赛排名
               </span>
             </div>
             <h2 className="mt-1 text-base font-bold leading-snug text-white @[360px]:text-lg">
@@ -239,16 +308,17 @@ function Standings({ seasons, activeSeason, onSelect, rosterYear }: {
       </table>
       <footer className="border-t border-slate-100 bg-slate-50/70 px-3 py-2.5 text-xs text-slate-500 @[360px]:px-4">
         <p>战绩按胜、负、加时负排列。胜场积 2 分，加时负积 1 分。</p>
-        <a href="https://tglgolf.com/standings" target="_blank" rel="noopener noreferrer"
+        <a href={`${LEAGUES[league].site}/standings`} target="_blank" rel="noopener noreferrer"
           className="mt-2 inline-flex items-center gap-1 font-semibold text-[#14533C] hover:underline">
-          TGL 官方积分榜 <ArrowUpRight size={14} />
+          {LEAGUES[league].name} 官方积分榜 <ArrowUpRight size={14} />
         </a>
       </footer>
     </section>
   );
 }
 
-function MatchList({ season }: { season: TglSeason }) {
+function MatchList({ season, league }: { season: TglSeason; league: League }) {
+  const { site } = LEAGUES[league];
   const scheduled = season.matches.filter((match) => !match.score);
   const results = season.matches.filter((match) => match.score).reverse();
   const names = new Map(season.teams.map((team) => [team.code, team.name]));
@@ -257,30 +327,39 @@ function MatchList({ season }: { season: TglSeason }) {
     const date = match.start
       ? match.start.slice(0, 16).replace('T', ' ')
       : `${match.dateET} 美东 · 时间待定`;
+    const replay = replayUrl(league, season.year, match);
     return (
-      <a
-        key={match.id}
-        href={`https://tglgolf.com/match/${season.year}/${match.id}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${date} ${names.get(match.away)} ${match.score?.join(' 比 ') ?? '对阵'} ${names.get(match.home)} · 官网详情`}
-        className="flex flex-wrap items-center justify-between gap-1.5 border-t border-[#14533C]/10 px-4 py-3 text-[#0E3B2B] hover:bg-[#FAF7EE]"
-      >
-        <span className="text-xs tabular-nums text-[#54685D]">
-          {date}
-          {match.stage && match.stage !== 'Regular' && (
-            <span className="block font-semibold text-[#85631C]">{match.stage}</span>
-          )}
-        </span>
-        <span className="flex items-center gap-2 text-sm font-bold tabular-nums">
-          <span title={names.get(match.away)}>{match.away}</span>
-          <span className="min-w-9 rounded-md bg-[#E8F0EC] px-1.5 py-1 text-center text-xs">
-            {match.score?.join(' : ') ?? 'VS'}
+      <div key={match.id} className="flex flex-wrap items-center border-t border-[#14533C]/10">
+        <a
+          href={`${site}/match/${season.year}/${match.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${date} ${names.get(match.away)} ${match.score?.join(' 比 ') ?? '对阵'} ${names.get(match.home)} · 官网详情`}
+          className="flex flex-wrap items-center justify-between gap-1.5 flex-1 basis-60 px-4 py-3 text-[#0E3B2B] hover:bg-[#FAF7EE]"
+        >
+          <span className="text-xs tabular-nums text-[#54685D]">
+            {date}
+            {match.stage && match.stage !== 'Regular' && (
+              <span className="block font-semibold text-[#85631C]">{match.stage}</span>
+            )}
           </span>
-          <span className="w-8" title={names.get(match.home)}>{match.home}</span>
-          <ArrowUpRight size={14} className="text-[#64786D]" />
-        </span>
-      </a>
+          <span className="flex items-center gap-2 text-sm font-bold tabular-nums">
+            <span title={names.get(match.away)}>{match.away}</span>
+            <span className="min-w-9 rounded-md bg-[#E8F0EC] px-1.5 py-1 text-center text-xs">
+              {match.score?.join(' : ') ?? 'VS'}
+            </span>
+            <span className="w-8" title={names.get(match.home)}>{match.home}</span>
+            <ArrowUpRight size={14} className="text-[#64786D]" />
+          </span>
+        </a>
+        {replay && (
+          <a href={replay} target="_blank" rel="noopener noreferrer"
+            aria-label={`${match.away} 对 ${match.home} 爱奇艺回放`}
+            className="mx-3 my-1 rounded-lg bg-[#FAF7EE] px-3 py-2 text-xs font-bold text-[#745211] hover:underline">
+            回放 ↗
+          </a>
+        )}
+      </div>
     );
   }
 
@@ -311,12 +390,18 @@ function MatchList({ season }: { season: TglSeason }) {
         </h3>
         <p className="mt-1 text-xs text-[#54685D]">吉隆坡时间（MYT） · 点击对阵查看官方详情</p>
       </header>
+      <div className="flex flex-wrap gap-x-4 gap-y-2 px-4 pb-3 text-xs font-bold text-[#14533C]">
+        <a href={`${site}/how-to-watch`} target="_blank" rel="noopener noreferrer" className="hover:underline">各地转播平台 ↗</a>
+        {league === 'tgl' && (
+          <a href={`${site}/videos`} target="_blank" rel="noopener noreferrer" className="hover:underline">官方视频库 ↗</a>
+        )}
+      </div>
       {group('赛程', scheduled)}
       {group('赛果', results)}
       {!season.matches.length && <p className="px-4 pb-4 text-sm text-[#54685D]">本赛季仅收录常规赛积分榜。</p>}
       <footer className="flex gap-4 border-t border-[#14533C]/10 p-4 text-xs font-semibold text-[#14533C]">
-        <a href="https://tglgolf.com/schedule" target="_blank" rel="noopener noreferrer" className="hover:underline">官方赛程 ↗</a>
-        <a href="https://tglgolf.com/results" target="_blank" rel="noopener noreferrer" className="hover:underline">官方赛果 ↗</a>
+        <a href={`${site}/schedule`} target="_blank" rel="noopener noreferrer" className="hover:underline">官方赛程 ↗</a>
+        <a href={`${site}/results`} target="_blank" rel="noopener noreferrer" className="hover:underline">官方赛果 ↗</a>
       </footer>
     </section>
   );

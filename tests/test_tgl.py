@@ -84,12 +84,12 @@ class TglTest(unittest.TestCase):
                     if url.endswith("/schedule"):
                         return fixtures(match(2), dict(match(3), teams=[]))
                     return None
-                tgl.sync_tgl(data, fetch)
+                tgl.sync_league(data, fetch, "tgl")
                 self.assertEqual(data["tgl"], self.seasons)
 
     def test_results_failure_does_not_block_standings(self):
         data = dict(tgl=self.seasons)
-        tgl.sync_tgl(data, lambda u: board(table(2027, 1)) if u.endswith("/standings") else None)
+        tgl.sync_league(data, lambda u: board(table(2027, 1)) if u.endswith("/standings") else None, "tgl")
         self.assertEqual(data["tgl"][0]["teams"][0]["points"], 2)
 
     def test_only_current_roster_and_no_duplicates_or_wrong_team(self):
@@ -130,6 +130,20 @@ class TglTest(unittest.TestCase):
     def test_missing_roster_does_not_erase_saved_roster_or_block_scores(self):
         roster = dict(year=2027, teams={"AA": [dict(name="Demo One", country="USA")]})
         data = dict(tgl=self.seasons, tglRoster=deepcopy(roster))
-        tgl.sync_tgl(data, lambda u: board(table(2027, 1)) if u.endswith("/standings") else None)
+        tgl.sync_league(data, lambda u: board(table(2027, 1)) if u.endswith("/standings") else None, "tgl")
         self.assertEqual(data["tglRoster"], roster)
         self.assertEqual(data["tgl"][0]["teams"][0]["points"], 2)
+
+    def test_combined_results_are_isolated_and_preserve_playoffs(self):
+        data = {"tgl": deepcopy(self.seasons), "wtgl": deepcopy(self.seasons)}
+        final = dict(match(290, True), matchType="Championship")
+        tgl.add_matches(fixtures(final, results=True), data["wtgl"], True)
+        combined = fixtures(match(1, True), match(2))
+        for _ in range(2):
+            tgl.sync_tgl(data, lambda url: combined if url.startswith("https://wtglgolf.com/") else None)
+        self.assertEqual(data["tgl"], self.seasons)
+        rows = {m["id"]: m for m in data["wtgl"][0]["matches"]}
+        self.assertEqual(set(rows), {1, 2, 290})
+        self.assertEqual(rows[1]["score"], [5, 0])
+        self.assertNotIn("score", rows[2])
+        self.assertEqual(rows[290]["stage"], "Championship")

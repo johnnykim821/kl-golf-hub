@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25 09:25 MYT",
+  "updatedAt": "2026-12-25 09:43 MYT",
   "profiles": {
     "a-lim-kim": {
       "slug": "a-lim-kim",
@@ -352,6 +352,25 @@
         "美国",
         "PGA Tour",
         "榜单球星"
+      ]
+    },
+    "albane-valenzuela": {
+      "slug": "albane-valenzuela",
+      "nameEn": "Albane Valenzuela",
+      "nameZh": "",
+      "country": "SUI",
+      "countryZh": "瑞士",
+      "tour": "LPGA Tour / WTGL",
+      "dob": "1997-12-17",
+      "heightCm": "175 cm",
+      "turnedPro": "2019",
+      "recentFormZh": "",
+      "hasLocalPhoto": true,
+      "espnId": "",
+      "lastSynced": "2026-12-25",
+      "bioZh": "曾在斯坦福大学效力，曾代表瑞士参加多届奥运会",
+      "tags": [
+        "WTGL"
       ]
     },
     "alejandro-del-rey": {
@@ -2653,6 +2672,25 @@
         "榜单球星"
       ]
     },
+    "danielle-kang": {
+      "slug": "danielle-kang",
+      "nameEn": "Danielle Kang",
+      "nameZh": "",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "LPGA Tour / WTGL",
+      "dob": "1992-10-20",
+      "heightCm": "168 cm",
+      "turnedPro": "2012",
+      "recentFormZh": "",
+      "hasLocalPhoto": true,
+      "espnId": "",
+      "lastSynced": "2026-12-25",
+      "bioZh": "两度赢得美国女子业余锦标赛冠军，2017年赢得 KPMG 女子PGA 锦标赛，获得首个大满贯冠军。",
+      "tags": [
+        "WTGL"
+      ]
+    },
     "danlin-cai": {
       "slug": "danlin-cai",
       "nameEn": "Danlin Cai",
@@ -3494,9 +3532,9 @@
       "heightCm": "168 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #15（3.53分）",
-      "hasLocalPhoto": false,
+      "hasLocalPhoto": true,
       "espnId": "8087",
-      "lastSynced": "2026-12-06"
+      "lastSynced": "2026-12-25"
     },
     "gary-woodland": {
       "slug": "gary-woodland",
@@ -6222,6 +6260,25 @@
         "榜单球星"
       ]
     },
+    "kiara-romero": {
+      "slug": "kiara-romero",
+      "nameEn": "Kiara Romero",
+      "nameZh": "",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "LPGA Tour / WTGL",
+      "dob": "2006-03-07",
+      "heightCm": "178 cm",
+      "turnedPro": "2026",
+      "recentFormZh": "",
+      "hasLocalPhoto": true,
+      "espnId": "",
+      "lastSynced": "2026-12-25",
+      "bioZh": "加州圣何塞人，曾获2025年度马克·H·麦科马克奖，2026年转为职业选手",
+      "tags": [
+        "WTGL"
+      ]
+    },
     "kiradech-aphibarnrat": {
       "slug": "kiradech-aphibarnrat",
       "nameEn": "Kiradech Aphibarnrat",
@@ -6548,6 +6605,25 @@
         "中国",
         "LPGA",
         "榜单球星"
+      ]
+    },
+    "lexi-thompson": {
+      "slug": "lexi-thompson",
+      "nameEn": "Lexi Thompson",
+      "nameZh": "",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "LPGA Tour / WTGL",
+      "dob": "1995-02-10",
+      "heightCm": "183 cm",
+      "turnedPro": "2010",
+      "recentFormZh": "",
+      "hasLocalPhoto": true,
+      "espnId": "",
+      "lastSynced": "2026-12-25",
+      "bioZh": "12岁打入美国女子公开赛，15岁转为职业球员，16岁赢得首个LPGA巡回赛",
+      "tags": [
+        "WTGL"
       ]
     },
     "li-linqiang": {
@@ -7841,6 +7917,25 @@
         "长铁杆高手"
       ]
     },
+    "megan-khang": {
+      "slug": "megan-khang",
+      "nameEn": "Megan Khang",
+      "nameZh": "",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "LPGA Tour / WTGL",
+      "dob": "1997-10-23",
+      "heightCm": "155 cm",
+      "turnedPro": "2016",
+      "recentFormZh": "",
+      "hasLocalPhoto": true,
+      "espnId": "",
+      "lastSynced": "2026-12-25",
+      "bioZh": "梅根·康被父亲介绍到高尔夫运动中，十几岁就转为职业选手，在多年的出色表现后，于2023年获得了她梦寐以求的第一个LPGA冠军。",
+      "tags": [
+        "WTGL"
+      ]
+    },
     "meidan-long": {
       "slug": "meidan-long",
       "nameEn": "Meidan LONG",
@@ -8046,6 +8141,25 @@
         "美国",
         "PGA Tour",
         "榜单球星"
+      ]
+    },
+    "michelle-wie-west": {
+      "slug": "michelle-wie-west",
+      "nameEn": "Michelle Wie West",
+      "nameZh": "",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "LPGA Tour / WTGL",
+      "dob": "1989-10-11",
+      "heightCm": "183 cm",
+      "turnedPro": "2005",
+      "recentFormZh": "",
+      "hasLocalPhoto": true,
+      "espnId": "",
+      "lastSynced": "2026-12-25",
+      "bioZh": "2005年转为职业球员，2014年赢得美国女子公开赛",
+      "tags": [
+        "WTGL"
       ]
     },
     "michelle-zhang": {
@@ -8284,9 +8398,9 @@
       "heightCm": "165 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #26（2.82分）",
-      "hasLocalPhoto": false,
+      "hasLocalPhoto": true,
       "espnId": "8036",
-      "lastSynced": "2026-12-12",
+      "lastSynced": "2026-12-25",
       "witb": [
         {
           "category": "一号木",
@@ -8643,6 +8757,25 @@
         "日本",
         "LPGA Tour",
         "榜单球星"
+      ]
+    },
+    "nataliya-guseva": {
+      "slug": "nataliya-guseva",
+      "nameEn": "Nataliya Guseva",
+      "nameZh": "",
+      "country": "UNA",
+      "countryZh": "UNA",
+      "tour": "LPGA Tour / WTGL",
+      "dob": "2003-03-06",
+      "heightCm": "173 cm",
+      "turnedPro": "2022",
+      "recentFormZh": "",
+      "hasLocalPhoto": true,
+      "espnId": "",
+      "lastSynced": "2026-12-25",
+      "bioZh": "2024年LPGA赛季，获得两次亚军，最终排名进入 CME Globe 排名前30。",
+      "tags": [
+        "WTGL"
       ]
     },
     "nelly-korda": {
@@ -9690,9 +9823,9 @@
       "heightCm": "170 cm",
       "turnedPro": "",
       "recentFormZh": "女子世界排名 Rolex #54（1.86分）",
-      "hasLocalPhoto": false,
+      "hasLocalPhoto": true,
       "espnId": "11281",
-      "lastSynced": "2026-12-12",
+      "lastSynced": "2026-12-25",
       "witb": [
         {
           "category": "一号木",
@@ -12322,6 +12455,25 @@
         "榜单球星"
       ]
     },
+    "yana-wilson": {
+      "slug": "yana-wilson",
+      "nameEn": "Yana Wilson",
+      "nameZh": "",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "LPGA Tour / WTGL",
+      "dob": "2006-08-22",
+      "heightCm": "170 cm",
+      "turnedPro": "2024",
+      "recentFormZh": "",
+      "hasLocalPhoto": true,
+      "espnId": "",
+      "lastSynced": "2026-12-25",
+      "bioZh": "美国女子青少年冠军，Epson巡回赛两届冠军",
+      "tags": [
+        "WTGL"
+      ]
+    },
     "yang-yinong": {
       "slug": "yang-yinong",
       "nameEn": "Yang Yinong",
@@ -13154,6 +13306,25 @@
         "韩国",
         "LPGA Tour",
         "榜单球星"
+      ]
+    },
+    "yuka-saso": {
+      "slug": "yuka-saso",
+      "nameEn": "Yuka Saso",
+      "nameZh": "笹生优花",
+      "country": "JPN",
+      "countryZh": "日本",
+      "tour": "LPGA Tour / WTGL",
+      "dob": "2001-06-20",
+      "heightCm": "165 cm",
+      "turnedPro": "2019",
+      "recentFormZh": "",
+      "hasLocalPhoto": true,
+      "espnId": "",
+      "lastSynced": "2026-12-25",
+      "bioZh": "2021年和2024年美国女子公开赛冠军",
+      "tags": [
+        "WTGL"
       ]
     },
     "yuli-shi": {

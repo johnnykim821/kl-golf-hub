@@ -18,7 +18,7 @@ export function IndoorNav({
     {
       id: 'tgl' as const,
       title: 'TGL',
-      subtitle: '球队阵容 · 积分 · 赛程',
+      subtitle: '男子 TGL · 女子 WTGL',
       Icon: Trophy,
     },
   ];
@@ -65,7 +65,7 @@ export function IndoorNav({
                 {title}
               </div>
               <div
-                className={`mt-0.5 text-balance break-words text-[11px] leading-snug sm:mt-1 sm:text-xs ${
+                className={`mt-0.5 text-balance [word-break:keep-all] text-[11px] leading-snug sm:mt-1 sm:text-xs ${
                   isActive ? 'text-white/85' : 'text-[#0E3B2B]/65'
                 }`}
               >

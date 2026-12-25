@@ -85,7 +85,12 @@ def current_roster(page, block, latest, previous):
             first, last = player["firstName"].strip(), player["lastName"].strip()
             if not first or not last or not re.fullmatch(r"[A-Z]{3}", player["country"]):
                 raise ValueError("missing player details")
-            players.append(dict(name=first + " " + last, country=player["country"]))
+            # Match the tour profile keys even when WTGL uses a nickname or an ISO code.
+            name = first + " " + last
+            if name == "Ronni Yin" and player["country"] == "CHN":
+                name = "Ruoning Yin"
+            country = "SUI" if player["country"] == "CHE" else player["country"]
+            players.append(dict(name=name, country=country))
         if len(players) < max(3, len(previous_teams.get(row["abbreviation"], []))):
             raise ValueError("incomplete team roster")
         teams[row["abbreviation"]] = players
@@ -98,7 +103,13 @@ def add_matches(html, seasons, results):
     block = module(page_data(html), "ScheduleAndResults")["initialScheduleContent"]
     season = next(s for s in seasons if s["year"] == int(block["seasonYear"]))
     codes = {team["code"] for team in season["teams"]}
-    groups = block["content"]["schedule"]["Final" if results else "combined"]
+    # WTGL publishes completed matches in "combined" on both pages.
+    schedule = block["content"]["schedule"]
+    groups = schedule["Final"] if results and "Final" in schedule else schedule["combined"]
+    merge_matches(season, codes, groups, results)
+
+
+def merge_matches(season, codes, groups, results):
     matches = {m["id"]: m for m in season["matches"]}
     incoming = {}
     for group in groups.values():
@@ -132,19 +143,25 @@ def add_matches(html, seasons, results):
     season["matches"] = sorted(matches.values(), key=lambda m: m.get("start") or m["dateET"])
 
 
-def sync_tgl(data, fetch):
-    seasons = data.get("tgl", [])
+def sync_league(data, fetch, league):
+    seasons = data.get(league, [])
+    roster_key = league + "Roster"
     for path in ("standings", "schedule", "results"):
         try:
-            html = fetch("https://tglgolf.com/" + path)
+            html = fetch(f"https://{league}golf.com/{path}")
             if path == "standings":
                 page = page_data(html)
                 block = module(page, "StandingsWithGlossary")
                 seasons = standings(block, seasons)
-                data["tglRoster"] = current_roster(page, block, seasons[0], data.get("tglRoster"))
+                data[roster_key] = current_roster(page, block, seasons[0], data.get(roster_key))
             elif seasons:
                 add_matches(html, seasons, path == "results")
         except (AttributeError, KeyError, IndexError, TypeError, ValueError, OverflowError, StopIteration) as exc:
-            print(f"[WARN] TGL {path}: retained previous snapshot ({exc})", file=sys.stderr)
+            print(f"[WARN] {league.upper()} {path}: retained previous snapshot ({exc})", file=sys.stderr)
     if seasons:
-        data["tgl"] = seasons
+        data[league] = seasons
+
+
+def sync_tgl(data, fetch):
+    for league in ("tgl", "wtgl"):
+        sync_league(data, fetch, league)

@@ -448,7 +448,7 @@ export interface TglMatch {
   home: string;
   start?: string;
   dateET?: string;
-  score?: [number, number];
+  score?: readonly number[];
   stage?: string;
 }
 
@@ -469,6 +469,11 @@ export interface TglSeason {
   matches: TglMatch[];
 }
 
+export interface TglRoster {
+  year: number;
+  teams: Record<string, { name: string; country: string }[]>;
+}
+
 export interface RankingsData {
   updatedAt: string;
   updatedBy: string;
@@ -476,10 +481,9 @@ export interface RankingsData {
   womenRankingAsOf: string;
   tours: TourData[];
   tgl?: TglSeason[];
-  tglRoster?: {
-    year: number;
-    teams: Record<string, { name: string; country: string }[]>;
-  };
+  tglRoster?: TglRoster;
+  wtgl?: TglSeason[];
+  wtglRoster?: TglRoster;
   menWorldRanking: WorldRankingEntry[];
   menChinaOutsideTop100?: WorldRankingEntry[];
   womenWorldRanking: WorldRankingEntry[];

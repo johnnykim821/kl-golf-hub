@@ -11,7 +11,7 @@ const { outputFiles } = await build({
     contents: `
       export { IndoorSection } from './src/components/IndoorSection';
       export { RankingsSection } from './src/components/RankingsSection';
-      export { TglLeague } from './src/components/TglLeague';
+      export { TglLeague, LeagueBoard } from './src/components/TglLeague';
       export { resolveLocalPlayerProfile } from './src/services/playerProfileService';
       export { default as data } from './src/data/rankings.json';
     `, resolveDir: process.cwd(),
@@ -23,28 +23,44 @@ const bundle = { exports: {} };
 new Function('module', 'exports', 'require', outputFiles[0].text)(
   bundle, bundle.exports, createRequire(import.meta.url),
 );
-const { IndoorSection, RankingsSection, TglLeague, resolveLocalPlayerProfile, data } = bundle.exports;
-const render = Component => renderToStaticMarkup(createElement(Component, {
-  data, currentUser: null, onOpenAuth() {},
+const { IndoorSection, RankingsSection, TglLeague, LeagueBoard, resolveLocalPlayerProfile, data } = bundle.exports;
+const render = (Component, props = {}) => renderToStaticMarkup(createElement(Component, {
+  data, currentUser: null, onOpenAuth() {}, ...props,
 }));
 assert.doesNotMatch(render(RankingsSection), /TGL|SoFi Cup/);
 const indoor = render(IndoorSection);
 assert.match(indoor, /室内模拟/);
 assert.match(indoor, /GOLFZON.*TGL/s);
 assert.match(indoor, />GTOUR .*?>WGTOUR .*?>CHINA OPEN/s);
-const league = render(TglLeague);
-const { year, teams } = data.tglRoster;
-const season = data.tgl.find(s => s.year === year);
-assert.deepEqual(Object.keys(teams).sort(), season.teams.map(t => t.code).sort());
-const members = Object.values(teams).flat();
-assert.equal(new Set(members.map(p => p.name)).size, members.length);
-assert.equal(league.match(/aria-haspopup="dialog"/g)?.length, members.length);
-for (const member of members) {
-  const profile = resolveLocalPlayerProfile(member);
-  assert.ok(profile?.bioZh && profile.photoUrl, member.name);
-  assert.ok(existsSync('public' + profile.photoUrl), member.name);
-  assert.equal(profile.country, member.country);
-  const normalize = name => name.normalize('NFD').replace(/\p{Diacritic}/gu, '');
-  assert.equal(normalize(profile.nameEn), normalize(member.name));
+assert.match(render(TglLeague), /男子 TGL.*女子 WTGL/s);
+for (const key of ['tgl', 'wtgl']) {
+  const league = render(LeagueBoard, { league: key });
+  const { year, teams } = data[key + 'Roster'];
+  const season = data[key].find(s => s.year === year);
+  assert.ok(league.includes('https://' + key + 'golf.com/standings'));
+  assert.match(league, /www.spotvnow.com.*sports.iqiyi.com.*youtube.com\/@TGL/s);
+  for (const match of season.matches) {
+    if (match.score) assert.equal(match.score.length, 2);
+    assert.ok(league.includes(`https://${key}golf.com/match/${year}/${match.id}`));
+  }
+  if (key === 'wtgl' && year === 2026) {
+    assert.equal(season.matches.length, 14);
+    assert.equal(new Set(league.match(/resource\/pcw\/play\/\w+/g)).size, 4);
+    assert.doesNotMatch(league, /Tiger Woods/);
+  } else {
+    assert.doesNotMatch(league, /resource\/pcw\/play\//);
+  }
+  assert.deepEqual(Object.keys(teams).sort(), season.teams.map(t => t.code).sort());
+  const members = Object.values(teams).flat();
+  assert.equal(new Set(members.map(p => p.name)).size, members.length);
+  assert.equal(league.match(/aria-haspopup="dialog"/g)?.length, members.length);
+  for (const member of members) {
+    const profile = resolveLocalPlayerProfile(member);
+    assert.ok(profile?.bioZh && profile.photoUrl, member.name);
+    assert.ok(existsSync('public' + profile.photoUrl), member.name);
+    assert.equal(profile.country, member.country);
+    const normalize = name => name.normalize('NFD').replace(/\p{Diacritic}/gu, '');
+    assert.equal(normalize(profile.nameEn), normalize(member.name));
+  }
+  console.log('Indoor navigation, current roster and', members.length, 'local player profiles passed.');
 }
-console.log('Indoor navigation, current roster and', members.length, 'local player profiles passed.');
