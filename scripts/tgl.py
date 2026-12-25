@@ -7,11 +7,14 @@ import sys
 MYT = dt.timezone(dt.timedelta(hours=8))
 
 
-def module(html, kind):
+def page_data(html):
     script = re.search(r'<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>(.*?)</script>', html or "", re.S)
     if not script:
         raise ValueError("missing page data")
-    page = json.loads(script[1])["props"]["pageProps"]["pageData"]["page"]
+    return json.loads(script[1])["props"]["pageProps"]["pageData"]["page"]
+
+
+def module(page, kind):
     return next(item for item in page["content"] if item.get("__typename") == kind)
 
 
@@ -39,8 +42,7 @@ def team(row):
                 otLost=ot, holesWon=number(row["holesWon"]))
 
 
-def standings(html, previous):
-    block = module(html, "StandingsWithGlossary")
+def standings(block, previous):
     # The official default tab can still be last season after next year's table opens.
     seasons = {season["year"]: season for season in previous}
     for meta in block["standingsSeasons"]["seasons"]:
@@ -62,8 +64,38 @@ def standings(html, previous):
     return sorted(seasons.values(), key=lambda s: s["year"], reverse=True)
 
 
+def current_roster(page, block, latest, previous):
+    # TGL embeds the same current roster even in earlier seasons' standings.
+    meta = block["standingsSeasons"]
+    season_id = meta["currentSeasonId"]
+    year = next(s["year"] for s in meta["seasons"] if s["id"] == season_id)
+    if year != latest["year"]:
+        raise ValueError("roster year does not match current season")
+    previous_teams = previous["teams"] if previous and previous["year"] == year else {}
+    seen = set()
+    teams = {}
+    for row in block["content"][str(season_id)]["standings"]:
+        players = []
+        for member in row["team"]["players"]:
+            pid = str(member["playerId"])
+            player = page["playersFeedData"][pid]
+            if pid in seen or player["teamId"] != row["teamId"]:
+                raise ValueError("duplicate or mismatched player")
+            seen.add(pid)
+            first, last = player["firstName"].strip(), player["lastName"].strip()
+            if not first or not last or not re.fullmatch(r"[A-Z]{3}", player["country"]):
+                raise ValueError("missing player details")
+            players.append(dict(name=first + " " + last, country=player["country"]))
+        if len(players) < max(3, len(previous_teams.get(row["abbreviation"], []))):
+            raise ValueError("incomplete team roster")
+        teams[row["abbreviation"]] = players
+    if set(teams) != {team["code"] for team in latest["teams"]}:
+        raise ValueError("incomplete league roster")
+    return dict(year=year, teams=teams)
+
+
 def add_matches(html, seasons, results):
-    block = module(html, "ScheduleAndResults")["initialScheduleContent"]
+    block = module(page_data(html), "ScheduleAndResults")["initialScheduleContent"]
     season = next(s for s in seasons if s["year"] == int(block["seasonYear"]))
     codes = {team["code"] for team in season["teams"]}
     groups = block["content"]["schedule"]["Final" if results else "combined"]
@@ -106,7 +138,10 @@ def sync_tgl(data, fetch):
         try:
             html = fetch("https://tglgolf.com/" + path)
             if path == "standings":
-                seasons = standings(html, seasons)
+                page = page_data(html)
+                block = module(page, "StandingsWithGlossary")
+                seasons = standings(block, seasons)
+                data["tglRoster"] = current_roster(page, block, seasons[0], data.get("tglRoster"))
             elif seasons:
                 add_matches(html, seasons, path == "results")
         except (AttributeError, KeyError, IndexError, TypeError, ValueError, OverflowError, StopIteration) as exc:

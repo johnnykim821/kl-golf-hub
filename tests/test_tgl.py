@@ -43,7 +43,8 @@ def match(mid, final=False):
 
 class TglTest(unittest.TestCase):
     def setUp(self):
-        self.seasons = tgl.standings(board(table(2027)), [])
+        block = tgl.module(tgl.page_data(board(table(2027))), "StandingsWithGlossary")
+        self.seasons = tgl.standings(block, [])
 
     def test_season_rollover_and_overtime(self):
         current, past = self.seasons
@@ -89,4 +90,46 @@ class TglTest(unittest.TestCase):
     def test_results_failure_does_not_block_standings(self):
         data = dict(tgl=self.seasons)
         tgl.sync_tgl(data, lambda u: board(table(2027, 1)) if u.endswith("/standings") else None)
+        self.assertEqual(data["tgl"][0]["teams"][0]["points"], 2)
+
+    def test_only_current_roster_and_no_duplicates_or_wrong_team(self):
+        html = tgl.page_data(board(table(2027)))
+        block = tgl.module(html, "StandingsWithGlossary")
+        block["standingsSeasons"]["currentSeasonId"] = 6
+        people = html["playersFeedData"] = {}
+        rows = block["content"]["6"]["standings"]
+        for row in rows:
+            code = row["teamId"] = row["abbreviation"]
+            row["team"] = {"players": []}
+            for i in range(5):
+                pid = code + str(i)
+                people[pid] = dict(firstName="Demo", lastName=pid, country="USA", teamId=code)
+                row["team"]["players"].append(dict(playerId=pid))
+
+        def read(previous=None):
+            return tgl.current_roster(html, block, self.seasons[0], previous)
+
+        previous = read()
+        self.assertEqual(previous["year"], 2027)
+        self.assertEqual(previous["teams"]["AA"][0], dict(name="Demo AA0", country="USA"))
+        people["AA0"]["teamId"] = "BB"
+        with self.assertRaises(ValueError):
+            read()
+        people["AA0"]["teamId"] = "AA"
+        members = rows[0]["team"]["players"]
+        members.pop()
+        with self.assertRaises(ValueError):
+            read(previous)
+        members.append(members[0])
+        with self.assertRaises(ValueError):
+            read()
+        block["standingsSeasons"]["currentSeasonId"] = 5
+        with self.assertRaises(ValueError):
+            read()
+
+    def test_missing_roster_does_not_erase_saved_roster_or_block_scores(self):
+        roster = dict(year=2027, teams={"AA": [dict(name="Demo One", country="USA")]})
+        data = dict(tgl=self.seasons, tglRoster=deepcopy(roster))
+        tgl.sync_tgl(data, lambda u: board(table(2027, 1)) if u.endswith("/standings") else None)
+        self.assertEqual(data["tglRoster"], roster)
         self.assertEqual(data["tgl"][0]["teams"][0]["points"], 2)

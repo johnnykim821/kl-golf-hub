@@ -6029,5 +6029,164 @@
       ],
       "matches": []
     }
-  ]
+  ],
+  "tglRoster": {
+    "year": 2027,
+    "teams": {
+      "ATL": [
+        {
+          "name": "Billy Horschel",
+          "country": "USA"
+        },
+        {
+          "name": "Justin Thomas",
+          "country": "USA"
+        },
+        {
+          "name": "Patrick Cantlay",
+          "country": "USA"
+        },
+        {
+          "name": "Michael Brennan",
+          "country": "USA"
+        },
+        {
+          "name": "Chris Gotterup",
+          "country": "USA"
+        }
+      ],
+      "BOS": [
+        {
+          "name": "Rory McIlroy",
+          "country": "NIR"
+        },
+        {
+          "name": "Hideki Matsuyama",
+          "country": "JPN"
+        },
+        {
+          "name": "Keegan Bradley",
+          "country": "USA"
+        },
+        {
+          "name": "Shane Lowry",
+          "country": "IRL"
+        },
+        {
+          "name": "Michael Thorbjornsen",
+          "country": "USA"
+        }
+      ],
+      "JUP": [
+        {
+          "name": "Tiger Woods",
+          "country": "USA"
+        },
+        {
+          "name": "Max Homa",
+          "country": "USA"
+        },
+        {
+          "name": "Tom Kim",
+          "country": "KOR"
+        },
+        {
+          "name": "Keith Mitchell",
+          "country": "USA"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "country": "USA"
+        }
+      ],
+      "LA": [
+        {
+          "name": "Collin Morikawa",
+          "country": "USA"
+        },
+        {
+          "name": "Sahith Theegala",
+          "country": "USA"
+        },
+        {
+          "name": "Justin Rose",
+          "country": "ENG"
+        },
+        {
+          "name": "Tommy Fleetwood",
+          "country": "ENG"
+        },
+        {
+          "name": "Ben James",
+          "country": "USA"
+        }
+      ],
+      "NY": [
+        {
+          "name": "Matt Fitzpatrick",
+          "country": "ENG"
+        },
+        {
+          "name": "Rickie Fowler",
+          "country": "USA"
+        },
+        {
+          "name": "Cameron Young",
+          "country": "USA"
+        },
+        {
+          "name": "Alex Fitzpatrick",
+          "country": "ENG"
+        },
+        {
+          "name": "Ben Griffin",
+          "country": "USA"
+        }
+      ],
+      "BAY": [
+        {
+          "name": "Ludvig Åberg",
+          "country": "SWE"
+        },
+        {
+          "name": "Wyndham Clark",
+          "country": "USA"
+        },
+        {
+          "name": "Min Woo Lee",
+          "country": "AUS"
+        },
+        {
+          "name": "Blades Brown",
+          "country": "USA"
+        },
+        {
+          "name": "Ryan Fox",
+          "country": "NZL"
+        }
+      ],
+      "DET": [
+        {
+          "name": "Brooks Koepka",
+          "country": "USA"
+        },
+        {
+          "name": "Jackson Koivun",
+          "country": "USA"
+        },
+        {
+          "name": "Si Woo Kim",
+          "country": "KOR"
+        },
+        {
+          "name": "Bud Cauley",
+          "country": "USA"
+        },
+        {
+          "name": "Jake Knapp",
+          "country": "USA"
+        }
+      ]
+    }
+  }
 }

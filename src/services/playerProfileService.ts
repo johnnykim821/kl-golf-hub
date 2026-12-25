@@ -335,9 +335,7 @@ export interface PlayerLookupInput {
  * 1) Instant match for all 35 curated Top Men/Women/Tour stars using locally bundled PNGs (China no-VPN!)
  * 2) Automatic live ESPN athlete headshot + bio lookup for any other player in 150-player tournament fields
  */
-export async function resolvePlayerProfile(
-  input: PlayerLookupInput,
-): Promise<ResolvedPlayerProfile> {
+export function resolveLocalPlayerProfile(input: PlayerLookupInput): ResolvedPlayerProfile | null {
   const curated = findCuratedPlayerProfile(input.name);
   if (curated) {
     const dyn = findDynamicPlayerEntry(curated.nameEn, curated.slug, input.country || curated.country);
@@ -345,9 +343,12 @@ export async function resolvePlayerProfile(
   }
 
   const dynOnly = findDynamicPlayerEntry(input.name, undefined, input.country);
-  if (dynOnly) {
-    return buildFromDynamic(dynOnly, input.rankBadge);
-  }
+  return dynOnly ? buildFromDynamic(dynOnly, input.rankBadge) : null;
+}
+
+export async function resolvePlayerProfile(input: PlayerLookupInput): Promise<ResolvedPlayerProfile> {
+  const local = resolveLocalPlayerProfile(input);
+  if (local) return local;
 
   const cleanName = cleanDisplayName(input.name);
   const cacheKey = `${cleanName.toLowerCase()}|${input.country || ''}`;

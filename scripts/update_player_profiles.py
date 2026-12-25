@@ -596,6 +596,10 @@ def collect_ranked_players(rankings: dict) -> dict[str, dict]:
                 verb = "完赛" if b_state == "FINAL" else "暂列"
                 p["formNotes"].append(f"{b_name} {verb} {ldr.get('pos')} ({ldr.get('total')})")
 
+    # Keep the same profile and photo when a TGL player drops out of the world top 100.
+    for members in rankings.get("tglRoster", {}).get("teams", {}).values():
+        for member in members:
+            ensure(member["name"], member["country"], "PGA Tour / TGL")
     return players
 
 

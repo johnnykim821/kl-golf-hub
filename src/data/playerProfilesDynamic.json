@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24 13:09 MYT",
+  "updatedAt": "2026-12-25 09:25 MYT",
   "profiles": {
     "a-lim-kim": {
       "slug": "a-lim-kim",
@@ -1179,6 +1179,25 @@
       "espnId": "4404992",
       "lastSynced": "2026-12-14"
     },
+    "ben-james": {
+      "slug": "ben-james",
+      "nameEn": "Ben James",
+      "nameZh": "本·詹姆斯",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA Tour / TGL",
+      "dob": "2003-05-30",
+      "heightCm": "188 cm",
+      "turnedPro": "2026",
+      "recentFormZh": "",
+      "hasLocalPhoto": true,
+      "espnId": "",
+      "lastSynced": "2026-12-25",
+      "bioZh": "美国高尔夫新秀，在弗吉尼亚大学表现出色",
+      "tags": [
+        "TGL"
+      ]
+    },
     "ben-kohles": {
       "slug": "ben-kohles",
       "nameEn": "Ben Kohles",
@@ -1291,6 +1310,25 @@
         "美国",
         "PGA Tour",
         "榜单球星"
+      ]
+    },
+    "billy-horschel": {
+      "slug": "billy-horschel",
+      "nameEn": "Billy Horschel",
+      "nameZh": "比利·霍尔斯切尔",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA Tour / TGL",
+      "dob": "1986-12-07",
+      "heightCm": "183 cm",
+      "turnedPro": "2009",
+      "recentFormZh": "",
+      "hasLocalPhoto": true,
+      "espnId": "",
+      "lastSynced": "2026-12-25",
+      "bioZh": "14岁开始打高尔夫，曾在佛罗里达大学打球，2009年转为职业球员",
+      "tags": [
+        "TGL"
       ]
     },
     "bin-yan": {
@@ -1542,6 +1580,25 @@
       "hasLocalPhoto": true,
       "espnId": "",
       "lastSynced": "2026-12-06"
+    },
+    "brooks-koepka": {
+      "slug": "brooks-koepka",
+      "nameEn": "Brooks Koepka",
+      "nameZh": "布鲁克斯·柯普卡",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA Tour / TGL",
+      "dob": "1990-05-03",
+      "heightCm": "185 cm",
+      "turnedPro": "2012",
+      "recentFormZh": "",
+      "hasLocalPhoto": true,
+      "espnId": "",
+      "lastSynced": "2026-12-25",
+      "bioZh": "两次美国公开赛冠军，三次PGA锦标赛冠军",
+      "tags": [
+        "TGL"
+      ]
     },
     "bryson-dechambeau": {
       "slug": "bryson-dechambeau",
@@ -11073,6 +11130,25 @@
         "中国",
         "国际职业巡回赛",
         "榜单球星"
+      ]
+    },
+    "tiger-woods": {
+      "slug": "tiger-woods",
+      "nameEn": "Tiger Woods",
+      "nameZh": "老虎·伍兹",
+      "country": "USA",
+      "countryZh": "美国",
+      "tour": "PGA Tour / TGL",
+      "dob": "1975-12-30",
+      "heightCm": "185 cm",
+      "turnedPro": "1996",
+      "recentFormZh": "",
+      "hasLocalPhoto": true,
+      "espnId": "",
+      "lastSynced": "2026-12-25",
+      "bioZh": "职业生涯82次PGA巡回赛冠军，15个大满贯冠军",
+      "tags": [
+        "TGL"
       ]
     },
     "tom-kim": {

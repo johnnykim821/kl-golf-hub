@@ -42,7 +42,7 @@ import { BukitJalilSection } from './components/BukitJalilSection';
 import { SquadSection } from './components/SquadSection';
 import { GolfGameSection } from './components/GolfGameSection';
 import { RankingsSection } from './components/RankingsSection';
-import { GTourSection } from './components/GTourSection';
+import { IndoorSection } from './components/IndoorSection';
 import { GearEncyclopediaSection } from './components/GearEncyclopediaSection';
 import { AdminUsersSection } from './components/AdminUsersSection';
 import { AdminAnalyticsSection } from './components/AdminAnalyticsSection';
@@ -93,7 +93,7 @@ const BASE_NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeo
   { id: 'squad', label: '周六球友 & 破90', shortLabel: '球友战绩', icon: Trophy },
   { id: 'news', label: '每日高球速报', shortLabel: '每日速报', icon: Newspaper },
   { id: 'rankings', label: '赛事与世界排名', shortLabel: '赛事排名', icon: Globe },
-  { id: 'gtour', label: '韩国 GTOUR', shortLabel: 'GTOUR', icon: MonitorPlay },
+  { id: 'gtour', label: '室内模拟', shortLabel: '室内模拟', icon: MonitorPlay },
   { id: 'gear', label: '球具装备百科', shortLabel: '球具百科', icon: Wrench },
   { id: 'courses', label: '吉隆坡球场地图', shortLabel: 'KL球场', icon: Map },
   { id: 'bukit-jalil', label: 'Bukit Jalil 主场', shortLabel: '主场18洞', icon: Flag },
@@ -478,7 +478,7 @@ export default function App() {
           />
         )}
         {activeTab === 'gtour' && (
-          <GTourSection data={rankingsData} currentUser={currentUser} />
+          <IndoorSection data={rankingsData} currentUser={currentUser} onOpenAuth={handleOpenAuth} />
         )}
         {activeTab === 'gear' && <GearEncyclopediaSection currentUser={currentUser} />}
         {activeTab === 'courses' && (

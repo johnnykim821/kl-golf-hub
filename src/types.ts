@@ -476,6 +476,10 @@ export interface RankingsData {
   womenRankingAsOf: string;
   tours: TourData[];
   tgl?: TglSeason[];
+  tglRoster?: {
+    year: number;
+    teams: Record<string, { name: string; country: string }[]>;
+  };
   menWorldRanking: WorldRankingEntry[];
   menChinaOutsideTop100?: WorldRankingEntry[];
   womenWorldRanking: WorldRankingEntry[];

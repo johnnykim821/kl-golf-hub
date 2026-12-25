@@ -372,59 +372,16 @@ export function GTourSection({ data, currentUser = null }: GTourSectionProps) {
   return (
     <section className="space-y-6">
       {/* Header Hero (Native Korean) */}
-      <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F0EC] px-3 py-1 text-xs font-bold text-[#0E3B2B]">
-              <MonitorPlay className="h-3.5 w-3.5 text-[#14533C]" />
-              <span>🇰🇷 골프존 스크린 프로 투어 · GOLFZON TWOVISION NX+</span>
-            </div>
-            <h2 className="mt-2 text-2xl font-bold text-[#0E3B2B]">
-              신한투자증권 GTOUR · 롯데렌터카 WGTOUR · GOLFZON CHINA OPEN
-            </h2>
-            <p className="mt-1 text-xs text-[#54685D]">
-              대한민국 공식 스크린골프 프로투어(GTOUR / WGTOUR) 및 13개국 170명이 출전하는 글로벌 하이브리드 투어 GOLFZON CHINA OPEN
-            </p>
-          </div>
-          <div className="rounded-xl border border-[#C59B42]/40 bg-[#FAF7EE] px-3.5 py-2.5 text-left text-xs md:text-right">
-            <div className="font-bold text-[#0E3B2B]">데이터 업데이트</div>
-            <div className="font-mono-num mt-0.5 text-[11px] text-[#7A5913]">{data.updatedAt}</div>
-            <div className="mt-0.5 text-[10px] text-[#64786D]">GOLFZON GTOUR 공식 기록 기반</div>
-          </div>
-        </div>
-
+      <div className="rounded-2xl border border-[#14533C]/15 bg-white p-3.5 shadow-sm sm:p-5">
         {/* GTOUR / WGTOUR / GOLFZON CHINA OPEN Switcher + Filter */}
-        <div className="mt-5 flex flex-col gap-3 border-t border-[#14533C]/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setSelectedTourId('CHINA_OPEN')}
-              className={`cursor-pointer inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
-                isChinaOpenTab
-                  ? 'bg-gradient-to-r from-[#0B2A5B] to-[#14438A] text-white shadow-sm ring-1 ring-[#F5C542]/70'
-                  : 'border border-blue-200 bg-blue-50/70 text-[#0B2A5B] hover:border-[#F5C542]'
-              }`}
-            >
-              <Globe className="h-3.5 w-3.5 text-[#F5C542]" />
-              <span>GOLFZON CHINA OPEN</span>
-              <span
-                className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
-                  chinaOpenStatus.isLive
-                    ? 'bg-rose-500 text-white'
-                    : isChinaOpenTab
-                      ? 'bg-[#F5C542] text-[#0B2A5B]'
-                      : 'bg-[#0B2A5B] text-[#F5C542]'
-                }`}
-              >
-                {chinaOpenStatus.badge}
-              </span>
-            </button>
-
             {koreanTours.map((tour) => {
               const active = !isChinaOpenTab && tour.id === activeTour.id;
               return (
                 <button
                   key={tour.id}
+                  aria-pressed={active}
                   type="button"
                   onClick={() => {
                     setSelectedTourId(tour.id);
@@ -437,9 +394,9 @@ export function GTourSection({ data, currentUser = null }: GTourSectionProps) {
                       : 'border border-[#14533C]/15 bg-[#FAF8F2] text-[#354B40] hover:border-[#C59B42]'
                   }`}
                 >
-                  {tour.nameZh}
+                  {tour.id}{' '}
                   <span
-                    className={`ml-1.5 text-[10px] font-medium ${
+                    className={`ml-1.5 hidden text-[10px] sm:inline font-medium ${
                       active ? 'text-[#BFD8CA]' : 'text-[#6A7D72]'
                     }`}
                   >
@@ -448,6 +405,30 @@ export function GTourSection({ data, currentUser = null }: GTourSectionProps) {
                 </button>
               );
             })}
+            <button
+              type="button"
+              aria-pressed={isChinaOpenTab}
+              onClick={() => setSelectedTourId('CHINA_OPEN')}
+              className={`cursor-pointer inline-flex items-center flex-wrap gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition ${
+                isChinaOpenTab
+                  ? 'bg-gradient-to-r from-[#0B2A5B] to-[#14438A] text-white shadow-sm ring-1 ring-[#F5C542]/70'
+                  : 'border border-blue-200 bg-blue-50/70 text-[#0B2A5B] hover:border-[#F5C542]'
+              }`}
+            >
+              <Globe className="h-3.5 w-3.5 text-[#F5C542]" />
+              <span>CHINA OPEN · 年度赛</span>
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
+                  chinaOpenStatus.isLive
+                    ? 'bg-rose-500 text-white'
+                    : isChinaOpenTab
+                      ? 'bg-[#F5C542] text-[#0B2A5B]'
+                      : 'bg-[#0B2A5B] text-[#F5C542]'
+                }`}
+              >
+                {chinaOpenStatus.badge}
+              </span>
+            </button>
           </div>
 
           {!isChinaOpenTab && (
@@ -474,6 +455,25 @@ export function GTourSection({ data, currentUser = null }: GTourSectionProps) {
               ))}
             </div>
           )}
+        </div>
+        <div className="mt-4 flex flex-col gap-2 border-t border-[#14533C]/10 pt-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F0EC] px-3 py-1 text-xs font-bold text-[#0E3B2B]">
+              <MonitorPlay className="h-3.5 w-3.5 text-[#14533C]" />
+              <span>🇰🇷 골프존 스크린 프로 투어 · GOLFZON TWOVISION NX+</span>
+            </div>
+            <h2 className="mt-2 text-base sm:text-xl font-bold text-[#0E3B2B]">
+              신한투자증권 GTOUR · 롯데렌터카 WGTOUR · GOLFZON CHINA OPEN
+            </h2>
+            <p className="mt-1 hidden text-xs text-[#54685D] sm:block">
+              대한민국 공식 스크린골프 프로투어(GTOUR / WGTOUR) 및 13개국 170명이 출전하는 글로벌 하이브리드 투어 GOLFZON CHINA OPEN
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-xs md:block md:shrink-0 md:rounded-xl md:border md:border-[#C59B42]/40 md:bg-[#FAF7EE] md:px-3.5 md:py-2.5 md:text-right">
+            <div className="font-bold text-[#0E3B2B]">데이터 업데이트</div>
+            <div className="font-mono-num mt-0.5 text-[11px] text-[#7A5913]">{data.updatedAt}</div>
+            <div className="mt-0.5 hidden text-[10px] text-[#64786D] md:block">GOLFZON GTOUR 공식 기록 기반</div>
+          </div>
         </div>
       </div>
 

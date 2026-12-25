@@ -87,6 +87,9 @@ export function PlayerProfileModal({
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={profile?.nameEn || '职业球星档案'}
         className="flex max-h-[86dvh] w-full max-w-xl min-w-0 flex-col overflow-hidden rounded-2xl border border-[#C59B42]/60 bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -170,11 +173,11 @@ export function PlayerProfileModal({
                     {profile.tour}
                   </span>
                 </div>
-                <h3 className="mt-1.5 truncate text-lg font-extrabold text-white sm:text-xl">
+                <h3 className="mt-1.5 break-words text-base font-extrabold text-white sm:text-xl">
                   {profile.nameZh ? `${profile.nameZh}` : profile.nameEn}
                 </h3>
                 {profile.nameZh && (
-                  <div className="truncate text-xs font-semibold text-[#CFE2D7]">
+                  <div className="break-words text-xs font-semibold text-[#CFE2D7]">
                     {profile.nameEn}
                   </div>
                 )}

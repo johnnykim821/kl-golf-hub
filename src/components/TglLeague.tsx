@@ -1,11 +1,33 @@
-import { useState } from 'react';
-import { ArrowUpRight, Calendar, Trophy } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ArrowUpRight, Calendar, Trophy, Users } from 'lucide-react';
 import type { TglMatch, TglSeason } from '../types';
+import type { IndoorSectionProps } from './IndoorSection';
+import { resolveLocalPlayerProfile } from '../services/playerProfileService';
+import { scrollToElementBelowHeader } from '../utils/scrollToElement';
+import { RosterCard } from './IndoorNav';
+import { COUNTRY_FLAG, usePlayerCard } from './usePlayerCard';
 
-export function TglLeague({ seasons }: { seasons: TglSeason[] }) {
+export function TglLeague({ data, currentUser, onOpenAuth }: IndoorSectionProps) {
+  const seasons = data.tgl ?? [];
+  const roster = data.tglRoster;
+  const rosterSeason = seasons.find((season) => season.year === roster?.year);
+  const { handleOpenPlayerProfile, playerCard } = usePlayerCard(currentUser, onOpenAuth);
   const [selectedYear, setSelectedYear] = useState<number | null>(
     seasons[0]?.year ?? null,
   );
+
+  const profiles = useMemo(() => {
+    const members = Object.values(roster?.teams ?? {}).flat();
+    return new Map(members.map((member) => {
+      const profile = resolveLocalPlayerProfile(member);
+      const detail = [profile?.nameZh, profile?.countryZh || member.country,
+        profile?.age && `${profile.age} 岁`].filter(Boolean).join(' · ');
+      return [member.name, {
+        name: member.name, photo: profile?.photoUrl ?? null,
+        flag: COUNTRY_FLAG[member.country] || '⛳', detail,
+      }];
+    }));
+  }, [roster]);
 
   if (seasons.length === 0) {
     return (
@@ -27,18 +49,66 @@ export function TglLeague({ seasons }: { seasons: TglSeason[] }) {
   const activeSeason =
     seasons.find((season) => season.year === selectedYear) ?? seasons[0];
   return (
-    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(20rem,1fr)]">
-      <Standings seasons={seasons} activeSeason={activeSeason} onSelect={setSelectedYear} />
-      <MatchList key={activeSeason.year} season={activeSeason} />
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#0E3B2B]">
+        {rosterSeason && (
+          <button type="button" onClick={() => scrollToElementBelowHeader('tgl-roster')}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#C59B42]/50 bg-[#FAF7EE] px-3 py-2.5 hover:bg-[#F5E7C0]">
+            <Users size={15} /> 球队阵容 · {rosterSeason.teams.length} 队 {profiles.size} 人
+          </button>
+        )}
+        <button type="button" onClick={() => scrollToElementBelowHeader('tgl-matches')}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#14533C]/15 bg-white px-3 py-2.5 hover:bg-[#E8F0EC]">
+          <Calendar size={15} /> 赛程与赛果
+        </button>
+        <span className="text-[11px] font-medium text-[#54685D] sm:ml-auto">每日同步 · {data.updatedAt}</span>
+      </div>
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(20rem,1fr)]">
+        <Standings seasons={seasons} activeSeason={activeSeason} onSelect={setSelectedYear}
+          rosterYear={rosterSeason?.year} />
+        <MatchList key={activeSeason.year} season={activeSeason} />
+      </div>
+      {roster && rosterSeason && (
+        <section id="tgl-roster" aria-label="TGL 球队阵容">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 pt-2">
+            <div>
+              <h2 className="text-lg font-bold text-[#0E3B2B]">{roster.year} 赛季球队阵容</h2>
+              <p className="mt-1 text-xs text-[#54685D]">点击球员查看个人档案</p>
+            </div>
+            <a href="https://tglgolf.com/players" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#14533C] hover:underline">
+              TGL 官方名单 <ArrowUpRight size={14} />
+            </a>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {rosterSeason.teams.map(({ name, code }) => {
+              const members = roster.teams[code] ?? [];
+              return (
+                <div key={code} id={`tgl-team-${code}`}>
+                  <RosterCard code={code} name={name}
+                    players={members.map((member) => profiles.get(member.name)!)}
+                    onPlayer={(index) => void handleOpenPlayerProfile({
+                      ...members[index], tourLabel: 'TGL', rankBadge: `TGL · ${name}`,
+                    })}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+      {playerCard}
     </div>
   );
 }
 
-function Standings({ seasons, activeSeason, onSelect }: {
+function Standings({ seasons, activeSeason, onSelect, rosterYear }: {
+  rosterYear?: number;
   seasons: TglSeason[];
   activeSeason: TglSeason;
   onSelect: (year: number) => void;
 }) {
+  const hasRoster = activeSeason.year === rosterYear;
   const notStarted = activeSeason.teams.every((team) => team.played === 0);
 
   return (
@@ -106,7 +176,7 @@ function Standings({ seasons, activeSeason, onSelect }: {
               名次
             </th>
             <th scope="col" className="py-2.5 px-1.5 @[360px]:px-2">
-              球队
+              {hasRoster ? '球队 · 查看阵容' : '球队'}
             </th>
             <th
               scope="col"
@@ -142,14 +212,14 @@ function Standings({ seasons, activeSeason, onSelect }: {
                 {notStarted ? '-' : team.rank}
               </td>
               <td className="py-3 px-1.5 @[360px]:px-2">
-                <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                  <span className="font-semibold leading-snug text-slate-900 break-words">
+                {hasRoster ? (
+                  <button type="button" aria-label={`查看 ${team.name} 阵容`}
+                    className="cursor-pointer text-left font-semibold text-[#14533C] underline decoration-[#C59B42]/60 underline-offset-4 hover:decoration-[#14533C]"
+                    onClick={() => scrollToElementBelowHeader(`tgl-team-${team.code}`)}>
                     {team.name}
-                  </span>
-                  <span className="text-xs font-medium text-slate-500">
-                    {team.code}
-                  </span>
-                </div>
+                  </button>
+                ) : <span className="font-semibold text-slate-900">{team.name}</span>}
+                <span className="ml-1.5 inline-block text-xs font-medium text-slate-500">{team.code}</span>
               </td>
               <td className="hidden py-3 px-2 text-center text-xs tabular-nums text-slate-600 @[360px]:table-cell">
                 {team.played}
@@ -234,7 +304,7 @@ function MatchList({ season }: { season: TglSeason }) {
   }
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white shadow-sm">
+    <section id="tgl-matches" className="overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white shadow-sm">
       <header className="p-4">
         <h3 className="flex items-center gap-2 font-bold text-[#0E3B2B]">
           <Calendar size={17} className="text-[#A87B20]" />{season.year} 赛季对阵
