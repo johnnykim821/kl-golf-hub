@@ -134,10 +134,35 @@ const irrelevantTie = calculateFinals(cards([75, 75, 67, 68, 72, 81]));
 assert.equal(irrelevantTie.complete, true);
 assert.equal(irrelevantTie.players.filter((p) => p.result === '受罚').length, 3);
 
-function render(scores, id) {
+// 12-person dinner settlement: 6 competitors + 6 1-to-1 bettors -> 6 payers / 6 free, sealed until all 6 cards arrive.
+const sampleBets = [
+  { id: 'b1', eventId: 'masters-2026', bettorUserId: 'u1', bettorUsername: 'friend_a', bettorMemberId: null, targetMemberId: 'adx', joinDinner: true, note: '', updatedAt: '' },
+  { id: 'b2', eventId: 'masters-2026', bettorUserId: 'u2', bettorUsername: 'friend_b', bettorMemberId: null, targetMemberId: 'jhm', joinDinner: true, note: '', updatedAt: '' },
+  { id: 'b3', eventId: 'masters-2026', bettorUserId: 'u3', bettorUsername: 'friend_c', bettorMemberId: null, targetMemberId: 'jmh', joinDinner: true, note: '', updatedAt: '' },
+  { id: 'b4', eventId: 'masters-2026', bettorUserId: 'u4', bettorUsername: 'friend_d', bettorMemberId: null, targetMemberId: 'csl', joinDinner: true, note: '', updatedAt: '' },
+  { id: 'b5', eventId: 'masters-2026', bettorUserId: 'u5', bettorUsername: 'friend_e', bettorMemberId: null, targetMemberId: 'clt', joinDinner: true, note: '', updatedAt: '' },
+  { id: 'b6', eventId: 'masters-2026', bettorUserId: 'u6', bettorUsername: 'lj_user', bettorMemberId: 'lj', targetMemberId: 'lmz', joinDinner: true, note: '', updatedAt: '' },
+];
+const partialWithBets = calculateFinals(fixture.slice(0, 5), [], sampleBets);
+assert.equal(partialWithBets.dinner, null);
+assert.ok(partialWithBets.players.every((p) => p.bettor === null));
+const boardWithBets = calculateFinals(fixture, [], sampleBets);
+assert.equal(boardWithBets.dinner.payerHeadcount, 6);
+assert.equal(boardWithBets.dinner.freeHeadcount, 6);
+assert.equal(boardWithBets.dinner.pendingHeadcount, 0);
+assert.deepEqual(boardWithBets.dinner.payers.map((p) => `${p.playerId}:${p.bettor}`), [
+  'jmh:@friend_c', 'csl:@friend_d', 'clt:@friend_e',
+]);
+assert.deepEqual(boardWithBets.dinner.free.map((p) => `${p.playerId}:${p.bettor}`), [
+  'adx:@friend_a', 'jhm:@friend_b', 'lmz:LJ（@lj_user）',
+]);
+assert.match(finalsReport(boardWithBets), /买单（6人）：JMH \+ @friend_c、CSL \+ @friend_d、CLT \+ @friend_e/);
+assert.match(finalsReport(boardWithBets), /免单（6人）：ADX \+ @friend_a、JHM \+ @friend_b、LMZ \+ LJ（@lj_user）/);
+
+function render(scores, id, bets = []) {
   return renderToStaticMarkup(createElement(MastersTournamentPanel, {
     members: squad.members, mastersState: {
-      eventId: 'masters-2026', scores, signups: { lj: { status: 'in' } },
+      eventId: 'masters-2026', scores, bets, signups: { lj: { status: 'in' } },
       config: { finalDate: '2026-12-25', finalHandicaps: { lmz: 1 }, teams: [] },
     }, currentUser: id ? {squadMemberId: id} : null, eventCheers: [],
   }));
@@ -171,6 +196,12 @@ assert.match(render(cards([73, 73, 68, 70, 78, 79])), /待裁定.*名次/);
 assert.match(visitor, /终榜.*为什么是这个结果 · 判定依据.*团队净杆榜.*个人净杆榜.*名次/);
 assert.match(visitor, /团队第1免罚/);
 assert.doesNotMatch(waiting, /为什么是这个结果|判定依据|团队第1免罚/);
+const visitorWithBets = render([...fixture, guest], null, sampleBets);
+assert.match(visitorWithBets, /晚饭买单结算.*共 12 人 · 买单 6 人 \/ 免单 6 人/);
+assert.match(visitorWithBets, /买单组（6 人 · 共同付饭钱）.*JMH \+ @friend_c/);
+assert.match(visitorWithBets, /免单组（6 人 · 本场免单）.*LMZ \+ LJ（@lj_user）/);
+const waitingWithBets = render([...fixture.slice(1), guest], 'lmz', sampleBets);
+assert.doesNotMatch(waitingWithBets, /晚饭买单结算|买单组|免单组/);
 
 // A cancellation must be a separate button and cannot submit or delete a card.
 for (const hasCard of [false, true]) {

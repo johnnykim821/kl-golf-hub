@@ -1,6 +1,7 @@
 import type { ChangeEvent } from 'react';
 import { CardProgress } from './CardProgress';
-import { Award, Flag, Info, Users } from 'lucide-react';
+import { Award, Flag, Info, Users, UtensilsCrossed } from 'lucide-react';
+import type { DinnerSettlement } from '../utils/mastersFinals';
 
 export interface BoardProps {
   players: {
@@ -16,6 +17,7 @@ export interface BoardProps {
     result: string;
     reason?: string;
     tieNote?: string;
+    bettor?: string | null;
   }[];
   teams: {
     id: string;
@@ -30,6 +32,7 @@ export interface BoardProps {
     title: string;
     detail: string;
   }[];
+  dinner?: DinnerSettlement | null;
   summary: string;
   complete: boolean;
   allSubmitted: boolean;
@@ -52,7 +55,7 @@ function formatRank(rank: number | null): string {
 }
 
 export function FinalsBoard(props: BoardProps) {
-  const { players, teams, explanations = [], summary, complete, allSubmitted } = props;
+  const { players, teams, explanations = [], dinner = null, summary, complete, allSubmitted } = props;
   if (!allSubmitted) return <CardProgress players={players} teams={teams} summary={summary} />;
   const badgeLabel = complete ? '终榜' : '待裁定';
 
@@ -99,6 +102,75 @@ export function FinalsBoard(props: BoardProps) {
               </li>
             ))}
           </ol>
+        </div>
+      ) : null}
+
+      {dinner && dinner.hasBets ? (
+        <div className="mb-5 rounded-md border border-[#0E3B2B]/15 bg-white p-3">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0E3B2B]">
+              <UtensilsCrossed className="h-3.5 w-3.5 shrink-0 text-[#C59B42]" aria-hidden="true" />
+              <span>晚饭买单结算（1对1 押注同享奖惩）</span>
+            </div>
+            <span className="text-[11px] font-medium text-[#0E3B2B]/70 tabular-nums">
+              共 {dinner.payerHeadcount + dinner.freeHeadcount + dinner.pendingHeadcount} 人 · 买单 {dinner.payerHeadcount} 人 / 免单 {dinner.freeHeadcount} 人
+            </span>
+          </div>
+
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            <div className="rounded-sm border border-rose-200 bg-rose-50/70 p-2.5">
+              <div className="text-xs font-semibold text-rose-900">
+                买单组（{dinner.payerHeadcount} 人 · 共同付饭钱）
+              </div>
+              {dinner.payers.length > 0 ? (
+                <ul className="mt-1.5 space-y-1 text-xs text-rose-950">
+                  {dinner.payers.map((pair) => (
+                    <li key={pair.playerId} className="flex flex-wrap items-center justify-between gap-1">
+                      <span className="font-semibold">
+                        {pair.playerId.toUpperCase()}
+                        {pair.bettor ? ` + ${pair.bettor}` : ''}
+                      </span>
+                      <span className="text-[11px] text-rose-800/80">{pair.reason}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-1.5 text-xs text-rose-800/75">待同分裁定后确定。</p>
+              )}
+            </div>
+
+            <div className="rounded-sm border border-emerald-200 bg-emerald-50/60 p-2.5">
+              <div className="text-xs font-semibold text-[#0E3B2B]">
+                免单组（{dinner.freeHeadcount} 人 · 本场免单）
+              </div>
+              {dinner.free.length > 0 ? (
+                <ul className="mt-1.5 space-y-1 text-xs text-[#0E3B2B]">
+                  {dinner.free.map((pair) => (
+                    <li key={pair.playerId} className="flex flex-wrap items-center justify-between gap-1">
+                      <span className="font-semibold">
+                        {pair.playerId.toUpperCase()}
+                        {pair.bettor ? ` + ${pair.bettor}` : ''}
+                      </span>
+                      <span className="text-[11px] text-[#0E3B2B]/70">{pair.reason}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-1.5 text-xs text-[#0E3B2B]/70">待同分裁定后确定。</p>
+              )}
+            </div>
+          </div>
+
+          {dinner.pending.length > 0 ? (
+            <div className="mt-2 rounded-sm border border-amber-200 bg-amber-50/75 px-2.5 py-2 text-xs text-amber-950">
+              <span className="font-semibold">待裁定（{dinner.pendingHeadcount} 人）：</span>
+              <span>
+                {dinner.pending
+                  .map((pair) => `${pair.playerId.toUpperCase()}${pair.bettor ? ` + ${pair.bettor}` : ''}`)
+                  .join('、')}
+              </span>
+            </div>
+          ) : null}
         </div>
       ) : null}
 
@@ -195,6 +267,9 @@ export function FinalsBoard(props: BoardProps) {
                   </td>
                   <td className="py-2 px-2 font-semibold text-[#0E3B2B] whitespace-nowrap">
                     <div>{player.id.toUpperCase()}</div>
+                    {player.bettor ? (
+                      <div className="text-[10px] font-normal text-[#0E3B2B]/65">押：{player.bettor}</div>
+                    ) : null}
                     {player.tieNote ? (
                       <div className="text-[10px] font-normal text-[#8E640C]">{player.tieNote}</div>
                     ) : null}

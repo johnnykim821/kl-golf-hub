@@ -175,7 +175,7 @@ export function MastersScoreboardPanel(props: Props) {
   const { state, currentUser, onOpenAuth, onFlash } = props;
   const viewer = currentUser?.squadMemberId;
   const cards = publicCards(state.scores ?? [], state.submittedIds);
-  const board = calculateFinals(cards.scores, cards.submittedIds);
+  const board = calculateFinals(cards.scores, cards.submittedIds, state.bets ?? []);
   const guest = cards.scores.find((s) => s.memberId === 'lj');
   const secure = STORAGE_MODE === 'local' || state.scorePrivacy === 'sealed-v1';
   const canEdit = viewer && (!board.allSubmitted || viewer === 'jmh' || (viewer === 'lj' && !guest));

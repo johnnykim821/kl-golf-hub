@@ -1,4 +1,4 @@
-import type { CoreMemberId, MastersConfig, MastersScoreEntry } from '../types';
+import type { CoreMemberId, MastersBetEntry, MastersConfig, MastersScoreEntry } from '../types';
 
 type Competitor = Exclude<CoreMemberId, 'lj'>;
 
@@ -52,8 +52,41 @@ export interface FinalsExplanation {
   detail: string;
 }
 
+export interface DinnerPair {
+  playerId: string;
+  bettor: string | null;
+  status: string;
+  reason: string;
+}
+
+export interface DinnerSettlement {
+  payers: DinnerPair[];
+  free: DinnerPair[];
+  pending: DinnerPair[];
+  payerHeadcount: number;
+  freeHeadcount: number;
+  pendingHeadcount: number;
+  hasBets: boolean;
+}
+
 function playerCode(id: string) {
   return id.toUpperCase();
+}
+
+function formatBettorName(bet?: MastersBetEntry): string | null {
+  if (!bet) return null;
+  return bet.bettorMemberId
+    ? `${bet.bettorMemberId.toUpperCase()}（@${bet.bettorUsername}）`
+    : `@${bet.bettorUsername}`;
+}
+
+function formatPairWithBettor(pair: { playerId: string; bettor: string | null }): string {
+  const code = playerCode(pair.playerId);
+  return pair.bettor ? `${code} + ${pair.bettor}` : code;
+}
+
+function countPairHeads(pairs: DinnerPair[]): number {
+  return pairs.reduce((sum, p) => sum + 1 + (p.bettor ? 1 : 0), 0);
 }
 
 function describePlayerTieBreak(
@@ -114,7 +147,15 @@ function describeTeamTieBreak(
   };
 }
 
-export function calculateFinals(scores: MastersScoreEntry[], submittedIds: CoreMemberId[] = []) {
+export function calculateFinals(
+  scores: MastersScoreEntry[],
+  submittedIds: CoreMemberId[] = [],
+  bets: MastersBetEntry[] = [],
+) {
+  const betByTarget = new Map<CoreMemberId, MastersBetEntry>();
+  for (const b of bets) {
+    if (!betByTarget.has(b.targetMemberId)) betByTarget.set(b.targetMemberId, b);
+  }
   const rows = COMPETITORS.map((id) => {
     const cards = scores.filter((s) => s.memberId === id);
     const card = cards.length === 1 && validNine(cards[0].front9) && validNine(cards[0].back9)
@@ -129,13 +170,16 @@ export function calculateFinals(scores: MastersScoreEntry[], submittedIds: CoreM
       result: card ? '已交卡' : cards.length ? '需核对' : submittedIds.includes(id) ? '已交卡' : '待交卡',
       reason: '',
       tieNote: '',
+      bettor: null as string | null,
     };
   });
   const allSubmitted = rows.every((p) => p.net !== null);
   // Status IDs alone never release a board. Do not even compute team totals from partial cards.
-  const visible = allSubmitted ? rows : rows.map((row) => ({
-    ...row, front: null, back: null, frontNet: null, backNet: null, gross: null, net: null,
-  }));
+  const visible = allSubmitted
+    ? rows.map((row) => ({ ...row, bettor: formatBettorName(betByTarget.get(row.id)) }))
+    : rows.map((row) => ({
+        ...row, front: null, back: null, frontNet: null, backNet: null, gross: null, net: null, bettor: null,
+      }));
   const players = ranked(visible, allSubmitted,
     (a, b) =>
       a.net! - b.net! ||
@@ -163,13 +207,34 @@ export function calculateFinals(scores: MastersScoreEntry[], submittedIds: CoreM
     a.handicap - b.handicap);
 
   const explanations: FinalsExplanation[] = [];
-  const board = { players, teams, allSubmitted, complete: false, explanations };
+  const board = {
+    players, teams, allSubmitted, complete: false, explanations,
+    dinner: null as DinnerSettlement | null,
+  };
   if (!allSubmitted) {
     const missing = players.filter((p) => p.result !== '已交卡');
     const names = missing.map((p) => p.id.toUpperCase()).join('、');
     const progress = names ? `等待 ${names} 交卡。` : '请刷新核对成绩。';
     return { ...board, summary: `已交卡 ${players.length - missing.length}/6 · ${progress}交齐前成绩保密，六人交齐后一次公布成绩和排名。` };
   }
+
+  const buildDinner = (): DinnerSettlement => {
+    const toPair = (p: (typeof players)[number]): DinnerPair => ({
+      playerId: p.id, bettor: p.bettor, status: p.result, reason: p.reason,
+    });
+    const payers = players.filter((p) => p.result === '受罚').map(toPair);
+    const free = players.filter((p) => p.result === '免罚' || p.result === '安全').map(toPair);
+    const pending = players.filter((p) => p.result === '待裁定').map(toPair);
+    return {
+      payers,
+      free,
+      pending,
+      payerHeadcount: countPairHeads(payers),
+      freeHeadcount: countPairHeads(free),
+      pendingHeadcount: countPairHeads(pending),
+      hasBets: players.some((p) => p.bettor !== null),
+    };
+  };
 
   // Mark tie-break notes for any tied teams and players so everyone sees why tied rows are ordered this way.
   const tieNotes: string[] = [];
@@ -211,7 +276,11 @@ export function calculateFinals(scores: MastersScoreEntry[], submittedIds: CoreM
     if (tieNotes.length) {
       explanations.push({ title: '② 同分比较明细', detail: tieNotes.join('；') + '。' });
     }
-    return { ...board, summary: '团队榜首的净杆和、后九净杆、前九净杆与让杆合计均相同，冠军及奖罚待裁定。' };
+    return {
+      ...board,
+      dinner: buildDinner(),
+      summary: '团队榜首的净杆和、后九净杆、前九净杆与让杆合计均相同，冠军及奖罚待裁定。',
+    };
   }
 
   const winner = teams[0];
@@ -298,13 +367,28 @@ export function calculateFinals(scores: MastersScoreEntry[], submittedIds: CoreM
     });
   }
 
+  const dinner = buildDinner();
+  if (dinner.hasBets) {
+    const stepNo = tieNotes.length ? '⑤' : '④';
+    const payerText = dinner.payers.map(formatPairWithBettor).join('、');
+    const freeText = dinner.free.map(formatPairWithBettor).join('、');
+    const pendingText = dinner.pending.map(formatPairWithBettor).join('、');
+    const detail = dinner.pending.length
+      ? `按 1 对 1 押注同享奖惩规则：已确定买单 ${dinner.payerHeadcount} 人（${payerText}），已确定免单 ${dinner.freeHeadcount} 人（${freeText}），另有 ${dinner.pendingHeadcount} 人（${pendingText}）待安全分界线裁定。`
+      : `按 1 对 1 押注同享奖惩规则：受罚 3 位球友及各自押注人共 ${dinner.payerHeadcount} 人（${payerText}）共同承担晚饭钱；其余 ${dinner.freeHeadcount} 人（${freeText}）免单。`;
+    explanations.push({
+      title: `${stepNo} 晚饭买单结算（${dinner.payerHeadcount} 付 · ${dinner.freeHeadcount} 免单）`,
+      detail,
+    });
+  }
+
   const summary = [
     winnerTie ? '个人冠军待裁定' : `个人冠军 ${players[0].id.toUpperCase()}`,
     `团队冠军 ${winner.names} 免罚`,
     punished.length ? `受罚 ${punished.join('、')}` : '',
     cutoffTie ? '受罚分界同分，其余名额待裁定' : '',
   ].filter(Boolean).join(' · ');
-  return { ...board, summary, complete: !cutoffTie && !winnerTie };
+  return { ...board, dinner, summary, complete: !cutoffTie && !winnerTie };
 }
 
 export function finalsReport(board: ReturnType<typeof calculateFinals>) {
@@ -317,6 +401,21 @@ export function finalsReport(board: ReturnType<typeof calculateFinals>) {
   }
   const stage = board.complete ? '终榜' : '待裁定';
   const place = (rank: number | null) => rank === null ? '' : `#${rank} `;
+  const dinnerLines = board.dinner && board.dinner.hasBets
+    ? [
+        '',
+        `晚饭买单结算（买单 ${board.dinner.payerHeadcount} 人 · 免单 ${board.dinner.freeHeadcount} 人）`,
+        ...(board.dinner.payers.length
+          ? [`买单（${board.dinner.payerHeadcount}人）：${board.dinner.payers.map(formatPairWithBettor).join('、')}`]
+          : []),
+        ...(board.dinner.free.length
+          ? [`免单（${board.dinner.freeHeadcount}人）：${board.dinner.free.map(formatPairWithBettor).join('、')}`]
+          : []),
+        ...(board.dinner.pending.length
+          ? [`待裁定（${board.dinner.pendingHeadcount}人）：${board.dinner.pending.map(formatPairWithBettor).join('、')}`]
+          : []),
+      ]
+    : [];
   const lines = [
     `Bukit Jalil Masters · ${FINAL_CONFIG.finalDate} · ${stage}`,
     board.summary, '', '团队净杆合计',
@@ -324,7 +423,8 @@ export function finalsReport(board: ReturnType<typeof calculateFinals>) {
     '', '个人净杆',
     ...board.players.map((p) => p.net === null
       ? `${p.id.toUpperCase()} · ${p.result}`
-      : `${place(p.rank)}${p.id.toUpperCase()} · ${p.gross} − ${p.handicap} = ${p.net}（后九净 ${p.backNet} / 前九净 ${p.frontNet}）· ${p.result}${p.reason ? `（${p.reason}）` : ''}`),
+      : `${place(p.rank)}${p.id.toUpperCase()}${p.bettor ? `（押注 ${p.bettor}）` : ''} · ${p.gross} − ${p.handicap} = ${p.net}（后九净 ${p.backNet} / 前九净 ${p.frontNet}）· ${p.result}${p.reason ? `（${p.reason}）` : ''}`),
+    ...dinnerLines,
     ...(board.explanations.length ? ['', '判定依据', ...board.explanations.map((e) => `${e.title}：${e.detail}`)] : []),
     '', 'LJ 同场，不计排名与奖罚。',
   ];
