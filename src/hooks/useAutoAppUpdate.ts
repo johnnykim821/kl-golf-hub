@@ -2,185 +2,150 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 const RELOADED_VERSION_KEY = 'kl_fairway_auto_reloaded_version';
 const RESTORE_SCROLL_KEY = 'kl_fairway_restore_scroll_y';
-const MIN_CHECK_INTERVAL_MS = 60_000;
 const PERIODIC_CHECK_MS = 10 * 60_000;
-/** Only silently auto-reload when the user actually left the tab in background for >= 15 minutes */
-const STALE_BACKGROUND_MS = 15 * 60_000;
 
 interface UseAutoAppUpdateOptions {
-  /** Avoid disruptive auto-reload while playing the interactive golf game */
   isBusy?: boolean;
-  /** Optional callback invoked when the user returns to the tab after being away */
   onTabResume?: () => void;
 }
 
-function isUserTypingInInput(): boolean {
-  if (typeof document === 'undefined') return false;
-  const el = document.activeElement as HTMLElement | null;
-  if (!el) return false;
-  const tag = el.tagName;
-  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+// A normal reload may reuse the cached HTML even though version.json is fresh.
+// Keep the same origin, route and session, but request a new document URL.
+export function updateUrl(href: string, version: string | null, timestamp: number) {
+  const url = new URL(href);
+  url.searchParams.set('_kl', (version || 'refresh') + '-' + timestamp);
+  return url.href;
 }
 
-/**
- * Periodically & on-tab-resume checks `version.json` (content-hashed from app code) against
- * the running bundle's `__APP_BUILD_VERSION__`.
- * - Never reloads mid-reading or on quick window focus switches; shows a non-intrusive top banner instead.
- * - Only silently auto-reloads once when returning to a tab that sat in the background for >= 15 min
- *   (e.g. left open overnight) and isn't mid-game or typing — and preserves scroll position across reload.
- */
-export function useAutoAppUpdate({ isBusy = false, onTabResume }: UseAutoAppUpdateOptions = {}) {
-  const [updateAvailable, setUpdateAvailable] = useState(false);
-  const [latestVersion, setLatestVersion] = useState<string | null>(null);
-  const lastCheckAtRef = useRef(0);
-  const hiddenAtRef = useRef<number | null>(null);
-  const isBusyRef = useRef(isBusy);
-  isBusyRef.current = isBusy;
-  const onTabResumeRef = useRef(onTabResume);
-  onTabResumeRef.current = onTabResume;
+function editing() {
+  return Boolean(document.querySelector('dialog[open], [data-update-draft], #squad-round-form')) ||
+    Boolean(document.activeElement?.matches('input, textarea, select, [contenteditable="true"]'));
+}
 
-  // Restore scroll position smoothly if we just reloaded for an app update
+export function useAutoAppUpdate({ isBusy = false, onTabResume }: UseAutoAppUpdateOptions = {}) {
+  const [latestVersion, setLatestVersion] = useState<string | null>(null);
+  const [reloading, setReloading] = useState(false);
+  const navigating = useRef(false);
+  const busy = useRef(isBusy);
+  busy.current = isBusy;
+  const onResume = useRef(onTabResume);
+  onResume.current = onTabResume;
+
   useEffect(() => {
-    if (typeof window === 'undefined') return;
     try {
       const raw = window.sessionStorage.getItem(RESTORE_SCROLL_KEY);
       if (!raw) return;
       window.sessionStorage.removeItem(RESTORE_SCROLL_KEY);
-      const parsed = JSON.parse(raw) as { y?: number; hash?: string; ts?: number };
-      const isFresh = typeof parsed.ts === 'number' && Date.now() - parsed.ts < 30_000;
-      const sameHash = (parsed.hash || '') === (window.location.hash || '');
-      const y = typeof parsed.y === 'number' ? parsed.y : 0;
-      if (isFresh && sameHash && y > 40) {
-        window.setTimeout(() => {
-          window.scrollTo({ top: y, behavior: 'auto' });
-        }, 120);
+      const { hash, y, ts } = JSON.parse(raw);
+      if (Date.now() - ts < 30_000 && hash === window.location.hash && y > 40 &&
+          hash !== '#masters-2026-panel' && !hash.startsWith('#report-')) {
+        window.setTimeout(() => window.scrollTo({ top: y, behavior: 'auto' }), 150);
       }
-    } catch {
-      // ignore storage errors
-    }
+    } catch { /* Storage is optional. */ }
   }, []);
 
-  const applyHardReload = useCallback((targetVersion?: string | null) => {
-    if (typeof window === 'undefined') return;
+  const navigate = useCallback((version: string | null, automatic: boolean) => {
+    if (navigating.current || document.hidden || navigator.onLine === false) return;
+    if (automatic && (busy.current || editing())) return;
+    const now = Date.now();
     try {
-      if (targetVersion) {
-        window.sessionStorage.setItem(RELOADED_VERSION_KEY, targetVersion);
-      }
-      const currentY = window.scrollY || document.documentElement.scrollTop || 0;
-      if (currentY > 40) {
-        window.sessionStorage.setItem(
-          RESTORE_SCROLL_KEY,
-          JSON.stringify({ y: Math.round(currentY), hash: window.location.hash || '', ts: Date.now() }),
-        );
-      }
-    } catch {
-      // ignore storage restrictions
-    }
-    window.location.reload();
+      if (version) window.sessionStorage.setItem(RELOADED_VERSION_KEY, version);
+      window.sessionStorage.setItem(RESTORE_SCROLL_KEY, JSON.stringify({
+        hash: window.location.hash, y: Math.round(window.scrollY), ts: now,
+      }));
+    } catch { /* The URL also guards against stale HTML reload loops. */ }
+    navigating.current = true;
+    setReloading(true);
+    window.location.replace(updateUrl(window.location.href, version, now));
   }, []);
-
-  const checkForUpdate = useCallback(
-    async (allowSilentAutoReload: boolean) => {
-      if (!import.meta.env.PROD || typeof window === 'undefined') return;
-      const now = Date.now();
-      if (now - lastCheckAtRef.current < MIN_CHECK_INTERVAL_MS) return;
-      lastCheckAtRef.current = now;
-
-      try {
-        const base = import.meta.env.BASE_URL || './';
-        const prefix = base.endsWith('/') ? base : `${base}/`;
-        const resp = await fetch(`${prefix}version.json?t=${now}`, {
-          cache: 'no-store',
-        });
-        if (!resp.ok) return;
-        const data = (await resp.json()) as { version?: string };
-        const remoteVersion = typeof data?.version === 'string' ? data.version.trim() : '';
-        if (!remoteVersion || remoteVersion === __APP_BUILD_VERSION__) return;
-
-        setLatestVersion(remoteVersion);
-
-        let alreadyAutoReloaded = false;
-        try {
-          alreadyAutoReloaded =
-            window.sessionStorage.getItem(RELOADED_VERSION_KEY) === remoteVersion;
-        } catch {
-          alreadyAutoReloaded = false;
-        }
-
-        const currentY = window.scrollY || document.documentElement.scrollTop || 0;
-        const userScrolledDeep = currentY > 260;
-
-        if (
-          allowSilentAutoReload &&
-          !alreadyAutoReloaded &&
-          !isBusyRef.current &&
-          !isUserTypingInInput() &&
-          !userScrolledDeep
-        ) {
-          applyHardReload(remoteVersion);
-          return;
-        }
-
-        // If user is scrolled down reading or recently active, just show the 1-tap banner
-        setUpdateAvailable(true);
-      } catch {
-        // Offline or transient network error; silently ignore
-      }
-    },
-    [applyHardReload],
-  );
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (!import.meta.env.PROD) return;
+    let lastResume = 0;
+    let request: AbortController | undefined;
+    let interacted = false;
+    const markInteraction = () => { interacted = true; };
+    async function check(automatic: boolean) {
+      if (document.hidden || navigator.onLine === false || navigating.current) return;
+      request?.abort();
+      const controller = new AbortController();
+      request = controller;
+      const timeout = window.setTimeout(() => controller.abort(), 10000);
+      try {
+        const url = new URL('version.json', new URL(import.meta.env.BASE_URL, window.location.href));
+        url.searchParams.set('t', String(Date.now()));
+        const resp = await fetch(url, { cache: 'no-store', signal: controller.signal });
+        if (!resp.ok) return;
+        const { version } = await resp.json();
+        if (controller.signal.aborted || typeof version !== 'string' || !/^[a-f0-9]{16}$/.test(version)) return;
+        if (version === __APP_BUILD_VERSION__) {
+          setLatestVersion(null);
+          return;
+        }
+        setLatestVersion(version);
+        if (!automatic || interacted || document.hidden || busy.current || editing()) return;
+        const marker = new URL(window.location.href).searchParams.get('_kl');
+        if (marker?.startsWith(version + '-')) return;
+        try {
+          if (window.sessionStorage.getItem(RELOADED_VERSION_KEY) === version) return;
+        } catch { /* URL guard remains active. */ }
+        navigate(version, true);
+      } catch { /* Keep the working page on network errors. */ }
+      finally { window.clearTimeout(timeout); }
+    }
 
-    // Initial delayed check (only shows banner, never jumps page on fresh visit)
-    const initialTimer = window.setTimeout(() => {
-      void checkForUpdate(false);
-    }, 6000);
-
-    // Periodic check while tab stays open (banner only — never interrupts reading)
-    const intervalId = window.setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        void checkForUpdate(false);
-      }
-    }, PERIODIC_CHECK_MS);
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'hidden') {
-        hiddenAtRef.current = Date.now();
-        return;
-      }
-      if (document.visibilityState !== 'visible') return;
-      const awayMs = hiddenAtRef.current ? Date.now() - hiddenAtRef.current : 0;
-      hiddenAtRef.current = null;
-
-      if (awayMs >= MIN_CHECK_INTERVAL_MS) {
-        onTabResumeRef.current?.();
-      }
-      // Only allow silent auto-reload if the tab sat in background for >= 15 minutes
-      void checkForUpdate(awayMs >= STALE_BACKGROUND_MS);
+    const resume = () => {
+      if (document.hidden || Date.now() - lastResume < 1500) return;
+      lastResume = Date.now();
+      interacted = false;
+      onResume.current?.();
+      void check(true);
     };
-
-    const handlePageShow = (e: PageTransitionEvent) => {
-      if (e.persisted) {
-        onTabResumeRef.current?.();
-        void checkForUpdate(true);
-      }
+    const onVisibility = () => {
+      if (document.hidden) request?.abort();
+      else resume();
     };
-
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    window.addEventListener('pageshow', handlePageShow);
-
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      navigating.current = false;
+      setReloading(false);
+      resume();
+    };
+    const onFocus = () => {
+      // Some home-screen launches only fire focus. Avoid refreshing while using a picker.
+      if (document.visibilityState === 'visible' && !editing() && !busy.current) resume();
+    };
+    const onOnline = () => { void check(false); };
+    const initial = window.setTimeout(() => { void check(true); }, 0);
+    const timer = window.setInterval(() => { void check(false); }, PERIODIC_CHECK_MS);
+    document.addEventListener('pointerdown', markInteraction, true);
+    document.addEventListener('keydown', markInteraction, true);
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pageshow', onPageShow);
+    window.addEventListener('focus', onFocus);
+    window.addEventListener('online', onOnline);
     return () => {
-      window.clearTimeout(initialTimer);
-      window.clearInterval(intervalId);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-      window.removeEventListener('pageshow', handlePageShow);
+      request?.abort();
+      window.clearTimeout(initial);
+      window.clearInterval(timer);
+      document.removeEventListener('pointerdown', markInteraction, true);
+      document.removeEventListener('keydown', markInteraction, true);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pageshow', onPageShow);
+      window.removeEventListener('focus', onFocus);
+      window.removeEventListener('online', onOnline);
     };
-  }, [checkForUpdate]);
+  }, [navigate]);
 
-  return {
-    updateAvailable,
-    reloadNow: () => applyHardReload(latestVersion),
+  const reloadNow = () => {
+    if (navigator.onLine === false) {
+      window.alert('当前离线，请联网后再刷新。');
+      return;
+    }
+    if (busy.current || editing()) {
+      if (!window.confirm('刷新会中断当前操作，未保存的内容可能丢失。确定刷新吗？')) return;
+    }
+    navigate(latestVersion, false);
   };
+  return { updateAvailable: Boolean(latestVersion), reloading, reloadNow };
 }

@@ -40,8 +40,8 @@ assert.equal(challenge(week,cards).table[0].value,'少5杆');
 assert.equal(challenge(week,[...cards,...cards]).table.length,2);
 assert.equal(challenge('2026-12-21',make([row('jmh','2026-12-22',40,40)])).table.length,0);
 const prizes = honors(cards,'2027-01');
-assert(prizes.some(h=>h.title==='首次破90' && h.ids.includes('jmh')));
-assert(!prizes.some(h=>h.title==='首次破100'||h.title==='稳定之星'));
+assert(prizes.some(h=>h.title==='本月首次破90' && h.ids.includes('jmh')));
+assert(!prizes.some(h=>h.title==='本月首次破100'||h.title==='稳定之星'));
 assert.equal(prizes.find(h=>h.title==='捕鸟达人').ids.length,2);
 assert.equal(prizes.find(h=>h.title==='进步之星').value,'7杆');
 assert.match(report(week,cards,week),/暂时领先/);
@@ -62,3 +62,20 @@ assert(archive(cards,'2027-01-04').awards.some(h => h.date === '2027-01-03' && h
 const comeback = make([row('adx',latest.date,50,38),row('jmh',latest.date,43,46)]);
 assert.match(report(week,comeback,week),/前九落后 JMH 7 杆.*最终反超 1 杆/);
 console.log('Club weekly archives, challenges, honors, sealed finals, flight identity and sharing passed.');
+
+// Each month is independent of career PB. Never credit a single 79 with three awards.
+const records = make([
+  row('adx','2026-11-30',37,38),row('adx','2026-12-01',50,50),
+  row('adx','2026-12-02',50,49),row('adx','2026-12-03',45,45),
+  row('adx','2026-12-04',44,45),row('adx','2026-12-05',44,45),
+  row('adx','2027-01-01',40,39),row('adx','2027-01-02',41,40),
+]);
+const achievements = month => honors(records,month).filter(h => h.title.includes('本月'));
+assert.deepEqual(achievements('2026-12').filter(h => h.title.startsWith('本月首次')).map(h => h.date),
+  ['2026-12-02','2026-12-04']);
+assert.deepEqual(achievements('2026-12').filter(h => h.title==='刷新本月最佳').map(h => h.date),
+  ['2026-12-02','2026-12-03','2026-12-04']);
+assert.deepEqual(achievements('2027-01').map(h => h.title), ['本月首次破80']);
+assert.match(report('2026-11-30',records,week), /刷新本月最佳/);
+assert.doesNotMatch(report('2026-11-30',records,week), /刷新个人实战纪录/);
+console.log('Monthly milestones, exact thresholds, ties and cross-year resets passed.');

@@ -682,6 +682,7 @@ export function SquadSection({
         {/* Personal / Admin PB / Target / Motto Editor */}
         {showPbEditor && myProfile && (
           <form
+            data-update-draft=""
             onSubmit={handleSavePb}
             className="mt-4 rounded-xl border border-[#0E3B2B]/25 bg-[#F4F8F5] p-4"
           >

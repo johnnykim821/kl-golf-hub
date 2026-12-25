@@ -212,6 +212,16 @@ export function MastersScoreboardPanel(props: Props) {
       ) : !currentUser && !board.allSubmitted && (
         <ScoreLaunchButton label="登录后提交成绩" onClick={() => onOpenAuth('login')} />
       )}
+      {secure && (board.allSubmitted || (viewer && cards.submittedIds.includes(viewer))) && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F5F3E8] p-3 text-xs text-[#14533C]">
+          <span>{board.allSubmitted ? '已交齐，可查看每周战报、历史交锋和荣誉。' : '你已交卡。六人交齐后，战报、交锋和荣誉会自动更新。'}</span>
+          <button type="button" className="rounded-lg bg-[#14533C] px-3 py-2 font-bold text-white"
+            onClick={() => {
+              window.history.replaceState(null, '', '#squad');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}>查看球友首页</button>
+        </div>
+      )}
       <FinalsBoard {...board} />
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#385645]">
         <span>LJ · 同场不排名{guest ? ` · 总杆 ${guest.front9 + guest.back9}` : ''}</span>

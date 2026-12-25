@@ -113,7 +113,8 @@ function HonorPanel({ awards, ids, month, me }: { awards: Honor[]; ids: string[]
         <p className={hint}>{h.date} · {h.value}</p>
       </div>)}
     </div>
-    <p className={hint}>按站内实战球卡重算，并列共享。进步看单场比此前最多五场均杆少几杆，稳定看当月至少三场的最高与最低杆差，逆转看前九比后九多几杆。每周挑战在周一归档，跨月按周日计。</p>
+    <p className={hint}>每月按站内球卡重新计算。首次破关只显示当场达到的最高门槛。刷新本月最佳须低于本人本月此前的最低杆。两项都与生涯 PB 分开统计。</p>
+    <p className={hint}>并列共享。进步看单场比此前最多五场均杆少几杆，稳定看当月至少三场的最高与最低杆差，逆转看前九比后九多几杆。每周挑战在周一归档，跨月按周日计。</p>
   </>;
 }
 

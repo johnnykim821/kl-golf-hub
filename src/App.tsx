@@ -90,7 +90,7 @@ function getInitialTabFromHash(): TabId {
 }
 
 const BASE_NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeof Newspaper }[] = [
-  { id: 'squad', label: '周六球友 & 破90', shortLabel: '球友战绩', icon: Trophy },
+  { id: 'squad', label: '球友首页 · 周六球局', shortLabel: '球友首页', icon: Trophy },
   { id: 'news', label: '每日高球速报', shortLabel: '每日速报', icon: Newspaper },
   { id: 'rankings', label: '赛事与世界排名', shortLabel: '赛事排名', icon: Globe },
   { id: 'gtour', label: '室内模拟', shortLabel: '室内模拟', icon: MonitorPlay },
@@ -113,7 +113,6 @@ export default function App() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
   const [sessionReady, setSessionReady] = useState(false);
-  const [reloadingSite, setReloadingSite] = useState(false);
   const refreshSequence = useRef(0);
   const [scoreDraftOpen, setScoreDraftOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -134,11 +133,6 @@ export default function App() {
 
   const handleScrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleGlobalReload = () => {
-    setReloadingSite(true);
-    window.location.reload();
   };
 
   const setActiveTab = useCallback((nextTab: TabId) => {
@@ -201,7 +195,7 @@ export default function App() {
   sessionReadyRef.current = sessionReady;
   const lastTabTrackAtRef = useRef(0);
 
-  const { updateAvailable, reloadNow } = useAutoAppUpdate({
+  const { updateAvailable, reloading: reloadingSite, reloadNow } = useAutoAppUpdate({
     isBusy: activeTab === 'game' || authModalOpen || scoreDraftOpen,
     onTabResume: () => {
       void refreshClubState();
@@ -328,7 +322,7 @@ export default function App() {
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
-                onClick={handleGlobalReload}
+                onClick={reloadNow}
                 title="刷新整个网站"
                 aria-label="刷新整个网站"
                 className="cursor-pointer inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-[#E5C16C] transition hover:bg-white/20 active:scale-95"
@@ -399,7 +393,10 @@ export default function App() {
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setActiveTab(tab.id)}
+                    onClick={() => {
+                      setActiveTab(tab.id);
+                      if (tab.id === 'squad') handleScrollToTop();
+                    }}
                     className={`cursor-pointer inline-flex shrink-0 items-center gap-2 rounded-t-xl border-b-[3px] px-4 py-3 text-sm font-bold transition sm:px-5 sm:py-3.5 sm:text-[15px] ${
                       active
                         ? 'border-[#E5C16C] bg-white/12 text-[#F5D687] shadow-xs'
@@ -444,30 +441,17 @@ export default function App() {
             )}
           </div>
         </div>
-      </header>
-
-      {/* Auto-detected new build banner (when mid-game, typing, or already auto-reloaded once) */}
-      {updateAvailable && (
-        <div className="border-b-2 border-[#C59B42] bg-gradient-to-r from-[#0E3B2B] via-[#14533C] to-[#0E3B2B] px-4 py-2 text-[#F6F4EC] shadow-sm">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 sm:px-2">
-            <div className="flex items-center gap-2 text-xs">
-              <Sparkles className="h-4 w-4 shrink-0 text-[#E5C16C]" />
-              <span>
-                <strong>发现网站新版本！</strong>
-                已同步最新每日速报、赛事排名或功能更新，点击立即刷新获取最新版。
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={reloadNow}
-              className="cursor-pointer inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#E5C16C] px-3 py-1 text-xs font-extrabold text-[#0B2D21] shadow-sm transition hover:bg-[#f0cf80]"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              立即刷新更新
+        {updateAvailable && !scoreDraftOpen && !authModalOpen && (
+          <div className="flex items-center justify-center gap-3 border-t border-[#C59B42]/40 bg-[#14533C] px-3 py-2 text-xs">
+            <Sparkles className="h-4 w-4 text-[#E5C16C]" />
+            <span>发现新版本，请先保存正在填写的内容。</span>
+            <button type="button" onClick={reloadNow}
+              className="shrink-0 rounded-lg bg-[#E5C16C] px-3 py-1.5 font-bold text-[#0B2D21]">
+              更新网站
             </button>
           </div>
-        </div>
-      )}
+        )}
+      </header>
 
       {/* Main Content */}
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
