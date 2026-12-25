@@ -1,5 +1,5 @@
 import {
-  Award, BookOpen, ChartNoAxesCombined, Goal,
+  Award, BookOpen, ChartNoAxesCombined, Goal, Medal,
   CalendarDays,
   ChevronDown,
   ChevronUp,
@@ -9,7 +9,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-export type ClubTab = 'challenge' | 'duel' | 'report' | 'honors' | 'growth' | 'prediction' | 'year';
+export type ClubTab = 'challenge' | 'duel' | 'report' | 'honors' | 'career' | 'growth' | 'prediction' | 'year';
 
 export interface ClubHomeProps {
   greeting: string;
@@ -29,7 +29,8 @@ const TABS: { key: ClubTab; label: string; Icon: LucideIcon }[] = [
   { key: 'challenge', label: '每周挑战', Icon: Trophy },
   { key: 'duel', label: '历史交锋', Icon: Swords },
   { key: 'report', label: '每周战报', Icon: FileText },
-  { key: 'honors', label: '荣誉殿堂', Icon: Award },
+  { key: 'honors', label: '本月荣誉殿堂', Icon: Award },
+  { key: 'career', label: '生涯荣誉殿堂', Icon: Medal },
 ];
 
 export function ClubHome({
@@ -80,7 +81,7 @@ export function ClubHome({
               type="button"
               onClick={() => onTab(key)}
               aria-expanded={isActive}
-              className={`group flex min-w-0 flex-col last:col-span-2 rounded-2xl border p-2.5 text-left sm:p-3.5 shadow-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E3B2B] ${
+              className={`group flex min-w-0 flex-col rounded-2xl border p-2.5 text-left sm:p-3.5 shadow-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E3B2B] ${
                 isActive
                   ? 'border-[#0E3B2B] bg-[#0E3B2B]/[0.04] ring-1 ring-[#0E3B2B]/20'
                   : 'border-slate-200/80 bg-white hover:border-[#0E3B2B]/40 hover:bg-slate-50/70'

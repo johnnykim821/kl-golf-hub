@@ -1,3 +1,4 @@
+import { CareerHall } from './CareerHall';
 import { useEffect, useState } from 'react';
 import { Award, Copy, Trophy, X } from 'lucide-react';
 import type { AuthUser, ClubSyncState, SquadMember } from '../types';
@@ -92,17 +93,12 @@ function DuelPanel({ cards, ids, first, second }: { cards: Card[]; ids: string[]
 }
 
 function HonorPanel({ awards, ids, month, me }: { awards: Honor[]; ids: string[]; month: string; me?: string | null }) {
-  const [period,setPeriod] = useState(month);
   const [person,setPerson] = useState('');
-  const months = [...new Set([month,...awards.map(h => h.date.slice(0,7))])].sort().reverse();
-  const shown = awards.filter(h => h.date.startsWith(period) && (!person || h.ids.includes(person)));
+  const shown = awards.filter(h => h.date.startsWith(month) && (!person || h.ids.includes(person)));
   return <>
-    <h3 className={panelTitle}>荣誉殿堂</h3>
+    <h3 className={panelTitle}>本月荣誉殿堂</h3>
     <div className="flex flex-wrap gap-2">
-      <select aria-label="荣誉月份" className={selectStyle} value={period} onChange={e => setPeriod(e.target.value)}>
-        <option value="">全部月份</option>
-        {months.map(m => <option key={m} value={m}>{m}{m === month ? ' · 暂列' : ''}</option>)}
-      </select>
+      <span className="self-center text-xs font-bold">{month} · 暂列</span>
       <select aria-label="获奖球友" className={selectStyle} value={person} onChange={e => setPerson(e.target.value)}>
         <option value="">全队</option>
         {ids.map(id => <option key={id} value={id}>{id === me ? '我的荣誉' : id.toUpperCase()}</option>)}
@@ -185,7 +181,7 @@ export function ClubPanels({ user, members, state, club, cycle, onBooking, onLog
       greeting={user ? '欢迎回来，' + (me?.toUpperCase() ?? user.username) : '周六球友俱乐部'}
       summary={profile ? ['个人最佳 ' + profile.pb + ' 杆', '目标 ' + profile.target + ' 杆',
         mine.length ? '近 ' + Math.min(mine.length,5) + ' 场均杆 ' + recent(mine) : '等你交第一张球卡',
-        awards.filter(h => h.ids.includes(profile.id)).length + ' 项荣誉'].join(' · ') :
+        '本月 ' + monthly.filter(h => h.ids.includes(profile.id)).length + ' 项荣誉'].join(' · ') :
         user ? '查看球局，给上场的朋友加油。' : '登录后查看你的报名、战绩与荣誉。'}
       booking={bookingLabel} action={mastersWeek ? '进入总决赛' : finished ? '查看本场' : '查看周六球局'}
       onBooking={mastersWeek ? () => scrollToElementBelowHeader('masters-2026-panel') : onBooking}
@@ -197,7 +193,8 @@ export function ClubPanels({ user, members, state, club, cycle, onBooking, onLog
         challenge: thisWeek.title + tip + (thisWeek.winners.length ? ' · ' + names(thisWeek.winners) + ' 领先' : ''),
         duel: rival.games.length ? (me ? '对 ' : first.toUpperCase() + ' 对 ') + rival.id.toUpperCase() + ' · ' + rival.wins + '胜 ' + rival.ties + '平 ' + rival.losses + '负' : '选择两位球友看战绩',
         report: latest.length ? latest.at(-1)!.date.slice(5) + ' · 周最低 ' + Math.min(...latest.map(r => r.score)) + ' 杆' : '交卡后自动生成',
-        honors: monthly.length ? '本月 ' + monthly.length + ' 项 · ' + monthly[0].title : '查看历月奖项与里程碑',
+        honors: monthly.length ? '本月 ' + monthly.length + ' 项 · ' + monthly[0].title : '本月实战与里程碑',
+        career: '破杆 · 保帕 · 抓鸟',
       }}
     />
     {active && <section id="club-detail" className="relative space-y-3 rounded-2xl border border-[#C59B42]/40 bg-white p-4 text-sm leading-relaxed text-[#143D30] shadow-sm sm:p-5">
@@ -208,7 +205,8 @@ export function ClubPanels({ user, members, state, club, cycle, onBooking, onLog
       {active === 'prediction' && <Predictions today={today} user={user} profiles={members} onLogin={onLogin}
         bookings={state.weeklyBookings ?? []} cards={cards}/>}
       {active === 'duel' && <DuelPanel cards={cards} ids={ids} first={first} second={rival.id}/>}
-      {active === 'honors' && <HonorPanel awards={awards} ids={ids} month={month} me={me}/>}
+      {active === 'career' && <CareerHall members={members} cards={cards} user={user} onLogin={onLogin}/>}
+      {active === 'honors' && <HonorPanel awards={monthly} ids={ids} month={month} me={me}/>}
       {active === 'report' && <>
         <h3 className={panelTitle}>每周战报</h3>
         {!!weeks.length && <WeekPicker weeks={[...new Set([...weeks, week])]} week={week} onChange={w => {

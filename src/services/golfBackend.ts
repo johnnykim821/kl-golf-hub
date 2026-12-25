@@ -1,3 +1,4 @@
+import type { Claim, MedalBook } from '../utils/careerMedals';
 import { practiceHub, type Hub, type Change } from '../utils/clubExtras';
 import { publicCards } from '../utils/mastersFinals';
 import type {
@@ -2112,4 +2113,19 @@ export async function clubHub(user:AuthUser|null, change?:Change, bookings:Weekl
   if (!Array.isArray(data?.picks) || !Array.isArray(data?.games) || !data.week || !data.now)
     throw new Error('未能核实云端结果，请刷新重试。');
   return data;
+}
+
+export async function getMedalBook(user: AuthUser | null, claim?: Claim): Promise<MedalBook> {
+  const token = user ? getStoredToken() : null;
+  if (STORAGE_MODE !== 'supabase') throw new Error('历史认领需要连接云端。');
+  if (claim && (!token || !user?.squadMemberId)) throw new Error('请先绑定球友档案。');
+  const book = await supabaseRpc<MedalBook>('kl_medal_book', {
+    p_token: token ?? '',
+    ...(claim ? { p_pars: claim.pars, p_birdies: claim.birdies } : {}),
+  });
+  if (!book?.members || !CORE_SQUAD_OPTIONS.every(({id}) => Number.isInteger(book.members[id]?.initialPb)))
+    throw new Error('未能核实奖章档案。');
+  if (claim && (!book.me || book.me !== user?.squadMemberId || !book.members[book.me]?.claimedOn))
+    throw new Error('未能核实认领结果，请刷新查看。');
+  return book;
 }
