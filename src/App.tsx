@@ -112,7 +112,6 @@ const EMPTY_SYNC_STATE: ClubSyncState = {
 };
 
 export default function App() {
-  const [gameChoice, setGameChoice] = useState<import('./utils/clubExtras').GameChoice>();
   const [activeTab, setActiveTabState] = useState<TabId>(getInitialTabFromHash);
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [syncState, setSyncState] = useState<ClubSyncState>(EMPTY_SYNC_STATE);
@@ -509,18 +508,12 @@ export default function App() {
             storageMode={STORAGE_MODE}
             onOpenAuth={handleOpenAuth}
             onRefreshState={refreshClubState}
-            onPlay={choice => {
-              setGameChoice(choice);
-              setActiveTab('game');
-              handleScrollToTop();
-            }}
             onScoresUpdated={acceptMastersScores}
             onScoreDraftChange={setScoreDraftOpen}
           />
         )}
         {activeTab === 'game' && (
           <GolfGameSection
-            initialChoice={gameChoice}
             defaultPlayerId={currentUser?.squadMemberId ?? null}
             loggedInMemberId={currentUser?.squadMemberId ?? null}
             currentUser={currentUser}

@@ -5,8 +5,8 @@ import { bookingCycle } from '../utils/bookingDates';
 import { challenge, duel, monday, names, recent, report, reportWeek, shift, weekLabel, type archive, type Card, type Honor } from '../utils/club';
 import { scrollToElementBelowHeader } from '../utils/scrollToElement';
 import { GrowthArchive } from './GrowthArchive';
-import { GameWeeks, Predictions } from './ClubExtras';
-import { fixture, type GameChoice } from '../utils/clubExtras';
+import { Predictions } from './ClubExtras';
+import { fixture } from '../utils/clubExtras';
 import { ClubHome, type ClubTab } from './ClubHome';
 
 const selectStyle = 'min-w-0 max-w-full rounded-lg border border-[#14533C]/25 bg-white p-2 text-sm font-semibold';
@@ -123,10 +123,10 @@ function HonorPanel({ awards, ids, month, me }: { awards: Honor[]; ids: string[]
 
 interface Props {
   user: AuthUser | null; members: SquadMember[]; state: ClubSyncState; club: ReturnType<typeof archive>;
-  onPlay: (choice:GameChoice)=>void; onLogin:()=>void;
+  onLogin:()=>void;
   cycle: ReturnType<typeof bookingCycle>; onBooking: () => void;
 }
-export function ClubPanels({ user, members, state, club, cycle, onBooking, onLogin, onPlay }: Props) {
+export function ClubPanels({ user, members, state, club, cycle, onBooking, onLogin }: Props) {
   const linkedWeek = () => typeof window === 'undefined' ? '' : reportWeek(window.location.hash);
   const [active, setActive] = useState<ClubTab | null>(() => linkedWeek() ? 'report' : null);
   const [chosenWeek,setWeek] = useState(linkedWeek);
@@ -193,7 +193,6 @@ export function ClubPanels({ user, members, state, club, cycle, onBooking, onLog
       teasers={{
         growth: mine.length ? '最近一场 · ' + mine.at(-1)!.score + ' 杆' : '看趋势与目标',
         prediction: !event.players.length ? '等待阵容确认' : Date.now() >= cutoff ? '已截止 · 看积分' : '周六 ' + event.time + ' 截止',
-        weeklyGame: '9 洞 / 18 洞 · 分榜',
         year: me ? year + ' 年 · ' + annualCount + ' 场' : '回顾年度精彩表现',
         challenge: thisWeek.title + tip + (thisWeek.winners.length ? ' · ' + names(thisWeek.winners) + ' 领先' : ''),
         duel: rival.games.length ? (me ? '对 ' : first.toUpperCase() + ' 对 ') + rival.id.toUpperCase() + ' · ' + rival.wins + '胜 ' + rival.ties + '平 ' + rival.losses + '负' : '选择两位球友看战绩',
@@ -208,7 +207,6 @@ export function ClubPanels({ user, members, state, club, cycle, onBooking, onLog
         <GrowthArchive mode={active} players={members} cards={cards} awards={awards} me={me} year={year}/>}
       {active === 'prediction' && <Predictions today={today} user={user} profiles={members} onLogin={onLogin}
         bookings={state.weeklyBookings ?? []} cards={cards}/>}
-      {active === 'weeklyGame' && <GameWeeks user={user} stats={state.memberStats} pbs={state.gamePbs} onPlay={onPlay}/>}
       {active === 'duel' && <DuelPanel cards={cards} ids={ids} first={first} second={rival.id}/>}
       {active === 'honors' && <HonorPanel awards={awards} ids={ids} month={month} me={me}/>}
       {active === 'report' && <>

@@ -220,7 +220,6 @@ function buildBanter(
 }
 
 export function GolfGameSection({
-  initialChoice,
   defaultPlayerId,
   loggedInMemberId = null,
   currentUser = null,
@@ -230,7 +229,6 @@ export function GolfGameSection({
   gamePbs,
   onAvatarSaved,
 }: {
-  initialChoice?: import('../utils/clubExtras').GameChoice;
   defaultPlayerId?: string | null;
   loggedInMemberId?: CoreMemberId | null;
   currentUser?: AuthUser | null;
@@ -242,9 +240,9 @@ export function GolfGameSection({
 } = {}) {
   const initialId = defaultPlayerId || 'jmh';
   const [phase, setPhase] = useState<GamePhase>('LOBBY');
-  const [selectedCourseId, setSelectedCourseId] = useState<string>(initialChoice?.course ?? 'bukit-jalil');
+  const [selectedCourseId, setSelectedCourseId] = useState<string>('bukit-jalil');
   const [selectedPlayerId, setSelectedPlayerId] = useState<string>(initialId);
-  const [holeCount, setHoleCount] = useState<9 | 18>(initialChoice?.holes ?? 18);
+  const [holeCount, setHoleCount] = useState<9 | 18>(18);
   const [weeklyNotice, setWeeklyNotice] = useState('');
   const [weekRevision, setWeekRevision] = useState(0);
   const [showWeekly, setShowWeekly] = useState(false);
