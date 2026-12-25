@@ -1,5 +1,5 @@
 import {
-  Award,
+  Award, BookOpen, ChartNoAxesCombined, Gamepad2, Goal,
   CalendarDays,
   ChevronDown,
   ChevronUp,
@@ -9,7 +9,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-export type ClubTab = 'challenge' | 'duel' | 'report' | 'honors';
+export type ClubTab = 'challenge' | 'duel' | 'report' | 'honors' | 'growth' | 'prediction' | 'weeklyGame' | 'year';
 
 export interface ClubHomeProps {
   greeting: string;
@@ -23,6 +23,10 @@ export interface ClubHomeProps {
 }
 
 const TABS: { key: ClubTab; label: string; Icon: LucideIcon }[] = [
+  { key: 'growth', label: '成长档案', Icon: ChartNoAxesCombined },
+  { key: 'prediction', label: '赛前趣味预测', Icon: Goal },
+  { key: 'weeklyGame', label: '小游戏周榜', Icon: Gamepad2 },
+  { key: 'year', label: '年度回忆录', Icon: BookOpen },
   { key: 'challenge', label: '每周挑战', Icon: Trophy },
   { key: 'duel', label: '历史交锋', Icon: Swords },
   { key: 'report', label: '每周战报', Icon: FileText },
@@ -77,7 +81,7 @@ export function ClubHome({
               type="button"
               onClick={() => onTab(key)}
               aria-expanded={isActive}
-              className={`group flex min-w-0 flex-col rounded-2xl border p-3 text-left sm:p-3.5 shadow-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E3B2B] ${
+              className={`group flex min-w-0 flex-col rounded-2xl border p-2.5 text-left sm:p-3.5 shadow-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E3B2B] ${
                 isActive
                   ? 'border-[#0E3B2B] bg-[#0E3B2B]/[0.04] ring-1 ring-[#0E3B2B]/20'
                   : 'border-slate-200/80 bg-white hover:border-[#0E3B2B]/40 hover:bg-slate-50/70'
@@ -85,7 +89,7 @@ export function ClubHome({
             >
               <div className="flex items-start justify-between gap-2">
                 <span
-                  className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition ${
+                  className={`inline-flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-xl transition ${
                     isActive
                       ? 'bg-[#0E3B2B] text-[#E5C16C]'
                       : 'bg-[#0E3B2B]/8 text-[#0E3B2B]'
@@ -101,7 +105,7 @@ export function ClubHome({
                 />
               </div>
 
-              <div className="mt-2.5 min-w-0 space-y-1">
+              <div className="mt-1.5 min-w-0 space-y-1">
                 <div
                   className={`text-sm font-semibold leading-snug ${
                     isActive ? 'text-[#0E3B2B]' : 'text-slate-900'

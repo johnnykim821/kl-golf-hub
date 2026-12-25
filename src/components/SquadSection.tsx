@@ -49,6 +49,7 @@ import {
 } from '../services/golfBackend';
 
 interface SquadSectionProps {
+  onPlay: (choice: import('../utils/clubExtras').GameChoice) => void;
   data: SquadData;
   currentUser: AuthUser | null;
   syncState: ClubSyncState;
@@ -68,6 +69,7 @@ export function SquadSection({
   storageMode,
   onOpenAuth,
   onRefreshState,
+  onPlay,
   onScoresUpdated,
   onScoreDraftChange,
 }: SquadSectionProps) {
@@ -503,6 +505,7 @@ export function SquadSection({
       <ClubPanels
         key={currentUser?.id ?? 'guest'}
         user={currentUser} members={mergedMembers} state={syncState} club={club} cycle={cycle}
+        onPlay={onPlay} onLogin={() => onOpenAuth('login')}
         onBooking={() => {
           setSelectedDate(cycle.defaultSat);
           scrollToSquadSection('squad-sec-booking');

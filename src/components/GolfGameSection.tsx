@@ -26,7 +26,8 @@ import {
 import type { AuthUser, CoreMemberId, GamePbEntry, MemberStatOverride } from '../types';
 import { GAME_PLAYERS, type GamePlayer } from '../data/players';
 import { GAME_COURSES, type GameCourse, type GameHole } from '../data/gameCourses';
-import { submitGameScore } from '../services/golfBackend';
+import { GameWeeks } from './ClubExtras';
+import { clubHub, submitGameScore } from '../services/golfBackend';
 import type { CustomAvatarConfig } from '../data/avatarConfig';
 import {
   EQUIPMENT_SLOTS,
@@ -219,6 +220,7 @@ function buildBanter(
 }
 
 export function GolfGameSection({
+  initialChoice,
   defaultPlayerId,
   loggedInMemberId = null,
   currentUser = null,
@@ -228,6 +230,7 @@ export function GolfGameSection({
   gamePbs,
   onAvatarSaved,
 }: {
+  initialChoice?: import('../utils/clubExtras').GameChoice;
   defaultPlayerId?: string | null;
   loggedInMemberId?: CoreMemberId | null;
   currentUser?: AuthUser | null;
@@ -239,9 +242,12 @@ export function GolfGameSection({
 } = {}) {
   const initialId = defaultPlayerId || 'jmh';
   const [phase, setPhase] = useState<GamePhase>('LOBBY');
-  const [selectedCourseId, setSelectedCourseId] = useState<string>('bukit-jalil');
+  const [selectedCourseId, setSelectedCourseId] = useState<string>(initialChoice?.course ?? 'bukit-jalil');
   const [selectedPlayerId, setSelectedPlayerId] = useState<string>(initialId);
-  const [holeCount, setHoleCount] = useState<9 | 18>(18);
+  const [holeCount, setHoleCount] = useState<9 | 18>(initialChoice?.holes ?? 18);
+  const [weeklyNotice, setWeeklyNotice] = useState('');
+  const [weekRevision, setWeekRevision] = useState(0);
+  const [showWeekly, setShowWeekly] = useState(false);
   const [flight, setFlight] = useState<GamePlayer[]>(() => drawRandomFlight(initialId));
 
   // Per-course Game PB leaderboard state (only real completed games!)
@@ -1094,6 +1100,16 @@ export function GolfGameSection({
     setPbBoardCourseId(course.id);
     setPbBoardHoles(holeCount);
 
+    if (currentUser) {
+      setWeeklyNotice('正在同步周榜…');
+      void clubHub(currentUser,{course:course.id, holes:holeCount, total:humanRow.total})
+        .then(hub => {
+          setWeeklyNotice(hub.practice ? '已记入本机练习榜，不计入云端周榜。' : '本场已计入周榜，按本周最佳成绩排名。');
+          setWeekRevision(v => v+1);
+        })
+        .catch(() => setWeeklyNotice('周榜同步未成功，本场成绩未确认。'));
+    } else setWeeklyNotice('周榜仅记录登录后完成的比赛。');
+
     void submitGameScore({
       currentUser,
       courseId: course.id,
@@ -1279,6 +1295,15 @@ export function GolfGameSection({
           </div>
         )}
 
+        <button type="button" aria-expanded={showWeekly} onClick={()=>setShowWeekly(v=>!v)}
+          className="w-full rounded-xl border border-[#C59B42] bg-[#FAF7EE] p-3 text-sm font-bold text-[#0E3B2B]">
+          {showWeekly ? '收起小游戏周榜' : '🏆 查看小游戏周榜 · 登录后完赛入榜'}
+        </button>
+        {showWeekly && <GameWeeks user={currentUser} stats={memberStats} pbs={mergedGamePbs} key={currentUser?.id} initial={{course:course.id,holes:holeCount}} onPlay={choice=>{
+          setSelectedCourseId(choice.course);
+          setHoleCount(choice.holes);
+          setShowWeekly(false);
+        }}/>}
         {/* Hero */}
         <div className="rounded-2xl bg-gradient-to-br from-[#0E3B2B] via-[#14533C] to-[#0B2D21] p-6 text-white shadow-md md:p-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -1825,6 +1850,8 @@ export function GolfGameSection({
         </div>
 
         {/* Live Per-Course Game PB Leaderboard right after finishing */}
+        <p role="status" className="text-sm font-bold text-[#14533C]">{weeklyNotice}</p>
+        <GameWeeks user={currentUser} stats={memberStats} pbs={mergedGamePbs} key={currentUser?.id} initial={{course:course.id,holes:holeCount}} revision={weekRevision}/>
         {renderCoursePbBoard(course.id, holeCount, false)}
 
         {/* Full 18-Hole PGA Scorecard Table */}

@@ -1,3 +1,4 @@
+import { practiceHub, type Hub, type Change } from '../utils/clubExtras';
 import { publicCards } from '../utils/mastersFinals';
 import type {
   AuthUser,
@@ -136,6 +137,7 @@ async function supabaseRpc<T>(fnName: string, params: Record<string, unknown> = 
     try {
       const errBody = await resp.json();
       if (errBody?.message) msg = errBody.message;
+      if (fnName === 'kl_club_hub' && errBody?.code === 'PGRST202') msg = 'CLUB_NOT_INSTALLED';
     } catch {
       // keep default msg
     }
@@ -2089,4 +2091,25 @@ export async function toggleFavoritePlayer(params: {
   }
 
   return toggleLocal();
+}
+
+// Independent of the booking and Masters RPCs. Never present a device-only
+// entry as an accepted shared prediction or weekly score.
+export async function clubHub(user:AuthUser|null, change?:Change, bookings:WeeklyBookingRecord[]=[]):Promise<Hub> {
+  if (STORAGE_MODE === 'local') return practiceHub(user, change, bookings);
+  const token = user ? getStoredToken() || '' : '';
+  if (change && !token) throw new Error('请先登录。');
+  const args = !change ? {} : 'day' in change
+    ? {p_day:change.day, p_pick:change.pick, p_score:change.total}
+    : {p_course:change.course, p_holes:change.holes, p_score:change.total};
+  let data: Hub;
+  try {
+    data = await supabaseRpc<Hub>('kl_club_hub', {p_token:token,...args});
+  } catch (error) {
+    if (error instanceof Error && error.message === 'CLUB_NOT_INSTALLED') return practiceHub(user,change,bookings);
+    throw error;
+  }
+  if (!Array.isArray(data?.picks) || !Array.isArray(data?.games) || !data.week || !data.now)
+    throw new Error('未能核实云端结果，请刷新重试。');
+  return data;
 }
