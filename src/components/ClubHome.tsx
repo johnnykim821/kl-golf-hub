@@ -13,6 +13,7 @@ export type ClubTab = 'challenge' | 'duel' | 'report' | 'honors' | 'career' | 'g
 
 export interface ClubHomeProps {
   greeting: string;
+  seasonTag?: string;
   summary: string;
   booking: string;
   action: string;
@@ -25,7 +26,7 @@ export interface ClubHomeProps {
 const TABS: { key: ClubTab; label: string; Icon: LucideIcon }[] = [
   { key: 'growth', label: '成长档案', Icon: ChartNoAxesCombined },
   { key: 'prediction', label: '赛前趣味预测', Icon: Goal },
-  { key: 'year', label: '年度回忆录', Icon: BookOpen },
+  { key: 'year', label: '赛季回忆录', Icon: BookOpen },
   { key: 'challenge', label: '每周挑战', Icon: Trophy },
   { key: 'duel', label: '历史交锋', Icon: Swords },
   { key: 'report', label: '每周战报', Icon: FileText },
@@ -35,6 +36,7 @@ const TABS: { key: ClubTab; label: string; Icon: LucideIcon }[] = [
 
 export function ClubHome({
   greeting,
+  seasonTag,
   summary,
   booking,
   action,
@@ -47,9 +49,16 @@ export function ClubHome({
     <section className="w-full space-y-3" aria-label="高尔夫俱乐部首页">
       <div className="rounded-2xl bg-[#0E3B2B] p-4 text-white shadow-sm sm:flex sm:items-center sm:justify-between sm:gap-4 sm:p-5">
         <div className="min-w-0 space-y-1">
-          <h2 className="text-base font-semibold tracking-tight text-white sm:text-lg">
-            {greeting}
-          </h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-base font-semibold tracking-tight text-white sm:text-lg">
+              {greeting}
+            </h2>
+            {seasonTag && (
+              <span className="inline-flex items-center rounded-full border border-[#E5C16C]/45 bg-[#E5C16C]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#F5DC93]">
+                {seasonTag}
+              </span>
+            )}
+          </div>
           <p className="text-xs leading-relaxed text-white/80 sm:text-sm">
             {summary}
           </p>

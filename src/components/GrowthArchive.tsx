@@ -15,6 +15,7 @@ import {
 
 import { martialProfile, type Profile as Player } from '../utils/clubExtras';
 import type { Card } from '../utils/club';
+import { seasonOfDate } from '../utils/season';
 type AwardItem = { title: string; ids: string[]; value: string; date: string };
 
 export function GrowthArchive({
@@ -62,14 +63,20 @@ export function GrowthArchive({
   const availableYears = useMemo(() => {
     const set = new Set<number>([year]);
     playerCards.forEach((c) => {
-      const y = Number(c.date.slice(0, 4));
-      if (!Number.isNaN(y) && y <= year) set.add(y);
+      const s = seasonOfDate(c.date);
+      if (!Number.isNaN(s) && s <= year) set.add(s);
     });
     return Array.from(set).sort((a, b) => b - a);
   }, [playerCards, year]);
 
-  const [selectedYear, setSelectedYear] = useState<number>(year);
-  const activeYear = availableYears.includes(selectedYear) ? selectedYear : year;
+  const defaultSeason = useMemo(() => {
+    if (playerCards.some((c) => seasonOfDate(c.date) === year)) return year;
+    const withCards = availableYears.find((s) => playerCards.some((c) => seasonOfDate(c.date) === s));
+    return withCards ?? year;
+  }, [playerCards, availableYears, year]);
+
+  const [selectedYear, setSelectedYear] = useState<number>(defaultSeason);
+  const activeYear = availableYears.includes(selectedYear) ? selectedYear : defaultSeason;
 
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'fallback'>('idle');
 
@@ -125,10 +132,9 @@ export function GrowthArchive({
     };
   }, [playerCards, playerMeta]);
 
-  // Year stats
+  // Season stats (each season ends on its annual Masters Finals; next Saturday starts the new season)
   const yearData = useMemo(() => {
-    const prefix = `${activeYear}-`;
-    const yCards = playerCards.filter((c) => c.date.startsWith(prefix));
+    const yCards = playerCards.filter((c) => seasonOfDate(c.date) === activeYear);
     if (!yCards.length) return null;
 
     const rounds = yCards.length;
@@ -184,13 +190,13 @@ export function GrowthArchive({
     }
 
     const yAwards = awards.filter(
-      (a) => a.date.startsWith(prefix) && a.ids.includes(activePlayer)
+      (a) => seasonOfDate(a.date) === activeYear && a.ids.includes(activePlayer)
     );
 
     // Only count pairs with a single valid card each, as in the duel view.
     const groups = new Map<string, string[]>();
     for (const c of cards) {
-      if (!c.date.startsWith(prefix) || !c.group) continue;
+      if (seasonOfDate(c.date) !== activeYear || !c.group) continue;
       const group = groups.get(c.group) ?? [];
       group.push(c.playerId);
       groups.set(c.group, group);
@@ -210,15 +216,15 @@ export function GrowthArchive({
     topCourse = [...courseCount.keys()].filter(c => courseCount.get(c) === topCourseCount).join('、');
 
     const code = activePlayer.toUpperCase();
-    const narrative = `${activeYear} 年，${code} 在绿茵场上打了 ${rounds} 场（共 ${holes} 洞），交出均杆 ${avgScore.toFixed(1)} 的答卷。${best.date} 在${best.course}打出的 ${best.score} 杆，是年度最佳。全年累计抓下 ${birdies} 只小鸟，最常踏足的球场是${topCourse}（${topCourseCount} 场）。${
+    const narrative = `${activeYear} 赛季，${code} 在绿茵场上打了 ${rounds} 场（共 ${holes} 洞），交出均杆 ${avgScore.toFixed(1)} 的答卷。${best.date} 在${best.course}打出的 ${best.score} 杆，是本季最佳。赛季累计抓下 ${birdies} 只小鸟，最常踏足的球场是${topCourse}（${topCourseCount} 场）。${
       bestProgress && bestProgress.diff > 0
         ? `从 ${bestProgress.from} 月到 ${bestProgress.to} 月均杆下降 ${bestProgress.diff.toFixed(1)} 杆，稳步向前。`
         : ''
-    }${topPartner ? `这一年最常并肩同场的是 ${topPartner.id.toUpperCase()}（${topPartner.count} 次）。` : ''}`;
+    }${topPartner ? `这一赛季最常并肩同场的是 ${topPartner.id.toUpperCase()}（${topPartner.count} 次）。` : ''}`;
 
-    const comparison = !art ? '' : best.score === art.pb ? '年度最佳与当前档案 PB 持平'
-      : best.score < art.pb ? '年度最佳低于当前档案 PB，待核实' : '年度最佳距当前档案 PB 还差 '+(best.score-art.pb)+' 杆';
-    const summaryText = `【${activeYear} 年度高尔夫回忆】球友 ${code}｜出场 ${rounds} 场（${holes} 洞）｜均杆 ${avgScore.toFixed(1)}｜年度最佳 ${best.score} 杆（${best.date} ${best.course}）｜总小鸟 ${birdies} 只｜最常去 ${topCourse}` +
+    const comparison = !art ? '' : best.score === art.pb ? '赛季最佳与当前档案 PB 持平'
+      : best.score < art.pb ? '赛季最佳低于当前档案 PB，待核实' : '赛季最佳距当前档案 PB 还差 '+(best.score-art.pb)+' 杆';
+    const summaryText = `【${activeYear} 赛季高尔夫回忆】球友 ${code}｜出场 ${rounds} 场（${holes} 洞）｜均杆 ${avgScore.toFixed(1)}｜赛季最佳 ${best.score} 杆（${best.date} ${best.course}）｜总小鸟 ${birdies} 只｜最常去 ${topCourse}` +
       (art ? `｜当前档案 PB ${art.pb} 杆 · ${art.title} · ${art.stageLabel} · 功力 ${art.percent}%｜${comparison}` : '');
 
     return {
@@ -313,7 +319,7 @@ export function GrowthArchive({
   return (
     <section
       className="w-full max-w-4xl mx-auto rounded-2xl bg-[#FBF9F5] text-[#0E3B2B] border border-[#0E3B2B]/15 shadow-sm p-3 sm:p-5 overflow-x-hidden"
-      aria-label={mode === 'growth' ? '个人成长档案' : '年度高尔夫回忆录'}
+      aria-label={mode === 'growth' ? '个人成长档案' : '赛季高尔夫回忆录'}
     >
       {/* Header with 40px right space for parent close button */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#0E3B2B]/10 pr-10">
@@ -323,7 +329,7 @@ export function GrowthArchive({
           ) : (
             <Sparkles className="w-4 h-4 text-[#C49A3D] shrink-0" />
           )}
-          <span className="truncate">{mode === 'growth' ? '成长档案' : '年度回忆录'}</span>
+          <span className="truncate">{mode === 'growth' ? '成长档案' : '赛季回忆录'}</span>
         </h3>
 
         <div className="flex flex-wrap items-center gap-1.5">
@@ -351,7 +357,7 @@ export function GrowthArchive({
 
           {mode === 'year' && (
             <select
-              aria-label="选择年份"
+              aria-label="选择赛季"
               value={activeYear}
               onChange={(e) => {
                 setSelectedYear(Number(e.target.value));
@@ -361,7 +367,7 @@ export function GrowthArchive({
             >
               {availableYears.map((y) => (
                 <option key={y} value={y}>
-                  {y} 年
+                  {y} 赛季
                 </option>
               ))}
             </select>
@@ -466,7 +472,7 @@ export function GrowthArchive({
         )
       ) : !yearData ? (
         <div className="rounded-xl bg-white border border-[#0E3B2B]/10 p-6 text-center text-sm text-[#0E3B2B]/70">
-          {activePlayer.toUpperCase()} 在 {activeYear} 年暂无比赛记录。
+          {activePlayer.toUpperCase()} 在 {activeYear} 赛季暂无比赛记录。
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
@@ -474,10 +480,10 @@ export function GrowthArchive({
           <div className="md:col-span-5 rounded-xl bg-[#0E3B2B] text-[#FBF9F5] p-4 flex flex-col justify-between">
             <div>
               <div className="text-[11px] uppercase tracking-widest text-[#E5C16C]">
-                {activeYear} ANNUAL ARCHIVE
+                {activeYear} SEASON ARCHIVE
               </div>
               <div className="mt-1 text-2xl font-bold tracking-tight">
-                {activePlayer.toUpperCase()} 的年度球志
+                {activePlayer.toUpperCase()} 的赛季球志
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2 text-center bg-white/5 rounded-lg p-2.5">
                 <div>
@@ -494,7 +500,7 @@ export function GrowthArchive({
                   <div className="text-lg font-bold text-[#E5C16C] tabular-nums">
                     {yearData.avgScore.toFixed(1)}
                   </div>
-                  <div className="text-[10px] text-[#FBF9F5]/75">年度均杆</div>
+                  <div className="text-[10px] text-[#FBF9F5]/75">赛季均杆</div>
                 </div>
               </div>
             </div>
@@ -505,23 +511,23 @@ export function GrowthArchive({
               <button
                 type="button"
                 onClick={() => handleCopy(yearData.summaryText)}
-                aria-label="复制年度摘要"
+                aria-label="复制赛季摘要"
                 className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#E5C16C] text-[#0E3B2B] text-xs font-bold py-2 px-3 hover:bg-[#ebd088] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C16C]"
               >
                 {copyState === 'copied' ? (
                   <>
-                    <Check className="w-3.5 h-3.5" /> 已复制年度摘要
+                    <Check className="w-3.5 h-3.5" /> 已复制赛季摘要
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5" /> 复制年度摘要
+                    <Copy className="w-3.5 h-3.5" /> 复制赛季摘要
                   </>
                 )}
               </button>
               {copyState === 'fallback' && (
                 <textarea
                   readOnly
-                  aria-label="手动复制年度摘要"
+                  aria-label="手动复制赛季摘要"
                   value={yearData.summaryText}
                   onFocus={(e) => e.target.select()}
                   rows={3}
@@ -536,7 +542,7 @@ export function GrowthArchive({
             <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2">
               <div className="rounded-xl bg-white border border-[#0E3B2B]/12 p-3">
                 <div className="flex items-center gap-1 text-[11px] text-[#0E3B2B]/65">
-                  <Flag className="w-3.5 h-3.5 text-[#C49A3D]" /> 年度最低杆
+                  <Flag className="w-3.5 h-3.5 text-[#C49A3D]" /> 赛季最低杆
                 </div>
                 <div className="mt-1 text-xl font-bold tabular-nums">{yearData.best.score} 杆</div>
                 <div className="text-[11px] text-[#0E3B2B]/70 truncate">
@@ -599,7 +605,7 @@ export function GrowthArchive({
 
               <div className="rounded-xl bg-white border border-[#0E3B2B]/12 p-3">
                 <div className="flex items-center gap-1.5 font-semibold mb-1">
-                  <Trophy className="w-3.5 h-3.5 text-[#C49A3D]" /> 年度奖项
+                  <Trophy className="w-3.5 h-3.5 text-[#C49A3D]" /> 赛季奖项
                 </div>
                 {yearData.yAwards.length ? (
                   <ul className="space-y-0.5">
@@ -613,7 +619,7 @@ export function GrowthArchive({
                     ))}
                   </ul>
                 ) : (
-                  <div className="text-[#0E3B2B]/60">本年度暂无奖项</div>
+                  <div className="text-[#0E3B2B]/60">本赛季暂无奖项</div>
                 )}
               </div>
             </div>

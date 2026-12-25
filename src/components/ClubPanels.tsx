@@ -9,6 +9,8 @@ import { GrowthArchive } from './GrowthArchive';
 import { Predictions } from './ClubExtras';
 import { fixture } from '../utils/clubExtras';
 import { ClubHome, type ClubTab } from './ClubHome';
+import { publicCards } from '../utils/mastersFinals';
+import { activeSeason, seasonOfDate, seasonStatusTag } from '../utils/season';
 
 const selectStyle = 'min-w-0 max-w-full rounded-lg border border-[#14533C]/25 bg-white p-2 text-sm font-semibold';
 const hint = 'text-xs leading-relaxed text-[#52695D]';
@@ -165,8 +167,17 @@ export function ClubPanels({ user, members, state, club, cycle, onBooking, onLog
   const reportText = active === 'report' ? report(week,cards,current) : '';
   const bookingLabel = mastersWeek ? '12 月 26 日 · 年终总决赛' :
     [defaultSat.slice(5), booking?.teeTime || '周六球局', finished ? '已完赛' : status, lineup.length ? lineup.length + '/4 人' : ''].filter(Boolean).join(' · ');
-  const year = Number(today.slice(0,4));
-  const annualCount = mine.filter(r => r.date.startsWith(String(year))).length;
+  const finalsRevealed = publicCards(state.masters2026?.scores ?? []).scores.length > 0;
+  const revealedSeasons = new Set<number>(finalsRevealed ? [2026] : []);
+  const season = activeSeason(today, revealedSeasons);
+  const seasonTag = seasonStatusTag({
+    today,
+    defaultSat,
+    mastersWeek,
+    finalsRevealed,
+    seasonRoundDates: cards.map(c => c.date),
+  });
+  const seasonCount = mine.filter(r => seasonOfDate(r.date) === season).length;
   const saturday = shift(current,5);
   const event = fixture(saturday,state.weeklyBookings ?? []);
   const cutoff = Date.parse(saturday+'T'+event.time+':00+08:00');
@@ -179,6 +190,7 @@ export function ClubPanels({ user, members, state, club, cycle, onBooking, onLog
   return <div className="space-y-3 [overflow-wrap:anywhere]">
     <ClubHome
       greeting={user ? '欢迎回来，' + (me?.toUpperCase() ?? user.username) : '周六球友俱乐部'}
+      seasonTag={seasonTag}
       summary={profile ? ['个人最佳 ' + profile.pb + ' 杆', '目标 ' + profile.target + ' 杆',
         mine.length ? '近 ' + Math.min(mine.length,5) + ' 场均杆 ' + recent(mine) : '等你交第一张球卡',
         '本月 ' + monthly.filter(h => h.ids.includes(profile.id)).length + ' 项荣誉'].join(' · ') :
@@ -189,7 +201,7 @@ export function ClubPanels({ user, members, state, club, cycle, onBooking, onLog
       teasers={{
         growth: mine.length ? '最近一场 · ' + mine.at(-1)!.score + ' 杆' : '看趋势与目标',
         prediction: !event.players.length ? '等待阵容确认' : Date.now() >= cutoff ? '已截止 · 看积分' : '周六 ' + event.time + ' 截止',
-        year: me ? year + ' 年 · ' + annualCount + ' 场' : '回顾年度精彩表现',
+        year: me ? season + ' 赛季 · ' + seasonCount + ' 场' : '回顾赛季精彩表现',
         challenge: thisWeek.title + tip + (thisWeek.winners.length ? ' · ' + names(thisWeek.winners) + ' 领先' : ''),
         duel: rival.games.length ? (me ? '对 ' : first.toUpperCase() + ' 对 ') + rival.id.toUpperCase() + ' · ' + rival.wins + '胜 ' + rival.ties + '平 ' + rival.losses + '负' : '选择两位球友看战绩',
         report: latest.length ? latest.at(-1)!.date.slice(5) + ' · 周最低 ' + Math.min(...latest.map(r => r.score)) + ' 杆' : '交卡后自动生成',
@@ -201,7 +213,7 @@ export function ClubPanels({ user, members, state, club, cycle, onBooking, onLog
       <button type="button" aria-label="收起详情" onClick={() => { toggle(active); scrollToElementBelowHeader('club-start'); }}
         className="absolute right-3 top-3 rounded-full bg-[#F1F6F2] p-2"><X size={17}/></button>
       {(active === 'growth' || active === 'year') &&
-        <GrowthArchive mode={active} players={members} cards={cards} awards={awards} me={me} year={year}/>}
+        <GrowthArchive mode={active} players={members} cards={cards} awards={awards} me={me} year={season}/>}
       {active === 'prediction' && <Predictions today={today} user={user} profiles={members} onLogin={onLogin}
         bookings={state.weeklyBookings ?? []} cards={cards}/>}
       {active === 'duel' && <DuelPanel cards={cards} ids={ids} first={first} second={rival.id}/>}

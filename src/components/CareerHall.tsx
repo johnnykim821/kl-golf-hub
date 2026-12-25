@@ -15,6 +15,8 @@ import {
   type MedalKind,
   type MedalRarity,
 } from '../utils/careerMedals';
+import { publicCards } from '../utils/mastersFinals';
+import { activeSeason } from '../utils/season';
 import { artwork, renderMedal } from '../utils/medalArtwork';
 import { ScoreDialog } from './ScoreDialog';
 
@@ -95,7 +97,7 @@ function MedalView({ medal, close }: { medal: Medal; close: () => void }) {
             : medal.source === 'claim'
               ? '由本人一次性历史补领，卡面标注认领日。'
               : medal.source === 'event'
-                ? `${medal.course ? medal.course + ' · ' : ''}官方赛事 / 年度结算颁发。`
+                ? `${medal.course ? medal.course + ' · ' : ''}官方赛事 / 赛季结算颁发。`
                 : `${medal.course ? medal.course + ' · ' : ''}取最早可核实的达标球卡日期。`}
         </p>
         {png && <p>iPhone 也可长按图片保存到照片。</p>}
@@ -356,6 +358,11 @@ export function CareerHall({
     today,
   });
   const unlockedMedals = allMedals.filter(m => m.unlocked);
+  const finalsRevealed2026 = publicCards(finals).scores.length > 0;
+  const currentSeasonNum = activeSeason(
+    today ?? (cards.at(-1)?.date ?? '2026-12-25'),
+    new Set<number>(finalsRevealed2026 ? [2026] : []),
+  );
   const name = member.id.toUpperCase();
   const own = me === member.id;
   const canShowGallery = local || Boolean(book);
@@ -379,7 +386,7 @@ export function CareerHall({
               {name}
               {canShowGallery ? ` · 已解锁 ${unlockedMedals.length} / ${allMedals.length} 枚` : ''}
             </p>
-            <p className="mt-1 text-xs text-white/80">实战 PB {member.pb} 杆 · 七大武林系列 · 五级稀有度</p>
+            <p className="mt-1 text-xs text-white/80">实战 PB {member.pb} 杆 · 当前 {currentSeasonNum} 赛季 · 七大武林系列 · 五级稀有度</p>
           </div>
           <select
             aria-label="查看球友生涯奖章"

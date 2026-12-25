@@ -44,6 +44,7 @@ assert(prizes.some(h=>h.title==='本月首次破90' && h.ids.includes('jmh')));
 assert(!prizes.some(h=>h.title==='本月首次破100'||h.title==='稳定之星'));
 assert.equal(prizes.find(h=>h.title==='捕鸟达人').ids.length,2);
 assert.equal(prizes.find(h=>h.title==='进步之星').value,'7杆');
+assert.match(report(week,cards,week),/2027 赛季.*揭幕战/);
 assert.match(report(week,cards,week),/暂时领先/);
 assert.doesNotMatch(report(week,cards,week),/private|07:30|同组/);
 assert.match(report(week,make(rows.slice(1)),'2027-01-04'),/89 杆/);

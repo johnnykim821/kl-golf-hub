@@ -43,7 +43,7 @@ assert.equal(standings(regular,[cards[0],{...cards[1],group:''}],bookings,predic
 const player={id:'adx',pb:80,target:79};
 const props={players:[player],cards:[...rows,...cards],awards:[],me:'adx',year:2027};
 const year=render(GrowthArchive,{...props,mode:'year'});
-assert.match(year,/2027 年/);
+assert.match(year,/2027 赛季/);
 assert.match(year,/JMH/);
 assert.doesNotMatch(year,/slot\||2026-12/);
 assert.match(render(GrowthArchive,{...props,mode:'growth'}),/近2场杆数趋势图/);

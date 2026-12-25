@@ -1,6 +1,7 @@
 import type { MastersScoreEntry, SquadMember } from '../types';
 import { duel, shift, type Card } from './club';
 import { calculateFinals, FINAL_CONFIG, publicCards } from './mastersFinals';
+import { activeSeason, isSeasonConcluded, seasonFinalsDate, seasonOfDate } from './season';
 
 export type MedalKind =
   | 'score'
@@ -191,7 +192,6 @@ export function careerMedals(
     : [{ id: member.id, name, role: '', pb: member.pb, target: member.pb, avgScore: member.pb, homeClub: '', motto: '', bagHighlight: '' }];
   const otherCoreIds = members.map(m => m.id).filter(id => id !== member.id);
   const today = ctx?.today ?? (allCards.at(-1)?.date ?? '2026-12-25');
-  const currentYear = Number(today.slice(0, 4));
   const bestCardScore = rounds.length ? Math.min(...rounds.map(r => r.score)) : Infinity;
   const effectivePb = Math.min(member.pb, bestCardScore);
   const baselinePb = history?.initialPb ?? member.pb;
@@ -713,126 +713,206 @@ export function careerMedals(
     progress: fourWeekDate ? undefined : `目前最长连打 ${bestStreak} 周，距离铁杆球魂还差 ${4 - bestStreak} 周`,
   });
 
-  // 四季常青（同一年 12 个月都有下场记录）
-  const monthsByYear = new Map<string, Map<string, string>>();
-  for (const r of rounds) {
-    const y = r.date.slice(0, 4);
-    const m = r.date.slice(5, 7);
-    const ym = monthsByYear.get(y) ?? new Map<string, string>();
-    if (!ym.has(m)) ym.set(m, r.date);
-    monthsByYear.set(y, ym);
-  }
-  let allSeasonYear: number | undefined;
-  let allSeasonDate: string | null = null;
-  let bestYearStr = String(currentYear);
-  let bestYearMonths = 0;
-  for (const [y, ym] of [...monthsByYear.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
-    if (ym.size >= bestYearMonths) {
-      bestYearMonths = ym.size;
-      bestYearStr = y;
-    }
-    if (ym.size === 12 && !allSeasonDate) {
-      allSeasonYear = Number(y);
-      allSeasonDate = [...ym.values()].sort().at(-1) ?? null;
-    }
-  }
-  medals.push({
-    id: 'persist-12m',
-    kind: 'persistence',
-    threshold: 202,
-    title: '四季常青',
-    subtitle: '全年 12 月全勤',
-    badge: '12M',
-    badgeLabel: 'SEASON',
-    rarity: 'legendary',
-    name,
-    year: allSeasonYear,
-    unlocked: Boolean(allSeasonDate),
-    source: allSeasonDate ? 'card' : 'locked',
-    date: allSeasonDate,
-    detail: allSeasonYear ? `${allSeasonYear} 年 12 个月全勤` : undefined,
-    progress: allSeasonDate ? undefined : `${bestYearStr} 年已打卡 ${bestYearMonths}/12 个月，还差 ${12 - bestYearMonths} 个月`,
-  });
-
-  // 7. 赛事限定系列（2026 年终总决赛 + 自然年结束后的年度大奖）
+  // 单赛季出勤系列（满 20 / 30 / 35 / 40 场，替代全年满勤）
   const sealedFinals = publicCards(ctx?.finals ?? []);
-  const finalsBoard = today >= FINAL_CONFIG.finalDate ? calculateFinals(sealedFinals.scores) : null;
-  const finalsRevealed = Boolean(finalsBoard?.allSubmitted);
-  const inFinals = finalsRevealed && sealedFinals.scores.some(s => s.memberId === member.id);
-  const wonIndividual = Boolean(finalsRevealed && finalsBoard?.complete && finalsBoard.players[0]?.id === member.id);
-  const champTeam = finalsRevealed && finalsBoard?.teams[0]?.champion ? finalsBoard.teams[0] : null;
-  const wonTeam = Boolean(champTeam && champTeam.members.includes(member.id as never));
-  const teammate = wonTeam && champTeam
-    ? champTeam.members.find(id => id !== member.id)?.toUpperCase()
+  const finalsBoard2026 = today >= FINAL_CONFIG.finalDate ? calculateFinals(sealedFinals.scores) : null;
+  const finalsRevealed2026 = Boolean(finalsBoard2026?.allSubmitted);
+  const revealedSeasons = new Set<number>(finalsRevealed2026 ? [2026] : []);
+  const targetSeason = activeSeason(today, revealedSeasons);
+
+  const roundsBySeason = new Map<number, Card[]>();
+  for (const r of rounds) {
+    const s = seasonOfDate(r.date);
+    const list = roundsBySeason.get(s) ?? [];
+    list.push(r);
+    roundsBySeason.set(s, list);
+  }
+  const sortedSeasons = [...roundsBySeason.entries()].sort((a, b) => a[0] - b[0]);
+  const curSeasonRounds = roundsBySeason.get(targetSeason)?.length ?? 0;
+  let bestSeasonNum = targetSeason;
+  let bestSeasonCount = curSeasonRounds;
+  for (const [s, list] of sortedSeasons) {
+    if (list.length > bestSeasonCount) {
+      bestSeasonCount = list.length;
+      bestSeasonNum = s;
+    }
+  }
+
+  const seasonAttendanceTiers: { count: number; title: string; rarity: MedalRarity }[] = [
+    { count: 20, title: '铁血赛季', rarity: 'rare' },
+    { count: 30, title: '沙场宿将', rarity: 'epic' },
+    { count: 35, title: '全年无休', rarity: 'legendary' },
+    { count: 40, title: '高球劳模', rarity: 'mythic' },
+  ];
+  for (const tier of seasonAttendanceTiers) {
+    const hit = sortedSeasons.find(([, list]) => list.length >= tier.count);
+    const unlockCard = hit ? hit[1][tier.count - 1] : undefined;
+    const unlocked = Boolean(hit && unlockCard);
+    const progress = unlocked
+      ? undefined
+      : curSeasonRounds >= bestSeasonCount
+        ? `${targetSeason} 赛季已完赛 ${curSeasonRounds}/${tier.count} 场，距${tier.title}还差 ${tier.count - curSeasonRounds} 场`
+        : `单季最高 ${bestSeasonNum} 赛季 ${bestSeasonCount}/${tier.count} 场（${targetSeason} 赛季 ${curSeasonRounds} 场），还差 ${tier.count - bestSeasonCount} 场`;
+    medals.push({
+      id: `persist-season-${tier.count}`,
+      kind: 'persistence',
+      threshold: 210 + tier.count,
+      title: tier.title,
+      subtitle: `单赛季满 ${tier.count} 场`,
+      badge: `${tier.count}场`,
+      badgeLabel: 'SEASON',
+      rarity: tier.rarity,
+      name,
+      year: hit?.[0],
+      unlocked,
+      source: unlocked ? 'card' : 'locked',
+      date: unlockCard?.date ?? null,
+      course: unlockCard?.course,
+      detail: hit ? `${hit[0]} 赛季完赛满 ${tier.count} 场` : undefined,
+      progress,
+    });
+  }
+
+  // 7. 赛事限定系列（按赛季归档已获总决赛奖章，总决赛结束后自动切换新赛季总决赛卡与赛季大奖）
+  const season2026Concluded = isSeasonConcluded(2026, today, revealedSeasons);
+  const inFinals2026 = finalsRevealed2026 && sealedFinals.scores.some(s => s.memberId === member.id);
+  const wonIndividual2026 = Boolean(
+    finalsRevealed2026 && finalsBoard2026?.complete && finalsBoard2026.players[0]?.id === member.id,
+  );
+  const champTeam2026 = finalsRevealed2026 && finalsBoard2026?.teams[0]?.champion ? finalsBoard2026.teams[0] : null;
+  const wonTeam2026 = Boolean(champTeam2026 && champTeam2026.members.includes(member.id as never));
+  const teammate2026 = wonTeam2026 && champTeam2026
+    ? champTeam2026.members.find(id => id !== member.id)?.toUpperCase()
     : undefined;
 
-  medals.push({
-    id: 'event-masters-2026-part',
-    kind: 'event',
-    threshold: 1,
-    title: '2026 总决赛纪念章',
-    subtitle: '年终总决赛参赛',
-    badge: '2026',
-    badgeLabel: 'MASTERS',
-    rarity: 'epic',
-    name,
-    year: 2026,
-    unlocked: inFinals,
-    source: inFinals ? 'event' : 'locked',
-    date: inFinals ? FINAL_CONFIG.finalDate : null,
-    course: inFinals ? 'Bukit Jalil Masters' : undefined,
-    progress: inFinals ? undefined : '2026-12-26 年终总决赛全员交卡公布后颁发',
-  });
+  const finals2026Medals: Medal[] = [
+    {
+      id: 'event-masters-2026-part',
+      kind: 'event',
+      threshold: 1,
+      title: '2026 总决赛纪念章',
+      subtitle: '2026 赛季总决赛参赛',
+      badge: '2026',
+      badgeLabel: 'MASTERS',
+      rarity: 'epic',
+      name,
+      year: 2026,
+      unlocked: inFinals2026,
+      source: inFinals2026 ? 'event' : 'locked',
+      date: inFinals2026 ? FINAL_CONFIG.finalDate : null,
+      course: inFinals2026 ? 'Bukit Jalil Masters' : undefined,
+      progress: inFinals2026 ? undefined : '2026-12-26 年终总决赛全员交卡公布后颁发',
+    },
+    {
+      id: 'event-masters-2026-ind',
+      kind: 'event',
+      threshold: 2,
+      title: '2026 总决赛个人冠军',
+      subtitle: '2026 赛季总决赛个人王',
+      badge: '2026',
+      badgeLabel: 'CHAMPION',
+      rarity: 'mythic',
+      name,
+      year: 2026,
+      unlocked: wonIndividual2026,
+      source: wonIndividual2026 ? 'event' : 'locked',
+      date: wonIndividual2026 ? FINAL_CONFIG.finalDate : null,
+      course: wonIndividual2026 ? 'Bukit Jalil Masters' : undefined,
+      progress: wonIndividual2026 ? undefined : '2026 年终总决赛个人净杆总冠军专属',
+    },
+    {
+      id: 'event-masters-2026-team',
+      kind: 'event',
+      threshold: 3,
+      title: '2026 总决赛团队冠军',
+      subtitle: '2026 赛季总决赛团队王',
+      badge: '2026',
+      badgeLabel: 'TEAM',
+      rarity: 'legendary',
+      name,
+      partner: teammate2026,
+      year: 2026,
+      unlocked: wonTeam2026,
+      source: wonTeam2026 ? 'event' : 'locked',
+      date: wonTeam2026 ? FINAL_CONFIG.finalDate : null,
+      course: wonTeam2026 ? 'Bukit Jalil Masters' : undefined,
+      detail: wonTeam2026 && teammate2026 ? `搭档 ${teammate2026} 夺冠` : undefined,
+      progress: wonTeam2026 ? undefined : '2026 年终总决赛团队净杆冠军组合专属',
+    },
+  ];
 
-  medals.push({
-    id: 'event-masters-2026-ind',
-    kind: 'event',
-    threshold: 2,
-    title: '2026 总决赛个人冠军',
-    subtitle: '年终总决赛个人王',
-    badge: '2026',
-    badgeLabel: 'CHAMPION',
-    rarity: 'mythic',
-    name,
-    year: 2026,
-    unlocked: wonIndividual,
-    source: wonIndividual ? 'event' : 'locked',
-    date: wonIndividual ? FINAL_CONFIG.finalDate : null,
-    course: wonIndividual ? 'Bukit Jalil Masters' : undefined,
-    progress: wonIndividual ? undefined : '2026 年终总决赛个人净杆总冠军专属',
-  });
+  // 2026 赛季未结束前展示全部 3 张目标卡；结束后仅永久留档已解锁卡，并自动切换新赛季总决赛卡。
+  for (const m of finals2026Medals) {
+    if (!season2026Concluded || m.unlocked) {
+      medals.push(m);
+    }
+  }
 
-  medals.push({
-    id: 'event-masters-2026-team',
-    kind: 'event',
-    threshold: 3,
-    title: '2026 总决赛团队冠军',
-    subtitle: '年终总决赛团队王',
-    badge: '2026',
-    badgeLabel: 'TEAM',
-    rarity: 'legendary',
-    name,
-    partner: teammate,
-    year: 2026,
-    unlocked: wonTeam,
-    source: wonTeam ? 'event' : 'locked',
-    date: wonTeam ? FINAL_CONFIG.finalDate : null,
-    course: wonTeam ? 'Bukit Jalil Masters' : undefined,
-    detail: wonTeam && teammate ? `搭档 ${teammate} 夺冠` : undefined,
-    progress: wonTeam ? undefined : '2026 年终总决赛团队净杆冠军组合专属',
-  });
+  if (season2026Concluded && targetSeason > 2026) {
+    const nextDate = seasonFinalsDate(targetSeason);
+    medals.push(
+      {
+        id: `event-masters-${targetSeason}-part`,
+        kind: 'event',
+        threshold: 4,
+        title: `${targetSeason} 总决赛纪念章`,
+        subtitle: `${targetSeason} 赛季总决赛参赛`,
+        badge: String(targetSeason),
+        badgeLabel: 'MASTERS',
+        rarity: 'epic',
+        name,
+        year: targetSeason,
+        unlocked: false,
+        source: 'locked',
+        date: null,
+        progress: `${targetSeason} 赛季年终总决赛（${nextDate}）全员交卡公布后颁发`,
+      },
+      {
+        id: `event-masters-${targetSeason}-ind`,
+        kind: 'event',
+        threshold: 5,
+        title: `${targetSeason} 总决赛个人冠军`,
+        subtitle: `${targetSeason} 赛季总决赛个人王`,
+        badge: String(targetSeason),
+        badgeLabel: 'CHAMPION',
+        rarity: 'mythic',
+        name,
+        year: targetSeason,
+        unlocked: false,
+        source: 'locked',
+        date: null,
+        progress: `${targetSeason} 赛季年终总决赛个人净杆总冠军专属`,
+      },
+      {
+        id: `event-masters-${targetSeason}-team`,
+        kind: 'event',
+        threshold: 6,
+        title: `${targetSeason} 总决赛团队冠军`,
+        subtitle: `${targetSeason} 赛季总决赛团队王`,
+        badge: String(targetSeason),
+        badgeLabel: 'TEAM',
+        rarity: 'legendary',
+        name,
+        year: targetSeason,
+        unlocked: false,
+        source: 'locked',
+        date: null,
+        progress: `${targetSeason} 赛季年终总决赛团队净杆冠军组合专属`,
+      },
+    );
+  }
 
-  // 年度系列：仅对已结束的自然年（year < currentYear）正式颁发
-  const completedYears = [...new Set(allCards.map(c => Number(c.date.slice(0, 4))))]
-    .filter(y => y < currentYear)
+  // 赛季大奖：每赛季在年终总决赛结束后立即结算留档，并自动展示新赛季进度目标
+  const completedSeasons = [...new Set(allCards.map(c => seasonOfDate(c.date)))]
+    .filter(s => isSeasonConcluded(s, today, revealedSeasons))
     .sort((a, b) => a - b);
 
-  const annualSpecs = [
+  const seasonAwardSpecs = [
     {
       key: 'improve',
       threshold: 10,
-      title: '年度进步之星',
-      subtitle: '年度最佳单场进步',
+      title: '赛季进步之星',
+      subtitle: '单季最佳单场进步',
       badgeLabel: 'IMPROVE',
       metric: (rs: Card[]) => Math.max(...rs.map(r => r.improvement ?? -Infinity)),
       min: 0.1,
@@ -841,85 +921,82 @@ export function careerMedals(
     {
       key: 'birdie',
       threshold: 11,
-      title: '年度抓鸟王',
-      subtitle: '年度累计抓鸟最多',
+      title: '赛季抓鸟王',
+      subtitle: '单季累计抓鸟最多',
       badgeLabel: 'BIRDIE',
       metric: (rs: Card[]) => rs.reduce((s, r) => s + r.birdies, 0),
       min: 1,
-      format: (v: number) => `全年 ${v} 鸟`,
+      format: (v: number) => `单季 ${v} 鸟`,
     },
     {
       key: 'par',
       threshold: 12,
-      title: '年度保帕王',
-      subtitle: '年度累计保帕最多',
+      title: '赛季保帕王',
+      subtitle: '单季累计保帕最多',
       badgeLabel: 'PAR',
       metric: (rs: Card[]) => rs.reduce((s, r) => s + r.pars, 0),
       min: 1,
-      format: (v: number) => `全年 ${v} 帕`,
+      format: (v: number) => `单季 ${v} 帕`,
     },
     {
       key: 'active',
       threshold: 13,
-      title: '年度出勤王',
-      subtitle: '年度完赛场次最多',
+      title: '赛季出勤王',
+      subtitle: '单季完赛场次最多',
       badgeLabel: 'ACTIVE',
       metric: (rs: Card[]) => rs.length,
       min: 1,
-      format: (v: number) => `全年 ${v} 场`,
+      format: (v: number) => `单季 ${v} 场`,
     },
   ] as const;
 
-  const myCurrentYearCards = rounds.filter(r => r.date.startsWith(String(currentYear)));
+  const myTargetSeasonCards = rounds.filter(r => seasonOfDate(r.date) === targetSeason);
 
-  for (const spec of annualSpecs) {
-    let wonAny = false;
-    for (const y of completedYears) {
-      const yearCards = allCards.filter(c => c.date.startsWith(String(y)));
-      const players = [...new Set(yearCards.map(c => c.playerId))];
-      const scores = players.map(id => ({ id, val: spec.metric(yearCards.filter(c => c.playerId === id)) }));
-      const best = Math.max(...scores.map(s => s.val));
+  for (const spec of seasonAwardSpecs) {
+    for (const s of completedSeasons) {
+      const seasonCards = allCards.filter(c => seasonOfDate(c.date) === s);
+      const players = [...new Set(seasonCards.map(c => c.playerId))];
+      const scores = players.map(id => ({ id, val: spec.metric(seasonCards.filter(c => c.playerId === id)) }));
+      const best = Math.max(...scores.map(x => x.val));
       if (!Number.isFinite(best) || best < spec.min) continue;
-      if (scores.some(s => s.id === member.id && s.val === best)) {
-        wonAny = true;
+      if (scores.some(x => x.id === member.id && x.val === best)) {
         medals.push({
-          id: `event-annual-${spec.key}-${y}`,
+          id: `event-annual-${spec.key}-${s}`,
           kind: 'event',
-          threshold: spec.threshold * 100 + (y % 100),
-          title: `${y} ${spec.title}`,
+          threshold: spec.threshold * 100 + (s % 100),
+          title: `${s} ${spec.title}`,
           subtitle: spec.subtitle,
-          badge: String(y),
+          badge: String(s),
           badgeLabel: spec.badgeLabel,
           rarity: 'epic',
           name,
-          year: y,
+          year: s,
           unlocked: true,
           source: 'event',
-          date: `${y}-12-31`,
+          date: seasonFinalsDate(s),
           detail: spec.format(best),
         });
       }
     }
-    if (!wonAny) {
-      const myVal = myCurrentYearCards.length ? spec.metric(myCurrentYearCards) : 0;
-      const statText = Number.isFinite(myVal) && myVal > 0 ? `${currentYear} 年当前 ${spec.format(myVal)}，` : '';
-      medals.push({
-        id: `event-annual-${spec.key}-locked`,
-        kind: 'event',
-        threshold: spec.threshold,
-        title: spec.title,
-        subtitle: spec.subtitle,
-        badge: String(currentYear),
-        badgeLabel: spec.badgeLabel,
-        rarity: 'epic',
-        name,
-        year: currentYear,
-        unlocked: false,
-        source: 'locked',
-        date: null,
-        progress: `${statText}${currentYear} 自然年结束后统一结算颁发`,
-      });
-    }
+
+    const myVal = myTargetSeasonCards.length ? spec.metric(myTargetSeasonCards) : 0;
+    const statText = Number.isFinite(myVal) && myVal > 0 ? `${targetSeason} 赛季当前 ${spec.format(myVal)}，` : '';
+    medals.push({
+      id: `event-annual-${spec.key}-locked`,
+      kind: 'event',
+      threshold: spec.threshold,
+      title: `${targetSeason} ${spec.title}`,
+      subtitle: spec.subtitle,
+      badge: String(targetSeason),
+      badgeLabel: spec.badgeLabel,
+      rarity: 'epic',
+      name,
+      year: targetSeason,
+      unlocked: false,
+      source: 'locked',
+      date: null,
+      progress: `${statText}${targetSeason} 赛季年终总决赛结束后统一结算颁发`,
+    });
   }
 
   return medals;

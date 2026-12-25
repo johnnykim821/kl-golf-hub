@@ -12,6 +12,7 @@ const { outputFiles } = await build({
       export { clubCards, archive, report, monday } from './src/utils/club';
       export * from './src/utils/careerMedals';
       export * from './src/utils/scoreExtras';
+      export * from './src/utils/season';
       export { artwork } from './src/utils/medalArtwork';
       export { CareerHall } from './src/components/CareerHall';
       export { ClubHome } from './src/components/ClubHome';
@@ -37,6 +38,7 @@ const {
   clubCards, report, monday, careerMedals, medalTitle, medalDate, artwork, CareerHall, ClubHome,
   encodeEaglesInNote, parseEaglesFromNote, stripEaglesTag,
   encodeScoreExtrasInNote, parseScoreExtrasFromNote, stripScoreExtrasTags,
+  seasonFinalsDate, seasonOpenerDate, seasonOfDate, activeSeason, seasonStatusTag,
 } = bundle.exports;
 const render = (Component, props) => renderToStaticMarkup(createElement(Component, props));
 
@@ -181,21 +183,64 @@ assert.equal(find(fMedals, 'friend-all-played').badge, '6/6');
 assert.equal(find(fMedals, 'friend-master-all').unlocked, true);
 assert.equal(find(fMedals, 'friend-master-all').rarity, 'mythic');
 
-// 5. Persistence series: 初出茅庐(5), 勤学苦练(10), 铁杆球魂(4W), 四季常青(12M)
+// 5. Persistence series: 初出茅庐(5), 勤学苦练(10), 铁杆球魂(4W), 四季常青已取消, 单赛季满 20/30/35/40 场
 assert.equal(find(fMedals, 'persist-count-5').unlocked, true);
 assert.equal(find(fMedals, 'persist-count-10').unlocked, true);
 assert.equal(find(fMedals, 'persist-streak-4w').unlocked, true);
-assert.equal(find(fMedals, 'persist-12m').unlocked, true);
-assert.equal(find(fMedals, 'persist-12m').year, 2026);
+assert.equal(find(fMedals, 'persist-12m'), undefined);
+// jmh played 6 + 19 + 4 = 29 rounds in 2026 season -> unlocks 20, still locked for 30/35/40
+assert.equal(find(fMedals, 'persist-season-20').unlocked, true);
+assert.equal(find(fMedals, 'persist-season-20').title, '铁血赛季');
+assert.equal(find(fMedals, 'persist-season-20').year, 2026);
+assert.equal(find(fMedals, 'persist-season-30').unlocked, false);
+assert.match(find(fMedals, 'persist-season-30').progress, /2026 赛季 29\/30 场/);
+assert.equal(find(fMedals, 'persist-season-35').title, '全年无休');
+assert.equal(find(fMedals, 'persist-season-40').title, '高球劳模');
 
-// 6. Event series: annual awards ONLY after year ends (today 2027-01-15 unlocks 2026 annual awards; today 2026-12-28 stays locked!)
-const midYear = careerMedals({ id: 'jmh', pb: 88 }, fCards, jmhHistory, { members, today: '2026-12-28' });
-assert.equal(find(midYear, 'event-annual-active-locked').unlocked, false);
-assert.match(find(midYear, 'event-annual-active-locked').progress, /自然年结束后/);
+// Verify 30 / 35 / 40 unlock when reaching 40 rounds in a single season
+const busy40Rows = Array.from({ length: 40 }, (_, i) => {
+  const d = new Date(Date.UTC(2027, 0, 2 + i * 7)).toISOString().slice(0, 10);
+  return round('adx', d, 42, 42, 8, 1, 'Bukit Jalil');
+});
+const busy40Cards = clubCards(busy40Rows, [], [], ids, '2027-12-20');
+const busy40Medals = careerMedals({ id: 'adx', pb: 81 }, busy40Cards, { initialPb: 81, pars: 0, birdies: 0, claimedOn: null }, { members, today: '2027-12-20' });
+for (const n of [20, 30, 35, 40]) {
+  assert.equal(find(busy40Medals, `persist-season-${n}`).unlocked, true);
+  assert.equal(find(busy40Medals, `persist-season-${n}`).year, 2027);
+}
+
+// 6. Season engine & Event series rollover:
+// Season 2026 ends on 2026-12-26; 2026-12-27+ and opener Sat 2027-01-02 belong to 2027 season!
+assert.equal(seasonFinalsDate(2026), '2026-12-26');
+assert.equal(seasonOpenerDate(2027), '2027-01-02');
+assert.equal(seasonOfDate('2026-12-26'), 2026);
+assert.equal(seasonOfDate('2026-12-27'), 2027);
+assert.equal(seasonOfDate('2027-01-02'), 2027);
+assert.equal(activeSeason('2026-12-25', new Set()), 2026);
+assert.equal(activeSeason('2026-12-26', new Set([2026])), 2027);
+assert.equal(activeSeason('2026-12-27', new Set()), 2027);
+assert.match(seasonStatusTag({ today: '2026-12-25', defaultSat: '2027-01-02', mastersWeek: true, finalsRevealed: false, seasonRoundDates: [] }), /2026 赛季 · 收官总决赛/);
+assert.match(seasonStatusTag({ today: '2026-12-26', defaultSat: '2027-01-02', mastersWeek: true, finalsRevealed: true, seasonRoundDates: [] }), /2026 赛季已收官.*2027 赛季/);
+assert.match(seasonStatusTag({ today: '2026-12-28', defaultSat: '2027-01-02', mastersWeek: false, finalsRevealed: true, seasonRoundDates: [] }), /2027 赛季 · 揭幕战 01-02/);
+
+// Before 2026 finals concludes (today 2026-12-25): 2026 season awards are locked, NO 2027 finals targets yet
+const midSeason2026 = careerMedals({ id: 'jmh', pb: 88 }, fCards, jmhHistory, { members, today: '2026-12-25' });
+assert.equal(find(midSeason2026, 'event-annual-active-2026'), undefined);
+assert.equal(find(midSeason2026, 'event-annual-active-locked').unlocked, false);
+assert.match(find(midSeason2026, 'event-annual-active-locked').progress, /2026 赛季年终总决赛结束后/);
+assert.equal(find(midSeason2026, 'event-masters-2027-part'), undefined);
+
+// After 2026 finals concludes (today 2027-01-15): 2026 season awards settle on 2026-12-26 AND 2027 targets appear!
 assert.equal(find(fMedals, 'event-annual-active-2026').unlocked, true);
-assert.equal(find(fMedals, 'event-annual-active-2026').date, '2026-12-31');
+assert.equal(find(fMedals, 'event-annual-active-2026').date, '2026-12-26');
+assert.equal(find(fMedals, 'event-annual-active-locked').title, '2027 赛季出勤王');
+assert.equal(find(fMedals, 'event-masters-2027-part').unlocked, false);
+assert.equal(find(fMedals, 'event-masters-2027-ind').unlocked, false);
+assert.equal(find(fMedals, 'event-masters-2027-team').unlocked, false);
+// Un-won 2026 finals cards are archived away after season ends (no permanently locked 2026 cards!)
+assert.equal(find(fMedals, 'event-masters-2026-ind'), undefined);
 
-// 2026 Masters finals: partial cards stay sealed; full 6-card reveal awards participant, individual champ & team champ!
+// 2026 Masters finals: partial cards stay sealed; full 6-card reveal awards 2026 winners permanently AND rolls out 2027 finals targets!
 const finalsScores = [
   { memberId: 'adx', front9: 42, back9: 42, gross: 84, pars: 8, birdies: 1, bonusPoints: 0, note: '' }, // net 84
   { memberId: 'jhm', front9: 44, back9: 44, gross: 88, pars: 6, birdies: 1, bonusPoints: 0, note: '' }, // net 88
@@ -211,16 +256,32 @@ const partialMasters = careerMedals({ id: 'jmh', pb: 94 }, [], jmhHistory, {
 });
 assert.equal(find(partialMasters, 'event-masters-2026-part').unlocked, false);
 assert.equal(find(partialMasters, 'event-masters-2026-ind').unlocked, false);
+assert.equal(find(partialMasters, 'event-masters-2027-part'), undefined);
 
 const fullMasters = careerMedals({ id: 'jmh', pb: 82 }, [], jmhHistory, {
   members,
   finals: finalsScores,
   today: '2026-12-26',
 });
+// Winner JMH keeps all 3 unlocked 2026 finals cards AND gets 2027 finals target cards immediately
 assert.equal(find(fullMasters, 'event-masters-2026-part').unlocked, true);
 assert.equal(find(fullMasters, 'event-masters-2026-ind').unlocked, true);
 assert.equal(find(fullMasters, 'event-masters-2026-team').unlocked, true);
 assert.equal(find(fullMasters, 'event-masters-2026-team').partner, 'CSL');
+assert.equal(find(fullMasters, 'event-masters-2027-part').unlocked, false);
+assert.equal(find(fullMasters, 'event-masters-2027-ind').unlocked, false);
+assert.equal(find(fullMasters, 'event-masters-2027-team').unlocked, false);
+
+// Non-winner ADX keeps unlocked 2026 participant card, drops un-won 2026 champ cards, sees 2027 targets
+const adxFullMasters = careerMedals({ id: 'adx', pb: 81 }, [], { initialPb: 81, pars: 0, birdies: 0, claimedOn: null }, {
+  members,
+  finals: finalsScores,
+  today: '2026-12-26',
+});
+assert.equal(find(adxFullMasters, 'event-masters-2026-part').unlocked, true);
+assert.equal(find(adxFullMasters, 'event-masters-2026-ind'), undefined);
+assert.equal(find(adxFullMasters, 'event-masters-2026-team'), undefined);
+assert.equal(find(adxFullMasters, 'event-masters-2027-ind').unlocked, false);
 
 // 7. Artwork SVG checks across all 5 rarities, dual-player cards, and locked silhouettes
 const artworkSamples = [

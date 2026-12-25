@@ -1,6 +1,7 @@
 import type { MastersScoreEntry, RoundRecord, WeeklyBookingRecord } from '../types';
 import { COMPETITORS, FINAL_CONFIG, publicCards, validNine } from './mastersFinals';
 import { parseScoreExtrasFromNote } from './scoreExtras';
+import { seasonOfDate, seasonOpenerDate } from './season';
 
 const DAY = 86400000;
 export function shift(date: string, days: number) {
@@ -210,7 +211,10 @@ export function report(week: string, cards: Card[], currentWeek: string) {
   const best = Math.min(...rows.map(r => r.score));
   const leaders = [...new Set(rows.filter(r => r.score === best).map(r => r.playerId))];
   const games = challenge(week, rows);
-  const lines = ['⛳ KL Fairway 球友周报 · ' + weekLabel(week),
+  const season = seasonOfDate(rows.at(-1)!.date);
+  const opener = seasonOpenerDate(season);
+  const isOpener = opener >= week && opener <= shift(week, 6);
+  const lines = ['⛳ KL Fairway 球友周报 · ' + season + ' 赛季 · ' + weekLabel(week) + (isOpener ? '（揭幕战）' : ''),
     names(leaders) + ' 打出本周最低 ' + best + ' 杆',
     '已录入 ' + new Set(rows.map(r => r.playerId)).size + ' 人 · ' + rows.length + ' 张球卡（总杆）'];
   const story = highlight(rows);
