@@ -3,7 +3,7 @@ import { Copy } from 'lucide-react';
 import type { AuthUser, CoreMemberId, MastersPublicState, MastersScoreEntry } from '../types';
 import { deleteMastersScore, getMyMastersScore, STORAGE_MODE, upsertMastersScore } from '../services/golfBackend';
 import { calculateFinals, COMPETITORS, finalsReport, HANDICAPS, publicCards, validNine } from '../utils/mastersFinals';
-import { encodeEaglesInNote, parseEaglesFromNote, stripEaglesTag } from '../utils/scoreExtras';
+import { encodeScoreExtrasInNote, parseScoreExtrasFromNote, stripScoreExtrasTags } from '../utils/scoreExtras';
 import { ScoreDialog, ScoreLaunchButton } from './ScoreDialog';
 import { FinalsBoard, ScoreActions, ScoreFields, type Fields } from './FinalsBoard';
 
@@ -18,12 +18,13 @@ interface Props {
 }
 
 function fieldsFor(card?: MastersScoreEntry): Fields {
-  const eagles = parseEaglesFromNote(card?.note);
+  const { eagles, holeInOnes } = parseScoreExtrasFromNote(card?.note);
   return {
     front: String(card?.front9 ?? ''), back: String(card?.back9 ?? ''),
     pars: String(card?.pars ?? ''), birdies: String(card?.birdies ?? ''),
     eagles: card ? String(eagles) : '',
-    note: stripEaglesTag(card?.note),
+    holeInOnes: card ? String(holeInOnes) : '',
+    note: stripScoreExtrasTags(card?.note),
   };
 }
 
@@ -73,19 +74,20 @@ function ScoreEditor({ state, viewer, onScoresUpdated, onScoreDraftChange, onClo
     const pars = Number(values.pars);
     const birdies = Number(values.birdies);
     const eagles = Number(values.eagles);
+    const holeInOnes = Number(values.holeInOnes);
     if (remove) {
       const hint = target === 'lj' ? '' : '删除后需要重新交卡。';
       if (!card || !window.confirm(`确定删除 ${code} 的年终赛成绩？${hint}`)) return;
     } else {
       if (gross === null) return setMessage('请填写前九和后九杆数，各为 25 至 95 的整数。');
-      if (![pars, birdies, eagles].every((n) => Number.isInteger(n) && n >= 0) || pars + birdies + eagles > 18) {
-        return setMessage('保帕、小鸟和老鹰须为非负整数，合计不超过 18 洞。');
+      if (![pars, birdies, eagles, holeInOnes].every((n) => Number.isInteger(n) && n >= 0) || pars + birdies + eagles + holeInOnes > 18) {
+        return setMessage('保帕、小鸟、老鹰和一杆进洞须为非负整数，合计不超过 18 洞。');
       }
     }
     setBusy(true);
     setMessage('');
     try {
-      const encodedNote = encodeEaglesInNote(values.note, eagles, 80);
+      const encodedNote = encodeScoreExtrasInNote(values.note, { eagles, holeInOnes }, 80);
       const updated = remove
         ? await deleteMastersScore(target)
         : await upsertMastersScore({ targetMemberId: target, front9, back9, pars, birdies, note: encodedNote });

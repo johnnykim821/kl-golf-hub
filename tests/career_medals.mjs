@@ -36,6 +36,7 @@ new Function('module', 'exports', 'require', outputFiles[0].text)(
 const {
   clubCards, report, monday, careerMedals, medalTitle, medalDate, artwork, CareerHall, ClubHome,
   encodeEaglesInNote, parseEaglesFromNote, stripEaglesTag,
+  encodeScoreExtrasInNote, parseScoreExtrasFromNote, stripScoreExtrasTags,
 } = bundle.exports;
 const render = (Component, props) => renderToStaticMarkup(createElement(Component, props));
 
@@ -272,22 +273,24 @@ const homeHtml = render(ClubHome, {
 assert.match(homeHtml, /本月荣誉殿堂/);
 assert.match(homeHtml, /生涯荣誉殿堂/);
 
-// 9. Structured eagle count encoding/decoding, 80-char Masters limit, flight preservation & auto-unlock
+// 9. Structured eagle & HIO encoding/decoding, 80-char Masters limit, flight preservation & auto-unlock
 assert.equal(encodeEaglesInNote('07:30 · Tee 1 · 同组: JMH/ADX', 0), '07:30 · Tee 1 · 同组: JMH/ADX');
-const taggedFlight = encodeEaglesInNote('07:30 · Tee 1 · 同组: JMH/ADX', 2);
-assert.equal(taggedFlight, '老鹰×2 · 07:30 · Tee 1 · 同组: JMH/ADX');
-assert.equal(parseEaglesFromNote(taggedFlight), 2);
-assert.equal(stripEaglesTag(taggedFlight), '07:30 · Tee 1 · 同组: JMH/ADX');
-assert.equal(encodeEaglesInNote(taggedFlight, 1), '老鹰×1 · 07:30 · Tee 1 · 同组: JMH/ADX');
-assert.equal(encodeEaglesInNote(taggedFlight, 0), '07:30 · Tee 1 · 同组: JMH/ADX');
-const longTagged = encodeEaglesInNote('A'.repeat(100), 1, 80);
+const taggedFlight = encodeScoreExtrasInNote('07:30 · Tee 1 · 同组: JMH/ADX', { eagles: 2, holeInOnes: 1 });
+assert.equal(taggedFlight, '老鹰×2 · 一杆进洞×1 · 07:30 · Tee 1 · 同组: JMH/ADX');
+assert.deepEqual(parseScoreExtrasFromNote(taggedFlight), { eagles: 2, holeInOnes: 1 });
+assert.equal(stripScoreExtrasTags(taggedFlight), '07:30 · Tee 1 · 同组: JMH/ADX');
+assert.equal(encodeScoreExtrasInNote(taggedFlight, { eagles: 1, holeInOnes: 0 }), '老鹰×1 · 07:30 · Tee 1 · 同组: JMH/ADX');
+assert.equal(encodeScoreExtrasInNote(taggedFlight, { eagles: 0, holeInOnes: 0 }), '07:30 · Tee 1 · 同组: JMH/ADX');
+const longTagged = encodeScoreExtrasInNote('A'.repeat(100), { eagles: 1, holeInOnes: 1 }, 80);
 assert(longTagged.length <= 80);
-assert.equal(parseEaglesFromNote(longTagged), 1);
+assert.deepEqual(parseScoreExtrasFromNote(longTagged), { eagles: 1, holeInOnes: 1 });
 
 const eagleCards = clubCards(
   [
-    round('clt', '2026-12-27', 46, 45, 5, 1, 'KLGCC', encodeEaglesInNote('07:30 · Tee 1 · 同组: CLT/ADX', 1)),
-    round('adx', '2026-12-27', 43, 42, 7, 2, 'KLGCC', '07:30 · Tee 1 · 同组: CLT/ADX'),
+    round('clt', '2026-12-27', 46, 45, 5, 1, 'KLGCC', encodeScoreExtrasInNote('07:30 · Tee 1 · 同组: CLT/ADX', { eagles: 1, holeInOnes: 1 })),
+    round('adx', '2026-12-27', 43, 42, 7, 2, 'KLGCC', '07:30 · Tee 1 · 同组: CLT/ADX · 差点一杆进洞'),
+    // Over-18 invalid sum should zero out structured extras cleanly
+    round('lmz', '2026-12-27', 48, 48, 10, 7, 'KLGCC', encodeScoreExtrasInNote('超18洞校验', { eagles: 1, holeInOnes: 1 })),
   ],
   [],
   [],
@@ -295,14 +298,24 @@ const eagleCards = clubCards(
   '2026-12-31',
 );
 assert.equal(eagleCards.find(c => c.playerId === 'clt').eagles, 1);
+assert.equal(eagleCards.find(c => c.playerId === 'clt').holeInOnes, 1);
 assert.equal(eagleCards.find(c => c.playerId === 'clt').group, eagleCards.find(c => c.playerId === 'adx').group);
+assert.equal(eagleCards.find(c => c.playerId === 'lmz').eagles, 0);
+assert.equal(eagleCards.find(c => c.playerId === 'lmz').holeInOnes, 0);
 const cltMedals = careerMedals({ id: 'clt', pb: 91 }, eagleCards, { initialPb: 99, pars: 0, birdies: 0, claimedOn: null }, { members, today: '2026-12-31' });
 assert.equal(find(cltMedals, 'birdies-eagle').unlocked, true);
 assert.equal(find(cltMedals, 'birdies-eagle').source, 'card');
 assert.equal(find(cltMedals, 'birdies-eagle').detail, '单场 1 鹰');
-assert.match(report(monday('2026-12-27'), eagleCards, monday('2026-12-27')), /抓鹰 1 只/);
+assert.equal(find(cltMedals, 'birdies-hio').unlocked, true);
+assert.equal(find(cltMedals, 'birdies-hio').source, 'card');
+assert.equal(find(cltMedals, 'birdies-hio').detail, '单场 1 次一杆进洞');
+const adxNegMedals = careerMedals({ id: 'adx', pb: 81 }, eagleCards, { initialPb: 81, pars: 0, birdies: 0, claimedOn: null }, { members, today: '2026-12-31' });
+assert.equal(find(adxNegMedals, 'birdies-hio').unlocked, false);
+const weekText = report(monday('2026-12-27'), eagleCards, monday('2026-12-27'));
+assert.match(weekText, /抓鹰 1 只/);
+assert.match(weekText, /一杆进洞 1 次/);
 
-const finalsWithEagle = clubCards(
+const finalsWithEagleAndHio = clubCards(
   [],
   [],
   ['adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz'].map(memberId => ({
@@ -311,14 +324,19 @@ const finalsWithEagle = clubCards(
     back9: 42,
     pars: 6,
     birdies: 1,
-    note: memberId === 'csl' ? encodeEaglesInNote('第14洞五杆洞推进', 1, 80) : '',
+    note: memberId === 'csl'
+      ? encodeScoreExtrasInNote('第14洞五杆洞推进', { eagles: 1, holeInOnes: 1 }, 80)
+      : '',
   })),
   ids,
   '2026-12-26',
 );
-const cslFinalsMedals = careerMedals({ id: 'csl', pb: 84 }, finalsWithEagle, { initialPb: 96, pars: 0, birdies: 0, claimedOn: null }, { members, today: '2026-12-26' });
+const cslFinalsMedals = careerMedals({ id: 'csl', pb: 84 }, finalsWithEagleAndHio, { initialPb: 96, pars: 0, birdies: 0, claimedOn: null }, { members, today: '2026-12-26' });
 assert.equal(find(cslFinalsMedals, 'birdies-eagle').unlocked, true);
 assert.equal(find(cslFinalsMedals, 'birdies-eagle').date, '2026-12-26');
 assert.equal(find(cslFinalsMedals, 'birdies-eagle').detail, '单场 1 鹰');
+assert.equal(find(cslFinalsMedals, 'birdies-hio').unlocked, true);
+assert.equal(find(cslFinalsMedals, 'birdies-hio').date, '2026-12-26');
+assert.equal(find(cslFinalsMedals, 'birdies-hio').detail, '单场 1 次一杆进洞');
 
-console.log('7-series martial medals, 5 rarities, dual-player cards, 7-member friendship, sealed finals, structured eagles & annual settlement passed.');
+console.log('7-series martial medals, 5 rarities, dual-player cards, 7-member friendship, sealed finals, structured eagles/HIO & annual settlement passed.');

@@ -2,7 +2,7 @@ import { useEffect, useId, useState, type FormEvent } from 'react';
 import { ScoreDialog } from './ScoreDialog';
 import { ScoreFields, type Fields } from './FinalsBoard';
 import { validNine } from '../utils/mastersFinals';
-import { parseEaglesFromNote, stripEaglesTag } from '../utils/scoreExtras';
+import { parseScoreExtrasFromNote, stripScoreExtrasTags } from '../utils/scoreExtras';
 import type { CoreMemberId } from '../types';
 
 export type WeeklyDraft = Fields & {
@@ -24,7 +24,7 @@ export interface WeeklyScoreDialogProps {
 }
 
 function createInitialDraft(initial: WeeklyScoreDialogProps['initial']): WeeklyDraft {
-  const eagles = parseEaglesFromNote(initial.note);
+  const { eagles, holeInOnes } = parseScoreExtrasFromNote(initial.note);
   return {
     date: initial.date,
     course: initial.course,
@@ -33,7 +33,8 @@ function createInitialDraft(initial: WeeklyScoreDialogProps['initial']): WeeklyD
     pars: '',
     birdies: '',
     eagles: eagles > 0 ? String(eagles) : '',
-    note: stripEaglesTag(initial.note),
+    holeInOnes: holeInOnes > 0 ? String(holeInOnes) : '',
+    note: stripScoreExtrasTags(initial.note),
   };
 }
 
@@ -62,8 +63,8 @@ export function WeeklyScoreDialog({
   }, [onScoreDraftChange]);
 
   const dirty = draft.date !== initial.date || draft.course !== initial.course ||
-    draft.note !== stripEaglesTag(initial.note) ||
-    Boolean(draft.front || draft.back || draft.pars || draft.birdies || draft.eagles);
+    draft.note !== stripScoreExtrasTags(initial.note) ||
+    Boolean(draft.front || draft.back || draft.pars || draft.birdies || draft.eagles || draft.holeInOnes);
   const front = Number(draft.front);
   const back = Number(draft.back);
   const totalScore = validNine(front) && validNine(back) ? front + back : null;
@@ -95,8 +96,9 @@ export function WeeklyScoreDialog({
     const pars = Number(draft.pars);
     const birdies = Number(draft.birdies);
     const eagles = Number(draft.eagles);
-    if (![pars, birdies, eagles].every((n) => Number.isInteger(n) && n >= 0) || pars + birdies + eagles > 18) {
-      return setError('保帕、小鸟和老鹰须为非负整数，合计不超过 18 洞。');
+    const holeInOnes = Number(draft.holeInOnes);
+    if (![pars, birdies, eagles, holeInOnes].every((n) => Number.isInteger(n) && n >= 0) || pars + birdies + eagles + holeInOnes > 18) {
+      return setError('保帕、小鸟、老鹰和一杆进洞须为非负整数，合计不超过 18 洞。');
     }
 
     setBusy(true);

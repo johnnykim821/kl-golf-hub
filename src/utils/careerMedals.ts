@@ -317,7 +317,9 @@ export function careerMedals(
   });
 
   // 天选之人（一杆进洞）
-  const hioCard = rounds.find(r => HIO_NOTE.test(r.note || '') && !HIO_NEG.test(r.note || ''));
+  const hioCard = rounds.find(
+    r => (r.holeInOnes ?? 0) > 0 || (HIO_NOTE.test(r.note || '') && !HIO_NEG.test(r.note || '')),
+  );
   const hioClaimed = Boolean(history?.holeInOne && rareClaimDate);
   const hioUsesClaim = hioClaimed && (!hioCard || hioCard.date > rareClaimDate!);
   medals.push({
@@ -334,7 +336,8 @@ export function careerMedals(
     source: hioUsesClaim ? 'claim' : hioCard ? 'card' : 'locked',
     date: hioUsesClaim ? rareClaimDate : hioCard?.date ?? null,
     course: hioUsesClaim ? undefined : hioCard?.course,
-    progress: hioUsesClaim || hioCard ? undefined : '历史一杆进洞可一次性补领，新局简记写「一杆进洞」自动解锁',
+    detail: !hioUsesClaim && (hioCard?.holeInOnes ?? 0) > 0 ? `单场 ${hioCard!.holeInOnes} 次一杆进洞` : undefined,
+    progress: hioUsesClaim || hioCard ? undefined : '历史一杆进洞可一次性补领，新局提交成绩卡填写一杆进洞数自动解锁',
   });
 
   // 3. 保帕系列（1..18 逐级颁发，未解锁展示下一枚及所有武林特殊帕奖章）

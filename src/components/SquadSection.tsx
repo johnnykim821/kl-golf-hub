@@ -27,7 +27,11 @@ import { EquipmentBagModal } from './EquipmentBagModal';
 import { WeeklyScoreDialog, type WeeklyDraft } from './WeeklyScoreDialog';
 import { archive, clubCards, monday } from '../utils/club';
 import { careerMedals } from '../utils/careerMedals';
-import { encodeEaglesInNote, parseEaglesFromNote, stripEaglesTag } from '../utils/scoreExtras';
+import {
+  encodeScoreExtrasInNote,
+  parseScoreExtrasFromNote,
+  stripScoreExtrasTags,
+} from '../utils/scoreExtras';
 import { ClubPanels } from './ClubPanels';
 import { bookingCycle } from '../utils/bookingDates';
 import { SquadBookingPanel } from './SquadBookingPanel';
@@ -101,6 +105,7 @@ export function SquadSection({
   const [pars, setPars] = useState('5');
   const [birdies, setBirdies] = useState('0');
   const [eagles, setEagles] = useState('0');
+  const [holeInOnes, setHoleInOnes] = useState('0');
   const [note, setNote] = useState('');
   const [savingRound, setSavingRound] = useState(false);
 
@@ -336,6 +341,7 @@ export function SquadSection({
     setPars('5');
     setBirdies('0');
     setEagles('0');
+    setHoleInOnes('0');
     setNote('');
     setShowRoundForm(true);
     scrollToRoundForm();
@@ -352,8 +358,10 @@ export function SquadSection({
     setBack9(String(r.back9));
     setPars(String(r.pars));
     setBirdies(String(r.birdies));
-    setEagles(String(parseEaglesFromNote(r.note)));
-    setNote(stripEaglesTag(r.note));
+    const extras = parseScoreExtrasFromNote(r.note);
+    setEagles(String(extras.eagles));
+    setHoleInOnes(String(extras.holeInOnes));
+    setNote(stripScoreExtrasTags(r.note));
     setShowRoundForm(true);
     scrollToRoundForm();
   };
@@ -431,8 +439,10 @@ export function SquadSection({
 
   const saveWeeklyScore = async (target: CoreMemberId, draft: WeeklyDraft) => {
     const eaglesCount = Number(draft.eagles) || 0;
+    const hioCount = Number(draft.holeInOnes) || 0;
     const message = await persistRound(target, {
-      date: draft.date, course: draft.course, note: encodeEaglesInNote(draft.note, eaglesCount),
+      date: draft.date, course: draft.course,
+      note: encodeScoreExtrasInNote(draft.note, { eagles: eaglesCount, holeInOnes: hioCount }),
       front9: Number(draft.front), back9: Number(draft.back),
       pars: Number(draft.pars), birdies: Number(draft.birdies), putts: 34,
     });
@@ -446,8 +456,9 @@ export function SquadSection({
     const parsNum = Number(pars || 0);
     const birdiesNum = Number(birdies || 0);
     const eaglesNum = Number(eagles || 0);
-    if (![parsNum, birdiesNum, eaglesNum].every((n) => Number.isInteger(n) && n >= 0) || parsNum + birdiesNum + eaglesNum > 18) {
-      flash('保帕、小鸟和老鹰须为非负整数，合计不超过 18 洞。');
+    const hioNum = Number(holeInOnes || 0);
+    if (![parsNum, birdiesNum, eaglesNum, hioNum].every((n) => Number.isInteger(n) && n >= 0) || parsNum + birdiesNum + eaglesNum + hioNum > 18) {
+      flash('保帕、小鸟、老鹰和一杆进洞须为非负整数，合计不超过 18 洞。');
       return;
     }
     setSavingRound(true);
@@ -461,12 +472,13 @@ export function SquadSection({
         pars: parsNum,
         birdies: birdiesNum,
         putts: 34,
-        note: encodeEaglesInNote(note, eaglesNum),
+        note: encodeScoreExtrasInNote(note, { eagles: eaglesNum, holeInOnes: hioNum }),
       });
       flash(message, message.includes('自动解锁生涯荣誉') ? 7000 : 3500);
       setShowRoundForm(false);
       setEditingRoundId(null);
       setEagles('0');
+      setHoleInOnes('0');
       setNote('');
     } catch (err) {
       flash(err instanceof Error ? err.message : '保存下场记录失败');
@@ -917,7 +929,7 @@ export function SquadSection({
                   className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1.5 text-xs"
                 />
               </div>
-              <div className="md:col-span-2">
+              <div className="md:col-span-3">
                 <label className="block text-[11px] font-bold text-[#3C5045]">球场</label>
                 <input
                   value={course}
@@ -948,40 +960,60 @@ export function SquadSection({
                   className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-3 py-1.5 text-xs"
                 />
               </div>
+            </div>
+
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div>
-                <label className="block text-[11px] font-bold text-[#3C5045]">帕 / 鸟 / 鹰</label>
-                <div className="mt-1 flex gap-1">
-                  <input
-                    type="number"
-                    min={0}
-                    max={18}
-                    value={pars}
-                    onChange={(e) => setPars(e.target.value)}
-                    placeholder="Par"
-                    aria-label="保帕数"
-                    className="font-mono-num w-1/3 rounded-lg border border-[#14533C]/20 bg-white px-1.5 py-1.5 text-xs"
-                  />
-                  <input
-                    type="number"
-                    min={0}
-                    max={18}
-                    value={birdies}
-                    onChange={(e) => setBirdies(e.target.value)}
-                    placeholder="鸟"
-                    aria-label="小鸟数"
-                    className="font-mono-num w-1/3 rounded-lg border border-[#14533C]/20 bg-white px-1.5 py-1.5 text-xs"
-                  />
-                  <input
-                    type="number"
-                    min={0}
-                    max={18}
-                    value={eagles}
-                    onChange={(e) => setEagles(e.target.value)}
-                    placeholder="鹰"
-                    aria-label="老鹰数"
-                    className="font-mono-num w-1/3 rounded-lg border border-[#14533C]/20 bg-white px-1.5 py-1.5 text-xs"
-                  />
-                </div>
+                <label className="block text-[11px] font-bold text-[#3C5045]">保帕数</label>
+                <input
+                  type="number"
+                  min={0}
+                  max={18}
+                  value={pars}
+                  onChange={(e) => setPars(e.target.value)}
+                  placeholder="Par"
+                  aria-label="保帕数"
+                  className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1.5 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#3C5045]">小鸟数</label>
+                <input
+                  type="number"
+                  min={0}
+                  max={18}
+                  value={birdies}
+                  onChange={(e) => setBirdies(e.target.value)}
+                  placeholder="鸟"
+                  aria-label="小鸟数"
+                  className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1.5 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#3C5045]">老鹰数</label>
+                <input
+                  type="number"
+                  min={0}
+                  max={18}
+                  value={eagles}
+                  onChange={(e) => setEagles(e.target.value)}
+                  placeholder="鹰"
+                  aria-label="老鹰数"
+                  className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1.5 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#3C5045]">一杆进洞</label>
+                <input
+                  type="number"
+                  min={0}
+                  max={18}
+                  value={holeInOnes}
+                  onChange={(e) => setHoleInOnes(e.target.value)}
+                  placeholder="HIO"
+                  aria-label="一杆进洞"
+                  className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1.5 text-xs"
+                />
               </div>
             </div>
 
@@ -1262,11 +1294,11 @@ export function SquadSection({
                                 </span>
                               )}
                             </div>
-                            <p className="mt-0.5 text-[11px] text-[#5B6E64]">{stripEaglesTag(r.note)}</p>
+                            <p className="mt-0.5 text-[11px] text-[#5B6E64]">{stripScoreExtrasTags(r.note)}</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
                             <span className="font-mono-num text-[11px] text-[#5C7065]">
-                              {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟{parseEaglesFromNote(r.note) > 0 ? ` ${parseEaglesFromNote(r.note)}鹰` : ''}
+                              {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟{parseScoreExtrasFromNote(r.note).eagles > 0 ? ` ${parseScoreExtrasFromNote(r.note).eagles}鹰` : ''}{parseScoreExtrasFromNote(r.note).holeInOnes > 0 ? ` 一杆进洞×${parseScoreExtrasFromNote(r.note).holeInOnes}` : ''}
                             </span>
                             <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-bold text-[#E5C16C]">
                               {r.score}
@@ -1490,11 +1522,11 @@ export function SquadSection({
                                 </span>
                               )}
                             </div>
-                            <p className="mt-0.5 text-[11px] text-[#5B6E64]">{stripEaglesTag(r.note)}</p>
+                            <p className="mt-0.5 text-[11px] text-[#5B6E64]">{stripScoreExtrasTags(r.note)}</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
                             <span className="font-mono-num text-[11px] text-[#5C7065]">
-                              {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟{parseEaglesFromNote(r.note) > 0 ? ` ${parseEaglesFromNote(r.note)}鹰` : ''}
+                              {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟{parseScoreExtrasFromNote(r.note).eagles > 0 ? ` ${parseScoreExtrasFromNote(r.note).eagles}鹰` : ''}{parseScoreExtrasFromNote(r.note).holeInOnes > 0 ? ` 一杆进洞×${parseScoreExtrasFromNote(r.note).holeInOnes}` : ''}
                             </span>
                             <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-bold text-[#E5C16C]">
                               {r.score}

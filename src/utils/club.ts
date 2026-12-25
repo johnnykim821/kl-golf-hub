@@ -1,6 +1,6 @@
 import type { MastersScoreEntry, RoundRecord, WeeklyBookingRecord } from '../types';
 import { COMPETITORS, FINAL_CONFIG, publicCards, validNine } from './mastersFinals';
-import { parseEaglesFromNote } from './scoreExtras';
+import { parseScoreExtrasFromNote } from './scoreExtras';
 
 const DAY = 86400000;
 export function shift(date: string, days: number) {
@@ -17,7 +17,7 @@ export const recent = (rows: RoundRecord[]) => rows.length ? +average(rows.slice
 const finalDate = FINAL_CONFIG.finalDate;
 
 export type Card = RoundRecord & {
-  eagles: number; week: string; group: string; improvement: number | null; monthlyBest: boolean; monthlyBreak: number | null;
+  eagles: number; holeInOnes: number; week: string; group: string; improvement: number | null; monthlyBest: boolean; monthlyBreak: number | null;
 };
 
 // A shared day and course alone cannot identify a flight. Match reciprocal rosters,
@@ -72,14 +72,16 @@ export function clubCards(rounds: RoundRecord[], bookings: WeeklyBookingRecord[]
     const earlier = past.filter(p => p.date.startsWith(month));
     const previousBest = Math.min(...earlier.map(p => p.score));
     const monthlyBreak = [80, 90, 100].find(limit => r.score < limit && previousBest >= limit);
-    const rawEagles = parseEaglesFromNote(r.note);
-    const validCounts = [r.pars, r.birdies, rawEagles].every(v => Number.isInteger(v) && v >= 0) && r.pars + r.birdies + rawEagles <= 18;
+    const { eagles: rawEagles, holeInOnes: rawHio } = parseScoreExtrasFromNote(r.note);
     const validBasic = [r.pars, r.birdies].every(v => Number.isInteger(v) && v >= 0) && r.pars + r.birdies <= 18;
+    const validExtras = [r.pars, r.birdies, rawEagles, rawHio].every(v => Number.isInteger(v) && v >= 0) &&
+      r.pars + r.birdies + rawEagles + rawHio <= 18;
     result.push({
       ...r,
       pars: validBasic ? r.pars : 0,
       birdies: validBasic ? r.birdies : 0,
-      eagles: validCounts ? rawEagles : 0,
+      eagles: validExtras ? rawEagles : 0,
+      holeInOnes: validExtras ? rawHio : 0,
       week: monday(r.date), group: official.includes(r) ? 'masters' : flight(r, bookings),
       improvement: base === null ? null : +(base - r.score).toFixed(1),
       monthlyBest: earlier.length > 0 && r.score < previousBest,
@@ -215,7 +217,7 @@ export function report(week: string, cards: Card[], currentWeek: string) {
   if (story) lines.push('本周看点 · ' + story);
   for (const r of rows) {
     const facts = [r.monthlyBreak && '本月首次破' + r.monthlyBreak, r.monthlyBest && '刷新本月最佳', r.improvement && r.improvement > 0 && '比近期均杆少 ' + r.improvement + ' 杆',
-      r.front9 > r.back9 && '后九比前九少 ' + (r.front9 - r.back9) + ' 杆', r.eagles > 0 && '抓鹰 ' + r.eagles + ' 只', r.birdies > 0 && '抓鸟 ' + r.birdies + ' 只',
+      r.front9 > r.back9 && '后九比前九少 ' + (r.front9 - r.back9) + ' 杆', r.holeInOnes > 0 && '一杆进洞 ' + r.holeInOnes + ' 次', r.eagles > 0 && '抓鹰 ' + r.eagles + ' 只', r.birdies > 0 && '抓鸟 ' + r.birdies + ' 只',
       r.pars > 0 && '保帕 ' + r.pars + ' 个'].filter(Boolean);
     lines.push(r.date.slice(5) + ' · ' + r.course + ' · ' + names([r.playerId]) + ' ' + r.score +
       ' 杆（' + r.front9 + ' + ' + r.back9 + '）' + (facts.length ? '，' + facts.join('，') : ''));

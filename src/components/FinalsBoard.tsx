@@ -44,6 +44,7 @@ export interface Fields {
   pars: string;
   birdies: string;
   eagles: string;
+  holeInOnes: string;
   note: string;
 }
 
@@ -420,7 +421,7 @@ export function ScoreFields(props: {
         />
       </label>
 
-      <div className="col-span-2 grid grid-cols-3 gap-2">
+      <div className="col-span-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <label className="block text-xs font-medium text-[#0E3B2B]">
           <span>保帕数</span>
           <input
@@ -467,6 +468,23 @@ export function ScoreFields(props: {
             disabled={disabled}
             value={values.eagles}
             onChange={handleChange('eagles')}
+            placeholder="0-18"
+            className={inputClass}
+          />
+        </label>
+
+        <label className="block text-xs font-medium text-[#0E3B2B]">
+          <span>一杆进洞</span>
+          <input
+            type="number"
+            name="holeInOnes"
+            inputMode="numeric"
+            min={0}
+            max={18}
+            step={1}
+            disabled={disabled}
+            value={values.holeInOnes}
+            onChange={handleChange('holeInOnes')}
             placeholder="0-18"
             className={inputClass}
           />
