@@ -240,6 +240,8 @@ export default function App() {
 
   const handleAuthSuccess = async (user: AuthUser) => {
     setCurrentUser(user);
+    setActiveTab('squad');
+    window.scrollTo({ top: 0, behavior: 'instant' });
     await refreshClubState();
   };
 
@@ -310,7 +312,7 @@ export default function App() {
               <div>
                 <div className="flex items-center gap-2">
                   <h1 className="text-base font-bold tracking-wide text-white sm:text-xl">
-                    KL Fairway · 吉隆坡高球志
+                    KL Fairway<span className="hidden min-[480px]:inline"> · 吉隆坡高球志</span>
                   </h1>
                   <span className="hidden rounded-full bg-[#C59B42]/20 px-2 py-0.5 text-[10px] font-bold text-[#E5C16C] lg:inline-block">
                     The Tropika Bukit Jalil 出发
@@ -348,7 +350,7 @@ export default function App() {
                         </span>
                       </>
                     ) : (
-                      <span>@{currentUser.username}</span>
+                      <span className="block max-w-[20vw] truncate">@{currentUser.username}</span>
                     )}
                   </span>
                   <button

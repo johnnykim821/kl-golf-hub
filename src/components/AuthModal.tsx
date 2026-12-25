@@ -41,9 +41,14 @@ export function AuthModal({
       setError(null);
       setPassword('');
       setConfirmPassword('');
-      setSelectedIdentity(availableMembers.length > 0 ? availableMembers[0].id : NONE_OPTION);
     }
-  }, [isOpen, initialMode, availableMembers]);
+  }, [isOpen, initialMode]);
+
+  // The background roster refresh must not reset a login form in progress.
+  const firstAvailable = availableMembers[0]?.id ?? NONE_OPTION;
+  useEffect(() => {
+    if (isOpen) setSelectedIdentity(firstAvailable);
+  }, [isOpen, initialMode, firstAvailable]);
 
   // If the currently selected member gets claimed while modal is open, reset selection
   useEffect(() => {

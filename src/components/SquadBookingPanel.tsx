@@ -41,6 +41,9 @@ import { bookingCycle, weeklyDates } from '../utils/bookingDates';
 import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
 
 interface SquadBookingPanelProps {
+  cycle?: ReturnType<typeof bookingCycle>;
+  chosenDate?: string;
+  setSelectedDate?: (date: string) => void;
   members: (SquadMember & { isClaimed: boolean; roundCount: number })[];
   weeklyBookings: WeeklyBookingRecord[];
   eventCheers: EventCheerEntry[];
@@ -93,6 +96,7 @@ const RSVP_META: Record<
 };
 
 export function SquadBookingPanel({
+  cycle = bookingCycle(), chosenDate = cycle.defaultSat, setSelectedDate,
   members,
   weeklyBookings,
   eventCheers,
@@ -107,20 +111,8 @@ export function SquadBookingPanel({
   const myMemberId = currentUser?.squadMemberId ?? null;
   const isAdmin = myMemberId === 'jmh';
 
-  const [cycle, setCycle] = useState(() => bookingCycle());
-  useEffect(() => {
-    // 已打开的网页跨过午夜或从后台回来时，也要切换到正确的场次。
-    const update = () => setCycle(bookingCycle());
-    const timer = window.setInterval(update, 60_000);
-    window.addEventListener('focus', update);
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener('focus', update);
-    };
-  }, []);
   const { defaultSat, nextCycleSat, mastersWeek, today, hour } = cycle;
   const dateOptions = weeklyDates(weeklyBookings, cycle);
-  const [chosenDate, setSelectedDate] = useState<string>(defaultSat);
   const selectedDate = dateOptions.includes(chosenDate) ? chosenDate : defaultSat;
   const dateLabel = mastersWeek ? `${selectedDate.slice(0, 4)}/${formatDateShort(selectedDate)}` : formatDateShort(selectedDate);
   const isFinished = today > selectedDate || (today === selectedDate && hour >= 15);
@@ -446,7 +438,7 @@ export function SquadBookingPanel({
     const slotNote = [
       activeRecord.teeTime ? `${activeRecord.teeTime}` : '',
       activeRecord.teeBox ? `Tee ${activeRecord.teeBox}` : '',
-      `同组: ${teammates}`,
+      isSynced && activeFlightIds.length > 1 ? `同组: ${teammates}` : '',
     ]
       .filter(Boolean)
       .join(' · ');
@@ -513,7 +505,7 @@ export function SquadBookingPanel({
                     <button
                       key={d}
                       type="button"
-                      onClick={() => setSelectedDate(d)}
+                      onClick={() => setSelectedDate?.(d)}
                       className={`cursor-pointer font-mono-num rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                         active
                           ? 'bg-[#0E3B2B] text-[#E5C16C]'
@@ -685,7 +677,7 @@ export function SquadBookingPanel({
                 <button
                   key={d}
                   type="button"
-                  onClick={() => setSelectedDate(d)}
+                  onClick={() => setSelectedDate?.(d)}
                   className={`cursor-pointer font-mono-num rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                     active
                       ? 'bg-[#0E3B2B] text-[#E5C16C]'

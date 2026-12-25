@@ -25,6 +25,9 @@ import {
 } from '../data/equipmentCatalog';
 import { EquipmentBagModal } from './EquipmentBagModal';
 import { WeeklyScoreDialog, type WeeklyDraft } from './WeeklyScoreDialog';
+import { archive, clubCards, monday } from '../utils/club';
+import { ClubPanels } from './ClubPanels';
+import { bookingCycle } from '../utils/bookingDates';
 import { SquadBookingPanel } from './SquadBookingPanel';
 import { MastersTournamentPanel } from './MastersTournamentPanel';
 import { getMemberCultivation } from '../data/martialArts';
@@ -68,6 +71,18 @@ export function SquadSection({
   onScoresUpdated,
   onScoreDraftChange,
 }: SquadSectionProps) {
+  const [cycle, setCycle] = useState(() => bookingCycle());
+  useEffect(() => {
+    // 已打开的网页跨过午夜或从后台回来时，也要切换到正确的场次。
+    const update = () => setCycle(bookingCycle());
+    const timer = window.setInterval(update, 60_000);
+    window.addEventListener('focus', update);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', update);
+    };
+  }, []);
+  const [chosenDate, setSelectedDate] = useState('');
   const myMemberId = currentUser?.squadMemberId ?? null;
   const [selectedMemberId, setSelectedMemberId] = useState<string>('ALL');
   const [extraRange, setExtraRange] = useState<RangeLog[]>([]);
@@ -160,6 +175,11 @@ export function SquadSection({
     syncState.rounds.forEach((r) => byId.set(r.id, r));
     return Array.from(byId.values()).sort((a, b) => a.date.localeCompare(b.date));
   }, [data.rounds, syncState.rounds]);
+
+  const club = useMemo(() => archive(clubCards(
+    allRounds, syncState.weeklyBookings ?? [], syncState.masters2026?.scores ?? [],
+    data.members.map(m => m.id), cycle.today,
+  ), monday(cycle.today)), [allRounds, syncState.weeklyBookings, syncState.masters2026?.scores, data.members, cycle.today]);
 
   const syncedRoundIds = useMemo(
     () => new Set(syncState.rounds.map((r) => r.id)),
@@ -479,7 +499,15 @@ export function SquadSection({
   };
 
   return (
-    <section className="space-y-6">
+    <section id="club-start" className="space-y-6">
+      <ClubPanels
+        key={currentUser?.id ?? 'guest'}
+        user={currentUser} members={mergedMembers} state={syncState} club={club} cycle={cycle}
+        onBooking={() => {
+          setSelectedDate(cycle.defaultSat);
+          scrollToSquadSection('squad-sec-booking');
+        }}
+      />
       {/* Top Quick-Jump Section Bar (instant navigation on mobile without long scrolling) */}
       <div className="rounded-2xl border border-[#C59B42]/45 bg-gradient-to-r from-[#FAF7EE] via-white to-[#F4F8F5] px-3.5 py-3 shadow-xs sm:px-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -930,6 +958,7 @@ export function SquadSection({
       {/* Weekly 18-Hole Booking Roster & Automated Club Edit Panel */}
       <div id="squad-sec-booking" className="scroll-mt-36">
         <SquadBookingPanel
+          cycle={cycle} chosenDate={chosenDate} setSelectedDate={setSelectedDate}
           members={mergedMembers}
           weeklyBookings={syncState.weeklyBookings ?? []}
           eventCheers={syncState.eventCheers ?? []}
@@ -1451,6 +1480,7 @@ export function SquadSection({
                 .map((m, i) => {
                   const isSelected = !isAllView && m.id === selectedMember.id;
                   const isLoggedMe = myMemberId === m.id;
+                  const medals = club.awards.filter(h => h.ids.includes(m.id));
                   return (
                     <button
                       key={m.id}
@@ -1470,6 +1500,11 @@ export function SquadSection({
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-1.5 text-sm font-bold text-[#14251D]">
                               <span>{m.name}</span>
+                              {medals.length > 0 && (
+                                <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] text-amber-900">
+                                  🏅 {medals.length} · {medals[0].title}
+                                </span>
+                              )}
                               {m.id === 'adx' && (
                                 <span className="rounded bg-[#C59B42] px-1.5 py-0.5 text-[10px] font-extrabold text-[#0E3B2B]">
                                   👑 队长
