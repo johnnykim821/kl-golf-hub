@@ -20,13 +20,25 @@ begin
   exception when raise_exception then if sqlerrm='range' then raise; end if; end;
   begin perform public.kl_medal_book('A',1,null); raise exception 'partial';
   exception when raise_exception then if sqlerrm='partial' then raise; end if; end;
-  j:=public.kl_medal_book('A',16,3);
-  if j->>'me' is distinct from 'adx' or j#>>'{members,adx,claimedOn}' is null then raise exception 'owner'; end if;
-  begin perform public.kl_medal_book('A',4,1); raise exception 'overwrite';
-  exception when raise_exception then if sqlerrm='overwrite' then raise; end if; end;
+  begin perform public.kl_medal_book('A',null,null,true,null); raise exception 'partial rare';
+  exception when raise_exception then if sqlerrm='partial rare' then raise; end if; end;
+  -- Combined basic + rare one-time claim
+  j:=public.kl_medal_book('A',16,3,true,false);
+  if j->>'me' is distinct from 'adx' or j#>>'{members,adx,claimedOn}' is null
+     or j#>>'{members,adx,rareClaimedOn}' is null
+     or j#>>'{members,adx,eagle}' is distinct from 'true'
+     or j#>>'{members,adx,holeInOne}' is distinct from 'false' then raise exception 'owner combined'; end if;
+  begin perform public.kl_medal_book('A',4,1); raise exception 'overwrite basic';
+  exception when raise_exception then if sqlerrm='overwrite basic' then raise; end if; end;
+  begin perform public.kl_medal_book('A',null,null,false,true); raise exception 'overwrite rare';
+  exception when raise_exception then if sqlerrm='overwrite rare' then raise; end if; end;
+  -- Two-step claim (v1 basic first, then rare claim later)
   j:=public.kl_medal_book('B',0,0);
-  if j#>>'{members,adx,pars}' is distinct from '16' or j#>>'{members,adx,birdies}' is distinct from '3'
-     or j#>>'{members,lj,claimedOn}' is null then raise exception 'cross account'; end if;
+  if j#>>'{members,lj,claimedOn}' is null or j#>>'{members,lj,rareClaimedOn}' is not null then raise exception 'v1 basic'; end if;
+  j:=public.kl_medal_book('B',null,null,false,true);
+  if j#>>'{members,adx,pars}' is distinct from '16' or j#>>'{members,adx,eagle}' is distinct from 'true'
+     or j#>>'{members,lj,holeInOne}' is distinct from 'true'
+     or j#>>'{members,lj,rareClaimedOn}' is null then raise exception 'cross account rare'; end if;
 end;
 $check$;
 rollback;

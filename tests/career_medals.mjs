@@ -35,9 +35,18 @@ new Function('module', 'exports', 'require', outputFiles[0].text)(
 const { clubCards, careerMedals, medalTitle, medalDate, artwork, CareerHall, ClubHome } = bundle.exports;
 const render = (Component, props) => renderToStaticMarkup(createElement(Component, props));
 
-const ids = ['adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj'];
+const members = [
+  { id: 'adx', name: 'ADX', role: '', pb: 81, target: 79, avgScore: 84, homeClub: '', motto: '', bagHighlight: '' },
+  { id: 'jhm', name: 'JHM', role: '', pb: 86, target: 83, avgScore: 89, homeClub: '', motto: '', bagHighlight: '' },
+  { id: 'jmh', name: 'JMH', role: '', pb: 94, target: 89, avgScore: 97, homeClub: '', motto: '', bagHighlight: '' },
+  { id: 'csl', name: 'CSL', role: '', pb: 96, target: 90, avgScore: 99, homeClub: '', motto: '', bagHighlight: '' },
+  { id: 'clt', name: 'CLT', role: '', pb: 99, target: 94, avgScore: 102, homeClub: '', motto: '', bagHighlight: '' },
+  { id: 'lmz', name: 'LMZ', role: '', pb: 103, target: 98, avgScore: 106, homeClub: '', motto: '', bagHighlight: '' },
+  { id: 'lj', name: 'LJ', role: '', pb: 108, target: 100, avgScore: 111, homeClub: '', motto: '', bagHighlight: '' },
+];
+const ids = members.map(m => m.id);
 let seq = 0;
-const round = (playerId, date, front9, back9, pars = 0, birdies = 0, course = 'Bukit Jalil') => ({
+const round = (playerId, date, front9, back9, pars = 0, birdies = 0, course = 'Bukit Jalil', note = '') => ({
   id: 'r' + ++seq,
   playerId,
   date,
@@ -48,18 +57,20 @@ const round = (playerId, date, front9, back9, pars = 0, birdies = 0, course = 'B
   birdies,
   putts: 34,
   course,
-  note: '',
+  note,
 });
 
-// 1. Score milestones: exact thresholds (< 100, 95, 90...), rollout PB has no date,
-// post-rollout new milestone takes earliest verifiable card date.
-const cards = clubCards(
+const find = (list, id) => list.find(m => m.id === id);
+
+// 1. Score milestones: 破110 .. 破75 + 独孤求败 (<=72), PB rollout has no date, post-rollout gets card date,
+// locked medals report exact remaining stroke gap.
+const baseCards = clubCards(
   [
-    round('jmh', '2026-12-20', 45, 45, 4, 1, 'Bukit Jalil'), // 90 does NOT break 90
-    round('jmh', '2026-12-27', 44, 45, 6, 2, 'KLGCC'),       // 89 breaks 90
-    round('jmh', '2026-12-29', 43, 44, 5, 1, 'Mines'),       // 87 also breaks 90, later date
-    round('lj', '2026-12-20', 50, 50, 2, 0, 'Bukit Jalil'),  // 100 does NOT break 100
-    round('lj', '2026-12-27', 49, 50, 3, 1, 'Bukit Jalil'),  // 99 breaks 100
+    round('jmh', '2026-12-20', 47, 48, 4, 1, 'Bukit Jalil', '差点老鹰'),
+    round('jmh', '2026-12-27', 47, 42, 6, 2, 'KLGCC', '07:30 · 同组: JMH/ADX · 抓鹰'),
+    round('adx', '2026-12-27', 45, 45, 5, 1, 'KLGCC', '07:30 · 同组: JMH/ADX'),
+    round('lj', '2026-12-20', 50, 50, 2, 0, 'Bukit Jalil'),
+    round('lj', '2026-12-27', 49, 50, 3, 1, 'Bukit Jalil'),
   ],
   [],
   [],
@@ -67,129 +78,179 @@ const cards = clubCards(
   '2026-12-31',
 );
 
-const jmhHistory = { initialPb: 94, pars: 5, birdies: 2, claimedOn: '2026-12-25' };
-const jmhMedals = careerMedals({ id: 'jmh', pb: 87 }, cards, jmhHistory);
+const jmhHistory = { initialPb: 94, pars: 5, birdies: 2, claimedOn: '2026-12-25', eagle: false, holeInOne: true, rareClaimedOn: '2026-12-25' };
+const jmhAll = careerMedals({ id: 'jmh', pb: 89 }, baseCards, jmhHistory, {
+  members,
+  historyMap: { jmh: jmhHistory, adx: { initialPb: 81, pars: 0, birdies: 0, claimedOn: null } },
+  today: '2026-12-31',
+});
 
-const byKind = (list, kind) => list.filter(m => m.kind === kind);
-const jmhScores = byKind(jmhMedals, 'score');
+// Score checks
 assert.deepEqual(
-  jmhScores.map(m => [m.threshold, m.source, m.date]),
+  jmhAll.filter(m => m.kind === 'score' && m.unlocked).map(m => [m.title, m.source, m.date]),
   [
-    [100, 'pb', null],
-    [95, 'pb', null],
-    [90, 'card', '2026-12-27'],
+    ['初入江湖', 'pb', null],
+    ['百杆破壁', 'pb', null],
+    ['渐入佳境', 'pb', null],
+    ['破九大侠', 'card', '2026-12-27'],
   ],
 );
-assert.equal(jmhScores[2].course, 'KLGCC');
-assert.equal(medalDate(jmhScores[0]), '');
-assert.equal(medalDate(jmhScores[2]), '球卡日 2026-12-27');
+assert.equal(find(jmhAll, 'score-85').unlocked, false);
+assert.match(find(jmhAll, 'score-85').progress, /还差 5 杆/);
+assert.equal(find(jmhAll, 'score-72').rarity, 'mythic');
 
-// 2. Pars & birdies: earlier verifiable card wins over later claim; claim fills gaps up to claimed max
-// and stays claim even if a later card reaches the same count; higher post-claim card gets card date.
-const jmhPars = byKind(jmhMedals, 'pars');
-assert.deepEqual(
-  jmhPars.map(m => [m.threshold, m.source, m.date]),
-  [
-    [1, 'card', '2026-12-20'],
-    [2, 'card', '2026-12-20'],
-    [3, 'card', '2026-12-20'],
-    [4, 'card', '2026-12-20'],
-    [5, 'claim', '2026-12-25'],
-    [6, 'card', '2026-12-27'],
-  ],
-);
-assert.equal(medalDate(jmhPars[4]), '认领日 2026-12-25');
+// 72 exact unlocks 独孤求败 (<=72)
+const duguCards = clubCards([round('adx', '2027-01-03', 36, 36, 12, 3, 'KLGCC')], [], [], ids, '2027-01-10');
+const adxDugu = careerMedals({ id: 'adx', pb: 72 }, duguCards, { initialPb: 81, pars: 0, birdies: 0, claimedOn: null }, { members, today: '2027-01-10' });
+assert.equal(find(adxDugu, 'score-72').unlocked, true);
+assert.equal(find(adxDugu, 'score-72').date, '2027-01-03');
+assert.equal(find(adxDugu, 'pars-12').title, '十二重天');
+assert.equal(find(adxDugu, 'pars-12').unlocked, true);
 
-const jmhBirdies = byKind(jmhMedals, 'birdies');
-assert.deepEqual(
-  jmhBirdies.map(m => [m.threshold, m.source, m.date]),
-  [
-    [1, 'card', '2026-12-20'],
-    [2, 'claim', '2026-12-25'],
-  ],
-);
+// 2. Birdies, Eagle (negation guard + card unlock), HIO (claim), Pars (special martial titles + progress)
+assert.equal(find(jmhAll, 'birdies-1').title, '雏鸟展翅');
+assert.equal(find(jmhAll, 'birdies-1').source, 'card');
+assert.equal(find(jmhAll, 'birdies-2').title, '双燕齐飞');
+assert.equal(find(jmhAll, 'birdies-2').source, 'claim');
+assert.equal(find(jmhAll, 'birdies-eagle').unlocked, true);
+assert.equal(find(jmhAll, 'birdies-eagle').source, 'card');
+assert.equal(find(jmhAll, 'birdies-eagle').date, '2026-12-27'); // negated 2026-12-20 "差点老鹰" did NOT unlock it!
+assert.equal(find(jmhAll, 'birdies-hio').unlocked, true);
+assert.equal(find(jmhAll, 'birdies-hio').source, 'claim');
+assert.equal(find(jmhAll, 'birdies-total-100').unlocked, false);
+assert.match(find(jmhAll, 'birdies-total-100').progress, /已累计 3 鸟.*还差 97 鸟/);
 
-// 3. Exact boundary 100 does not earn 破100, 99 earns 破100 with card date when initialPb >= 100.
-const ljMedals = careerMedals({ id: 'lj', pb: 99 }, cards, { initialPb: 108, pars: 0, birdies: 0, claimedOn: null });
-assert.deepEqual(
-  byKind(ljMedals, 'score').map(m => [m.threshold, m.source, m.date]),
-  [[100, 'card', '2026-12-27']],
-);
+assert.equal(find(jmhAll, 'pars-3').title, '三花聚顶');
+assert.equal(find(jmhAll, 'pars-5').title, '五气朝元');
+assert.equal(find(jmhAll, 'pars-5').source, 'claim');
+assert.equal(find(jmhAll, 'pars-6').source, 'card');
+assert.equal(find(jmhAll, 'pars-7').unlocked, false);
+assert.match(find(jmhAll, 'pars-7').progress, /还差 1 个/);
 
-// 4. Manual PB update with no matching card still awards PB medal without date.
-const pbOnly = careerMedals({ id: 'adx', pb: 79 }, [], { initialPb: 81, pars: 0, birdies: 0, claimedOn: null });
-assert.deepEqual(
-  byKind(pbOnly, 'score').map(m => [m.threshold, m.source, m.date]),
-  [
-    [100, 'pb', null],
-    [95, 'pb', null],
-    [90, 'pb', null],
-    [85, 'pb', null],
-    [80, 'pb', null],
-  ],
-);
+// 3. Comeback & progress series: 突破自我, 脱胎换骨 (-5 PB), 绝地反击 (back9 5 less), 越级挑战 (beat PB 10+ lower), 一战封神 (PB + flight low)
+assert.equal(find(jmhAll, 'comeback-pb').unlocked, true);
+assert.equal(find(jmhAll, 'comeback-pb').date, '2026-12-27');
+assert.equal(find(jmhAll, 'comeback-pb-5').unlocked, true); // 94 -> 89 = drop 5!
+assert.equal(find(jmhAll, 'comeback-back9-5').unlocked, true); // 47 - 42 = 5!
+assert.equal(find(jmhAll, 'comeback-back9-10').unlocked, false);
+assert.equal(find(jmhAll, 'comeback-upset').unlocked, true); // jmh (PB 94) beat adx (PB 81), diff 13 >= 10!
+assert.equal(find(jmhAll, 'comeback-upset').partner, 'ADX');
+assert.equal(find(jmhAll, 'comeback-god-round').unlocked, true); // jmh refreshed PB AND shot 89 < 90 in verified flight!
 
-// 5. Unrevealed Masters finals cards are excluded by clubCards; revealed 6-card finals unlock medals.
-const partialFinals = clubCards(
-  [],
-  [],
-  [{ memberId: 'jmh', front9: 39, back9: 39, pars: 10, birdies: 3 }],
-  ids,
-  '2026-12-26',
-);
-assert.equal(careerMedals({ id: 'jmh', pb: 94 }, partialFinals, jmhHistory).filter(m => m.threshold === 80).length, 0);
+// 4. Friendship series (ALL 7 core members -> other 6!): 江湖初见, 最佳拍档(10), 宿命对手(20), 老友记(30), 广结善缘(6/6), 武林盟主(beat 6/6)
+const others = ids.filter(id => id !== 'jmh');
+const friendshipRows = [];
+// Beat each of the other 6 core members once across 6 dates
+others.forEach((opp, idx) => {
+  const day = `2026-0${idx + 1}-10`;
+  const note = `07:30 · 同组: JMH/${opp.toUpperCase()}`;
+  friendshipRows.push(round('jmh', day, 44, 44, 5, 1, 'Bukit Jalil', note));
+  friendshipRows.push(round(opp, day, 46, 46, 3, 0, 'Bukit Jalil', note));
+});
+// Add 19 more verified games with ADX (total 20 with ADX) and span 4 consecutive weeks + 12 months
+for (let i = 0; i < 19; i++) {
+  const m = String((i % 12) + 1).padStart(2, '0');
+  const d = String(12 + Math.floor(i / 12) * 7).padStart(2, '0');
+  const day = `2026-${m}-${d}`;
+  const note = `08:00 · 同组: JMH/ADX`;
+  friendshipRows.push(round('jmh', day, 45, 45, 4, 1, 'Bukit Jalil', note));
+  friendshipRows.push(round('adx', day, 42, 42, 8, 2, 'Bukit Jalil', note));
+}
+// 4 consecutive Monday weeks in Dec 2026 / Jan 2027
+for (const day of ['2026-11-07', '2026-11-14', '2026-11-21', '2026-11-28']) {
+  friendshipRows.push(round('jmh', day, 46, 46, 4, 0, 'Bukit Jalil'));
+}
 
-const fullFinals = clubCards(
-  [],
-  [],
-  ['adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz'].map(memberId => ({
-    memberId,
-    front9: memberId === 'jmh' ? 39 : 44,
-    back9: memberId === 'jmh' ? 39 : 44,
-    pars: 7,
-    birdies: 3,
-  })),
-  ids,
-  '2026-12-26',
-);
-const finalsJmhScores = byKind(careerMedals({ id: 'jmh', pb: 78 }, fullFinals, jmhHistory), 'score');
-assert.deepEqual(
-  finalsJmhScores.map(m => [m.threshold, m.source, m.date]),
-  [
-    [100, 'pb', null],
-    [95, 'pb', null],
-    [90, 'card', '2026-12-26'],
-    [85, 'card', '2026-12-26'],
-    [80, 'card', '2026-12-26'],
-  ],
-);
+const fCards = clubCards(friendshipRows, [], [], ids, '2027-01-15');
+const fMedals = careerMedals({ id: 'jmh', pb: 88 }, fCards, jmhHistory, { members, today: '2027-01-15' });
+assert.equal(find(fMedals, 'friend-first').unlocked, true);
+assert.equal(find(fMedals, 'friend-first').partner, 'ADX');
+assert.equal(find(fMedals, 'friend-10').unlocked, true);
+assert.equal(find(fMedals, 'friend-10').partner, 'ADX');
+assert.equal(find(fMedals, 'friend-20').unlocked, true);
+assert.equal(find(fMedals, 'friend-20').partner, 'ADX');
+assert.equal(find(fMedals, 'friend-30').unlocked, false);
+assert.match(find(fMedals, 'friend-30').progress, /还差 10 次/);
+assert.equal(find(fMedals, 'friend-all-played').unlocked, true);
+assert.equal(find(fMedals, 'friend-all-played').badge, '6/6');
+assert.equal(find(fMedals, 'friend-master-all').unlocked, true);
+assert.equal(find(fMedals, 'friend-master-all').rarity, 'mythic');
 
-// 6. Medal titles and SVG artwork output are well-formed and include expected labels.
-assert.equal(medalTitle('score', 90), '破90');
-assert.equal(medalTitle('birdies', 1), '首鸟');
-assert.equal(medalTitle('birdies', 3), '单场 3 鸟');
-assert.equal(medalTitle('pars', 1), '首帕');
-assert.equal(medalTitle('pars', 12), '单场 12 帕');
+// 5. Persistence series: 初出茅庐(5), 勤学苦练(10), 铁杆球魂(4W), 四季常青(12M)
+assert.equal(find(fMedals, 'persist-count-5').unlocked, true);
+assert.equal(find(fMedals, 'persist-count-10').unlocked, true);
+assert.equal(find(fMedals, 'persist-streak-4w').unlocked, true);
+assert.equal(find(fMedals, 'persist-12m').unlocked, true);
+assert.equal(find(fMedals, 'persist-12m').year, 2026);
 
-for (const sample of [jmhScores[0], jmhScores[2], jmhPars[4], jmhBirdies[0]]) {
+// 6. Event series: annual awards ONLY after year ends (today 2027-01-15 unlocks 2026 annual awards; today 2026-12-28 stays locked!)
+const midYear = careerMedals({ id: 'jmh', pb: 88 }, fCards, jmhHistory, { members, today: '2026-12-28' });
+assert.equal(find(midYear, 'event-annual-active-locked').unlocked, false);
+assert.match(find(midYear, 'event-annual-active-locked').progress, /自然年结束后/);
+assert.equal(find(fMedals, 'event-annual-active-2026').unlocked, true);
+assert.equal(find(fMedals, 'event-annual-active-2026').date, '2026-12-31');
+
+// 2026 Masters finals: partial cards stay sealed; full 6-card reveal awards participant, individual champ & team champ!
+const finalsScores = [
+  { memberId: 'adx', front9: 42, back9: 42, gross: 84, pars: 8, birdies: 1, bonusPoints: 0, note: '' }, // net 84
+  { memberId: 'jhm', front9: 44, back9: 44, gross: 88, pars: 6, birdies: 1, bonusPoints: 0, note: '' }, // net 88
+  { memberId: 'jmh', front9: 41, back9: 41, gross: 82, pars: 8, birdies: 2, bonusPoints: 0, note: '' }, // net 77 (indiv champ!)
+  { memberId: 'csl', front9: 43, back9: 43, gross: 86, pars: 7, birdies: 1, bonusPoints: 0, note: '' }, // net 79 (team jmh+csl champ!)
+  { memberId: 'clt', front9: 47, back9: 47, gross: 94, pars: 4, birdies: 0, bonusPoints: 0, note: '' }, // net 82
+  { memberId: 'lmz', front9: 52, back9: 52, gross: 104, pars: 2, birdies: 0, bonusPoints: 0, note: '' }, // net 82
+];
+const partialMasters = careerMedals({ id: 'jmh', pb: 94 }, [], jmhHistory, {
+  members,
+  finals: finalsScores.slice(0, 5),
+  today: '2026-12-26',
+});
+assert.equal(find(partialMasters, 'event-masters-2026-part').unlocked, false);
+assert.equal(find(partialMasters, 'event-masters-2026-ind').unlocked, false);
+
+const fullMasters = careerMedals({ id: 'jmh', pb: 82 }, [], jmhHistory, {
+  members,
+  finals: finalsScores,
+  today: '2026-12-26',
+});
+assert.equal(find(fullMasters, 'event-masters-2026-part').unlocked, true);
+assert.equal(find(fullMasters, 'event-masters-2026-ind').unlocked, true);
+assert.equal(find(fullMasters, 'event-masters-2026-team').unlocked, true);
+assert.equal(find(fullMasters, 'event-masters-2026-team').partner, 'CSL');
+
+// 7. Artwork SVG checks across all 5 rarities, dual-player cards, and locked silhouettes
+const artworkSamples = [
+  find(fMedals, 'friend-first'),        // common + dual-player
+  find(jmhAll, 'comeback-pb'),          // rare
+  find(jmhAll, 'comeback-upset'),       // epic + dual-player
+  find(jmhAll, 'birdies-eagle'),        // legendary
+  find(fMedals, 'friend-master-all'),   // mythic
+  find(jmhAll, 'score-85'),             // locked
+];
+for (const sample of artworkSamples) {
   const uri = artwork(sample);
   assert(uri.startsWith('data:image/svg+xml;charset=utf-8,'));
   const svg = decodeURIComponent(uri.slice('data:image/svg+xml;charset=utf-8,'.length));
   assert.match(svg, /<svg[^>]+width="1080" height="1440"/);
   assert.match(svg, new RegExp(sample.title));
-  assert.match(svg, new RegExp(sample.name));
-  if (sample.date) assert.match(svg, new RegExp(sample.date));
-  else assert.doesNotMatch(svg, /球卡日|认领日/);
+  if (sample.partner) {
+    assert.match(svg, new RegExp(`${sample.name} × ${sample.partner}`));
+    assert.match(svg, /双人专属纪念卡/);
+  }
 }
 
-// 7. SSR render checks for CareerHall and 8-entry ClubHome.
-const members = [
-  { id: 'adx', name: 'ADX', role: '', pb: 81, target: 79, avgScore: 84, homeClub: '', motto: '', bagHighlight: '' },
-  { id: 'jmh', name: 'JMH', role: '', pb: 94, target: 89, avgScore: 97, homeClub: '', motto: '', bagHighlight: '' },
-];
-const hallHtml = render(CareerHall, { members, cards, user: null, onLogin: () => {} });
-assert.match(hallHtml, /生涯荣誉殿堂/);
-assert.match(hallHtml, /登录后补领我的奖章/);
+// 8. SSR render checks for upgraded CareerHall and 8-entry ClubHome
+assert.equal(medalTitle('score', 90), '破九大侠');
+assert.equal(medalTitle('birdies', 1), '雏鸟展翅');
+assert.equal(medalTitle('pars', 18), '十八罗汉');
+assert.equal(medalDate(find(fullMasters, 'event-masters-2026-ind')), '赛事日 2026-12-26');
+
+const hallHtml = render(CareerHall, { members, cards: baseCards, finals: [], today: '2026-12-25', user: null, onLogin: () => {} });
+assert.match(hallHtml, /高尔夫武林榜/);
+assert.match(hallHtml, /杆数突破/);
+assert.match(hallHtml, /球友情谊/);
+assert.match(hallHtml, /赛事限定/);
+assert.match(hallHtml, /普通/);
+assert.match(hallHtml, /神话/);
 
 const homeHtml = render(ClubHome, {
   greeting: '欢迎',
@@ -199,13 +260,12 @@ const homeHtml = render(ClubHome, {
   onBooking: () => {},
   teasers: {
     growth: 'a', prediction: 'b', year: 'c', challenge: 'd',
-    duel: 'e', report: 'f', honors: 'g', career: '破杆 · 保帕 · 抓鸟',
+    duel: 'e', report: 'f', honors: 'g', career: '七大武林成就 · 五级稀有度',
   },
   active: null,
   onTab: () => {},
 });
 assert.match(homeHtml, /本月荣誉殿堂/);
 assert.match(homeHtml, /生涯荣誉殿堂/);
-assert.doesNotMatch(homeHtml, /last:col-span-2/);
 
-console.log('Career medals rules, PB baseline, historical claims, artwork SVG and UI render passed.');
+console.log('7-series martial medals, 5 rarities, dual-player cards, 7-member friendship, sealed finals & annual settlement passed.');

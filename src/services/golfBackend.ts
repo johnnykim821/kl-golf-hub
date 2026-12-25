@@ -2119,13 +2119,25 @@ export async function getMedalBook(user: AuthUser | null, claim?: Claim): Promis
   const token = user ? getStoredToken() : null;
   if (STORAGE_MODE !== 'supabase') throw new Error('历史认领需要连接云端。');
   if (claim && (!token || !user?.squadMemberId)) throw new Error('请先绑定球友档案。');
-  const book = await supabaseRpc<MedalBook>('kl_medal_book', {
-    p_token: token ?? '',
-    ...(claim ? { p_pars: claim.pars, p_birdies: claim.birdies } : {}),
-  });
+  const params: Record<string, unknown> = { p_token: token ?? '' };
+  if (claim) {
+    if (claim.pars !== undefined) params.p_pars = claim.pars;
+    if (claim.birdies !== undefined) params.p_birdies = claim.birdies;
+    if (claim.eagle !== undefined) params.p_eagle = claim.eagle;
+    if (claim.holeInOne !== undefined) params.p_hole_in_one = claim.holeInOne;
+  }
+  const book = await supabaseRpc<MedalBook>('kl_medal_book', params);
   if (!book?.members || !CORE_SQUAD_OPTIONS.every(({id}) => Number.isInteger(book.members[id]?.initialPb)))
     throw new Error('未能核实奖章档案。');
-  if (claim && (!book.me || book.me !== user?.squadMemberId || !book.members[book.me]?.claimedOn))
-    throw new Error('未能核实认领结果，请刷新查看。');
-  return book;
+  const supportsRareClaim = CORE_SQUAD_OPTIONS.every(({id}) =>
+    book.members[id] && Object.prototype.hasOwnProperty.call(book.members[id], 'rareClaimedOn'),
+  );
+  if (claim) {
+    const mine = book.me ? book.members[book.me] : undefined;
+    const parsOk = claim.pars === undefined || Boolean(mine?.claimedOn);
+    const rareOk = claim.eagle === undefined || Boolean(mine?.rareClaimedOn);
+    if (!book.me || book.me !== user?.squadMemberId || !parsOk || !rareOk)
+      throw new Error('未能核实认领结果，请刷新查看。');
+  }
+  return { ...book, supportsRareClaim };
 }

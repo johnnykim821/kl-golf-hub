@@ -194,7 +194,7 @@ export function ClubPanels({ user, members, state, club, cycle, onBooking, onLog
         duel: rival.games.length ? (me ? '对 ' : first.toUpperCase() + ' 对 ') + rival.id.toUpperCase() + ' · ' + rival.wins + '胜 ' + rival.ties + '平 ' + rival.losses + '负' : '选择两位球友看战绩',
         report: latest.length ? latest.at(-1)!.date.slice(5) + ' · 周最低 ' + Math.min(...latest.map(r => r.score)) + ' 杆' : '交卡后自动生成',
         honors: monthly.length ? '本月 ' + monthly.length + ' 项 · ' + monthly[0].title : '本月实战与里程碑',
-        career: '破杆 · 保帕 · 抓鸟',
+        career: '七大武林成就 · 五级稀有度',
       }}
     />
     {active && <section id="club-detail" className="relative space-y-3 rounded-2xl border border-[#C59B42]/40 bg-white p-4 text-sm leading-relaxed text-[#143D30] shadow-sm sm:p-5">
@@ -205,7 +205,7 @@ export function ClubPanels({ user, members, state, club, cycle, onBooking, onLog
       {active === 'prediction' && <Predictions today={today} user={user} profiles={members} onLogin={onLogin}
         bookings={state.weeklyBookings ?? []} cards={cards}/>}
       {active === 'duel' && <DuelPanel cards={cards} ids={ids} first={first} second={rival.id}/>}
-      {active === 'career' && <CareerHall members={members} cards={cards} user={user} onLogin={onLogin}/>}
+      {active === 'career' && <CareerHall members={members} cards={cards} finals={state.masters2026?.scores ?? []} today={today} user={user} onLogin={onLogin}/>}
       {active === 'honors' && <HonorPanel awards={monthly} ids={ids} month={month} me={me}/>}
       {active === 'report' && <>
         <h3 className={panelTitle}>每周战报</h3>
