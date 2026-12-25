@@ -50,7 +50,13 @@ assert.deepEqual(board.players.filter((p) => p.result === '受罚').map((p) => p
 assert.equal(board.players[1].result, '安全');
 assert.equal(board.complete, true);
 assert.equal(board.allSubmitted, true);
+assert.ok(board.explanations.length >= 3);
+assert.match(board.explanations[0].detail, /ADX \+ LMZ.*143.*领先第 2 名.*5 杆.*自动免罚/);
+assert.match(board.explanations[1].detail, /扣除免罚的 ADX、LMZ.*JHM.*安全过关.*JMH、CSL、CLT/);
+assert.match(board.players.find((p) => p.id === 'lmz').reason, /团队第1免罚/);
+assert.match(board.players.find((p) => p.id === 'jhm').reason, /余4人第1安全/);
 assert.match(finalsReport(board), /免罚.*受罚 JMH、CSL、CLT/);
+assert.match(finalsReport(board), /判定依据/);
 
 // Every partial subset, including any number of non-ranking cards, stays provisional.
 for (let mask = 0; mask < 63; mask++) {
@@ -58,7 +64,8 @@ for (let mask = 0; mask < 63; mask++) {
   const partial = calculateFinals([...subset, guest]);
   assert.equal(partial.complete, false);
   assert.equal(partial.allSubmitted, false);
-  assert.ok(partial.players.every((p) => p.rank === null));
+  assert.deepEqual(partial.explanations, []);
+  assert.ok(partial.players.every((p) => p.rank === null && p.reason === '' && p.tieNote === ''));
   assert.deepEqual(partial.players.map((p) => p.id), ids);
   assert.deepEqual(partial.teams.map((t) => t.id), FINAL_CONFIG.teams.map((t) => t.id));
   assert.equal(partial.players.filter((p) => p.result === '已交卡').length, subset.length);
@@ -100,6 +107,8 @@ const adxVsJmh = calculateFinals(cards([75, 78, 75, 79, 80, 81], [35, 38, 37, 40
 assert.deepEqual(adxVsJmh.players.slice(0, 2).map((p) => p.id), ['jmh', 'adx']);
 assert.equal(adxVsJmh.players[0].backNet, 34.5);
 assert.equal(adxVsJmh.players[1].backNet, 35);
+assert.equal(adxVsJmh.players[0].tieNote, '同净杆·后九净胜');
+assert.match(adxVsJmh.explanations.map((e) => e.detail).join(' '), /34\.5.*35/);
 
 // Tied on net (75), backNet (35), frontNet (40): ADX (hcp 0) beats CLT (hcp 12) on handicap.
 const hcpTie = calculateFinals(cards([75, 78, 79, 80, 75, 82], [35, 38, 39, 40, 41, 46]));
@@ -108,6 +117,8 @@ assert.equal(hcpTie.players[0].backNet, 35);
 assert.equal(hcpTie.players[1].backNet, 35);
 assert.equal(hcpTie.players[0].frontNet, 40);
 assert.equal(hcpTie.players[1].frontNet, 40);
+assert.equal(hcpTie.players[0].tieNote, '同净杆·让杆数胜');
+assert.match(hcpTie.explanations.map((e) => e.detail).join(' '), /比让杆数：ADX 让 0 < CLT 让 12/);
 
 // Three-way net tie broken by half-handicap back9 net: clt (34-6=28) < csl (33-3.5=29.5) < jmh (34-2.5=31.5).
 const individual = calculateFinals(cards([75, 78, 74, 74, 74, 79], [38, 38, 34, 33, 34, 40]));
@@ -157,7 +168,9 @@ for (const viewer of ['jmh', 'lj', undefined]) {
 assert.match(waiting, /aria-haspopup="dialog"[^>]*>.*修改成绩/);
 assert.doesNotMatch(waiting, /<dialog|<form|删除成绩/);
 assert.match(render(cards([73, 73, 68, 70, 78, 79])), /待裁定.*名次/);
-assert.match(visitor, /终榜.*团队净杆榜.*个人净杆榜.*名次/);
+assert.match(visitor, /终榜.*为什么是这个结果 · 判定依据.*团队净杆榜.*个人净杆榜.*名次/);
+assert.match(visitor, /团队第1免罚/);
+assert.doesNotMatch(waiting, /为什么是这个结果|判定依据|团队第1免罚/);
 
 // A cancellation must be a separate button and cannot submit or delete a card.
 for (const hasCard of [false, true]) {
