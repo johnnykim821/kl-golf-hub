@@ -26,6 +26,8 @@ import {
 import { EquipmentBagModal } from './EquipmentBagModal';
 import { WeeklyScoreDialog, type WeeklyDraft } from './WeeklyScoreDialog';
 import { archive, clubCards, monday } from '../utils/club';
+import { careerMedals } from '../utils/careerMedals';
+import { encodeEaglesInNote, parseEaglesFromNote, stripEaglesTag } from '../utils/scoreExtras';
 import { ClubPanels } from './ClubPanels';
 import { bookingCycle } from '../utils/bookingDates';
 import { SquadBookingPanel } from './SquadBookingPanel';
@@ -43,6 +45,7 @@ import type {
   StorageMode,
 } from '../types';
 import {
+  getMedalBook,
   removeMemberRound,
   saveMemberProfile,
   saveMemberRound,
@@ -97,6 +100,7 @@ export function SquadSection({
   const [back9, setBack9] = useState('46');
   const [pars, setPars] = useState('5');
   const [birdies, setBirdies] = useState('0');
+  const [eagles, setEagles] = useState('0');
   const [note, setNote] = useState('');
   const [savingRound, setSavingRound] = useState(false);
 
@@ -163,9 +167,9 @@ export function SquadSection({
     }
   }, []);
 
-  const flash = (msg: string) => {
+  const flash = (msg: string, ms = 3500) => {
     setFeedback(msg);
-    setTimeout(() => setFeedback(null), 3500);
+    setTimeout(() => setFeedback(null), ms);
   };
 
   // Merge static seed rounds with synced cloud/local rounds (synced overrides by ID)
@@ -331,6 +335,7 @@ export function SquadSection({
     setBack9('46');
     setPars('5');
     setBirdies('0');
+    setEagles('0');
     setNote('');
     setShowRoundForm(true);
     scrollToRoundForm();
@@ -347,7 +352,8 @@ export function SquadSection({
     setBack9(String(r.back9));
     setPars(String(r.pars));
     setBirdies(String(r.birdies));
-    setNote(r.note);
+    setEagles(String(parseEaglesFromNote(r.note)));
+    setNote(stripEaglesTag(r.note));
     setShowRoundForm(true);
     scrollToRoundForm();
   };
@@ -356,7 +362,7 @@ export function SquadSection({
     if (!myMemberId || (!isAdmin && target !== myMemberId) || !memberById.has(target)) {
       throw new Error('请先登录有权录入本场成绩的球友账号。');
     }
-    await saveMemberRound(target, input);
+    const savedRound = await saveMemberRound(target, input);
     const total = input.front9 + input.back9;
     const name = target.toUpperCase();
     const profile = memberById.get(target);
@@ -364,7 +370,9 @@ export function SquadSection({
       ? `已更新 ${name} 的下场记录！`
       : `已保存 ${name} 本场 ${total} 杆实战记录！`;
     // The round has already been saved. A PB sync failure must not invite a duplicate submission.
+    let nextPb = profile?.pb ?? total;
     if (profile && total < profile.pb) {
+      nextPb = total;
       try {
         await saveMemberProfile(target, total, profile.target, profile.motto);
         message = `🎉 ${name} 刷新个人 PB 至 ${total} 杆！下场记录已保存`;
@@ -372,13 +380,59 @@ export function SquadSection({
         message = `已保存 ${name} 本场 ${total} 杆，个人 PB 未能同步，请核对个人档案。`;
       }
     }
+    // Check newly unlocked career medals (best-effort, never blocks save).
+    try {
+      if (profile) {
+        const book = storageMode === 'supabase' ? await getMedalBook(currentUser).catch(() => undefined) : undefined;
+        const beforeCtx = { members: mergedMembers, today: cycle.today, historyMap: book?.members };
+        const beforeIds = new Set(
+          careerMedals(profile, club.cards, book?.members[target], beforeCtx)
+            .filter((m) => m.unlocked)
+            .map((m) => m.id),
+        );
+        const nextRound: RoundRecord = savedRound ?? {
+          id: input.id || 'pending-' + Date.now(),
+          playerId: target,
+          date: input.date,
+          course: input.course,
+          front9: input.front9,
+          back9: input.back9,
+          score: total,
+          pars: input.pars,
+          birdies: input.birdies,
+          putts: input.putts,
+          note: input.note,
+        };
+        const mergedRounds = [...allRounds.filter((r) => r.id !== nextRound.id), nextRound];
+        const nextMembers = mergedMembers.map((m) => (m.id === target ? { ...m, pb: Math.min(m.pb, nextPb) } : m));
+        const nextCards = clubCards(
+          mergedRounds,
+          syncState.weeklyBookings ?? [],
+          syncState.masters2026?.scores ?? [],
+          nextMembers.map((m) => m.id),
+          cycle.today,
+        );
+        const nextProfile = { ...profile, pb: Math.min(profile.pb, nextPb) };
+        const afterCtx = { members: nextMembers, today: cycle.today, historyMap: book?.members };
+        const newlyUnlocked = careerMedals(nextProfile, nextCards, book?.members[target], afterCtx)
+          .filter((m) => m.unlocked && !beforeIds.has(m.id));
+        if (newlyUnlocked.length > 0) {
+          const preview = newlyUnlocked.slice(0, 3).map((m) => m.title).join('、');
+          const more = newlyUnlocked.length > 3 ? ` 等 ${newlyUnlocked.length} 枚` : '';
+          message += ` 🏅 已自动解锁生涯荣誉：${preview}${more}！`;
+        }
+      }
+    } catch {
+      // Never fail scorecard submission over medal celebration check.
+    }
     await onRefreshState();
     return message;
   };
 
   const saveWeeklyScore = async (target: CoreMemberId, draft: WeeklyDraft) => {
+    const eaglesCount = Number(draft.eagles) || 0;
     const message = await persistRound(target, {
-      date: draft.date, course: draft.course, note: draft.note,
+      date: draft.date, course: draft.course, note: encodeEaglesInNote(draft.note, eaglesCount),
       front9: Number(draft.front), back9: Number(draft.back),
       pars: Number(draft.pars), birdies: Number(draft.birdies), putts: 34,
     });
@@ -389,6 +443,13 @@ export function SquadSection({
     e.preventDefault();
     if (!myMemberId) return;
     const targetId: CoreMemberId = isAdmin ? roundTargetMemberId : myMemberId;
+    const parsNum = Number(pars || 0);
+    const birdiesNum = Number(birdies || 0);
+    const eaglesNum = Number(eagles || 0);
+    if (![parsNum, birdiesNum, eaglesNum].every((n) => Number.isInteger(n) && n >= 0) || parsNum + birdiesNum + eaglesNum > 18) {
+      flash('保帕、小鸟和老鹰须为非负整数，合计不超过 18 洞。');
+      return;
+    }
     setSavingRound(true);
     try {
       const message = await persistRound(targetId, {
@@ -397,14 +458,15 @@ export function SquadSection({
         course,
         front9: Number(front9) || 47,
         back9: Number(back9) || 47,
-        pars: Number(pars) || 0,
-        birdies: Number(birdies) || 0,
+        pars: parsNum,
+        birdies: birdiesNum,
         putts: 34,
-        note,
+        note: encodeEaglesInNote(note, eaglesNum),
       });
-      flash(message);
+      flash(message, message.includes('自动解锁生涯荣誉') ? 7000 : 3500);
       setShowRoundForm(false);
       setEditingRoundId(null);
+      setEagles('0');
       setNote('');
     } catch (err) {
       flash(err instanceof Error ? err.message : '保存下场记录失败');
@@ -887,7 +949,7 @@ export function SquadSection({
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#3C5045]">帕 / 鸟</label>
+                <label className="block text-[11px] font-bold text-[#3C5045]">帕 / 鸟 / 鹰</label>
                 <div className="mt-1 flex gap-1">
                   <input
                     type="number"
@@ -896,7 +958,8 @@ export function SquadSection({
                     value={pars}
                     onChange={(e) => setPars(e.target.value)}
                     placeholder="Par"
-                    className="font-mono-num w-1/2 rounded-lg border border-[#14533C]/20 bg-white px-2 py-1.5 text-xs"
+                    aria-label="保帕数"
+                    className="font-mono-num w-1/3 rounded-lg border border-[#14533C]/20 bg-white px-1.5 py-1.5 text-xs"
                   />
                   <input
                     type="number"
@@ -905,7 +968,18 @@ export function SquadSection({
                     value={birdies}
                     onChange={(e) => setBirdies(e.target.value)}
                     placeholder="鸟"
-                    className="font-mono-num w-1/2 rounded-lg border border-[#14533C]/20 bg-white px-2 py-1.5 text-xs"
+                    aria-label="小鸟数"
+                    className="font-mono-num w-1/3 rounded-lg border border-[#14533C]/20 bg-white px-1.5 py-1.5 text-xs"
+                  />
+                  <input
+                    type="number"
+                    min={0}
+                    max={18}
+                    value={eagles}
+                    onChange={(e) => setEagles(e.target.value)}
+                    placeholder="鹰"
+                    aria-label="老鹰数"
+                    className="font-mono-num w-1/3 rounded-lg border border-[#14533C]/20 bg-white px-1.5 py-1.5 text-xs"
                   />
                 </div>
               </div>
@@ -1188,11 +1262,11 @@ export function SquadSection({
                                 </span>
                               )}
                             </div>
-                            <p className="mt-0.5 text-[11px] text-[#5B6E64]">{r.note}</p>
+                            <p className="mt-0.5 text-[11px] text-[#5B6E64]">{stripEaglesTag(r.note)}</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
                             <span className="font-mono-num text-[11px] text-[#5C7065]">
-                              {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟
+                              {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟{parseEaglesFromNote(r.note) > 0 ? ` ${parseEaglesFromNote(r.note)}鹰` : ''}
                             </span>
                             <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-bold text-[#E5C16C]">
                               {r.score}
@@ -1416,11 +1490,11 @@ export function SquadSection({
                                 </span>
                               )}
                             </div>
-                            <p className="mt-0.5 text-[11px] text-[#5B6E64]">{r.note}</p>
+                            <p className="mt-0.5 text-[11px] text-[#5B6E64]">{stripEaglesTag(r.note)}</p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
                             <span className="font-mono-num text-[11px] text-[#5C7065]">
-                              {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟
+                              {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟{parseEaglesFromNote(r.note) > 0 ? ` ${parseEaglesFromNote(r.note)}鹰` : ''}
                             </span>
                             <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-bold text-[#E5C16C]">
                               {r.score}

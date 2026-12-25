@@ -43,6 +43,7 @@ export interface Fields {
   back: string;
   pars: string;
   birdies: string;
+  eagles: string;
   note: string;
 }
 
@@ -419,39 +420,58 @@ export function ScoreFields(props: {
         />
       </label>
 
-      <label className="block text-xs font-medium text-[#0E3B2B]">
-        <span>保帕数</span>
-        <input
-          type="number"
-          name="pars"
-          inputMode="numeric"
-          min={0}
-          max={18}
-          step={1}
-          disabled={disabled}
-          value={values.pars}
-          onChange={handleChange('pars')}
-          placeholder="0-18"
-          className={inputClass}
-        />
-      </label>
+      <div className="col-span-2 grid grid-cols-3 gap-2">
+        <label className="block text-xs font-medium text-[#0E3B2B]">
+          <span>保帕数</span>
+          <input
+            type="number"
+            name="pars"
+            inputMode="numeric"
+            min={0}
+            max={18}
+            step={1}
+            disabled={disabled}
+            value={values.pars}
+            onChange={handleChange('pars')}
+            placeholder="0-18"
+            className={inputClass}
+          />
+        </label>
 
-      <label className="block text-xs font-medium text-[#0E3B2B]">
-        <span>小鸟数</span>
-        <input
-          type="number"
-          name="birdies"
-          inputMode="numeric"
-          min={0}
-          max={18}
-          step={1}
-          disabled={disabled}
-          value={values.birdies}
-          onChange={handleChange('birdies')}
-          placeholder="0-18"
-          className={inputClass}
-        />
-      </label>
+        <label className="block text-xs font-medium text-[#0E3B2B]">
+          <span>小鸟数</span>
+          <input
+            type="number"
+            name="birdies"
+            inputMode="numeric"
+            min={0}
+            max={18}
+            step={1}
+            disabled={disabled}
+            value={values.birdies}
+            onChange={handleChange('birdies')}
+            placeholder="0-18"
+            className={inputClass}
+          />
+        </label>
+
+        <label className="block text-xs font-medium text-[#0E3B2B]">
+          <span>老鹰数</span>
+          <input
+            type="number"
+            name="eagles"
+            inputMode="numeric"
+            min={0}
+            max={18}
+            step={1}
+            disabled={disabled}
+            value={values.eagles}
+            onChange={handleChange('eagles')}
+            placeholder="0-18"
+            className={inputClass}
+          />
+        </label>
+      </div>
 
       <label className="col-span-2 block text-xs font-medium text-[#0E3B2B]">
         <span>备注</span>

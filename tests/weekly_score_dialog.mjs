@@ -46,6 +46,6 @@ for (const targets of [['lmz'], ['jmh', 'lmz']]) {
   assert.match(html, /<dialog.*完赛录成绩/);
   assert.equal(html.includes('<select'), targets.length > 1);
   assert.equal(html.match(/<form/g)?.length, 1);
-  assert.match(html, /2027-01-02.*Demo Golf.*name="front".*name="back".*07:33 · Tee 1.*取消.*保存成绩/);
+  assert.match(html, /2027-01-02.*Demo Golf.*name="front".*name="back".*name="pars".*name="birdies".*name="eagles".*07:33 · Tee 1.*取消.*保存成绩/);
 }
 console.log('Weekly launcher roles, layouts, prefill and dialog passed.');

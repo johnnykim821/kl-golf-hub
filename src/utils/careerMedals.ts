@@ -293,7 +293,9 @@ export function careerMedals(
   });
 
   // 神雕大侠（首次抓鹰）
-  const eagleCard = rounds.find(r => EAGLE_NOTE.test(r.note || '') && !EAGLE_NEG.test(r.note || ''));
+  const eagleCard = rounds.find(
+    r => (r.eagles ?? 0) > 0 || (EAGLE_NOTE.test(r.note || '') && !EAGLE_NEG.test(r.note || '')),
+  );
   const eagleClaimed = Boolean(history?.eagle && rareClaimDate);
   const eagleUsesClaim = eagleClaimed && (!eagleCard || eagleCard.date > rareClaimDate!);
   medals.push({
@@ -310,7 +312,8 @@ export function careerMedals(
     source: eagleUsesClaim ? 'claim' : eagleCard ? 'card' : 'locked',
     date: eagleUsesClaim ? rareClaimDate : eagleCard?.date ?? null,
     course: eagleUsesClaim ? undefined : eagleCard?.course,
-    progress: eagleUsesClaim || eagleCard ? undefined : '历史抓鹰可一次性补领，新局在球卡简记写「老鹰」自动解锁',
+    detail: !eagleUsesClaim && (eagleCard?.eagles ?? 0) > 0 ? `单场 ${eagleCard!.eagles} 鹰` : undefined,
+    progress: eagleUsesClaim || eagleCard ? undefined : '历史抓鹰可一次性补领，新局提交成绩卡填写老鹰数自动解锁',
   });
 
   // 天选之人（一杆进洞）

@@ -9,8 +9,9 @@ const { outputFiles } = await build({
   stdin: {
     resolveDir: process.cwd(),
     contents: `
-      export { clubCards, archive } from './src/utils/club';
+      export { clubCards, archive, report, monday } from './src/utils/club';
       export * from './src/utils/careerMedals';
+      export * from './src/utils/scoreExtras';
       export { artwork } from './src/utils/medalArtwork';
       export { CareerHall } from './src/components/CareerHall';
       export { ClubHome } from './src/components/ClubHome';
@@ -32,7 +33,10 @@ new Function('module', 'exports', 'require', outputFiles[0].text)(
   createRequire(import.meta.url),
 );
 
-const { clubCards, careerMedals, medalTitle, medalDate, artwork, CareerHall, ClubHome } = bundle.exports;
+const {
+  clubCards, report, monday, careerMedals, medalTitle, medalDate, artwork, CareerHall, ClubHome,
+  encodeEaglesInNote, parseEaglesFromNote, stripEaglesTag,
+} = bundle.exports;
 const render = (Component, props) => renderToStaticMarkup(createElement(Component, props));
 
 const members = [
@@ -268,4 +272,53 @@ const homeHtml = render(ClubHome, {
 assert.match(homeHtml, /本月荣誉殿堂/);
 assert.match(homeHtml, /生涯荣誉殿堂/);
 
-console.log('7-series martial medals, 5 rarities, dual-player cards, 7-member friendship, sealed finals & annual settlement passed.');
+// 9. Structured eagle count encoding/decoding, 80-char Masters limit, flight preservation & auto-unlock
+assert.equal(encodeEaglesInNote('07:30 · Tee 1 · 同组: JMH/ADX', 0), '07:30 · Tee 1 · 同组: JMH/ADX');
+const taggedFlight = encodeEaglesInNote('07:30 · Tee 1 · 同组: JMH/ADX', 2);
+assert.equal(taggedFlight, '老鹰×2 · 07:30 · Tee 1 · 同组: JMH/ADX');
+assert.equal(parseEaglesFromNote(taggedFlight), 2);
+assert.equal(stripEaglesTag(taggedFlight), '07:30 · Tee 1 · 同组: JMH/ADX');
+assert.equal(encodeEaglesInNote(taggedFlight, 1), '老鹰×1 · 07:30 · Tee 1 · 同组: JMH/ADX');
+assert.equal(encodeEaglesInNote(taggedFlight, 0), '07:30 · Tee 1 · 同组: JMH/ADX');
+const longTagged = encodeEaglesInNote('A'.repeat(100), 1, 80);
+assert(longTagged.length <= 80);
+assert.equal(parseEaglesFromNote(longTagged), 1);
+
+const eagleCards = clubCards(
+  [
+    round('clt', '2026-12-27', 46, 45, 5, 1, 'KLGCC', encodeEaglesInNote('07:30 · Tee 1 · 同组: CLT/ADX', 1)),
+    round('adx', '2026-12-27', 43, 42, 7, 2, 'KLGCC', '07:30 · Tee 1 · 同组: CLT/ADX'),
+  ],
+  [],
+  [],
+  ids,
+  '2026-12-31',
+);
+assert.equal(eagleCards.find(c => c.playerId === 'clt').eagles, 1);
+assert.equal(eagleCards.find(c => c.playerId === 'clt').group, eagleCards.find(c => c.playerId === 'adx').group);
+const cltMedals = careerMedals({ id: 'clt', pb: 91 }, eagleCards, { initialPb: 99, pars: 0, birdies: 0, claimedOn: null }, { members, today: '2026-12-31' });
+assert.equal(find(cltMedals, 'birdies-eagle').unlocked, true);
+assert.equal(find(cltMedals, 'birdies-eagle').source, 'card');
+assert.equal(find(cltMedals, 'birdies-eagle').detail, '单场 1 鹰');
+assert.match(report(monday('2026-12-27'), eagleCards, monday('2026-12-27')), /抓鹰 1 只/);
+
+const finalsWithEagle = clubCards(
+  [],
+  [],
+  ['adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz'].map(memberId => ({
+    memberId,
+    front9: 42,
+    back9: 42,
+    pars: 6,
+    birdies: 1,
+    note: memberId === 'csl' ? encodeEaglesInNote('第14洞五杆洞推进', 1, 80) : '',
+  })),
+  ids,
+  '2026-12-26',
+);
+const cslFinalsMedals = careerMedals({ id: 'csl', pb: 84 }, finalsWithEagle, { initialPb: 96, pars: 0, birdies: 0, claimedOn: null }, { members, today: '2026-12-26' });
+assert.equal(find(cslFinalsMedals, 'birdies-eagle').unlocked, true);
+assert.equal(find(cslFinalsMedals, 'birdies-eagle').date, '2026-12-26');
+assert.equal(find(cslFinalsMedals, 'birdies-eagle').detail, '单场 1 鹰');
+
+console.log('7-series martial medals, 5 rarities, dual-player cards, 7-member friendship, sealed finals, structured eagles & annual settlement passed.');
