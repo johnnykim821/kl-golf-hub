@@ -48,7 +48,7 @@ import { AdminUsersSection } from './components/AdminUsersSection';
 import { AdminAnalyticsSection } from './components/AdminAnalyticsSection';
 import { AuthModal } from './components/AuthModal';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
-import { scrollToElementBelowHeader } from './utils/scrollToElement';
+import { getStickyHeaderHeight, scrollToElementBelowHeader } from './utils/scrollToElement';
 import {
   STORAGE_MODE,
   fetchClubSyncState,
@@ -83,6 +83,11 @@ const VALID_TABS: readonly TabId[] = [
   'admin-analytics',
 ];
 
+function isMatchLink() {
+  return typeof window !== 'undefined' && window.location.hash === '#masters-2026-panel' &&
+    new URLSearchParams(window.location.search).has('match');
+}
+
 function getInitialTabFromHash(): TabId {
   if (typeof window === 'undefined') return 'squad';
   const raw = window.location.hash.replace(/^#/, '').trim() as TabId;
@@ -114,6 +119,7 @@ export default function App() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
   const [sessionReady, setSessionReady] = useState(false);
+  const pendingScoreLink = useRef(isMatchLink());
   const refreshSequence = useRef(0);
   const [scoreDraftOpen, setScoreDraftOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -188,6 +194,22 @@ export default function App() {
     }
   }, [activeTab]);
 
+  // Resolve the shared link after the roster and session have settled. Later
+  // refreshes must never pull a player back while reading or entering a score.
+  useEffect(() => {
+    if (!pendingScoreLink.current || !sessionReady || authModalOpen || !syncState.masters2026) return;
+    const frame = requestAnimationFrame(() => {
+      pendingScoreLink.current = false;
+      if (!isMatchLink() || activeTab !== 'squad' || document.querySelector('dialog[open]')) return;
+      const entry = document.querySelector<HTMLElement>('#masters-2026-panel button[aria-haspopup="dialog"]');
+      if (entry) window.scrollTo({
+        top: window.scrollY + entry.getBoundingClientRect().top - getStickyHeaderHeight() - 24,
+        behavior: 'instant',
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [activeTab, sessionReady, authModalOpen, syncState.masters2026]);
+
   const activeTabRef = useRef<TabId>(activeTab);
   activeTabRef.current = activeTab;
   const currentUserRef = useRef<AuthUser | null>(currentUser);
@@ -235,8 +257,12 @@ export default function App() {
 
   const handleAuthSuccess = async (user: AuthUser) => {
     setCurrentUser(user);
-    setActiveTab('squad');
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (isMatchLink()) {
+      pendingScoreLink.current = true;
+    } else {
+      setActiveTab('squad');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
     await refreshClubState();
   };
 
