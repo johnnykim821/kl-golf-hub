@@ -1,7 +1,175 @@
 {
-  "updatedAt": "2026-12-25 06:31 MYT",
+  "updatedAt": "2026-12-26 06:30 MYT",
   "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
+    {
+      "id": "rss-40854d5cf895",
+      "category": "GEAR",
+      "titleEn": "Want more distance off the tee in 2027? Try these 3 things",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-25",
+      "url": "https://golf.com/instruction/driving/more-distance-2027-do-these-things/",
+      "titleZh": "想提升开球距离？专家建议这三招助你在 2027 年更远",
+      "summaryZh": "Golf.com 装备编辑 Zephyr Melton 提出三种方法，帮助球友在新年提升一号木的开球距离。相关报道首发于 Golf.com。",
+      "keyTakeaway": "业余球友不必盲目追求极致参数，通过调整挥杆细节或设备设置往往能更稳健地增加开球距离。",
+      "tags": [
+        "装备评测",
+        "开球技巧",
+        "2027"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "9c66967228a568e865210d1a43279a3497365fea6b5f8c6fa81e75633d7c9bde"
+      }
+    },
+    {
+      "id": "rss-2f1ec1001a52",
+      "category": "PGA",
+      "titleEn": "Do you 3-putt often? Try focusing on this to fix the issue",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-25",
+      "url": "https://golf.com/instruction/putting/three-putt-fix-stephen-sweeney/",
+      "titleZh": "Stephen Sweeney：减少三推的关键在于专注速度而非路线",
+      "summaryZh": "Stephen Sweeney 指出，想要降低三推次数，最有效的方法是专注于控制推杆速度，而不要过分纠结于瞄准路线。这一建议旨在帮助球手简化推杆决策，提升保帕能力。",
+      "keyTakeaway": "业余球友在练习时，试着忘掉复杂的走位计算，把注意力全放在让球以理想速度滚入洞中，往往比追求完美线路更能稳定成绩。",
+      "tags": [
+        "推杆技巧",
+        "Stephen Sweeney",
+        "PGA"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "53825272c31d863bcc74978702898a2434e0df2fb880925b888c5f7dbc04d0d1"
+      }
+    },
+    {
+      "id": "rss-0d41e2533167",
+      "category": "PGA",
+      "titleEn": "This was our most-read driving tip of the year",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-25",
+      "url": "https://golf.com/instruction/driving/most-read-driving-tip-2026/",
+      "titleZh": "年度最受关注的一号木击球建议：避开詹姆斯·洪口中的“灾难”",
+      "summaryZh": "GOLF 教师新星詹姆斯·洪分享了一条年度阅读量最高的驾驶杆击球技巧，旨在帮助球员避免他在教学中所指的严重失误。该文章最初发布于 Golf.com。",
+      "keyTakeaway": "业余球友练一号木时，优先关注如何规避常见的大角度偏差或触地问题，而非盲目追求极致距离。",
+      "tags": [
+        "PGA",
+        "一号木",
+        "詹姆斯·洪"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "7d83a9464315762ff5efd80122b585a510b313a378b14eefe28c5f69211e1554"
+      }
+    },
+    {
+      "id": "rss-a3060f8f18a6",
+      "category": "PGA",
+      "titleEn": "Play better golf in 2027: Don't make these equipment mistakes",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-25",
+      "url": "https://golf.com/gear/equipment-mistakes-to-avoid-2027/",
+      "titleZh": "备战 2027：别让装备误区拖累你的挥杆表现",
+      "summaryZh": "要在球场上取得终极成功，挥杆与装备必须完美契合。本文提供了几种简单的方法，帮助球友检查现有装备状态，避免在即将到来的赛季中犯下常见错误。",
+      "keyTakeaway": "球友启示：别只顾着练挥杆，定期回头看看你的“武器”是否还在最佳状态，毕竟好马配好鞍才是硬道理。",
+      "tags": [
+        "装备评测",
+        "PGA",
+        "选杆建议"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "3abec189bd0b3b5c23e4dc4ea96c4f594be378521226a44d57560156ff1a2607"
+      }
+    },
+    {
+      "id": "rss-3a49a858bcc0",
+      "category": "PGA",
+      "titleEn": "Holiday must-reads: 15 of our favorite feature stories from 2026",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-25",
+      "url": "https://golf.com/news/staff-picks-favorite-reads-2026/",
+      "titleZh": "高尔夫年度精选：从传奇球手私人飞机到冠军超跑，盘点 2026 年最值得一读的特写故事",
+      "summaryZh": "Golf.com 发布了 2026 年最受欢迎的特写故事合集，内容涵盖与高尔夫传奇人物乘坐私人飞机以及驾驶顶级跑车巡游等奢华体验。该系列文章汇集了全年最具吸引力的深度报道，为球友提供了丰富的阅读素材。",
+      "keyTakeaway": "球友启示：在追求装备与场地的同时，别忘了多关注那些记录行业生态与人文故事的深度内容，它们往往比单纯的数据更能激发对这项运动的热爱。",
+      "tags": [
+        "年度盘点",
+        "PGA",
+        "高尔夫文化"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "77a2419d8ec3b1d8add66e0dc5cf4de741bd93d6500622a3e4a8f711924251aa"
+      }
+    },
+    {
+      "id": "rss-d5b3ce6beeaf",
+      "category": "GEAR",
+      "titleEn": "MyGolfSpy Wrapped: The Biggest Numbers From Our 2026 Golf Equipment Testing",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-25",
+      "url": "https://mygolfspy.com/news-opinion/mygolfspy-wrapped-the-biggest-numbers-from-our-2026-golf-equipment-testing/",
+      "titleZh": "MyGolfSpy 2026 球具测试年度数据大盘点",
+      "summaryZh": "在 MyGolfSpy 的测试期间，每一次击球均被记录并计算。团队现已完成 2026 款球具的测试分析，并将结果拆解为易于理解的信息，同时已着手进行 2027 年新款球具的测试工作。",
+      "keyTakeaway": "球友启示：专业机构的数据积累告诉我们，选杆时不必盲目追求最新参数，扎实的基础数据比花哨的宣传更能指导实战。",
+      "tags": [
+        "球具评测",
+        "MyGolfSpy",
+        "年度盘点"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "57075c7533dae6b7ca1d38b00be38092b3ea392534b4651da01e2140e5fc3f2d"
+      }
+    },
+    {
+      "id": "rss-46afe28f6a40",
+      "category": "GEAR",
+      "titleEn": "Scratch By 50: Do You Even Journal, Bro?",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-25",
+      "url": "https://mygolfspy.com/news-opinion/scratch-by-50-do-you-even-journal-bro/",
+      "titleZh": "五旬老将格雷厄姆·阿维尔的进阶日记：从 13 杆差到 6.2，他用笔记录挥杆蜕变",
+      "summaryZh": "高尔夫媒体人格雷厄姆·阿维尔今年刚满 50 岁，他放弃了购买摩托车或纹身等常规庆祝方式，转而投身于提升球技的挑战中。这位原本持杆指数为 13 的业余球手，通过系统性的自我记录与训练，已成功将成绩提升至 6.2 杆差。",
+      "keyTakeaway": "球友启示：无论年龄几何，坚持用笔记录每一次挥杆细节与心态变化，是突破瓶颈最踏实的路径。",
+      "tags": [
+        "业余进阶",
+        "球具评测",
+        "格雷厄姆·阿维尔"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "025c6553ab9c6473fba2dcf693d21fdd28ea9ec3cea988d19365ee666179d4cf"
+      }
+    },
+    {
+      "id": "rss-1e052f396d6b",
+      "category": "GEAR",
+      "titleEn": "Our Favorite MyGolfSpy Stories Of 2026 According To The Staff",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-25",
+      "url": "https://mygolfspy.com/news-opinion/our-favorite-mygolfspy-stories-of-2026-according-to-the-staff/",
+      "titleZh": "MyGolfSpy 编辑部票选 2026 年度高尔夫故事：从机器人测试到推杆适配",
+      "summaryZh": "MyGolfSpy 编辑部成员票选了本年度最受关注的系列报道，内容涵盖机器人测距、球场探索、推杆适配、测距仪深度评测以及高尔夫历史回顾。其中重点提及了第五期大规模的高尔夫球测试，共涉及 48 款不同型号球具的对比分析。",
+      "keyTakeaway": "球友启示：无论是选择新球还是升级装备，参考专业团队的实测数据与适配建议，往往比盲目跟风更能提升实战表现。",
+      "tags": [
+        "装备评测",
+        "高尔夫球",
+        "MyGolfSpy"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "cd39837f1ec9c30476f57937c82e87920ba61b6573287d8a24886c685eb8c731"
+      }
+    },
     {
       "id": "rss-ac6091ee04ca",
       "category": "PLAYERS",
@@ -66,111 +234,6 @@
       }
     },
     {
-      "id": "rss-3c8785f53f37",
-      "category": "PGA",
-      "titleEn": "I finally played this New England gem. It was even better than I'd imagined",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-24",
-      "url": "https://golf.com/travel/why-taconic-was-my-favorite-course-2026/",
-      "titleZh": "终于打卡新英格兰这颗瑰宝，塔科尼克高尔夫俱乐部远超想象",
-      "summaryZh": "塔科尼克高尔夫俱乐部长期位列作者心愿清单，实地体验后其表现甚至优于预期。作者表示在享受完这场逐洞赛般的完美体验后，迫不及待渴望再次重返球场。",
-      "keyTakeaway": "球友启示：有时候不必执着于顶级排名，那些被低估的宝藏球场往往能带来更纯粹的击球乐趣和心态放松。",
-      "tags": [
-        "PGA",
-        "新英格兰",
-        "塔科尼克"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "4bc62fb638d305c86be90fd1fefce55a1b6e84b3e07c6097c95f77257bccd4cb"
-      }
-    },
-    {
-      "id": "rss-ed53781b4f8f",
-      "category": "LPGA",
-      "titleEn": "LPGA veteran questions rookie's 'gimme' etiquette at WTGL finals",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-24",
-      "url": "https://golf.com/news/brooke-henderson-questions-yana-wilson-gimme-etiquette/",
-      "titleZh": "LPGA 老将质疑新人推杆让球礼仪",
-      "summaryZh": "在 WTGL 总决赛周三的比赛后，LPGA 资深选手布鲁克·亨德森对新秀雅娜·威尔逊处理推杆让球（gimme）的方式表示不满。这一事件引发了关于赛场礼仪的讨论。",
-      "keyTakeaway": "球友启示：业余场上无论对手水平如何，主动争取每一杆而非默认让球，是保持竞技状态的最佳心态。",
-      "tags": [
-        "LPGA",
-        "赛事礼仪",
-        "布鲁克·亨德森"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "938eab5d6d68caf5cb94c4f94ba674a4eaf57027c8fe757874bfbb7a26d3438c"
-      }
-    },
-    {
-      "id": "rss-72a1ca47f784",
-      "category": "PGA",
-      "titleEn": "Wyndam Clark's coach explains the secrets to his major-winning swing",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-24",
-      "url": "https://golf.com/instruction/wyndham-clark-explains-secrets-major-winning-swing/",
-      "titleZh": "克劳奇夺冠挥杆揭秘：教练详解六大关键站位",
-      "summaryZh": "GOLF 百大名师帕特·科伊纳解析了温德姆·克劳奇在重大赛事中制胜挥杆的六个关键位置。该分析旨在拆解其明星弟子的标志性动作细节。",
-      "keyTakeaway": "球友启示：职业选手的制胜往往源于对基础站位与身体协调性的极致打磨，而非单纯依赖天赋。",
-      "tags": [
-        "PGA",
-        "温德姆·克劳奇",
-        "挥杆技术"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "66c031d917735f0248f26a0d978e5bb43e6b0d6e2aa32753b140da46ff52ae00"
-      }
-    },
-    {
-      "id": "rss-b1290af55d5f",
-      "category": "PGA",
-      "titleEn": "The smart way to spend your 'golf money' in the off season",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-24",
-      "url": "https://golf.com/gear/golf-accessories/how-to-spend-your-golf-money-in-off-season/",
-      "titleZh": "休赛期如何明智投入“高尔夫资金”：化沮丧为优势",
-      "summaryZh": "休赛期常让许多球手感到沮丧，但可通过调整策略将这段空白期转化为提升自我的契机。文章建议利用此阶段进行针对性训练或装备调整，以在赛季初取得更好表现。",
-      "keyTakeaway": "别把休赛期当空窗期，用这笔钱投资体能短板或新杆面技术，让开球距离和推杆稳定性在首轮就追上对手。",
-      "tags": [
-        "休赛期训练",
-        "装备升级",
-        "心态调整"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "6fe709d5a4a57851f6d38c034f2d02c473037d746151d4919ba8e2fba0aa7361"
-      }
-    },
-    {
-      "id": "rss-c469d23abc22",
-      "category": "PGA",
-      "titleEn": "2026 gave us big clues about Team USA golf for 2027",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-24",
-      "url": "https://golf.com/news/2026-big-clues-team-usa-golf-2027/",
-      "titleZh": "总统杯神迹预示未来：美国队 2027 征程已现端倪",
-      "summaryZh": "周日在总统杯上演的高尔夫年度最佳表现之一，为美国队在 2027 年的前景提供了重要线索。该报道探讨了过去一年的卓越战绩是否揭示了美国高尔夫未来的走向。",
-      "keyTakeaway": "球友启示：顶级赛场上的高光时刻往往不仅是实力的证明，更是团队战术与个人状态在特定压力下的完美共振，业余球友可从中学习如何在关键洞调整心态。",
-      "tags": [
-        "总统杯",
-        "美国队",
-        "赛事前瞻"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "fc8d82456000b0a2df3abbafe256a375e41abd07bfd97c7cd55af1bf2f183869"
-      }
-    },
-    {
       "id": "rss-9666b4ead12c",
       "category": "PLAYERS",
       "titleEn": "I Switched To A Half Set For 5 Rounds This Winter. I've Never Scored Better",
@@ -189,69 +252,6 @@
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
         "checksum": "6feb7417eb7c7b7bbdafbb7a8c4555a982f70b18578aeb1e986ad016918b83d6"
-      }
-    },
-    {
-      "id": "rss-97606a1df1d2",
-      "category": "LPGA",
-      "titleEn": "Has The WTGL Just Revolutionised Women’s Golf Forever?",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-24",
-      "url": "https://www.golfmonthly.com/features/has-the-wtgl-just-revolutionised-womens-golf-forever",
-      "titleZh": "WTGL 首秀能否彻底重塑女子高尔夫？快慢赛制与麦克风球员带来全新观赛体验",
-      "summaryZh": "WTGL 首届赛事通过快节奏的比洞赛、佩戴麦克风的球员以及大型场馆娱乐形式，展现出可能永久改变女子高尔夫格局的潜力。本文深入解析了这些创新元素为何被视为推动女子高尔夫发展的终极变革力量。",
-      "keyTakeaway": "球友启示：当职业赛场开始像电竞赛事一样紧凑刺激时，业余爱好者或许也该重新审视自己的比赛节奏与观赛心态。",
-      "tags": [
-        "LPGA",
-        "WTGL",
-        "赛事创新"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "a16b00b4a2628b890d54cc1f9289407dd0ecfb9816a6a76c42bdb3c4de3792ba"
-      }
-    },
-    {
-      "id": "rss-73c80e882470",
-      "category": "LPGA",
-      "titleEn": "WTGL Full Prize Money Breakdown 2026: How Much Did Each Team Earn?",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-24",
-      "url": "https://www.golfmonthly.com/news/wtgl-full-prize-money-breakdown-payout-2026",
-      "titleZh": "WTGL 首届赛季奖金全解析：纽约与底特律激战 SoFi 杯",
-      "summaryZh": "世界女子高尔夫联赛（WTGL）首届赛季于周三落幕，随着纽约队与底特律队在 SoFi 杯的激烈对决中决出胜负，赛事公布了各队的巨额奖金分配详情。",
-      "keyTakeaway": "球友启示：团队赛制下，每一杆的战术选择都直接关乎集体奖金池的厚度，业余四人组实战更需提前规划攻守分工。",
-      "tags": [
-        "WTGL",
-        "女子高尔夫",
-        "SoFi 杯"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "477b4237fe32cfdca4c16240df82a6112d6057f34d6072496ae5c7052531d101"
-      }
-    },
-    {
-      "id": "rss-a55741c2ed2f",
-      "category": "GEAR",
-      "titleEn": "Costco’s KS2 Mallet Putter Is Finally Here, Nearly Three Years After We Spotted It",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-24",
-      "url": "https://mygolfspy.com/news-opinion/costcos-ks2-mallet-putter-is-finally-here-nearly-three-years-after-we-spotted-it/",
-      "titleZh": "阔步登场：Costco KS2 挖起杆终于上市，距首次曝光已近三年",
-      "summaryZh": "阔步登场：Costco KS2 挖起杆终于上市，距首次曝光已近三年。这款 Kirkland Signature 系列带翼型推杆于 2024 年 2 月以泄露照片形式现身，经过漫长等待后现已正式在 Costco.com 开售。评测显示其外形、配重及 SuperStroke 握把与预期一致，但具体材质表现仍有待验证。",
-      "keyTakeaway": "球友启示：好推杆往往需要耐心守候，与其盲目追逐新品，不如关注那些经过时间考验的可靠选择。",
-      "tags": [
-        "推杆评测",
-        "Costco",
-        "Kirkland Signature"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "23febaef858ffa0b8324fcdd9edcbcec2dfaf3fb4befcbc5d80830b7f1e44f9b"
       }
     }
   ]

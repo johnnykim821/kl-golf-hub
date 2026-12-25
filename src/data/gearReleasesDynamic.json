@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25 06:36 MYT",
+  "updatedAt": "2026-12-26 06:37 MYT",
   "sourceCount": 5,
   "items": [
     {
@@ -107,42 +107,6 @@
         "checksum": "a9d0220733af7f7041c5b00f3935dc2b7e13af824daa76d54a253ed8b5a6ffd5"
       },
       "image": "gear/ed54a2df4831.jpg"
-    },
-    {
-      "id": "gear-0b02695d9cb6",
-      "brand": "综合装备",
-      "category": "ball",
-      "categoryLabel": "高尔夫球",
-      "titleZh": "Vice Pro Air 2025 球测：数据揭示这款 35 美元乌雷坦球的品质真相",
-      "titleEn": "Vice Pro Air (2025) Ball Lab: What The Data Says About This $35 Urethane Ball",
-      "summaryZh": "2025 款 Vice Pro Air 是一款售价 34.99 美元一打的双层乌雷坦高尔夫球，在 MyGolfSpy 球具实验室测试中获得 87 分及 B+ 评级，获有条件推荐。该批次共检测 36 颗球，缺陷率为零，完美达成 100% 的高品质率，但在直径与重量一致性方面表现尚待观察。",
-      "publishedAt": "2026-12-23",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/labs/vice-pro-air-2025-ball-lab-what-the-data-says-about-this-35-urethane-ball/",
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "18bee8ca00a66dad9ae14f67eeb8a681ba1d5329f6b4ef106874d75ef6a53813"
-      },
-      "image": "gear/0b02695d9cb6.jpg"
-    },
-    {
-      "id": "gear-44ac13711552",
-      "brand": "综合装备",
-      "category": "tech",
-      "categoryLabel": "高球电子",
-      "titleZh": "亮屏测距仪是刚需吗？戴眼镜球友的真实体验",
-      "titleEn": "Do You Need A Rangefinder With A Bright Display?",
-      "summaryZh": "部分测距仪在屏幕显示效果上表现更佳，但核心问题在于谁真正需要这种功能。对于佩戴近十年眼镜的测试者而言，昏暗的屏幕无法满足其阅读需求，必须选择更明亮、色彩更鲜艳的显示界面。",
-      "publishedAt": "2026-12-23",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/do-you-need-a-rangefinder-with-a-bright-display/",
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "64546a3c8c9a3a7a2c8b7bc1289a8606fe29c76fc87813e495df45409bad9e12"
-      },
-      "image": "gear/44ac13711552.jpg"
     },
     {
       "id": "gear-e2e68d7ff146",
@@ -267,6 +231,42 @@
         "checksum": "4058de5b66ae181727b6558df9e573e4b472ecf75a40f746552eafda6354aca2"
       },
       "image": "gear/d183f87254fc.jpg"
+    },
+    {
+      "id": "gear-60d4e2c1cd68",
+      "brand": "多品牌",
+      "category": "witb",
+      "categoryLabel": "球员球包",
+      "titleZh": "Nelly Korda 2026 球包配置（12 月）",
+      "titleEn": "Nelly Korda WITB 2026 (December)",
+      "summaryZh": "一号木：TaylorMade Qi4D DRS（10 度）杆身：Graphite Design Tour AD FI 6-S；3 号木：TaylorMade Stealth 2（15 度）杆身：Fujikura Ventus Red 7 S；7 号木：TaylorMade Stealth 2（21 度）杆身：Fujikura Ventus Black 7 S；混合金属杆：Ping G425（26 度 @25）杆身：Fujikura Ventus Blue HB 7 S；铁杆：TaylorMade P770（5 号）、TaylorMade P7CB（6-PW），杆身：[…]",
+      "publishedAt": "2026-12-21",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791489/nelly-korda-witb-2026-december/",
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "183e4dead2f85ebf489abde7c4e56e134d44d0633e2a719a94bd5ff56d7d1d52"
+      },
+      "image": "gear/60d4e2c1cd68.jpg"
+    },
+    {
+      "id": "gear-c208939f1046",
+      "brand": "多品牌",
+      "category": "witb",
+      "categoryLabel": "球员球包",
+      "titleZh": "史蒂夫·斯特里克 2026 年 12 月球员装备清单",
+      "titleEn": "Steve Stricker WITB 2026 (December)",
+      "summaryZh": "一号木：卡拉威 Epic Speed Triple Diamond（9 度），杆身：藤原 Motore Speeder VC 7.2 Tour Spec X；3 号木：泰勒梅 915F 3+（13.5 度），杆身：三菱 Tensei CK White 8",
+      "publishedAt": "2026-12-21",
+      "source": "GolfWRX",
+      "url": "https://golfwrx.com/791476/steve-stricker-witb-2026-december/",
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "929d17c36a6a9ec7c74b243a133f07ed27f2eb54d5a15438e6cd50ef44a44209"
+      },
+      "image": "gear/c208939f1046.jpg"
     }
   ]
 }
