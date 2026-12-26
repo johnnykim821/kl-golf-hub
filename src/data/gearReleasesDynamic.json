@@ -1,7 +1,25 @@
 {
-  "updatedAt": "2026-12-26 06:37 MYT",
-  "sourceCount": 5,
+  "updatedAt": "2026-12-27 06:33 MYT",
+  "sourceCount": 4,
   "items": [
+    {
+      "id": "gear-8bf223dd8ac8",
+      "brand": "综合装备",
+      "category": "driver",
+      "categoryLabel": "一号木",
+      "titleZh": "圣诞节一号木买错了？现在怎么办？",
+      "titleEn": "Got The Wrong Driver For Christmas? Now What?",
+      "summaryZh": "所以圣诞老人给你送来了一支杆身错误的一号木，或者一个多余的测距仪，又或者一支你永远不会在球场上使用的推杆。大部分问题都可以解决，但时效和条款细节取决于你在哪里购买的。在撕掉更多标签之前，向送礼者索要收据或礼品收据 [...] 文章《圣诞节一号木买错了？现在怎么办？》首次发布于 MyGolfSpy。",
+      "publishedAt": "2026-12-26",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/got-the-wrong-driver-for-christmas-now-what/",
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "cfac6933dcb9f7f3bdae4f0151b4e99d270992ff07e32a3680e0476e8687df0c"
+      },
+      "image": "gear/8bf223dd8ac8.jpg"
+    },
     {
       "id": "gear-a55741c2ed2f",
       "brand": "综合装备",
@@ -19,24 +37,6 @@
         "checksum": "67bbf3a50cb811066320a5aae0a3bba23c130b961120d7bd8fa8929f8502aeee"
       },
       "image": "gear/a55741c2ed2f.jpg"
-    },
-    {
-      "id": "gear-4ad476caf279",
-      "brand": "综合装备",
-      "category": "putter",
-      "categoryLabel": "推杆",
-      "titleZh": "如何选择合适的推杆握把尺寸",
-      "titleEn": "How To Pick The Right Size Putter Grip",
-      "summaryZh": "较大的推杆握把主要是为了改变挥杆过程中手部的参与程度，合适的大小取决于您希望手部动作更安静还是更积极，推杆握把的选择很多且尺寸不断增加，如果您不确定该选择哪一个 [...] 这篇文章《如何选择合适的推杆握把尺寸》首次发布于 MyGolfSpy。",
-      "publishedAt": "2026-12-24",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/how-to-pick-the-right-size-putter-grip/",
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "420bfd8f71ca64f273fc1d6ff4f8d1e3571663d68a83af5e50238277b2cf054a"
-      },
-      "image": "gear/4ad476caf279.jpg"
     },
     {
       "id": "gear-6e4a754fa9ba",

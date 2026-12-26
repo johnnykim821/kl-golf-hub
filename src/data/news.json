@@ -1,110 +1,68 @@
 {
-  "updatedAt": "2026-12-26 06:30 MYT",
+  "updatedAt": "2026-12-27 06:30 MYT",
   "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-40854d5cf895",
+      "id": "rss-45cc74c25019",
+      "category": "PLAYERS",
+      "titleEn": "The Best And Worst Stock Headcovers Of All Time - Where Would You Rank These 10?",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-26",
+      "url": "https://www.golfmonthly.com/features/the-best-and-worst-stock-headcovers-of-all-time-where-would-you-rank-these-10",
+      "titleZh": "史上十大球杆头套大赏：哪些经典值得珍藏，哪些设计堪称灾难？",
+      "summaryZh": "Golf Monthly 盘点历史上表现最佳的五大球杆头套与最糟糕的五大设计。文章指出部分款式虽曾流行却属失败之作，而另有几款则经受住了时间考验，展现了极高的实用性与美学价值。",
+      "keyTakeaway": "选头套别只看颜值，要像挑推杆一样关注是否贴合杆身、保护性如何以及是否影响挥杆节奏。",
+      "tags": [
+        "装备评测",
+        "球杆头套",
+        "Golf Monthly"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "e9a17b277a12e075f0ed99b578fe9560d26f0e0f982dc0bbdb269c8ba0d18e87"
+      }
+    },
+    {
+      "id": "rss-8bf223dd8ac8",
       "category": "GEAR",
-      "titleEn": "Want more distance off the tee in 2027? Try these 3 things",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-25",
-      "url": "https://golf.com/instruction/driving/more-distance-2027-do-these-things/",
-      "titleZh": "想提升开球距离？专家建议这三招助你在 2027 年更远",
-      "summaryZh": "Golf.com 装备编辑 Zephyr Melton 提出三种方法，帮助球友在新年提升一号木的开球距离。相关报道首发于 Golf.com。",
-      "keyTakeaway": "业余球友不必盲目追求极致参数，通过调整挥杆细节或设备设置往往能更稳健地增加开球距离。",
+      "titleEn": "Got The Wrong Driver For Christmas? Now What?",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-26",
+      "url": "https://mygolfspy.com/news-opinion/got-the-wrong-driver-for-christmas-now-what/",
+      "titleZh": "圣诞收到错杆？先别拆吊牌，索要凭证看能否补救",
+      "summaryZh": "若圣诞节收到的球具存在杆身不匹配、多余测距仪或无法上手的推杆等问题，大部分情况可修复，但具体处理时效与细则取决于购买渠道。在撕毁标签前，务必向赠礼者索取收据或礼品小票以确认退换货资格。",
+      "keyTakeaway": "业余球友收礼若遇不适配装备，先查购买凭证再决定退换，避免冲动拆封导致失去保障。",
       "tags": [
-        "装备评测",
-        "开球技巧",
-        "2027"
+        "球具评测",
+        "圣诞购球",
+        "Scottie Scheffler"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "9c66967228a568e865210d1a43279a3497365fea6b5f8c6fa81e75633d7c9bde"
+        "checksum": "0c01b47a48e97a90e52b2f75b87fc7594a6f2ffd1a00456483852430c55f018a"
       }
     },
     {
-      "id": "rss-2f1ec1001a52",
-      "category": "PGA",
-      "titleEn": "Do you 3-putt often? Try focusing on this to fix the issue",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-25",
-      "url": "https://golf.com/instruction/putting/three-putt-fix-stephen-sweeney/",
-      "titleZh": "Stephen Sweeney：减少三推的关键在于专注速度而非路线",
-      "summaryZh": "Stephen Sweeney 指出，想要降低三推次数，最有效的方法是专注于控制推杆速度，而不要过分纠结于瞄准路线。这一建议旨在帮助球手简化推杆决策，提升保帕能力。",
-      "keyTakeaway": "业余球友在练习时，试着忘掉复杂的走位计算，把注意力全放在让球以理想速度滚入洞中，往往比追求完美线路更能稳定成绩。",
+      "id": "rss-521d19848a93",
+      "category": "GEAR",
+      "titleEn": "The Cheapest Golf Glove We Tested Beat Half Of The Premium Field",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-26",
+      "url": "https://mygolfspy.com/news-opinion/the-cheapest-golf-glove-we-tested-beat-half-of-the-premium-field/",
+      "titleZh": "MyGolfSpy 测试：最便宜手套表现超越半数高端款",
+      "summaryZh": "在 MyGolfSpy 进行的 2026 年高尔夫手套测试中，一款售价低于 25 美元的经济型手套表现优异。该手套的实测成绩击败了 29 款被定义为“高端”（单价 25 美元或以上）手套中的近半数产品。",
+      "keyTakeaway": "球友启示：选杆不必盲目追求高价，性价比之选往往能带来惊喜的实战体验。",
       "tags": [
-        "推杆技巧",
-        "Stephen Sweeney",
-        "PGA"
+        "球具评测",
+        "高尔夫手套",
+        "MyGolfSpy"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "53825272c31d863bcc74978702898a2434e0df2fb880925b888c5f7dbc04d0d1"
-      }
-    },
-    {
-      "id": "rss-0d41e2533167",
-      "category": "PGA",
-      "titleEn": "This was our most-read driving tip of the year",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-25",
-      "url": "https://golf.com/instruction/driving/most-read-driving-tip-2026/",
-      "titleZh": "年度最受关注的一号木击球建议：避开詹姆斯·洪口中的“灾难”",
-      "summaryZh": "GOLF 教师新星詹姆斯·洪分享了一条年度阅读量最高的驾驶杆击球技巧，旨在帮助球员避免他在教学中所指的严重失误。该文章最初发布于 Golf.com。",
-      "keyTakeaway": "业余球友练一号木时，优先关注如何规避常见的大角度偏差或触地问题，而非盲目追求极致距离。",
-      "tags": [
-        "PGA",
-        "一号木",
-        "詹姆斯·洪"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "7d83a9464315762ff5efd80122b585a510b313a378b14eefe28c5f69211e1554"
-      }
-    },
-    {
-      "id": "rss-a3060f8f18a6",
-      "category": "PGA",
-      "titleEn": "Play better golf in 2027: Don't make these equipment mistakes",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-25",
-      "url": "https://golf.com/gear/equipment-mistakes-to-avoid-2027/",
-      "titleZh": "备战 2027：别让装备误区拖累你的挥杆表现",
-      "summaryZh": "要在球场上取得终极成功，挥杆与装备必须完美契合。本文提供了几种简单的方法，帮助球友检查现有装备状态，避免在即将到来的赛季中犯下常见错误。",
-      "keyTakeaway": "球友启示：别只顾着练挥杆，定期回头看看你的“武器”是否还在最佳状态，毕竟好马配好鞍才是硬道理。",
-      "tags": [
-        "装备评测",
-        "PGA",
-        "选杆建议"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "3abec189bd0b3b5c23e4dc4ea96c4f594be378521226a44d57560156ff1a2607"
-      }
-    },
-    {
-      "id": "rss-3a49a858bcc0",
-      "category": "PGA",
-      "titleEn": "Holiday must-reads: 15 of our favorite feature stories from 2026",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-25",
-      "url": "https://golf.com/news/staff-picks-favorite-reads-2026/",
-      "titleZh": "高尔夫年度精选：从传奇球手私人飞机到冠军超跑，盘点 2026 年最值得一读的特写故事",
-      "summaryZh": "Golf.com 发布了 2026 年最受欢迎的特写故事合集，内容涵盖与高尔夫传奇人物乘坐私人飞机以及驾驶顶级跑车巡游等奢华体验。该系列文章汇集了全年最具吸引力的深度报道，为球友提供了丰富的阅读素材。",
-      "keyTakeaway": "球友启示：在追求装备与场地的同时，别忘了多关注那些记录行业生态与人文故事的深度内容，它们往往比单纯的数据更能激发对这项运动的热爱。",
-      "tags": [
-        "年度盘点",
-        "PGA",
-        "高尔夫文化"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "77a2419d8ec3b1d8add66e0dc5cf4de741bd93d6500622a3e4a8f711924251aa"
+        "checksum": "322828c966decbbfdc7fed0eb7700c76785be12a8624b037340cd3d39be2c7bc"
       }
     },
     {
@@ -147,27 +105,6 @@
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
         "checksum": "025c6553ab9c6473fba2dcf693d21fdd28ea9ec3cea988d19365ee666179d4cf"
-      }
-    },
-    {
-      "id": "rss-1e052f396d6b",
-      "category": "GEAR",
-      "titleEn": "Our Favorite MyGolfSpy Stories Of 2026 According To The Staff",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-25",
-      "url": "https://mygolfspy.com/news-opinion/our-favorite-mygolfspy-stories-of-2026-according-to-the-staff/",
-      "titleZh": "MyGolfSpy 编辑部票选 2026 年度高尔夫故事：从机器人测试到推杆适配",
-      "summaryZh": "MyGolfSpy 编辑部成员票选了本年度最受关注的系列报道，内容涵盖机器人测距、球场探索、推杆适配、测距仪深度评测以及高尔夫历史回顾。其中重点提及了第五期大规模的高尔夫球测试，共涉及 48 款不同型号球具的对比分析。",
-      "keyTakeaway": "球友启示：无论是选择新球还是升级装备，参考专业团队的实测数据与适配建议，往往比盲目跟风更能提升实战表现。",
-      "tags": [
-        "装备评测",
-        "高尔夫球",
-        "MyGolfSpy"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "cd39837f1ec9c30476f57937c82e87920ba61b6573287d8a24886c685eb8c731"
       }
     },
     {
@@ -252,6 +189,69 @@
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
         "checksum": "6feb7417eb7c7b7bbdafbb7a8c4555a982f70b18578aeb1e986ad016918b83d6"
+      }
+    },
+    {
+      "id": "rss-9cd5e48a21ff",
+      "category": "PGA",
+      "titleEn": "Tiger Woods Opens Door To More Active 2027 By Using One-Time PGA Tour Exemption",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-24",
+      "url": "https://www.golfmonthly.com/news/tiger-woods-career-money-exemption-pga-tour",
+      "titleZh": "伍兹启用生涯奖金豁免，为活跃征战 2027 赛季预留空间",
+      "summaryZh": "15 次大满贯得主泰格·伍兹选择使用其职业生涯奖金排名前 25 位的豁免资格，以保留在即将到来的赛季参加 PGA 巡回赛的资格。此举旨在为其未来更积极的参赛计划保留可能性，但获得该资格并不等同于确认最终参赛名单。",
+      "keyTakeaway": "球友启示：对于业余高手而言，合理评估自身状态与赛程密度同样重要，懂得适时‘留力’或许比盲目硬拼更能延长运动生涯的巅峰期。",
+      "tags": [
+        "PGA 巡回赛",
+        "泰格·伍兹",
+        "赛事资格"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "c2a73bf8cac71fa853233ca786b00955d72937ad591a5948970eb935dc3e7520"
+      }
+    },
+    {
+      "id": "rss-97606a1df1d2",
+      "category": "LPGA",
+      "titleEn": "Has The WTGL Just Revolutionised Women’s Golf Forever?",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-24",
+      "url": "https://www.golfmonthly.com/features/has-the-wtgl-just-revolutionised-womens-golf-forever",
+      "titleZh": "WTGL 首秀能否永久重塑女子高尔夫？快赛制与麦克风球员成变革焦点",
+      "summaryZh": "WTGL 以快速比洞赛、佩戴麦克风的球员及竞技场级娱乐体验亮相，其首秀或将成为女子高尔夫的终极变革者。媒体深入解析了该赛事在提升观赏性与商业价值方面的潜力。",
+      "keyTakeaway": "球友启示：当职业赛场开始像电竞赛事一样紧凑且透明时，业余爱好者或许也该尝试用更短的时间、更直接的交流来享受击球的纯粹乐趣。",
+      "tags": [
+        "WTGL",
+        "女子高尔夫",
+        "比洞赛"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "116107b2348b8b64ee83d0694835e8a901728400acc15227ef65241667710d0f"
+      }
+    },
+    {
+      "id": "rss-73c80e882470",
+      "category": "LPGA",
+      "titleEn": "WTGL Full Prize Money Breakdown 2026: How Much Did Each Team Earn?",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-24",
+      "url": "https://www.golfmonthly.com/news/wtgl-full-prize-money-breakdown-payout-2026",
+      "titleZh": "WTGL 首季奖金全解析：纽约与底特律激战索非杯",
+      "summaryZh": "世界高尔夫联赛（WTGL）首届赛季于周三落幕，各队奖金分配出炉。最终纽约队与底特律队在索非杯争夺中展开激烈对决，大奖赛奖金随之发放。",
+      "keyTakeaway": "球友启示：团队对抗模式让业余四人组也能体验职业赛场的高压决策与资源调配乐趣。",
+      "tags": [
+        "WTGL",
+        "LPGA",
+        "赛事"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "3e94191161d16251bc54f855758cd599918cbe9bcfd22fccb4e48077d633f826"
       }
     }
   ]
