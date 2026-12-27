@@ -18,6 +18,8 @@ import {
   Map,
   Medal,
   MonitorPlay,
+  Heart,
+  Tv,
   Pencil,
   Shield,
   Swords,
@@ -55,6 +57,9 @@ const tools: Record<string, [string, LucideIcon]> = {
   courses: ['KL 球场', Map],
   'bukit-jalil': ['主场18洞', Flag],
   gtour: ['室内模拟', MonitorPlay],
+  watch: ['观赛中心', Tv],
+  following: ['我的关注', Heart],
+  players: ['球员资料库', Users],
   game: ['打18洞', Gamepad2],
   pb: ['编辑 PB', Pencil],
   'admin-users': ['用户管理', Shield],
@@ -99,6 +104,7 @@ const results: Group[] = [
 ];
 const extras: Group[] = [
   ['球场与攻略', ['courses', 'bukit-jalil']],
+  ['职业赛事', ['following', 'players', 'watch']],
   ['模拟与娱乐', ['gtour', 'game']],
 ];
 type UserProps = { user: AuthUser | null; profile?: SquadMember | null; open: (id: string) => void };
@@ -120,12 +126,14 @@ export function ClubDirectory({
       ['球局与练习', ['booking', 'score', 'range', 'bag']],
       ['常用中心', ['records', 'profile', 'trophies']],
       ...results,
+      ['职业赛事', ['following', 'players', 'watch']],
       ['球场与娱乐', ['courses', 'bukit-jalil', 'gtour', 'game']],
     ],
     records: [['下场记录', ['score', 'booking']], ...results],
     trophies: [['荣誉收藏', ['honors', 'career', 'year', 'finals']]],
     more: [...extras, personal],
     profile: [
+      ['职业赛事', ['following', 'players', 'watch']],
       ['我的档案', profile ? ['pb', 'growth', 'bag', 'range'] : ['bag', 'range']],
       ['查看战绩', ['records', 'trophies', 'year', 'all']],
       ...(user?.squadMemberId === 'jmh' ? [['管理', ['admin-users', 'admin-analytics']] as Group] : []),
@@ -278,7 +286,13 @@ export function ClubHome({
         {children}
       </div>
       <div className="space-y-3 lg:row-span-1">
-        <ClubShortcuts items={items} selected={selected} defaults={defaults} onSave={save} onOpen={open} />
+        <ClubShortcuts
+          items={items}
+          selected={selected}
+          defaults={defaults}
+          onSave={save}
+          onOpen={open}
+        />
         {failed && <p role="alert">浏览器未允许保存，设置仅本次有效。</p>}
       </div>
       <section className="rounded-2xl border border-green-950/10 bg-white px-4 py-2 lg:col-span-2">

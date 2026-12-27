@@ -1,3 +1,5 @@
+import { FollowButton, useFollows } from './FollowProvider';
+import { teamKey, playerKey } from '../services/tourDirectory';
 import { ChannelTabs } from './ChannelControls';
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, Calendar, Trophy } from 'lucide-react';
@@ -5,7 +7,8 @@ import type { TglMatch, TglSeason } from '../types';
 import type { IndoorSectionProps } from './IndoorSection';
 import { resolveLocalPlayerProfile } from '../services/playerProfileService';
 import { RosterCard } from './IndoorNav';
-import { WatchLinks, type WatchLinkItem } from './WatchLinks';
+import { CHANNELS, FINALS, replayUrl, fixtureTime } from '../services/watchSchedule';
+import { WatchLinks } from './WatchLinks';
 import { COUNTRY_FLAG, usePlayerCard } from './usePlayerCard';
 
 const LEAGUES = {
@@ -13,38 +16,6 @@ const LEAGUES = {
   wtgl: { title: '女子 WTGL', name: 'WTGL', site: 'https://wtglgolf.com' },
 } as const;
 type League = keyof typeof LEAGUES;
-
-const CHANNELS: WatchLinkItem[] = [
-  {
-    label: '直播排期',
-    kind: 'watch',
-    href: 'https://www.spotvnow.com/upcoming/6875046bd3127919ef7f6fc2',
-  },
-  {
-    label: '爱奇艺回看',
-    kind: 'replay',
-    href: 'https://sports.iqiyi.com/resource/pc/index_pc.html#/specialProgramNew/880459781',
-  },
-  { label: 'YouTube', kind: 'youtube', href: 'https://www.youtube.com/@TGL' },
-];
-
-const FINALS: Record<League, string> = {
-  tgl: 'https://www.youtube.com/playlist?list=PLMmPzrHqSGUrSopM5Fc3byG77y0Mavqwc',
-  wtgl: 'https://www.youtube.com/watch?v=BhFoNF-Zb28',
-};
-
-// Match IDs and replay pages verified against the 2026 WTGL schedule on iQIYI Sports.
-const WTGL_REPLAYS: Record<number, string> = {
-  200: '2586kofow9g',
-  201: '2cvhju2xyvg',
-  202: '11lfrd1dumw',
-  205: '15i0wq0dx9o',
-};
-
-function replayUrl(league: League, year: number, match: TglMatch) {
-  const id = league === 'wtgl' && year === 2026 && match.score && WTGL_REPLAYS[match.id];
-  return id ? `https://sports.iqiyi.com/resource/pcw/play/${id}` : undefined;
-}
 
 export function TglLeague(props: IndoorSectionProps) {
   const [league, setLeague] = useState<League>('tgl');
@@ -70,7 +41,6 @@ type LeagueView = 'matches' | 'points' | 'teams' | 'video';
 export function LeagueBoard({
   data,
   currentUser,
-  onOpenAuth,
   league,
   initialView = 'matches',
 }: IndoorSectionProps & { league: League; initialView?: LeagueView }) {
@@ -80,7 +50,7 @@ export function LeagueBoard({
   const seasons = data[league] ?? [];
   const roster = league === 'wtgl' ? data.wtglRoster : data.tglRoster;
   const rosterSeason = seasons.find((season) => season.year === roster?.year);
-  const { handleOpenPlayerProfile, playerCard } = usePlayerCard(currentUser, onOpenAuth);
+  const { handleOpenPlayerProfile, playerCard, favoriteKeys } = usePlayerCard(currentUser, data);
   const [selectedYear, setSelectedYear] = useState<number | null>(seasons[0]?.year ?? null);
 
   const profiles = useMemo(() => {
@@ -258,7 +228,13 @@ export function LeagueBoard({
                     <RosterCard
                       code={code}
                       name={name}
-                      players={members.map((member) => profiles.get(member.name)!)}
+                      action={<FollowButton id={teamKey(league, code)} name={name} />}
+                      players={members.map((member) => {
+                        const p = profiles.get(member.name)!;
+                        return favoriteKeys.has(playerKey(member.name))
+                          ? { ...p, detail: '♥ ' + p.detail }
+                          : p;
+                      })}
                       onPlayer={(index) =>
                         void handleOpenPlayerProfile({
                           ...members[index],
@@ -289,6 +265,7 @@ function Standings({
   activeSeason: TglSeason;
   onTeam: (code: string) => void;
 }) {
+  const { keys } = useFollows();
   const hasRoster = activeSeason.year === rosterYear;
   const notStarted = activeSeason.teams.every((team) => team.played === 0);
 
@@ -352,7 +329,14 @@ function Standings({
         </thead>
         <tbody className="divide-y divide-slate-100 text-sm">
           {activeSeason.teams.map((team) => (
-            <tr key={team.code} className="transition-colors hover:bg-slate-50/80">
+            <tr
+              key={team.code}
+              className={
+                keys.has(teamKey(league, team.code))
+                  ? 'bg-amber-100'
+                  : 'transition-colors hover:bg-slate-50/80'
+              }
+            >
               <td className="py-3 pl-3 pr-1.5 text-center text-xs font-semibold tabular-nums text-slate-500 @[360px]:pl-4">
                 {notStarted ? '-' : team.rank}
               </td>
@@ -406,17 +390,24 @@ function Standings({
 
 function MatchList({ season, league }: { season: TglSeason; league: League }) {
   const { site } = LEAGUES[league];
+  const { keys } = useFollows();
   const scheduled = season.matches.filter((match) => !match.score);
   const results = season.matches.filter((match) => match.score).reverse();
   const names = new Map(season.teams.map((team) => [team.code, team.name]));
 
   function matchRow(match: TglMatch) {
-    const date = match.start
-      ? match.start.slice(0, 16).replace('T', ' ')
-      : `${match.dateET} 美东 · 时间待定`;
+    const date = fixtureTime(match);
     const replay = replayUrl(league, season.year, match);
     return (
-      <div key={match.id} className="flex flex-wrap items-center border-t border-[#14533C]/10">
+      <div
+        key={match.id}
+        style={
+          [match.home, match.away].some((code) => keys.has(teamKey(league, code)))
+            ? { backgroundColor: '#fff2cb' }
+            : undefined
+        }
+        className="flex flex-wrap items-center border-t border-[#14533C]/10"
+      >
         <a
           href={`${site}/match/${season.year}/${match.id}`}
           target="_blank"

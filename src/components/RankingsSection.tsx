@@ -1,3 +1,4 @@
+import { playerKey } from '../services/tourDirectory';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -24,7 +25,7 @@ import type {
   TourId,
   WorldRankingEntry,
 } from '../types';
-import { normalizeFavoritePlayerKey, trackPageView } from '../services/golfBackend';
+import { trackPageView } from '../services/golfBackend';
 import {
   fetchEventFullDetail,
   fetchLiveTourLeaderboards,
@@ -61,6 +62,7 @@ function getTodayLocalIso(): string {
 
 interface RankingsSectionProps {
   onIndoor?: () => void;
+  onNavigate?: (id: string) => void;
   data: RankingsData;
   currentUser: AuthUser | null;
   onOpenAuth: (mode: 'login' | 'register') => void;
@@ -90,7 +92,7 @@ function eventNamesOverlap(a: string, b: string): boolean {
 
 type RankingsSubTab = TourId | 'MEN_WORLD' | 'WOMEN_WORLD';
 
-export function RankingsSection({ data, currentUser, onOpenAuth, onIndoor }: RankingsSectionProps) {
+export function RankingsSection({ data, currentUser, onIndoor, onNavigate }: RankingsSectionProps) {
   const {
     playerCard,
     playerModalOpen,
@@ -98,7 +100,7 @@ export function RankingsSection({ data, currentUser, onOpenAuth, onIndoor }: Ran
     favoriteKeys,
     favoriteBusyKey,
     handleToggleFavorite,
-  } = usePlayerCard(currentUser, onOpenAuth);
+  } = usePlayerCard(currentUser, data);
   // Only global tours (PGA / DP World Tour / LPGA); GTOUR & WGTOUR live in their own dedicated tab!
   const globalTours = useMemo(
     () => data.tours.filter((t) => t.id !== 'GTOUR' && t.id !== 'WGTOUR'),
@@ -308,6 +310,26 @@ export function RankingsSection({ data, currentUser, onOpenAuth, onIndoor }: Ran
           </button>
         )}
       </div>
+      {onNavigate && (
+        <div className="grid grid-cols-3 gap-2 text-sm font-bold text-[#0E3B2B]">
+          {(
+            [
+              ['following', '我的关注'],
+              ['players', '球员资料库'],
+              ['watch', '观赛中心'],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onNavigate(id)}
+              className="min-h-11 rounded-xl border border-emerald-950/15 bg-white hover:bg-amber-50"
+            >
+              {label} ›
+            </button>
+          ))}
+        </div>
+      )}
       <div className="space-y-2">
         <ChannelTabs
           label="赛事频道"
@@ -584,6 +606,11 @@ export function RankingsSection({ data, currentUser, onOpenAuth, onIndoor }: Ran
                     {visibleLeaders.map((row, idx) => (
                       <tr
                         key={`${activeBoard.id}-${row.player}-${idx}`}
+                        style={
+                          favoriteKeys.has(playerKey(row.player))
+                            ? { backgroundColor: '#fff2cb', boxShadow: 'inset 4px 0 #c59b42' }
+                            : undefined
+                        }
                         onClick={() =>
                           void handleOpenPlayerProfile({
                             name: row.player,
@@ -848,6 +875,11 @@ export function RankingsSection({ data, currentUser, onOpenAuth, onIndoor }: Ran
               {activeTour.standings.map((row) => (
                 <button
                   key={`${activeTour.id}-${row.rank}`}
+                  style={
+                    favoriteKeys.has(playerKey(row.player))
+                      ? { backgroundColor: '#fff2cb', boxShadow: 'inset 4px 0 #c59b42' }
+                      : undefined
+                  }
                   type="button"
                   onClick={() =>
                     void handleOpenPlayerProfile({
@@ -901,13 +933,13 @@ export function RankingsSection({ data, currentUser, onOpenAuth, onIndoor }: Ran
 
           const totalChinaCount = allInList.filter((item) => item.country === 'CHN').length;
           const totalFavInTab = allInList.filter((item) =>
-            favoriteKeys.has(normalizeFavoritePlayerKey(item.player)),
+            favoriteKeys.has(playerKey(item.player)),
           ).length;
 
           const q = worldSearch.trim().toLowerCase();
           const matchItem = (item: WorldRankingEntry) => {
             const isChina = item.country === 'CHN';
-            const isFav = favoriteKeys.has(normalizeFavoritePlayerKey(item.player));
+            const isFav = favoriteKeys.has(playerKey(item.player));
             if (worldFilter === 'FAVORITES' && !isFav) return false;
             if (worldFilter === 'CHINA' && !isChina) return false;
             if (!q) return true;
@@ -925,9 +957,8 @@ export function RankingsSection({ data, currentUser, onOpenAuth, onIndoor }: Ran
             const isTop3 = item.rank <= 3;
             const isChina = item.country === 'CHN';
             const isTopChina = isChina && topChinaRank === item.rank;
-            const favKey = normalizeFavoritePlayerKey(item.player);
+            const favKey = playerKey(item.player);
             const isFav = favoriteKeys.has(favKey);
-            const isBusy = favoriteBusyKey === favKey;
 
             // Dual distinct highlight colors:
             // - Favorite only: Golden Amber (amber-50 + gold left bar)
@@ -1031,7 +1062,7 @@ export function RankingsSection({ data, currentUser, onOpenAuth, onIndoor }: Ran
                   </span>
                   <button
                     type="button"
-                    disabled={isBusy}
+                    disabled={!!favoriteBusyKey}
                     aria-label={isFav ? `取消关注 ${item.player}` : `关注 ${item.player}`}
                     title={isFav ? '取消关注' : '点击爱心关注球星'}
                     onClick={(e) =>
@@ -1215,6 +1246,11 @@ export function RankingsSection({ data, currentUser, onOpenAuth, onIndoor }: Ran
                         {filteredModalLeaders.map((row, idx) => (
                           <button
                             key={`field-${row.player}-${idx}`}
+                            style={
+                              favoriteKeys.has(playerKey(row.player))
+                                ? { backgroundColor: '#fff2cb', boxShadow: 'inset 4px 0 #c59b42' }
+                                : undefined
+                            }
                             type="button"
                             onClick={() =>
                               void handleOpenPlayerProfile({
@@ -1270,6 +1306,11 @@ export function RankingsSection({ data, currentUser, onOpenAuth, onIndoor }: Ran
                         {filteredModalLeaders.map((row, idx) => (
                           <tr
                             key={`modal-${row.player}-${idx}`}
+                            style={
+                              favoriteKeys.has(playerKey(row.player))
+                                ? { backgroundColor: '#fff2cb', boxShadow: 'inset 4px 0 #c59b42' }
+                                : undefined
+                            }
                             onClick={() =>
                               void handleOpenPlayerProfile({
                                 name: row.player,

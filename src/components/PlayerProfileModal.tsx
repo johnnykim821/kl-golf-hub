@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Award, Briefcase, Flame, Heart, Loader2, Sparkles, Trophy, User } from 'lucide-react';
-import {
-  PLAYER_PROFILES_UPDATED_AT,
-  type ResolvedPlayerProfile,
-} from '../services/playerProfileService';
+import { PLAYER_PROFILES_UPDATED_AT, type ResolvedPlayerProfile } from '../services/playerProfileService';
 import { acquireDesktopScrollLock } from '../utils/scrollLock';
 
 interface PlayerProfileModalProps {
@@ -12,6 +9,8 @@ interface PlayerProfileModalProps {
   loading: boolean;
   profile: ResolvedPlayerProfile | null;
   countryFlag: string;
+  recentResults?: string[];
+  favoriteDisabled?: boolean;
   isFavorited?: boolean;
   onToggleFavorite?: () => void;
   onClose: () => void;
@@ -22,6 +21,8 @@ export function PlayerProfileModal({
   loading,
   profile,
   countryFlag,
+  recentResults,
+  favoriteDisabled,
   isFavorited = false,
   onToggleFavorite,
   onClose,
@@ -105,6 +106,8 @@ export function PlayerProfileModal({
               {onToggleFavorite && profile && (
                 <button
                   type="button"
+                  disabled={favoriteDisabled}
+                  aria-pressed={isFavorited}
                   onClick={onToggleFavorite}
                   className={`cursor-pointer inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-extrabold transition ${
                     isFavorited
@@ -177,9 +180,7 @@ export function PlayerProfileModal({
                   {profile.nameZh ? `${profile.nameZh}` : profile.nameEn}
                 </h3>
                 {profile.nameZh && (
-                  <div className="break-words text-xs font-semibold text-[#CFE2D7]">
-                    {profile.nameEn}
-                  </div>
+                  <div className="break-words text-xs font-semibold text-[#CFE2D7]">{profile.nameEn}</div>
                 )}
                 {profile.tags.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-1">
@@ -248,9 +249,7 @@ export function PlayerProfileModal({
                   <Flame className="h-3.5 w-3.5 text-orange-500" />
                   <span>最新排名与近期赛况（自动同步）</span>
                 </div>
-                <div className="mt-1 text-xs font-semibold text-emerald-950">
-                  {profile.recentFormZh}
-                </div>
+                <div className="mt-1 text-xs font-semibold text-emerald-950">{profile.recentFormZh}</div>
               </div>
             )}
 
@@ -279,6 +278,14 @@ export function PlayerProfileModal({
                 <span>球星个人简介</span>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-[#2C4035]">{profile.bioZh}</p>
+              {recentResults?.length ? (
+                <div className="mt-3 space-y-2 text-xs">
+                  <h4 className="font-bold">比赛记录</h4>
+                  {recentResults.map((r, i) => (
+                    <p key={i}>{r}</p>
+                  ))}
+                </div>
+              ) : null}
             </div>
 
             {/* Play Style */}

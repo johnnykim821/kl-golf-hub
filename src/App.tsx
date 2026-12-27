@@ -1,3 +1,5 @@
+import { FollowProvider } from './components/FollowProvider';
+import { TourPages } from './components/TourPages';
 import { Activity, useCallback, useEffect, useRef, useState } from 'react';
 import {
   Newspaper,
@@ -200,7 +202,12 @@ export default function App() {
     ...BASE_NAV_TABS.filter((t) => ['squad', 'news', 'rankings', 'gear'].includes(t.id)),
     { id: 'more', shortLabel: '更多', icon: LayoutGrid },
   ];
-  const mobileLabel: Record<string, string> = { squad: '球友', news: '速报', rankings: '赛事', gear: '球具' };
+  const mobileLabel: Record<string, string> = {
+    squad: '球友',
+    news: '速报',
+    rankings: '赛事',
+    gear: '球具',
+  };
   const subpage = activeTab === 'squad' ? page !== 'home' : !mobileTabs.some((t) => t.id === activeTab);
   const navTabs = isAdmin
     ? [
@@ -408,104 +415,127 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-3 py-3 sm:px-6 sm:py-6">
-        {visited.has('news') && (
-          <Activity mode={activeTab === 'news' ? 'visible' : 'hidden'}>
-            <NewsSection data={newsData} />
-          </Activity>
-        )}
-        {visited.has('rankings') && (
-          <Activity mode={activeTab === 'rankings' ? 'visible' : 'hidden'}>
-            <RankingsSection
-              onIndoor={() => setActiveTab('gtour')}
-              data={rankingsData}
+      <FollowProvider user={currentUser} onLogin={() => handleOpenAuth('login')}>
+        <main className="mx-auto max-w-7xl px-3 py-3 sm:px-6 sm:py-6">
+          {visited.has('news') && (
+            <Activity mode={activeTab === 'news' ? 'visible' : 'hidden'}>
+              <NewsSection data={newsData} rankings={rankingsData} />
+            </Activity>
+          )}
+          {(['players', 'watch', 'following'] as const).map(
+            (page) =>
+              visited.has(page) && (
+                <Activity key={page} mode={activeTab === page ? 'visible' : 'hidden'}>
+                  <TourPages
+                    page={page}
+                    data={rankingsData}
+                    currentUser={currentUser}
+                    news={newsData}
+                    go={setActiveTab}
+                    onOpenAuth={handleOpenAuth}
+                  />
+                </Activity>
+              ),
+          )}
+          {visited.has('rankings') && (
+            <Activity mode={activeTab === 'rankings' ? 'visible' : 'hidden'}>
+              <RankingsSection
+                onNavigate={setActiveTab}
+                onIndoor={() => setActiveTab('gtour')}
+                data={rankingsData}
+                currentUser={currentUser}
+                onOpenAuth={handleOpenAuth}
+              />
+            </Activity>
+          )}
+          {visited.has('gtour') && (
+            <Activity mode={activeTab === 'gtour' ? 'visible' : 'hidden'}>
+              <IndoorSection
+                onNavigate={setActiveTab}
+                data={rankingsData}
+                currentUser={currentUser}
+                onOpenAuth={handleOpenAuth}
+              />
+            </Activity>
+          )}
+          {visited.has('gear') && (
+            <Activity mode={activeTab === 'gear' ? 'visible' : 'hidden'}>
+              <GearEncyclopediaSection currentUser={currentUser} />
+            </Activity>
+          )}
+          {visited.has('courses') && (
+            <Activity mode={activeTab === 'courses' ? 'visible' : 'hidden'}>
+              <CoursesSection
+                data={coursesData}
+                courseId={courseId}
+                onDetail={(id) => setActiveTab('course-' + id)}
+                onJumpToBukitJalil={() => setActiveTab('bukit-jalil')}
+              />
+            </Activity>
+          )}
+          {visited.has('bukit-jalil') && (
+            <Activity mode={activeTab === 'bukit-jalil' ? 'visible' : 'hidden'}>
+              <BukitJalilSection data={bukitJalilData} />
+            </Activity>
+          )}
+          {activeTab === 'squad' && syncFailed && (
+            <button
+              className="mb-3 w-full rounded-xl bg-amber-100 p-3 text-sm"
+              onClick={refreshClubState}
+              type="button"
+            >
+              球局数据未同步，点此重新加载
+            </button>
+          )}
+          {activeTab === 'squad' && !syncFailed && syncState === EMPTY_SYNC_STATE && (
+            <p role="status" className="mb-2 text-center text-xs text-[#52695D]">
+              正在同步球局和战绩…
+            </p>
+          )}
+          {(activeTab === 'squad' || activeTab === 'more') && (
+            <SquadSection
+              key={currentUser?.id ?? 'guest'}
+              ready={syncState !== EMPTY_SYNC_STATE && sessionReady}
+              page={activeTab === 'more' ? 'more' : page}
+              linkedWeek={week}
+              onNavigate={setActiveTab}
+              onLogout={handleLogout}
+              data={squadData}
               currentUser={currentUser}
+              syncState={syncState}
+              storageMode={STORAGE_MODE}
               onOpenAuth={handleOpenAuth}
+              onRefreshState={refreshClubState}
+              onScoreDraftChange={setScoreDraftOpen}
             />
-          </Activity>
-        )}
-        {visited.has('gtour') && (
-          <Activity mode={activeTab === 'gtour' ? 'visible' : 'hidden'}>
-            <IndoorSection data={rankingsData} currentUser={currentUser} onOpenAuth={handleOpenAuth} />
-          </Activity>
-        )}
-        {visited.has('gear') && (
-          <Activity mode={activeTab === 'gear' ? 'visible' : 'hidden'}>
-            <GearEncyclopediaSection currentUser={currentUser} />
-          </Activity>
-        )}
-        {visited.has('courses') && (
-          <Activity mode={activeTab === 'courses' ? 'visible' : 'hidden'}>
-            <CoursesSection
-              data={coursesData}
-              courseId={courseId}
-              onDetail={(id) => setActiveTab('course-' + id)}
-              onJumpToBukitJalil={() => setActiveTab('bukit-jalil')}
+          )}
+          {activeTab.startsWith('admin-') && sessionReady && !isAdmin && (
+            <p className="p-5">请使用管理员账号登录。</p>
+          )}
+          {activeTab === 'game' && (
+            <GolfGameSection
+              defaultPlayerId={currentUser?.squadMemberId ?? null}
+              loggedInMemberId={currentUser?.squadMemberId ?? null}
+              currentUser={currentUser}
+              memberStats={syncState.memberStats}
+              avatarsMap={syncState.avatars as Record<string, Partial<CustomAvatarConfig>> | undefined}
+              bagsMap={syncState.bags as Record<string, Partial<MemberBagConfig>> | undefined}
+              gamePbs={syncState.gamePbs}
+              onAvatarSaved={refreshClubState}
             />
-          </Activity>
-        )}
-        {visited.has('bukit-jalil') && (
-          <Activity mode={activeTab === 'bukit-jalil' ? 'visible' : 'hidden'}>
-            <BukitJalilSection data={bukitJalilData} />
-          </Activity>
-        )}
-        {activeTab === 'squad' && syncFailed && (
-          <button
-            className="mb-3 w-full rounded-xl bg-amber-100 p-3 text-sm"
-            onClick={refreshClubState}
-            type="button"
-          >
-            球局数据未同步，点此重新加载
-          </button>
-        )}
-        {activeTab === 'squad' && !syncFailed && syncState === EMPTY_SYNC_STATE && (
-          <p role="status" className="mb-2 text-center text-xs text-[#52695D]">
-            正在同步球局和战绩…
-          </p>
-        )}
-        {(activeTab === 'squad' || activeTab === 'more') && (
-          <SquadSection
-            key={currentUser?.id ?? 'guest'}
-            ready={syncState !== EMPTY_SYNC_STATE && sessionReady}
-            page={activeTab === 'more' ? 'more' : page}
-            linkedWeek={week}
-            onNavigate={setActiveTab}
-            onLogout={handleLogout}
-            data={squadData}
-            currentUser={currentUser}
-            syncState={syncState}
-            storageMode={STORAGE_MODE}
-            onOpenAuth={handleOpenAuth}
-            onRefreshState={refreshClubState}
-            onScoreDraftChange={setScoreDraftOpen}
-          />
-        )}
-        {activeTab.startsWith('admin-') && sessionReady && !isAdmin && (
-          <p className="p-5">请使用管理员账号登录。</p>
-        )}
-        {activeTab === 'game' && (
-          <GolfGameSection
-            defaultPlayerId={currentUser?.squadMemberId ?? null}
-            loggedInMemberId={currentUser?.squadMemberId ?? null}
-            currentUser={currentUser}
-            memberStats={syncState.memberStats}
-            avatarsMap={syncState.avatars as Record<string, Partial<CustomAvatarConfig>> | undefined}
-            bagsMap={syncState.bags as Record<string, Partial<MemberBagConfig>> | undefined}
-            gamePbs={syncState.gamePbs}
-            onAvatarSaved={refreshClubState}
-          />
-        )}
-        {activeTab === 'admin-users' && isAdmin && (
-          <AdminUsersSection
-            currentUser={currentUser}
-            storageMode={STORAGE_MODE}
-            onRefreshState={refreshClubState}
-          />
-        )}
-        {activeTab === 'admin-analytics' && isAdmin && (
-          <AdminAnalyticsSection currentUser={currentUser} storageMode={STORAGE_MODE} />
-        )}
-      </main>
+          )}
+          {activeTab === 'admin-users' && isAdmin && (
+            <AdminUsersSection
+              currentUser={currentUser}
+              storageMode={STORAGE_MODE}
+              onRefreshState={refreshClubState}
+            />
+          )}
+          {activeTab === 'admin-analytics' && isAdmin && (
+            <AdminAnalyticsSection currentUser={currentUser} storageMode={STORAGE_MODE} />
+          )}
+        </main>
+      </FollowProvider>
 
       <nav
         aria-label="手机主导航"

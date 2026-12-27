@@ -1,5 +1,5 @@
 import { ChannelTabs } from './ChannelControls';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 
 export function IndoorNav({
@@ -53,11 +53,13 @@ function PlayerAvatar({ name, photo }: { name: string; photo: string | null }) {
 export function RosterCard({
   code,
   name,
+  action,
   players,
   onPlayer,
 }: {
   code: string;
   name: string;
+  action?: ReactNode;
   players: { name: string; photo: string | null; flag: string; detail: string }[];
   onPlayer: (index: number) => void;
 }) {
@@ -67,10 +69,13 @@ export function RosterCard({
       className="h-full w-full min-w-0 rounded-2xl border border-[#0E3B2B]/15 bg-white shadow-xs"
     >
       <header className="flex items-center justify-between gap-2 border-b border-[#0E3B2B]/10 px-4 py-3">
-        <h2 className="min-w-0 break-words text-sm font-semibold text-[#0E3B2B]">{name}</h2>
-        <span className="shrink-0 rounded-md bg-[#0E3B2B]/8 px-2 py-0.5 text-xs font-bold tracking-wider text-[#0E3B2B]">
-          {code}
-        </span>
+        <h2 className="min-w-0 break-words text-sm font-semibold text-[#0E3B2B]">
+          {name}
+          <span className="ml-1 inline-block rounded-md bg-[#0E3B2B]/8 px-2 py-0.5 text-xs font-bold tracking-wider">
+            {code}
+          </span>
+        </h2>
+        {action}
       </header>
 
       <ul className="divide-y divide-[#0E3B2B]/10">

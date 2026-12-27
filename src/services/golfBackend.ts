@@ -2037,6 +2037,7 @@ export async function fetchMyFavoritePlayers(
 }
 
 export async function toggleFavoritePlayer(params: {
+  subjectKey?: string;
   currentUser: AuthUser | null;
   playerName: string;
 }): Promise<{
@@ -2047,7 +2048,7 @@ export async function toggleFavoritePlayer(params: {
   if (!params.currentUser) {
     throw new Error('请先登录后再关注喜欢的球星');
   }
-  const key = normalizeFavoritePlayerKey(params.playerName);
+  const key = normalizeFavoritePlayerKey(params.subjectKey ?? params.playerName);
   if (!key) {
     throw new Error('无效的球员名称');
   }

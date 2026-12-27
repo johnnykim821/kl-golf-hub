@@ -1,3 +1,6 @@
+import { useFollows } from './FollowProvider';
+import type { RankingsData } from '../types';
+import { followedPeople, relevance } from '../services/tourDirectory';
 import { useMemo, useState } from 'react';
 import { Clock, ExternalLink, Search, Sparkles, X } from 'lucide-react';
 import { ChannelDialog, ChannelTabs } from './ChannelControls';
@@ -23,7 +26,13 @@ const CATEGORY_LABELS: Record<NewsCategory, string> = {
 
 const BATCH_SIZE = 8;
 
-export function NewsSection({ data }: { data: NewsData }) {
+export function NewsSection({ data, rankings }: { data: NewsData; rankings?: RankingsData }) {
+  const { keys } = useFollows();
+  const related = useMemo(() => {
+    if (!keys.size || !rankings) return new Map<string, number>();
+    const people = followedPeople(rankings, keys);
+    return new Map(data.items.map((item) => [item.id, relevance(item, people)]));
+  }, [data, keys, rankings]);
   const [category, setCategory] = useState<NewsCategory>('ALL');
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
@@ -32,21 +41,23 @@ export function NewsSection({ data }: { data: NewsData }) {
   const normalizedQuery = query.trim().toLowerCase();
 
   const filteredItems = useMemo(() => {
-    return data.items.filter((item) => {
-      if (category !== 'ALL' && item.category !== category) {
-        return false;
-      }
-      if (!normalizedQuery) {
-        return true;
-      }
-      return (
-        item.titleZh.toLowerCase().includes(normalizedQuery) ||
-        item.titleEn.toLowerCase().includes(normalizedQuery) ||
-        item.summaryZh.toLowerCase().includes(normalizedQuery) ||
-        item.tags.some((tag) => tag.toLowerCase().includes(normalizedQuery))
-      );
-    });
-  }, [data.items, category, normalizedQuery]);
+    return data.items
+      .filter((item) => {
+        if (category !== 'ALL' && item.category !== category) {
+          return false;
+        }
+        if (!normalizedQuery) {
+          return true;
+        }
+        return (
+          item.titleZh.toLowerCase().includes(normalizedQuery) ||
+          item.titleEn.toLowerCase().includes(normalizedQuery) ||
+          item.summaryZh.toLowerCase().includes(normalizedQuery) ||
+          item.tags.some((tag) => tag.toLowerCase().includes(normalizedQuery))
+        );
+      })
+      .sort((a, b) => (related.get(b.id) ?? 0) - (related.get(a.id) ?? 0));
+  }, [data.items, category, normalizedQuery, related]);
 
   const headlineItem = filteredItems[0] ?? null;
   const listItems = filteredItems.slice(1, visibleCount);
@@ -126,7 +137,7 @@ export function NewsSection({ data }: { data: NewsData }) {
                 <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#E5C16C] px-2 py-0.5 font-semibold text-[#0E3B2B]">
                     <Sparkles className="h-3 w-3" />
-                    头条
+                    {related.get(headlineItem.id) ? '♥ 我的关注' : '头条'}
                   </span>
                   <span className="rounded-full border border-[#E5C16C]/40 px-2 py-0.5 text-[#E5C16C]">
                     {CATEGORY_LABELS[headlineItem.category]}
@@ -158,7 +169,10 @@ export function NewsSection({ data }: { data: NewsData }) {
                       <span className="rounded-md bg-[#0E3B2B]/8 px-1.5 py-0.5 font-medium text-[#0E3B2B]">
                         {CATEGORY_LABELS[item.category]}
                       </span>
-                      <span className="truncate">{item.source}</span>
+                      <span className="truncate">
+                        {related.get(item.id) ? '♥ 我的关注 · ' : ''}
+                        {item.source}
+                      </span>
                       <span>·</span>
                       <span className="shrink-0">{item.publishedAt}</span>
                     </div>
