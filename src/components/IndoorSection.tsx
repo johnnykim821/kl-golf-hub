@@ -14,7 +14,7 @@ export function IndoorSection(props: IndoorSectionProps) {
   const [league, setLeague] = useState<'golfzon' | 'tgl'>('golfzon');
 
   return (
-    <section className="space-y-4 sm:space-y-5">
+    <section className="space-y-3">
       <h1 className="text-xl font-extrabold text-[#0E3B2B] sm:text-2xl">室内模拟</h1>
       <IndoorNav active={league} onChange={setLeague} />
       {league === 'golfzon' ? (

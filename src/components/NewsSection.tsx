@@ -1,264 +1,253 @@
 import { useMemo, useState } from 'react';
-import {
-  ExternalLink,
-  Search,
-  Sparkles,
-  RefreshCw,
-  Trophy,
-  Wrench,
-  User,
-  Globe,
-} from 'lucide-react';
-import type { NewsCategory, NewsData } from '../types';
+import { Clock, ExternalLink, Search, Sparkles, X } from 'lucide-react';
+import { ChannelDialog, ChannelTabs } from './ChannelControls';
+import type { NewsCategory, NewsData, NewsItem } from '../types';
 
-interface NewsSectionProps {
-  data: NewsData;
-}
+const CATEGORY_ITEMS: readonly (readonly [NewsCategory, string])[] = [
+  ['ALL', '全部'],
+  ['PGA', 'PGA'],
+  ['LPGA', 'LPGA'],
+  ['DP_WORLD', '欧巡'],
+  ['PLAYERS', '球星'],
+  ['GEAR', '球具'],
+] as const;
 
-const CATEGORIES: { id: NewsCategory; label: string }[] = [
-  { id: 'ALL', label: '全部速报' },
-  { id: 'DP_WORLD', label: 'DP 欧巡赛' },
-  { id: 'PGA', label: 'PGA 巡回赛' },
-  { id: 'LPGA', label: 'LPGA 女子美巡' },
-  { id: 'PLAYERS', label: '球星动态' },
-  { id: 'GEAR', label: '球具评测' },
-];
-
-const CATEGORY_META: Record<
-  Exclude<NewsCategory, 'ALL'>,
-  { label: string; bg: string; text: string; icon: typeof Trophy }
-> = {
-  DP_WORLD: {
-    label: 'DP 欧巡赛',
-    bg: 'bg-[#0E3B2B]/10 border-[#0E3B2B]/20',
-    text: 'text-[#0E3B2B]',
-    icon: Globe,
-  },
-  PGA: {
-    label: 'PGA 巡回赛',
-    bg: 'bg-sky-900/10 border-sky-900/20',
-    text: 'text-sky-900',
-    icon: Trophy,
-  },
-  LPGA: {
-    label: 'LPGA',
-    bg: 'bg-rose-900/10 border-rose-900/20',
-    text: 'text-rose-900',
-    icon: Trophy,
-  },
-  PLAYERS: {
-    label: '球星动态',
-    bg: 'bg-amber-900/10 border-amber-800/20',
-    text: 'text-amber-900',
-    icon: User,
-  },
-  GEAR: {
-    label: '球具评测',
-    bg: 'bg-emerald-900/10 border-emerald-800/25',
-    text: 'text-emerald-900',
-    icon: Wrench,
-  },
+const CATEGORY_LABELS: Record<NewsCategory, string> = {
+  ALL: '全部',
+  PGA: 'PGA',
+  LPGA: 'LPGA',
+  DP_WORLD: '欧巡',
+  PLAYERS: '球星',
+  GEAR: '球具',
 };
 
-export function NewsSection({ data }: NewsSectionProps) {
-  const [selectedCategory, setSelectedCategory] = useState<NewsCategory>('ALL');
+const BATCH_SIZE = 8;
+
+export function NewsSection({ data }: { data: NewsData }) {
+  const [category, setCategory] = useState<NewsCategory>('ALL');
   const [query, setQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
+  const [selectedItem, setSelectedItem] = useState<NewsItem | null>(null);
+
+  const normalizedQuery = query.trim().toLowerCase();
 
   const filteredItems = useMemo(() => {
     return data.items.filter((item) => {
-      const matchCat = selectedCategory === 'ALL' || item.category === selectedCategory;
-      const q = query.trim().toLowerCase();
-      if (!q) return matchCat;
-      const haystack = `${item.titleZh} ${item.titleEn} ${item.summaryZh} ${item.tags.join(' ')}`.toLowerCase();
-      return matchCat && haystack.includes(q);
+      if (category !== 'ALL' && item.category !== category) {
+        return false;
+      }
+      if (!normalizedQuery) {
+        return true;
+      }
+      return (
+        item.titleZh.toLowerCase().includes(normalizedQuery) ||
+        item.titleEn.toLowerCase().includes(normalizedQuery) ||
+        item.summaryZh.toLowerCase().includes(normalizedQuery) ||
+        item.tags.some((tag) => tag.toLowerCase().includes(normalizedQuery))
+      );
     });
-  }, [data.items, selectedCategory, query]);
+  }, [data.items, category, normalizedQuery]);
 
-  const featured = filteredItems[0];
-  const rest = filteredItems.slice(1);
+  const headlineItem = filteredItems[0] ?? null;
+  const listItems = filteredItems.slice(1, visibleCount);
+  const hasMore = visibleCount < filteredItems.length;
+
+  const handleCategoryChange = (nextCategory: NewsCategory) => {
+    setCategory(nextCategory);
+    setVisibleCount(BATCH_SIZE);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const handleQueryChange = (nextQuery: string) => {
+    setQuery(nextQuery);
+    setVisibleCount(BATCH_SIZE);
+  };
 
   return (
-    <section className="space-y-6">
-      {/* Status & Filter Header */}
-      <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#E8F0EC] px-3 py-1 text-xs font-medium text-[#0E3B2B]">
-              <RefreshCw className="h-3.5 w-3.5" />
-              <span>每日自动更新 · 最近同步：{data.updatedAt}</span>
-            </div>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0E3B2B]">
-              全球高球每日速报
-            </h2>
-            <p className="mt-1 text-sm text-[#4B5E54]">
-              覆盖欧巡赛（DP World Tour）、PGA、LPGA、球星与最新球具科技 · 由 {data.updatedBy} 整理
-            </p>
-          </div>
-
-          <div className="relative w-full md:w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64786D]" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索球员、赛事、球具品牌..."
-              className="w-full rounded-xl border border-[#14533C]/20 bg-[#F9F8F3] py-2 pl-9 pr-3 text-sm text-[#18241E] placeholder-[#7C8E84] focus:border-[#14533C] focus:bg-white focus:outline-none"
-            />
-          </div>
+    <section
+      aria-label="每日高球速报"
+      className="mx-auto w-full max-w-4xl min-w-0 text-[#0E3B2B] [overflow-wrap:anywhere]"
+    >
+      <header className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <h1 className="text-xl font-bold tracking-tight text-[#0E3B2B] sm:text-2xl">每日高球速报</h1>
+        <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#0E3B2B]/65">
+          <Clock className="h-3.5 w-3.5 shrink-0 text-[#0E3B2B]/55" />
+          <span>{data.updatedAt}</span>
+          {data.updatedBy ? <span>· {data.updatedBy}</span> : null}
         </div>
+      </header>
 
-        {/* Category Pills */}
-        <div className="mt-4 flex flex-wrap gap-2 border-t border-[#14533C]/10 pt-4">
-          {CATEGORIES.map((cat) => {
-            const active = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                  active
-                    ? 'bg-[#0E3B2B] text-[#F6F4EC] shadow-sm'
-                    : 'bg-[#F4F2EA] text-[#35493E] hover:bg-[#E8F0EC] hover:text-[#0E3B2B]'
-                }`}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
+      <div className="mb-2">
+        <div className="relative flex items-center">
+          <Search className="pointer-events-none absolute left-3 h-4 w-4 text-[#0E3B2B]/50" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => handleQueryChange(e.target.value)}
+            placeholder="搜索标题、摘要或标签..."
+            aria-label="搜索新闻"
+            className="w-full min-w-0 rounded-xl border border-[#0E3B2B]/15 bg-white/80 py-2 pr-9 pl-9 text-base text-[#0E3B2B] placeholder:text-[#0E3B2B]/45 focus:border-[#0E3B2B] focus:outline-none"
+          />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => handleQueryChange('')}
+              aria-label="清空搜索"
+              className="absolute right-2 inline-flex h-7 w-7 items-center justify-center rounded-full text-[#0E3B2B]/55 hover:bg-[#0E3B2B]/10 hover:text-[#0E3B2B]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          ) : null}
         </div>
       </div>
 
+      <div className="sticky top-[var(--site-header-height,57px)] z-10 -mx-3 bg-[#F6F4EC]/95 px-3 py-2 backdrop-blur-xs sm:-mx-5 sm:px-5">
+        <ChannelTabs
+          label="新闻分类"
+          items={CATEGORY_ITEMS}
+          value={category}
+          onChange={handleCategoryChange}
+        />
+      </div>
+
       {filteredItems.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#14533C]/25 bg-white/80 p-10 text-center text-sm text-[#586C61]">
-          没有找到匹配的高尔夫资讯，换个关键词试试吧。
+        <div className="mt-4 rounded-2xl border border-[#0E3B2B]/12 bg-white/60 px-4 py-10 text-center text-sm text-[#0E3B2B]/65">
+          暂无匹配的新闻条目
         </div>
       ) : (
-        <>
-          {/* Featured Top Story */}
-          {featured && (
-            <article className="relative overflow-hidden rounded-2xl border border-[#C59B42]/40 bg-gradient-to-br from-[#0E3B2B] via-[#134A36] to-[#0B2D21] p-6 text-[#F6F4EC] shadow-md md:p-8">
-              <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#C59B42]/15 blur-2xl" />
-              <div className="relative z-10 flex flex-wrap items-center gap-2 text-xs">
-                <span className="rounded-full bg-[#C59B42] px-2.5 py-0.5 font-bold text-[#0E3B2B]">
-                  今日头条
-                </span>
-                <span className="rounded-full bg-white/15 px-2.5 py-0.5 font-medium text-[#F6F4EC]">
-                  {CATEGORY_META[featured.category].label}
-                </span>
-                <span className="font-mono-num text-[#CBE0D4]">{featured.publishedAt}</span>
-                <span className="text-[#A8C6B6]">· {featured.source}</span>
-              </div>
-
-              <h3 className="relative z-10 mt-3 text-2xl font-bold leading-snug text-white md:text-3xl">
-                {featured.titleZh}
-              </h3>
-              <p className="relative z-10 mt-1 text-xs font-medium tracking-wide text-[#B4D0C0]">
-                {featured.titleEn}
-              </p>
-
-              <p className="relative z-10 mt-4 max-w-4xl text-sm leading-relaxed text-[#E6EFEA] md:text-base">
-                {featured.summaryZh}
-              </p>
-
-              <div className="relative z-10 mt-5 rounded-xl border border-[#C59B42]/35 bg-black/25 p-4">
-                <div className="flex items-start gap-2.5">
-                  <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#E5C16C]" />
-                  <p className="text-sm leading-relaxed text-[#F7EDD4]">
-                    {featured.keyTakeaway}
-                  </p>
+        <div className="mt-2 space-y-3">
+          {headlineItem ? (
+            <article className="min-w-0 overflow-hidden rounded-2xl bg-[#0E3B2B] text-[#F6F4EC] shadow-md">
+              <button
+                type="button"
+                onClick={() => setSelectedItem(headlineItem)}
+                className="block w-full min-w-0 p-4 text-left transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C16C] sm:p-5"
+              >
+                <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#E5C16C] px-2 py-0.5 font-semibold text-[#0E3B2B]">
+                    <Sparkles className="h-3 w-3" />
+                    头条
+                  </span>
+                  <span className="rounded-full border border-[#E5C16C]/40 px-2 py-0.5 text-[#E5C16C]">
+                    {CATEGORY_LABELS[headlineItem.category]}
+                  </span>
+                  <span className="text-[#F6F4EC]/70">
+                    {headlineItem.source} · {headlineItem.publishedAt}
+                  </span>
                 </div>
-              </div>
-
-              <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-2">
-                  {featured.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-white/10 px-2.5 py-1 text-xs text-[#D5E6DC]"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-                <a
-                  href={featured.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#C59B42] px-3.5 py-2 text-xs font-bold text-[#0E3B2B] transition hover:bg-[#D7AE57]"
-                >
-                  阅读英文原报道
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
+                <h2 className="break-words text-lg font-bold leading-snug text-[#F6F4EC] sm:text-xl">
+                  {headlineItem.titleZh}
+                </h2>
+                <p className="mt-2 line-clamp-2 break-words text-sm leading-relaxed text-[#F6F4EC]/85">
+                  {headlineItem.summaryZh}
+                </p>
+              </button>
             </article>
-          )}
+          ) : null}
 
-          {/* Grid for Remaining News */}
-          <div className="grid gap-5 md:grid-cols-2">
-            {rest.map((item) => {
-              const meta = CATEGORY_META[item.category];
-              const Icon = meta.icon;
-              return (
-                <article
-                  key={item.id}
-                  className="flex flex-col justify-between rounded-2xl border border-[#14533C]/12 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#14533C]/30 hover:shadow-md"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${meta.bg} ${meta.text}`}
-                      >
-                        <Icon className="h-3 w-3" />
-                        {meta.label}
+          {listItems.length > 0 ? (
+            <ul className="divide-y divide-[#0E3B2B]/10 overflow-hidden rounded-2xl border border-[#0E3B2B]/12 bg-white/75">
+              {listItems.map((item) => (
+                <li key={item.id} className="min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedItem(item)}
+                    className="block w-full min-w-0 px-4 py-3 text-left transition-colors hover:bg-[#0E3B2B]/5 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0E3B2B]"
+                  >
+                    <div className="mb-1 flex flex-wrap items-center gap-1.5 text-xs text-[#0E3B2B]/65">
+                      <span className="rounded-md bg-[#0E3B2B]/8 px-1.5 py-0.5 font-medium text-[#0E3B2B]">
+                        {CATEGORY_LABELS[item.category]}
                       </span>
-                      <span className="font-mono-num text-xs text-[#6B7E73]">
-                        {item.publishedAt} · {item.source}
-                      </span>
+                      <span className="truncate">{item.source}</span>
+                      <span>·</span>
+                      <span className="shrink-0">{item.publishedAt}</span>
                     </div>
-
-                    <h3 className="mt-3 text-lg font-bold leading-snug text-[#14251D]">
+                    <h3 className="break-words text-sm font-semibold leading-snug text-[#0E3B2B] sm:text-base">
                       {item.titleZh}
                     </h3>
-                    <p className="mt-1 text-xs text-[#6F8278]">{item.titleEn}</p>
-
-                    <p className="mt-3 text-sm leading-relaxed text-[#35483E]">
+                    <p className="mt-1 line-clamp-2 break-words text-xs leading-relaxed text-[#0E3B2B]/75 sm:text-sm">
                       {item.summaryZh}
                     </p>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
 
-                    <div className="mt-4 rounded-xl border-l-3 border-[#C59B42] bg-[#FAF7EE] px-3.5 py-2.5">
-                      <p className="text-xs leading-relaxed text-[#5C491D]">
-                        {item.keyTakeaway}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between border-t border-[#14533C]/10 pt-3">
-                    <div className="flex flex-wrap gap-1.5">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded bg-[#F2F4F1] px-2 py-0.5 text-[11px] text-[#4C6156]"
-                        >
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#14533C] hover:underline"
-                    >
-                      原文
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </>
+          {hasMore ? (
+            <div className="pt-1 text-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + BATCH_SIZE)}
+                className="inline-flex items-center justify-center rounded-xl border border-[#0E3B2B]/20 bg-[#F6F4EC] px-4 py-2 text-xs font-semibold text-[#0E3B2B] transition-colors hover:bg-[#0E3B2B] hover:text-[#F6F4EC]"
+              >
+                加载更多（剩余 {filteredItems.length - visibleCount} 条）
+              </button>
+            </div>
+          ) : null}
+        </div>
       )}
+
+      {selectedItem ? (
+        <ChannelDialog title="速报详情" onClose={() => setSelectedItem(null)}>
+          <div className="space-y-4 text-sm text-[#0E3B2B]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#0E3B2B]/70">
+              <span className="rounded-full bg-[#0E3B2B] px-2.5 py-0.5 font-medium text-[#E5C16C]">
+                {CATEGORY_LABELS[selectedItem.category]}
+              </span>
+              <span>{selectedItem.source}</span>
+              <span>·</span>
+              <span>{selectedItem.publishedAt}</span>
+            </div>
+
+            <h2 className="text-xl font-bold leading-snug">{selectedItem.titleZh}</h2>
+            {selectedItem.titleEn ? (
+              <p className="break-words text-xs font-medium text-[#0E3B2B]/65 sm:text-sm">
+                {selectedItem.titleEn}
+              </p>
+            ) : null}
+
+            <div className="space-y-1.5">
+              <h3 className="text-xs font-semibold tracking-wide text-[#0E3B2B]/60">摘要</h3>
+              <p className="break-words leading-relaxed text-[#0E3B2B]/90">{selectedItem.summaryZh}</p>
+            </div>
+
+            {selectedItem.keyTakeaway ? (
+              <div className="rounded-xl border border-[#E5C16C]/50 bg-[#E5C16C]/15 p-3">
+                <h3 className="mb-1 text-xs font-semibold text-[#0E3B2B]">核心看点</h3>
+                <p className="break-words text-sm leading-relaxed text-[#0E3B2B]/90">
+                  {selectedItem.keyTakeaway}
+                </p>
+              </div>
+            ) : null}
+
+            {selectedItem.tags.length > 0 ? (
+              <div className="flex flex-wrap gap-1.5">
+                {selectedItem.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-[#0E3B2B]/15 bg-white/80 px-2.5 py-0.5 text-xs text-[#0E3B2B]/80"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+
+            <div className="pt-2">
+              <a
+                href={selectedItem.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-semibold text-[#F6F4EC] transition-opacity hover:opacity-90"
+              >
+                <span>查看原文</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </ChannelDialog>
+      ) : null}
     </section>
   );
 }

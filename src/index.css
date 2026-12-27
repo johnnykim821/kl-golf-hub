@@ -81,3 +81,5 @@
   #club-start dialog :is(input, select, textarea) { min-height: 42px; font-size: 16px; }
   #club-start dialog input[type="date"] { min-width: 0; appearance: none; }
 }
+
+.gear-choices button { min-height: 36px; }

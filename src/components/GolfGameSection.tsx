@@ -1,3 +1,4 @@
+import { ChannelTabs } from './ChannelControls';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -11,7 +12,6 @@ import {
   Check,
   FastForward,
   ClipboardList,
-  Sparkles,
   Users,
   ChevronLeft,
   ChevronRight,
@@ -245,7 +245,9 @@ export function GolfGameSection({
   const [holeCount, setHoleCount] = useState<9 | 18>(18);
   const [weeklyNotice, setWeeklyNotice] = useState('');
   const [weekRevision, setWeekRevision] = useState(0);
-  const [showWeekly, setShowWeekly] = useState(false);
+
+  const [lobby, setLobby] = useState<'start' | 'course' | 'player' | 'gear' | 'boards'>('start');
+  const [board, setBoard] = useState<'weekly' | 'pb'>('weekly');
   const [flight, setFlight] = useState<GamePlayer[]>(() => drawRandomFlight(initialId));
 
   // Per-course Game PB leaderboard state (only real completed games!)
@@ -416,6 +418,8 @@ export function GolfGameSection({
   );
 
   const startNewRound = () => {
+    window.scrollTo(0,0);
+    setLobby('start');
     const initScores: Record<string, number[]> = {};
     flight.forEach((p) => {
       initScores[p.id] = [];
@@ -1286,330 +1290,325 @@ export function GolfGameSection({
   // =========================================================================
   if (phase === 'LOBBY') {
     return (
-      <section className="space-y-6 pb-24">
+      <section className="space-y-3 pb-24">
         {avatarToast && (
           <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-900 shadow-sm">
             {avatarToast}
           </div>
         )}
-
-        <button type="button" aria-expanded={showWeekly} onClick={()=>setShowWeekly(v=>!v)}
-          className="w-full rounded-xl border border-[#C59B42] bg-[#FAF7EE] p-3 text-sm font-bold text-[#0E3B2B]">
-          {showWeekly ? '收起小游戏周榜' : '🏆 查看小游戏周榜 · 登录后完赛入榜'}
-        </button>
-        {showWeekly && <GameWeeks user={currentUser} stats={memberStats} pbs={mergedGamePbs} key={currentUser?.id} initial={{course:course.id,holes:holeCount}} onPlay={choice=>{
-          setSelectedCourseId(choice.course);
-          setHoleCount(choice.holes);
-          setShowWeekly(false);
-        }}/>}
-        {/* Hero */}
-        <div className="rounded-2xl bg-gradient-to-br from-[#0E3B2B] via-[#14533C] to-[#0B2D21] p-6 text-white shadow-md md:p-8">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#C59B42] px-3 py-1 text-xs font-bold text-[#0E3B2B]">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>决战高尔夫 Golf Clash 引擎 · 18 洞四人组队</span>
-              </div>
-              <h2 className="mt-3 text-2xl font-bold md:text-3xl">
-                吉隆坡 18 洞球友挑战赛
-              </h2>
-              <p className="mt-1.5 max-w-2xl text-sm text-[#CBE0D4]">
-                先自定义你的专属卡通身材与穿搭，再从 7 位球友中随机抽签组成 4 人 Flight！体验《决战高尔夫》级同心靶心拖动瞄准、上下侧旋球、下拉蓄力与 ★ PERFECT 摆针击球！
-              </p>
-            </div>
-
-            <div className="inline-flex self-start rounded-xl bg-black/25 p-1 text-xs">
-              <button
-                onClick={() => {
-                  setHoleCount(18);
-                  setPbBoardHoles(18);
-                }}
-                className={`cursor-pointer rounded-lg px-3.5 py-2 font-bold transition ${
-                  holeCount === 18 ? 'bg-[#C59B42] text-[#0E3B2B]' : 'text-[#CBE0D4] hover:text-white'
-                }`}
-              >
-                标准 18 洞
-              </button>
-              <button
-                onClick={() => {
-                  setHoleCount(9);
-                  setPbBoardHoles(9);
-                }}
-                className={`cursor-pointer rounded-lg px-3.5 py-2 font-bold transition ${
-                  holeCount === 9 ? 'bg-[#C59B42] text-[#0E3B2B]' : 'text-[#CBE0D4] hover:text-white'
-                }`}
-              >
-                快速前 9 洞
-              </button>
-            </div>
-          </div>
-
-          {/* 7 Friends Full-Body Cartoon Character Lineup Gallery */}
-          <div className="mt-6 border-t border-white/15 pt-5">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-bold text-[#E5C16C]">
-                🎨 周六破九小分队 · 7 位球友专属卡通形象与球包装备库
-              </span>
-              <div className="flex flex-wrap items-center gap-2">
+        <h2 className="text-lg font-extrabold text-[#0E3B2B]">吉隆坡球友挑战赛</h2>
+        <ChannelTabs
+          label="小游戏大厅"
+          items={
+            [
+              ['start', '开球'],
+              ['course', '球场'],
+              ['player', '人物'],
+              ['gear', '装备'],
+              ['boards', '排行榜'],
+            ] as const
+          }
+          value={lobby}
+          onChange={setLobby}
+        />
+        {lobby === 'start' && (
+          <>
+            <div className="space-y-4 rounded-2xl bg-gradient-to-br from-[#0E3B2B] to-[#14533C] p-5 text-white">
+              <p className="text-sm text-[#E5C16C]">{humanPlayer.code} · 4 人同组</p>
+              <h3 className="text-xl font-bold">{course.nameZh}</h3>
+              <div className="inline-flex self-start rounded-xl bg-black/25 p-1 text-xs">
                 <button
-                  type="button"
-                  onClick={() => openBagFor(selectedPlayerId as CoreMemberId)}
-                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#E5C16C]/60 bg-white/12 px-3.5 py-2 text-xs font-extrabold text-[#FDE68A] shadow-md transition hover:bg-white/22"
+                  onClick={() => {
+                    setHoleCount(18);
+                    setPbBoardHoles(18);
+                  }}
+                  className={`cursor-pointer rounded-lg px-3.5 py-2 font-bold transition ${
+                    holeCount === 18 ? 'bg-[#C59B42] text-[#0E3B2B]' : 'text-[#CBE0D4] hover:text-white'
+                  }`}
                 >
-                  <Briefcase className="h-3.5 w-3.5" />
-                  球包装备库 (WITB)
+                  标准 18 洞
                 </button>
                 <button
-                  type="button"
-                  onClick={() => setCustomizerOpen(true)}
-                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#C59B42] px-3.5 py-2 text-xs font-extrabold text-[#0E3B2B] shadow-md transition hover:bg-[#D8B25C]"
+                  onClick={() => {
+                    setHoleCount(9);
+                    setPbBoardHoles(9);
+                  }}
+                  className={`cursor-pointer rounded-lg px-3.5 py-2 font-bold transition ${
+                    holeCount === 9 ? 'bg-[#C59B42] text-[#0E3B2B]' : 'text-[#CBE0D4] hover:text-white'
+                  }`}
                 >
-                  <Palette className="h-3.5 w-3.5" />
-                  捏脸换装 · 自定义形象
+                  快速前 9 洞
                 </button>
               </div>
+
+              <button
+                type="button"
+                onClick={startNewRound}
+                className="flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#E5C16C] text-lg font-bold text-[#0E3B2B]"
+              >
+                <Play size={20} />
+                立即开球 · {holeCount} 洞
+              </button>
+              <p className="text-sm text-white/85">拖动靶心瞄准，下拉蓄力，摆针到中心时击球。</p>
             </div>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
-              {syncedPlayers.map((p) => {
-                const active = p.id === selectedPlayerId;
+            <div className="rounded-2xl border-2 border-[#C59B42]/55 bg-[#FAF7EE] p-5 shadow-sm">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-base font-bold text-[#0E3B2B]">今日同组球友</h3>
+                    <button
+                      onClick={handleRerollFlight}
+                      className="cursor-pointer inline-flex items-center gap-1 min-h-10 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1 text-xs font-semibold text-[#0E3B2B] transition hover:bg-[#E8F0EC]"
+                    >
+                      <Shuffle className="h-3.5 w-3.5" />
+                      重新抽签换队友
+                    </button>
+                  </div>
+                  <p className="mt-1.5 text-xs font-semibold text-[#64786D]">
+                    可在上方切换球场、人物和装备。
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2.5">
+                    {resolvedFlight.map((member, idx) => (
+                      <div
+                        key={member.id}
+                        className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs ${
+                          idx === 0
+                            ? 'border-[#C59B42] bg-[#0E3B2B] text-white'
+                            : 'border-[#14533C]/15 bg-white text-[#18241E]'
+                        }`}
+                      >
+                        <span
+                          className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-white"
+                          style={{ backgroundColor: idx === 0 ? '#C59B42' : member.avatarBg }}
+                        >
+                          {member.code}
+                        </span>
+                        <div>
+                          <div className="font-bold">
+                            {member.code} {idx === 0 ? '(你操控)' : '(AI 同组)'}
+                          </div>
+                          <div className={`text-[10px] ${idx === 0 ? 'text-[#CBE0D4]' : 'text-[#64786D]'}`}>
+                            实力 #{member.rank} · PB {member.pb}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+        {lobby === 'course' && (
+          <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
+            <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
+              <Flag className="h-4 w-4 text-[#C59B42]" />
+              选择开球球场
+            </h3>
+            <div className="mt-3 grid gap-3 md:grid-cols-3">
+              {GAME_COURSES.map((c) => {
+                const active = c.id === selectedCourseId;
+                const courseLeader = mergedGamePbs.find(
+                  (item) => item.courseId === c.id && item.holeCount === holeCount,
+                );
                 return (
                   <button
-                    key={`hero-char-${p.id}`}
-                    type="button"
-                    onClick={() => handleSelectHuman(p.id)}
-                    className={`cursor-pointer group rounded-2xl p-1.5 transition ${
+                    key={c.id}
+                    onClick={() => {
+                      setSelectedCourseId(c.id);
+                      setPbBoardCourseId(c.id);
+                    }}
+                    className={`cursor-pointer text-left rounded-xl border p-4 transition ${
                       active
-                        ? 'bg-[#C59B42] ring-2 ring-[#FDE68A] shadow-lg -translate-y-0.5'
-                        : 'bg-white/10 hover:bg-white/20'
+                        ? 'border-[#C59B42] bg-[#FAF7EE] ring-2 ring-[#C59B42]/25'
+                        : 'border-[#14533C]/15 bg-[#FCFBF8] hover:border-[#14533C]/40'
                     }`}
                   >
-                    <GolferFullCartoon
-                      playerId={p.id}
-                      code={p.code}
-                      rank={p.rank}
-                      pb={p.pb}
-                      active={active}
-                      avatarOverride={mergedAvatars[p.id]}
-                    />
+                    <div className="flex items-center justify-between">
+                      <span className="text-base font-bold text-[#0E3B2B]">{c.nameZh}</span>
+                      <span className="font-mono-num rounded bg-[#0E3B2B] px-2 py-0.5 text-[11px] font-bold text-[#E5C16C]">
+                        Par {c.par}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-[#54685D]">{c.subtitle}</p>
+                    <div className="mt-3 flex items-center justify-between border-t border-[#14533C]/10 pt-2 text-[11px] text-[#64786D]">
+                      <span>{c.difficultyLabel}</span>
+                      <span className="font-semibold text-[#14533C]">{c.greenSpeedLabel}</span>
+                    </div>
+                    <div className="mt-2 rounded-lg bg-[#0E3B2B]/6 px-2.5 py-1 text-[10px] font-bold text-[#0E3B2B]">
+                      {courseLeader
+                        ? `🏆 ${holeCount}洞纪录：${courseLeader.displayName} · ${courseLeader.bestScore} 杆 (${formatToPar(courseLeader.toPar)})`
+                        : `🏆 ${holeCount}洞纪录：暂无记录，等你登顶`}
+                    </div>
                   </button>
                 );
               })}
             </div>
           </div>
-        </div>
-
-        {/* Quick Start & Random 4-Ball Flight (Right Below Character Lineup!) */}
-        <div className="rounded-2xl border-2 border-[#C59B42]/55 bg-[#FAF7EE] p-5 shadow-sm">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-base font-bold text-[#0E3B2B]">
-                  今日随机 4 人 Flight 分组
-                </h3>
-                <button
-                  onClick={handleRerollFlight}
-                  className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1 text-xs font-semibold text-[#0E3B2B] transition hover:bg-[#E8F0EC]"
-                >
-                  <Shuffle className="h-3.5 w-3.5" />
-                  重新抽签换队友
-                </button>
-              </div>
-              <p className="mt-1.5 text-xs font-semibold text-[#64786D]">
-                💡 提示：可直接点击右侧立即开球，也可以在下方自由选择球场和人物（当前：{humanPlayer.code} · {course.nameZh} · {holeCount} 洞）
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2.5">
-                {resolvedFlight.map((member, idx) => (
-                  <div
-                    key={member.id}
-                    className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs ${
-                      idx === 0
-                        ? 'border-[#C59B42] bg-[#0E3B2B] text-white'
-                        : 'border-[#14533C]/15 bg-white text-[#18241E]'
-                    }`}
-                  >
-                    <span
-                      className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-white"
-                      style={{ backgroundColor: idx === 0 ? '#C59B42' : member.avatarBg }}
+        )}
+        {lobby === 'player' && (
+          <>
+            <div className="rounded-2xl bg-[#0E3B2B] p-4 text-white">
+              <div className="space-y-2">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-bold text-[#E5C16C]">
+                    🎨 周六破九小分队 · 7 位球友专属卡通形象与球包装备库
+                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => openBagFor(selectedPlayerId as CoreMemberId)}
+                      className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#E5C16C]/60 bg-white/12 px-3.5 py-2 text-xs font-extrabold text-[#FDE68A] shadow-md transition hover:bg-white/22"
                     >
-                      {member.code}
-                    </span>
-                    <div>
-                      <div className="font-bold">
-                        {member.code} {idx === 0 ? '(你操控)' : '(AI 同组)'}
-                      </div>
-                      <div className={`text-[10px] ${idx === 0 ? 'text-[#CBE0D4]' : 'text-[#64786D]'}`}>
-                        实力 #{member.rank} · PB {member.pb}
-                      </div>
-                    </div>
+                      <Briefcase className="h-3.5 w-3.5" />
+                      球包装备库 (WITB)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCustomizerOpen(true)}
+                      className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#C59B42] px-3.5 py-2 text-xs font-extrabold text-[#0E3B2B] shadow-md transition hover:bg-[#D8B25C]"
+                    >
+                      <Palette className="h-3.5 w-3.5" />
+                      捏脸换装 · 自定义形象
+                    </button>
                   </div>
-                ))}
+                </div>
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+                  {syncedPlayers.map((p) => {
+                    const active = p.id === selectedPlayerId;
+                    return (
+                      <button
+                        key={`hero-char-${p.id}`}
+                        type="button"
+                        onClick={() => handleSelectHuman(p.id)}
+                        className={`cursor-pointer group rounded-2xl p-1.5 transition ${
+                          active
+                            ? 'bg-[#C59B42] ring-2 ring-[#FDE68A] shadow-lg -translate-y-0.5'
+                            : 'bg-white/10 hover:bg-white/20'
+                        }`}
+                      >
+                        <GolferFullCartoon
+                          playerId={p.id}
+                          code={p.code}
+                          rank={p.rank}
+                          pb={p.pb}
+                          active={active}
+                          avatarOverride={mergedAvatars[p.id]}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>{' '}
+            <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
+                  <Users className="h-4 w-4 text-[#C59B42]" />
+                  选择出战人物（7 位球友按真实实力从高到低排列）
+                </h3>
+                <span className="text-xs text-[#64786D]">
+                  不同人物拥有不同挥杆距离与甜点宽容度，但手感好人人都能赢 ADX！
+                </span>
+              </div>
+
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {syncedPlayers.map((p) => {
+                  const active = p.id === selectedPlayerId;
+                  return (
+                    <button
+                      key={p.id}
+                      onClick={() => handleSelectHuman(p.id)}
+                      className={`cursor-pointer text-left rounded-xl border p-3.5 transition ${
+                        active
+                          ? 'border-[#C59B42] bg-[#FAF7EE] ring-2 ring-[#C59B42]/30'
+                          : 'border-[#14533C]/12 bg-[#FCFBF8] hover:border-[#14533C]/35'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                          <GolferAvatarPortrait
+                            playerId={p.id}
+                            avatarOverride={mergedAvatars[p.id]}
+                            size={42}
+                          />
+                          <div>
+                            <div className="flex items-center gap-1.5 text-sm font-bold text-[#0E3B2B]">
+                              <span>{p.code}</span>
+                              {p.isMe && (
+                                <span className="rounded bg-[#C59B42] px-1.5 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
+                                  站长本人
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-[11px] text-[#64786D]">
+                              实力 #{p.rank} · PB {p.pb}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <p className="mt-2 text-[11px] font-semibold text-[#14533C]">{p.title}</p>
+                      <p className="mt-0.5 text-[11px] text-[#5B6E64] line-clamp-1">{p.signatureLine}</p>
+
+                      {/* Mini Skill Bars */}
+                      <div className="mt-2.5 space-y-1 text-[10px] text-[#5B6E64]">
+                        <div className="flex items-center gap-2">
+                          <span className="w-7">距离</span>
+                          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#E5ECE7]">
+                            <div
+                              className="h-full rounded-full bg-[#0E3B2B]"
+                              style={{ width: `${Math.min(100, Math.round((p.power / 1.15) * 100))}%` }}
+                            />
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="w-7">精准</span>
+                          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#E5ECE7]">
+                            <div
+                              className="h-full rounded-full bg-[#C59B42]"
+                              style={{ width: `${Math.min(100, Math.round((p.accuracy / 1.2) * 100))}%` }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                      <div className="mt-2 flex items-center justify-between border-t border-[#14533C]/10 pt-2 text-[10px]">
+                        <span className="truncate text-[#4B6156]">
+                          {(() => {
+                            const drv = findEquipmentItem(
+                              'driver',
+                              resolveMemberBag(p.id, mergedBags).driver,
+                            );
+                            return drv.id === NONE_EQUIPMENT_ID
+                              ? '🪵 一号木：无'
+                              : `🪵 ${drv.brand} ${drv.model}`;
+                          })()}
+                        </span>
+                        <span
+                          role="button"
+                          tabIndex={0}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openBagFor(p.id as CoreMemberId);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.stopPropagation();
+                              openBagFor(p.id as CoreMemberId);
+                            }
+                          }}
+                          className="shrink-0 rounded bg-[#0E3B2B]/10 px-1.5 py-0.5 font-bold text-[#0E3B2B] hover:bg-[#0E3B2B] hover:text-[#E5C16C]"
+                        >
+                          🎒 装备
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
-
-            <button
-              onClick={startNewRound}
-              className="cursor-pointer inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#0E3B2B] px-7 py-4 text-sm font-extrabold text-[#E5C16C] shadow-lg transition hover:bg-[#14533C] hover:scale-[1.01]"
-            >
-              <Play className="h-5 w-5 fill-[#E5C16C]" />
-              <span>
-                {course.nameZh} · {holeCount} 洞开球！
-              </span>
-            </button>
-          </div>
-        </div>
-
-        {/* Course Selection */}
-        <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
-          <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
-            <Flag className="h-4 w-4 text-[#C59B42]" />
-            选择开球球场
-          </h3>
-          <div className="mt-3 grid gap-3 md:grid-cols-3">
-            {GAME_COURSES.map((c) => {
-              const active = c.id === selectedCourseId;
-              const courseLeader = mergedGamePbs.find(
-                (item) => item.courseId === c.id && item.holeCount === holeCount,
-              );
-              return (
-                <button
-                  key={c.id}
-                  onClick={() => {
-                    setSelectedCourseId(c.id);
-                    setPbBoardCourseId(c.id);
-                  }}
-                  className={`cursor-pointer text-left rounded-xl border p-4 transition ${
-                    active
-                      ? 'border-[#C59B42] bg-[#FAF7EE] ring-2 ring-[#C59B42]/25'
-                      : 'border-[#14533C]/15 bg-[#FCFBF8] hover:border-[#14533C]/40'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-base font-bold text-[#0E3B2B]">{c.nameZh}</span>
-                    <span className="font-mono-num rounded bg-[#0E3B2B] px-2 py-0.5 text-[11px] font-bold text-[#E5C16C]">
-                      Par {c.par}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-[#54685D]">{c.subtitle}</p>
-                  <div className="mt-3 flex items-center justify-between border-t border-[#14533C]/10 pt-2 text-[11px] text-[#64786D]">
-                    <span>{c.difficultyLabel}</span>
-                    <span className="font-semibold text-[#14533C]">{c.greenSpeedLabel}</span>
-                  </div>
-                  <div className="mt-2 rounded-lg bg-[#0E3B2B]/6 px-2.5 py-1 text-[10px] font-bold text-[#0E3B2B]">
-                    {courseLeader
-                      ? `🏆 ${holeCount}洞纪录：${courseLeader.displayName} · ${courseLeader.bestScore} 杆 (${formatToPar(courseLeader.toPar)})`
-                      : `🏆 ${holeCount}洞纪录：暂无记录，等你登顶`}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Per-Course Real Player Game PB Leaderboard */}
-        {renderCoursePbBoard(pbBoardCourseId, pbBoardHoles, true)}
-
-        {/* Select Yourself (7 friends ordered High -> Low) */}
-        <div className="rounded-2xl border border-[#14533C]/15 bg-white p-5 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
-              <Users className="h-4 w-4 text-[#C59B42]" />
-              选择出战人物（7 位球友按真实实力从高到低排列）
-            </h3>
-            <span className="text-xs text-[#64786D]">
-              不同人物拥有不同挥杆距离与甜点宽容度，但手感好人人都能赢 ADX！
-            </span>
-          </div>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {syncedPlayers.map((p) => {
-              const active = p.id === selectedPlayerId;
-              return (
-                <button
-                  key={p.id}
-                  onClick={() => handleSelectHuman(p.id)}
-                  className={`cursor-pointer text-left rounded-xl border p-3.5 transition ${
-                    active
-                      ? 'border-[#C59B42] bg-[#FAF7EE] ring-2 ring-[#C59B42]/30'
-                      : 'border-[#14533C]/12 bg-[#FCFBF8] hover:border-[#14533C]/35'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <GolferAvatarPortrait
-                        playerId={p.id}
-                        avatarOverride={mergedAvatars[p.id]}
-                        size={42}
-                      />
-                      <div>
-                        <div className="flex items-center gap-1.5 text-sm font-bold text-[#0E3B2B]">
-                          <span>{p.code}</span>
-                          {p.isMe && (
-                            <span className="rounded bg-[#C59B42] px-1.5 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
-                              站长本人
-                            </span>
-                          )}
-                        </div>
-                        <div className="text-[11px] text-[#64786D]">
-                          实力 #{p.rank} · PB {p.pb}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <p className="mt-2 text-[11px] font-semibold text-[#14533C]">{p.title}</p>
-                  <p className="mt-0.5 text-[11px] text-[#5B6E64] line-clamp-1">{p.signatureLine}</p>
-
-                  {/* Mini Skill Bars */}
-                  <div className="mt-2.5 space-y-1 text-[10px] text-[#5B6E64]">
-                    <div className="flex items-center gap-2">
-                      <span className="w-7">距离</span>
-                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#E5ECE7]">
-                        <div
-                          className="h-full rounded-full bg-[#0E3B2B]"
-                          style={{ width: `${Math.min(100, Math.round((p.power / 1.15) * 100))}%` }}
-                        />
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="w-7">精准</span>
-                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#E5ECE7]">
-                        <div
-                          className="h-full rounded-full bg-[#C59B42]"
-                          style={{ width: `${Math.min(100, Math.round((p.accuracy / 1.2) * 100))}%` }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-2 flex items-center justify-between border-t border-[#14533C]/10 pt-2 text-[10px]">
-                    <span className="truncate text-[#4B6156]">
-                      {(() => {
-                        const drv = findEquipmentItem('driver', resolveMemberBag(p.id, mergedBags).driver);
-                        return drv.id === NONE_EQUIPMENT_ID ? '🪵 一号木：无' : `🪵 ${drv.brand} ${drv.model}`;
-                      })()}
-                    </span>
-                    <span
-                      role="button"
-                      tabIndex={0}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        openBagFor(p.id as CoreMemberId);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.stopPropagation();
-                          openBagFor(p.id as CoreMemberId);
-                        }
-                      }}
-                      className="shrink-0 rounded bg-[#0E3B2B]/10 px-1.5 py-0.5 font-bold text-[#0E3B2B] hover:bg-[#0E3B2B] hover:text-[#E5C16C]"
-                    >
-                      🎒 装备
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Player 6-Slot WITB Showcase Strip */}
+          </>
+        )}
+        {lobby === 'gear' && (
           <div className="mt-4 rounded-xl border border-[#14533C]/15 bg-[#FAF8F2] p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold text-[#0E3B2B]">
@@ -1658,8 +1657,41 @@ export function GolfGameSection({
               })}
             </div>
           </div>
-        </div>
+        )}
+        {lobby === 'boards' && (
+          <>
+            <ChannelTabs
+              label="小游戏排行榜"
+              items={
+                [
+                  ['weekly', '小游戏周榜'],
+                  ['pb', '球场纪录'],
+                ] as const
+              }
+              value={board}
+              onChange={setBoard}
+            />
+            {board === 'weekly' && (
+              <GameWeeks
+                user={currentUser}
+                stats={memberStats}
+                pbs={mergedGamePbs}
+                key={currentUser?.id}
+                initial={{ course: course.id, holes: holeCount }}
+                onPlay={(choice) => {
+                  setSelectedCourseId(choice.course);
+                  setHoleCount(choice.holes);
+                  setPbBoardCourseId(choice.course);
+                  setPbBoardHoles(choice.holes);
+                  setLobby('start');
+                  window.scrollTo(0, 0);
+                }}
+              />
+            )}
 
+            {board === 'pb' && renderCoursePbBoard(pbBoardCourseId, pbBoardHoles, true)}
+          </>
+        )}
         {/* 7-Member Custom Avatar Studio Modal */}
         <AvatarCustomizerModal
           isOpen={customizerOpen}
@@ -1684,7 +1716,7 @@ export function GolfGameSection({
         />
 
         {/* Floating Centered Oval Start Game Pill (Safe from iPhone rounded bottom corners) */}
-        {typeof document !== 'undefined' &&
+        {lobby!=='start' && typeof document !== 'undefined' &&
           !customizerOpen &&
           !bagModalOpen &&
           createPortal(

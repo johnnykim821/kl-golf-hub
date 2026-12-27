@@ -74,7 +74,7 @@ const EMPTY_SYNC_STATE: ClubSyncState = {
 };
 
 export default function App() {
-  const { tab: activeTab, page, week, visited, go: setActiveTab, back } = useClubNavigation();
+  const { tab: activeTab, page, week, courseId, visited, go: setActiveTab, back } = useClubNavigation();
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [syncState, setSyncState] = useState<ClubSyncState>(EMPTY_SYNC_STATE);
   const [syncFailed, setSyncFailed] = useState(false);
@@ -85,6 +85,17 @@ export default function App() {
   const refreshSequence = useRef(0);
   const [scoreDraftOpen, setScoreDraftOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const measure = () =>
+      el.parentElement?.style.setProperty('--site-header-height', el.offsetHeight + 'px');
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const navRef = useRef<HTMLElement | null>(null);
   const [canScrollNavLeft, setCanScrollNavLeft] = useState(false);
   const [canScrollNavRight, setCanScrollNavRight] = useState(false);
@@ -237,6 +248,7 @@ export default function App() {
     <div className="site-shell min-h-screen bg-[#F6F4EC] text-[#18241E]">
       {/* Top Augusta Green Header */}
       <header
+        ref={headerRef}
         data-site-header="true"
         className="sticky top-0 z-30 border-b border-[#C59B42]/30 bg-[#0E3B2B] text-[#F6F4EC] shadow-md"
       >
@@ -404,7 +416,12 @@ export default function App() {
         )}
         {visited.has('rankings') && (
           <Activity mode={activeTab === 'rankings' ? 'visible' : 'hidden'}>
-            <RankingsSection data={rankingsData} currentUser={currentUser} onOpenAuth={handleOpenAuth} />
+            <RankingsSection
+              onIndoor={() => setActiveTab('gtour')}
+              data={rankingsData}
+              currentUser={currentUser}
+              onOpenAuth={handleOpenAuth}
+            />
           </Activity>
         )}
         {visited.has('gtour') && (
@@ -419,7 +436,12 @@ export default function App() {
         )}
         {visited.has('courses') && (
           <Activity mode={activeTab === 'courses' ? 'visible' : 'hidden'}>
-            <CoursesSection data={coursesData} onJumpToBukitJalil={() => setActiveTab('bukit-jalil')} />
+            <CoursesSection
+              data={coursesData}
+              courseId={courseId}
+              onDetail={(id) => setActiveTab('course-' + id)}
+              onJumpToBukitJalil={() => setActiveTab('bukit-jalil')}
+            />
           </Activity>
         )}
         {visited.has('bukit-jalil') && (
@@ -490,7 +512,8 @@ export default function App() {
         className="mobile-bar fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-green-950/10 bg-white shadow-[0_-4px_20px_#0E3B2B09] lg:hidden"
       >
         {mobileTabs.map(({ id, icon: Icon, shortLabel }) => {
-          const selected = id === activeTab || (id === 'more' && !mobileTabs.some((t) => t.id === activeTab));
+          const selected =
+            id === activeTab || (id === 'more' && !mobileTabs.some((t) => t.id === activeTab));
           return (
             <button
               key={id}

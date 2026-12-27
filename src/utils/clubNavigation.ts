@@ -36,8 +36,10 @@ export const clubPages = {
   finals: '2026 年终总决赛',
 };
 export type ClubPage = keyof typeof clubPages;
-export function route(hash: string): { tab: TabId; page: ClubPage; week: string } {
+export function route(hash: string): { tab: TabId; page: ClubPage; week: string; courseId?: string } {
   const key = hash.replace(/^#/, '');
+  const course = /^course-([a-z0-9-]+)$/.exec(key);
+  if (course) return { tab: 'courses', page: 'home', week: '', courseId: course[1] };
   const week = reportWeek(hash);
   const tab = siteTabs.find((t) => t === key) ?? 'squad';
   const page = week
@@ -98,21 +100,30 @@ export function useClubNavigation() {
           ? '#club-' + destination
           : '#' + destination;
     const target = route(next);
-    if (!siteTabs.some((t) => t === destination) && target.page === 'home' && next !== '#squad') return;
+    if (
+      !target.courseId &&
+      !siteTabs.some((t) => t === destination) &&
+      target.page === 'home' &&
+      next !== '#squad'
+    )
+      return;
     if (hash === next) {
       window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
     history.replaceState({ ...history.state, clubY: window.scrollY }, '');
     positions.current.set(hash, window.scrollY);
-    const clubY = target.tab !== 'squad' && target.tab !== 'game' ? (positions.current.get(next) ?? 0) : 0;
+    const clubY =
+      !target.courseId && target.tab !== 'squad' && target.tab !== 'game'
+        ? (positions.current.get(next) ?? 0)
+        : 0;
     history.pushState({ clubParent: true, clubY }, '', next);
     setVisited((prev) => new Set(prev).add(target.tab));
     setHash(next);
   }
   function back() {
     if (history.state?.clubParent) history.back();
-    else go('home');
+    else go(route(hash).courseId ? 'courses' : 'home');
   }
-  return { tab, page, week, visited, go, back };
+  return { tab, page, week, courseId: route(hash).courseId, visited, go, back };
 }

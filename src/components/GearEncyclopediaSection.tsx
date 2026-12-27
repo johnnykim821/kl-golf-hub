@@ -1,17 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  Clock,
-  Cpu,
   ExternalLink,
   Filter,
-  Footprints,
-  Layers,
   Search,
   Sparkles,
   Star,
-  Wrench,
-  Zap,
 } from 'lucide-react';
 import type { AuthUser } from '../types';
 import { trackPageView } from '../services/golfBackend';
@@ -62,7 +56,7 @@ import {
   TechProductVisual,
 } from './GearProductVisual';
 import { acquireDesktopScrollLock } from '../utils/scrollLock';
-import { scrollToElementBelowHeader } from '../utils/scrollToElement';
+import { ChannelTabs, ChannelDialog } from './ChannelControls';
 
 interface DynamicGearRelease {
   id: string;
@@ -399,96 +393,68 @@ export function GearEncyclopediaSection({
     ? GEAR_RELEASES.items
     : GEAR_RELEASES.items.slice(0, 6);
 
-  const jumpToElement = (elementId: string) => {
-    scrollToElementBelowHeader(elementId, 14);
-  };
-
-  const handleQuickJump = (target: 'releases' | 'catalog') => {
-    if (target === 'releases') {
-      jumpToElement('gear-releases-section');
-      return;
+  const [page, setPage] = useState<'catalog' | 'releases'>('catalog');
+  const [filters, setFilters] = useState(false);
+  const filterCount = {
+    clubs: [clubBrand, clubCategory, clubYear],
+    shafts: [shaftBrand, shaftUse, shaftYear],
+    shoes: [shoeBrand, shoeSole, shoeYear],
+    tech: [techBrand, techCategory, techYear],
+  }[sectionMode].filter((v) => v !== 'ALL').length;
+  const products = {
+    clubs: filteredClubs,
+    shafts: filteredShafts,
+    shoes: filteredShoes,
+    tech: filteredTech,
+  }[sectionMode];
+  const count = products.length;
+  const [expanded, setExpanded] = useState<{ items: typeof products; limit: number } | null>(null);
+  const limit = expanded?.items === products ? expanded.limit : 12;
+  function showFirstResult() {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function clearFilters() {
+    if (sectionMode === 'clubs') {
+      setClubBrand('ALL');
+      setClubCategory('ALL');
+      setClubYear('ALL');
     }
-    jumpToElement('gear-catalog-section');
-  };
-
+    if (sectionMode === 'shafts') {
+      setShaftBrand('ALL');
+      setShaftUse('ALL');
+      setShaftYear('ALL');
+    }
+    if (sectionMode === 'shoes') {
+      setShoeBrand('ALL');
+      setShoeSole('ALL');
+      setShoeYear('ALL');
+    }
+    if (sectionMode === 'tech') {
+      setTechBrand('ALL');
+      setTechCategory('ALL');
+      setTechYear('ALL');
+    }
+  }
   return (
-    <div className="min-w-0 space-y-5">
-      {/* Top Quick-Jump Bar (Only 2 Clean Buttons: 装备速递 & 装备查询) */}
-      <nav
-        aria-label="球具百科板块快速直达"
-        className="flex items-center gap-2 rounded-2xl border border-[#14533C]/15 bg-white p-2.5 shadow-xs"
-      >
-        <button
-          type="button"
-          onClick={() => handleQuickJump('releases')}
-          className="flex-1 rounded-xl bg-amber-50 px-3 py-2 text-xs font-extrabold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-100 sm:flex-none sm:px-5 sm:text-sm"
-        >
-          ✨ 装备速递
-        </button>
-        <button
-          type="button"
-          onClick={() => handleQuickJump('catalog')}
-          className="flex-1 rounded-xl bg-[#0E3B2B] px-3 py-2 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#14533C] sm:flex-none sm:px-5 sm:text-sm"
-        >
-          🔍 装备查询
-        </button>
-      </nav>
-
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B2D20] via-[#12422F] to-[#1A365D] p-5 text-white shadow-lg sm:p-7">
-        <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-amber-300/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-16 left-12 h-48 w-48 rounded-full bg-emerald-400/10 blur-3xl" />
-        <div className="relative flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-2">
-            <div className="inline-flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/20 px-3 py-1 text-xs font-bold text-amber-200 ring-1 ring-amber-300/35">
-                <Wrench className="h-3.5 w-3.5" />
-                全年代高尔夫球具、杆身、球鞋与高球电子百科（含人民币首发价）
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-emerald-100">
-                <Clock className="h-3 w-3" />
-                装备速递更新：{GEAR_RELEASES.updatedAt}
-              </span>
-            </div>
-            <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
-              高尔夫球杆 · 杆身 · 球鞋 · 高球电子全系档案库
-            </h2>
-            <p className="max-w-2xl text-xs leading-relaxed text-emerald-100/90 sm:text-sm">
-              不限年限完整收录球杆、杆身、高球战靴与高球电子装备（TrackMan / Foresight / GOLFZON 模拟器 / 测距仪 / 佳明 GPS 手表 / 电子球童 / 挥杆传感器），全库标配发布时人民币参考价与本地实拍产品图。
-            </p>
-          </div>
-
-          <div className="grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
-            <div className="rounded-2xl bg-white/12 px-3 py-2.5 text-center">
-              <div className="text-lg font-black text-amber-300 sm:text-xl">
-                {ALL_CLUBS.length}
-              </div>
-              <div className="text-[11px] text-emerald-100/85">独立球杆型号</div>
-            </div>
-            <div className="rounded-2xl bg-white/12 px-3 py-2.5 text-center">
-              <div className="text-lg font-black text-sky-300 sm:text-xl">
-                {ALL_SHAFTS.length}
-              </div>
-              <div className="text-[11px] text-emerald-100/85">杆身王牌系列</div>
-            </div>
-            <div className="rounded-2xl bg-white/12 px-3 py-2.5 text-center">
-              <div className="text-lg font-black text-emerald-300 sm:text-xl">
-                {ALL_SHOES.length}
-              </div>
-              <div className="text-[11px] text-emerald-100/85">高球战靴档案</div>
-            </div>
-            <div className="rounded-2xl bg-white/12 px-3 py-2.5 text-center">
-              <div className="text-lg font-black text-indigo-300 sm:text-xl">
-                {ALL_TECH.length}
-              </div>
-              <div className="text-[11px] text-emerald-100/85">高球电子装备</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Auto-tracked Latest Gear Releases Section */}
-      {GEAR_RELEASES.items.length > 0 && (
+    <div className="space-y-3">
+      <h2 className="text-xl font-bold text-[#0E3B2B]">球具装备百科</h2>
+      <ChannelTabs
+        label="装备频道"
+        items={
+          [
+            ['catalog', '装备查询'],
+            ['releases', '新品速递'],
+          ] as const
+        }
+        value={page}
+        onChange={setPage}
+      />
+      {page === 'releases' && (
+        <p className="text-xs text-[#52695D]">
+          {GEAR_RELEASES.items.length ? '更新于 ' + GEAR_RELEASES.updatedAt : '暂无新品速递'}
+        </p>
+      )}
+      {page === 'releases' && GEAR_RELEASES.items.length > 0 && (
         <section
           id="gear-releases-section"
           className="scroll-mt-36 rounded-2xl border border-amber-200/80 bg-gradient-to-b from-amber-50/60 to-white p-4 shadow-sm sm:p-5"
@@ -513,18 +479,14 @@ export function GearEncyclopediaSection({
                 onClick={() => setShowAllReleases((v) => !v)}
                 className="rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-bold text-amber-800 transition hover:bg-amber-50"
               >
-                {showAllReleases
-                  ? '收起部分速递'
-                  : `展开全部 ${GEAR_RELEASES.items.length} 条资讯`}
+                {showAllReleases ? '收起部分速递' : `展开全部 ${GEAR_RELEASES.items.length} 条资讯`}
               </button>
             )}
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {visibleReleases.map((item) => {
-              const imgSrc = !failedReleaseImgs[item.id]
-                ? resolveLocalAsset(item.image)
-                : null;
+              const imgSrc = !failedReleaseImgs[item.id] ? resolveLocalAsset(item.image) : null;
               return (
                 <article
                   key={item.id}
@@ -536,9 +498,7 @@ export function GearEncyclopediaSection({
                         src={imgSrc}
                         alt={item.titleZh}
                         loading="lazy"
-                        onError={() =>
-                          setFailedReleaseImgs((prev) => ({ ...prev, [item.id]: true }))
-                        }
+                        onError={() => setFailedReleaseImgs((prev) => ({ ...prev, [item.id]: true }))}
                         className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                       />
                     ) : (
@@ -592,882 +552,874 @@ export function GearEncyclopediaSection({
         </section>
       )}
 
-      {/* Primary Switcher: Clubs vs Shafts vs Shoes + Search */}
-      <section
-        id="gear-catalog-section"
-        className="scroll-mt-36 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
-      >
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="inline-flex flex-wrap rounded-xl bg-slate-100 p-1">
-            <button
-              type="button"
-              onClick={() => setSectionMode('clubs')}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-extrabold transition sm:px-4 sm:text-sm ${
-                sectionMode === 'clubs'
-                  ? 'bg-[#0E3B2B] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Layers className="h-4 w-4" />
-              球杆全系
-              <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
-                {ALL_CLUBS.length}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setSectionMode('shafts')}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-extrabold transition sm:px-4 sm:text-sm ${
-                sectionMode === 'shafts'
-                  ? 'bg-[#0E3B2B] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Zap className="h-4 w-4" />
-              杆身全系
-              <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
-                {ALL_SHAFTS.length}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setSectionMode('shoes')}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-extrabold transition sm:px-4 sm:text-sm ${
-                sectionMode === 'shoes'
-                  ? 'bg-[#0E3B2B] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Footprints className="h-4 w-4" />
-              高球鞋
-              <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
-                {ALL_SHOES.length}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setSectionMode('tech')}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-extrabold transition sm:px-4 sm:text-sm ${
-                sectionMode === 'tech'
-                  ? 'bg-[#0E3B2B] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Cpu className="h-4 w-4" />
-              高球电子
-              <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
-                {ALL_TECH.length}
-              </span>
-            </button>
-          </div>
+      {page === 'catalog' && (
+        <>
+          <div className="sticky top-[var(--site-header-height,57px)] z-10 space-y-2 bg-[#F6F4EC] py-1">
+            <div className="flex gap-2">
+              <div className="relative min-w-0 flex-1">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="search"
+                  aria-label="搜索装备"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    showFirstResult();
+                  }}
+                  placeholder={
+                    sectionMode === 'clubs'
+                      ? '搜型号/技术：P790、Qi35、GT3、碳纤维...'
+                      : sectionMode === 'shafts'
+                        ? '搜杆身/球星：Ventus、Tour AD VF、Modus...'
+                        : sectionMode === 'shoes'
+                          ? '搜球鞋/特点：ECCO、防水、BOA、宽脚、无钉...'
+                          : '搜电子装备：TrackMan、Foresight、GOLFZON、佳明、测距仪、电子球童...'
+                  }
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-xs"
+                />
+              </div>
 
-          <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={
-                sectionMode === 'clubs'
-                  ? '搜型号/技术：P790、Qi35、GT3、碳纤维...'
-                  : sectionMode === 'shafts'
-                  ? '搜杆身/球星：Ventus、Tour AD VF、Modus...'
-                  : sectionMode === 'shoes'
-                  ? '搜球鞋/特点：ECCO、防水、BOA、宽脚、无钉...'
-                  : '搜电子装备：TrackMan、Foresight、GOLFZON、佳明、测距仪、电子球童...'
+              <button
+                type="button"
+                onClick={() => setFilters(true)}
+                aria-haspopup="dialog"
+                className="flex min-h-11 shrink-0 items-center gap-1 rounded-xl bg-[#0E3B2B] px-3 text-sm font-semibold text-white"
+              >
+                <Filter size={15} />
+                筛选{filterCount > 0 ? ' · ' + filterCount : ''}
+              </button>
+            </div>
+            <ChannelTabs
+              label="装备种类"
+              items={
+                [
+                  ['clubs', '球杆'],
+                  ['shafts', '杆身'],
+                  ['shoes', '球鞋'],
+                  ['tech', '电子装备'],
+                ] as const
               }
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-xs"
+              value={sectionMode}
+              onChange={(v) => {
+                setSectionMode(v);
+                showFirstResult();
+              }}
             />
           </div>
-        </div>
-
-        {/* Multi-dimension Filter Pills */}
-        {sectionMode === 'clubs' ? (
-          <div className="mt-4 space-y-3 border-t border-slate-100 pt-3.5">
-            {/* Brand Filter */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500">
-                <Filter className="h-3 w-3" /> 品牌:
-              </span>
-              <button
-                type="button"
-                onClick={() => setClubBrand('ALL')}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
-                  clubBrand === 'ALL'
-                    ? 'bg-emerald-800 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                全部品牌
-              </button>
-              {CLUB_BRAND_LIST.map((b) => (
-                <button
-                  key={b}
-                  type="button"
-                  onClick={() => setClubBrand(b)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                    clubBrand === b
-                      ? 'bg-emerald-800 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {b}
-                </button>
-              ))}
-            </div>
-
-            {/* Category Filter */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[11px] font-bold text-slate-500">品类:</span>
-              <button
-                type="button"
-                onClick={() => setClubCategory('ALL')}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
-                  clubCategory === 'ALL'
-                    ? 'bg-amber-600 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                全品类
-              </button>
-              {CLUB_CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setClubCategory(cat)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                    clubCategory === cat
-                      ? 'bg-amber-600 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {CLUB_CATEGORY_META[cat].icon} {CLUB_CATEGORY_META[cat].short}
-                </button>
-              ))}
-            </div>
-
-            {/* Year Filter */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[11px] font-bold text-slate-500">年份:</span>
-              <button
-                type="button"
-                onClick={() => setClubYear('ALL')}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
-                  clubYear === 'ALL'
-                    ? 'bg-slate-800 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                全部年份
-              </button>
-              {YEAR_OPTIONS.map((yr) => (
-                <button
-                  key={yr}
-                  type="button"
-                  onClick={() => setClubYear(yr)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                    clubYear === yr
-                      ? 'bg-slate-800 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {yr}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => setClubYear('CLASSIC')}
-                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                  clubYear === 'CLASSIC'
-                    ? 'bg-slate-800 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                2019 及以前经典
-              </button>
-            </div>
-          </div>
-        ) : sectionMode === 'shafts' ? (
-          <div className="mt-4 space-y-3 border-t border-slate-100 pt-3.5">
-            {/* Shaft Brand Filter */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500">
-                <Filter className="h-3 w-3" /> 杆身品牌:
-              </span>
-              <button
-                type="button"
-                onClick={() => setShaftBrand('ALL')}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
-                  shaftBrand === 'ALL'
-                    ? 'bg-emerald-800 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                全部杆身品牌
-              </button>
-              {SHAFT_BRAND_LIST.map((b) => (
-                <button
-                  key={b}
-                  type="button"
-                  onClick={() => setShaftBrand(b)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                    shaftBrand === b
-                      ? 'bg-emerald-800 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {b}
-                </button>
-              ))}
-            </div>
-
-            {/* Shaft Use Filter */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[11px] font-bold text-slate-500">适用球杆:</span>
-              <button
-                type="button"
-                onClick={() => setShaftUse('ALL')}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
-                  shaftUse === 'ALL'
-                    ? 'bg-amber-600 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                全部用途
-              </button>
-              {SHAFT_USES.map((use) => (
-                <button
-                  key={use}
-                  type="button"
-                  onClick={() => setShaftUse(use)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                    shaftUse === use
-                      ? 'bg-amber-600 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {SHAFT_USE_META[use].short}
-                </button>
-              ))}
-            </div>
-
-            {/* Shaft Year Filter */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[11px] font-bold text-slate-500">发布年份:</span>
-              <button
-                type="button"
-                onClick={() => setShaftYear('ALL')}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
-                  shaftYear === 'ALL'
-                    ? 'bg-slate-800 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                全部年代（不限年限）
-              </button>
-              {YEAR_OPTIONS.map((yr) => (
-                <button
-                  key={yr}
-                  type="button"
-                  onClick={() => setShaftYear(yr)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                    shaftYear === yr
-                      ? 'bg-slate-800 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {yr}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => setShaftYear('CLASSIC')}
-                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                  shaftYear === 'CLASSIC'
-                    ? 'bg-slate-800 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                2019 及以前经典
-              </button>
-            </div>
-          </div>
-        ) : sectionMode === 'shoes' ? (
-          <div className="mt-4 space-y-3 border-t border-slate-100 pt-3.5">
-            {/* Shoe Brand Filter */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500">
-                <Filter className="h-3 w-3" /> 球鞋品牌:
-              </span>
-              <button
-                type="button"
-                onClick={() => setShoeBrand('ALL')}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
-                  shoeBrand === 'ALL'
-                    ? 'bg-emerald-800 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                全部品牌
-              </button>
-              {SHOE_BRAND_LIST.map((b) => (
-                <button
-                  key={b}
-                  type="button"
-                  onClick={() => setShoeBrand(b)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                    shoeBrand === b
-                      ? 'bg-emerald-800 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {b}
-                </button>
-              ))}
-            </div>
-
-            {/* Shoe Sole Type Filter */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[11px] font-bold text-slate-500">鞋底类型:</span>
-              <button
-                type="button"
-                onClick={() => setShoeSole('ALL')}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
-                  shoeSole === 'ALL'
-                    ? 'bg-amber-600 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                全部 (有钉 + 无钉)
-              </button>
-              {SHOE_SOLE_TYPES.map((st) => (
-                <button
-                  key={st}
-                  type="button"
-                  onClick={() => setShoeSole(st)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                    shoeSole === st
-                      ? 'bg-amber-600 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {SHOE_SOLE_META[st].label}
-                </button>
-              ))}
-            </div>
-
-            {/* Shoe Year Filter */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[11px] font-bold text-slate-500">主推年份:</span>
-              <button
-                type="button"
-                onClick={() => setShoeYear('ALL')}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
-                  shoeYear === 'ALL'
-                    ? 'bg-slate-800 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                全部年份
-              </button>
-              {YEAR_OPTIONS.map((yr) => (
-                <button
-                  key={yr}
-                  type="button"
-                  onClick={() => setShoeYear(yr)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                    shoeYear === yr
-                      ? 'bg-slate-800 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {yr}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => setShoeYear('CLASSIC')}
-                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                  shoeYear === 'CLASSIC'
-                    ? 'bg-slate-800 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                2019 及以前经典
-              </button>
-            </div>
-          </div>
-        ) : (
-          <div className="mt-4 space-y-3 border-t border-slate-100 pt-3.5">
-            {/* Tech Brand Filter */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500">
-                <Filter className="h-3 w-3" /> 电子品牌:
-              </span>
-              <button
-                type="button"
-                onClick={() => setTechBrand('ALL')}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
-                  techBrand === 'ALL'
-                    ? 'bg-emerald-800 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                全部品牌
-              </button>
-              {TECH_BRAND_LIST.map((b) => (
-                <button
-                  key={b}
-                  type="button"
-                  onClick={() => setTechBrand(b)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                    techBrand === b
-                      ? 'bg-emerald-800 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {b}
-                </button>
-              ))}
-            </div>
-
-            {/* Tech Category Filter */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[11px] font-bold text-slate-500">品类:</span>
-              <button
-                type="button"
-                onClick={() => setTechCategory('ALL')}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
-                  techCategory === 'ALL'
-                    ? 'bg-amber-600 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                全品类
-              </button>
-              {TECH_CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setTechCategory(cat)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                    techCategory === cat
-                      ? 'bg-amber-600 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {TECH_CATEGORY_META[cat].icon} {TECH_CATEGORY_META[cat].short}
-                </button>
-              ))}
-            </div>
-
-            {/* Tech Year Filter */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[11px] font-bold text-slate-500">发布年份:</span>
-              <button
-                type="button"
-                onClick={() => setTechYear('ALL')}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
-                  techYear === 'ALL'
-                    ? 'bg-slate-800 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                全部年份
-              </button>
-              {YEAR_OPTIONS.map((yr) => (
-                <button
-                  key={yr}
-                  type="button"
-                  onClick={() => setTechYear(yr)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                    techYear === yr
-                      ? 'bg-slate-800 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {yr}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => setTechYear('CLASSIC')}
-                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
-                  techYear === 'CLASSIC'
-                    ? 'bg-slate-800 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                2019 及以前经典
-              </button>
-            </div>
-          </div>
-        )}
-      </section>
-
-      {/* Results Grid */}
-      {sectionMode === 'clubs' ? (
-        <section className="space-y-3">
-          <div className="flex items-center justify-between px-1 text-xs text-slate-500">
-            <span>
-              当前筛选显示 <strong className="text-slate-900">{filteredClubs.length}</strong> 个球杆产品系列（点击任意卡片查看完整杆头重量、材质、配重与 Stock 杆身参数）
-            </span>
-            {(clubBrand !== 'ALL' ||
-              clubCategory !== 'ALL' ||
-              clubYear !== 'ALL' ||
-              searchQuery) && (
-              <button
-                type="button"
-                onClick={() => {
-                  setClubBrand('ALL');
-                  setClubCategory('ALL');
-                  setClubYear('ALL');
-                  setSearchQuery('');
-                }}
-                className="shrink-0 font-bold text-emerald-700 hover:underline"
-              >
-                重置筛选
-              </button>
-            )}
-          </div>
-
-          {filteredClubs.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
-              未找到匹配的球杆型号，试试切换年份或清空搜索关键词。
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredClubs.map((club) => (
-                <button
-                  key={club.id}
-                  type="button"
-                  onClick={() => setActiveClub(club)}
-                  className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md"
-                >
-                  <ClubProductVisual club={club} compact />
-
-                  <div className="mt-3 flex items-center justify-between gap-2">
+          {filters && (
+            <ChannelDialog title="筛选装备" onClose={() => setFilters(false)}>
+              <div className="gear-choices">
+                {sectionMode === 'clubs' ? (
+                  <div className="mt-4 space-y-3 border-t border-slate-100 pt-3.5">
+                    {/* Brand Filter */}
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800">
-                        {club.parentBrand ? `${club.parentBrand} · ${club.brand}` : club.brand}
+                      <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500">
+                        <Filter className="h-3 w-3" /> 品牌:
                       </span>
-                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
-                        {CLUB_CATEGORY_META[club.category].icon}{' '}
-                        {CLUB_CATEGORY_META[club.category].short}
-                      </span>
-                    </div>
-                    <ForgivenessStars score={club.forgiveness} />
-                  </div>
-
-                  <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-emerald-800">
-                    {club.name}
-                  </h3>
-                  <div className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
-                    <span>首发参考价</span>
-                    <span>{getClubLaunchPriceCny(club)}</span>
-                  </div>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
-                    {club.tagline}
-                  </p>
-
-                  {/* Quick Hardware Specs */}
-                  <div className="mt-3 space-y-1.5 rounded-xl bg-slate-50 p-2.5 text-[11px] text-slate-700">
-                    <div className="flex items-start gap-1.5">
-                      <span className="shrink-0 font-bold text-slate-500">杆头重量:</span>
-                      <span className="line-clamp-1">{club.headWeight}</span>
-                    </div>
-                    <div className="flex items-start gap-1.5">
-                      <span className="shrink-0 font-bold text-slate-500">材质工艺:</span>
-                      <span className="line-clamp-1">{club.crownMaterial}</span>
-                    </div>
-                    <div className="flex items-start gap-1.5">
-                      <span className="shrink-0 font-bold text-slate-500">Stock杆身:</span>
-                      <span className="line-clamp-1">{club.stockShafts}</span>
-                    </div>
-                  </div>
-
-                  <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs">
-                    <span className="truncate text-[11px] font-medium text-slate-500">
-                      {club.models.length} 款衍生型号 · {club.launchSpin}
-                    </span>
-                    <span className="shrink-0 font-bold text-emerald-700 group-hover:translate-x-0.5 transition">
-                      技术详情 →
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          )}
-        </section>
-      ) : sectionMode === 'shafts' ? (
-        <section className="space-y-3">
-          <div className="flex items-center justify-between px-1 text-xs text-slate-500">
-            <span>
-              当前筛选显示 <strong className="text-slate-900">{filteredShafts.length}</strong> 个顶级杆身系列（点击查看完整 EI 刚度曲线、扭矩与球星配置）
-            </span>
-            {(shaftBrand !== 'ALL' ||
-              shaftUse !== 'ALL' ||
-              shaftYear !== 'ALL' ||
-              searchQuery) && (
-              <button
-                type="button"
-                onClick={() => {
-                  setShaftBrand('ALL');
-                  setShaftUse('ALL');
-                  setShaftYear('ALL');
-                  setSearchQuery('');
-                }}
-                className="shrink-0 font-bold text-emerald-700 hover:underline"
-              >
-                重置筛选
-              </button>
-            )}
-          </div>
-
-          {filteredShafts.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
-              未找到匹配的杆身产品，试试切换筛选条件或搜索关键词。
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredShafts.map((shaft) => (
-                <button
-                  key={shaft.id}
-                  type="button"
-                  onClick={() => setActiveShaft(shaft)}
-                  className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md"
-                >
-                  <ShaftProductVisual shaft={shaft} compact />
-
-                  <div className="mt-3 flex items-center justify-between gap-2">
-                    <span className="rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-extrabold text-sky-900">
-                      {shaft.brand}
-                    </span>
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
-                      {SHAFT_USE_META[shaft.clubUse].short}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-emerald-800">
-                    {shaft.name}
-                  </h3>
-                  <div className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
-                    <span>首发参考价</span>
-                    <span>{getShaftLaunchPriceCny(shaft)}</span>
-                  </div>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
-                    {shaft.tagline}
-                  </p>
-
-                  {/* Compact EI Stiffness Bars */}
-                  <div className="mt-3 rounded-xl bg-slate-50 p-2.5">
-                    <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold text-slate-500">
-                      <span>EI 刚度分布</span>
-                      <span className="text-slate-700">{shaft.launchSpin}</span>
-                    </div>
-                    <EiProfileBars ei={shaft.eiProfile} compact />
-                  </div>
-
-                  <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs">
-                    <span className="truncate text-[11px] font-medium text-slate-500">
-                      扭矩 {shaft.torque}
-                    </span>
-                    <span className="shrink-0 font-bold text-emerald-700 group-hover:translate-x-0.5 transition">
-                      完整参数 →
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          )}
-        </section>
-      ) : sectionMode === 'shoes' ? (
-        <section className="space-y-3">
-          <div className="flex items-center justify-between px-1 text-xs text-slate-500">
-            <span>
-              当前筛选显示 <strong className="text-slate-900">{filteredShoes.length}</strong> 款热门高尔夫球鞋（点击查看完整防水质保、缓震碳板、鞋楦宽窄与湿草抓地表现）
-            </span>
-            {(shoeBrand !== 'ALL' || shoeSole !== 'ALL' || shoeYear !== 'ALL' || searchQuery) && (
-              <button
-                type="button"
-                onClick={() => {
-                  setShoeBrand('ALL');
-                  setShoeSole('ALL');
-                  setShoeYear('ALL');
-                  setSearchQuery('');
-                }}
-                className="shrink-0 font-bold text-emerald-700 hover:underline"
-              >
-                重置筛选
-              </button>
-            )}
-          </div>
-
-          {filteredShoes.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
-              未找到匹配的高尔夫球鞋，试试切换筛选条件或清空关键词。
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredShoes.map((shoe) => (
-                <button
-                  key={shoe.id}
-                  type="button"
-                  onClick={() => setActiveShoe(shoe)}
-                  className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md"
-                >
-                  <ShoeProductVisual shoe={shoe} compact />
-
-                  <div className="mt-3 flex items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800">
-                        {shoe.brand}
-                      </span>
-                      <span
-                        className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
-                          shoe.soleType === 'spiked'
-                            ? 'bg-slate-900 text-white'
-                            : 'bg-amber-100 text-amber-900'
+                      <button
+                        type="button"
+                        onClick={() => setClubBrand('ALL')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                          clubBrand === 'ALL'
+                            ? 'bg-emerald-800 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                         }`}
                       >
-                        {SHOE_SOLE_META[shoe.soleType].short}
-                      </span>
+                        全部品牌
+                      </button>
+                      {CLUB_BRAND_LIST.map((b) => (
+                        <button
+                          key={b}
+                          type="button"
+                          onClick={() => setClubBrand(b)}
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                            clubBrand === b
+                              ? 'bg-emerald-800 text-white'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          }`}
+                        >
+                          {b}
+                        </button>
+                      ))}
                     </div>
-                    <ForgivenessStars score={shoe.comfortRating} />
-                  </div>
 
-                  <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-emerald-800">
-                    {shoe.name}
-                  </h3>
-                  <div className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
-                    <span>首发参考价</span>
-                    <span>{getShoeLaunchPriceCny(shoe)}</span>
-                  </div>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
-                    {shoe.tagline}
-                  </p>
-
-                  <div className="mt-3 space-y-1.5 rounded-xl bg-slate-50 p-2.5 text-[11px] text-slate-700">
-                    <div className="flex items-start gap-1.5">
-                      <span className="shrink-0 font-bold text-slate-500">防水保护:</span>
-                      <span className="line-clamp-1">{shoe.waterproof}</span>
-                    </div>
-                    <div className="flex items-start gap-1.5">
-                      <span className="shrink-0 font-bold text-slate-500">中底科技:</span>
-                      <span className="line-clamp-1">{shoe.midsoleTech}</span>
-                    </div>
-                    <div className="flex items-start gap-1.5">
-                      <span className="shrink-0 font-bold text-slate-500">鞋楦宽窄:</span>
-                      <span className="line-clamp-1">{shoe.fitWidth}</span>
-                    </div>
-                  </div>
-
-                  <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs">
-                    <span className="truncate text-[11px] font-medium text-slate-500">
-                      抓地 {shoe.tractionRating}/5 · 舒适 {shoe.comfortRating}/5
-                    </span>
-                    <span className="shrink-0 font-bold text-emerald-700 group-hover:translate-x-0.5 transition">
-                      球鞋详情 →
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          )}
-        </section>
-      ) : (
-        <section className="space-y-3">
-          <div className="flex items-center justify-between px-1 text-xs text-slate-500">
-            <span>
-              当前筛选显示 <strong className="text-slate-900">{filteredTech.length}</strong> 款高球电子装备（点击查看传感器原理、监测参数、年费订阅与人民币首发价）
-            </span>
-            {(techBrand !== 'ALL' ||
-              techCategory !== 'ALL' ||
-              techYear !== 'ALL' ||
-              searchQuery) && (
-              <button
-                type="button"
-                onClick={() => {
-                  setTechBrand('ALL');
-                  setTechCategory('ALL');
-                  setTechYear('ALL');
-                  setSearchQuery('');
-                }}
-                className="shrink-0 font-bold text-emerald-700 hover:underline"
-              >
-                重置筛选
-              </button>
-            )}
-          </div>
-
-          {filteredTech.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
-              未找到匹配的高球电子设备，试试切换筛选条件或清空关键词。
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredTech.map((tech) => (
-                <button
-                  key={tech.id}
-                  type="button"
-                  onClick={() => setActiveTech(tech)}
-                  className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md"
-                >
-                  <TechProductVisual tech={tech} compact />
-
-                  <div className="mt-3 flex items-center justify-between gap-2">
+                    {/* Category Filter */}
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-extrabold text-indigo-900">
-                        {tech.brand}
+                      <span className="mr-1 text-[11px] font-bold text-slate-500">品类:</span>
+                      <button
+                        type="button"
+                        onClick={() => setClubCategory('ALL')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                          clubCategory === 'ALL'
+                            ? 'bg-amber-600 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        全品类
+                      </button>
+                      {CLUB_CATEGORIES.map((cat) => (
+                        <button
+                          key={cat}
+                          type="button"
+                          onClick={() => setClubCategory(cat)}
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                            clubCategory === cat
+                              ? 'bg-amber-600 text-white'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          }`}
+                        >
+                          {CLUB_CATEGORY_META[cat].icon} {CLUB_CATEGORY_META[cat].short}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Year Filter */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="mr-1 text-[11px] font-bold text-slate-500">年份:</span>
+                      <button
+                        type="button"
+                        onClick={() => setClubYear('ALL')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                          clubYear === 'ALL'
+                            ? 'bg-slate-800 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        全部年份
+                      </button>
+                      {YEAR_OPTIONS.map((yr) => (
+                        <button
+                          key={yr}
+                          type="button"
+                          onClick={() => setClubYear(yr)}
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                            clubYear === yr
+                              ? 'bg-slate-800 text-white'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          }`}
+                        >
+                          {yr}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() => setClubYear('CLASSIC')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                          clubYear === 'CLASSIC'
+                            ? 'bg-slate-800 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        2019 及以前经典
+                      </button>
+                    </div>
+                  </div>
+                ) : sectionMode === 'shafts' ? (
+                  <div className="mt-4 space-y-3 border-t border-slate-100 pt-3.5">
+                    {/* Shaft Brand Filter */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500">
+                        <Filter className="h-3 w-3" /> 杆身品牌:
                       </span>
-                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
-                        {TECH_CATEGORY_META[tech.category].icon}{' '}
-                        {TECH_CATEGORY_META[tech.category].short}
+                      <button
+                        type="button"
+                        onClick={() => setShaftBrand('ALL')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                          shaftBrand === 'ALL'
+                            ? 'bg-emerald-800 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        全部杆身品牌
+                      </button>
+                      {SHAFT_BRAND_LIST.map((b) => (
+                        <button
+                          key={b}
+                          type="button"
+                          onClick={() => setShaftBrand(b)}
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                            shaftBrand === b
+                              ? 'bg-emerald-800 text-white'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          }`}
+                        >
+                          {b}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Shaft Use Filter */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="mr-1 text-[11px] font-bold text-slate-500">适用球杆:</span>
+                      <button
+                        type="button"
+                        onClick={() => setShaftUse('ALL')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                          shaftUse === 'ALL'
+                            ? 'bg-amber-600 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        全部用途
+                      </button>
+                      {SHAFT_USES.map((use) => (
+                        <button
+                          key={use}
+                          type="button"
+                          onClick={() => setShaftUse(use)}
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                            shaftUse === use
+                              ? 'bg-amber-600 text-white'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          }`}
+                        >
+                          {SHAFT_USE_META[use].short}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Shaft Year Filter */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="mr-1 text-[11px] font-bold text-slate-500">发布年份:</span>
+                      <button
+                        type="button"
+                        onClick={() => setShaftYear('ALL')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                          shaftYear === 'ALL'
+                            ? 'bg-slate-800 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        全部年代（不限年限）
+                      </button>
+                      {YEAR_OPTIONS.map((yr) => (
+                        <button
+                          key={yr}
+                          type="button"
+                          onClick={() => setShaftYear(yr)}
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                            shaftYear === yr
+                              ? 'bg-slate-800 text-white'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          }`}
+                        >
+                          {yr}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() => setShaftYear('CLASSIC')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                          shaftYear === 'CLASSIC'
+                            ? 'bg-slate-800 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        2019 及以前经典
+                      </button>
+                    </div>
+                  </div>
+                ) : sectionMode === 'shoes' ? (
+                  <div className="mt-4 space-y-3 border-t border-slate-100 pt-3.5">
+                    {/* Shoe Brand Filter */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500">
+                        <Filter className="h-3 w-3" /> 球鞋品牌:
                       </span>
+                      <button
+                        type="button"
+                        onClick={() => setShoeBrand('ALL')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                          shoeBrand === 'ALL'
+                            ? 'bg-emerald-800 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        全部品牌
+                      </button>
+                      {SHOE_BRAND_LIST.map((b) => (
+                        <button
+                          key={b}
+                          type="button"
+                          onClick={() => setShoeBrand(b)}
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                            shoeBrand === b
+                              ? 'bg-emerald-800 text-white'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          }`}
+                        >
+                          {b}
+                        </button>
+                      ))}
                     </div>
-                  </div>
 
-                  <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-indigo-800">
-                    {tech.name}
-                  </h3>
-                  <div className="mt-1.5 inline-flex w-fit max-w-full items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
-                    <span className="shrink-0">首发参考价</span>
-                    <span className="truncate">{tech.launchPriceCny}</span>
-                  </div>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
-                    {tech.tagline}
-                  </p>
+                    {/* Shoe Sole Type Filter */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="mr-1 text-[11px] font-bold text-slate-500">鞋底类型:</span>
+                      <button
+                        type="button"
+                        onClick={() => setShoeSole('ALL')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                          shoeSole === 'ALL'
+                            ? 'bg-amber-600 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        全部 (有钉 + 无钉)
+                      </button>
+                      {SHOE_SOLE_TYPES.map((st) => (
+                        <button
+                          key={st}
+                          type="button"
+                          onClick={() => setShoeSole(st)}
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                            shoeSole === st
+                              ? 'bg-amber-600 text-white'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          }`}
+                        >
+                          {SHOE_SOLE_META[st].label}
+                        </button>
+                      ))}
+                    </div>
 
-                  <div className="mt-3 space-y-1.5 rounded-xl bg-slate-50 p-2.5 text-[11px] text-slate-700">
-                    <div className="flex items-start gap-1.5">
-                      <span className="shrink-0 font-bold text-slate-500">核心技术:</span>
-                      <span className="line-clamp-1">{tech.coreSensorTech}</span>
-                    </div>
-                    <div className="flex items-start gap-1.5">
-                      <span className="shrink-0 font-bold text-slate-500">供电续航:</span>
-                      <span className="line-clamp-1">{tech.batteryOrPower}</span>
-                    </div>
-                    <div className="flex items-start gap-1.5">
-                      <span className="shrink-0 font-bold text-slate-500">软件订阅:</span>
-                      <span className="line-clamp-1">{tech.subscriptionInfo}</span>
+                    {/* Shoe Year Filter */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="mr-1 text-[11px] font-bold text-slate-500">主推年份:</span>
+                      <button
+                        type="button"
+                        onClick={() => setShoeYear('ALL')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                          shoeYear === 'ALL'
+                            ? 'bg-slate-800 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        全部年份
+                      </button>
+                      {YEAR_OPTIONS.map((yr) => (
+                        <button
+                          key={yr}
+                          type="button"
+                          onClick={() => setShoeYear(yr)}
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                            shoeYear === yr
+                              ? 'bg-slate-800 text-white'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          }`}
+                        >
+                          {yr}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() => setShoeYear('CLASSIC')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                          shoeYear === 'CLASSIC'
+                            ? 'bg-slate-800 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        2019 及以前经典
+                      </button>
                     </div>
                   </div>
+                ) : (
+                  <div className="mt-4 space-y-3 border-t border-slate-100 pt-3.5">
+                    {/* Tech Brand Filter */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500">
+                        <Filter className="h-3 w-3" /> 电子品牌:
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setTechBrand('ALL')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                          techBrand === 'ALL'
+                            ? 'bg-emerald-800 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        全部品牌
+                      </button>
+                      {TECH_BRAND_LIST.map((b) => (
+                        <button
+                          key={b}
+                          type="button"
+                          onClick={() => setTechBrand(b)}
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                            techBrand === b
+                              ? 'bg-emerald-800 text-white'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          }`}
+                        >
+                          {b}
+                        </button>
+                      ))}
+                    </div>
 
-                  <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs">
-                    <span className="truncate text-[11px] font-medium text-slate-500">
-                      {tech.models.length} 个配置版本 · {tech.year}
-                    </span>
-                    <span className="shrink-0 font-bold text-indigo-700 group-hover:translate-x-0.5 transition">
-                      完整参数 →
-                    </span>
+                    {/* Tech Category Filter */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="mr-1 text-[11px] font-bold text-slate-500">品类:</span>
+                      <button
+                        type="button"
+                        onClick={() => setTechCategory('ALL')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                          techCategory === 'ALL'
+                            ? 'bg-amber-600 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        全品类
+                      </button>
+                      {TECH_CATEGORIES.map((cat) => (
+                        <button
+                          key={cat}
+                          type="button"
+                          onClick={() => setTechCategory(cat)}
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                            techCategory === cat
+                              ? 'bg-amber-600 text-white'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          }`}
+                        >
+                          {TECH_CATEGORY_META[cat].icon} {TECH_CATEGORY_META[cat].short}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Tech Year Filter */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="mr-1 text-[11px] font-bold text-slate-500">发布年份:</span>
+                      <button
+                        type="button"
+                        onClick={() => setTechYear('ALL')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
+                          techYear === 'ALL'
+                            ? 'bg-slate-800 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        全部年份
+                      </button>
+                      {YEAR_OPTIONS.map((yr) => (
+                        <button
+                          key={yr}
+                          type="button"
+                          onClick={() => setTechYear(yr)}
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                            techYear === yr
+                              ? 'bg-slate-800 text-white'
+                              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          }`}
+                        >
+                          {yr}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() => setTechYear('CLASSIC')}
+                        className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                          techYear === 'CLASSIC'
+                            ? 'bg-slate-800 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        2019 及以前经典
+                      </button>
+                    </div>
                   </div>
+                )}
+              </div>
+              <div className="sticky bottom-0 mt-3 flex gap-2 bg-[#F6F4EC] py-2">
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="min-h-11 rounded-xl border border-green-950/20 px-4 text-sm font-bold"
+                >
+                  清除条件
                 </button>
-              ))}
-            </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFilters(false);
+                    showFirstResult();
+                  }}
+                  className="flex-1 rounded-xl bg-[#0E3B2B] text-sm font-bold text-white"
+                >
+                  查看 {count} 项结果
+                </button>
+              </div>
+            </ChannelDialog>
           )}
-        </section>
-      )}
+          {/* Results Grid */}
+          {sectionMode === 'clubs' ? (
+            <section className="space-y-3">
+              <div className="flex items-center justify-between px-1 text-xs text-slate-500">
+                <span>
+                  当前筛选显示 <strong className="text-slate-900">{filteredClubs.length}</strong>{' '}
+                  个球杆产品系列（点击任意卡片查看完整杆头重量、材质、配重与 Stock 杆身参数）
+                </span>
+                {(clubBrand !== 'ALL' || clubCategory !== 'ALL' || clubYear !== 'ALL' || searchQuery) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setClubBrand('ALL');
+                      setClubCategory('ALL');
+                      setClubYear('ALL');
+                      setSearchQuery('');
+                    }}
+                    className="shrink-0 font-bold text-emerald-700 hover:underline"
+                  >
+                    重置筛选
+                  </button>
+                )}
+              </div>
 
+              {filteredClubs.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+                  未找到匹配的球杆型号，试试切换年份或清空搜索关键词。
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredClubs.slice(0, limit).map((club) => (
+                    <button
+                      key={club.id}
+                      type="button"
+                      onClick={() => setActiveClub(club)}
+                      className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md"
+                    >
+                      <ClubProductVisual club={club} compact />
+
+                      <div className="mt-3 flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800">
+                            {club.parentBrand ? `${club.parentBrand} · ${club.brand}` : club.brand}
+                          </span>
+                          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                            {CLUB_CATEGORY_META[club.category].icon}{' '}
+                            {CLUB_CATEGORY_META[club.category].short}
+                          </span>
+                        </div>
+                        <ForgivenessStars score={club.forgiveness} />
+                      </div>
+
+                      <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-emerald-800">
+                        {club.name}
+                      </h3>
+                      <div className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
+                        <span>首发参考价</span>
+                        <span>{getClubLaunchPriceCny(club)}</span>
+                      </div>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                        {club.tagline}
+                      </p>
+
+                      {/* Quick Hardware Specs */}
+                      <div className="mt-3 space-y-1.5 rounded-xl bg-slate-50 p-2.5 text-[11px] text-slate-700">
+                        <div className="flex items-start gap-1.5">
+                          <span className="shrink-0 font-bold text-slate-500">杆头重量:</span>
+                          <span className="line-clamp-1">{club.headWeight}</span>
+                        </div>
+                        <div className="flex items-start gap-1.5">
+                          <span className="shrink-0 font-bold text-slate-500">材质工艺:</span>
+                          <span className="line-clamp-1">{club.crownMaterial}</span>
+                        </div>
+                        <div className="flex items-start gap-1.5">
+                          <span className="shrink-0 font-bold text-slate-500">Stock杆身:</span>
+                          <span className="line-clamp-1">{club.stockShafts}</span>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs">
+                        <span className="truncate text-[11px] font-medium text-slate-500">
+                          {club.models.length} 款衍生型号 · {club.launchSpin}
+                        </span>
+                        <span className="shrink-0 font-bold text-emerald-700 group-hover:translate-x-0.5 transition">
+                          技术详情 →
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </section>
+          ) : sectionMode === 'shafts' ? (
+            <section className="space-y-3">
+              <div className="flex items-center justify-between px-1 text-xs text-slate-500">
+                <span>
+                  当前筛选显示 <strong className="text-slate-900">{filteredShafts.length}</strong>{' '}
+                  个顶级杆身系列（点击查看完整 EI 刚度曲线、扭矩与球星配置）
+                </span>
+                {(shaftBrand !== 'ALL' || shaftUse !== 'ALL' || shaftYear !== 'ALL' || searchQuery) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShaftBrand('ALL');
+                      setShaftUse('ALL');
+                      setShaftYear('ALL');
+                      setSearchQuery('');
+                    }}
+                    className="shrink-0 font-bold text-emerald-700 hover:underline"
+                  >
+                    重置筛选
+                  </button>
+                )}
+              </div>
+
+              {filteredShafts.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+                  未找到匹配的杆身产品，试试切换筛选条件或搜索关键词。
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredShafts.slice(0, limit).map((shaft) => (
+                    <button
+                      key={shaft.id}
+                      type="button"
+                      onClick={() => setActiveShaft(shaft)}
+                      className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md"
+                    >
+                      <ShaftProductVisual shaft={shaft} compact />
+
+                      <div className="mt-3 flex items-center justify-between gap-2">
+                        <span className="rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-extrabold text-sky-900">
+                          {shaft.brand}
+                        </span>
+                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                          {SHAFT_USE_META[shaft.clubUse].short}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-emerald-800">
+                        {shaft.name}
+                      </h3>
+                      <div className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
+                        <span>首发参考价</span>
+                        <span>{getShaftLaunchPriceCny(shaft)}</span>
+                      </div>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                        {shaft.tagline}
+                      </p>
+
+                      {/* Compact EI Stiffness Bars */}
+                      <div className="mt-3 rounded-xl bg-slate-50 p-2.5">
+                        <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold text-slate-500">
+                          <span>EI 刚度分布</span>
+                          <span className="text-slate-700">{shaft.launchSpin}</span>
+                        </div>
+                        <EiProfileBars ei={shaft.eiProfile} compact />
+                      </div>
+
+                      <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs">
+                        <span className="truncate text-[11px] font-medium text-slate-500">
+                          扭矩 {shaft.torque}
+                        </span>
+                        <span className="shrink-0 font-bold text-emerald-700 group-hover:translate-x-0.5 transition">
+                          完整参数 →
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </section>
+          ) : sectionMode === 'shoes' ? (
+            <section className="space-y-3">
+              <div className="flex items-center justify-between px-1 text-xs text-slate-500">
+                <span>
+                  当前筛选显示 <strong className="text-slate-900">{filteredShoes.length}</strong>{' '}
+                  款热门高尔夫球鞋（点击查看完整防水质保、缓震碳板、鞋楦宽窄与湿草抓地表现）
+                </span>
+                {(shoeBrand !== 'ALL' || shoeSole !== 'ALL' || shoeYear !== 'ALL' || searchQuery) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShoeBrand('ALL');
+                      setShoeSole('ALL');
+                      setShoeYear('ALL');
+                      setSearchQuery('');
+                    }}
+                    className="shrink-0 font-bold text-emerald-700 hover:underline"
+                  >
+                    重置筛选
+                  </button>
+                )}
+              </div>
+
+              {filteredShoes.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+                  未找到匹配的高尔夫球鞋，试试切换筛选条件或清空关键词。
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredShoes.slice(0, limit).map((shoe) => (
+                    <button
+                      key={shoe.id}
+                      type="button"
+                      onClick={() => setActiveShoe(shoe)}
+                      className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md"
+                    >
+                      <ShoeProductVisual shoe={shoe} compact />
+
+                      <div className="mt-3 flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800">
+                            {shoe.brand}
+                          </span>
+                          <span
+                            className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                              shoe.soleType === 'spiked'
+                                ? 'bg-slate-900 text-white'
+                                : 'bg-amber-100 text-amber-900'
+                            }`}
+                          >
+                            {SHOE_SOLE_META[shoe.soleType].short}
+                          </span>
+                        </div>
+                        <ForgivenessStars score={shoe.comfortRating} />
+                      </div>
+
+                      <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-emerald-800">
+                        {shoe.name}
+                      </h3>
+                      <div className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
+                        <span>首发参考价</span>
+                        <span>{getShoeLaunchPriceCny(shoe)}</span>
+                      </div>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                        {shoe.tagline}
+                      </p>
+
+                      <div className="mt-3 space-y-1.5 rounded-xl bg-slate-50 p-2.5 text-[11px] text-slate-700">
+                        <div className="flex items-start gap-1.5">
+                          <span className="shrink-0 font-bold text-slate-500">防水保护:</span>
+                          <span className="line-clamp-1">{shoe.waterproof}</span>
+                        </div>
+                        <div className="flex items-start gap-1.5">
+                          <span className="shrink-0 font-bold text-slate-500">中底科技:</span>
+                          <span className="line-clamp-1">{shoe.midsoleTech}</span>
+                        </div>
+                        <div className="flex items-start gap-1.5">
+                          <span className="shrink-0 font-bold text-slate-500">鞋楦宽窄:</span>
+                          <span className="line-clamp-1">{shoe.fitWidth}</span>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs">
+                        <span className="truncate text-[11px] font-medium text-slate-500">
+                          抓地 {shoe.tractionRating}/5 · 舒适 {shoe.comfortRating}/5
+                        </span>
+                        <span className="shrink-0 font-bold text-emerald-700 group-hover:translate-x-0.5 transition">
+                          球鞋详情 →
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </section>
+          ) : (
+            <section className="space-y-3">
+              <div className="flex items-center justify-between px-1 text-xs text-slate-500">
+                <span>
+                  当前筛选显示 <strong className="text-slate-900">{filteredTech.length}</strong>{' '}
+                  款高球电子装备（点击查看传感器原理、监测参数、年费订阅与人民币首发价）
+                </span>
+                {(techBrand !== 'ALL' || techCategory !== 'ALL' || techYear !== 'ALL' || searchQuery) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTechBrand('ALL');
+                      setTechCategory('ALL');
+                      setTechYear('ALL');
+                      setSearchQuery('');
+                    }}
+                    className="shrink-0 font-bold text-emerald-700 hover:underline"
+                  >
+                    重置筛选
+                  </button>
+                )}
+              </div>
+
+              {filteredTech.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+                  未找到匹配的高球电子设备，试试切换筛选条件或清空关键词。
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredTech.slice(0, limit).map((tech) => (
+                    <button
+                      key={tech.id}
+                      type="button"
+                      onClick={() => setActiveTech(tech)}
+                      className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md"
+                    >
+                      <TechProductVisual tech={tech} compact />
+
+                      <div className="mt-3 flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-extrabold text-indigo-900">
+                            {tech.brand}
+                          </span>
+                          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                            {TECH_CATEGORY_META[tech.category].icon}{' '}
+                            {TECH_CATEGORY_META[tech.category].short}
+                          </span>
+                        </div>
+                      </div>
+
+                      <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-indigo-800">
+                        {tech.name}
+                      </h3>
+                      <div className="mt-1.5 inline-flex w-fit max-w-full items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
+                        <span className="shrink-0">首发参考价</span>
+                        <span className="truncate">{tech.launchPriceCny}</span>
+                      </div>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                        {tech.tagline}
+                      </p>
+
+                      <div className="mt-3 space-y-1.5 rounded-xl bg-slate-50 p-2.5 text-[11px] text-slate-700">
+                        <div className="flex items-start gap-1.5">
+                          <span className="shrink-0 font-bold text-slate-500">核心技术:</span>
+                          <span className="line-clamp-1">{tech.coreSensorTech}</span>
+                        </div>
+                        <div className="flex items-start gap-1.5">
+                          <span className="shrink-0 font-bold text-slate-500">供电续航:</span>
+                          <span className="line-clamp-1">{tech.batteryOrPower}</span>
+                        </div>
+                        <div className="flex items-start gap-1.5">
+                          <span className="shrink-0 font-bold text-slate-500">软件订阅:</span>
+                          <span className="line-clamp-1">{tech.subscriptionInfo}</span>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs">
+                        <span className="truncate text-[11px] font-medium text-slate-500">
+                          {tech.models.length} 个配置版本 · {tech.year}
+                        </span>
+                        <span className="shrink-0 font-bold text-indigo-700 group-hover:translate-x-0.5 transition">
+                          完整参数 →
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+          {count > limit && (
+            <button
+              type="button"
+              className="min-h-12 w-full rounded-xl border border-emerald-950/15 bg-white text-sm font-bold text-[#0E3B2B]"
+              onClick={() => setExpanded({ items: products, limit: limit + 12 })}
+            >
+              加载更多装备（剩余 {count - limit} 项）
+            </button>
+          )}
+        </>
+      )}
       {/* Club Detail Modal (Portaled to document.body, iOS Safari safe, top-right 关闭 button without X) */}
       {activeClub &&
         typeof document !== 'undefined' &&

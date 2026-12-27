@@ -1,9 +1,9 @@
+import { ChannelTabs } from './ChannelControls';
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, Calendar, Trophy, Users } from 'lucide-react';
+import { ArrowUpRight, Calendar, Trophy } from 'lucide-react';
 import type { TglMatch, TglSeason } from '../types';
 import type { IndoorSectionProps } from './IndoorSection';
 import { resolveLocalPlayerProfile } from '../services/playerProfileService';
-import { scrollToElementBelowHeader } from '../utils/scrollToElement';
 import { RosterCard } from './IndoorNav';
 import { WatchLinks, type WatchLinkItem } from './WatchLinks';
 import { COUNTRY_FLAG, usePlayerCard } from './usePlayerCard';
@@ -15,8 +15,16 @@ const LEAGUES = {
 type League = keyof typeof LEAGUES;
 
 const CHANNELS: WatchLinkItem[] = [
-  { label: '直播排期', kind: 'watch', href: 'https://www.spotvnow.com/upcoming/6875046bd3127919ef7f6fc2' },
-  { label: '爱奇艺回看', kind: 'replay', href: 'https://sports.iqiyi.com/resource/pc/index_pc.html#/specialProgramNew/880459781' },
+  {
+    label: '直播排期',
+    kind: 'watch',
+    href: 'https://www.spotvnow.com/upcoming/6875046bd3127919ef7f6fc2',
+  },
+  {
+    label: '爱奇艺回看',
+    kind: 'replay',
+    href: 'https://sports.iqiyi.com/resource/pc/index_pc.html#/specialProgramNew/880459781',
+  },
   { label: 'YouTube', kind: 'youtube', href: 'https://www.youtube.com/@TGL' },
 ];
 
@@ -27,7 +35,10 @@ const FINALS: Record<League, string> = {
 
 // Match IDs and replay pages verified against the 2026 WTGL schedule on iQIYI Sports.
 const WTGL_REPLAYS: Record<number, string> = {
-  200: '2586kofow9g', 201: '2cvhju2xyvg', 202: '11lfrd1dumw', 205: '15i0wq0dx9o',
+  200: '2586kofow9g',
+  201: '2cvhju2xyvg',
+  202: '11lfrd1dumw',
+  205: '15i0wq0dx9o',
 };
 
 function replayUrl(league: League, year: number, match: TglMatch) {
@@ -39,42 +50,62 @@ export function TglLeague(props: IndoorSectionProps) {
   const [league, setLeague] = useState<League>('tgl');
   return (
     <div className="space-y-4">
-      <div role="group" aria-label="选择联赛" className="flex gap-1 rounded-xl border border-[#14533C]/15 bg-white p-1 sm:w-fit">
-        {(['tgl', 'wtgl'] as const).map((key) => (
-          <button key={key} type="button" aria-pressed={league === key} onClick={() => setLeague(key)}
-            className={`flex-1 cursor-pointer whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-bold sm:px-7 ${
-              league === key ? 'bg-[#0E3B2B] text-[#E5C16C]' : 'text-[#354B40] hover:bg-[#E8F0EC]'
-            }`}>
-            {LEAGUES[key].title}
-          </button>
-        ))}
-      </div>
+      <ChannelTabs
+        label="选择联赛"
+        items={
+          [
+            ['tgl', '男子 TGL'],
+            ['wtgl', '女子 WTGL'],
+          ] as const
+        }
+        value={league}
+        onChange={setLeague}
+      />
       <LeagueBoard key={league} {...props} league={league} />
     </div>
   );
 }
 
-export function LeagueBoard({ data, currentUser, onOpenAuth, league }: IndoorSectionProps & { league: League }) {
+type LeagueView = 'matches' | 'points' | 'teams' | 'video';
+export function LeagueBoard({
+  data,
+  currentUser,
+  onOpenAuth,
+  league,
+  initialView = 'matches',
+}: IndoorSectionProps & { league: League; initialView?: LeagueView }) {
+  const [view, setView] = useState<LeagueView>(initialView);
+  const [team, setTeam] = useState('');
   const { name: leagueName, site } = LEAGUES[league];
   const seasons = data[league] ?? [];
   const roster = league === 'wtgl' ? data.wtglRoster : data.tglRoster;
   const rosterSeason = seasons.find((season) => season.year === roster?.year);
   const { handleOpenPlayerProfile, playerCard } = usePlayerCard(currentUser, onOpenAuth);
-  const [selectedYear, setSelectedYear] = useState<number | null>(
-    seasons[0]?.year ?? null,
-  );
+  const [selectedYear, setSelectedYear] = useState<number | null>(seasons[0]?.year ?? null);
 
   const profiles = useMemo(() => {
     const members = Object.values(roster?.teams ?? {}).flat();
-    return new Map(members.map((member) => {
-      const profile = resolveLocalPlayerProfile(member);
-      const detail = [profile?.nameZh, profile?.countryZh || member.country,
-        profile?.age && `${profile.age} 岁`].filter(Boolean).join(' · ');
-      return [member.name, {
-        name: member.name, photo: profile?.photoUrl ?? null,
-        flag: COUNTRY_FLAG[member.country] || '⛳', detail,
-      }];
-    }));
+    return new Map(
+      members.map((member) => {
+        const profile = resolveLocalPlayerProfile(member);
+        const detail = [
+          profile?.nameZh,
+          profile?.countryZh || member.country,
+          profile?.age && `${profile.age} 岁`,
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        return [
+          member.name,
+          {
+            name: member.name,
+            photo: profile?.photoUrl ?? null,
+            flag: COUNTRY_FLAG[member.country] || '⛳',
+            detail,
+          },
+        ];
+      }),
+    );
   }, [roster]);
 
   if (seasons.length === 0) {
@@ -86,82 +117,159 @@ export function LeagueBoard({ data, currentUser, onOpenAuth, league }: IndoorSec
         <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#0E3B2B]/10 text-[#0E3B2B]">
           <Trophy className="h-5 w-5" aria-hidden="true" />
         </div>
-        <h2 className="text-base font-semibold text-slate-900">
-          SoFi Cup 常规赛积分榜
-        </h2>
+        <h2 className="text-base font-semibold text-slate-900">SoFi Cup 常规赛积分榜</h2>
         <p className="mt-1 text-sm text-slate-500">暂无赛季积分数据</p>
       </section>
     );
   }
 
-  const activeSeason =
-    seasons.find((season) => season.year === selectedYear) ?? seasons[0];
+  const activeSeason = seasons.find((season) => season.year === selectedYear) ?? seasons[0];
   const replays = activeSeason.matches.flatMap((match) => {
     const href = replayUrl(league, activeSeason.year, match);
     return href ? [{ match, href }] : [];
   });
   return (
     <div className="space-y-4">
-      <WatchLinks
-        links={[...CHANNELS, { label: '决赛集锦', kind: 'highlights', href: FINALS[league] }]}
-        note="直播排期以 SPOTV NOW 当地节目表为准。YouTube 为男女联赛官方频道，播放可能受地区或订阅限制。"
-      >
-        {replays.length > 0 && (
-          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="mr-auto w-full py-1 font-bold text-[#0E3B2B] sm:w-auto">爱奇艺 · 单场回放</span>
-            {replays.map(({ match, href }) => (
-              <a key={match.id} href={href} target="_blank" rel="noopener noreferrer"
-                className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-[#FAF7EE] px-2.5 font-semibold text-[#745211] hover:underline">
-                {match.away} vs {match.home} <ArrowUpRight size={13} />
-              </a>
-            ))}
-          </div>
-        )}
-      </WatchLinks>
-      <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#0E3B2B]">
-        {rosterSeason && (
-          <button type="button" onClick={() => scrollToElementBelowHeader('tgl-roster')}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#C59B42]/50 bg-[#FAF7EE] px-3 py-2.5 hover:bg-[#F5E7C0]">
-            <Users size={15} /> 球队阵容 · {rosterSeason.teams.length} 队 {profiles.size} 人
-          </button>
-        )}
-        <button type="button" onClick={() => scrollToElementBelowHeader('tgl-matches')}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#14533C]/15 bg-white px-3 py-2.5 hover:bg-[#E8F0EC]">
-          <Calendar size={15} /> 赛程与赛果
-        </button>
-        <span className="text-[11px] font-medium text-[#54685D] sm:ml-auto">每日同步 · {data.updatedAt}</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#54685D]">
+        <select
+          aria-label="选择赛季"
+          className="min-h-10 rounded-lg bg-white px-3 text-sm font-bold text-[#0E3B2B]"
+          value={activeSeason.year}
+          onChange={(e) => {
+            setTeam('');
+            setSelectedYear(Number(e.target.value));
+          }}
+        >
+          {seasons.map((s) => (
+            <option key={s.year} value={s.year}>
+              {s.year} 赛季
+            </option>
+          ))}
+        </select>
+        <span>每日同步 · {data.updatedAt}</span>
       </div>
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(20rem,1fr)]">
-        <Standings league={league} seasons={seasons} activeSeason={activeSeason} onSelect={setSelectedYear}
-          rosterYear={rosterSeason?.year} />
-        <MatchList league={league} key={activeSeason.year} season={activeSeason} />
-      </div>
-      {roster && rosterSeason && (
+      <ChannelTabs
+        label="联赛栏目"
+        items={
+          [
+            ['matches', '赛程赛果'],
+            ['points', '积分榜'],
+            ['teams', '球队'],
+            ['video', '视频'],
+          ] as const
+        }
+        value={view}
+        onChange={setView}
+      />
+      {view === 'video' && (
+        <WatchLinks
+          links={[...CHANNELS, { label: '决赛集锦', kind: 'highlights', href: FINALS[league] }]}
+          note="直播排期以 SPOTV NOW 当地节目表为准。YouTube 为男女联赛官方频道，播放可能受地区或订阅限制。"
+        >
+          {replays.length > 0 && (
+            <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
+              <span className="mr-auto w-full py-1 font-bold text-[#0E3B2B] sm:w-auto">
+                爱奇艺 · 单场回放
+              </span>
+              {replays.map(({ match, href }) => (
+                <a
+                  key={match.id}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-[#FAF7EE] px-2.5 font-semibold text-[#745211] hover:underline"
+                >
+                  {match.away} vs {match.home} <ArrowUpRight size={13} />
+                </a>
+              ))}
+            </div>
+          )}
+        </WatchLinks>
+      )}
+      {view === 'matches' && <MatchList league={league} key={activeSeason.year} season={activeSeason} />}
+      {view === 'points' && (
+        <Standings
+          league={league}
+          activeSeason={activeSeason}
+          rosterYear={rosterSeason?.year}
+          onTeam={(code) => {
+            setTeam(code);
+            setView('teams');
+            window.scrollTo(0, 0);
+          }}
+        />
+      )}
+      {view === 'teams' && (!rosterSeason || activeSeason.year !== rosterSeason.year) && (
+        <div className="rounded-xl bg-white p-4 text-sm">
+          本赛季暂无阵容资料。
+          {rosterSeason && (
+            <button
+              type="button"
+              className="min-h-11 font-bold underline"
+              onClick={() => {
+                setTeam('');
+                setSelectedYear(rosterSeason.year);
+              }}
+            >
+              查看 {rosterSeason.year} 球队
+            </button>
+          )}
+        </div>
+      )}
+      {view === 'teams' && roster && rosterSeason && activeSeason.year === rosterSeason.year && (
         <section id="tgl-roster" aria-label={`${leagueName} 球队阵容`}>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 pt-2">
             <div>
-              <h2 className="text-lg font-bold text-[#0E3B2B]">{roster.year} {leagueName} 球队阵容</h2>
+              <h2 className="text-lg font-bold text-[#0E3B2B]">
+                {roster.year} {leagueName} 球队阵容
+              </h2>
               <p className="mt-1 text-xs text-[#54685D]">点击球员查看个人档案</p>
             </div>
-            <a href={`${site}/players`} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#14533C] hover:underline">
+            <a
+              href={`${site}/players`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#14533C] hover:underline"
+            >
               {leagueName} 官方名单 <ArrowUpRight size={14} />
             </a>
           </div>
+
+          <select
+            aria-label="选择球队"
+            className="mb-3 min-h-11 max-w-full rounded-lg bg-white px-2 text-sm"
+            value={team}
+            onChange={(e) => setTeam(e.target.value)}
+          >
+            <option value="">全部球队</option>
+            {rosterSeason.teams.map((t) => (
+              <option key={t.code} value={t.code}>
+                {t.name}
+              </option>
+            ))}
+          </select>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {rosterSeason.teams.map(({ name, code }) => {
-              const members = roster.teams[code] ?? [];
-              return (
-                <div key={code} id={`tgl-team-${code}`}>
-                  <RosterCard code={code} name={name}
-                    players={members.map((member) => profiles.get(member.name)!)}
-                    onPlayer={(index) => void handleOpenPlayerProfile({
-                      ...members[index], tourLabel: leagueName, rankBadge: `${leagueName} · ${name}`,
-                    })}
-                  />
-                </div>
-              );
-            })}
+            {rosterSeason.teams
+              .filter((t) => !team || t.code === team)
+              .map(({ name, code }) => {
+                const members = roster.teams[code] ?? [];
+                return (
+                  <div key={code} id={`tgl-team-${code}`}>
+                    <RosterCard
+                      code={code}
+                      name={name}
+                      players={members.map((member) => profiles.get(member.name)!)}
+                      onPlayer={(index) =>
+                        void handleOpenPlayerProfile({
+                          ...members[index],
+                          tourLabel: leagueName,
+                          rankBadge: `${leagueName} · ${name}`,
+                        })
+                      }
+                    />
+                  </div>
+                );
+              })}
           </div>
         </section>
       )}
@@ -170,12 +278,16 @@ export function LeagueBoard({ data, currentUser, onOpenAuth, league }: IndoorSec
   );
 }
 
-function Standings({ league, seasons, activeSeason, onSelect, rosterYear }: {
+function Standings({
+  league,
+  activeSeason,
+  onTeam,
+  rosterYear,
+}: {
   league: League;
   rosterYear?: number;
-  seasons: TglSeason[];
   activeSeason: TglSeason;
-  onSelect: (year: number) => void;
+  onTeam: (code: string) => void;
 }) {
   const hasRoster = activeSeason.year === rosterYear;
   const notStarted = activeSeason.teams.every((team) => team.played === 0);
@@ -190,38 +302,11 @@ function Standings({ league, seasons, activeSeason, onSelect, rosterYear }: {
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-[#E5C16C]">
               <Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="text-xs font-semibold tracking-wide">
-                {LEAGUES[league].name} 联赛排名
-              </span>
+              <span className="text-xs font-semibold tracking-wide">{LEAGUES[league].name} 联赛排名</span>
             </div>
             <h2 className="mt-1 text-base font-bold leading-snug text-white @[360px]:text-lg">
               SoFi Cup 常规赛积分榜
             </h2>
-          </div>
-
-          <div
-            role="group"
-            aria-label="选择赛季"
-            className="flex flex-wrap items-center gap-1.5"
-          >
-            {seasons.map((season) => {
-              const isSelected = season.year === activeSeason.year;
-              return (
-                <button
-                  key={season.year}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => onSelect(season.year)}
-                  className={`cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C16C] ${
-                    isSelected
-                      ? 'bg-[#E5C16C] text-[#0E3B2B]'
-                      : 'bg-white/10 text-white/85 hover:bg-white/20 hover:text-white'
-                  }`}
-                >
-                  {season.year}
-                </button>
-              );
-            })}
           </div>
         </div>
 
@@ -241,54 +326,52 @@ function Standings({ league, seasons, activeSeason, onSelect, rosterYear }: {
       <table className="w-full border-collapse text-left">
         <thead>
           <tr className="border-b border-slate-200 bg-slate-50 whitespace-nowrap text-xs font-semibold text-slate-600">
-            <th scope="col" className="w-10 whitespace-nowrap py-2.5 pl-3 pr-1.5 text-center @[360px]:pl-4">
+            <th
+              scope="col"
+              className="w-10 whitespace-nowrap py-2.5 pl-3 pr-1.5 text-center @[360px]:pl-4"
+            >
               名次
             </th>
             <th scope="col" className="py-2.5 px-1.5 @[360px]:px-2">
               {hasRoster ? '球队 · 查看阵容' : '球队'}
             </th>
-            <th
-              scope="col"
-              className="hidden py-2.5 px-2 text-center @[360px]:table-cell"
-            >
+            <th scope="col" className="hidden py-2.5 px-2 text-center @[360px]:table-cell">
               场次
             </th>
             <th scope="col" className="py-2.5 px-1.5 text-center @[360px]:px-2">
               <span className="@[360px]:hidden">胜/负/加</span>
               <span className="hidden @[360px]:inline">胜-负-加时负</span>
             </th>
-            <th
-              scope="col"
-              className="hidden py-2.5 px-2 text-center @[420px]:table-cell"
-            >
+            <th scope="col" className="hidden py-2.5 px-2 text-center @[420px]:table-cell">
               赢洞
             </th>
-            <th
-              scope="col"
-              className="py-2.5 pl-1.5 pr-3 text-right @[360px]:pr-4"
-            >
+            <th scope="col" className="py-2.5 pl-1.5 pr-3 text-right @[360px]:pr-4">
               积分
             </th>
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-100 text-sm">
           {activeSeason.teams.map((team) => (
-            <tr
-              key={team.code}
-              className="transition-colors hover:bg-slate-50/80"
-            >
+            <tr key={team.code} className="transition-colors hover:bg-slate-50/80">
               <td className="py-3 pl-3 pr-1.5 text-center text-xs font-semibold tabular-nums text-slate-500 @[360px]:pl-4">
                 {notStarted ? '-' : team.rank}
               </td>
               <td className="py-3 px-1.5 @[360px]:px-2">
                 {hasRoster ? (
-                  <button type="button" aria-label={`查看 ${team.name} 阵容`}
+                  <button
+                    type="button"
+                    aria-label={`查看 ${team.name} 阵容`}
                     className="cursor-pointer text-left font-semibold text-[#14533C] underline decoration-[#C59B42]/60 underline-offset-4 hover:decoration-[#14533C]"
-                    onClick={() => scrollToElementBelowHeader(`tgl-team-${team.code}`)}>
+                    onClick={() => onTeam(team.code)}
+                  >
                     {team.name}
                   </button>
-                ) : <span className="font-semibold text-slate-900">{team.name}</span>}
-                <span className="ml-1.5 inline-block text-xs font-medium text-slate-500">{team.code}</span>
+                ) : (
+                  <span className="font-semibold text-slate-900">{team.name}</span>
+                )}
+                <span className="ml-1.5 inline-block text-xs font-medium text-slate-500">
+                  {team.code}
+                </span>
               </td>
               <td className="hidden py-3 px-2 text-center text-xs tabular-nums text-slate-600 @[360px]:table-cell">
                 {team.played}
@@ -308,8 +391,12 @@ function Standings({ league, seasons, activeSeason, onSelect, rosterYear }: {
       </table>
       <footer className="border-t border-slate-100 bg-slate-50/70 px-3 py-2.5 text-xs text-slate-500 @[360px]:px-4">
         <p>战绩按胜、负、加时负排列。胜场积 2 分，加时负积 1 分。</p>
-        <a href={`${LEAGUES[league].site}/standings`} target="_blank" rel="noopener noreferrer"
-          className="mt-2 inline-flex items-center gap-1 font-semibold text-[#14533C] hover:underline">
+        <a
+          href={`${LEAGUES[league].site}/standings`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-flex items-center gap-1 font-semibold text-[#14533C] hover:underline"
+        >
           {LEAGUES[league].name} 官方积分榜 <ArrowUpRight size={14} />
         </a>
       </footer>
@@ -348,14 +435,20 @@ function MatchList({ season, league }: { season: TglSeason; league: League }) {
             <span className="min-w-9 rounded-md bg-[#E8F0EC] px-1.5 py-1 text-center text-xs">
               {match.score?.join(' : ') ?? 'VS'}
             </span>
-            <span className="w-8" title={names.get(match.home)}>{match.home}</span>
+            <span className="w-8" title={names.get(match.home)}>
+              {match.home}
+            </span>
             <ArrowUpRight size={14} className="text-[#64786D]" />
           </span>
         </a>
         {replay && (
-          <a href={replay} target="_blank" rel="noopener noreferrer"
+          <a
+            href={replay}
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label={`${match.away} 对 ${match.home} 爱奇艺回放`}
-            className="mx-3 my-1 rounded-lg bg-[#FAF7EE] px-3 py-2 text-xs font-bold text-[#745211] hover:underline">
+            className="mx-3 my-1 rounded-lg bg-[#FAF7EE] px-3 py-2 text-xs font-bold text-[#745211] hover:underline"
+          >
             回放 ↗
           </a>
         )}
@@ -368,7 +461,9 @@ function MatchList({ season, league }: { season: TglSeason; league: League }) {
     const limit = scheduled.length && results.length ? 3 : 6;
     return (
       <div>
-        <h4 className="bg-[#F4F8F5] px-4 py-2 text-xs font-bold text-[#14533C]">{title} · {matches.length} 场</h4>
+        <h4 className="bg-[#F4F8F5] px-4 py-2 text-xs font-bold text-[#14533C]">
+          {title} · {matches.length} 场
+        </h4>
         {matches.slice(0, limit).map(matchRow)}
         {matches.length > limit && (
           <details>
@@ -383,25 +478,54 @@ function MatchList({ season, league }: { season: TglSeason; league: League }) {
   }
 
   return (
-    <section id="tgl-matches" className="overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white shadow-sm">
+    <section
+      id="tgl-matches"
+      className="overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white shadow-sm"
+    >
       <header className="p-4">
         <h3 className="flex items-center gap-2 font-bold text-[#0E3B2B]">
-          <Calendar size={17} className="text-[#A87B20]" />{season.year} 赛季对阵
+          <Calendar size={17} className="text-[#A87B20]" />
+          {season.year} 赛季对阵
         </h3>
         <p className="mt-1 text-xs text-[#54685D]">吉隆坡时间（MYT） · 点击对阵查看官方详情</p>
       </header>
       <div className="flex flex-wrap gap-x-4 gap-y-2 px-4 pb-3 text-xs font-bold text-[#14533C]">
-        <a href={`${site}/how-to-watch`} target="_blank" rel="noopener noreferrer" className="hover:underline">各地转播平台 ↗</a>
+        <a
+          href={`${site}/how-to-watch`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:underline"
+        >
+          各地转播平台 ↗
+        </a>
         {league === 'tgl' && (
-          <a href={`${site}/videos`} target="_blank" rel="noopener noreferrer" className="hover:underline">官方视频库 ↗</a>
+          <a
+            href={`${site}/videos`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline"
+          >
+            官方视频库 ↗
+          </a>
         )}
       </div>
       {group('赛程', scheduled)}
       {group('赛果', results)}
-      {!season.matches.length && <p className="px-4 pb-4 text-sm text-[#54685D]">本赛季仅收录常规赛积分榜。</p>}
+      {!season.matches.length && (
+        <p className="px-4 pb-4 text-sm text-[#54685D]">本赛季仅收录常规赛积分榜。</p>
+      )}
       <footer className="flex gap-4 border-t border-[#14533C]/10 p-4 text-xs font-semibold text-[#14533C]">
-        <a href={`${site}/schedule`} target="_blank" rel="noopener noreferrer" className="hover:underline">官方赛程 ↗</a>
-        <a href={`${site}/results`} target="_blank" rel="noopener noreferrer" className="hover:underline">官方赛果 ↗</a>
+        <a
+          href={`${site}/schedule`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:underline"
+        >
+          官方赛程 ↗
+        </a>
+        <a href={`${site}/results`} target="_blank" rel="noopener noreferrer" className="hover:underline">
+          官方赛果 ↗
+        </a>
       </footer>
     </section>
   );
