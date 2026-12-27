@@ -1,26 +1,236 @@
 {
-  "updatedAt": "2026-12-27 06:30 MYT",
+  "updatedAt": "2026-12-28 06:31 MYT",
   "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-45cc74c25019",
+      "id": "rss-3f51a098b546",
       "category": "PLAYERS",
-      "titleEn": "The Best And Worst Stock Headcovers Of All Time - Where Would You Rank These 10?",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-26",
-      "url": "https://www.golfmonthly.com/features/the-best-and-worst-stock-headcovers-of-all-time-where-would-you-rank-these-10",
-      "titleZh": "史上十大球杆头套大赏：哪些经典值得珍藏，哪些设计堪称灾难？",
-      "summaryZh": "Golf Monthly 盘点历史上表现最佳的五大球杆头套与最糟糕的五大设计。文章指出部分款式虽曾流行却属失败之作，而另有几款则经受住了时间考验，展现了极高的实用性与美学价值。",
-      "keyTakeaway": "选头套别只看颜值，要像挑推杆一样关注是否贴合杆身、保护性如何以及是否影响挥杆节奏。",
+      "titleEn": "Woods wants to play majors in 2027 after 'long journey'",
+      "source": "BBC Golf",
+      "publishedAt": "2026-12-27",
+      "url": "https://www.bbc.co.uk/sport/golf/articles/c6wyy7rp4x9yo?at_medium=RSS&at_campaign=rss",
+      "titleZh": "伍兹展望 2027 年冲击大满贯：开启重返巅峰的漫长旅程",
+      "summaryZh": "泰格·伍兹表示计划在明年重返高尔夫大满贯赛事，并回顾了为回归职业顶尖水平所进行的长期努力。他明确将 2027 年作为目标年份，旨在再次挑战这项运动的最高荣誉。",
+      "keyTakeaway": "球友启示：真正的王者归来往往需要漫长的沉淀与积累，切勿因短期起伏而否定长期坚持的价值。",
       "tags": [
-        "装备评测",
-        "球杆头套",
-        "Golf Monthly"
+        "泰格·伍兹",
+        "大满贯赛事",
+        "球员锦标赛"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "e9a17b277a12e075f0ed99b578fe9560d26f0e0f982dc0bbdb269c8ba0d18e87"
+        "checksum": "53a8eeb58f205dd98a64b7927e3748a976fc45f5e3a7b7608d70b054317de2a4"
+      }
+    },
+    {
+      "id": "rss-ac6091ee04ca",
+      "category": "PLAYERS",
+      "titleEn": "Third TGL season tees off with Woods, McIlroy and others in action",
+      "source": "ESPN Golf",
+      "publishedAt": "2026-12-27",
+      "url": "https://www.espn.com/golf/story/_/id/50858957/third-tgl-season-tiger-woods-rory-mcilroy-others-action",
+      "titleZh": "TGL 第三赛季揭幕战开杆，伍兹与麦克罗伊领衔亮相",
+      "summaryZh": "TGL 高尔夫联赛第三赛季正式拉开帷幕，波士顿共同高尔夫俱乐部对阵底特律城高尔夫俱乐部的比赛将于东部时间下午 1 点在 ESPN 播出，随后是朱庇特林克斯高尔夫俱乐部对阵洛杉矶高尔夫俱乐部的赛事，将在 ABC 频道呈现。",
+      "keyTakeaway": "球友启示：顶级赛事的启幕往往意味着新技术与新战术的碰撞，业余球友可借此关注职业选手的击球选择以优化自身选杆思路。",
+      "tags": [
+        "TGL",
+        "伍兹",
+        "麦克罗伊"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "817c79d5d551ead7a90d879a70e37840a00017c2811193ef19d1905b7f5d955a"
+      }
+    },
+    {
+      "id": "rss-3a6fc1ed1d1b",
+      "category": "PLAYERS",
+      "titleEn": "Woods' Jupiter Links and McIlroy's Boston Common suffer TGL losses",
+      "source": "Sky Sports Golf",
+      "publishedAt": "2026-12-27",
+      "url": "https://www.skysports.com/golf/live-blog/12176/13627890/tgl-golf-2027-latest-scores-reports-highlights-updates-and-news-as-tiger-woods-rory-mcilroy-feature-in-indoor-team-golf-league",
+      "titleZh": "伍兹与麦克罗伊的球场因 TGL 赛事受损",
+      "summaryZh": "斯科蒂·舍夫勒所在的 TGL 巡回赛在木星链接球场和波士顿共同球场进行了比赛，导致这两处由泰格·伍兹和李·麦克罗伊拥有的球场出现损失。",
+      "keyTakeaway": "球友启示：职业赛场的高强度对抗对场地维护提出了极高要求，业余爱好者在练习场也应注重草皮养护以延长设备寿命。",
+      "tags": [
+        "TGL",
+        "泰格·伍兹",
+        "李·麦克罗伊"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "fc56b32ecbf5f11eccc67cda2b834858548e239f1265456ea9ff6141b19fd4c8"
+      }
+    },
+    {
+      "id": "rss-0122fc4c98d7",
+      "category": "GEAR",
+      "titleEn": "How Ben Hadden's PING PLD fitting put a blade back in the bag | Fully Equipped",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-27",
+      "url": "https://golf.com/gear/putters/ben-hadden-ping-pld-putter-fitting/",
+      "titleZh": "PING PLD 定制助阵，本·哈登重披刀片战袍",
+      "summaryZh": "作为新签约的 PING 运动员，本·哈登最兴奋的事之一是找到了解决推杆困境的方案。通过 PING PLD 定制适配，这位选手成功将一把刀片推杆重新带回球包。",
+      "keyTakeaway": "球友启示：当推杆手感迟迟无法稳定时，寻求专业的定制适配往往比盲目更换品牌更能找回击球信心。",
+      "tags": [
+        "装备评测",
+        "推杆定制",
+        "PING"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "e3ed39028347be95b96b571b9a353652ebed649090c35a22cc0604da3a8c93ba"
+      }
+    },
+    {
+      "id": "rss-8bdee7cf9afd",
+      "category": "PGA",
+      "titleEn": "My 4 favorite items of the year are gifts that keep on giving",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-27",
+      "url": "https://golf.com/gear/4-favorite-items-2026-gifts-that-keep-giving/",
+      "titleZh": "斯科蒂·舍夫勒年度挚爱：四项持续带来价值的装备推荐",
+      "summaryZh": "斯科蒂·舍夫勒分享了今年令他印象深刻的四项物品，这些产品在品质与实用性上表现卓越。他明确表示会毫无保留地向任何人推荐这些值得拥有的好物。",
+      "keyTakeaway": "球友启示：与其追逐最新科技，不如优先选择那些经过实战验证、能持续为每一杆提供稳定价值的可靠装备。",
+      "tags": [
+        "PGA",
+        "斯科蒂·舍夫勒",
+        "球具推荐"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "94c4f22f8b53597dcb67f25d5c3acb26f9d4a540fe554ef9f829c2d52eabaa5f"
+      }
+    },
+    {
+      "id": "rss-313dc972c5db",
+      "category": "PGA",
+      "titleEn": "Anthony Kim's comeback was one of golf's greatest triumphs of 2026",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-27",
+      "url": "https://golf.com/news/anthony-kim-comeback-golf-greatest-triumphs-2026/",
+      "titleZh": "安东尼·金 LIV 澳大利亚夺冠：2026 年高尔夫最伟大胜利之一",
+      "summaryZh": "安东尼·金在 LIV 澳大利亚赛事中重返冠军圈，其复出表现被视为该联盟 2026 年的最大亮点。这一胜利标志着这位传奇球员职业生涯的辉煌回归。",
+      "keyTakeaway": "球友启示：无论经历多少低谷，只要保持对胜利的渴望并持续磨练技艺，任何时候都是重新证明自己的好时机。",
+      "tags": [
+        "PGA",
+        "安东尼·金",
+        "LIV 赛事"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "719aed13a603d83c59a4b548e95346aa2b37bf0a3ed75d0b0e6da255576a37d3"
+      }
+    },
+    {
+      "id": "rss-7a45307f9a85",
+      "category": "PLAYERS",
+      "titleEn": "TGL is back! How to watch Tiger Woods in Season 3 opener",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-27",
+      "url": "https://golf.com/news/tgl-back-how-to-watch-tiger-woods-season-3-opener/",
+      "titleZh": "TGL 第三赛季揭幕战周日开打，伍兹、麦克罗伊与科帕联袂亮相",
+      "summaryZh": "TGL 第三赛季将于周日开启双头赛，由罗里·麦克罗伊、布卢克斯·科帕以及泰格·伍兹领衔出战。赛事完整赛程已公布，球友可关注相关直播安排。",
+      "keyTakeaway": "球友启示：职业赛场的大咖云集提醒我们，无论技术如何打磨，保持对顶级对决的敬畏与期待永远是享受高尔夫的乐趣所在。",
+      "tags": [
+        "TGL",
+        "泰格·伍兹",
+        "赛事预告"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "5bc7d2c2de0fd9d95027474338eecd6bd43996854071cbee0073f8169017ca91"
+      }
+    },
+    {
+      "id": "rss-51fad36e03b1",
+      "category": "PGA",
+      "titleEn": "Why this creator signed a surprising club deal | Fully Equipped",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-27",
+      "url": "https://golf.com/gear/why-this-creator-signed-surprising-club-deal-fully-equipped/",
+      "titleZh": "Ben Hadden 打出年度神球后为何签署令人意外的球具合约",
+      "summaryZh": "本·哈登（Ben Hadden）今年打出了互联网上公认的最佳击球之一，但他随即签署了一份新的球具合同。该消息首发于 Golf.com 的 Fully Equipped 栏目。",
+      "keyTakeaway": "球友启示：顶级表现未必直接转化为商业合约，保持对行业运作的好奇心与开放心态同样重要。",
+      "tags": [
+        "球星",
+        "球具品牌",
+        "内容创作"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "a2094e15e4deebd4a1c296562bf2907d4a2051d345d2ffb4a452589debec0f6b"
+      }
+    },
+    {
+      "id": "rss-8faf45a6bb94",
+      "category": "PGA",
+      "titleEn": "My 2 favorite courses of 2026 are one road (and about $85k) apart",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-27",
+      "url": "https://golf.com/travel/favorite-golf-courses-2026-minnesota-road/",
+      "titleZh": "斯科蒂·舍夫勒钟爱的 2026 年球场：仅一街之隔却身价相差约 8.5 万美元",
+      "summaryZh": "Golf.com 指出，公共球场先锋溪（Pioneer Creek）与私人俱乐部风之歌农场（Windsong Farm）虽共享同一条道路及部分机械设备，但两者在会员资格上存在显著差异。这两座球场被斯科蒂·舍夫勒列为其 2026 年最喜爱的场地，体现了他在不同性质球场间的特殊连接。",
+      "keyTakeaway": "球友启示：好球场未必非要去昂贵的私人会所，有时与心仪的顶级球场仅一街之隔，关键在于如何规划练球路线与心态。",
+      "tags": [
+        "PGA",
+        "斯科蒂·舍夫勒",
+        "球场评测"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "72a4484b4fb4e48a49b3346938aa3bf4f161ef973ac0938e8772ed24ba5aaf40"
+      }
+    },
+    {
+      "id": "rss-5871d2b33e2e",
+      "category": "GEAR",
+      "titleEn": "Stock Up On Golf Balls For 2027 With These 15 Excellent Deals",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-27",
+      "url": "https://www.golfmonthly.com/buying-advice/stock-up-on-golf-balls-for-2027-with-these-15-excellent-deals",
+      "titleZh": "备战 2027：精选 15 款高尔夫球优惠囤货指南",
+      "summaryZh": "Golf Monthly 编辑甄选出多款优质高尔夫球的优惠方案，供球友为 2027 赛季提前储备。这些精选交易旨在帮助球员以实惠价格备足全年用球。",
+      "keyTakeaway": "球友启示：趁早锁定好价囤好球，让装备准备不再临时抱佛脚。",
+      "tags": [
+        "高尔夫球",
+        "优惠促销",
+        "装备评测"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "40a0dcc7df1dfa9c338aa4fef645ca586ad8ce65d2c055410d99521f53ba1418"
+      }
+    },
+    {
+      "id": "rss-06d32579177b",
+      "category": "GEAR",
+      "titleEn": "Worth It Used? Titleist GT2 Driver at $370",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-27",
+      "url": "https://mygolfspy.com/news-opinion/worth-it-used-titleist-gt2-driver-at-370/",
+      "titleZh": "二手 Titleist GT2 一号木值不值得花 370 美元？",
+      "summaryZh": "本期“是否值得购买”栏目聚焦一款标价为 370 美元的二手 Titleist GT2 一号木，旨在评估其二手价格相较于全新版本的性价比。",
+      "keyTakeaway": "球友启示：在预算有限时，仔细权衡二手高端杆面的磨损程度与全新入门级球道木的性能差距，往往比单纯追求品牌更能提升实战收益。",
+      "tags": [
+        "球具评测",
+        "一号木",
+        "二手市场"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "5dbaaff3c290ac6392638cecc3d45b573b3b475f12fe3091bf0b86d01f00188a"
       }
     },
     {
@@ -42,216 +252,6 @@
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
         "checksum": "0c01b47a48e97a90e52b2f75b87fc7594a6f2ffd1a00456483852430c55f018a"
-      }
-    },
-    {
-      "id": "rss-521d19848a93",
-      "category": "GEAR",
-      "titleEn": "The Cheapest Golf Glove We Tested Beat Half Of The Premium Field",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-26",
-      "url": "https://mygolfspy.com/news-opinion/the-cheapest-golf-glove-we-tested-beat-half-of-the-premium-field/",
-      "titleZh": "MyGolfSpy 测试：最便宜手套表现超越半数高端款",
-      "summaryZh": "在 MyGolfSpy 进行的 2026 年高尔夫手套测试中，一款售价低于 25 美元的经济型手套表现优异。该手套的实测成绩击败了 29 款被定义为“高端”（单价 25 美元或以上）手套中的近半数产品。",
-      "keyTakeaway": "球友启示：选杆不必盲目追求高价，性价比之选往往能带来惊喜的实战体验。",
-      "tags": [
-        "球具评测",
-        "高尔夫手套",
-        "MyGolfSpy"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "322828c966decbbfdc7fed0eb7700c76785be12a8624b037340cd3d39be2c7bc"
-      }
-    },
-    {
-      "id": "rss-d5b3ce6beeaf",
-      "category": "GEAR",
-      "titleEn": "MyGolfSpy Wrapped: The Biggest Numbers From Our 2026 Golf Equipment Testing",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-25",
-      "url": "https://mygolfspy.com/news-opinion/mygolfspy-wrapped-the-biggest-numbers-from-our-2026-golf-equipment-testing/",
-      "titleZh": "MyGolfSpy 2026 球具测试年度数据大盘点",
-      "summaryZh": "在 MyGolfSpy 的测试期间，每一次击球均被记录并计算。团队现已完成 2026 款球具的测试分析，并将结果拆解为易于理解的信息，同时已着手进行 2027 年新款球具的测试工作。",
-      "keyTakeaway": "球友启示：专业机构的数据积累告诉我们，选杆时不必盲目追求最新参数，扎实的基础数据比花哨的宣传更能指导实战。",
-      "tags": [
-        "球具评测",
-        "MyGolfSpy",
-        "年度盘点"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "57075c7533dae6b7ca1d38b00be38092b3ea392534b4651da01e2140e5fc3f2d"
-      }
-    },
-    {
-      "id": "rss-46afe28f6a40",
-      "category": "GEAR",
-      "titleEn": "Scratch By 50: Do You Even Journal, Bro?",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-25",
-      "url": "https://mygolfspy.com/news-opinion/scratch-by-50-do-you-even-journal-bro/",
-      "titleZh": "五旬老将格雷厄姆·阿维尔的进阶日记：从 13 杆差到 6.2，他用笔记录挥杆蜕变",
-      "summaryZh": "高尔夫媒体人格雷厄姆·阿维尔今年刚满 50 岁，他放弃了购买摩托车或纹身等常规庆祝方式，转而投身于提升球技的挑战中。这位原本持杆指数为 13 的业余球手，通过系统性的自我记录与训练，已成功将成绩提升至 6.2 杆差。",
-      "keyTakeaway": "球友启示：无论年龄几何，坚持用笔记录每一次挥杆细节与心态变化，是突破瓶颈最踏实的路径。",
-      "tags": [
-        "业余进阶",
-        "球具评测",
-        "格雷厄姆·阿维尔"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "025c6553ab9c6473fba2dcf693d21fdd28ea9ec3cea988d19365ee666179d4cf"
-      }
-    },
-    {
-      "id": "rss-ac6091ee04ca",
-      "category": "PLAYERS",
-      "titleEn": "Third TGL season starts Sunday with Woods, McIlroy and others in action",
-      "source": "ESPN Golf",
-      "publishedAt": "2026-12-24",
-      "url": "https://www.espn.com/golf/story/_/id/50858957/third-tgl-season-tiger-woods-rory-mcilroy-others-action",
-      "titleZh": "TGL 第三赛季周日开幕，伍兹与麦克罗伊领衔出战",
-      "summaryZh": "TGL 高尔夫联赛第三赛季将于周日拉开帷幕，首场比赛由波士顿共同高尔夫俱乐部对阵底特律城高尔夫俱乐部，随后是朱庇特林克斯高尔夫俱乐部对阵洛杉矶高尔夫俱乐部。赛事将在 ESPN 和 ABC 播出。",
-      "keyTakeaway": "球友启示：顶级联赛的赛程安排提醒业余球友，关注赛事节奏与转播平台同样重要，保持对新技术的敏感度能提升观赛体验。",
-      "tags": [
-        "TGL",
-        "伍兹",
-        "麦克罗伊"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "099b700f7ef26fedaf41853b14db137419e849c1f33c1ca4842bac31b7d4fc08"
-      }
-    },
-    {
-      "id": "rss-75596707cf08",
-      "category": "LPGA",
-      "titleEn": "Wilson clutch again to lead New York to first WTGL title over Motor City",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-24",
-      "url": "https://www.skysports.com/golf/news/12176/13627176/wtgl-yana-wilson-delivers-another-clutch-putt-as-new-york-win-the-inaugural-title-with-victory-over-motor-city",
-      "titleZh": "威尔逊再显神威助纽约队首夺 WTGL 冠军",
-      "summaryZh": "雅娜·威尔逊再次贡献关键推杆，帮助纽约队在周三晚间以 7-3 的比分战胜底特律队，夺得首届 WTGL 锦标赛冠军。",
-      "keyTakeaway": "业余球友在逐洞赛或高压时刻，心态比技术更决定胜负，稳住呼吸往往能打出制胜一推。",
-      "tags": [
-        "WTGL",
-        "威尔逊",
-        "LPGA"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "a7c6583d5c911a56cc852cc2bdb5c7bf03aee313c3159cadabe6f9815da8b03e"
-      }
-    },
-    {
-      "id": "rss-134af89023d3",
-      "category": "PLAYERS",
-      "titleEn": "TGL is back this weekend! Line-ups, schedule and all you need to know",
-      "source": "Sky Sports Golf",
-      "publishedAt": "2026-12-24",
-      "url": "https://www.skysports.com/golf/news/12176/13624889/tgl-golf-2027-schedule-fixtures-results-and-how-to-watch-as-tiger-woods-rory-mcilroy-and-pga-tour-stars-feature",
-      "titleZh": "TGL 周末回归！伍兹与麦吉洛伊领衔，完整赛程及观赛指南",
-      "summaryZh": "2027 赛季 TGL 联赛本周六正式回归，老虎伍兹与罗里·麦克罗伊将重返赛场。所有比赛均将在 Sky Sports 进行直播，呈现科技融合的高尔夫对决。",
-      "keyTakeaway": "球友启示：关注赛事本身即可享受精彩，无需纠结于业余场地的设备差异。",
-      "tags": [
-        "TGL",
-        "伍兹",
-        "麦吉洛伊"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "708ccaa546e41e2c4fa44024c42acc10dd0f9162df9c6a076b53182a372cbecd"
-      }
-    },
-    {
-      "id": "rss-9666b4ead12c",
-      "category": "PLAYERS",
-      "titleEn": "I Switched To A Half Set For 5 Rounds This Winter. I've Never Scored Better",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-24",
-      "url": "https://www.golfmonthly.com/features/i-switched-to-a-half-set-for-5-rounds-this-winter-ive-never-scored-better",
-      "titleZh": "斯科蒂·舍夫勒冬季仅用七支球杆打满五轮，生涯奖金排名豁免资格未变但成绩显著提升",
-      "summaryZh": "在冬季的逐洞赛中，斯科蒂·舍夫勒尝试仅携带一支一号木、一支球道木、四支铁杆和两支挖起杆共七支球杆进行比赛。这种限制装备的练习方式让他感到解放，并显著改善了其得分表现。",
-      "keyTakeaway": "球友启示：精简球包能强迫你在实战中更精准地选择击球距离与落点，从而提升整体稳定性。",
-      "tags": [
-        "PLAYERS",
-        "斯科蒂·舍夫勒",
-        "选杆策略"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "6feb7417eb7c7b7bbdafbb7a8c4555a982f70b18578aeb1e986ad016918b83d6"
-      }
-    },
-    {
-      "id": "rss-9cd5e48a21ff",
-      "category": "PGA",
-      "titleEn": "Tiger Woods Opens Door To More Active 2027 By Using One-Time PGA Tour Exemption",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-24",
-      "url": "https://www.golfmonthly.com/news/tiger-woods-career-money-exemption-pga-tour",
-      "titleZh": "伍兹启用生涯奖金豁免，为活跃征战 2027 赛季预留空间",
-      "summaryZh": "15 次大满贯得主泰格·伍兹选择使用其职业生涯奖金排名前 25 位的豁免资格，以保留在即将到来的赛季参加 PGA 巡回赛的资格。此举旨在为其未来更积极的参赛计划保留可能性，但获得该资格并不等同于确认最终参赛名单。",
-      "keyTakeaway": "球友启示：对于业余高手而言，合理评估自身状态与赛程密度同样重要，懂得适时‘留力’或许比盲目硬拼更能延长运动生涯的巅峰期。",
-      "tags": [
-        "PGA 巡回赛",
-        "泰格·伍兹",
-        "赛事资格"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "c2a73bf8cac71fa853233ca786b00955d72937ad591a5948970eb935dc3e7520"
-      }
-    },
-    {
-      "id": "rss-97606a1df1d2",
-      "category": "LPGA",
-      "titleEn": "Has The WTGL Just Revolutionised Women’s Golf Forever?",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-24",
-      "url": "https://www.golfmonthly.com/features/has-the-wtgl-just-revolutionised-womens-golf-forever",
-      "titleZh": "WTGL 首秀能否永久重塑女子高尔夫？快赛制与麦克风球员成变革焦点",
-      "summaryZh": "WTGL 以快速比洞赛、佩戴麦克风的球员及竞技场级娱乐体验亮相，其首秀或将成为女子高尔夫的终极变革者。媒体深入解析了该赛事在提升观赏性与商业价值方面的潜力。",
-      "keyTakeaway": "球友启示：当职业赛场开始像电竞赛事一样紧凑且透明时，业余爱好者或许也该尝试用更短的时间、更直接的交流来享受击球的纯粹乐趣。",
-      "tags": [
-        "WTGL",
-        "女子高尔夫",
-        "比洞赛"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "116107b2348b8b64ee83d0694835e8a901728400acc15227ef65241667710d0f"
-      }
-    },
-    {
-      "id": "rss-73c80e882470",
-      "category": "LPGA",
-      "titleEn": "WTGL Full Prize Money Breakdown 2026: How Much Did Each Team Earn?",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-24",
-      "url": "https://www.golfmonthly.com/news/wtgl-full-prize-money-breakdown-payout-2026",
-      "titleZh": "WTGL 首季奖金全解析：纽约与底特律激战索非杯",
-      "summaryZh": "世界高尔夫联赛（WTGL）首届赛季于周三落幕，各队奖金分配出炉。最终纽约队与底特律队在索非杯争夺中展开激烈对决，大奖赛奖金随之发放。",
-      "keyTakeaway": "球友启示：团队对抗模式让业余四人组也能体验职业赛场的高压决策与资源调配乐趣。",
-      "tags": [
-        "WTGL",
-        "LPGA",
-        "赛事"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "3e94191161d16251bc54f855758cd599918cbe9bcfd22fccb4e48077d633f826"
       }
     }
   ]
