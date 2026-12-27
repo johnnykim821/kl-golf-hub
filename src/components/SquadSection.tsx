@@ -13,14 +13,11 @@ import {
   Trash2,
   Save,
 } from 'lucide-react';
-import type { CustomAvatarConfig } from '../data/avatarConfig';
 import {
   NONE_EQUIPMENT_ID,
   findEquipmentItem,
   resolveMemberBag,
-  type MemberBagConfig,
 } from '../data/equipmentCatalog';
-import { EquipmentBagModal } from './EquipmentBagModal';
 import { WeeklyScoreDialog, type WeeklyDraft } from './WeeklyScoreDialog';
 import { archive, clubCards, monday } from '../utils/club';
 import { careerMedals } from '../utils/careerMedals';
@@ -63,6 +60,7 @@ interface SquadSectionProps {
   linkedWeek:string;
   onNavigate:(id:string)=>void;
   onLogout:()=>void;
+  onOpenBag: (member: CoreMemberId) => void;
   onScoreDraftChange: (dirty: boolean) => void;
 }
 
@@ -76,6 +74,7 @@ export function SquadSection({
   onOpenAuth,
   onRefreshState,
   ready=true, page='home', linkedWeek='', onNavigate, onLogout,
+  onOpenBag: openBagFor,
   onScoreDraftChange,
 }: SquadSectionProps) {
   const [cycle, setCycle] = useState(() => bookingCycle());
@@ -129,40 +128,6 @@ export function SquadSection({
   const [savingPb, setSavingPb] = useState(false);
 
   const [feedback, setFeedback] = useState<string | null>(null);
-
-  // 7-Member Equipment Bag (WITB) Modal State
-  const [localBags, setLocalBags] = useState<Record<string, Partial<MemberBagConfig>>>({});
-  const [bagModalOpen, setBagModalOpen] = useState(false);
-  const [bagModalPlayerId, setBagModalPlayerId] = useState<CoreMemberId>('jmh');
-
-  const mergedBags = useMemo(
-    () => ({
-      ...((syncState.bags as Record<string, Partial<MemberBagConfig>> | undefined) ?? {}),
-      ...localBags,
-    }),
-    [syncState.bags, localBags],
-  );
-
-  const openBagFor = (memberId: CoreMemberId) => {
-    setBagModalPlayerId(memberId);
-    setBagModalOpen(true);
-  };
-
-  const handleBagSaved = (
-    playerId: CoreMemberId,
-    bag: MemberBagConfig,
-    scope: 'cloud' | 'local',
-  ) => {
-    setLocalBags((prev) => ({ ...prev, [playerId]: bag }));
-    flash(
-      scope === 'cloud'
-        ? `🎒 已将 ${playerId.toUpperCase()} 的专属装备库同步到云端！`
-        : `🎒 已在本机保存 ${playerId.toUpperCase()} 的装备库（登录后可云端同步）`,
-    );
-    if (scope === 'cloud') {
-      void onRefreshState();
-    }
-  };
 
   useEffect(() => {
     try {
@@ -1387,7 +1352,7 @@ export function SquadSection({
                 .map((m, i) => {
                   const cult = getMemberCultivation(m.id, m.pb);
                   const medals = club.awards.filter(h=>h.ids.includes(m.id));
-                  const bag = resolveMemberBag(m.id, mergedBags);
+                  const bag = resolveMemberBag(m.id, syncState.bags);
                   const driver = findEquipmentItem('driver',bag.driver);
                   return <div key={m.id} className="rounded-xl border border-green-950/10 bg-[#FCFBF8]">
                     <button type="button" onClick={()=>{setSelectedMemberId(m.id);onNavigate('trends');}}
@@ -1455,17 +1420,6 @@ export function SquadSection({
             </div>
           </div>
       )}
-      {/* 7-Member Equipment Bag Modal */}
-      <EquipmentBagModal
-        isOpen={bagModalOpen}
-        initialPlayerId={bagModalPlayerId}
-        loggedInMemberId={myMemberId}
-        memberStats={syncState.memberStats}
-        avatarsMap={syncState.avatars as Record<string, Partial<CustomAvatarConfig>> | undefined}
-        bagsMap={mergedBags}
-        onClose={() => setBagModalOpen(false)}
-        onSaved={handleBagSaved}
-      />
     </section>
   );
 }

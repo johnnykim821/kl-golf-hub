@@ -45,10 +45,21 @@ const news = render('NewsSection', {
 });
 assert.match(news, /搜索新闻.*消息0.*消息7.*加载更多/s);
 assert.doesNotMatch(news, /消息8|速报详情/);
-const tours = render('RankingsSection', { data: api.tours, onIndoor() {}, onOpenAuth() {} });
+const tours = render('RankingsSection', {
+  data: api.tours,
+  onIndoor() {},
+  onOpenAuth() {},
+  onNavigate() {},
+});
+assert.match(tours, /室内模拟.*我的关注.*球员资料库.*观赛中心/s);
 assert.match(tours, /室内模拟.*世界排名.*赛程.*赛果/s);
 assert.doesNotMatch(tours, /搜索世界排名|id="rankings-sec-standings"/);
-const gear = render('GearEncyclopediaSection');
+const gear = render('GearEncyclopediaSection', { onOpenBag() {} });
+assert.match(gear, /球具装备百科.*球友球包/s);
+assert.match(
+  render('GearEncyclopediaSection', { currentUser: { squadMemberId: 'adx' }, onOpenBag() {} }),
+  /我的球包/,
+);
 assert.match(gear, /装备查询.*新品速递.*搜索装备.*筛选.*加载更多装备/s);
 assert.doesNotMatch(gear, /gear-releases-section|全部品牌/);
 assert.equal((gear.match(/技术详情/g) || []).length, 12);

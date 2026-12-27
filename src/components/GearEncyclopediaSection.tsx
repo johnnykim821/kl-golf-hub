@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  Briefcase,
   ExternalLink,
   Filter,
   Search,
@@ -161,10 +162,12 @@ function ForgivenessStars({ score }: { score: number }) {
 
 interface GearEncyclopediaSectionProps {
   currentUser?: AuthUser | null;
+  onOpenBag?: () => void;
 }
 
 export function GearEncyclopediaSection({
   currentUser = null,
+  onOpenBag,
 }: GearEncyclopediaSectionProps = {}) {
   const [sectionMode, setSectionMode] = useState<'clubs' | 'shafts' | 'shoes' | 'tech'>('clubs');
 
@@ -437,7 +440,20 @@ export function GearEncyclopediaSection({
   }
   return (
     <div className="space-y-3">
-      <h2 className="text-xl font-bold text-[#0E3B2B]">球具装备百科</h2>
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-xl font-bold text-[#0E3B2B]">球具装备百科</h2>
+        {onOpenBag && (
+          <button
+            type="button"
+            onClick={onOpenBag}
+            aria-haspopup="dialog"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-[#C59B42]/45 bg-[#FAF7EE] px-3 text-sm font-bold text-[#785918]"
+          >
+            <Briefcase size={16} aria-hidden />
+            {currentUser?.squadMemberId ? '我的球包' : '球友球包'}
+          </button>
+        )}
+      </div>
       <ChannelTabs
         label="装备频道"
         items={

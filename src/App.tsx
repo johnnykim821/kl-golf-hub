@@ -30,6 +30,7 @@ import type {
   BukitJalilData,
   ClubSyncState,
   CoursesData,
+  CoreMemberId,
   NewsData,
   RankingsData,
   SquadData,
@@ -43,12 +44,13 @@ import { SquadSection } from './components/SquadSection';
 import { GolfGameSection } from './components/GolfGameSection';
 import { RankingsSection } from './components/RankingsSection';
 import { IndoorSection } from './components/IndoorSection';
+import { EquipmentBagModal } from './components/EquipmentBagModal';
 import { GearEncyclopediaSection } from './components/GearEncyclopediaSection';
 import { AdminUsersSection } from './components/AdminUsersSection';
 import { AdminAnalyticsSection } from './components/AdminAnalyticsSection';
 import { AuthModal } from './components/AuthModal';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
-import { useClubNavigation, type TabId } from './utils/clubNavigation';
+import { mobileChannel, useClubNavigation, type TabId } from './utils/clubNavigation';
 import {
   STORAGE_MODE,
   fetchClubSyncState,
@@ -86,6 +88,17 @@ export default function App() {
 
   const refreshSequence = useRef(0);
   const [scoreDraftOpen, setScoreDraftOpen] = useState(false);
+  const [bagPlayer, setBagPlayer] = useState<CoreMemberId | null>(null);
+  const [bagNotice, setBagNotice] = useState('');
+  useEffect(() => {
+    if (!bagNotice) return;
+    const timer = window.setTimeout(() => setBagNotice(''), 3500);
+    return () => window.clearTimeout(timer);
+  }, [bagNotice]);
+  useEffect(() => {
+    setBagNotice('');
+    setBagPlayer(null);
+  }, [activeTab, page, currentUser?.id]);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -137,6 +150,22 @@ export default function App() {
     }
   }, []);
 
+  const clubReady = syncState !== EMPTY_SYNC_STATE && sessionReady;
+  function openBag(player: CoreMemberId) {
+    if (!clubReady) {
+      if (syncFailed) void refreshClubState();
+      setBagNotice('正在同步球包，请稍后再试。');
+      return;
+    }
+    setBagNotice('');
+    setBagPlayer(player);
+  }
+  function bagSaved(id: CoreMemberId, bag: MemberBagConfig, scope: 'cloud' | 'local') {
+    setSyncState((prev) => ({ ...prev, bags: { ...prev.bags, [id]: { ...bag } } }));
+    setBagNotice(id.toUpperCase() + (scope === 'cloud' ? ' 的球包已同步到云端' : ' 的球包已保存至本机'));
+    if (scope === 'cloud') void refreshClubState();
+  }
+
   const activeTabRef = useRef<TabId>(activeTab);
   activeTabRef.current = activeTab;
   const currentUserRef = useRef<AuthUser | null>(currentUser);
@@ -150,7 +179,7 @@ export default function App() {
     reloading: reloadingSite,
     reloadNow,
   } = useAutoAppUpdate({
-    isBusy: activeTab === 'game' || authModalOpen || scoreDraftOpen,
+    isBusy: activeTab === 'game' || authModalOpen || !!bagPlayer || scoreDraftOpen,
     onTabResume: () => {
       void refreshClubState();
       // Count returning mobile/background tab visits after >= 10 min away
@@ -460,7 +489,10 @@ export default function App() {
           )}
           {visited.has('gear') && (
             <Activity mode={activeTab === 'gear' ? 'visible' : 'hidden'}>
-              <GearEncyclopediaSection currentUser={currentUser} />
+              <GearEncyclopediaSection
+                currentUser={currentUser}
+                onOpenBag={() => openBag(currentUser?.squadMemberId ?? 'jmh')}
+              />
             </Activity>
           )}
           {visited.has('courses') && (
@@ -495,7 +527,8 @@ export default function App() {
           {(activeTab === 'squad' || activeTab === 'more') && (
             <SquadSection
               key={currentUser?.id ?? 'guest'}
-              ready={syncState !== EMPTY_SYNC_STATE && sessionReady}
+              ready={clubReady}
+              onOpenBag={openBag}
               page={activeTab === 'more' ? 'more' : page}
               linkedWeek={week}
               onNavigate={setActiveTab}
@@ -542,8 +575,7 @@ export default function App() {
         className="mobile-bar fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-green-950/10 bg-white shadow-[0_-4px_20px_#0E3B2B09] lg:hidden"
       >
         {mobileTabs.map(({ id, icon: Icon, shortLabel }) => {
-          const selected =
-            id === activeTab || (id === 'more' && !mobileTabs.some((t) => t.id === activeTab));
+          const selected = id === mobileChannel(activeTab);
           return (
             <button
               key={id}
@@ -572,6 +604,27 @@ export default function App() {
         </div>
       </footer>
 
+      {bagPlayer && (
+        <EquipmentBagModal
+          isOpen
+          initialPlayerId={bagPlayer}
+          loggedInMemberId={currentUser?.squadMemberId ?? null}
+          memberStats={syncState.memberStats}
+          avatarsMap={syncState.avatars as Record<string, Partial<CustomAvatarConfig>> | undefined}
+          bagsMap={syncState.bags}
+          onClose={() => setBagPlayer(null)}
+          onSaved={bagSaved}
+        />
+      )}
+      {bagNotice && (
+        <p
+          role="status"
+          className="pointer-events-none fixed inset-x-4 top-20 z-50 mx-auto max-w-md rounded-xl bg-[#0E3B2B] p-3 text-center text-sm text-white shadow-lg"
+        >
+          {bagNotice}
+        </p>
+      )}
+
       {/* Auth Modal */}
       <AuthModal
         isOpen={authModalOpen}
@@ -584,7 +637,7 @@ export default function App() {
 
       {/* Global Floating Scroll-To-Top Button (iOS Safari VisualViewport Top-Anchored, Zero Mid-Screen Drift) */}
       <ScrollToTopButton
-        visible={showScrollTop && !authModalOpen}
+        visible={showScrollTop && !authModalOpen && !bagPlayer}
         extraBottomOffset={activeTab === 'game'}
         onClick={handleScrollToTop}
       />

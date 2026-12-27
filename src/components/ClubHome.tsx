@@ -14,7 +14,6 @@ import {
   Flame,
   Gamepad2,
   Goal,
-  Landmark,
   Map,
   Medal,
   MonitorPlay,
@@ -28,6 +27,7 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react';
+import { ClubMenuGroups, clubMenu, moreMenu, results, type Group } from './ClubMenuGroups';
 import { ClubShortcuts, type Shortcut } from './ClubShortcuts';
 import { clubPages, type ClubPage } from '../utils/clubNavigation';
 import type { AuthUser, SquadMember } from '../types';
@@ -52,7 +52,7 @@ const tools: Record<string, [string, LucideIcon]> = {
   honors: ['本月荣誉', Award],
   career: ['生涯荣誉', Medal],
   finals: ['历届总决赛', Trophy],
-  bag: ['装备库', Briefcase],
+  bag: ['我的球包', Briefcase],
   profile: ['个人中心', CircleUserRound],
   courses: ['KL 球场', Map],
   'bukit-jalil': ['主场18洞', Flag],
@@ -64,7 +64,6 @@ const tools: Record<string, [string, LucideIcon]> = {
   pb: ['编辑 PB', Pencil],
   'admin-users': ['用户管理', Shield],
   'admin-analytics': ['访问统计', ChartNoAxesCombined],
-  all: ['全部功能', Landmark],
 };
 export const defaults = [
   'score',
@@ -77,8 +76,9 @@ export const defaults = [
   'report',
 ];
 const items: Shortcut[] = Object.entries(tools)
-  .filter(([id]) => !['pb', 'admin-users', 'admin-analytics', 'all'].includes(id))
+  .filter(([id]) => !['pb', 'admin-users', 'admin-analytics'].includes(id))
   .map(([id, [label, icon]]) => ({ id, label, icon }));
+const previewItems = items.map((item) => (item.id === 'bag' ? { ...item, label: '球友球包' } : item));
 export function readShortcuts(key: string) {
   if (typeof window === 'undefined') return defaults;
   try {
@@ -96,17 +96,13 @@ export function readShortcuts(key: string) {
   return defaults;
 }
 
-type Group = [string, string[]];
-const results: Group[] = [
-  ['球友战绩', ['trends', 'leaderboard', 'duel', 'growth']],
-  ['本周看点', ['report', 'challenge', 'prediction']],
-  ['荣誉与回忆', ['honors', 'career', 'year', 'finals']],
-];
-const extras: Group[] = [
-  ['球场与攻略', ['courses', 'bukit-jalil']],
-  ['职业赛事', ['following', 'players', 'watch']],
-  ['模拟与娱乐', ['gtour', 'game']],
-];
+const trophyTools: typeof tools = {
+  ...tools,
+  honors: [clubPages.honors, Award],
+  career: [clubPages.career, Medal],
+  finals: [clubPages.finals, Trophy],
+};
+const previewTools: typeof tools = { ...tools, bag: ['球友球包', Briefcase] };
 type UserProps = { user: AuthUser | null; profile?: SquadMember | null; open: (id: string) => void };
 export function ClubDirectory({
   page,
@@ -120,22 +116,14 @@ export function ClubDirectory({
   onLogin: () => void;
   onLogout: () => void;
 }) {
-  const personal: Group = ['个人与设置', ['profile', 'records', 'all']];
   const menus: Partial<Record<typeof page, Group[]>> = {
-    all: [
-      ['球局与练习', ['booking', 'score', 'range', 'bag']],
-      ['常用中心', ['records', 'profile', 'trophies']],
-      ...results,
-      ['职业赛事', ['following', 'players', 'watch']],
-      ['球场与娱乐', ['courses', 'bukit-jalil', 'gtour', 'game']],
-    ],
+    all: clubMenu,
     records: [['下场记录', ['score', 'booking']], ...results],
     trophies: [['荣誉收藏', ['honors', 'career', 'year', 'finals']]],
-    more: [...extras, personal],
+    more: moreMenu,
     profile: [
-      ['职业赛事', ['following', 'players', 'watch']],
-      ['我的档案', profile ? ['pb', 'growth', 'bag', 'range'] : ['bag', 'range']],
-      ['查看战绩', ['records', 'trophies', 'year', 'all']],
+      ['我的档案', profile ? ['pb', 'bag', 'growth'] : ['bag']],
+      ['战绩与关注', ['records', 'trophies', 'following']],
       ...(user?.squadMemberId === 'jmh' ? [['管理', ['admin-users', 'admin-analytics']] as Group] : []),
     ],
   };
@@ -147,7 +135,7 @@ export function ClubDirectory({
     <div className="mx-auto max-w-4xl space-y-3">
       <h2 className="py-1 text-xl font-bold text-[#0E3B2B]">{title}</h2>
       {page === 'profile' && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0E3B2B] p-4 text-white">
+        <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#0E3B2B] p-4 text-white">
           <div className="min-w-0 break-all">
             <h3 className="text-lg font-bold">{profile?.name ?? user?.username ?? '访客'}</h3>
             <p className="mt-1 text-sm text-[#F5DC93]">
@@ -162,47 +150,18 @@ export function ClubDirectory({
           <button
             type="button"
             onClick={user ? onLogout : onLogin}
-            className="rounded-xl border border-white/30 p-3 text-sm"
+            className="shrink-0 rounded-xl border border-white/30 p-3 text-sm"
           >
             {user ? '退出登录' : '登录'}
           </button>
         </div>
       )}
-      <div className="grid items-start gap-3 sm:grid-cols-2">
-        {groups.map(([name, ids]) => (
-          <section key={name} className="rounded-2xl border border-[#0E3B2B]/10 bg-white px-4 py-2">
-            <h3 className="py-2 text-sm font-bold text-[#85601C]">{name}</h3>
-            <div className={compact ? 'grid grid-cols-2 gap-x-2' : ''}>
-              {ids.map((id) => {
-                const [label, Icon] = tools[id];
-                return (
-                  <button
-                    type="button"
-                    key={id}
-                    onClick={() => open(id)}
-                    className={
-                      'flex min-h-11 w-full items-center border-t border-[#0E3B2B]/8 text-left font-semibold text-[#0E3B2B] hover:bg-green-50 ' +
-                      (compact ? 'gap-1.5 text-[13px]' : 'gap-3 text-sm')
-                    }
-                  >
-                    <Icon size={18} />
-                    {compact
-                      ? label
-                      : id === 'honors'
-                        ? '本月荣誉殿堂'
-                        : id === 'career'
-                          ? '生涯荣誉殿堂'
-                          : id === 'finals'
-                            ? '2026 年终总决赛'
-                            : label}
-                    {!compact && <ChevronRight size={16} className="ml-auto text-[#83958C]" />}
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        ))}
-      </div>
+      <ClubMenuGroups
+        groups={groups}
+        tools={page === 'trophies' ? trophyTools : user?.squadMemberId ? tools : previewTools}
+        compact={compact}
+        open={open}
+      />
     </div>
   );
 }
@@ -287,7 +246,7 @@ export function ClubHome({
       </div>
       <div className="space-y-3 lg:row-span-1">
         <ClubShortcuts
-          items={items}
+          items={user?.squadMemberId ? items : previewItems}
           selected={selected}
           defaults={defaults}
           onSave={save}

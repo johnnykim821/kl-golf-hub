@@ -20,7 +20,7 @@ export const siteTabs = [
 export type TabId = (typeof siteTabs)[number];
 export const clubPages = {
   home: '球友',
-  all: '全部功能',
+  all: '球友功能',
   records: '战绩中心',
   profile: '个人中心',
   booking: '周六球局',
@@ -38,6 +38,12 @@ export const clubPages = {
   career: '生涯荣誉殿堂',
   finals: '2026 年终总决赛',
 };
+// Mobile child pages belong to their primary channel even when launched from shortcuts.
+export function mobileChannel(tab: TabId) {
+  if (tab === 'gtour' || tab === 'watch' || tab === 'players' || tab === 'following') return 'rankings';
+  if (tab === 'squad' || tab === 'news' || tab === 'rankings' || tab === 'gear') return tab;
+  return 'more';
+}
 export type ClubPage = keyof typeof clubPages;
 export function route(hash: string): { tab: TabId; page: ClubPage; week: string; courseId?: string } {
   const key = hash.replace(/^#/, '');
