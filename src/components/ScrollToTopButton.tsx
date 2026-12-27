@@ -108,14 +108,14 @@ export function ScrollToTopButton({
     isMobile && coords
       ? {
           position: 'fixed',
-          top: `${coords.top}px`,
+          top: `calc(${coords.top}px - var(--mobile-bar))`,
           left: `${coords.left}px`,
           zIndex: 45,
         }
       : {
           position: 'fixed',
           right: '20px',
-          bottom: extraBottomOffset ? '84px' : '24px',
+          bottom: extraBottomOffset ? 'calc(84px + var(--mobile-bar))' : 'calc(24px + var(--mobile-bar))',
           zIndex: 45,
         };
 

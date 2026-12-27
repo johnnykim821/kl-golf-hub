@@ -15,7 +15,7 @@ const { outputFiles } = await build({
       export * from './src/utils/season';
       export { artwork } from './src/utils/medalArtwork';
       export { CareerHall } from './src/components/CareerHall';
-      export { ClubHome } from './src/components/ClubHome';
+      export { ClubDirectory } from './src/components/ClubHome';
     `,
   },
   bundle: true,
@@ -35,7 +35,7 @@ new Function('module', 'exports', 'require', outputFiles[0].text)(
 );
 
 const {
-  clubCards, report, monday, careerMedals, medalTitle, medalDate, artwork, CareerHall, ClubHome,
+  clubCards, report, monday, careerMedals, medalTitle, medalDate, artwork, CareerHall, ClubDirectory,
   encodeEaglesInNote, parseEaglesFromNote, stripEaglesTag,
   encodeScoreExtrasInNote, parseScoreExtrasFromNote, stripScoreExtrasTags,
   seasonFinalsDate, seasonOpenerDate, seasonOfDate, activeSeason, seasonStatusTag,
@@ -304,7 +304,7 @@ for (const sample of artworkSamples) {
   }
 }
 
-// 8. SSR render checks for upgraded CareerHall and 8-entry ClubHome
+// 8. SSR render checks for upgraded CareerHall and honors directory
 assert.equal(medalTitle('score', 90), '破九大侠');
 assert.equal(medalTitle('birdies', 1), '雏鸟展翅');
 assert.equal(medalTitle('pars', 18), '十八罗汉');
@@ -318,19 +318,7 @@ assert.match(hallHtml, /赛事限定/);
 assert.match(hallHtml, /普通/);
 assert.match(hallHtml, /神话/);
 
-const homeHtml = render(ClubHome, {
-  greeting: '欢迎',
-  summary: '测试',
-  booking: '周六',
-  action: '查看',
-  onBooking: () => {},
-  teasers: {
-    growth: 'a', prediction: 'b', year: 'c', challenge: 'd',
-    duel: 'e', report: 'f', honors: 'g', career: '七大武林成就 · 五级稀有度',
-  },
-  active: null,
-  onTab: () => {},
-});
+const homeHtml = render(ClubDirectory, { page:'trophies',user:null });
 assert.match(homeHtml, /本月荣誉殿堂/);
 assert.match(homeHtml, /生涯荣誉殿堂/);
 

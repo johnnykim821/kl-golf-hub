@@ -41,6 +41,9 @@ import { bookingCycle, weeklyDates } from '../utils/bookingDates';
 import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
 
 interface SquadBookingPanelProps {
+  compact?: boolean;
+  open?: (id:string)=>void;
+  cards?: Pick<import('../utils/club').Card, 'playerId'|'date'|'group'|'course'>[];
   cycle?: ReturnType<typeof bookingCycle>;
   chosenDate?: string;
   setSelectedDate?: (date: string) => void;
@@ -95,7 +98,18 @@ const RSVP_META: Record<
   },
 };
 
+export function weeklyPrefill(date:string, record?:WeeklyBookingRecord) {
+  const partners = record?.editStatus==='synced' ? record.selectedPartners : [];
+  const note = [
+    record?.teeTime,
+    record?.teeBox && 'Tee ' + record.teeBox,
+    partners.length ? '同组: ' + ['jmh', ...partners].join('/').toUpperCase() : '',
+  ].filter(Boolean).join(' · ');
+  return {date, course:record?.courseName || 'Bukit Jalil', note};
+}
+
 export function SquadBookingPanel({
+  compact, open, cards = [],
   cycle = bookingCycle(), chosenDate = cycle.defaultSat, setSelectedDate,
   members,
   weeklyBookings,
@@ -266,7 +280,7 @@ export function SquadBookingPanel({
       await saveBookingRsvp(
         selectedDate,
         status,
-        targetId ? activeRecord.signups[targetId]?.note ?? '' : myNote,
+        targetId || compact ? activeRecord.signups[effectiveTarget]?.note ?? '' : myNote,
         effectiveTarget,
       );
       await onRefreshState();
@@ -433,21 +447,7 @@ export function SquadBookingPanel({
     }
   };
 
-  const openScorecard = () => {
-    const teammates = activeFlightIds.map((id) => id.toUpperCase()).join('/');
-    const slotNote = [
-      activeRecord.teeTime ? `${activeRecord.teeTime}` : '',
-      activeRecord.teeBox ? `Tee ${activeRecord.teeBox}` : '',
-      isSynced && activeFlightIds.length > 1 ? `同组: ${teammates}` : '',
-    ]
-      .filter(Boolean)
-      .join(' · ');
-    onPrefillRound({
-      date: selectedDate,
-      course: activeRecord.courseName || 'Bukit Jalil',
-      note: slotNote,
-    });
-  };
+  const openScorecard = () => onPrefillRound(weeklyPrefill(selectedDate,activeRecord));
 
   const scoreLauncher = (myMemberId || !currentUser) && (
     <div className="mt-4">
@@ -460,6 +460,44 @@ export function SquadBookingPanel({
       )}
     </div>
   );
+
+  if (compact && open) {
+    const inFlight = !!myMemberId && isSynced && activeFlightIds.includes(myMemberId);
+    const scoreDay = today >= selectedDate;
+    const rsvp = myExistingSignup?.status;
+    const status = isFinished ? '已完赛' : inFlight ? '已入组' : rsvp ? {in:'已报名',maybe:'待定',out:'已请假'}[rsvp] : '';
+    const ids = [...activeFlightIds].sort().join('/');
+    const count = activeFlightIds.filter(id=>cards.some(c=>c.playerId===id && c.date===selectedDate &&
+      c.course.trim()===(activeRecord.courseName || 'Bukit Jalil').trim() && c.group.endsWith('|'+ids))).length;
+    return <section className="rounded-2xl border border-[#C59B42]/40 bg-white px-4 pb-3 shadow-xs">
+      <button type="button" onClick={()=>open('booking')} className="flex min-h-11 w-full items-center justify-between gap-1 text-left text-sm font-bold text-[#0E3B2B]">
+        <span className="flex items-center gap-1.5"><Flag size={16} className="text-[#A87C1F]"/>周六球局</span>
+        <span className="text-xs font-medium text-[#785918]">{isSynced?'查看阵容':'查看详情'} ›</span>
+      </button>
+      <div className="flex flex-wrap items-center justify-between gap-1">
+        <p className="text-base font-bold text-[#0E3B2B]">{selectedDate.slice(5).replace('-','/')} · {activeRecord.courseName || 'Bukit Jalil'}</p>
+        <b className="text-sm tabular-nums text-[#0E3B2B]">{activeRecord.teeTime || '时间待定'}</b>
+      </div>
+      <div className="my-2 flex flex-wrap justify-between gap-1 text-xs text-[#536759]">
+        <span>{isSynced ? activeFlightIds.join(' · ').toUpperCase() : '已报名 '+signedInIds.length+' 人'}</span>
+        <span>{status}{scoreDay && isSynced && ' · 已交卡 '+count+'/'+activeFlightIds.length}</span>
+      </div>
+      {scoreDay ? <div className={'grid gap-2 '+(myMemberId?'grid-cols-2':'')}>
+        {myMemberId && <button type="button" aria-haspopup="dialog" onClick={openScorecard} className="min-h-11 rounded-xl bg-[#0E3B2B] text-sm font-semibold text-white">完赛录成绩</button>}
+        <button type="button" onClick={()=>open(isFinished?'report':'booking')} className="min-h-11 rounded-xl bg-[#F1F6F2] text-sm font-semibold text-[#0E3B2B]">{isFinished?'查看战报':'本场详情'}</button>
+      </div> : myMemberId && !isSynced ? <div className="grid grid-cols-3 gap-2">
+        {(['in','maybe','out'] as const).map(st=><button key={st} type="button" disabled={!!savingRsvpKey}
+          aria-pressed={st===rsvp} onClick={()=>void handleRsvp(st)}
+          className={'min-h-11 rounded-xl border text-sm font-bold disabled:opacity-60 '+(st===rsvp?'border-[#0E3B2B] bg-[#0E3B2B] text-white':'border-green-950/15 text-[#0E3B2B]')}>
+          {savingRsvpKey===myMemberId+':'+st?'保存中':({in:'参加',maybe:'待定',out:'请假'})[st]}
+        </button>)}
+      </div> : <button type="button" onClick={()=>!currentUser ? onOpenAuth('login') : open(isSynced?'prediction':'booking')}
+        className="min-h-11 w-full rounded-xl bg-[#0E3B2B] text-sm font-bold text-white">
+        {!currentUser?'登录查看球局':isSynced?'趣味预测':'为球友助威'}
+      </button>}
+      {scoreNotice?.date===selectedDate && <p className="mt-2 text-sm" role="status">{scoreNotice.message}</p>}
+    </section>;
+  }
 
   if (isFinished) {
     return (

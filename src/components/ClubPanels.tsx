@@ -1,16 +1,17 @@
 import { CareerHall } from './CareerHall';
 import { useEffect, useState } from 'react';
-import { Award, Copy, Trophy, X } from 'lucide-react';
+import { Award, Copy, Trophy } from 'lucide-react';
 import type { AuthUser, ClubSyncState, SquadMember } from '../types';
 import { bookingCycle } from '../utils/bookingDates';
 import { challenge, duel, monday, names, recent, report, reportWeek, shift, weekLabel, type archive, type Card, type Honor } from '../utils/club';
-import { scrollToElementBelowHeader } from '../utils/scrollToElement';
+
 import { GrowthArchive } from './GrowthArchive';
 import { Predictions } from './ClubExtras';
-import { fixture } from '../utils/clubExtras';
-import { ClubHome, type ClubTab } from './ClubHome';
+
+import type { ClubPage } from '../utils/clubNavigation';
+import { ChampionshipLink } from './FinalsArchive';
 import { publicCards } from '../utils/mastersFinals';
-import { activeSeason, seasonOfDate, seasonStatusTag } from '../utils/season';
+import { activeSeason } from '../utils/season';
 
 const selectStyle = 'min-w-0 max-w-full rounded-lg border border-[#14533C]/25 bg-white p-2 text-sm font-semibold';
 const hint = 'text-xs leading-relaxed text-[#52695D]';
@@ -122,98 +123,41 @@ function HonorPanel({ awards, ids, month, me }: { awards: Honor[]; ids: string[]
 interface Props {
   user: AuthUser | null; members: SquadMember[]; state: ClubSyncState; club: ReturnType<typeof archive>;
   onLogin:()=>void;
-  cycle: ReturnType<typeof bookingCycle>; onBooking: () => void;
+  cycle: ReturnType<typeof bookingCycle>;
+  active:ClubPage|'more'; linkedWeek:string; open:(id:string)=>void;
 }
-export function ClubPanels({ user, members, state, club, cycle, onBooking, onLogin }: Props) {
-  const linkedWeek = () => typeof window === 'undefined' ? '' : reportWeek(window.location.hash);
-  const [active, setActive] = useState<ClubTab | null>(() => linkedWeek() ? 'report' : null);
+export function ClubPanels({ user, members, state, club, cycle, active, linkedWeek, open, onLogin }: Props) {
+  const [challengeWeek,setChallengeWeek] = useState('');
   const [chosenWeek,setWeek] = useState(linkedWeek);
-  useEffect(() => {
-    function openReport() {
-      const w = linkedWeek();
-      if (!w) return;
-      setWeek(w);
-      setActive('report');
-      requestAnimationFrame(() => scrollToElementBelowHeader('club-detail'));
-    }
-    openReport();
-    window.addEventListener('hashchange', openReport);
-    return () => window.removeEventListener('hashchange', openReport);
-  }, []);
-  const {today, defaultSat, mastersWeek, hour} = cycle;
+  useEffect(()=>setWeek(linkedWeek),[linkedWeek]);
+  if(!['growth','year','prediction','duel','career','honors','report','challenge'].includes(active)) return null;
+  const {today, defaultSat} = cycle;
   const current = monday(today);
   const month = today.slice(0,7);
   const me = user?.squadMemberId;
   const ids = members.map(m => m.id);
   const { cards, weeks, awards } = club;
   const mine = cards.filter(r => r.playerId === me);
-  const profile = members.find(m => m.id === me);
   const booking = state.weeklyBookings?.find(b => b.playDate === defaultSat);
   const lineup: string[] = booking?.editStatus === 'synced' ? ['jmh', ...booking.selectedPartners] : [];
-  const rsvp = me && booking?.signups[me]?.status;
-  const status = me && lineup.includes(me) ? '已入组' : rsvp ? { in: '已报名', maybe: '待定', out: '已请假' }[rsvp] : '';
-  const finished = today > defaultSat || (today === defaultSat && hour >= 15);
   const first = me || cards.find(c => c.group)?.playerId || ids[0];
   const rivals = ids.filter(id => id !== first).map(id => ({ id, ...duel(cards, first, id) }))
     .sort((a,b) => Number(lineup.includes(b.id)) - Number(lineup.includes(a.id)) || b.games.length - a.games.length);
   const rival = rivals.find(r => r.games.length) ?? rivals[0];
-  const week = chosenWeek || (active === 'report' ? weeks[0] : current) || current;
+  const week = (active==='report' ? chosenWeek : challengeWeek) || (active === 'report' ? weeks[0] : current) || current;
   const thisWeek = challenge(current,cards);
   const competition = challenge(week,cards);
   const tip = me && thisWeek.title === '战胜自己' && mine.some(r => r.date < today)
     ? ' · 挑战 ' + (Math.ceil(recent(mine.filter(r => r.date < today))!) - 1) + ' 杆以内' : '';
-  const latest = cards.filter(c => c.week === weeks[0]);
   const monthly = awards.filter(h => h.date.startsWith(month));
   const reportText = active === 'report' ? report(week,cards,current) : '';
-  const bookingLabel = mastersWeek ? '12 月 26 日 · 年终总决赛' :
-    [defaultSat.slice(5), booking?.teeTime || '周六球局', finished ? '已完赛' : status, lineup.length ? lineup.length + '/4 人' : ''].filter(Boolean).join(' · ');
   const finalsRevealed = publicCards(state.masters2026?.scores ?? []).scores.length > 0;
   const revealedSeasons = new Set<number>(finalsRevealed ? [2026] : []);
   const season = activeSeason(today, revealedSeasons);
-  const seasonTag = seasonStatusTag({
-    today,
-    defaultSat,
-    mastersWeek,
-    finalsRevealed,
-    seasonRoundDates: cards.map(c => c.date),
-  });
-  const seasonCount = mine.filter(r => seasonOfDate(r.date) === season).length;
-  const saturday = shift(current,5);
-  const event = fixture(saturday,state.weeklyBookings ?? []);
-  const cutoff = Date.parse(saturday+'T'+event.time+':00+08:00');
-  function toggle(tab: ClubTab) {
-    if (linkedWeek()) window.history.replaceState(null, '', '#squad');
-    setWeek('');
-    setActive(active === tab ? null : tab);
-    if (active !== tab) requestAnimationFrame(() => scrollToElementBelowHeader('club-detail'));
-  }
-  return <div className="space-y-3 [overflow-wrap:anywhere]">
-    <ClubHome
-      greeting={user ? '欢迎回来，' + (me?.toUpperCase() ?? user.username) : '周六球友俱乐部'}
-      seasonTag={seasonTag}
-      summary={profile ? ['个人最佳 ' + profile.pb + ' 杆', '目标 ' + profile.target + ' 杆',
-        mine.length ? '近 ' + Math.min(mine.length,5) + ' 场均杆 ' + recent(mine) : '等你交第一张球卡',
-        '本月 ' + monthly.filter(h => h.ids.includes(profile.id)).length + ' 项荣誉'].join(' · ') :
-        user ? '查看球局，给上场的朋友加油。' : '登录后查看你的报名、战绩与荣誉。'}
-      booking={bookingLabel} action={mastersWeek ? '进入总决赛' : finished ? '查看本场' : '查看周六球局'}
-      onBooking={mastersWeek ? () => scrollToElementBelowHeader('masters-2026-panel') : onBooking}
-      active={active} onTab={toggle}
-      teasers={{
-        growth: mine.length ? '最近一场 · ' + mine.at(-1)!.score + ' 杆' : '看趋势与目标',
-        prediction: !event.players.length ? '等待阵容确认' : Date.now() >= cutoff ? '已截止 · 看积分' : '周六 ' + event.time + ' 截止',
-        year: me ? season + ' 赛季 · ' + seasonCount + ' 场' : '回顾赛季精彩表现',
-        challenge: thisWeek.title + tip + (thisWeek.winners.length ? ' · ' + names(thisWeek.winners) + ' 领先' : ''),
-        duel: rival.games.length ? (me ? '对 ' : first.toUpperCase() + ' 对 ') + rival.id.toUpperCase() + ' · ' + rival.wins + '胜 ' + rival.ties + '平 ' + rival.losses + '负' : '选择两位球友看战绩',
-        report: latest.length ? latest.at(-1)!.date.slice(5) + ' · 周最低 ' + Math.min(...latest.map(r => r.score)) + ' 杆' : '交卡后自动生成',
-        honors: monthly.length ? '本月 ' + monthly.length + ' 项 · ' + monthly[0].title : '本月实战与里程碑',
-        career: '七大武林成就 · 五级稀有度',
-      }}
-    />
-    {active && <section id="club-detail" className="relative space-y-3 rounded-2xl border border-[#C59B42]/40 bg-white p-4 text-sm leading-relaxed text-[#143D30] shadow-sm sm:p-5">
-      <button type="button" aria-label="收起详情" onClick={() => { toggle(active); scrollToElementBelowHeader('club-start'); }}
-        className="absolute right-3 top-3 rounded-full bg-[#F1F6F2] p-2"><X size={17}/></button>
+  return <section id="club-detail" className="mx-auto max-w-5xl space-y-3 rounded-2xl border border-[#C59B42]/40 bg-white p-3 text-sm leading-relaxed text-[#143D30] shadow-sm [overflow-wrap:anywhere] sm:p-5">
       {(active === 'growth' || active === 'year') &&
-        <GrowthArchive mode={active} players={members} cards={cards} awards={awards} me={me} year={season}/>}
+        <GrowthArchive mode={active} players={members} cards={cards} awards={awards} me={me} year={season}
+          finalsLink={<ChampionshipLink state={state.masters2026} open={()=>open('finals')}/>}/>}
       {active === 'prediction' && <Predictions today={today} user={user} profiles={members} onLogin={onLogin}
         bookings={state.weeklyBookings ?? []} cards={cards}/>}
       {active === 'duel' && <DuelPanel cards={cards} ids={ids} first={first} second={rival.id}/>}
@@ -223,13 +167,13 @@ export function ClubPanels({ user, members, state, club, cycle, onBooking, onLog
         <h3 className={panelTitle}>每周战报</h3>
         {!!weeks.length && <WeekPicker weeks={[...new Set([...weeks, week])]} week={week} onChange={w => {
           setWeek(w);
-          if (linkedWeek()) window.history.replaceState(null, '', '#report-' + w);
+          if (linkedWeek) open('report-' + w);
         }}/>}
         <ReportBody key={reportText} text={reportText} week={week}/>
       </>}
       {active === 'challenge' && <>
         <h3 className={panelTitle}>每周趣味挑战</h3>
-        <WeekPicker weeks={[...new Set([current,...weeks])]} week={week} onChange={setWeek}/>
+        <WeekPicker weeks={[...new Set([current,...weeks])]} week={week} onChange={setChallengeWeek}/>
         <div className={soft}>
           <h4 className="text-base font-bold">{competition.title}{week === current && tip}</h4>
           <p>{competition.rule}</p>
@@ -243,6 +187,5 @@ export function ClubPanels({ user, members, state, club, cycle, onBooking, onLog
         </p>)}
         <p className={hint}>下周挑战 · {challenge(shift(week,7),[]).title}</p>
       </>}
-    </section>}
-  </div>;
+  </section>;
 }

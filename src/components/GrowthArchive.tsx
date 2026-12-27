@@ -24,7 +24,7 @@ export function GrowthArchive({
   cards,
   awards,
   me,
-  year,
+  year, finalsLink,
 }: {
   mode: 'growth' | 'year';
   players: Player[];
@@ -32,6 +32,7 @@ export function GrowthArchive({
   awards: AwardItem[];
   me?: string | null;
   year: number;
+  finalsLink?: React.ReactNode;
 }) {
   const playerIds = useMemo(() => {
     const set = new Set<string>();
@@ -46,7 +47,8 @@ export function GrowthArchive({
     return withCards ?? playerIds[0] ?? '';
   }, [me, playerIds, cards]);
 
-  const [selectedPlayer, setSelectedPlayer] = useState<string>(defaultPlayer);
+  const saved = typeof window==='undefined' ? null : window.history.state?.archiveSelection;
+  const [selectedPlayer, setSelectedPlayer] = useState<string>(saved?.player ?? defaultPlayer);
   const activePlayer = playerIds.includes(selectedPlayer) ? selectedPlayer : defaultPlayer;
 
   const playerCards = useMemo(
@@ -62,6 +64,7 @@ export function GrowthArchive({
   const art = useMemo(() => playerMeta && martialProfile(playerMeta, playerCards), [playerMeta, playerCards]);
   const availableYears = useMemo(() => {
     const set = new Set<number>([year]);
+    if (year >= 2026) set.add(2026);
     playerCards.forEach((c) => {
       const s = seasonOfDate(c.date);
       if (!Number.isNaN(s) && s <= year) set.add(s);
@@ -75,8 +78,13 @@ export function GrowthArchive({
     return withCards ?? year;
   }, [playerCards, availableYears, year]);
 
-  const [selectedYear, setSelectedYear] = useState<number>(defaultSeason);
-  const activeYear = availableYears.includes(selectedYear) ? selectedYear : defaultSeason;
+  const [selectedYear, setSelectedYear] = useState<number | null>(saved?.year ?? null);
+  const activeYear = selectedYear && availableYears.includes(selectedYear) ? selectedYear : defaultSeason;
+
+  React.useEffect(() => {
+    if (mode==='year') window.history.replaceState({...window.history.state,
+      archiveSelection:{year:selectedYear,player:selectedPlayer}},'');
+  },[mode,selectedYear,selectedPlayer]);
 
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'fallback'>('idle');
 
@@ -321,8 +329,7 @@ export function GrowthArchive({
       className="w-full max-w-4xl mx-auto rounded-2xl bg-[#FBF9F5] text-[#0E3B2B] border border-[#0E3B2B]/15 shadow-sm p-3 sm:p-5 overflow-x-hidden"
       aria-label={mode === 'growth' ? '个人成长档案' : '赛季高尔夫回忆录'}
     >
-      {/* Header with 40px right space for parent close button */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#0E3B2B]/10 pr-10">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#0E3B2B]/10">
         <h3 className="text-base sm:text-lg font-bold tracking-tight flex items-center gap-2 min-w-0">
           {mode === 'growth' ? (
             <TrendingDown className="w-4 h-4 text-[#0E3B2B] shrink-0" />
@@ -375,6 +382,7 @@ export function GrowthArchive({
         </div>
       </div>
 
+      {mode==='year' && activeYear===2026 && <div className="mb-3">{finalsLink}</div>}
       {art && <div className="rounded-xl mb-3 bg-[#F4EBD2] px-3 py-3 text-xs leading-relaxed text-[#0E3B2B]">
         <div className="flex flex-wrap justify-between gap-1 font-bold">
           <span>{art.title} · {art.stageLabel}</span><span>功力 {art.percent}%</span>

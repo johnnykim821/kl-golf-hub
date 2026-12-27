@@ -69,3 +69,15 @@
 .golf-pin-badge:hover {
   transform: scale(1.12);
 }
+
+:root { --mobile-bar: 0px; }
+@media (max-width: 63.999rem) {
+  :root { --mobile-bar: calc(3.75rem + env(safe-area-inset-bottom, 0px)); }
+  .site-shell { padding-bottom: var(--mobile-bar); }
+  .mobile-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-padding-bottom: var(--mobile-bar); }
+}
+@media (max-width: 40rem) {
+  #club-start dialog :is(input, select, textarea) { min-height: 42px; font-size: 16px; }
+  #club-start dialog input[type="date"] { min-width: 0; appearance: none; }
+}

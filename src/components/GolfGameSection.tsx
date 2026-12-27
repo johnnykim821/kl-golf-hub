@@ -1693,7 +1693,7 @@ export function GolfGameSection({
                 position: 'fixed',
                 left: 0,
                 right: 0,
-                bottom: 'max(0.9rem, env(safe-area-inset-bottom, 0px))',
+                bottom: 'calc(var(--mobile-bar) + 0.9rem)',
                 zIndex: 40,
               }}
               className="pointer-events-none flex justify-center px-5"

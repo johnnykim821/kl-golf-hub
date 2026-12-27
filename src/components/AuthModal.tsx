@@ -278,7 +278,7 @@ export function AuthModal({
                           selectedIdentity === NONE_OPTION ? 'text-[#D6E6DD]' : 'text-[#64786D]'
                         }`}
                       >
-                        普通球友 · 可点赞助威 & 参与年终大赛押注晚饭局
+                        普通球友 · 可查看战报和为球友助威
                       </span>
                     </div>
                     {selectedIdentity === NONE_OPTION && (

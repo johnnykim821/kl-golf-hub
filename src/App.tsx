@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Activity, useCallback, useEffect, useRef, useState } from 'react';
 import {
   Newspaper,
   Map,
@@ -8,8 +8,7 @@ import {
   Gamepad2,
   Globe,
   MonitorPlay,
-  LogIn,
-  LogOut,
+  LayoutGrid,
   UserCheck,
   Shield,
   BarChart3,
@@ -29,7 +28,6 @@ import type {
   BukitJalilData,
   ClubSyncState,
   CoursesData,
-  MastersPublicState,
   NewsData,
   RankingsData,
   SquadData,
@@ -48,7 +46,7 @@ import { AdminUsersSection } from './components/AdminUsersSection';
 import { AdminAnalyticsSection } from './components/AdminAnalyticsSection';
 import { AuthModal } from './components/AuthModal';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
-import { getStickyHeaderHeight, scrollToElementBelowHeader } from './utils/scrollToElement';
+import { useClubNavigation, type TabId } from './utils/clubNavigation';
 import {
   STORAGE_MODE,
   fetchClubSyncState,
@@ -57,42 +55,6 @@ import {
   trackPageView,
 } from './services/golfBackend';
 import { useAutoAppUpdate } from './hooks/useAutoAppUpdate';
-
-type TabId =
-  | 'news'
-  | 'rankings'
-  | 'gtour'
-  | 'gear'
-  | 'courses'
-  | 'bukit-jalil'
-  | 'squad'
-  | 'game'
-  | 'admin-users'
-  | 'admin-analytics';
-
-const VALID_TABS: readonly TabId[] = [
-  'news',
-  'rankings',
-  'gtour',
-  'gear',
-  'courses',
-  'bukit-jalil',
-  'squad',
-  'game',
-  'admin-users',
-  'admin-analytics',
-];
-
-function isMatchLink() {
-  return typeof window !== 'undefined' && window.location.hash === '#masters-2026-panel' &&
-    new URLSearchParams(window.location.search).has('match');
-}
-
-function getInitialTabFromHash(): TabId {
-  if (typeof window === 'undefined') return 'squad';
-  const raw = window.location.hash.replace(/^#/, '').trim() as TabId;
-  return VALID_TABS.includes(raw) ? raw : 'squad';
-}
 
 const BASE_NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeof Newspaper }[] = [
   { id: 'squad', label: '球友首页 · 周六球局', shortLabel: '球友首页', icon: Trophy },
@@ -112,13 +74,14 @@ const EMPTY_SYNC_STATE: ClubSyncState = {
 };
 
 export default function App() {
-  const [activeTab, setActiveTabState] = useState<TabId>(getInitialTabFromHash);
+  const { tab: activeTab, page, week, visited, go: setActiveTab, back } = useClubNavigation();
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [syncState, setSyncState] = useState<ClubSyncState>(EMPTY_SYNC_STATE);
+  const [syncFailed, setSyncFailed] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
   const [sessionReady, setSessionReady] = useState(false);
-  const pendingScoreLink = useRef(isMatchLink());
+
   const refreshSequence = useRef(0);
   const [scoreDraftOpen, setScoreDraftOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -141,24 +104,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const setActiveTab = useCallback((nextTab: TabId) => {
-    setActiveTabState(nextTab);
-    if (typeof window !== 'undefined') {
-      const targetHash = `#${nextTab}`;
-      if (window.location.hash !== targetHash) {
-        window.history.replaceState(null, '', targetHash);
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    const onHashChange = () => {
-      setActiveTabState(getInitialTabFromHash());
-    };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
-
   const newsData = newsJson as NewsData;
   const rankingsData = rankingsJson as RankingsData;
   const coursesData = coursesJson as CoursesData;
@@ -169,45 +114,15 @@ export default function App() {
     const request = ++refreshSequence.current;
     try {
       const next = await fetchClubSyncState();
-      if (request === refreshSequence.current) setSyncState(next);
+      if (request === refreshSequence.current) {
+        setSyncState(next);
+        setSyncFailed(false);
+      }
     } catch {
       // Preserve the last confirmed state on transient errors.
+      if (request === refreshSequence.current) setSyncFailed(true);
     }
   }, []);
-
-  const acceptMastersScores = (updated: MastersPublicState) => {
-    // An earlier refresh must not undo a newly acknowledged score.
-    ++refreshSequence.current;
-    setSyncState((prev) => ({
-      ...prev,
-      masters2026: {
-        ...(prev.masters2026 ?? updated), scores: updated.scores,
-        submittedIds: updated.submittedIds, scorePrivacy: updated.scorePrivacy,
-      },
-    }));
-  };
-
-  useEffect(() => {
-    if (activeTab === 'squad' && window.location.hash === '#masters-2026-panel') {
-      scrollToElementBelowHeader('masters-2026-panel');
-    }
-  }, [activeTab]);
-
-  // Resolve the shared link after the roster and session have settled. Later
-  // refreshes must never pull a player back while reading or entering a score.
-  useEffect(() => {
-    if (!pendingScoreLink.current || !sessionReady || authModalOpen || !syncState.masters2026) return;
-    const frame = requestAnimationFrame(() => {
-      pendingScoreLink.current = false;
-      if (!isMatchLink() || activeTab !== 'squad' || document.querySelector('dialog[open]')) return;
-      const entry = document.querySelector<HTMLElement>('#masters-2026-panel button[aria-haspopup="dialog"]');
-      if (entry) window.scrollTo({
-        top: window.scrollY + entry.getBoundingClientRect().top - getStickyHeaderHeight() - 24,
-        behavior: 'instant',
-      });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [activeTab, sessionReady, authModalOpen, syncState.masters2026]);
 
   const activeTabRef = useRef<TabId>(activeTab);
   activeTabRef.current = activeTab;
@@ -217,7 +132,11 @@ export default function App() {
   sessionReadyRef.current = sessionReady;
   const lastTabTrackAtRef = useRef(0);
 
-  const { updateAvailable, reloading: reloadingSite, reloadNow } = useAutoAppUpdate({
+  const {
+    updateAvailable,
+    reloading: reloadingSite,
+    reloadNow,
+  } = useAutoAppUpdate({
     isBusy: activeTab === 'game' || authModalOpen || scoreDraftOpen,
     onTabResume: () => {
       void refreshClubState();
@@ -256,24 +175,22 @@ export default function App() {
 
   const handleAuthSuccess = async (user: AuthUser) => {
     setCurrentUser(user);
-    if (isMatchLink()) {
-      pendingScoreLink.current = true;
-    } else {
-      setActiveTab('squad');
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
     await refreshClubState();
   };
 
   const handleLogout = async () => {
     await logoutUser();
     setCurrentUser(null);
-    if (activeTab === 'admin-users' || activeTab === 'admin-analytics') {
-      setActiveTab('squad');
-    }
+    setActiveTab('squad');
   };
 
   const isAdmin = currentUser?.squadMemberId === 'jmh';
+  const mobileTabs = [
+    ...BASE_NAV_TABS.filter((t) => ['squad', 'news', 'rankings', 'gear'].includes(t.id)),
+    { id: 'more', shortLabel: '更多', icon: LayoutGrid },
+  ];
+  const mobileLabel: Record<string, string> = { squad: '球友', news: '速报', rankings: '赛事', gear: '球具' };
+  const subpage = activeTab === 'squad' ? page !== 'home' : !mobileTabs.some((t) => t.id === activeTab);
   const navTabs = isAdmin
     ? [
         ...BASE_NAV_TABS,
@@ -317,22 +234,32 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F4EC] text-[#18241E]">
+    <div className="site-shell min-h-screen bg-[#F6F4EC] text-[#18241E]">
       {/* Top Augusta Green Header */}
       <header
         data-site-header="true"
         className="sticky top-0 z-30 border-b border-[#C59B42]/30 bg-[#0E3B2B] text-[#F6F4EC] shadow-md"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex items-center justify-between gap-2 py-3.5">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C59B42]/50 bg-[#14533C] text-[#E5C16C] shadow-inner">
-                <Compass className="h-5 w-5" />
-              </div>
+          <div className="flex items-center justify-between gap-2 py-2 sm:py-3.5">
+            <div className="flex items-center gap-1.5 sm:gap-3">
+              {subpage ? (
+                <button
+                  type="button"
+                  onClick={back}
+                  aria-label="返回上一页"
+                  className="flex h-10 items-center gap-0.5 rounded-xl bg-white/10 pr-2 text-sm font-semibold text-[#F5DC93]"
+                >
+                  <ChevronLeft size={20} />
+                  返回
+                </button>
+              ) : (
+                <Compass className="size-7 text-[#E5C16C]" />
+              )}
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-base font-bold tracking-wide text-white sm:text-xl">
-                    KL Fairway<span className="hidden min-[480px]:inline"> · 吉隆坡高球志</span>
+                  <h1 className="whitespace-nowrap text-sm font-bold tracking-wide text-white sm:text-xl">
+                    KL Fairway<span className="hidden md:inline"> · 吉隆坡高球志</span>
                   </h1>
                   <span className="hidden rounded-full bg-[#C59B42]/20 px-2 py-0.5 text-[10px] font-bold text-[#E5C16C] lg:inline-block">
                     The Tropika Bukit Jalil 出发
@@ -357,122 +284,111 @@ export default function App() {
                 <span className="hidden xs:inline sm:inline">刷新</span>
               </button>
               {currentUser ? (
-                <div className="flex items-center gap-1.5 rounded-full border border-[#C59B42]/45 bg-[#14533C] px-3 py-1.5 text-xs">
-                  <UserCheck className="h-3.5 w-3.5 text-[#E5C16C]" />
-                  <span className="font-bold text-white">
-                    {currentUser.squadMemberId ? (
-                      <>
-                        <span className="font-mono-num text-[#E5C16C]">
-                          {currentUser.squadMemberId.toUpperCase()}
-                        </span>
-                        <span className="ml-1 hidden font-normal text-[#CFE2D7] sm:inline">
-                          @{currentUser.username}
-                        </span>
-                      </>
-                    ) : (
-                      <span className="block max-w-[20vw] truncate">@{currentUser.username}</span>
-                    )}
+                <button
+                  type="button"
+                  aria-label="个人中心"
+                  onClick={() => setActiveTab('profile')}
+                  className="flex h-10 items-center gap-1 rounded-full border border-[#E5C16C]/50 bg-white/10 px-2 text-xs font-bold text-[#F5DC93]"
+                >
+                  <UserCheck size={18} />
+                  <span className="max-w-[14vw] truncate">
+                    {currentUser.squadMemberId?.toUpperCase() || currentUser.username}
                   </span>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    title="退出登录"
-                    className="cursor-pointer ml-1 inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-[#D7E8DF] transition hover:bg-white/20 hover:text-white"
-                  >
-                    <LogOut className="h-3 w-3" />
-                    <span className="hidden sm:inline">退出</span>
-                  </button>
-                </div>
+                </button>
               ) : (
-                <div className="flex items-center gap-1.5">
+                <>
                   <button
                     type="button"
                     onClick={() => handleOpenAuth('login')}
-                    className="cursor-pointer inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20"
+                    className="h-10 px-1 text-xs font-bold"
                   >
-                    <LogIn className="h-3.5 w-3.5 text-[#E5C16C]" />
                     登录
                   </button>
                   <button
                     type="button"
                     onClick={() => handleOpenAuth('register')}
-                    className="cursor-pointer rounded-full bg-[#C59B42] px-3 py-1.5 text-xs font-bold text-[#0E3B2B] transition hover:bg-[#D8B25C]"
+                    className="h-9 rounded-full bg-[#E5C16C] px-3 text-xs font-bold text-[#0E3B2B]"
                   >
                     注册
                   </button>
-                </div>
+                </>
               )}
             </div>
           </div>
 
-          {/* Navigation Tabs (enlarged + dynamic horizontal scroll hints) */}
-          <div className="relative -mb-px">
-            <nav
-              ref={navRef}
-              onScroll={updateNavScrollHints}
-              className="flex items-end gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {navTabs.map((tab) => {
-                const Icon = tab.icon;
-                const active = activeTab === tab.id;
-                return (
+          <div className="hidden lg:block">
+            {/* Navigation Tabs (enlarged + dynamic horizontal scroll hints) */}
+            <div className="relative -mb-px">
+              <nav
+                ref={navRef}
+                onScroll={updateNavScrollHints}
+                className="flex items-end gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {navTabs.map((tab) => {
+                  const Icon = tab.icon;
+                  const active = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveTab(tab.id);
+                        if (tab.id === 'squad') handleScrollToTop();
+                      }}
+                      className={`cursor-pointer inline-flex shrink-0 items-center gap-2 rounded-t-xl border-b-[3px] px-4 py-3 text-sm font-bold transition sm:px-5 sm:py-3.5 sm:text-[15px] ${
+                        active
+                          ? 'border-[#E5C16C] bg-white/12 text-[#F5D687] shadow-xs'
+                          : 'border-transparent text-[#D3E6DB] hover:border-white/30 hover:bg-white/8 hover:text-white'
+                      }`}
+                    >
+                      <Icon className="h-[18px] w-[18px] shrink-0 sm:h-5 sm:w-5" />
+                      <span className="hidden sm:inline">{tab.label}</span>
+                      <span className="sm:hidden">{tab.shortLabel}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+
+              {/* Left scroll hint when user has scrolled right */}
+              {canScrollNavLeft && (
+                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center bg-gradient-to-r from-[#0E3B2B] via-[#0E3B2B]/90 to-transparent pr-5">
                   <button
-                    key={tab.id}
                     type="button"
-                    onClick={() => {
-                      setActiveTab(tab.id);
-                      if (tab.id === 'squad') handleScrollToTop();
-                    }}
-                    className={`cursor-pointer inline-flex shrink-0 items-center gap-2 rounded-t-xl border-b-[3px] px-4 py-3 text-sm font-bold transition sm:px-5 sm:py-3.5 sm:text-[15px] ${
-                      active
-                        ? 'border-[#E5C16C] bg-white/12 text-[#F5D687] shadow-xs'
-                        : 'border-transparent text-[#D3E6DB] hover:border-white/30 hover:bg-white/8 hover:text-white'
-                    }`}
+                    onClick={() => handleScrollNav('left')}
+                    aria-label="向左滑动查看前面页面"
+                    className="pointer-events-auto cursor-pointer inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E5C16C]/55 bg-[#14533C] text-[#F5D687] shadow-md transition hover:bg-[#1B6649] active:scale-95"
                   >
-                    <Icon className="h-[18px] w-[18px] shrink-0 sm:h-5 sm:w-5" />
-                    <span className="hidden sm:inline">{tab.label}</span>
-                    <span className="sm:hidden">{tab.shortLabel}</span>
+                    <ChevronLeft className="h-4 w-4" />
                   </button>
-                );
-              })}
-            </nav>
+                </div>
+              )}
 
-            {/* Left scroll hint when user has scrolled right */}
-            {canScrollNavLeft && (
-              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center bg-gradient-to-r from-[#0E3B2B] via-[#0E3B2B]/90 to-transparent pr-5">
-                <button
-                  type="button"
-                  onClick={() => handleScrollNav('left')}
-                  aria-label="向左滑动查看前面页面"
-                  className="pointer-events-auto cursor-pointer inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E5C16C]/55 bg-[#14533C] text-[#F5D687] shadow-md transition hover:bg-[#1B6649] active:scale-95"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-              </div>
-            )}
-
-            {/* Right scroll hint showing there are more tabs to the right */}
-            {canScrollNavRight && (
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center bg-gradient-to-l from-[#0E3B2B] via-[#0E3B2B]/95 to-transparent pl-9 pr-0.5">
-                <button
-                  type="button"
-                  onClick={() => handleScrollNav('right')}
-                  aria-label="向右滑动查看更多页面"
-                  className="pointer-events-auto cursor-pointer inline-flex items-center gap-0.5 rounded-full border border-[#E5C16C]/80 bg-[#14533C] px-2.5 py-1.5 text-xs font-extrabold text-[#F5D687] shadow-md transition hover:bg-[#1B6649] active:scale-95 sm:px-3"
-                >
-                  <span>右滑更多</span>
-                  <ChevronsRight className="h-4 w-4" />
-                </button>
-              </div>
-            )}
+              {/* Right scroll hint showing there are more tabs to the right */}
+              {canScrollNavRight && (
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center bg-gradient-to-l from-[#0E3B2B] via-[#0E3B2B]/95 to-transparent pl-9 pr-0.5">
+                  <button
+                    type="button"
+                    onClick={() => handleScrollNav('right')}
+                    aria-label="向右滑动查看更多页面"
+                    className="pointer-events-auto cursor-pointer inline-flex items-center gap-0.5 rounded-full border border-[#E5C16C]/80 bg-[#14533C] px-2.5 py-1.5 text-xs font-extrabold text-[#F5D687] shadow-md transition hover:bg-[#1B6649] active:scale-95 sm:px-3"
+                  >
+                    <span>右滑更多</span>
+                    <ChevronsRight className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
         {updateAvailable && !scoreDraftOpen && !authModalOpen && (
           <div className="flex items-center justify-center gap-3 border-t border-[#C59B42]/40 bg-[#14533C] px-3 py-2 text-xs">
             <Sparkles className="h-4 w-4 text-[#E5C16C]" />
             <span>发现新版本，请先保存正在填写的内容。</span>
-            <button type="button" onClick={reloadNow}
-              className="shrink-0 rounded-lg bg-[#E5C16C] px-3 py-1.5 font-bold text-[#0B2D21]">
+            <button
+              type="button"
+              onClick={reloadNow}
+              className="shrink-0 rounded-lg bg-[#E5C16C] px-3 py-1.5 font-bold text-[#0B2D21]"
+            >
               更新网站
             </button>
           </div>
@@ -480,37 +396,70 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-        {activeTab === 'news' && <NewsSection data={newsData} />}
-        {activeTab === 'rankings' && (
-          <RankingsSection
-            data={rankingsData}
-            currentUser={currentUser}
-            onOpenAuth={handleOpenAuth}
-          />
+      <main className="mx-auto max-w-7xl px-3 py-3 sm:px-6 sm:py-6">
+        {visited.has('news') && (
+          <Activity mode={activeTab === 'news' ? 'visible' : 'hidden'}>
+            <NewsSection data={newsData} />
+          </Activity>
         )}
-        {activeTab === 'gtour' && (
-          <IndoorSection data={rankingsData} currentUser={currentUser} onOpenAuth={handleOpenAuth} />
+        {visited.has('rankings') && (
+          <Activity mode={activeTab === 'rankings' ? 'visible' : 'hidden'}>
+            <RankingsSection data={rankingsData} currentUser={currentUser} onOpenAuth={handleOpenAuth} />
+          </Activity>
         )}
-        {activeTab === 'gear' && <GearEncyclopediaSection currentUser={currentUser} />}
-        {activeTab === 'courses' && (
-          <CoursesSection
-            data={coursesData}
-            onJumpToBukitJalil={() => setActiveTab('bukit-jalil')}
-          />
+        {visited.has('gtour') && (
+          <Activity mode={activeTab === 'gtour' ? 'visible' : 'hidden'}>
+            <IndoorSection data={rankingsData} currentUser={currentUser} onOpenAuth={handleOpenAuth} />
+          </Activity>
         )}
-        {activeTab === 'bukit-jalil' && <BukitJalilSection data={bukitJalilData} />}
-        {activeTab === 'squad' && (
+        {visited.has('gear') && (
+          <Activity mode={activeTab === 'gear' ? 'visible' : 'hidden'}>
+            <GearEncyclopediaSection currentUser={currentUser} />
+          </Activity>
+        )}
+        {visited.has('courses') && (
+          <Activity mode={activeTab === 'courses' ? 'visible' : 'hidden'}>
+            <CoursesSection data={coursesData} onJumpToBukitJalil={() => setActiveTab('bukit-jalil')} />
+          </Activity>
+        )}
+        {visited.has('bukit-jalil') && (
+          <Activity mode={activeTab === 'bukit-jalil' ? 'visible' : 'hidden'}>
+            <BukitJalilSection data={bukitJalilData} />
+          </Activity>
+        )}
+        {activeTab === 'squad' && syncFailed && (
+          <button
+            className="mb-3 w-full rounded-xl bg-amber-100 p-3 text-sm"
+            onClick={refreshClubState}
+            type="button"
+          >
+            球局数据未同步，点此重新加载
+          </button>
+        )}
+        {activeTab === 'squad' && !syncFailed && syncState === EMPTY_SYNC_STATE && (
+          <p role="status" className="mb-2 text-center text-xs text-[#52695D]">
+            正在同步球局和战绩…
+          </p>
+        )}
+        {(activeTab === 'squad' || activeTab === 'more') && (
           <SquadSection
+            key={currentUser?.id ?? 'guest'}
+            ready={syncState !== EMPTY_SYNC_STATE && sessionReady}
+            page={activeTab === 'more' ? 'more' : page}
+            linkedWeek={week}
+            onNavigate={setActiveTab}
+            onLogout={handleLogout}
             data={squadData}
             currentUser={currentUser}
             syncState={syncState}
             storageMode={STORAGE_MODE}
             onOpenAuth={handleOpenAuth}
             onRefreshState={refreshClubState}
-            onScoresUpdated={acceptMastersScores}
             onScoreDraftChange={setScoreDraftOpen}
           />
+        )}
+        {activeTab.startsWith('admin-') && sessionReady && !isAdmin && (
+          <p className="p-5">请使用管理员账号登录。</p>
         )}
         {activeTab === 'game' && (
           <GolfGameSection
@@ -532,15 +481,33 @@ export default function App() {
           />
         )}
         {activeTab === 'admin-analytics' && isAdmin && (
-          <AdminAnalyticsSection
-            currentUser={currentUser}
-            storageMode={STORAGE_MODE}
-          />
+          <AdminAnalyticsSection currentUser={currentUser} storageMode={STORAGE_MODE} />
         )}
       </main>
 
+      <nav
+        aria-label="手机主导航"
+        className="mobile-bar fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-green-950/10 bg-white shadow-[0_-4px_20px_#0E3B2B09] lg:hidden"
+      >
+        {mobileTabs.map(({ id, icon: Icon, shortLabel }) => {
+          const selected = id === activeTab || (id === 'more' && !mobileTabs.some((t) => t.id === activeTab));
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setActiveTab(id)}
+              aria-current={selected ? 'page' : undefined}
+              className="relative flex h-15 flex-col items-center justify-center gap-1 text-xs font-semibold text-[#64786D] aria-[current]:bg-[#F1F6F2] aria-[current]:text-[#0E3B2B]"
+            >
+              {selected && <span className="absolute top-0 h-[3px] w-9 rounded-full bg-[#C59B42]" />}
+              <Icon size={21} strokeWidth={selected ? 2.4 : 1.8} />
+              {mobileLabel[id] ?? shortLabel}
+            </button>
+          );
+        })}
+      </nav>
       {/* Footer */}
-      <footer className="mt-10 border-t border-[#14533C]/12 bg-white/70 py-6 text-center text-xs text-[#5B6E64]">
+      <footer className="mt-10 hidden lg:block border-t border-[#14533C]/12 bg-white/70 py-6 text-center text-xs text-[#5B6E64]">
         <div className="mx-auto max-w-7xl px-4">
           <p className="font-semibold text-[#0E3B2B]">
             KL Fairway · 吉隆坡高球志 — 专为 The Tropika Bukit Jalil 球友打造
