@@ -39,8 +39,8 @@ export function SpinBallControl({
 
   return (
     <div
-      className={`flex flex-col items-center rounded-xl border border-white/15 bg-black/25 ${
-        compact ? 'px-2.5 py-2' : 'p-3'
+      className={`flex shrink-0 flex-col items-center rounded-xl border border-white/15 bg-black/25 ${
+        compact ? 'px-2 py-2 sm:px-2.5' : 'p-3'
       }`}
     >
       <div className="flex w-full items-center justify-between gap-1 text-[10px]">
@@ -282,27 +282,27 @@ export function GolfClashShotPad({
           : 'bg-white/85';
 
   return (
-    <div className="flex flex-1 flex-col gap-2 rounded-xl border border-white/15 bg-black/25 px-3 py-2.5 text-white">
+    <div className="flex min-w-0 flex-1 flex-col gap-2 rounded-xl border border-white/15 bg-black/25 px-2 py-2 text-white sm:px-3 sm:py-2.5">
       {/* Compact Header Row */}
-      <div className="flex flex-wrap items-center justify-between gap-1 text-[11px]">
-        <span className="truncate font-bold text-[#E5C16C]">{clubLabel}</span>
-        <div className="flex items-center gap-2 font-mono-num text-[10.5px] text-[#CFE2D7]">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-1 text-[11px]">
+        <span className="min-w-0 max-w-full truncate font-bold text-[#E5C16C]">{clubLabel}</span>
+        <div className="flex min-w-0 flex-wrap items-center gap-1.5 font-mono-num text-[10.5px] text-[#CFE2D7]">
           {lieHazardHint && (
-            <span className="rounded bg-rose-500/25 px-1.5 py-0.5 text-[9.5px] font-bold text-rose-200">
+            <span className="max-w-full truncate rounded bg-rose-500/25 px-1.5 py-0.5 text-[9.5px] font-bold text-rose-200">
               {lieHazardHint}
             </span>
           )}
-          <span>
+          <span className="whitespace-nowrap">
             建议力度 <strong className="text-[#FDE68A]">{idealPowerPct}%</strong>
           </span>
         </div>
       </div>
 
       {/* Horizontal Compact Controls: Left = Pendulum Precision Gauge, Right = Pull-Back Ball */}
-      <div className="grid grid-cols-12 items-center gap-2.5">
-        {/* Swinging Pendulum Precision Gauge */}
-        <div className="col-span-7 flex flex-col justify-between rounded-xl bg-black/40 px-2.5 py-2">
-          <div className="relative h-10 w-full overflow-hidden">
+      <div className="grid min-w-0 grid-cols-12 items-stretch gap-2 sm:gap-2.5">
+        {/* Swinging Pendulum Precision Gauge (fixed h-[96px] & fixed label rows prevent vertical jitter) */}
+        <div className="col-span-7 flex h-[96px] min-w-0 flex-col justify-between rounded-xl bg-black/40 px-2 py-2 sm:px-2.5">
+          <div className="relative h-10 w-full shrink-0 overflow-hidden">
             {/* Colored precision zones (Red Hook/Slice -> Blue Great -> Narrow Gold PERFECT!) */}
             <div className="relative mt-4 h-3 w-full overflow-hidden rounded-full bg-rose-600/75">
               <div
@@ -324,19 +324,22 @@ export function GolfClashShotPad({
 
             {/* Swinging / Frozen Pendulum Needle */}
             <div
-              className="pointer-events-none absolute top-0.5 bottom-0 left-1/2 origin-bottom"
+              className="pointer-events-none absolute bottom-0 left-1/2 h-9 origin-bottom will-change-transform"
               style={{
-                transform: `translateX(-50%) rotate(${needleAngleDeg}deg)`,
+                transform: `translate3d(-50%, 0, 0) rotate(${needleAngleDeg.toFixed(2)}deg)`,
               }}
             >
               <div className={`h-9 w-1.5 rounded-full shadow-lg ${needleBarColor}`} />
             </div>
           </div>
 
-          <div className="mt-1 flex items-center justify-between text-[9px] font-bold text-[#94A3B8]">
-            <span>HOOK 左</span>
-            <span className={`truncate px-1 text-[10px] ${gradeBadge.cls}`}>{gradeBadge.text}</span>
-            <span>右 SLICE</span>
+          <div className="flex h-3.5 shrink-0 items-center justify-between gap-1 text-[9px] leading-none font-bold text-[#94A3B8]">
+            <span className="whitespace-nowrap">HOOK 左</span>
+            <span className="whitespace-nowrap">右 SLICE</span>
+          </div>
+
+          <div className={`h-4 w-full shrink-0 truncate text-center text-[10px] leading-4 font-bold ${gradeBadge.cls}`}>
+            {gradeBadge.text}
           </div>
         </div>
 
@@ -346,7 +349,7 @@ export function GolfClashShotPad({
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className={`relative col-span-5 flex h-[96px] touch-none select-none flex-col items-center justify-start rounded-xl border border-dashed pt-1.5 transition ${
+          className={`relative col-span-5 flex h-[96px] min-w-0 touch-none select-none flex-col items-center justify-start rounded-xl border border-dashed pt-1.5 transition ${
             disabled
               ? 'cursor-not-allowed border-white/10 opacity-50'
               : isOverpower
@@ -378,7 +381,7 @@ export function GolfClashShotPad({
             {isPulling ? `${pullPct}%` : '下拉'}
           </div>
 
-          <div className="pointer-events-none absolute right-1 bottom-1 left-1 text-center text-[9px] font-bold">
+          <div className="pointer-events-none absolute right-1 bottom-1 left-1 h-3.5 overflow-hidden text-center text-[9px] leading-[14px] font-bold">
             {disabled ? (
               <span className="text-[#E5C16C]">⛳ 飞行追踪中</span>
             ) : isOverpower ? (

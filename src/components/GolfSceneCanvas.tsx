@@ -1387,8 +1387,12 @@ export function GolfSceneCanvas({
     if (!ctx) return;
 
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = LOGICAL_W * dpr;
-    canvas.height = LOGICAL_H * dpr;
+    const targetW = LOGICAL_W * dpr;
+    const targetH = LOGICAL_H * dpr;
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
 
     const playerAvatar = resolveAvatar(player.id, avatarsMap);
     const spectatorAvatars = spectators.map((sp) => resolveAvatar(sp.id, avatarsMap));
@@ -2263,7 +2267,7 @@ export function GolfSceneCanvas({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className="block aspect-[840/440] max-h-[42vh] w-full touch-none select-none bg-[#1B4D35] cursor-crosshair sm:max-h-[48vh]"
+      className="block aspect-[840/440] max-h-[42vh] w-full max-w-full touch-none select-none bg-[#1B4D35] cursor-crosshair sm:max-h-[48vh]"
       aria-label={`${course.nameZh} 第 ${hole.hole} 洞 决战高尔夫实景球场`}
     />
   );

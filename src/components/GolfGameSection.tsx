@@ -2120,9 +2120,9 @@ export function GolfGameSection({
       )}
 
       {/* Main Arena Grid */}
-      <div className="grid gap-4 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Left: Unified Single-Screen Golf Canvas (PLAYING) OR Broadcast Intermission Screen (HOLE_SUMMARY) */}
-        <div className="space-y-3 lg:col-span-8">
+        <div className="min-w-0 space-y-3 lg:col-span-8">
           {phase === 'HOLE_SUMMARY' ? (
             /* Broadcast-Style Hole Complete Intermission Screen (Replaces Frozen Last-Putt Canvas!) */
             (() => {
@@ -2260,7 +2260,7 @@ export function GolfGameSection({
               );
             })()
           ) : (
-            <div className="overflow-hidden rounded-2xl border-2 border-[#C59B42]/40 bg-[#0B2D21] shadow-lg">
+            <div className="w-full max-w-full overflow-hidden rounded-2xl border-2 border-[#C59B42]/40 bg-[#0B2D21] shadow-lg">
               {/* Ultra-Compact Stadium Top Strip */}
               <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0E3B2B] px-3 py-1.5 text-[11px] text-[#E5EFE9]">
                 <div className="flex items-center gap-2">
@@ -2303,7 +2303,7 @@ export function GolfGameSection({
               </div>
 
               {/* 2.5D Golf Scene Canvas with floating 1-line status ticker */}
-              <div className="relative">
+              <div className="relative w-full overflow-hidden">
                 <GolfSceneCanvas
                   course={course}
                   hole={currentHole}
@@ -2335,12 +2335,12 @@ export function GolfGameSection({
 
               {/* Directly Glued Golf Clash Shot Console (ZERO gap from grass — always visible together!) */}
               {phase === 'PLAYING' && (
-                <div className="space-y-2 border-t border-[#C59B42]/30 bg-gradient-to-b from-[#0E3B2B] to-[#08241A] p-2.5">
+                <div className="min-w-0 space-y-2 border-t border-[#C59B42]/30 bg-gradient-to-b from-[#0E3B2B] to-[#08241A] p-2.5">
                   {/* Slim Single-Row Club Selector + Aiming Fine-Tune */}
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <div className="flex gap-1 overflow-x-auto pb-0.5">
+                  <div className="flex min-w-0 flex-wrap items-center justify-between gap-1.5">
+                    <div className="flex min-w-0 max-w-full flex-1 gap-1 overflow-x-auto pb-0.5">
                       {lie === 'GREEN' ? (
-                        <span className="rounded-md bg-[#C59B42]/20 px-2.5 py-1 text-[11px] font-bold text-[#FDE68A]">
+                        <span className="max-w-full truncate rounded-md bg-[#C59B42]/20 px-2.5 py-1 text-[11px] font-bold text-[#FDE68A]">
                           ⛳ {PUTTER.label}（请按果岭坡度调整左右瞄准）
                         </span>
                       ) : (
@@ -2400,7 +2400,7 @@ export function GolfGameSection({
                   </div>
 
                   {/* Compact Side-by-Side Spin Dial + Pull-Back Pendulum Shot Pad */}
-                  <div className="flex items-stretch gap-2">
+                  <div className="flex min-w-0 items-stretch gap-2">
                     <SpinBallControl
                       topspin={topspin}
                       sidespin={sidespin}
@@ -2442,7 +2442,7 @@ export function GolfGameSection({
         </div>
 
         {/* Right: Live 4-Ball Leaderboard & Shot Log */}
-        <div className="space-y-4 lg:col-span-4">
+        <div className="min-w-0 space-y-4 lg:col-span-4">
           {/* Live 4-Ball Standings */}
           <div className="rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm">
             <h3 className="flex items-center gap-1.5 text-sm font-bold text-[#0E3B2B]">
