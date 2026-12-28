@@ -79,8 +79,9 @@ try {
   Date.now = () => Date.parse('2026-12-28T00:00:00+08:00');
   const normal=render([jan,friday],member);
   assert.doesNotMatch(normal,/新赛季揭幕战|01.01|07:45/);
-  assert.match(normal,/临时加场.*周六球局.*01.02.*07:51/);
-  assert.doesNotMatch(render([jan],{squadMemberId:'adx'}),/临时加场/);
+  assert.match(normal,/<section aria-label="球局安排".*球局安排<\/h2>.*临时加场.*周六球局.*01.02.*07:51/);
+  assert.equal(normal.match(/临时加场/g)?.length,1);
+  assert.doesNotMatch(render([jan],{squadMemberId:'adx'}),/球局安排|临时加场/);
   Date.now = () => Date.parse('2027-01-02T16:00:00+08:00');
   assert.match(render([jan],member),/完赛录成绩.*查看战报/);
   assert.doesNotMatch(render([jan],member),/>参加</);

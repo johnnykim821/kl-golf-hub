@@ -469,7 +469,7 @@ export function SquadBookingPanel({
     const ids = [...activeFlightIds].sort().join('/');
     const count = activeFlightIds.filter(id=>cards.some(c=>c.playerId===id && c.date===selectedDate &&
       c.course.trim()===(activeRecord.courseName || 'Bukit Jalil').trim() && c.group.endsWith('|'+ids))).length;
-    return <section className="rounded-2xl border border-[#C59B42]/40 bg-white px-4 pb-3 shadow-xs">
+    return <section className={isAdmin ? 'px-3.5 pb-3' : 'rounded-2xl border border-[#C59B42]/40 bg-white px-4 pb-3 shadow-xs'}>
       <button type="button" onClick={()=>open('booking')} className="flex min-h-11 w-full items-center justify-between gap-1 text-left text-sm font-bold text-[#0E3B2B]">
         <span className="flex min-w-0 items-center gap-1.5 break-all">
           <Flag size={16} className="text-[#A87C1F]"/>{matchTitle}

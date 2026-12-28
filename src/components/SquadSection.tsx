@@ -604,17 +604,22 @@ export function SquadSection({
           }}
         />
   );
+  const homeBookings = page==='home' && ready && cycle.scheduledDates.map(date=>{
+    const game=cycle.extras.find(g=>g.date===date);
+    return game ? <div key={game.id} className={isAdmin ? 'pb-3' : undefined}>
+      {bookingPanel(date)}
+      <ExtraStatus game={game} manager={manager} admin={isAdmin} flash={flash}/>
+    </div> : bookingPanel(date);
+  });
   return (
     <section id="club-start" className="space-y-3">
       {page==='home' && <ClubHome user={currentUser} profile={myProfile} open={open} club={club} cycle={cycle}>
-        {ready && isAdmin && <ExtraControls manager={manager} cycle={cycle} flash={flash}/>}
-        {ready && cycle.scheduledDates.map(date=>{
-          const game=cycle.extras.find(g=>g.date===date);
-          return game ? <div key={game.id}>
-            {bookingPanel(date)}
-            <ExtraStatus game={game} manager={manager} admin={isAdmin} flash={flash}/>
-          </div> : bookingPanel(date);
-        })}
+        {ready && isAdmin ? (
+          <section aria-label="球局安排" className="rounded-2xl border border-[#0E3B2B]/10 bg-white shadow-xs">
+            <ExtraControls manager={manager} cycle={cycle} flash={flash}/>
+            <div className="divide-y divide-[#0E3B2B]/10">{homeBookings}</div>
+          </section>
+        ) : homeBookings}
       </ClubHome>}
       {page==='booking' && ready && <div id="squad-sec-booking">{bookingPanel(chosenDate)}</div>}
       <ClubDirectory page={page} user={currentUser} profile={myProfile} open={open}

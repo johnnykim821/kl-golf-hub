@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CalendarPlus, RefreshCw } from 'lucide-react';
+import { Plus, RefreshCw } from 'lucide-react';
 import { extraGames } from '../services/golfBackend';
 import { addDaysIso, type bookingCycle } from '../utils/bookingDates';
 import { NEW_YEAR_OPENER } from '../utils/season';
@@ -118,21 +118,19 @@ export function ExtraControls({
   }
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-1">
-        <button
-          type="button"
-          onClick={() => void load()}
-          className="flex min-h-10 items-center gap-1 text-xs text-[#536759]"
-        >
-          <RefreshCw size={13} />
-          {failed
-            ? '加场未同步，点此重试'
-            : !data
-              ? '正在核对球局'
-              : data.online
-                ? 'Mac 在线'
-                : 'Mac 未在线'}
-        </button>
+      <div className="flex items-center justify-between gap-2 border-b border-[#0E3B2B]/10 px-3.5 py-1.5">
+        <div className="flex flex-wrap items-center gap-x-2.5">
+          <h2 className="text-sm font-semibold tracking-wide text-[#0E3B2B]">球局安排</h2>
+          <button
+            type="button"
+            onClick={() => void load()}
+            title={failed ? '加场未同步，点此重试' : '刷新球局和 Mac 状态'}
+            className={`flex min-h-9 items-center gap-1 text-xs hover:underline ${failed || (data && !data.online) ? 'text-[#95551C]' : 'text-[#536759]'}`}
+          >
+            <RefreshCw size={12} aria-hidden="true" />
+            {failed ? '加场未同步' : !data ? '正在核对球局' : data.online ? 'Mac 在线' : 'Mac 未在线'}
+          </button>
+        </div>
         <button
           type="button"
           aria-haspopup="dialog"
@@ -145,9 +143,9 @@ export function ExtraControls({
             show(true);
             void load();
           }}
-          className="flex min-h-10 items-center gap-1 rounded-xl bg-[#0E3B2B] px-4 text-sm font-bold text-white disabled:opacity-50"
+          className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-[#C59B42]/40 bg-[#C59B42]/10 px-2.5 py-1 text-xs font-medium text-[#0E3B2B] transition-colors hover:bg-[#C59B42]/20 active:bg-[#C59B42]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B42] disabled:opacity-50"
         >
-          <CalendarPlus size={16} className="text-[#E5C16C]" />
+          <Plus size={14} className="text-[#A87C1F]" aria-hidden="true" />
           临时加场
         </button>
       </div>
@@ -209,7 +207,7 @@ export function ExtraStatus({
     }
   };
   return (
-    <div className="flex flex-wrap items-center justify-between gap-1 rounded-b-xl bg-[#F1F6F2] px-3 py-1 text-xs text-[#26573E]">
+    <div className={`flex flex-wrap items-center justify-between gap-1 bg-[#F1F6F2] px-3 py-1 text-xs text-[#26573E] ${admin ? 'mx-3.5 rounded-lg' : 'rounded-b-xl'}`}>
       <span role="status">
         {labels[game.status]}
         {waiting && ' · ' + addDaysIso(game.date, -3) + ' 00:00 开放'}
