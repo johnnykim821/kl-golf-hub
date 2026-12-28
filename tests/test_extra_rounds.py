@@ -148,3 +148,115 @@ class ExtraRoundTests(unittest.TestCase):
         self.clock=self.open+timedelta(hours=1)
         self.execute()
         self.assertEqual(self.events[-1]['p_action'],"booked")
+        self.assertEqual(extra.local_booking_id(self.day),"private")
+
+    def test_local_booking_id_legacy_and_status_filtering(self):
+        (self.base/"failed.json").write_text(json.dumps(dict(status="failed",bid="01012027-001",day="2027-01-01")))
+        (self.base/"legacy.json").write_text(json.dumps(dict(status="booked",bid="01012027-009")))
+        self.assertEqual(extra.local_booking_id("2027-01-01"),"01012027-009")
+        self.assertIsNone(extra.local_booking_id("2027-01-02"))
+
+    def test_pull_pending_extra_tasks_filters_and_skips_state_when_idle(self):
+        sb=worker.SupabaseBotClient("https://example.supabase.co","anon","secret")
+        calls=[]
+        def fake_rpc(name,payload):
+            calls.append(name)
+            if name=="kl_extra_games":
+                return {"online":True,"rounds":[{"date":"2027-01-01","status":"scheduled","teeTime":""}]}
+            raise AssertionError("kl_get_state should not be called when no extra round has teeTime")
+        with patch.object(sb,"rpc",side_effect=fake_rpc):
+            self.assertEqual(sb.pull_pending_extra_tasks(),[])
+        self.assertEqual(calls,["kl_extra_games"])
+
+        def fake_rpc_booked(name,payload):
+            if name=="kl_extra_games":
+                return {"online":True,"rounds":[
+                    {"date":"2027-01-01","status":"booked","teeTime":"07:33"},
+                    {"date":"2027-01-02","status":"booked","teeTime":"07:33"},
+                    {"date":"2026-12-26","status":"booked","teeTime":"07:33"},
+                ]}
+            self.assertEqual(name,"kl_get_state")
+            return {"weeklyBookings":[
+                {"playDate":"2027-01-01","bookingId":"","teeTime":"07:33","editStatus":"pending","selectedPartners":["adx","jhm"],"requireBuggy":False},
+                {"playDate":"2027-01-02","bookingId":"","teeTime":"07:33","editStatus":"pending","selectedPartners":["adx"]},
+                {"playDate":"2026-12-26","bookingId":"","teeTime":"07:33","editStatus":"pending","selectedPartners":["adx"]},
+                {"playDate":"2027-01-03","bookingId":"03012027-001","teeTime":"07:33","editStatus":"pending","selectedPartners":["adx"]},
+            ]}
+        with patch.object(sb,"rpc",side_effect=fake_rpc_booked):
+            tasks=sb.pull_pending_extra_tasks()
+        self.assertEqual(tasks,[{
+            "playDate":"2027-01-01","bookingId":"","selectedPartners":["adx","jhm"],
+            "requireBuggy":False,"isExtraRound":True,
+        }])
+
+    def test_execute_extra_edit_uses_private_id_without_leaking(self):
+        extra.save(self.job,"booked","07:33","10","01012027-008",day="2027-01-01")
+        fake_client=Mock()
+        fake_client.get_bookings.return_value=[{
+            "BookingID":"01012027-008","CourseID":"BJ01","TxnDate":"2027-01-01T00:00:00",
+            "Session":"Morning","TeeBox":"10","TeeTime":"1899-12-30T07:33:00","Hole":18,
+        }]
+        header={"CourseID":"BJ01","BookingDate":"2027-01-01T00:00:00","Session":"Morning",
+                "TeeBox":"10","TeeTime":"1899-12-30T07:33:00","Hole":18,"Pax":3,"RequireBuggy":False}
+        players=[
+            {"Counter":1,"GuestType":"Member","MemberNo":"BJ6052-N","Name":"JMH"},
+            {"Counter":2,"GuestType":"Member","MemberNo":"BJ0576-N","Name":"ADX"},
+            {"Counter":3,"GuestType":"Member","MemberNo":"BJ2835-N","Name":"JHM"},
+        ]
+        fake_client.get_booking_detail.side_effect=[(header,[]),(header,players)]
+        fake_client.set_slot_lock.return_value={"Status":True}
+        fake_client.edit_booking.return_value={"Status":True,"Reason":"Successful"}
+        sb=Mock()
+        with patch.object(worker,"BukitJalilClient",return_value=fake_client), patch.object(worker,"log"):
+            worker.execute_edit_task(
+                {"playDate":"2027-01-01","bookingId":"","selectedPartners":["adx","jhm"],"requireBuggy":False,"isExtraRound":True},
+                bj_username="BJ6052-N",bj_password="pw",
+                alias_map={"jmh":"BJ6052-N","adx":"BJ0576-N","jhm":"BJ2835-N"},sb=sb,
+            )
+        fake_client.edit_booking.assert_called_once()
+        self.assertEqual(fake_client.edit_booking.call_args.kwargs["booking_id"],"01012027-008")
+        self.assertEqual(fake_client.edit_booking.call_args.kwargs["partner_member_ids"],["BJ0576-N","BJ2835-N"])
+        self.assertEqual(sb.report_sync.call_count,2)
+        first,final=sb.report_sync.call_args_list
+        self.assertEqual(first.kwargs["edit_status"],"running")
+        self.assertEqual(final.kwargs["edit_status"],"synced")
+        self.assertEqual(final.kwargs["booking_id"],"")
+        self.assertNotIn("01012027-008",final.kwargs["edit_message"])
+        self.assertIn("JMH / ADX / JHM",final.kwargs["edit_message"])
+
+    def test_execute_extra_edit_falls_back_by_date_and_redacts_errors(self):
+        fake_client=Mock()
+        fake_client.get_bookings.return_value=[
+            {"BookingID":"01012027-002","TxnDate":"2027-01-01T00:00:00"},
+            {"BookingID":"01012027-003","TxnDate":"2027-01-01T00:00:00"},
+        ]
+        sb=Mock()
+        with patch.object(worker,"BukitJalilClient",return_value=fake_client), patch.object(worker,"log"):
+            worker.execute_edit_task(
+                {"playDate":"2027-01-01","bookingId":"","selectedPartners":["adx"],"requireBuggy":False,"isExtraRound":True},
+                bj_username="BJ6052-N",bj_password="pw",
+                alias_map={"jmh":"BJ6052-N","adx":"BJ0576-N"},sb=sb,
+            )
+        final=sb.report_sync.call_args_list[-1].kwargs
+        self.assertEqual(final["edit_status"],"failed")
+        self.assertEqual(final["booking_id"],"")
+        self.assertNotIn("01012027-002",final["edit_message"])
+        self.assertNotIn("01012027-003",final["edit_message"])
+
+    def test_extra_edit_never_touches_saturday_and_isolated_in_cycle(self):
+        sb=Mock()
+        with patch.object(worker,"BukitJalilClient") as cli, patch.object(worker,"log"):
+            worker.execute_edit_task(
+                {"playDate":"2027-01-02","bookingId":"","selectedPartners":["adx"],"isExtraRound":True},
+                bj_username="BJ6052-N",bj_password="pw",
+                alias_map={"jmh":"BJ6052-N","adx":"BJ0576-N"},sb=sb,
+            )
+        cli.assert_not_called()
+        sb.report_sync.assert_not_called()
+
+        with patch("extra_rounds.sync_jobs"), patch.object(worker,"log"):
+            sb.pull_pending_tasks.return_value=[]
+            sb.pull_pending_extra_tasks.side_effect=RuntimeError("offline")
+            worker.run_cycle(sb=sb,bj_username="",bj_password="",alias_map={},
+                             log_path=self.base/"absent",force_sync_log=False)
+            sb.pull_pending_tasks.assert_called_once()

@@ -67,14 +67,60 @@ def schedule(job, day):
     launch("print", service).check_returncode()
 
 
-def save(job, status, tee="", box="", bid=""):
+def save(job, status, tee="", box="", bid="", day=""):
     dest = BASE / (job + ".json")
     tmp = dest.with_suffix(".tmp")
+    payload = dict(status=status, tee=tee, box=box, bid=bid)
+    if day:
+        payload["day"] = day
     with tmp.open("w") as fp:
-        json.dump(dict(status=status, tee=tee, box=box, bid=bid), fp)
+        json.dump(payload, fp)
         fp.flush()
         os.fsync(fp.fileno())
     tmp.replace(dest)
+
+
+def local_booking_id(play_date: str) -> str | None:
+    """Return the latest locally recorded private BookingID for an extra-round date."""
+    if not BASE.exists():
+        return None
+    matches: list[tuple[float, str]] = []
+    for path in BASE.glob("*.json"):
+        try:
+            data = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict) or data.get("status") != "booked":
+            continue
+        bid = str(data.get("bid") or "").strip()
+        if not bid:
+            continue
+        day = str(data.get("day") or "").strip()
+        if not day:
+            prefix = bid.split("-", 1)[0]
+            if len(prefix) == 8 and prefix.isdigit():
+                day = f"{prefix[4:8]}-{prefix[2:4]}-{prefix[0:2]}"
+        if day == play_date:
+            try:
+                mtime = path.stat().st_mtime
+            except OSError:
+                mtime = 0.0
+            matches.append((mtime, bid))
+    if not matches:
+        return None
+    matches.sort(key=lambda item: item[0], reverse=True)
+    return matches[0][1]
+
+
+def edit_lock(play_date: str):
+    BASE.mkdir(parents=True, mode=0o700, exist_ok=True)
+    fp = (BASE / f"edit-{play_date}.lock").open("a")
+    try:
+        fcntl.flock(fp, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fp.close()
+        raise
+    return fp
 
 
 def report(sb, job):
@@ -149,11 +195,11 @@ def candidates(rows, day):
             yield hhmm, box, slot["TeeTime"]
 
 
-def submit(client, job, fields, hhmm, box, stop):
+def submit(client, job, fields, hhmm, box, stop, day=""):
     # A durable marker always precedes the first byte of a possibly successful submission.
-    save(job, "uncertain", hhmm, box)
+    save(job, "uncertain", hhmm, box, day=day)
     if now() >= stop:
-        save(job,"failed")
+        save(job, "failed", day=day)
         return True
     data = client._post(API_URL, {"Type":"GolfNewBooking2", "Input":{
         **fields, "AccountID":client.username, "TotalGuest":3,
@@ -164,10 +210,10 @@ def submit(client, job, fields, hhmm, box, stop):
     bid = next((r["BookingID"] for r in (rows if isinstance(rows,list) else [rows])
                 if isinstance(r,dict) and r.get("BookingID")),None)
     if ok(data.get("Status")) and data.get("Reason")=="Successful" and bid:
-        save(job, "booked", hhmm, box, str(bid))
+        save(job, "booked", hhmm, box, str(bid), day=day)
     elif (not bid and data.get("Status") in (False, "false", "False", "0", 0)
           and data.get("Reason") and data["Reason"] != "Successful"):
-        save(job,"failed")
+        save(job, "failed", day=day)
         return False
     return True
 
@@ -191,7 +237,7 @@ def attempt(client, job, day, stop):
                 if not ok(status.get("Status")):
                     continue
                 time.sleep(0.2)
-                if submit(client,job,fields,hhmm,box,stop):
+                if submit(client,job,fields,hhmm,box,stop,day=day):
                     return
         except (ValueError, requests.RequestException):
             if json.loads((BASE / (job+".json")).read_text())["status"] != "failed":
@@ -236,7 +282,7 @@ def dispatch(sb, job, client):
         # The server serializes cancellation and claiming, including other Macs.
         if now() >= stop or rpc(sb,"claim",job) != plan:
             return
-        save(job,"uncertain" if previous else "failed")
+        save(job, "uncertain" if previous else "failed", day=day)
         try:
             if ready and not previous:
                 attempt(client,job,day,stop)

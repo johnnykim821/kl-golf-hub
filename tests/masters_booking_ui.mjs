@@ -55,6 +55,20 @@ assert.doesNotMatch(renderGame(friday.playDate,before),/07:51|jan-id/);
 assert.match(renderGame(friday.playDate,at('2027-01-01T16:00',[game])),/新赛季揭幕战.*完赛录成绩/);
 assert.match(renderGame(jan.playDate,before),/周六球局.*01.02.*07:51.*参加/);
 assert.doesNotMatch(renderGame(jan.playDate,before),/揭幕战|07:45/);
+const fridayFull = renderToStaticMarkup(createElement(SquadBookingPanel, {
+  members:squad.members, currentUser:{squadMemberId:'jmh'},
+  weeklyBookings:[{...friday, selectedPartners:['adx','jhm'], editStatus:'idle'},jan],
+  cycle:before, chosenDate:friday.playDate, eventCheers:[], storageMode:'local',
+}));
+assert.match(fridayFull,/已订场 · 待确认名单.*确认并提交这 0 位球友/);
+assert.doesNotMatch(fridayFull,/待补订单号|补充订单号/);
+const fridayPending = renderToStaticMarkup(createElement(SquadBookingPanel, {
+  members:squad.members, currentUser:{squadMemberId:'jmh'},
+  weeklyBookings:[{...friday, selectedPartners:['adx','jhm'], editStatus:'pending', editMessage:'已预留本场阵容，待订场确认后同步。'},jan],
+  cycle:before, chosenDate:friday.playDate, eventCheers:[], storageMode:'local',
+}));
+assert.match(fridayPending,/名单同步中\.\.\..*名单提交处理中，请稍候\.\.\./);
+assert.doesNotMatch(fridayPending,/待补订单号|补充订单号/);
 assert.equal(at('2027-01-04T00:00').defaultSat, '2027-01-09');
 
 function render(records, currentUser = null, page='home') {

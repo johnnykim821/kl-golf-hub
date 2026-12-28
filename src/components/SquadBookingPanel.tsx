@@ -156,8 +156,7 @@ export function SquadBookingPanel({
 
   // Auto-poll Supabase ONLY when booking exists and worker is actively running/claiming the edit
   const hasBooking = Boolean(activeRecord.bookingId || activeRecord.teeTime);
-  // An extra round only publishes a tee time. Roster edits still need an order ID.
-  const canSyncLineup = extra ? Boolean(activeRecord.bookingId) : hasBooking;
+  const canSyncLineup = hasBooking;
   const isScheduledAutoEdit = activeRecord.editStatus === 'pending' && !canSyncLineup;
   const isEditInFlight = activeRecord.editStatus === 'running' ||
     (activeRecord.editStatus === 'pending' && canSyncLineup);
@@ -330,7 +329,7 @@ export function SquadBookingPanel({
       onFlash(
         canSyncLineup
           ? `✅ 已提交本场阵容：JMH + ${names}，正在同步更新`
-          : `✅ 已预留本场阵容：JMH + ${names}，待补齐订单信息后同步`,
+          : `✅ 已预留本场阵容：JMH + ${names}，待订场确认后自动同步`,
       );
     } catch (err) {
       onFlash(err instanceof Error ? err.message : '提交改单任务失败');
@@ -638,7 +637,7 @@ export function SquadBookingPanel({
             {isScheduledAutoEdit && (
               <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
                 <Clock className="h-3.5 w-3.5 text-amber-600" />
-                阵容已预留 · {hasBooking ? '待补订单号' : '待订场'}
+                阵容已预留 · 待订场
               </span>
             )}
             {isEditInFlight && (
@@ -792,7 +791,7 @@ export function SquadBookingPanel({
             desc: isEditInFlight
               ? '名单同步更新中'
               : isScheduledAutoEdit
-                ? (hasBooking ? '已预留，待补订单号' : '已预留，待订场后确认')
+                ? '已预留，待订场后确认'
                 : isSynced
                   ? '名单已提交确认'
                   : !hasBooking
@@ -1260,7 +1259,9 @@ export function SquadBookingPanel({
                     : 'border-amber-200 bg-amber-50 text-amber-900'
               }`}
             >
-              {extra && isScheduledAutoEdit && hasBooking ? '阵容已预留，待管理员补充订单号后同步。' : activeRecord.editMessage}
+              {extra && isEditInFlight && activeRecord.editStatus === 'pending' && !activeRecord.bookingId
+                ? '名单提交处理中，请稍候...'
+                : activeRecord.editMessage}
             </div>
           )}
 

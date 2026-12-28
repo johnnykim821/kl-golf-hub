@@ -72,11 +72,26 @@ RE_SUCCESS = re.compile(
 )
 RE_INLINE_TEEBOX = re.compile(r"Tee\s*Box[:：]?\s*([0-9A-Za-z]+)", re.IGNORECASE)
 RE_BOOKING_ID_DATE = re.compile(r"^(\d{2})(\d{2})(\d{4})-")
+RE_BOOKING_ID_TOKEN = re.compile(r"\b\d{8}-\d+\b")
 
 
 def log(msg: str) -> None:
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     print(f"[{ts}] [booking-worker] {msg}", flush=True)
+
+
+def is_saturday_iso(play_date: str) -> bool:
+    try:
+        return datetime.strptime(play_date, "%Y-%m-%d").weekday() == 5
+    except ValueError:
+        return False
+
+
+def sanitize_booking_id_in_text(text: str, extra_id: str | None = None) -> str:
+    cleaned = RE_BOOKING_ID_TOKEN.sub("[已隐藏订单号]", text)
+    if extra_id:
+        cleaned = cleaned.replace(extra_id, "[已隐藏订单号]")
+    return cleaned
 
 
 def date_from_booking_id(booking_id: str) -> str | None:
@@ -214,6 +229,56 @@ class SupabaseBotClient:
     def pull_pending_tasks(self) -> list[dict[str, Any]]:
         data = self.rpc("kl_bot_pull_booking_tasks", {"p_bot_secret": self.bot_secret})
         return list(data or [])
+
+    def pull_pending_extra_tasks(self) -> list[dict[str, Any]]:
+        """
+        查找已出开球时间且有待改单阵容的临时加场任务（不依赖 Supabase 公开 booking_id）。
+        若当前无已出开球时间的活跃临时球局，不额外拉取完整 kl_get_state。
+        """
+        extra_state = self.rpc("kl_extra_games", {"p_action": "list"})
+        rounds = extra_state.get("rounds") if isinstance(extra_state, dict) else None
+        booked_extra_dates = {
+            str(r.get("date") or "").strip()
+            for r in (rounds or [])
+            if isinstance(r, dict)
+            and str(r.get("date") or "").strip()
+            and str(r.get("teeTime") or "").strip()
+            and str(r.get("date") or "").strip() != MASTERS_DATE
+            and not is_saturday_iso(str(r.get("date") or "").strip())
+        }
+        if not booked_extra_dates:
+            return []
+
+        state = self.rpc("kl_get_state", {})
+        bookings = state.get("weeklyBookings") if isinstance(state, dict) else None
+        tasks: list[dict[str, Any]] = []
+        for row in bookings or []:
+            if not isinstance(row, dict):
+                continue
+            play_date = str(row.get("playDate") or "").strip()
+            if play_date not in booked_extra_dates:
+                continue
+            if row.get("editStatus") != "pending":
+                continue
+            if str(row.get("bookingId") or "").strip():
+                continue
+            partners = [
+                str(x).strip().lower()
+                for x in (row.get("selectedPartners") or [])
+                if str(x).strip()
+            ]
+            if not partners:
+                continue
+            tasks.append(
+                {
+                    "playDate": play_date,
+                    "bookingId": "",
+                    "selectedPartners": partners,
+                    "requireBuggy": bool(row.get("requireBuggy", False)),
+                    "isExtraRound": True,
+                }
+            )
+        return sorted(tasks, key=lambda x: x["playDate"])
 
     def report_sync(
         self,
@@ -394,15 +459,20 @@ def execute_edit_task(
 ) -> None:
     play_date = str(task.get("playDate") or "").strip()
     requested_booking_id = str(task.get("bookingId") or "").strip() or None
+    is_extra_round = bool(task.get("isExtraRound"))
+    hide_booking_id = is_extra_round and not requested_booking_id
+
     if play_date == MASTERS_DATE or date_from_booking_id(requested_booking_id or "") == MASTERS_DATE:
         # 保护已在旧页面排队的任务，禁止按普通单组名单改写大赛订单。
         sb.report_sync(play_date=play_date, edit_status="failed",
                        edit_message="年终赛采用独立双组订场，未执行周六约球改单。")
         return
+    if is_extra_round and is_saturday_iso(play_date):
+        return
     selected_partners = [str(x).strip().lower() for x in (task.get("selectedPartners") or []) if str(x).strip()]
     require_buggy = bool(task.get("requireBuggy", False))
 
-    if not requested_booking_id:
+    if not requested_booking_id and not is_extra_round:
         # 兜底防护：若数据库尚未同步到订单号，绝不提前登录球场 App，保持 pending 等周三出单
         log(f"跳过待改单任务 {play_date}：尚未同步到订单号，恢复 pending 等抢到坑后再执行。")
         try:
@@ -415,8 +485,28 @@ def execute_edit_task(
             log(f"⚠️ 恢复 pending 状态失败: {revert_err}")
         return
 
+    extra_lock_fp = None
+    local_private_bid: str | None = None
+    if hide_booking_id:
+        try:
+            if __package__:
+                from . import extra_rounds as extra_mod
+            else:
+                import extra_rounds as extra_mod
+            extra_lock_fp = extra_mod.edit_lock(play_date)
+            local_private_bid = extra_mod.local_booking_id(play_date)
+        except BlockingIOError:
+            log(f"跳过临时加场改单任务 {play_date}：本机已有进行中的改单进程。")
+            return
+        sb.report_sync(
+            play_date=play_date,
+            edit_status="running",
+            edit_message="正在同步更新本场名单...",
+        )
+
     log(
-        f"收到网页改单触发: playDate={play_date}, bookingId={requested_booking_id}, "
+        f"收到网页改单触发: playDate={play_date}, "
+        f"bookingId={'[local-extra]' if hide_booking_id else requested_booking_id}, "
         f"partners={selected_partners}"
     )
 
@@ -435,11 +525,20 @@ def execute_edit_task(
         client.login()
 
         bookings = client.get_bookings()
-        target = select_target_booking(
-            bookings,
-            booking_id=requested_booking_id,
-            target_date=play_date if not requested_booking_id else None,
-        )
+        if hide_booking_id:
+            if local_private_bid:
+                try:
+                    target = select_target_booking(bookings, booking_id=local_private_bid, target_date=None)
+                except RuntimeError:
+                    target = select_target_booking(bookings, booking_id=None, target_date=play_date)
+            else:
+                target = select_target_booking(bookings, booking_id=None, target_date=play_date)
+        else:
+            target = select_target_booking(
+                bookings,
+                booking_id=requested_booking_id,
+                target_date=play_date if not requested_booking_id else None,
+            )
         booking_id = str(target["BookingID"])
         header, _ = client.get_booking_detail(booking_id)
 
@@ -502,17 +601,18 @@ def execute_edit_task(
             after_players, alias_map, selected_partners, assignments=assignments
         )
         lineup_str = " / ".join(["JMH"] + [p.upper() for p in selected_partners])
-        msg = (
-            f"✅ 已确认 Bukit Jalil 订单 #{booking_id}（"
-            f"{format_tee_time(str(after_header.get('TeeTime') or tee_time))} · "
-            f"Tee {after_header.get('TeeBox') or tee_box}）：{lineup_str}"
-        )
+        tee_label = format_tee_time(str(after_header.get("TeeTime") or tee_time))
+        box_label = str(after_header.get("TeeBox") or tee_box)
+        if hide_booking_id:
+            msg = f"✅ 已确认 Bukit Jalil 球局（{tee_label} · Tee {box_label}）：{lineup_str}"
+        else:
+            msg = f"✅ 已确认 Bukit Jalil 订单 #{booking_id}（{tee_label} · Tee {box_label}）：{lineup_str}"
 
         sb.report_sync(
             play_date=play_date,
-            booking_id=booking_id,
-            tee_time=format_tee_time(str(after_header.get("TeeTime") or tee_time)),
-            tee_box=str(after_header.get("TeeBox") or tee_box),
+            booking_id="" if hide_booking_id else booking_id,
+            tee_time=tee_label,
+            tee_box=box_label,
             session_name=str(after_header.get("Session") or session_name),
             pax=int(after_header.get("Pax") or (1 + len(partner_member_ids))),
             require_buggy=bool(after_header.get("RequireBuggy", require_buggy)),
@@ -523,17 +623,28 @@ def execute_edit_task(
         log(msg)
 
     except Exception as exc:
-        err_msg = f"名单更新未完成：{exc}"
+        raw_err = str(exc)
+        err_msg = (
+            f"名单更新未完成：{sanitize_booking_id_in_text(raw_err, local_private_bid)}"
+            if hide_booking_id
+            else f"名单更新未完成：{raw_err}"
+        )
         log(f"❌ {err_msg}")
         try:
             sb.report_sync(
                 play_date=play_date,
-                booking_id=requested_booking_id or "",
+                booking_id="" if hide_booking_id else (requested_booking_id or ""),
                 edit_status="failed",
                 edit_message=err_msg,
             )
         except Exception as report_err:
             log(f"❌ 回写失败状态也出错: {report_err}")
+    finally:
+        if extra_lock_fp is not None:
+            try:
+                extra_lock_fp.close()
+            except OSError:
+                pass
 
 
 def run_cycle(
@@ -563,6 +674,23 @@ def run_cycle(
     if tasks:
         log(f"领到 {len(tasks)} 条网页待改单任务。")
         for task in tasks:
+            execute_edit_task(
+                task,
+                bj_username=bj_username,
+                bj_password=bj_password,
+                alias_map=alias_map,
+                sb=sb,
+            )
+
+    # 3. 检查已出开球时间的临时加场待改单任务（使用本机私密订单号或按日期匹配，不公开订单号）
+    try:
+        extra_tasks = sb.pull_pending_extra_tasks()
+    except Exception as error:
+        log(f"临时加场改单队列检查失败，下轮重试 ({type(error).__name__})")
+        extra_tasks = []
+    if isinstance(extra_tasks, list) and extra_tasks:
+        log(f"领到 {len(extra_tasks)} 条临时加场待改单任务。")
+        for task in extra_tasks:
             execute_edit_task(
                 task,
                 bj_username=bj_username,
