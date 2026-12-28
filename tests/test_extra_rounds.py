@@ -19,6 +19,7 @@ class ExtraRoundTests(unittest.TestCase):
         self.base=Path(tmp)
         self.enterContext(patch.object(extra,"BASE",self.base))
         self.enterContext(patch.object(requests.Session,"request",side_effect=AssertionError("network")))
+        self.osascript = self.enterContext(patch.object(extra.subprocess, "run"))
         self.job=str(uuid4())
         self.day="2027-01-01"
         self.open=extra.opening(self.day)
@@ -28,6 +29,7 @@ class ExtraRoundTests(unittest.TestCase):
         self.client=Mock(username="mock")
         self.client.login.return_value={"Status":True}
         self.client.get_bookings.return_value=[]
+        self.client.booking_response.side_effect = lambda: extra.BukitJalilClient.booking_response(self.client)
         self.plan={"date":self.day,"stop":"2026-12-29T23:58:00"}
         self.events=[]
         self.sb=Mock(bot_secret="fake")
@@ -54,6 +56,7 @@ class ExtraRoundTests(unittest.TestCase):
 
     def post(self,url,payload):
         if payload["Type"]=="GolfGetBooking":
+            self.assertEqual(payload["Input"],{"AccountID":"mock","BookingID":"","ChitID":""})
             return {"Status":True,"Result":self.client.get_bookings.return_value}
         self.assertGreaterEqual(self.clock,self.open)
         data=payload["Input"]
@@ -77,6 +80,132 @@ class ExtraRoundTests(unittest.TestCase):
 
     def execute(self):
         extra.dispatch(self.sb,self.job,self.client)
+
+    @staticmethod
+    def empty_account():
+        return dict(Status=False, Reason="", Result=None, ResultDetail=None, Aging=None,
+                    Ads=None, Outlet=None, Order=None, MenuGroup=None, GuestType=None,
+                    Modifier=None, MenuItemGuestType=None, ItemModifier=None, Url=None, Token=None)
+
+    def test_authenticated_empty_account_requires_second_read(self):
+        self.client.booking_response.side_effect = None
+        self.client.booking_response.return_value = self.empty_account()
+        self.execute()
+        self.assertEqual(self.client.booking_response.call_count, 4)  # early + final checks
+        self.assertEqual(len(self.submissions), 1)
+        self.assertEqual(self.events[-1]['p_action'], 'booked')
+        self.osascript.assert_not_called()
+
+    def test_second_read_finds_existing_booking(self):
+        self.client.booking_response.side_effect = [
+            self.empty_account(), {"Status":True, "Result":[{"TxnDate":"2027/01/01"}]}
+        ]
+        self.execute()
+        self.assertFalse(self.attempts)
+        self.assertEqual(self.events[-1]['p_action'], 'uncertain')
+        self.osascript.assert_called_once()
+
+    def test_manual_booking_during_countdown(self):
+        self.client.booking_response.side_effect = [
+            {"Status":True, "Result":[]}, {"Status":True, "Result":[{"TxnDate":self.day}]}
+        ]
+        self.execute()
+        self.assertFalse(self.attempts)
+        self.assertEqual(self.events[-1]['p_action'], 'uncertain')
+
+    def test_rejection_rechecks_before_trying_another_slot(self):
+        self.reply = {"Status":False, "Reason":"Rejected"}
+        self.client.booking_response.side_effect = [
+            {"Status":True,"Result":[]}, {"Status":True,"Result":[]},
+            {"Status":True,"Result":[{"TxnDate":self.day}]}
+        ]
+        self.execute()
+        self.assertEqual(len(self.submissions), 1)
+        self.assertEqual(self.events[-1]["p_action"], "uncertain")
+
+    def test_expired_session_with_empty_list_requires_login(self):
+        self.client.booking_response.side_effect = [
+            {"Status":True,"Result":[],"Reason":"Session expired"},
+            {"Status":True,"Result":[{"TxnDate":self.day}]}
+        ]
+        self.execute()
+        self.assertEqual(self.client.login.call_count, 2)
+        self.assertFalse(self.attempts)
+        self.assertEqual(self.events[-1]["p_action"], "uncertain")
+
+    def test_sync_outage_replays_report_only(self):
+        self.sb.rpc.side_effect = [self.plan, self.plan, self.plan, requests.Timeout()]
+        with self.assertRaises(requests.Timeout):
+            self.execute()
+        self.osascript.assert_called_once()
+        self.sb.rpc.side_effect = [[dict(id=self.job,date=self.day,status="running")],True]
+        extra.sync_jobs(self.sb)
+        self.assertEqual(self.sb.rpc.call_args.args[1]["p_action"], "booked")
+        self.assertEqual(len(self.submissions), 1)
+
+    def test_no_slots_notifies_at_deadline(self):
+        self.clock = self.open
+        self.plan["stop"] = "2026-12-29T00:00:02"
+        self.client._post.side_effect = lambda url,payload: {"Status":True,"Result":[]}
+        self.execute()
+        self.assertEqual(self.events[-1]["p_action"], "failed")
+        self.osascript.assert_called_once()
+
+    def test_invalid_preflight_recovers_after_opening_no_sensitive_logs(self):
+        self.clock = self.open - timedelta(seconds=7)
+        self.client.booking_response.side_effect = [
+            {"Status":False,"Reason":"Object reference not set to an instance of an object."},
+            requests.Timeout("never-print"),
+            {"Status":False,"Reason":"","Result":None},
+            {"Status":True,"Result":[{"TxnDate":"invalid"}]},
+            {"Status":True,"Result":None},
+            {"Status":False,"Reason":"No bookings found."},
+        ]
+        self.execute()
+        self.assertGreater(self.clock, self.open)
+        self.assertEqual(self.events[-1]['p_action'], 'booked')
+        self.assertEqual(len(self.submissions), 1)
+        self.osascript.assert_called_once()
+        log = (self.base / f"booking-{self.day}.log").read_text()
+        self.assertIn("重试=5", log)
+        self.assertIn("订场成功", log)
+        for secret in ("private","never-print","mock","fake","Object reference",self.job):
+            self.assertNotIn(secret, log + str(self.osascript.call_args))
+
+    def test_persistent_error_stops_at_deadline_without_claim(self):
+        self.clock = self.open
+        self.plan["stop"] = "2026-12-29T00:00:45"
+        self.client.booking_response.side_effect = None
+        self.client.booking_response.return_value = dict(self.empty_account(), Error="failed")
+        self.execute()
+        self.assertEqual(self.clock, self.open+timedelta(seconds=45))
+        self.assertFalse(self.attempts)
+        self.assertGreater(self.client.booking_response.call_count, 3)
+        self.assertTrue(all(ev["p_action"] == "prepare" for ev in self.events))
+        self.assertEqual(self.osascript.call_count, 2)
+
+    def test_retry_respects_cancellation(self):
+        self.client.login.side_effect = RuntimeError("secret")
+        self.sb.rpc.side_effect = [self.plan, False]
+        self.execute()
+        self.assertLess(self.clock, self.open)
+        self.assertFalse(self.attempts)
+        self.client.booking_response.assert_not_called()
+
+    def test_duplicate_guard_checks_local_ledger(self):
+        extra.save("previous", "booked", "07:33", "1", "private", self.day)
+        self.execute()
+        self.assertFalse(self.attempts)
+        self.assertEqual(self.events[-1]["p_action"], "uncertain")
+
+    def test_notification_failure_does_not_change_outcome(self):
+        self.osascript.side_effect = OSError()
+        self.reply = None
+        self.execute()
+        self.execute()
+        self.assertEqual(len(self.submissions), 1)
+        self.assertEqual(self.events[-2]['p_action'], 'uncertain')
+        self.assertIn("系统通知发送失败", (self.base / f"booking-{self.day}.log").read_text())
 
     def test_success_and_replay(self):
         self.execute()

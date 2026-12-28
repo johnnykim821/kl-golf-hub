@@ -173,13 +173,16 @@ class BukitJalilClient:
             },
         }
         data = self._post(LOGIN_URL, payload, with_token=False)
+        if not isinstance(data, dict):
+            raise ValueError("登录响应格式异常")
         if not data.get("Status") or not data.get("Token"):
             reason = data.get("Reason") or "未知错误"
             raise RuntimeError(f"登录球场账号 {self.username} 失败: {reason}")
         self.token = data["Token"]
         return data
 
-    def get_bookings(self) -> list[dict[str, Any]]:
+    def booking_response(self) -> dict[str, Any]:
+        """Preserve the server status for callers that must distinguish errors from no bookings."""
         payload = {
             "Type": "GolfGetBooking",
             "Input": {
@@ -188,7 +191,10 @@ class BukitJalilClient:
                 "ChitID": "",
             },
         }
-        data = self._post(API_URL, payload)
+        return self._post(API_URL, payload)
+
+    def get_bookings(self) -> list[dict[str, Any]]:
+        data = self.booking_response()
         if not data.get("Status") or not data.get("Result"):
             return []
         return list(data["Result"])
