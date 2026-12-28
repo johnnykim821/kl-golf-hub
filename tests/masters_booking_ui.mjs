@@ -139,5 +139,10 @@ const extraDetails=(clock,status)=>renderToStaticMarkup(createElement(SquadBooki
   cycle:at(clock,[{...game,status}]),chosenDate:friday.playDate,isSkippedSaturday:true,
 }));
 assert.match(extraDetails('2027-01-02T12:00','booked'),/新赛季揭幕战.*已完赛.*提交成绩/);
-assert.doesNotMatch(extraDetails('2027-01-01T14:59','booked'),/提交成绩|修改成绩/);
+assert.doesNotMatch(extraDetails('2027-01-01T12:14:59','booked'),/已完赛|提交成绩|修改成绩/);
+assert.match(extraDetails('2027-01-01T12:15','booked'),/已完赛.*提交成绩/);
+assert.doesNotMatch(renderGame(friday.playDate,at('2027-01-01T12:14',[game])),/已完赛/);
+assert.match(renderGame(friday.playDate,at('2027-01-01T12:15',[game])),/已完赛/);
+assert.doesNotMatch(renderGame(jan.playDate,at('2027-01-02T12:20')),/已完赛/);
+assert.match(renderGame(jan.playDate,at('2027-01-02T12:21')),/已完赛/);
 for(const status of ['failed','uncertain','scheduled'])assert.doesNotMatch(extraDetails('2027-01-01T16:00',status),/提交成绩|修改成绩/);

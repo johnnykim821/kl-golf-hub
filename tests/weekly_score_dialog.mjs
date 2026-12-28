@@ -62,11 +62,21 @@ const slot={playDate:date,courseName:'Demo Golf',teeTime:'07:33',teeBox:'1',edit
   signups:{},selectedPartners:['lmz','adx'],syncedPlayers:[]};
 const card={id:'mine',playerId:'lmz',date,course:'demo golf',front9:41,back9:45,score:86,pars:6,birdies:1,
   putts:31,note:'老鹰×1 · 07:33 · Tee 1 · 同组: JMH/LMZ/ADX · 个人备注'};
-const detail=(rounds,player='lmz',skip=false)=>renderToStaticMarkup(createElement(SquadSection, {
+const detail=(rounds,player='lmz',skip=false,booking=slot)=>renderToStaticMarkup(createElement(SquadSection, {
   data:squad, currentUser:{squadMemberId:player}, storageMode:'local', page:'booking', skippedSaturdays:skip?[date]:[],
-  syncState:{memberStats:{},claimedMemberIds:[],rounds,weeklyBookings:[slot]},
+  syncState:{memberStats:{},claimedMemberIds:[],rounds,weeklyBookings:[booking]},
 }));
 try {
+  for (const [teeTime, before, finish] of [
+    ['07:33','02T12:02:59','02T12:03:00'],
+    ['13:40:00','02T18:09:59','02T18:10:00'],
+    ['20:30','03T00:59:59','03T01:00:00'],
+  ]) {
+    Date.now=()=>Date.parse('2027-01-'+before+'+08:00');
+    assert.doesNotMatch(detail([],'lmz',false,{...slot,teeTime}),/已完赛|提交成绩/);
+    Date.now=()=>Date.parse('2027-01-'+finish+'+08:00');
+    assert.match(detail([],'lmz',false,{...slot,teeTime}),/已完赛.*提交成绩/);
+  }
   Date.now=()=>Date.parse('2027-01-03T10:00:00+08:00');
   assert.match(detail([]),/aria-haspopup="dialog".*提交成绩/);
   assert.match(detail([card]),/已交卡 · 86 杆.*修改成绩/);

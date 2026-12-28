@@ -2,6 +2,14 @@ import type { ExtraRound, WeeklyBookingRecord } from '../types';
 
 export const MASTERS_BOOKING_DATE = '2026-12-26';
 
+export function isRoundFinished(now: number, day: string, teeTime?: string) {
+  const slot = teeTime?.trim().match(/^([01]?\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/);
+  // Keep the original cutoff only when the tee time is unavailable.
+  if (!slot) return now >= Date.parse(day + 'T15:00:00+08:00');
+  const start = Date.parse(`${day}T${slot[1].padStart(2, '0')}:${slot[2]}:${slot[3] ?? '00'}+08:00`);
+  return now >= start + 270 * 60_000;
+}
+
 export function addDaysIso(isoDate: string, delta: number): string {
   const [y, m, d] = isoDate.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d + delta)).toISOString().slice(0, 10);
@@ -20,6 +28,7 @@ export function bookingCycle(now = Date.now(), rounds: ExtraRound[] = []) {
   const scheduledDates = [...new Set([defaultSat, ...extras.map((r) => r.date)])].sort();
   const next = addDaysIso(defaultSat, 7);
   return {
+    now,
     today,
     hour: myt.getUTCHours(),
     mastersWeek,

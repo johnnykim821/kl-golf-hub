@@ -38,7 +38,7 @@ import {
   adminUpdateBookingMeta,
   saveBookingRsvp,
 } from '../services/golfBackend';
-import { bookingCycle, weeklyDates } from '../utils/bookingDates';
+import { bookingCycle, isRoundFinished, weeklyDates } from '../utils/bookingDates';
 import { matchesBooking, type Card } from '../utils/club';
 import { ScoreLaunchButton } from './ScoreDialog';
 import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
@@ -127,14 +127,13 @@ export function SquadBookingPanel({
   const myMemberId = currentUser?.squadMemberId ?? null;
   const isAdmin = myMemberId === 'jmh';
 
-  const { defaultSat, nextCycleSat, mastersWeek, today, hour } = cycle;
+  const { defaultSat, nextCycleSat, mastersWeek, today } = cycle;
   const dateOptions = weeklyDates(weeklyBookings, cycle);
   const selectedDate = dateOptions.includes(chosenDate) ? chosenDate : defaultSat;
   const extra = cycle.extras?.find(r => r.date === selectedDate);
   const isSkipped = Boolean(isSkippedSaturday && !extra && selectedDate === defaultSat);
   const matchTitle = extra?.title || '周六球局';
   const dateLabel = mastersWeek ? `${selectedDate.slice(0, 4)}/${formatDateShort(selectedDate)}` : formatDateShort(selectedDate);
-  const isFinished = today > selectedDate || (today === selectedDate && hour >= 15);
 
   const activeRecord: WeeklyBookingRecord = useMemo(() => {
     const found = weeklyBookings.find((b) => b.playDate === selectedDate);
@@ -156,6 +155,7 @@ export function SquadBookingPanel({
       }
     );
   }, [weeklyBookings, selectedDate]);
+  const isFinished = isRoundFinished(cycle.now, selectedDate, extra?.teeTime || activeRecord.teeTime);
 
   // Auto-poll Supabase ONLY when booking exists and worker is actively running/claiming the edit
   const hasBooking = Boolean(activeRecord.bookingId || activeRecord.teeTime);

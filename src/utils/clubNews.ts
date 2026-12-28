@@ -1,5 +1,5 @@
 import type { MastersScoreEntry, SquadMember, WeeklyBookingRecord } from '../types';
-import type { bookingCycle } from './bookingDates';
+import { type bookingCycle, isRoundFinished } from './bookingDates';
 import { careerMedals, type MedalBook } from './careerMedals';
 import { monday, names, shift, type Card } from './club';
 import { calculateFinals, FINAL_CONFIG, publicCards } from './mastersFinals';
@@ -98,7 +98,7 @@ export function clubNews({ cycle, bookings, skipped, cards, members, finals = []
     const confirmed = game?.editStatus === 'synced';
     const label = extra ? '临时加场' : '固定球局';
     const count = cards.filter(c => c.date === day && c.group && c.group !== 'masters').length;
-    if (day < today || (day === today && (cycle.hour >= 15 || count > 0))) {
+    if (isRoundFinished(cycle.now, day, time) || (day === today && count > 0)) {
       if (count) recent.push({ id, kind, date: day, title: label + '正在收卡', detail: '同组成绩尚未核齐，胜负待定。' });
       continue;
     }

@@ -22,6 +22,11 @@ const game={id:'x',title:'新赛季揭幕战',date:fri,status:'booked',teeTime:'
 const base={cycle:cycle('2026-12-28',[game]),bookings:[jan],skipped:[],members,cards:[]};
 const get=(change={})=>clubNews({...base,...change});
 const txt=(change={})=>JSON.stringify(get(change));
+const atTime = time => txt({cycle:bookingCycle(Date.parse(time+'+08:00'),[game])});
+assert.match(atTime(fri+'T12:14'),/新赛季揭幕战/);
+assert.doesNotMatch(atTime(fri+'T12:15'),/新赛季揭幕战/);
+assert.match(atTime(sat+'T11:59'),/照常下场/);
+assert.doesNotMatch(atTime(sat+'T12:00'),/照常下场/);
 assert.match(txt(), /本周五临时加场.*新赛季揭幕战.*07:45.*本周六照常下场.*07:30.*CLT 这场请假/);
 assert.doesNotMatch(txt(),/private|hidden-ref|又请假/);
 assert.match(txt({skipped:[sat]}),/本周五临时加场.*本周六休战/);
