@@ -1,4 +1,9 @@
+import modelIndex from './clubs/expandedModels.json';
+
+export const MODEL_BRANDS = Object.keys(modelIndex) as (keyof typeof modelIndex)[];
+
 export type ClubBrandId =
+  | keyof typeof modelIndex
   | 'TaylorMade'
   | 'Titleist'
   | 'Callaway'
@@ -61,6 +66,7 @@ export const CLUB_BRAND_LIST: ClubBrandId[] = [
   'Srixon / Cleveland',
   'Cobra',
   'L.A.B. Golf',
+  ...MODEL_BRANDS,
 ];
 
 export const CLUB_CATEGORY_META: Record<

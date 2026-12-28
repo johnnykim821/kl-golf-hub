@@ -14,6 +14,9 @@ import {
   CLUB_BRAND_LIST,
   CLUB_CATEGORY_META,
   CLUB_PRODUCTS_2020_2026,
+  CLUB_MODELS,
+  clubSearch,
+  type CatalogClub,
   type ClubBrandId,
   type ClubCategoryId,
   type ClubProductEntry,
@@ -104,14 +107,18 @@ function mergeById<T extends { id: string }>(base: T[], added: T[]): T[] {
 const GEAR_RELEASES = gearReleasesJson as DynamicGearReleasesPayload;
 const GEAR_AUTO_ADDED = gearAutoAddedJson as unknown as GearAutoAddedPayload;
 
-const ALL_CLUBS = mergeById(CLUB_PRODUCTS_2020_2026, GEAR_AUTO_ADDED.clubs || []);
+const ALL_CLUBS: CatalogClub[] = [
+  ...mergeById(CLUB_PRODUCTS_2020_2026, GEAR_AUTO_ADDED.clubs || []),
+  ...CLUB_MODELS,
+];
+const searchClubs = clubSearch(ALL_CLUBS);
 const ALL_SHAFTS = mergeById(SHAFT_PRODUCTS_2020_2026, GEAR_AUTO_ADDED.shafts || []);
 const ALL_SHOES = mergeById(SHOE_PRODUCTS_2020_2026, GEAR_AUTO_ADDED.shoes || []);
 const ALL_TECH = mergeById(TECH_PRODUCTS_CATALOG, GEAR_AUTO_ADDED.tech || []);
 
 const MAX_CATALOG_YEAR = Math.max(
   2026,
-  ...ALL_CLUBS.map((i) => i.year),
+  ...ALL_CLUBS.map((i) => i.year ?? 0),
   ...ALL_SHAFTS.map((i) => i.year),
   ...ALL_SHOES.map((i) => i.year),
   ...ALL_TECH.map((i) => i.year)
@@ -195,7 +202,7 @@ export function GearEncyclopediaSection({
   const [searchQuery, setSearchQuery] = useState('');
   const [showAllReleases, setShowAllReleases] = useState(false);
 
-  const [activeClub, setActiveClub] = useState<ClubProductEntry | null>(null);
+  const [activeClub, setActiveClub] = useState<CatalogClub | null>(null);
   const [activeShaft, setActiveShaft] = useState<ShaftProductEntry | null>(null);
   const [activeShoe, setActiveShoe] = useState<ShoeProductEntry | null>(null);
   const [activeTech, setActiveTech] = useState<TechProductEntry | null>(null);
@@ -225,38 +232,16 @@ export function GearEncyclopediaSection({
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredClubs = useMemo(() => {
-    return ALL_CLUBS.filter((item) => {
-      if (
-        clubBrand !== 'ALL' &&
-        item.brand !== clubBrand &&
-        item.parentBrand !== clubBrand
-      ) {
-        return false;
-      }
+    return searchClubs(normalizedQuery).filter(item => {
+      if (clubBrand !== 'ALL' && item.brand !== clubBrand && item.parentBrand !== clubBrand) return false;
       if (clubCategory !== 'ALL' && item.category !== clubCategory) return false;
-      if (clubYear === 'CLASSIC') {
-        if (item.year > 2019) return false;
-      } else if (clubYear !== 'ALL' && item.year !== clubYear) {
-        return false;
-      }
-      if (!normalizedQuery) return true;
-      const haystack = [
-        item.brand,
-        item.parentBrand || '',
-        item.name,
-        item.nameEn,
-        item.tagline,
-        item.models.join(' '),
-        item.crownMaterial,
-        item.weighting,
-        item.stockShafts,
-        item.techHighlights.join(' '),
-        String(item.year),
-      ]
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(normalizedQuery);
-    }).sort((a, b) => b.year - a.year || a.brand.localeCompare(b.brand));
+      if (clubYear === 'CLASSIC') return item.year !== null && item.year <= 2019;
+      return clubYear === 'ALL' || item.year === clubYear;
+    }).sort((a, b) =>
+      (b.year ?? 0) - (a.year ?? 0) ||
+      Number('reference' in a) - Number('reference' in b) ||
+      a.brand.localeCompare(b.brand)
+    );
   }, [clubBrand, clubCategory, clubYear, normalizedQuery]);
 
   const filteredShafts = useMemo(() => {
@@ -289,7 +274,7 @@ export function GearEncyclopediaSection({
     if (!activeClub?.seriesGroup) return [];
     return ALL_CLUBS.filter(
       (c) => c.seriesGroup === activeClub.seriesGroup
-    ).sort((a, b) => a.year - b.year);
+    ).sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
   }, [activeClub]);
 
   // Other models in the same brand & category (e.g. P·770 / P·7CB / P·7MC / Qi alongside P·790)
@@ -300,8 +285,8 @@ export function GearEncyclopediaSection({
       (c) =>
         c.brand === activeClub.brand &&
         c.category === activeClub.category &&
-        !lineageIds.has(c.id)
-    ).sort((a, b) => b.year - a.year);
+        c.id !== activeClub.id && !lineageIds.has(c.id)
+    ).sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
   }, [activeClub, activeClubLineage]);
 
   const filteredShoes = useMemo(() => {
@@ -584,7 +569,7 @@ export function GearEncyclopediaSection({
                   }}
                   placeholder={
                     sectionMode === 'clubs'
-                      ? '搜型号/技术：P790、Qi35、GT3、碳纤维...'
+                      ? '搜品牌、型号或技术，如三浦、P790、699 Pro'
                       : sectionMode === 'shafts'
                         ? '搜杆身/球星：Ventus、Tour AD VF、Modus...'
                         : sectionMode === 'shoes'
@@ -654,7 +639,7 @@ export function GearEncyclopediaSection({
                               : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                           }`}
                         >
-                          {b}
+                          {b === 'Wilson Staff' ? 'Wilson Staff (W/S)' : b === 'Bridgestone' ? 'Bridgestone (B)' : b}
                         </button>
                       ))}
                     </div>
@@ -1074,7 +1059,7 @@ export function GearEncyclopediaSection({
               <div className="flex items-center justify-between px-1 text-xs text-slate-500">
                 <span>
                   当前筛选显示 <strong className="text-slate-900">{filteredClubs.length}</strong>{' '}
-                  个球杆产品系列（点击任意卡片查看完整杆头重量、材质、配重与 Stock 杆身参数）
+                  条球杆档案
                 </span>
                 {(clubBrand !== 'ALL' || clubCategory !== 'ALL' || clubYear !== 'ALL' || searchQuery) && (
                   <button
@@ -1117,44 +1102,53 @@ export function GearEncyclopediaSection({
                             {CLUB_CATEGORY_META[club.category].short}
                           </span>
                         </div>
-                        <ForgivenessStars score={club.forgiveness} />
+                        {!('reference' in club) && <ForgivenessStars score={club.forgiveness} />}
                       </div>
 
                       <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-emerald-800">
                         {club.name}
                       </h3>
-                      <div className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
-                        <span>首发参考价</span>
-                        <span>{getClubLaunchPriceCny(club)}</span>
-                      </div>
-                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
-                        {club.tagline}
-                      </p>
+                      {'reference' in club ? (
+                        <div className="mt-auto flex w-full items-center justify-between gap-2 pt-3 text-xs">
+                          <span className="text-slate-500">{club.referenceLabel}</span>
+                          <span className="shrink-0 font-bold text-emerald-700">查看型号 →</span>
+                        </div>
+                      ) : (
+                        <>
+                          <div className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
+                            <span>首发参考价</span>
+                            <span>{getClubLaunchPriceCny(club)}</span>
+                          </div>
+                          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                            {club.tagline}
+                          </p>
 
-                      {/* Quick Hardware Specs */}
-                      <div className="mt-3 space-y-1.5 rounded-xl bg-slate-50 p-2.5 text-[11px] text-slate-700">
-                        <div className="flex items-start gap-1.5">
-                          <span className="shrink-0 font-bold text-slate-500">杆头重量:</span>
-                          <span className="line-clamp-1">{club.headWeight}</span>
-                        </div>
-                        <div className="flex items-start gap-1.5">
-                          <span className="shrink-0 font-bold text-slate-500">材质工艺:</span>
-                          <span className="line-clamp-1">{club.crownMaterial}</span>
-                        </div>
-                        <div className="flex items-start gap-1.5">
-                          <span className="shrink-0 font-bold text-slate-500">Stock杆身:</span>
-                          <span className="line-clamp-1">{club.stockShafts}</span>
-                        </div>
-                      </div>
+                          {/* Quick Hardware Specs */}
+                          <div className="mt-3 space-y-1.5 rounded-xl bg-slate-50 p-2.5 text-[11px] text-slate-700">
+                            <div className="flex items-start gap-1.5">
+                              <span className="shrink-0 font-bold text-slate-500">杆头重量:</span>
+                              <span className="line-clamp-1">{club.headWeight}</span>
+                            </div>
+                            <div className="flex items-start gap-1.5">
+                              <span className="shrink-0 font-bold text-slate-500">材质工艺:</span>
+                              <span className="line-clamp-1">{club.crownMaterial}</span>
+                            </div>
+                            <div className="flex items-start gap-1.5">
+                              <span className="shrink-0 font-bold text-slate-500">Stock杆身:</span>
+                              <span className="line-clamp-1">{club.stockShafts}</span>
+                            </div>
+                          </div>
 
-                      <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs">
-                        <span className="truncate text-[11px] font-medium text-slate-500">
-                          {club.models.length} 款衍生型号 · {club.launchSpin}
-                        </span>
-                        <span className="shrink-0 font-bold text-emerald-700 group-hover:translate-x-0.5 transition">
-                          技术详情 →
-                        </span>
-                      </div>
+                          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs">
+                            <span className="truncate text-[11px] font-medium text-slate-500">
+                              {club.models.length} 款衍生型号 · {club.launchSpin}
+                            </span>
+                            <span className="shrink-0 font-bold text-emerald-700 group-hover:translate-x-0.5 transition">
+                              技术详情 →
+                            </span>
+                          </div>
+                        </>
+                      )}
                     </button>
                   ))}
                 </div>
@@ -1459,10 +1453,12 @@ export function GearEncyclopediaSection({
                       {CLUB_CATEGORY_META[activeClub.category].label}
                     </span>
                     <span className="text-xs font-bold text-slate-500">
-                      {activeClub.year} 年发布
+                      {'reference' in activeClub
+                        ? activeClub.year ? `${activeClub.year} 年款` : '型号档案'
+                        : `${activeClub.year} 年发布`}
                     </span>
                   </div>
-                  <h3 className="mt-1 truncate text-base font-black text-slate-900 sm:text-lg">
+                  <h3 className="mt-1 break-words text-base font-black text-slate-900 sm:text-lg">
                     {activeClub.name}
                   </h3>
                 </div>
@@ -1478,6 +1474,16 @@ export function GearEncyclopediaSection({
               {/* Scrollable Body */}
               <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-5">
                 <ClubProductVisual club={activeClub} />
+                {'reference' in activeClub && (
+                  <div className="space-y-3 rounded-xl border border-emerald-900/10 bg-emerald-50/50 p-4">
+                    <div className="text-xs font-semibold text-emerald-800">产品型号</div>
+                    <p className="break-words font-bold text-slate-900">{activeClub.brand} {activeClub.name}</p>
+                    <a className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800 underline underline-offset-4"
+                      target="_blank" rel="noopener noreferrer" href={activeClub.reference}>
+                      {activeClub.referenceLabel}<ExternalLink size={14} />
+                    </a>
+                  </div>
+                )}
 
                 {/* Exact Same-Model Generation Lineage Switcher (e.g. P·790 Gen 3 -> Gen 4 -> Gen 5) */}
                 {activeClubLineage.length > 1 && (
@@ -1511,9 +1517,9 @@ export function GearEncyclopediaSection({
                 {activeClubSiblings.length > 0 && (
                   <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
                     <div className="mb-2 text-xs font-bold text-slate-700">
-                      🧩 同品牌其他 {CLUB_CATEGORY_META[activeClub.category].short} 型号快切：
+                      🧩 同品牌{CLUB_CATEGORY_META[activeClub.category].short} · {activeClubSiblings.length} 款
                     </div>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex max-h-48 flex-wrap gap-1.5 overflow-y-auto p-1">
                       {activeClubSiblings.map((sib) => (
                         <button
                           key={sib.id}
@@ -1521,130 +1527,136 @@ export function GearEncyclopediaSection({
                           onClick={() => setActiveClub(sib)}
                           className="rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-emerald-50 hover:text-emerald-800 hover:ring-emerald-300"
                         >
-                          {sib.year} · {sib.name.replace(sib.brand, '').trim()}
+                          {sib.year && `${sib.year} · `}{'reference' in sib ? sib.name : sib.name.replace(sib.brand, '').trim()}
                         </button>
                       ))}
                     </div>
                   </div>
                 )}
 
-                <div>
-                  <p className="text-xs font-semibold text-slate-400">{activeClub.nameEn}</p>
-                  <p className="mt-1 text-sm font-bold text-emerald-900">{activeClub.tagline}</p>
-                </div>
+                {!('reference' in activeClub) && (
+                  <>
+                    <div>
+                      <p className="text-xs font-semibold text-slate-400">{activeClub.nameEn}</p>
+                      <p className="mt-1 text-sm font-bold text-emerald-900">{activeClub.tagline}</p>
+                    </div>
 
-                {/* Launch MSRP in CNY */}
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50/80 px-3.5 py-2.5">
-                  <div>
-                    <div className="text-[11px] font-bold text-rose-700">
-                      💰 {activeClub.year} 年发布时官方参考价（人民币）
-                    </div>
-                    <div className="mt-0.5 text-sm font-black text-rose-900">
-                      {getClubLaunchPriceCny(activeClub)}
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-rose-700 ring-1 ring-rose-200">
-                    首发 MSRP 换算参考
-                  </span>
-                </div>
-
-                {/* Model Variants */}
-                <div>
-                  <div className="mb-1.5 text-xs font-bold text-slate-500">系列包含型号矩阵</div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeClub.models.map((m) => (
-                      <span
-                        key={m}
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-800"
-                      >
-                        {m}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Spec Grid */}
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
-                    <div className="text-[11px] font-bold text-slate-500">⚖️ 杆头重量与规格</div>
-                    <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
-                      {activeClub.headWeight}
-                    </div>
-                  </div>
-                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
-                    <div className="text-[11px] font-bold text-slate-500">📐 倾角与调节范围</div>
-                    <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
-                      {activeClub.loftOptions}
-                    </div>
-                  </div>
-                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 sm:col-span-2">
-                    <div className="text-[11px] font-bold text-slate-500">
-                      🧬 顶盖、杆面与机身材质
-                    </div>
-                    <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
-                      {activeClub.crownMaterial}
-                    </div>
-                  </div>
-                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 sm:col-span-2">
-                    <div className="text-[11px] font-bold text-slate-500">
-                      🎯 配重与重心调节系统
-                    </div>
-                    <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
-                      {activeClub.weighting}
-                    </div>
-                  </div>
-                  <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 sm:col-span-2">
-                    <div className="text-[11px] font-bold text-amber-900">
-                      ⚡ 原厂 Stock 标配杆身与特点
-                    </div>
-                    <div className="mt-1 text-xs font-semibold leading-relaxed text-amber-950">
-                      {activeClub.stockShafts}
-                    </div>
-                  </div>
-                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
-                    <div className="text-[11px] font-bold text-slate-500">🚀 弹道与倒旋特征</div>
-                    <div className="mt-1 text-xs font-semibold text-slate-900">
-                      {activeClub.launchSpin}
-                    </div>
-                  </div>
-                  <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
-                    <div className="text-[11px] font-bold text-slate-500">🛡️ 容错评级</div>
-                    <div className="mt-1.5 flex items-center gap-2">
-                      <ForgivenessStars score={activeClub.forgiveness} />
-                      <span className="text-xs font-bold text-slate-700">
-                        {activeClub.forgiveness} / 5 星
+                    {/* Launch MSRP in CNY */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50/80 px-3.5 py-2.5">
+                      <div>
+                        <div className="text-[11px] font-bold text-rose-700">
+                          💰 {'reference' in activeClub
+                            ? activeClub.year ? `${activeClub.year} 年款` : '型号档案'
+                            : `${activeClub.year} 年发布`}时官方参考价（人民币）
+                        </div>
+                        <div className="mt-0.5 text-sm font-black text-rose-900">
+                          {getClubLaunchPriceCny(activeClub)}
+                        </div>
+                      </div>
+                      <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-rose-700 ring-1 ring-rose-200">
+                        首发 MSRP 换算参考
                       </span>
                     </div>
-                  </div>
-                </div>
 
-                {/* Core Tech Highlights */}
-                <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
-                  <div className="mb-2 text-xs font-extrabold text-slate-900">
-                    🔬 核心技术深度拆解
-                  </div>
-                  <ul className="space-y-2">
-                    {activeClub.techHighlights.map((point, idx) => (
-                      <li
-                        key={idx}
-                        className="flex items-start gap-2 text-xs leading-relaxed text-slate-700"
-                      >
-                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-black text-emerald-800">
-                          {idx + 1}
-                        </span>
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                    {/* Model Variants */}
+                    <div>
+                      <div className="mb-1.5 text-xs font-bold text-slate-500">系列包含型号矩阵</div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {activeClub.models.map((m) => (
+                          <span
+                            key={m}
+                            className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-800"
+                          >
+                            {m}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
 
-                {/* Target Player */}
-                <div className="rounded-xl bg-[#0E3B2B] p-3.5 text-white">
-                  <div className="text-[11px] font-bold text-amber-300">👤 适配球友画像建议</div>
-                  <p className="mt-1 text-xs leading-relaxed text-emerald-50">
-                    {activeClub.targetPlayer}
-                  </p>
-                </div>
+                    {/* Spec Grid */}
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                      <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+                        <div className="text-[11px] font-bold text-slate-500">⚖️ 杆头重量与规格</div>
+                        <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
+                          {activeClub.headWeight}
+                        </div>
+                      </div>
+                      <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+                        <div className="text-[11px] font-bold text-slate-500">📐 倾角与调节范围</div>
+                        <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
+                          {activeClub.loftOptions}
+                        </div>
+                      </div>
+                      <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 sm:col-span-2">
+                        <div className="text-[11px] font-bold text-slate-500">
+                          🧬 顶盖、杆面与机身材质
+                        </div>
+                        <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
+                          {activeClub.crownMaterial}
+                        </div>
+                      </div>
+                      <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 sm:col-span-2">
+                        <div className="text-[11px] font-bold text-slate-500">
+                          🎯 配重与重心调节系统
+                        </div>
+                        <div className="mt-1 text-xs font-semibold leading-relaxed text-slate-900">
+                          {activeClub.weighting}
+                        </div>
+                      </div>
+                      <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 sm:col-span-2">
+                        <div className="text-[11px] font-bold text-amber-900">
+                          ⚡ 原厂 Stock 标配杆身与特点
+                        </div>
+                        <div className="mt-1 text-xs font-semibold leading-relaxed text-amber-950">
+                          {activeClub.stockShafts}
+                        </div>
+                      </div>
+                      <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+                        <div className="text-[11px] font-bold text-slate-500">🚀 弹道与倒旋特征</div>
+                        <div className="mt-1 text-xs font-semibold text-slate-900">
+                          {activeClub.launchSpin}
+                        </div>
+                      </div>
+                      <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+                        <div className="text-[11px] font-bold text-slate-500">🛡️ 容错评级</div>
+                        <div className="mt-1.5 flex items-center gap-2">
+                          <ForgivenessStars score={activeClub.forgiveness} />
+                          <span className="text-xs font-bold text-slate-700">
+                            {activeClub.forgiveness} / 5 星
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Core Tech Highlights */}
+                    <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
+                      <div className="mb-2 text-xs font-extrabold text-slate-900">
+                        🔬 核心技术深度拆解
+                      </div>
+                      <ul className="space-y-2">
+                        {activeClub.techHighlights.map((point, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2 text-xs leading-relaxed text-slate-700"
+                          >
+                            <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-black text-emerald-800">
+                              {idx + 1}
+                            </span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Target Player */}
+                    <div className="rounded-xl bg-[#0E3B2B] p-3.5 text-white">
+                      <div className="text-[11px] font-bold text-amber-300">👤 适配球友画像建议</div>
+                      <p className="mt-1 text-xs leading-relaxed text-emerald-50">
+                        {activeClub.targetPlayer}
+                      </p>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>,

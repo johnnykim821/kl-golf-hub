@@ -30,3 +30,5 @@ export const CLUB_PRODUCTS_2020_2026: ClubProductEntry[] = [
   ...CLASSIC_PRE_2020_CLUBS,
   ...COMPLETE_ARCHIVE_2020_2026_CLUBS,
 ];
+
+export { CLUB_MODELS, clubSearch, type CatalogClub } from './clubs/expandedModels';

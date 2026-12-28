@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import type { ClubProductEntry } from '../data/gearEncyclopediaClubs';
+import type { CatalogClub } from '../data/gearEncyclopediaClubs';
 import type { ShaftProductEntry } from '../data/gearEncyclopediaShafts';
 import type { ShoeProductEntry } from '../data/gearEncyclopediaShoes';
 import { SHOE_SOLE_META } from '../data/gearEncyclopediaShoes';
@@ -16,7 +16,7 @@ function resolveAssetUrl(raw?: string): string | null {
 }
 
 interface ClubVisualProps {
-  club: ClubProductEntry;
+  club: CatalogClub;
   compact?: boolean;
 }
 
@@ -47,7 +47,7 @@ export function ClubProductVisual({ club, compact = false }: ClubVisualProps) {
           {club.generationLabel || badgeText}
         </span>
         <span className="absolute right-2.5 top-2.5 rounded-full bg-emerald-800/90 px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-xs">
-          {club.year}
+          {club.year ?? "型号档案"}
         </span>
       </div>
     );
@@ -185,7 +185,7 @@ export function ClubProductVisual({ club, compact = false }: ClubVisualProps) {
       </svg>
 
       <span className="absolute right-2.5 top-2.5 rounded-full bg-black/70 px-2.5 py-0.5 text-[11px] font-bold text-white">
-        {club.year}
+        {club.year ?? "型号档案"}
       </span>
     </div>
   );
