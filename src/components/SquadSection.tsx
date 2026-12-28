@@ -544,29 +544,28 @@ export function SquadSection({
     setShowPbEditor(false);
   }
 
-  function open(id:string) {
+  function open(id:string, bookingDate = cycle.defaultSat) {
     if (!ready && ['score','pb','bag'].includes(id)) return flash('请等球局数据同步后再试。');
     if (id==='score') {
       if (!currentUser) return onOpenAuth('login');
       if (!myMemberId) return flash('仅核心球友可以录成绩。');
-      if (cycle.today === cycle.defaultSat) {
-        // Use the Saturday dialog for same-day cards, preserving the confirmed flight.
-        const booking=syncState.weeklyBookings?.find(b=>b.playDate===cycle.defaultSat);
-        return setWeeklyCard(weeklyPrefill(cycle.defaultSat, booking));
+      if (cycle.scheduledDates.includes(cycle.today)) {
+        const booking=syncState.weeklyBookings?.find(b=>b.playDate===cycle.today);
+        return setWeeklyCard(weeklyPrefill(cycle.today, booking));
       }
       return openNewRoundForm(myMemberId);
     }
     if (id==='bag') return openBagFor(myMemberId ?? 'jmh');
     if (id==='pb') return openPbEditor(myMemberId ?? undefined);
-    if (id==='booking') setSelectedDate(cycle.defaultSat);
+    if (id==='booking') setSelectedDate(bookingDate);
 
     onNavigate(id);
   }
 
-  const bookingPanel = (
+  const bookingPanel = (date:string) => (
         <SquadBookingPanel
-          cycle={cycle} chosenDate={page==='home'?cycle.defaultSat:chosenDate}
-          compact={page==='home'} open={open}
+          key={date} cycle={cycle} chosenDate={date}
+          compact={page==='home'} open={id => open(id, date)}
           cards={club.cards}
           setSelectedDate={setSelectedDate}
           members={mergedMembers}
@@ -587,9 +586,9 @@ export function SquadSection({
   return (
     <section id="club-start" className="space-y-3">
       {page==='home' && <ClubHome user={currentUser} profile={myProfile} open={open} club={club} cycle={cycle}>
-        {ready && bookingPanel}
+        {ready && cycle.scheduledDates.map(bookingPanel)}
       </ClubHome>}
-      {page==='booking' && ready && <div id="squad-sec-booking">{bookingPanel}</div>}
+      {page==='booking' && ready && <div id="squad-sec-booking">{bookingPanel(chosenDate)}</div>}
       <ClubDirectory page={page} user={currentUser} profile={myProfile} open={open}
         onLogin={()=>onOpenAuth('login')} onLogout={onLogout}/>
       <ClubPanels user={currentUser} members={mergedMembers} state={syncState} club={club} cycle={cycle}

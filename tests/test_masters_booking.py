@@ -61,6 +61,28 @@ class MastersBookingTest(unittest.TestCase):
         self.sync(JMH)
         self.assertEqual(self.sb.report_sync.call_args.kwargs["pax"], 6)
 
+    def test_opener_separate_from_saturday(self):
+        worker.datetime.now.return_value = datetime(2026, 12, 29)
+        state = self.path.with_name(".golf_20270101.state")
+        self.sync(JAN)
+        self.sb.reset_mock()
+        self.sb.pull_pending_tasks.return_value = []
+        def cycle():
+            worker.run_cycle(sb=self.sb, bj_username="", bj_password="", alias_map={},
+                             log_path=self.path, force_sync_log=False)
+        confirmed = "已订 2027/01/01 07:33 Tee 10 01012027-001\n"
+        for text in ("", confirmed.replace("已订", "待核实"), confirmed.replace("01012027", "02012027")):
+            state.write_text(text)
+            cycle()
+            self.sb.report_sync.assert_not_called()
+        state.write_text(confirmed)
+        cycle()
+        self.sync(JAN)
+        cycle()
+        self.sb.report_sync.assert_called_once_with(
+            play_date="2027-01-01", tee_time="07:33", tee_box="10", pax=3)
+        self.club.assert_not_called()
+
     def test_duplicate_order_does_not_confirm_pair(self):
         self.sync(START + JMH + LMZ.replace("-002", "-001"))
         self.assertEqual(self.sb.report_sync.call_args.kwargs["pax"], 3)

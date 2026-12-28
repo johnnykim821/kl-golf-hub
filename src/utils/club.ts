@@ -213,7 +213,7 @@ export function report(week: string, cards: Card[], currentWeek: string) {
   const games = challenge(week, rows);
   const season = seasonOfDate(rows.at(-1)!.date);
   const opener = seasonOpenerDate(season);
-  const isOpener = opener >= week && opener <= shift(week, 6);
+  const isOpener = rows.some(row => row.date === opener);
   const lines = ['⛳ KL Fairway 球友周报 · ' + season + ' 赛季 · ' + weekLabel(week) + (isOpener ? '（揭幕战）' : ''),
     names(leaders) + ' 打出本周最低 ' + best + ' 杆',
     '已录入 ' + new Set(rows.map(r => r.playerId)).size + ' 人 · ' + rows.length + ' 张球卡（总杆）'];

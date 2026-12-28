@@ -1,5 +1,6 @@
 // Season engine: each season concludes on its annual Bukit Jalil Masters Finals date.
-// The next Saturday (and any date strictly after that finals date) begins the new season.
+// Dates after the finals count toward the new season, even before its first fixture.
+export const NEW_YEAR_OPENER = '2027-01-01';
 export const KNOWN_SEASON_FINALS: Record<number, string> = {
   2026: '2026-12-26',
 };
@@ -18,8 +19,9 @@ export function seasonFinalsDate(season: number): string {
   return new Date(Date.UTC(season, 11, 31 - offset)).toISOString().slice(0, 10);
 }
 
-// First Saturday strictly after the previous season's finals date (Season Opener).
+// Usually the first Saturday after the finals. In 2027 we play on New Year's Day too.
 export function seasonOpenerDate(season: number): string {
+  if (season === 2027) return NEW_YEAR_OPENER;
   const prevFinals = seasonFinalsDate(season - 1);
   const [y, m, d] = prevFinals.split('-').map(Number);
   const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
@@ -72,8 +74,9 @@ export function seasonStatusTag({
       : `${s} 赛季 · 收官总决赛`;
   }
   const s = seasonOfDate(defaultSat);
-  if (defaultSat === seasonOpenerDate(s)) {
-    return `${s} 赛季 · 揭幕战 ${defaultSat.slice(5)}`;
+  const opener = seasonOpenerDate(s);
+  if (opener === defaultSat || (opener === NEW_YEAR_OPENER && today <= opener && addDaysIso(opener, 1) === defaultSat)) {
+    return `${s} 赛季 · 揭幕战 ${opener.slice(5)}`;
   }
   const playedDays = new Set(seasonRoundDates.filter(d => seasonOfDate(d) === s)).size;
   return playedDays > 0 ? `${s} 赛季 · 已战 ${playedDays} 场` : `${s} 赛季`;

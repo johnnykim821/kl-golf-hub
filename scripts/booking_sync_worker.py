@@ -374,6 +374,7 @@ def sync_from_booking_log(
 
     save_log_sync_state(
         {
+            **state,
             "mtime": stat.st_mtime,
             "size": stat.st_size,
             "syncedIds": sorted(synced_ids)[-50:],
@@ -382,6 +383,28 @@ def sync_from_booking_log(
     )
     if force and not changed:
         log("本地日志暂无新的近期订单需要同步。")
+
+
+def sync_new_year_opener(log_path: Path, sb: SupabaseBotClient) -> None:
+    """元旦脚本独立记账。仅发布已成交的开球信息，不上传订单号或触发改单。"""
+    if not "2026-12-29" <= datetime.now().date().isoformat() <= "2027-01-01":
+        return
+    path = log_path.with_name(".golf_20270101.state")
+    if not path.is_file():
+        return
+    match = re.fullmatch(
+        r"已订 2027/01/01 ((?:0[0-9]|1[01]):[0-5][0-9]) Tee (1|10) 01012027-[A-Za-z0-9-]+\n",
+        path.read_text(encoding="utf-8"),
+    )
+    if not match:
+        return
+    tee_time, tee_box = match.groups()
+    state = load_log_sync_state()
+    if state.get("opener2027") == [tee_time, tee_box]:
+        return
+    sb.report_sync(play_date="2027-01-01", tee_time=tee_time, tee_box=tee_box, pax=3)
+    save_log_sync_state({**state, "opener2027": [tee_time, tee_box]})
+    log("已同步新赛季揭幕战开球时间和发球台。")
 
 
 def execute_edit_task(
@@ -550,6 +573,11 @@ def run_cycle(
         sync_from_booking_log(log_path=log_path, sb=sb, force=force_sync_log)
     except Exception as log_err:
         log(f"⚠️ 读取本地抢坑日志失败: {log_err}")
+
+    try:
+        sync_new_year_opener(log_path, sb)
+    except Exception as opener_err:
+        log(f"⚠️ 揭幕战开球时间同步失败: {opener_err}")
 
     # 2. 检查网页是否有 JMH 提交的待改单任务（有任务时才登录球场执行 GolfEditBooking）
     tasks = sb.pull_pending_tasks()
