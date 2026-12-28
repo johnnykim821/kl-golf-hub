@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ClubDirectory, ClubHome } from './ClubHome';
+import { RangeCheckin } from './RangeCheckin';
+import { RANGE_STORAGE_KEY, checkInRange, rangeStats, readRangeLogs, type RangeBalls } from '../utils/range';
 import { ScoreDialog } from './ScoreDialog';
 import type { ClubPage } from '../utils/clubNavigation';
 import {
   Trophy,
   TrendingDown,
   PlusCircle,
-  Flame,
-  Calendar,
   Users,
   Pencil,
   Trash2,
@@ -67,8 +67,6 @@ interface SquadSectionProps {
   skippedSaturdays?: string[];
 }
 
-const RANGE_STORAGE_KEY = 'kl_golf_custom_range_v1';
-
 export function SquadSection({
   data,
   currentUser,
@@ -118,6 +116,7 @@ export function SquadSection({
   const myMemberId = currentUser?.squadMemberId ?? null;
   const [selectedMemberId, setSelectedMemberId] = useState<string>(myMemberId ?? 'ALL');
   const [extraRange, setExtraRange] = useState<RangeLog[]>([]);
+  const [rangeError, setRangeError] = useState('');
 
   // Round add/edit form states
   const [showRoundForm, setShowRoundForm] = useState(false);
@@ -156,13 +155,20 @@ export function SquadSection({
   const [feedback, setFeedback] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      const l = localStorage.getItem(RANGE_STORAGE_KEY);
-      if (l) setExtraRange(JSON.parse(l));
-    } catch {
-      // ignore
-    }
-  }, []);
+    if (page !== 'range') return;
+    const refresh = (event?: StorageEvent) => {
+      if (event?.key != null && event.key !== RANGE_STORAGE_KEY) return;
+      try {
+        setExtraRange(readRangeLogs(localStorage));
+        setRangeError('');
+      } catch {
+        setRangeError('无法读取本机练习记录，统计可能不完整。');
+      }
+    };
+    refresh();
+    window.addEventListener('storage', refresh);
+    return () => window.removeEventListener('storage', refresh);
+  }, [page]);
 
   const flash = (msg: string, ms = 3500) => {
     setFeedback(msg);
@@ -498,27 +504,16 @@ export function SquadSection({
     [extraRange, data.rangeLogs],
   );
 
-  const totalRangeBalls = useMemo(
-    () => allRangeLogs.reduce((acc, log) => acc + log.balls, 0),
-    [allRangeLogs],
-  );
-
-  const handleQuickRangeCheckin = () => {
-    const today = cycle.today;
-    const entry: RangeLog = {
-      date: today,
-      balls: 150,
-      focus: '晚饭后固定 150 颗球：挖起杆 + 7号铁 + 一号木',
-      feeling: '保持每日手感',
-    };
-    const next = [entry, ...extraRange];
-    setExtraRange(next);
+  const handleQuickRangeCheckin = (balls: RangeBalls) => {
+    const now = Date.now();
     try {
-      localStorage.setItem(RANGE_STORAGE_KEY, JSON.stringify(next));
+      setExtraRange(checkInRange(localStorage, bookingCycle(now).today, balls));
+      setClock(now);
+      setRangeError('');
+      flash(`已记录 ${balls} 颗球`);
     } catch {
-      // ignore
+      setRangeError('本次打卡未保存，请检查浏览器存储后重试。');
     }
-    flash('今日 150 颗球练习场已打卡！');
   };
 
   const latestScore = selectedRounds[selectedRounds.length - 1]?.score ?? selectedMember.pb;
@@ -1448,18 +1443,11 @@ export function SquadSection({
             id="squad-sec-range"
             className="scroll-mt-36 overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
           >
-            <div className="flex items-center justify-between">
-              <h3 className="flex items-center gap-2 text-base font-bold text-[#0E3B2B]">
-                <Calendar className="h-4 w-4 text-[#14533C]" />
-                下班 150 颗球练习场打卡
-              </h3>
-              <span className="font-mono-num rounded-full bg-[#E8F0EC] px-2.5 py-0.5 text-xs font-bold text-[#0E3B2B]">
-                近期累计 {totalRangeBalls} 颗
-              </span>
-            </div>
-            <button type="button" onClick={handleQuickRangeCheckin} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0E3B2B] font-bold text-white">
-              <Flame size={18} className="text-[#E5C16C]"/>今日 +150 颗球打卡
-            </button>
+            <RangeCheckin
+              {...rangeStats(allRangeLogs, cycle.today)}
+              onCheckin={handleQuickRangeCheckin}
+            />
+            {rangeError && <p role="alert" className="mt-2 text-sm text-red-700">{rangeError}</p>}
             <div className="mt-3 space-y-2">
               {allRangeLogs.map((log, i) => (
                 <div
@@ -1472,9 +1460,9 @@ export function SquadSection({
                   </div>
                   <div className="shrink-0 text-right">
                     <span className="font-mono-num rounded bg-[#0E3B2B] px-2 py-0.5 text-[11px] font-bold text-[#E5C16C]">
-                      {log.balls} 球
+                      {log.balls} 颗
                     </span>
-                    <div className="mt-1 text-[10px] text-[#5C7065]">{log.feeling}</div>
+                    {log.feeling && <div className="mt-1 text-[10px] text-[#5C7065]">{log.feeling}</div>}
                   </div>
                 </div>
               ))}
