@@ -6,8 +6,10 @@ import { SHOE_SOLE_META } from '../data/gearEncyclopediaShoes';
 import type { TechProductEntry } from '../data/gearEncyclopediaTech';
 import { TECH_CATEGORY_META } from '../data/gearEncyclopediaTech';
 import gearCatalogImagesJson from '../data/gearCatalogImages.json';
+import gearModelImagesJson from '../data/gearModelImages.json';
 
 const GEAR_CATALOG_IMAGES = gearCatalogImagesJson as Record<string, string>;
+const GEAR_MODEL_IMAGES = gearModelImagesJson as Record<string, string>;
 
 function resolveAssetUrl(raw?: string): string | null {
   if (!raw) return null;
@@ -26,10 +28,11 @@ export function ClubProductVisual({ club, compact = false }: ClubVisualProps) {
   const { primary, secondary, accent, faceAccent, badgeText } = club.visualTheme;
   const resolvedFace = faceAccent || accent;
 
-  const photoPath = club.imageUrl || GEAR_CATALOG_IMAGES[club.id];
+  const photoPath = club.imageUrl || GEAR_CATALOG_IMAGES[club.id] || GEAR_MODEL_IMAGES[club.id];
   const photoUrl = resolveAssetUrl(photoPath);
 
   if (photoUrl && failedId !== club.id) {
+    const photoBadge = (club.generationLabel || badgeText).replace(/\s*·\s*示意图$/, '');
     return (
       <div
         className={`relative w-full overflow-hidden rounded-xl border border-slate-200/90 bg-gradient-to-b from-white via-white to-slate-50 ${
@@ -44,7 +47,7 @@ export function ClubProductVisual({ club, compact = false }: ClubVisualProps) {
           className="h-full w-full object-contain p-2 transition duration-300 group-hover:scale-[1.03]"
         />
         <span className="absolute left-2.5 top-2.5 rounded-md bg-slate-900/90 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white">
-          {club.generationLabel || badgeText}
+          {photoBadge}
         </span>
         <span className="absolute right-2.5 top-2.5 rounded-full bg-emerald-800/90 px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-xs">
           {club.year ?? "型号档案"}
