@@ -29,7 +29,7 @@ export function ClubNews({ items, ready }: { items: NewsItem[]; ready: boolean }
   return (
     <section
       aria-labelledby={headingId}
-      className="lg:col-span-2 w-full min-w-0 rounded-2xl border border-[#0E3B2B]/10 bg-white px-4 py-4 shadow-sm sm:px-6 sm:py-5"
+      className="w-full min-w-0 rounded-2xl border border-[#0E3B2B]/10 bg-white px-4 py-4 shadow-sm sm:px-6 sm:py-5"
     >
       <div className="flex items-center gap-2 border-b border-[#0E3B2B]/10 pb-3">
         <span

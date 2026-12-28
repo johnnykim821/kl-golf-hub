@@ -446,20 +446,25 @@ export function SquadBookingPanel({
   };
 
   if (compact && open) {
+    const row = 'lg:grid lg:grid-cols-[1fr_1fr_0.8fr_1.25fr] lg:items-center lg:gap-x-5 lg:pt-3';
+    const card = isAdmin ? 'px-3.5 pb-3' :
+      'rounded-2xl border bg-white px-4 pb-3 shadow-xs ' + (isSkipped ? 'border-stone-200/90' : 'border-[#C59B42]/40');
+    const details = 'flex min-h-11 w-full items-center justify-between gap-1 text-left text-sm font-bold text-[#0E3B2B] lg:flex-col lg:items-start lg:justify-center lg:rounded-lg lg:hover:bg-[#0E3B2B]/5';
+    const venue = 'flex flex-wrap items-center justify-between gap-1 lg:flex-col lg:items-start lg:border-l lg:border-green-950/10 lg:pl-5';
     if (isSkipped) {
-      return <section className={isAdmin ? 'px-3.5 pb-3' : 'rounded-2xl border border-stone-200/90 bg-white px-4 pb-3 shadow-xs'}>
-        <button type="button" onClick={()=>open('booking')} className="flex min-h-11 w-full items-center justify-between gap-1 text-left text-sm font-bold text-[#0E3B2B]">
+      return <section className={card + ' ' + row}>
+        <button type="button" onClick={()=>open('booking')} className={details}>
           <span className="flex min-w-0 items-center gap-1.5 break-all">
             <CalendarOff size={16} className="text-amber-700"/>周六球局
             <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">本周休战</span>
           </span>
           <span className="shrink-0 text-xs font-medium text-[#64786D]">查看详情 ›</span>
         </button>
-        <div className="flex flex-wrap items-center justify-between gap-1">
+        <div className={venue}>
           <p className="text-base font-bold text-[#0E3B2B]">{selectedDate.slice(5).replace('-','/')} · {activeRecord.courseName || 'Bukit Jalil'}</p>
           <span className="text-xs font-semibold text-amber-800">暂停下场</span>
         </div>
-        <p className="mt-2 rounded-xl bg-[#FAF8F2] px-3 py-2 text-xs text-[#536759]">
+        <p className="mt-2 lg:col-span-2 lg:mt-0 rounded-xl bg-[#FAF8F2] px-3 py-2 text-xs text-[#536759]">
           本周六暂停下场，敬请期待下周。
         </p>
       </section>;
@@ -467,27 +472,29 @@ export function SquadBookingPanel({
     const inFlight = !!myMemberId && isSynced && activeFlightIds.includes(myMemberId);
     const scoreDay = today >= selectedDate;
     const rsvp = myExistingSignup?.status;
+    const canRespond = !scoreDay && myMemberId && !isSynced;
     const status = isFinished ? '已完赛' : inFlight ? '已入组' : rsvp ? {in:'已报名',maybe:'待定',out:'已请假'}[rsvp] : '';
     const ids = [...activeFlightIds].sort().join('/');
     const count = activeFlightIds.filter(id=>cards.some(c=>c.playerId===id && c.date===selectedDate &&
       c.course.trim()===(activeRecord.courseName || 'Bukit Jalil').trim() && c.group.endsWith('|'+ids))).length;
-    return <section className={isAdmin ? 'px-3.5 pb-3' : 'rounded-2xl border border-[#C59B42]/40 bg-white px-4 pb-3 shadow-xs'}>
-      <button type="button" onClick={()=>open('booking')} className="flex min-h-11 w-full items-center justify-between gap-1 text-left text-sm font-bold text-[#0E3B2B]">
+    return <section className={card + ' ' + row}>
+      <button type="button" onClick={()=>open('booking')} className={details}>
         <span className="flex min-w-0 items-center gap-1.5 break-all">
           <Flag size={16} className="text-[#A87C1F]"/>{matchTitle}
           {extra && <span className="shrink-0 rounded-full bg-[#FAF1D9] px-2 py-0.5 text-xs text-[#785918]">{getWeekdayLabel(selectedDate)}</span>}
         </span>
         <span className="shrink-0 text-xs font-medium text-[#785918]">{isSynced?'查看阵容':'查看详情'} ›</span>
       </button>
-      <div className="flex flex-wrap items-center justify-between gap-1">
+      <div className={venue}>
         <p className="text-base font-bold text-[#0E3B2B]">{selectedDate.slice(5).replace('-','/')} · {activeRecord.courseName || 'Bukit Jalil'}</p>
         <b className="text-sm tabular-nums text-[#0E3B2B]">{activeRecord.teeTime || '时间待定'}</b>
       </div>
-      <div className="my-2 flex flex-wrap justify-between gap-1 text-xs text-[#536759]">
+      <div className={'my-2 flex flex-wrap justify-between gap-1 text-xs text-[#536759] lg:my-0 lg:text-sm ' +
+        (canRespond ? 'lg:flex-col lg:items-start' : 'lg:col-span-2 lg:items-center')}>
         <span>{isSynced ? activeFlightIds.join(' · ').toUpperCase() : '已报名 '+signedInIds.length+' 人'}</span>
         <span>{status}{scoreDay && isSynced && ' · 已交卡 '+count+'/'+activeFlightIds.length}</span>
       </div>
-      {!scoreDay && myMemberId && !isSynced && <div className="grid grid-cols-3 gap-2">
+      {canRespond && <div className="grid grid-cols-3 gap-2">
         {(['in','maybe','out'] as const).map(st=><button key={st} type="button" disabled={!!savingRsvpKey}
           aria-pressed={st===rsvp} onClick={()=>void handleRsvp(st)}
           className={'min-h-11 rounded-xl border text-sm font-bold disabled:opacity-60 '+(st===rsvp?'border-[#0E3B2B] bg-[#0E3B2B] text-white':'border-green-950/15 text-[#0E3B2B]')}>

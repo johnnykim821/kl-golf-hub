@@ -169,17 +169,17 @@ export function ClubHome({
     seasonRoundDates: club.cards.map((c) => c.date),
   });
   return (
-    <div className="grid gap-3 lg:grid-cols-2 lg:items-start lg:gap-5">
-      <div className="space-y-3 lg:space-y-5">
-        <section className="rounded-2xl bg-linear-to-br from-[#16583F] to-[#0B3226] px-4 py-3 text-white shadow-sm sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-1">
+    <div className="grid gap-3 lg:gap-4">
+      <div className="space-y-3 lg:space-y-4">
+        <section className="rounded-2xl bg-linear-to-br from-[#16583F] to-[#0B3226] px-4 py-3 text-white shadow-sm sm:p-5 lg:grid lg:min-h-24 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center lg:gap-6 lg:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-1 lg:min-w-0 lg:flex-col lg:flex-nowrap lg:items-start lg:justify-center">
             <h2 className="break-all text-base font-bold sm:text-xl">
               {user ? '欢迎回来，' + (profile?.id.toUpperCase() ?? user.username) : '周六球友俱乐部'}
             </h2>
             <span className="text-xs font-semibold text-[#F5DC93]">{season}</span>
           </div>
           {profile ? (
-            <div className="mt-3 grid w-full grid-cols-3 divide-x divide-white/20">
+            <div className="mt-3 grid w-full grid-cols-3 divide-x divide-white/20 lg:mt-0 lg:text-center lg:border-l lg:border-white/20">
               {[
                 ['个人最佳', profile.pb],
                 ['近' + Math.min(5, mine.length || 5) + '场均杆', recent(mine) ?? '—'],
@@ -192,14 +192,14 @@ export function ClubHome({
               ))}
             </div>
           ) : (
-            <p className="mt-2 text-xs text-[#CFE2D7]">
+            <p className="mt-2 text-xs text-[#CFE2D7] lg:mt-0 lg:justify-self-end lg:text-right lg:text-sm">
               {user ? '查看球局，为上场的朋友加油。' : '登录后查看你的报名、战绩与荣誉。'}
             </p>
           )}
         </section>
         {children}
       </div>
-      <div className="space-y-3 lg:row-span-1">
+      <div className="space-y-3">
         <ClubShortcuts
           items={items}
           selected={selected}

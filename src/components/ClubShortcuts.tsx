@@ -110,7 +110,7 @@ export function ClubShortcuts({
         </button>
       </div>
 
-      <div className="grid grid-cols-3 [&>button:nth-child(n+4)]:border-t [&>button:not(:nth-child(3n))]:border-r [&>button]:border-green-950/10">
+      <div className="grid grid-cols-3 lg:grid-cols-9 max-lg:[&>button:nth-child(n+4)]:border-t max-lg:[&>button:not(:nth-child(3n))]:border-r lg:[&>button:not(:last-child)]:border-r [&>button]:border-green-950/10">
         {visibleShortcuts.map((shortcut) => {
           const Icon = shortcut.icon;
           return (
