@@ -669,6 +669,13 @@ def run_cycle(
         # Extra-round deployment or connectivity must not block Saturday's roster.
         log(f"临时加场服务未就绪，下轮重试 ({type(error).__name__})")
 
+    try:
+        from saturday_guard import sync_skipped_saturdays
+        sync_skipped_saturdays(sb)
+    except Exception:
+        # Saturday skip sync must never block regular Saturday booking or roster edits.
+        pass
+
     # 2. 检查网页是否有 JMH 提交的待改单任务（有任务时才登录球场执行 GolfEditBooking）
     tasks = sb.pull_pending_tasks()
     if tasks:

@@ -9,6 +9,7 @@ const { outputFiles } = await build({
   stdin: {
     contents: `
       export { bookingCycle, weeklyDates } from './src/utils/bookingDates';
+      export { upcomingSaturdays } from './src/components/SaturdaySkips';
       export { SquadBookingPanel } from './src/components/SquadBookingPanel';
       export { SquadSection } from './src/components/SquadSection';
       export { default as squad } from './src/data/squad.json';
@@ -22,7 +23,7 @@ const bundle = { exports: {} };
 new Function('module', 'exports', 'require', outputFiles[0].text)(
   bundle, bundle.exports, createRequire(import.meta.url),
 );
-const { bookingCycle, weeklyDates, squad, SquadSection, SquadBookingPanel } = bundle.exports;
+const { bookingCycle, weeklyDates, upcomingSaturdays, squad, SquadSection, SquadBookingPanel } = bundle.exports;
 const at = (s, extras=[]) => bookingCycle(Date.parse(s + '+08:00'),extras);
 const event = { playDate: '2026-12-26', editStatus: 'pending', bookingId: 'hidden-id', teeTime: '07:33', teeBox: '10' };
 const jan = { playDate: '2027-01-02', editStatus: 'idle', bookingId: 'jan-id', teeTime: '07:51',
@@ -71,9 +72,9 @@ assert.match(fridayPending,/名单同步中\.\.\..*名单提交处理中，请�
 assert.doesNotMatch(fridayPending,/待补订单号|补充订单号/);
 assert.equal(at('2027-01-04T00:00').defaultSat, '2027-01-09');
 
-function render(records, currentUser = null, page='home') {
+function render(records, currentUser = null, page='home', skippedSaturdays = []) {
   return renderToStaticMarkup(createElement(SquadSection, {
-    data: squad, currentUser, storageMode: 'local', page,
+    data: squad, currentUser, storageMode: 'local', page, skippedSaturdays,
     syncState: { memberStats: {}, claimedMemberIds: [], rounds: [], weeklyBookings: records },
   }));
 }
@@ -93,9 +94,34 @@ try {
   Date.now = () => Date.parse('2026-12-28T00:00:00+08:00');
   const normal=render([jan,friday],member);
   assert.doesNotMatch(normal,/新赛季揭幕战|01.01|07:45/);
-  assert.match(normal,/<section aria-label="球局安排".*球局安排<\/h2>.*临时加场.*周六球局.*01.02.*07:51/);
+  assert.match(normal,/<section aria-label="球局安排".*球局安排<\/h2>.*周六休战.*临时加场.*周六球局.*01.02.*07:51/);
   assert.equal(normal.match(/临时加场/g)?.length,1);
-  assert.doesNotMatch(render([jan],{squadMemberId:'adx'}),/球局安排|临时加场/);
+  assert.doesNotMatch(render([jan],{squadMemberId:'adx'}),/球局安排|临时加场|周六休战/);
+  const upcoming = upcomingSaturdays('2027-01-02');
+  assert.equal(upcoming.length, 12);
+  assert.equal(upcoming[0], '2027-01-02');
+  assert.equal(upcoming[11], '2027-03-20');
+  const skippedHome = render([jan], member, 'home', ['2027-01-02', '2027-01-16']);
+  assert.match(skippedHome, /周六休战 \(2\).*本周休战.*本周六暂停下场，敬请期待下周。/);
+  assert.doesNotMatch(skippedHome, />参加<|>待定<|>请假</);
+  const skippedCompactCard = renderToStaticMarkup(createElement(SquadBookingPanel, {
+    members:squad.members, currentUser:member, weeklyBookings:[{...jan, editStatus:'synced', selectedPartners:['adx']}],
+    cycle:before, chosenDate:jan.playDate, isSkippedSaturday:true,
+    eventCheers:[], storageMode:'local', compact:true, open:()=>{},
+  }));
+  assert.match(skippedCompactCard, /本周休战.*本周六暂停下场，敬请期待下周。/);
+  assert.doesNotMatch(skippedCompactCard, />参加<|>待定<|>请假<|趣味预测/);
+  const skippedBooking = render([jan], member, 'booking', ['2027-01-02']);
+  assert.match(skippedBooking, /周六 18 洞 · 本周休战.*本周六暂停下场，自动抢坑已暂停，敬请期待下周。.*休战不会自动退订球场订单/);
+  const skippedMemberHome = render([jan], {squadMemberId:'adx'}, 'home', ['2027-01-02']);
+  assert.match(skippedMemberHome, /本周休战.*本周六暂停下场，敬请期待下周。/);
+  assert.doesNotMatch(skippedMemberHome, />参加<|周六休战/);
+  const extraStillWorks = renderToStaticMarkup(createElement(SquadBookingPanel, {
+    members:squad.members, currentUser:member, weeklyBookings:[friday,jan],
+    cycle:before, chosenDate:friday.playDate, isSkippedSaturday:false,
+    eventCheers:[], storageMode:'local', compact:true, open:()=>{},
+  }));
+  assert.match(extraStillWorks, /新赛季揭幕战.*参加/);
   Date.now = () => Date.parse('2027-01-02T16:00:00+08:00');
   assert.match(render([jan],member),/完赛录成绩.*查看战报/);
   assert.doesNotMatch(render([jan],member),/>参加</);

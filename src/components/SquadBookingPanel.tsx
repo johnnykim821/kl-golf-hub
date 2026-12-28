@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  CalendarOff,
   Check,
   CheckCircle2,
   Clock,
@@ -43,6 +44,8 @@ import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
 interface SquadBookingPanelProps {
   compact?: boolean;
   open?: (id:string)=>void;
+  isSkippedSaturday?: boolean;
+  onResumeSaturday?: () => Promise<void> | void;
   cards?: Pick<import('../utils/club').Card, 'playerId'|'date'|'group'|'course'>[];
   cycle?: ReturnType<typeof bookingCycle>;
   chosenDate?: string;
@@ -109,7 +112,7 @@ export function weeklyPrefill(date:string, record?:WeeklyBookingRecord) {
 }
 
 export function SquadBookingPanel({
-  compact, open, cards = [],
+  compact, open, isSkippedSaturday = false, onResumeSaturday, cards = [],
   cycle = bookingCycle(), chosenDate = cycle.defaultSat, setSelectedDate,
   members,
   weeklyBookings,
@@ -129,6 +132,7 @@ export function SquadBookingPanel({
   const dateOptions = weeklyDates(weeklyBookings, cycle);
   const selectedDate = dateOptions.includes(chosenDate) ? chosenDate : defaultSat;
   const extra = cycle.extras?.find(r => r.date === selectedDate);
+  const isSkipped = Boolean(isSkippedSaturday && !extra && selectedDate === defaultSat);
   const matchTitle = extra?.title || '周六球局';
   const dateLabel = mastersWeek ? `${selectedDate.slice(0, 4)}/${formatDateShort(selectedDate)}` : formatDateShort(selectedDate);
   const isFinished = today > selectedDate || (today === selectedDate && hour >= 15);
@@ -461,6 +465,24 @@ export function SquadBookingPanel({
   );
 
   if (compact && open) {
+    if (isSkipped) {
+      return <section className={isAdmin ? 'px-3.5 pb-3' : 'rounded-2xl border border-stone-200/90 bg-white px-4 pb-3 shadow-xs'}>
+        <button type="button" onClick={()=>open('booking')} className="flex min-h-11 w-full items-center justify-between gap-1 text-left text-sm font-bold text-[#0E3B2B]">
+          <span className="flex min-w-0 items-center gap-1.5 break-all">
+            <CalendarOff size={16} className="text-amber-700"/>周六球局
+            <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">本周休战</span>
+          </span>
+          <span className="shrink-0 text-xs font-medium text-[#64786D]">查看详情 ›</span>
+        </button>
+        <div className="flex flex-wrap items-center justify-between gap-1">
+          <p className="text-base font-bold text-[#0E3B2B]">{selectedDate.slice(5).replace('-','/')} · {activeRecord.courseName || 'Bukit Jalil'}</p>
+          <span className="text-xs font-semibold text-amber-800">暂停下场</span>
+        </div>
+        <p className="mt-2 rounded-xl bg-[#FAF8F2] px-3 py-2 text-xs text-[#536759]">
+          本周六暂停下场，敬请期待下周。
+        </p>
+      </section>;
+    }
     const inFlight = !!myMemberId && isSynced && activeFlightIds.includes(myMemberId);
     const scoreDay = today >= selectedDate;
     const rsvp = myExistingSignup?.status;
@@ -499,6 +521,72 @@ export function SquadBookingPanel({
       </button>}
       {scoreNotice?.date===selectedDate && <p className="mt-2 text-sm" role="status">{scoreNotice.message}</p>}
     </section>;
+  }
+
+  if (isSkipped) {
+    return (
+      <div className="overflow-hidden rounded-2xl border border-amber-300/60 bg-gradient-to-br from-white via-[#FCFBF7] to-[#FAF7EE] p-4 shadow-sm sm:p-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-950">
+                <CalendarOff className="h-3.5 w-3.5 text-amber-700" />
+                周六 18 洞 · 本周休战
+              </span>
+            </div>
+            <h3 className="mt-2 text-lg font-bold text-[#0E3B2B]">
+              {activeRecord.courseName || 'Bukit Jalil'} · {dateLabel}
+            </h3>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {dateOptions.length > 1 && (
+              <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[#14533C]/15 bg-white p-1">
+                {dateOptions.map((d) => {
+                  const active = d === selectedDate;
+                  return (
+                    <button
+                      key={d}
+                      type="button"
+                      onClick={() => setSelectedDate?.(d)}
+                      className={`cursor-pointer font-mono-num rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                        active
+                          ? 'bg-[#0E3B2B] text-[#E5C16C]'
+                          : 'text-[#4B6156] hover:bg-[#F3F1E8]'
+                      }`}
+                    >
+                      {formatDateShort(d)}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            {isAdmin && onResumeSaturday && (
+              <button
+                type="button"
+                onClick={() => void onResumeSaturday()}
+                className="cursor-pointer rounded-xl bg-[#0E3B2B] px-3.5 py-1.5 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C]"
+              >
+                恢复本周六球局
+              </button>
+            )}
+          </div>
+        </div>
+
+        <p className="mt-4 rounded-xl border border-[#0E3B2B]/10 bg-white px-4 py-3 text-sm text-[#3C5045]">
+          本周六暂停下场，自动抢坑已暂停，敬请期待下周。
+        </p>
+
+        {hasBooking && (
+          <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-950">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+            <span>
+              本周六已有订场记录（{activeRecord.teeTime || activeRecord.bookingId}）。休战不会自动退订球场订单，如需退订请自行到球场 App 操作。
+            </span>
+          </div>
+        )}
+      </div>
+    );
   }
 
   if (isFinished) {

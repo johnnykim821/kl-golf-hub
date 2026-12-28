@@ -2158,3 +2158,15 @@ export async function extraGames(change?:
   if (!Array.isArray(result?.rounds)) throw new Error('临时球局未同步，请刷新核对。');
   return result;
 }
+
+export async function saturdaySkips(
+  change?: { action: 'skip' | 'resume'; date: string },
+): Promise<string[]> {
+  if (STORAGE_MODE !== 'supabase') throw new Error('周六休战需要连接云端。');
+  const args = !change
+    ? { p_action: 'list' }
+    : { p_token: getStoredToken(), p_action: change.action, p_day: change.date };
+  const result = await supabaseRpc<string[]>('kl_saturday_skips', args);
+  if (!Array.isArray(result)) throw new Error('周六休战状态未同步，请刷新核对。');
+  return result.filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d));
+}

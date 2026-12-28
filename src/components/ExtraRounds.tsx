@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Plus, RefreshCw } from 'lucide-react';
 import { extraGames } from '../services/golfBackend';
 import { addDaysIso, type bookingCycle } from '../utils/bookingDates';
@@ -68,10 +68,12 @@ export function ExtraControls({
   manager,
   cycle,
   flash,
+  extraAction,
 }: {
   manager: Manager;
   cycle: Cycle;
   flash: (s: string) => void;
+  extraAction?: ReactNode;
 }) {
   const { data, busy, failed, load } = manager;
   const [shown, show] = useState(false);
@@ -131,23 +133,26 @@ export function ExtraControls({
             {failed ? '加场未同步' : !data ? '正在核对球局' : data.online ? 'Mac 在线' : 'Mac 未在线'}
           </button>
         </div>
-        <button
-          type="button"
-          aria-haspopup="dialog"
-          disabled={busy}
-          onClick={() => {
-            setDate('');
-            setTitle('');
-            setAuto(true);
-            setError('');
-            show(true);
-            void load();
-          }}
-          className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-[#C59B42]/40 bg-[#C59B42]/10 px-2.5 py-1 text-xs font-medium text-[#0E3B2B] transition-colors hover:bg-[#C59B42]/20 active:bg-[#C59B42]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B42] disabled:opacity-50"
-        >
-          <Plus size={14} className="text-[#A87C1F]" aria-hidden="true" />
-          临时加场
-        </button>
+        <div className="flex shrink-0 items-center gap-1.5">
+          {extraAction}
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            disabled={busy}
+            onClick={() => {
+              setDate('');
+              setTitle('');
+              setAuto(true);
+              setError('');
+              show(true);
+              void load();
+            }}
+            className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-[#C59B42]/40 bg-[#C59B42]/10 px-2.5 py-1 text-xs font-medium text-[#0E3B2B] transition-colors hover:bg-[#C59B42]/20 active:bg-[#C59B42]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B42] disabled:opacity-50"
+          >
+            <Plus size={14} className="text-[#A87C1F]" aria-hidden="true" />
+            临时加场
+          </button>
+        </div>
       </div>
       {shown && (
         <ExtraRoundDialog

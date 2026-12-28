@@ -28,6 +28,7 @@ import {
 } from '../utils/scoreExtras';
 import { ClubPanels } from './ClubPanels';
 import { ExtraControls, ExtraStatus, useExtraRounds } from './ExtraRounds';
+import { SaturdaySkipControl, useSaturdaySkips } from './SaturdaySkips';
 import { bookingCycle } from '../utils/bookingDates';
 import { SquadBookingPanel, weeklyPrefill } from './SquadBookingPanel';
 import { FinalsArchive } from './FinalsArchive';
@@ -63,6 +64,7 @@ interface SquadSectionProps {
   onLogout:()=>void;
   onOpenBag: (member: CoreMemberId) => void;
   onScoreDraftChange: (dirty: boolean) => void;
+  skippedSaturdays?: string[];
 }
 
 const RANGE_STORAGE_KEY = 'kl_golf_custom_range_v1';
@@ -77,8 +79,11 @@ export function SquadSection({
   ready=true, page='home', linkedWeek='', onNavigate, onLogout,
   onOpenBag: openBagFor,
   onScoreDraftChange,
+  skippedSaturdays,
 }: SquadSectionProps) {
   const manager = useExtraRounds(ready && storageMode==='supabase');
+  const skipManager = useSaturdaySkips(ready && storageMode==='supabase', skippedSaturdays ?? []);
+  const activeSkippedDays = skippedSaturdays ?? skipManager.days;
   const [clock, setClock] = useState(Date.now);
   const cycle = bookingCycle(clock,manager.data?.rounds);
   const bookings = useMemo(() => {
@@ -583,10 +588,21 @@ export function SquadSection({
     onNavigate(id);
   }
 
-  const bookingPanel = (date:string) => (
+  const bookingPanel = (date:string) => {
+    const isSkippedSat = date === cycle.defaultSat && activeSkippedDays.includes(date);
+    return (
         <SquadBookingPanel
           key={date} cycle={cycle} chosenDate={date}
           compact={page==='home'} open={id => open(id, date)}
+          isSkippedSaturday={isSkippedSat}
+          onResumeSaturday={isAdmin && storageMode==='supabase' ? async () => {
+            try {
+              await skipManager.load({ action: 'resume', date });
+              flash(`✅ 已恢复 ${date.slice(5)} 周六球局`);
+            } catch (err) {
+              flash(err instanceof Error ? err.message : '恢复失败，请刷新核对');
+            }
+          } : undefined}
           cards={club.cards}
           setSelectedDate={setSelectedDate}
           members={mergedMembers}
@@ -603,7 +619,8 @@ export function SquadSection({
             setWeeklyCard(prefill);
           }}
         />
-  );
+    );
+  };
   const homeBookings = page==='home' && ready && cycle.scheduledDates.map(date=>{
     const game=cycle.extras.find(g=>g.date===date);
     return game ? <div key={game.id} className={isAdmin ? 'pb-3' : undefined}>
@@ -616,12 +633,24 @@ export function SquadSection({
       {page==='home' && <ClubHome user={currentUser} profile={myProfile} open={open} club={club} cycle={cycle}>
         {ready && isAdmin ? (
           <section aria-label="球局安排" className="rounded-2xl border border-[#0E3B2B]/10 bg-white shadow-xs">
-            <ExtraControls manager={manager} cycle={cycle} flash={flash}/>
+            <ExtraControls
+              manager={manager}
+              cycle={cycle}
+              flash={flash}
+              extraAction={
+                <SaturdaySkipControl
+                  manager={skipManager}
+                  cycle={cycle}
+                  weeklyBookings={bookings}
+                  flash={flash}
+                />
+              }
+            />
             <div className="divide-y divide-[#0E3B2B]/10">{homeBookings}</div>
           </section>
         ) : homeBookings}
       </ClubHome>}
-      {page==='booking' && ready && <div id="squad-sec-booking">{bookingPanel(chosenDate)}</div>}
+      {page==='booking' && ready && <div id="squad-sec-booking">{bookingPanel(chosenDate || cycle.defaultSat)}</div>}
       <ClubDirectory page={page} user={currentUser} profile={myProfile} open={open}
         onLogin={()=>onOpenAuth('login')} onLogout={onLogout}/>
       <ClubPanels user={currentUser} members={mergedMembers} state={syncState} club={club} cycle={cycle}
