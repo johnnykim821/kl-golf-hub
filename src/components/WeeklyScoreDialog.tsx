@@ -3,7 +3,7 @@ import { ScoreDialog } from './ScoreDialog';
 import { ScoreFields, type Fields } from './FinalsBoard';
 import { validNine } from '../utils/mastersFinals';
 import { parseScoreExtrasFromNote, stripScoreExtrasTags } from '../utils/scoreExtras';
-import type { CoreMemberId } from '../types';
+import type { CoreMemberId, RoundRecord } from '../types';
 
 export type WeeklyDraft = Fields & {
   date: string;
@@ -15,6 +15,8 @@ export interface WeeklyScoreDialogProps {
     date: string;
     course: string;
     note: string;
+    saved?: RoundRecord;
+    fromBooking?: boolean;
   };
   prefill?: (date: string) => WeeklyScoreDialogProps['initial'];
   initialTarget: CoreMemberId;
@@ -25,17 +27,19 @@ export interface WeeklyScoreDialogProps {
 }
 
 function createInitialDraft(initial: WeeklyScoreDialogProps['initial']): WeeklyDraft {
-  const { eagles, holeInOnes } = parseScoreExtrasFromNote(initial.note);
+  const { saved } = initial;
+  const note = saved?.note ?? initial.note;
+  const { eagles, holeInOnes } = parseScoreExtrasFromNote(note);
   return {
     date: initial.date,
     course: initial.course,
-    front: '',
-    back: '',
-    pars: '',
-    birdies: '',
+    front: saved ? String(saved.front9) : '',
+    back: saved ? String(saved.back9) : '',
+    pars: saved ? String(saved.pars) : '',
+    birdies: saved ? String(saved.birdies) : '',
     eagles: eagles > 0 ? String(eagles) : '',
     holeInOnes: holeInOnes > 0 ? String(holeInOnes) : '',
-    note: stripScoreExtrasTags(initial.note),
+    note: stripScoreExtrasTags(note),
   };
 }
 
@@ -64,9 +68,8 @@ export function WeeklyScoreDialog({
     };
   }, [onScoreDraftChange]);
 
-  const dirty = draft.date !== initial.date || draft.course !== initial.course ||
-    draft.note !== stripScoreExtrasTags(initial.note) ||
-    Boolean(draft.front || draft.back || draft.pars || draft.birdies || draft.eagles || draft.holeInOnes);
+  const original = createInitialDraft(initial);
+  const dirty = (Object.keys(original) as (keyof WeeklyDraft)[]).some(key => draft[key] !== original[key]);
   const front = Number(draft.front);
   const back = Number(draft.back);
   const totalScore = validNine(front) && validNine(back) ? front + back : null;
@@ -121,7 +124,7 @@ export function WeeklyScoreDialog({
 
   return (
     <ScoreDialog
-      title={`完赛录成绩 · ${target.toUpperCase()}`}
+      title={`${initial.saved ? '修改成绩' : initial.fromBooking ? '提交成绩' : '完赛录成绩'} · ${target.toUpperCase()}`}
       busy={busy}
       onDismiss={handleDismiss}
     >
@@ -165,6 +168,7 @@ export function WeeklyScoreDialog({
             <input
               id={dateInputId}
               type="date"
+              readOnly={initial.fromBooking}
               required
               disabled={busy}
               value={draft.date}
@@ -193,6 +197,7 @@ export function WeeklyScoreDialog({
             <input
               id={courseInputId}
               type="text"
+              readOnly={initial.fromBooking}
               required
               disabled={busy}
               value={draft.course}
@@ -233,7 +238,7 @@ export function WeeklyScoreDialog({
           <button
             type="button"
             disabled={busy}
-            onClick={onClose}
+            onClick={initial.fromBooking ? handleDismiss : onClose}
             className="rounded-lg border border-emerald-800/30 bg-white px-3.5 py-2 text-sm font-medium text-emerald-900 transition-colors hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-60"
           >
             取消
@@ -243,7 +248,7 @@ export function WeeklyScoreDialog({
             disabled={busy}
             className="rounded-lg bg-emerald-900 px-4 py-2 text-sm font-semibold text-amber-300 shadow-sm transition-colors hover:bg-emerald-800 focus:ring-2 focus:ring-amber-500/50 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {busy ? '保存中...' : '保存成绩'}
+            {busy ? '保存中...' : initial.saved ? '更新成绩' : '保存成绩'}
           </button>
         </div>
       </form>

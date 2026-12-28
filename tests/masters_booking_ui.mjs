@@ -132,3 +132,12 @@ try {
   Date.now = originalNow;
 }
 console.log('MYT rollover, isolated weekly roster, guest and admin displays passed.');
+
+const extraDetails=(clock,status)=>renderToStaticMarkup(createElement(SquadBookingPanel,{
+  members:squad.members, currentUser:{squadMemberId:'adx'}, onScore(){}, eventCheers:[],storageMode:'local',
+  weeklyBookings:[{...friday,editStatus:'synced',selectedPartners:['adx']},jan],
+  cycle:at(clock,[{...game,status}]),chosenDate:friday.playDate,isSkippedSaturday:true,
+}));
+assert.match(extraDetails('2027-01-02T12:00','booked'),/新赛季揭幕战.*已完赛.*提交成绩/);
+assert.doesNotMatch(extraDetails('2027-01-01T14:59','booked'),/提交成绩|修改成绩/);
+for(const status of ['failed','uncertain','scheduled'])assert.doesNotMatch(extraDetails('2027-01-01T16:00',status),/提交成绩|修改成绩/);

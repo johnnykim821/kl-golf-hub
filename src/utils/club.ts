@@ -21,6 +21,24 @@ export type Card = RoundRecord & {
   eagles: number; holeInOnes: number; week: string; group: string; improvement: number | null; monthlyBest: boolean; monthlyBreak: number | null;
 };
 
+// A booking can share its date and course with another tee time. Respect any
+// explicit slot and group on the card, including cards entered from the home grid.
+export function matchesBooking(card: Card, booking: Pick<WeeklyBookingRecord, 'playDate' | 'courseName'> &
+    Partial<Pick<WeeklyBookingRecord, 'teeTime' | 'teeBox' | 'editStatus' | 'selectedPartners'>>) {
+  if (card.date !== booking.playDate || card.group === 'masters' ||
+      courseKey(card.course) !== courseKey(booking.courseName || 'Bukit Jalil')) return false;
+  const time = card.note?.match(/\b\d{1,2}:\d{2}\b/)?.[0];
+  const tee = card.note?.match(/\bTee\s+(\w+)/i)?.[1];
+  if (time && booking.teeTime && time.padStart(5,'0') !== booking.teeTime.padStart(5,'0')) return false;
+  if (tee && booking.teeBox && tee !== booking.teeBox) return false;
+  if (booking.editStatus === 'synced' && booking.selectedPartners?.length) {
+    const roster = ['jmh', ...booking.selectedPartners].sort();
+    if (!roster.includes(card.playerId)) return false;
+    if (card.group) return card.group.split('|').at(-1) === roster.join('/');
+  }
+  return Boolean(card.group) || !/同组[:：]/.test(card.note ?? '');
+}
+
 // A shared day and course alone cannot identify a flight. Match reciprocal rosters,
 // including tee slots when available. Reject ambiguous duplicate cards in duels.
 function flight(r: RoundRecord, bookings: WeeklyBookingRecord[]) {

@@ -17,8 +17,8 @@ import {
   findEquipmentItem,
   resolveMemberBag,
 } from '../data/equipmentCatalog';
-import { WeeklyScoreDialog, type WeeklyDraft } from './WeeklyScoreDialog';
-import { archive, clubCards, monday } from '../utils/club';
+import { WeeklyScoreDialog, type WeeklyDraft, type WeeklyScoreDialogProps } from './WeeklyScoreDialog';
+import { archive, clubCards, matchesBooking, monday } from '../utils/club';
 import { careerMedals, type MedalBook } from '../utils/careerMedals';
 import {
   encodeScoreExtrasInNote,
@@ -87,7 +87,7 @@ export function SquadSection({
       const index = rows.findIndex(b=>b.playDate===game.date);
       const base = rows[index] ?? {playDate:game.date,courseName:'Bukit Jalil',bookingId:'',
         signups:{},sessionName:'Morning',selectedPartners:[],editStatus:'idle' as const,pax:3,requireBuggy:false};
-      const updated = {...base, teeTime:game.teeTime, teeBox:game.teeBox || ''};
+      const updated = {...base, teeTime:game.teeTime, teeBox:game.teeBox || base.teeBox || ''};
       if (index<0) rows.push(updated);
       else rows[index]=updated;
     }
@@ -128,8 +128,7 @@ export function SquadSection({
   const [roundDirty, setRoundDirty] = useState(false);
   const [savingRound, setSavingRound] = useState(false);
 
-  // Keep new score drafts independent of edits to saved cards.
-  const [weeklyCard, setWeeklyCard] = useState<Pick<WeeklyDraft, 'date' | 'course' | 'note'> | null>(null);
+  const [weeklyCard, setWeeklyCard] = useState<WeeklyScoreDialogProps['initial'] | null>(null);
   // PB / Target / Motto edit states (supports multi-member batch editing for JMH admin)
   const [showPbEditor, setShowPbEditor] = useState(false);
   const [pbTargetMemberId, setPbTargetMemberId] = useState<CoreMemberId>('jmh');
@@ -410,13 +409,31 @@ export function SquadSection({
   };
 
   const saveWeeklyScore = async (target: CoreMemberId, draft: WeeklyDraft) => {
+    const saved = weeklyCard?.saved;
+    if (weeklyCard?.fromBooking) {
+      const booking = bookings.find(b => b.playDate === draft.date);
+      const extra = cycle.extras.find(g => g.date === draft.date);
+      const current = weeklyPrefill(draft.date, booking);
+      if (target !== myMemberId || draft.date !== weeklyCard.date || draft.course !== current.course.trim() ||
+          current.note !== weeklyCard.note || !cycle.scheduledDates.includes(draft.date) ||
+          (extra ? manager.failed || !['booked', 'manual'].includes(extra.status)
+            : !knownSchedule || activeSkippedDays.includes(draft.date))) {
+        throw new Error('球局或阵容已变更，请重新打开详情核对。');
+      }
+      const existing = club.cards.filter(c => c.playerId === target && matchesBooking(c, booking ?? {
+        playDate: draft.date, courseName: current.course,
+      }));
+      if (existing.length > 1 || existing[0]?.id !== saved?.id) {
+        throw new Error('本场成绩已变更，请重新打开详情核对。');
+      }
+    }
     const eaglesCount = Number(draft.eagles) || 0;
     const hioCount = Number(draft.holeInOnes) || 0;
     const message = await persistRound(target, {
-      date: draft.date, course: draft.course,
+      id: saved?.id, date: draft.date, course: draft.course,
       note: encodeScoreExtrasInNote(draft.note, { eagles: eaglesCount, holeInOnes: hioCount }),
       front9: Number(draft.front), back9: Number(draft.back),
-      pars: Number(draft.pars), birdies: Number(draft.birdies), putts: 34,
+      pars: Number(draft.pars), birdies: Number(draft.birdies), putts: saved?.putts ?? 34,
     });
     flash(`${draft.date} · ${message}`, 7000);
   };
@@ -543,7 +560,8 @@ export function SquadSection({
   }
 
   const bookingPanel = (date:string) => {
-    const isSkippedSat = date === cycle.defaultSat && activeSkippedDays.includes(date);
+    const isSkippedSat = activeSkippedDays.includes(cycle.defaultSat);
+    const scheduleReady = cycle.extras.some(g => g.date === date) ? !manager.failed : knownSchedule;
     return (
         <SquadBookingPanel
           key={date} cycle={cycle} chosenDate={date}
@@ -558,6 +576,9 @@ export function SquadSection({
             }
           } : undefined}
           cards={club.cards}
+          onScore={page === 'booking' && scheduleReady ? (booking, saved) => {
+            setWeeklyCard({ ...weeklyPrefill(booking.playDate, booking), fromBooking: true, saved });
+          } : undefined}
           setSelectedDate={setSelectedDate}
           members={mergedMembers}
           weeklyBookings={bookings}
@@ -890,7 +911,7 @@ export function SquadSection({
             initial={weeklyCard}
             prefill={scorePrefill}
             initialTarget={myMemberId}
-            targets={isAdmin ? mergedMembers.map((m) => m.id as CoreMemberId) : [myMemberId]}
+            targets={isAdmin && !weeklyCard.fromBooking ? mergedMembers.map((m) => m.id as CoreMemberId) : [myMemberId]}
             onSave={saveWeeklyScore}
             onClose={() => setWeeklyCard(null)}
             onScoreDraftChange={onScoreDraftChange}

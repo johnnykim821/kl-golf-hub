@@ -23,6 +23,7 @@ import type {
   BookingRsvpStatus,
   CoreMemberId,
   EventCheerEntry,
+  RoundRecord,
   SquadMember,
   StorageMode,
   WeeklyBookingRecord,
@@ -38,6 +39,8 @@ import {
   saveBookingRsvp,
 } from '../services/golfBackend';
 import { bookingCycle, weeklyDates } from '../utils/bookingDates';
+import { matchesBooking, type Card } from '../utils/club';
+import { ScoreLaunchButton } from './ScoreDialog';
 import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
 
 interface SquadBookingPanelProps {
@@ -45,7 +48,8 @@ interface SquadBookingPanelProps {
   open?: (id:string)=>void;
   isSkippedSaturday?: boolean;
   onResumeSaturday?: () => Promise<void> | void;
-  cards?: Pick<import('../utils/club').Card, 'playerId'|'date'|'group'|'course'>[];
+  cards?: Card[];
+  onScore?: (booking: WeeklyBookingRecord, saved?: RoundRecord) => void;
   cycle?: ReturnType<typeof bookingCycle>;
   chosenDate?: string;
   setSelectedDate?: (date: string) => void;
@@ -109,7 +113,7 @@ export function weeklyPrefill(date:string, record?:WeeklyBookingRecord) {
 }
 
 export function SquadBookingPanel({
-  compact, open, isSkippedSaturday = false, onResumeSaturday, cards = [],
+  compact, open, isSkippedSaturday = false, onResumeSaturday, cards = [], onScore,
   cycle = bookingCycle(), chosenDate = cycle.defaultSat, setSelectedDate,
   members,
   weeklyBookings,
@@ -474,9 +478,7 @@ export function SquadBookingPanel({
     const rsvp = myExistingSignup?.status;
     const canRespond = !scoreDay && myMemberId && !isSynced;
     const status = isFinished ? '已完赛' : inFlight ? '已入组' : rsvp ? {in:'已报名',maybe:'待定',out:'已请假'}[rsvp] : '';
-    const ids = [...activeFlightIds].sort().join('/');
-    const count = activeFlightIds.filter(id=>cards.some(c=>c.playerId===id && c.date===selectedDate &&
-      c.course.trim()===(activeRecord.courseName || 'Bukit Jalil').trim() && c.group.endsWith('|'+ids))).length;
+    const count = activeFlightIds.filter(id=>cards.some(c=>c.playerId===id && matchesBooking(c,activeRecord))).length;
     return <section className={card + ' ' + row}>
       <button type="button" onClick={()=>open('booking')} className={details}>
         <span className="flex min-w-0 items-center gap-1.5 break-all">
@@ -571,6 +573,12 @@ export function SquadBookingPanel({
   }
 
   if (isFinished) {
+    const mine = cards.filter(c=>c.playerId===myMemberId && matchesBooking(c,activeRecord));
+    const inLineup = isSynced && activeRecord.selectedPartners.length
+      ? !!myMemberId && activeFlightIds.includes(myMemberId) : !isCoreNonParticipant;
+    const canScore = onScore && cycle.scheduledDates.includes(selectedDate) &&
+      (!extra || extra.status === 'manual' || extra.status === 'booked') &&
+      (!currentUser || (myMemberId && inLineup));
     return (
       <div className="overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-gradient-to-br from-white via-[#FCFBF7] to-[#F4F8F5] p-4 shadow-sm sm:p-5">
         {/* Finished Header */}
@@ -581,10 +589,10 @@ export function SquadBookingPanel({
                 <Flag className="h-3.5 w-3.5" />
                 {extra ? matchTitle + ' · 本场已完赛' : '周六 18 洞 · 本周已完赛'}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
+              {mine.length === 1 && <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                可在球友页「录成绩」补录
-              </span>
+                已交卡 · {mine[0].score} 杆
+              </span>}
             </div>
 
             <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -630,6 +638,16 @@ export function SquadBookingPanel({
           </div>
         </div>
 
+        {canScore && <div className="mt-4">
+          {mine.length > 1 ? (
+            <p role="status" className="text-sm text-amber-900">找到多张可能属于本场的球卡，请在「战绩趋势」中核对后修改。</p>
+          ) : (
+            <ScoreLaunchButton
+              label={!currentUser ? '登录后提交成绩' : mine.length ? '修改成绩' : '提交成绩'}
+              onClick={() => currentUser ? onScore(activeRecord, mine[0]) : onOpenAuth('login')}
+            />
+          )}
+        </div>}
 
         {/* Post-Round Lineup Recap + Next-Week Rollover Notice */}
         <div className="mt-4 rounded-xl border border-[#14533C]/12 bg-white p-3.5">
