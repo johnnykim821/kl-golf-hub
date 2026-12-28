@@ -435,3 +435,21 @@ class ExtraRoundTests(unittest.TestCase):
         self.assertNotIn("BJ2835-N", final["edit_message"])
         self.assertNotIn("01012027-011", final["edit_message"])
         self.assertIn("JHM 当天在球场已有其他订单", final["edit_message"])
+
+    def test_claim_tolerates_brief_clock_skew_at_midnight(self):
+        claims = 0
+        def skewed_rpc(name, args):
+            nonlocal claims
+            if args["p_action"] == "claim":
+                claims += 1
+                if claims == 1:
+                    return False  # DB clock still 100ms before 00:00:00
+                if claims == 2:
+                    raise requests.Timeout()
+            return self.rpc(name, args)
+        self.sb.rpc.side_effect = skewed_rpc
+        self.execute()
+        self.assertEqual(claims, 3)
+        self.assertEqual(self.events[-1]["p_action"], "booked")
+        self.assertEqual(len(self.submissions), 1)
+        self.assertLess((self.clock - self.open).total_seconds(), 2.0)

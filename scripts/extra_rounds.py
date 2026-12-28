@@ -478,7 +478,20 @@ def dispatch(sb, job, client):
         while now() < start:
             time.sleep(0.05)
         # Leave the task cancellable during retries. Only the winner may touch a tee.
-        if now() >= stop or rpc(sb, "claim", job) != plan:
+        # Tolerate brief Mac-ahead-of-DB clock skew or transient RPC hiccup at 00:00:00.
+        claimed = False
+        skew_until = min(stop, start + timedelta(seconds=3))
+        while now() < stop:
+            try:
+                if rpc(sb, "claim", job) == plan:
+                    claimed = True
+                    break
+            except requests.RequestException as exc:
+                trace(day, f"领取任务网络异常 {type(exc).__name__}，重试中")
+            if now() >= skew_until:
+                break
+            time.sleep(0.25)
+        if not claimed:
             trace(day, "未领取任务，不提交")
             return
         trace(day, "已领取加场任务")
