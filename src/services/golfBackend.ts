@@ -1,4 +1,5 @@
 import type { Claim, MedalBook } from '../utils/careerMedals';
+import type { RangeEntry, RangeRow } from '../utils/range';
 import { practiceHub, type Hub, type Change } from '../utils/clubExtras';
 import { publicCards } from '../utils/mastersFinals';
 import type {
@@ -122,7 +123,7 @@ function setStoredToken(token: string | null): void {
   }
 }
 
-async function supabaseRpc<T>(fnName: string, params: Record<string, unknown> = {}): Promise<T> {
+async function supabaseRpc<T>(fnName: string, params: Record<string, unknown> = {}, signal?: AbortSignal): Promise<T> {
   const resp = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/rpc/${fnName}`, {
     method: 'POST',
     headers: {
@@ -131,6 +132,7 @@ async function supabaseRpc<T>(fnName: string, params: Record<string, unknown> = 
       Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
     },
     body: JSON.stringify(params),
+    signal,
   });
 
   if (!resp.ok) {
@@ -139,6 +141,7 @@ async function supabaseRpc<T>(fnName: string, params: Record<string, unknown> = 
       const errBody = await resp.json();
       if (errBody?.message) msg = errBody.message;
       if (fnName === 'kl_club_hub' && errBody?.code === 'PGRST202') msg = 'CLUB_NOT_INSTALLED';
+      if (fnName === 'kl_my_range' && errBody?.code === 'PGRST202') msg = 'RANGE_NOT_INSTALLED';
     } catch {
       // keep default msg
     }
@@ -148,6 +151,26 @@ async function supabaseRpc<T>(fnName: string, params: Record<string, unknown> = 
   const text = await resp.text();
   if (!text) return undefined as T;
   return JSON.parse(text) as T;
+}
+
+export async function syncMyRange(account: string, entries: RangeEntry[] = []): Promise<RangeRow[]> {
+  const token = getStoredToken();
+  if (!token) throw new Error('请重新登录后再打卡');
+  if (STORAGE_MODE !== 'supabase') throw new Error('RANGE_NOT_INSTALLED');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const logs = await supabaseRpc<RangeRow[]>('kl_my_range', {
+      p_token: token, p_account: account, p_entries: entries,
+    }, controller.signal);
+    if (token !== getStoredToken()) throw new Error('请重新登录后再打卡');
+    if (!Array.isArray(logs)) throw new Error('无法确认打卡结果');
+    const received = new Set(logs.map(log => log.id));
+    if (!entries.every(entry => received.has(entry.id))) throw new Error('无法确认打卡结果');
+    return logs;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function splitMemberBlobs(

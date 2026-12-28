@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ClubDirectory, ClubHome } from './ClubHome';
-import { RangeCheckin } from './RangeCheckin';
-import { RANGE_STORAGE_KEY, checkInRange, rangeStats, readRangeLogs, type RangeBalls } from '../utils/range';
+import { RangePanel } from './RangePanel';
 import { ScoreDialog } from './ScoreDialog';
 import type { ClubPage } from '../utils/clubNavigation';
 import {
@@ -37,7 +36,6 @@ import type {
   AuthUser,
   ClubSyncState,
   CoreMemberId,
-  RangeLog,
   RoundRecord,
   SquadData,
   SquadMember,
@@ -115,9 +113,6 @@ export function SquadSection({
   const [chosenDate, setSelectedDate] = useState('');
   const myMemberId = currentUser?.squadMemberId ?? null;
   const [selectedMemberId, setSelectedMemberId] = useState<string>(myMemberId ?? 'ALL');
-  const [extraRange, setExtraRange] = useState<RangeLog[]>([]);
-  const [rangeError, setRangeError] = useState('');
-
   // Round add/edit form states
   const [showRoundForm, setShowRoundForm] = useState(false);
   const [editingRoundId, setEditingRoundId] = useState<string | null>(null);
@@ -153,22 +148,6 @@ export function SquadSection({
   const [savingPb, setSavingPb] = useState(false);
 
   const [feedback, setFeedback] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (page !== 'range') return;
-    const refresh = (event?: StorageEvent) => {
-      if (event?.key != null && event.key !== RANGE_STORAGE_KEY) return;
-      try {
-        setExtraRange(readRangeLogs(localStorage));
-        setRangeError('');
-      } catch {
-        setRangeError('无法读取本机练习记录，统计可能不完整。');
-      }
-    };
-    refresh();
-    window.addEventListener('storage', refresh);
-    return () => window.removeEventListener('storage', refresh);
-  }, [page]);
 
   const flash = (msg: string, ms = 3500) => {
     setFeedback(msg);
@@ -496,23 +475,6 @@ export function SquadSection({
       flash('已删除该条下场记录');
     } catch (err) {
       flash(err instanceof Error ? err.message : '删除失败');
-    }
-  };
-
-  const allRangeLogs = useMemo(
-    () => [...extraRange, ...data.rangeLogs],
-    [extraRange, data.rangeLogs],
-  );
-
-  const handleQuickRangeCheckin = (balls: RangeBalls) => {
-    const now = Date.now();
-    try {
-      setExtraRange(checkInRange(localStorage, bookingCycle(now).today, balls));
-      setClock(now);
-      setRangeError('');
-      flash(`已记录 ${balls} 颗球`);
-    } catch {
-      setRangeError('本次打卡未保存，请检查浏览器存储后重试。');
     }
   };
 
@@ -1438,36 +1400,13 @@ export function SquadSection({
           </div>
 
       )}
-      {page==='range' && (
-          <div
-            id="squad-sec-range"
-            className="scroll-mt-36 overflow-hidden rounded-2xl border border-[#14533C]/15 bg-white p-4 shadow-sm sm:p-5"
-          >
-            <RangeCheckin
-              {...rangeStats(allRangeLogs, cycle.today)}
-              onCheckin={handleQuickRangeCheckin}
-            />
-            {rangeError && <p role="alert" className="mt-2 text-sm text-red-700">{rangeError}</p>}
-            <div className="mt-3 space-y-2">
-              {allRangeLogs.map((log, i) => (
-                <div
-                  key={`${log.date}-${i}`}
-                  className="flex items-start justify-between gap-2 rounded-xl bg-[#F6F4EC] px-3 py-2.5 text-xs"
-                >
-                  <div>
-                    <div className="font-mono-num font-bold text-[#0E3B2B]">{log.date}</div>
-                    <div className="mt-0.5 text-[#36493F]">{log.focus}</div>
-                  </div>
-                  <div className="shrink-0 text-right">
-                    <span className="font-mono-num rounded bg-[#0E3B2B] px-2 py-0.5 text-[11px] font-bold text-[#E5C16C]">
-                      {log.balls} 颗
-                    </span>
-                    {log.feeling && <div className="mt-1 text-[10px] text-[#5C7065]">{log.feeling}</div>}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+      {page === 'range' && (
+        <RangePanel
+          key={currentUser?.id ?? 'guest'}
+          user={currentUser}
+          today={cycle.today}
+          onLogin={() => onOpenAuth('login')}
+        />
       )}
     </section>
   );

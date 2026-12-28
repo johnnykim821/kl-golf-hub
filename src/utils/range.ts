@@ -4,27 +4,41 @@ import { seasonOfDate } from './season';
 export const RANGE_STORAGE_KEY = 'kl_golf_custom_range_v1';
 export const CHECKIN_AMOUNTS = [50, 100, 150] as const;
 export type RangeBalls = typeof CHECKIN_AMOUNTS[number];
+export type RangeRow = { id: string; date: string; balls: RangeBalls };
+export type RangeEntry = Omit<RangeRow, 'date'> & { date?: string };
 
-export function readRangeLogs(storage: Storage): RangeLog[] {
+type LegacyLog = RangeLog & { id?: string; imported?: boolean };
+
+// Keep the old data (including notes) on this browser. Only selected dates,
+// counts and stable identifiers are sent. Equal entries are distinct sessions.
+export function pendingRangeLogs(storage: Storage, confirmed: RangeRow[]): RangeRow[] {
   const raw = storage.getItem(RANGE_STORAGE_KEY);
   if (raw === null) return [];
-  const logs = JSON.parse(raw);
-  if (!Array.isArray(logs) || !logs.every(log =>
-    typeof log?.date === 'string' && Number.isSafeInteger(log.balls) && log.balls > 0 &&
-    typeof log.focus === 'string' && typeof log.feeling === 'string'
-  )) throw new Error('无法读取练习记录');
-  return logs;
+  const logs: LegacyLog[] = JSON.parse(raw);
+  if (!Array.isArray(logs)) throw new Error('无法读取练习记录');
+  const saved = new Set(confirmed.map(row => row.id));
+  const pending: RangeRow[] = [];
+  let changed = false;
+  for (const log of logs) {
+    if (typeof log?.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(log.date) ||
+        !CHECKIN_AMOUNTS.includes(log.balls as RangeBalls)) throw new Error('旧打卡格式有误');
+    if (log.imported) continue;
+    if (!log.id) {
+      log.id = crypto.randomUUID();
+      changed = true;
+    }
+    if (saved.has(log.id)) {
+      log.imported = true;
+      changed = true;
+    } else {
+      pending.push({ id: log.id, date: log.date, balls: log.balls as RangeBalls });
+    }
+  }
+  if (changed) storage.setItem(RANGE_STORAGE_KEY, JSON.stringify(logs));
+  return pending;
 }
 
-export function checkInRange(storage: Storage, date: string, balls: RangeBalls): RangeLog[] {
-  // 每次读取最新记录，避免连续追加或切换标签页后用旧列表覆盖新打卡。
-  const entry = { date, balls, focus: '练习场打卡', feeling: '' };
-  const next = [entry, ...readRangeLogs(storage)];
-  storage.setItem(RANGE_STORAGE_KEY, JSON.stringify(next));
-  return next;
-}
-
-export function rangeStats(logs: RangeLog[], today: string) {
+export function rangeStats(logs: Pick<RangeLog, 'date' | 'balls'>[], today: string) {
   const season = seasonOfDate(today);
   let seasonBalls = 0;
   let totalBalls = 0;
@@ -35,4 +49,31 @@ export function rangeStats(logs: RangeLog[], today: string) {
     if (date === today) todayBalls += balls;
   }
   return { season, seasonBalls, totalBalls, todayBalls };
+}
+
+// Separate keys allow different tabs to save independently. Only unconfirmed
+// taps stay here. A lost response is safe to replay with the original UUID.
+function pendingPrefix(account: string) {
+  return 'kl_range_pending_v1:' + account + ':';
+}
+
+export function queueTap(storage: Storage, account: string, row: RangeRow) {
+  storage.setItem(pendingPrefix(account) + row.id, JSON.stringify(row));
+}
+
+export function queuedTaps(storage: Storage, account: string): RangeRow[] {
+  const prefix = pendingPrefix(account);
+  const rows: RangeRow[] = [];
+  for (let i = 0; i < storage.length; i++) {
+    const key = storage.key(i);
+    if (!key?.startsWith(prefix)) continue;
+    const row = JSON.parse(storage.getItem(key) ?? 'null');
+    if (row && key === prefix + row.id && CHECKIN_AMOUNTS.includes(row.balls) &&
+        typeof row.date === 'string') rows.push({ id: row.id, balls: row.balls, date: row.date });
+  }
+  return rows;
+}
+
+export function confirmTaps(storage: Storage, account: string, rows: RangeRow[]) {
+  for (const row of rows) storage.removeItem(pendingPrefix(account) + row.id);
 }

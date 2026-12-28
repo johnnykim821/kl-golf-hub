@@ -7,6 +7,7 @@ interface RangeCheckinProps {
   seasonBalls: number;
   totalBalls: number;
   todayBalls: number;
+  disabled: boolean;
   onCheckin: (balls: RangeBalls) => void;
 }
 
@@ -17,6 +18,7 @@ export function RangeCheckin({
   seasonBalls,
   totalBalls,
   todayBalls,
+  disabled,
   onCheckin,
 }: RangeCheckinProps) {
   const headingId = useId();
@@ -76,8 +78,9 @@ export function RangeCheckin({
             <button
               key={balls}
               type="button"
+              disabled={disabled}
               onClick={() => onCheckin(balls)}
-              className="inline-flex min-h-[48px] w-full min-w-0 cursor-pointer items-center justify-center rounded-xl border border-[#E5C16C]/50 bg-[#0E3B2B] px-1.5 py-2.5 text-white transition hover:border-[#E5C16C] hover:bg-[#0E3B2B]/90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C16C] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+              className="inline-flex min-h-[48px] w-full min-w-0 cursor-pointer disabled:cursor-wait disabled:opacity-60 items-center justify-center rounded-xl border border-[#E5C16C]/50 bg-[#0E3B2B] px-1.5 py-2.5 text-white transition hover:border-[#E5C16C] hover:bg-[#0E3B2B]/90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C16C] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
             >
               <span className="inline-flex items-baseline gap-0.5 whitespace-nowrap">
                 <span className="font-mono-num text-base font-bold leading-none tracking-tight sm:text-lg">
@@ -94,7 +97,7 @@ export function RangeCheckin({
         <div className="space-y-0.5 text-xs leading-relaxed">
           <p className="text-[#0E3B2B]/80">每点一次，球数就会累加。</p>
           <p className="text-[#0E3B2B]/70">
-            统计含网站历史，新打卡仅存于当前浏览器。
+            仅统计自己账号的练习记录。
           </p>
         </div>
       </div>
