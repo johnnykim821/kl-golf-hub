@@ -12,10 +12,10 @@ do $$
 declare
   a uuid := '00000000-0000-4000-8000-000000000001';
   b uuid := '00000000-0000-4000-8000-000000000002';
-  taps jsonb := '[{"id":"10000000-0000-4000-8000-000000000001","balls":150},
+  taps jsonb := '[{"id":"10000000-0000-4000-8000-000000000001","balls":250},
                   {"id":"10000000-0000-4000-8000-000000000002","balls":50}]';
   legacy jsonb := '[{"id":"20000000-0000-4000-8000-000000000001","date":"2025-01-02","balls":100},
-                    {"id":"20000000-0000-4000-8000-000000000002","date":"2025-01-02","balls":100}]';
+                    {"id":"20000000-0000-4000-8000-000000000002","date":"2025-01-02","balls":300}]';
   rows jsonb;
 begin
   assert public.kl_my_range('sample-a',a) = '[]'::jsonb;
@@ -31,9 +31,19 @@ begin
   begin perform public.kl_my_range('',a); assert false; exception when raise_exception then null; end;
   begin perform public.kl_my_range('sample-a',a,'[{"id":"30000000-0000-4000-8000-000000000001","balls":50},{"id":"30000000-0000-4000-8000-000000000002","balls":75}]');
     assert false; exception when raise_exception then null; end;
+  begin perform public.kl_my_range('sample-a',a,'[{"id":"30000000-0000-4000-8000-000000000001","balls":350}]');
+    assert false; exception when raise_exception then null; end;
   begin perform public.kl_my_range('sample-a',a,'[{"id":"30000000-0000-4000-8000-000000000001","balls":50,"date":"2999-12-31"}]');
     assert false; exception when raise_exception then null; end;
   assert public.kl_my_range('sample-a',a) = rows;
+  -- Cross-user delete must fail and leave owner's rows intact
+  begin perform public.kl_delete_my_range('sample-b',a,'10000000-0000-4000-8000-000000000001'); assert false; exception when raise_exception then null; end;
+  assert public.kl_delete_my_range('sample-b',b,'10000000-0000-4000-8000-000000000001') = '[]'::jsonb;
+  assert jsonb_array_length(public.kl_my_range('sample-a',a)) = 4;
+  -- Owner deletes 250-ball record cleanly
+  rows := public.kl_delete_my_range('sample-a',a,'10000000-0000-4000-8000-000000000001');
+  assert jsonb_array_length(rows) = 3;
+  assert public.kl_my_range('sample-other-device',a) = rows;
   begin perform 1 from public.kl_range_logs; assert false; exception when insufficient_privilege then null; end;
 end $$;
 rollback;

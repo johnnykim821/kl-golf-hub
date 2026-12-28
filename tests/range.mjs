@@ -5,8 +5,10 @@ import { build } from 'esbuild';
 const { outputFiles } = await build({
   entryPoints: ['src/utils/range.ts'], bundle: true, format: 'esm', write: false,
 });
-const { pendingRangeLogs, rangeStats, queueTap, queuedTaps, confirmTaps, CHECKIN_AMOUNTS } =
-  await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64'));
+const {
+  pendingRangeLogs, rangeStats, queueTap, queuedTaps, confirmTaps, removePendingTap,
+  CHECKIN_AMOUNTS, RANGE_ALLOWED_BALLS, isValidRangeBalls, sumSelectedBalls,
+} = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64'));
 
 const storage = new class extends Map {
   get length() { return this.size; }
@@ -20,6 +22,15 @@ const today = '2026-12-27';
 const prior = { date: finals, balls: 150, focus: '切杆', feeling: '好' };
 const localKey = 'kl_golf_custom_range_v1';
 assert.deepEqual(CHECKIN_AMOUNTS, [50,100,150]);
+assert.deepEqual(RANGE_ALLOWED_BALLS, [50,100,150,200,250,300]);
+assert.equal(sumSelectedBalls([]), 0);
+assert.equal(sumSelectedBalls([150, 100]), 250);
+assert.equal(sumSelectedBalls([50, 150]), 200);
+assert.equal(sumSelectedBalls([50, 100, 150]), 300);
+assert.equal(sumSelectedBalls([150, 150, 100]), 250);
+assert.equal(isValidRangeBalls(250), true);
+assert.equal(isValidRangeBalls(75), false);
+assert.equal(isValidRangeBalls(350), false);
 assert.deepEqual(rangeStats([], today), { season: 2027, seasonBalls: 0, totalBalls: 0, todayBalls: 0 });
 assert.deepEqual(rangeStats([prior], finals), {
   season: 2026, seasonBalls: 150, totalBalls: 150, todayBalls: 150,
@@ -27,7 +38,7 @@ assert.deepEqual(rangeStats([prior], finals), {
 assert.deepEqual(rangeStats([prior], today), {
   season: 2027, seasonBalls: 0, totalBalls: 150, todayBalls: 0,
 });
-for (const balls of CHECKIN_AMOUNTS) {
+for (const balls of RANGE_ALLOWED_BALLS) {
   assert.deepEqual(rangeStats([{date:today,balls}], today), {
     season: 2027, seasonBalls: balls, totalBalls: balls, todayBalls: balls,
   });
@@ -54,11 +65,15 @@ for (const value of ['{', '{}', '[null]', '[{"balls":"150"}]']) {
   assert.throws(() => pendingRangeLogs(storage, []));
   assert.equal(storage.getItem(localKey), value);
 }
+const combined = { id: '30000000-0000-4000-8000-000000000009', date: today, balls: 250 };
 queueTap(storage, 'a', legacy[0]);
 queueTap(storage, 'a', legacy[0]);
+queueTap(storage, 'a', combined);
 queueTap(storage, 'b', legacy[1]);
+assert.equal(queuedTaps(storage, 'a').length, 2);
+removePendingTap(storage, 'a', combined.id);
 assert.deepEqual(queuedTaps(storage, 'a'), [legacy[0]]);
 confirmTaps(storage, 'a', legacy);
 assert.deepEqual(queuedTaps(storage, 'a'), []);
 assert.deepEqual(queuedTaps(storage, 'b'), [legacy[1]]);
-console.log('Personal practice totals, legacy selection, duplicate taps and recovery passed.');
+console.log('Personal practice totals, multi-select sums, deletion, legacy selection, duplicate taps and recovery passed.');
