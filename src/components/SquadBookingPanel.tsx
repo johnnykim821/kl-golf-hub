@@ -38,7 +38,6 @@ import {
 } from '../services/golfBackend';
 import { ScoreLaunchButton } from './ScoreDialog';
 import { bookingCycle, weeklyDates } from '../utils/bookingDates';
-import { NEW_YEAR_OPENER } from '../utils/season';
 import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
 
 interface SquadBookingPanelProps {
@@ -129,8 +128,8 @@ export function SquadBookingPanel({
   const { defaultSat, nextCycleSat, mastersWeek, today, hour } = cycle;
   const dateOptions = weeklyDates(weeklyBookings, cycle);
   const selectedDate = dateOptions.includes(chosenDate) ? chosenDate : defaultSat;
-  const isOpener = selectedDate === NEW_YEAR_OPENER;
-  const matchTitle = isOpener ? '新赛季揭幕战' : '周六球局';
+  const extra = cycle.extras?.find(r => r.date === selectedDate);
+  const matchTitle = extra?.title || '周六球局';
   const dateLabel = mastersWeek ? `${selectedDate.slice(0, 4)}/${formatDateShort(selectedDate)}` : formatDateShort(selectedDate);
   const isFinished = today > selectedDate || (today === selectedDate && hour >= 15);
 
@@ -157,8 +156,8 @@ export function SquadBookingPanel({
 
   // Auto-poll Supabase ONLY when booking exists and worker is actively running/claiming the edit
   const hasBooking = Boolean(activeRecord.bookingId || activeRecord.teeTime);
-  // The New Year's booking only publishes a tee time. Roster edits still need an order ID.
-  const canSyncLineup = isOpener ? Boolean(activeRecord.bookingId) : hasBooking;
+  // An extra round only publishes a tee time. Roster edits still need an order ID.
+  const canSyncLineup = extra ? Boolean(activeRecord.bookingId) : hasBooking;
   const isScheduledAutoEdit = activeRecord.editStatus === 'pending' && !canSyncLineup;
   const isEditInFlight = activeRecord.editStatus === 'running' ||
     (activeRecord.editStatus === 'pending' && canSyncLineup);
@@ -428,7 +427,7 @@ export function SquadBookingPanel({
   const handleCopyRecap = async () => {
     const lineupStr = activeFlightIds.map((id, i) => `${i + 1}. ${id.toUpperCase()}`).join('\n');
     const lines = [
-      `⛳ ${activeRecord.courseName || 'Bukit Jalil'} ${isOpener ? matchTitle : '18洞约战'}`,
+      `⛳ ${activeRecord.courseName || 'Bukit Jalil'} ${extra ? matchTitle : '18洞约战'}`,
       `📅 日期：${selectedDate} (${getWeekdayLabel(selectedDate)})`,
       activeRecord.teeTime
         ? `⏰ 开球：${activeRecord.teeTime}${activeRecord.teeBox ? ` · Tee ${activeRecord.teeBox}` : ''}`
@@ -472,11 +471,11 @@ export function SquadBookingPanel({
       c.course.trim()===(activeRecord.courseName || 'Bukit Jalil').trim() && c.group.endsWith('|'+ids))).length;
     return <section className="rounded-2xl border border-[#C59B42]/40 bg-white px-4 pb-3 shadow-xs">
       <button type="button" onClick={()=>open('booking')} className="flex min-h-11 w-full items-center justify-between gap-1 text-left text-sm font-bold text-[#0E3B2B]">
-        <span className="flex items-center gap-1.5">
+        <span className="flex min-w-0 items-center gap-1.5 break-all">
           <Flag size={16} className="text-[#A87C1F]"/>{matchTitle}
-          {isOpener && <span className="rounded-full bg-[#FAF1D9] px-2 py-0.5 text-xs text-[#785918]">周五</span>}
+          {extra && <span className="shrink-0 rounded-full bg-[#FAF1D9] px-2 py-0.5 text-xs text-[#785918]">{getWeekdayLabel(selectedDate)}</span>}
         </span>
-        <span className="text-xs font-medium text-[#785918]">{isSynced?'查看阵容':'查看详情'} ›</span>
+        <span className="shrink-0 text-xs font-medium text-[#785918]">{isSynced?'查看阵容':'查看详情'} ›</span>
       </button>
       <div className="flex flex-wrap items-center justify-between gap-1">
         <p className="text-base font-bold text-[#0E3B2B]">{selectedDate.slice(5).replace('-','/')} · {activeRecord.courseName || 'Bukit Jalil'}</p>
@@ -495,9 +494,9 @@ export function SquadBookingPanel({
           className={'min-h-11 rounded-xl border text-sm font-bold disabled:opacity-60 '+(st===rsvp?'border-[#0E3B2B] bg-[#0E3B2B] text-white':'border-green-950/15 text-[#0E3B2B]')}>
           {savingRsvpKey===myMemberId+':'+st?'保存中':({in:'参加',maybe:'待定',out:'请假'})[st]}
         </button>)}
-      </div> : <button type="button" onClick={()=>!currentUser ? onOpenAuth('login') : open(isSynced && !isOpener?'prediction':'booking')}
+      </div> : <button type="button" onClick={()=>!currentUser ? onOpenAuth('login') : open(isSynced && !extra?'prediction':'booking')}
         className="min-h-11 w-full rounded-xl bg-[#0E3B2B] text-sm font-bold text-white">
-        {!currentUser?'登录查看球局':isSynced && !isOpener?'趣味预测':'为球友助威'}
+        {!currentUser?'登录查看球局':isSynced && !extra?'趣味预测':'为球友助威'}
       </button>}
       {scoreNotice?.date===selectedDate && <p className="mt-2 text-sm" role="status">{scoreNotice.message}</p>}
     </section>;
@@ -512,7 +511,7 @@ export function SquadBookingPanel({
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E3B2B] px-3 py-1 text-xs font-bold text-[#E5C16C]">
                 <Flag className="h-3.5 w-3.5" />
-                {isOpener ? '新赛季揭幕战 · 本场已完赛' : '周六 18 洞 · 本周已完赛'}
+                {extra ? matchTitle + ' · 本场已完赛' : '周六 18 洞 · 本周已完赛'}
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
                 <CheckCircle2 className="h-3.5 w-3.5" />
@@ -574,7 +573,7 @@ export function SquadBookingPanel({
             </span>
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#64786D]">
               <Clock className="h-3 w-3 text-[#C59B42]" />
-              {isOpener ? `本周另一场 · ${formatDateShort(defaultSat)}` : `下周六（${formatDateShort(nextCycleSat)}）约球将于周一 00:00 自动开启`}
+              {extra ? `固定球局 · ${formatDateShort(defaultSat)}` : `下周六（${formatDateShort(nextCycleSat)}）约球将于周一 00:00 自动开启`}
             </span>
           </div>
 
@@ -627,7 +626,7 @@ export function SquadBookingPanel({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E3B2B] px-3 py-1 text-xs font-bold text-[#E5C16C]">
               <Flag className="h-3.5 w-3.5" />
-              {isOpener ? '新赛季揭幕战 · 周五 18 洞' : '周六 18 洞约球 & 阵容确认'}
+              {extra ? matchTitle + ' · ' + getWeekdayLabel(selectedDate) + ' 18 洞' : '周六 18 洞约球 & 阵容确认'}
             </span>
 
             {activeRecord.editStatus === 'synced' && (
@@ -1261,7 +1260,7 @@ export function SquadBookingPanel({
                     : 'border-amber-200 bg-amber-50 text-amber-900'
               }`}
             >
-              {isOpener && isScheduledAutoEdit && hasBooking ? '阵容已预留，待管理员补充订单号后同步。' : activeRecord.editMessage}
+              {extra && isScheduledAutoEdit && hasBooking ? '阵容已预留，待管理员补充订单号后同步。' : activeRecord.editMessage}
             </div>
           )}
 

@@ -27,6 +27,7 @@ import {
   stripScoreExtrasTags,
 } from '../utils/scoreExtras';
 import { ClubPanels } from './ClubPanels';
+import { ExtraControls, ExtraStatus, useExtraRounds } from './ExtraRounds';
 import { bookingCycle } from '../utils/bookingDates';
 import { SquadBookingPanel, weeklyPrefill } from './SquadBookingPanel';
 import { FinalsArchive } from './FinalsArchive';
@@ -77,14 +78,34 @@ export function SquadSection({
   onOpenBag: openBagFor,
   onScoreDraftChange,
 }: SquadSectionProps) {
-  const [cycle, setCycle] = useState(() => bookingCycle());
+  const manager = useExtraRounds(ready && storageMode==='supabase');
+  const [clock, setClock] = useState(Date.now);
+  const cycle = bookingCycle(clock,manager.data?.rounds);
+  const bookings = useMemo(() => {
+    const rows = [...(syncState.weeklyBookings ?? [])];
+    for (const game of manager.data?.rounds ?? []) {
+      if (!game.teeTime) continue;
+      const index = rows.findIndex(b=>b.playDate===game.date);
+      const base = rows[index] ?? {playDate:game.date,courseName:'Bukit Jalil',bookingId:'',
+        signups:{},sessionName:'Morning',selectedPartners:[],editStatus:'idle' as const,pax:3,requireBuggy:false};
+      const updated = {...base, teeTime:game.teeTime, teeBox:game.teeBox || ''};
+      if (index<0) rows.push(updated);
+      else rows[index]=updated;
+    }
+    return rows;
+  },[syncState.weeklyBookings,manager.data]);
   useEffect(() => {
     // 已打开的网页跨过午夜或从后台回来时，也要切换到正确的场次。
-    const update = () => setCycle(bookingCycle());
-    const timer = window.setInterval(update, 60_000);
+    const update = () => setClock(Date.now());
+    let timer: number;
+    function tick() {
+      update();
+      timer = window.setTimeout(tick,60_000-Date.now()%60_000);
+    }
+    tick();
     window.addEventListener('focus', update);
     return () => {
-      window.clearInterval(timer);
+      window.clearTimeout(timer);
       window.removeEventListener('focus', update);
     };
   }, []);
@@ -550,7 +571,7 @@ export function SquadSection({
       if (!currentUser) return onOpenAuth('login');
       if (!myMemberId) return flash('仅核心球友可以录成绩。');
       if (cycle.scheduledDates.includes(cycle.today)) {
-        const booking=syncState.weeklyBookings?.find(b=>b.playDate===cycle.today);
+        const booking=bookings.find(b=>b.playDate===cycle.today);
         return setWeeklyCard(weeklyPrefill(cycle.today, booking));
       }
       return openNewRoundForm(myMemberId);
@@ -569,7 +590,7 @@ export function SquadSection({
           cards={club.cards}
           setSelectedDate={setSelectedDate}
           members={mergedMembers}
-          weeklyBookings={syncState.weeklyBookings ?? []}
+          weeklyBookings={bookings}
           eventCheers={syncState.eventCheers ?? []}
           currentUser={currentUser}
           storageMode={storageMode}
@@ -586,7 +607,14 @@ export function SquadSection({
   return (
     <section id="club-start" className="space-y-3">
       {page==='home' && <ClubHome user={currentUser} profile={myProfile} open={open} club={club} cycle={cycle}>
-        {ready && cycle.scheduledDates.map(bookingPanel)}
+        {ready && isAdmin && <ExtraControls manager={manager} cycle={cycle} flash={flash}/>}
+        {ready && cycle.scheduledDates.map(date=>{
+          const game=cycle.extras.find(g=>g.date===date);
+          return game ? <div key={game.id}>
+            {bookingPanel(date)}
+            <ExtraStatus game={game} manager={manager} admin={isAdmin} flash={flash}/>
+          </div> : bookingPanel(date);
+        })}
       </ClubHome>}
       {page==='booking' && ready && <div id="squad-sec-booking">{bookingPanel(chosenDate)}</div>}
       <ClubDirectory page={page} user={currentUser} profile={myProfile} open={open}

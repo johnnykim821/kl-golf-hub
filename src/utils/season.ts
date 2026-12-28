@@ -60,12 +60,14 @@ export function seasonStatusTag({
   mastersWeek,
   finalsRevealed,
   seasonRoundDates,
+  scheduledDates,
 }: {
   today: string;
   defaultSat: string;
   mastersWeek: boolean;
   finalsRevealed: boolean;
   seasonRoundDates: string[];
+  scheduledDates?: string[];
 }): string {
   if (mastersWeek) {
     const s = seasonOfDate(today);
@@ -75,7 +77,7 @@ export function seasonStatusTag({
   }
   const s = seasonOfDate(defaultSat);
   const opener = seasonOpenerDate(s);
-  if (opener === defaultSat || (opener === NEW_YEAR_OPENER && today <= opener && addDaysIso(opener, 1) === defaultSat)) {
+  if (opener === defaultSat || (today <= opener && scheduledDates?.includes(opener))) {
     return `${s} 赛季 · 揭幕战 ${opener.slice(5)}`;
   }
   const playedDays = new Set(seasonRoundDates.filter(d => seasonOfDate(d) === s)).size;

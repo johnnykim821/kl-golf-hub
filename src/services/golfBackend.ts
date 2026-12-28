@@ -2142,3 +2142,19 @@ export async function getMedalBook(user: AuthUser | null, claim?: Claim): Promis
   }
   return { ...book, supportsRareClaim };
 }
+
+export async function extraGames(change?:
+  | {action:'create'; date:string; title:string; auto:boolean; late:boolean}
+  | {action:'cancel'; id:string}
+) {
+  if (STORAGE_MODE !== 'supabase') throw new Error('临时加场需要连接云端。');
+  const args = !change ? {} : {
+    p_token:getStoredToken(), p_action:change.action,
+    ...(change.action === 'cancel' ? {p_id:change.id} : {
+      p_day:change.date, p_title:change.title.trim(), p_auto:change.auto, p_late:change.late
+    })
+  };
+  const result = await supabaseRpc<import('../types').ExtraSchedule>('kl_extra_games', args);
+  if (!Array.isArray(result?.rounds)) throw new Error('临时球局未同步，请刷新核对。');
+  return result;
+}

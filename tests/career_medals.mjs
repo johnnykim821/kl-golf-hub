@@ -222,7 +222,8 @@ assert.equal(activeSeason('2026-12-26', new Set([2026])), 2027);
 assert.equal(activeSeason('2026-12-27', new Set()), 2027);
 assert.match(seasonStatusTag({ today: '2026-12-25', defaultSat: '2027-01-02', mastersWeek: true, finalsRevealed: false, seasonRoundDates: [] }), /2026 赛季 · 收官总决赛/);
 assert.match(seasonStatusTag({ today: '2026-12-26', defaultSat: '2027-01-02', mastersWeek: true, finalsRevealed: true, seasonRoundDates: [] }), /2026 赛季已收官.*2027 赛季/);
-assert.match(seasonStatusTag({ today: '2026-12-28', defaultSat: '2027-01-02', mastersWeek: false, finalsRevealed: true, seasonRoundDates: [] }), /2027 赛季 · 揭幕战 01-01/);
+assert.doesNotMatch(seasonStatusTag({ today: '2026-12-28', defaultSat:'2027-01-02', scheduledDates:['2027-01-02'], mastersWeek:false,seasonRoundDates:[] }),/揭幕战/);
+assert.match(seasonStatusTag({ today: '2026-12-28', scheduledDates:['2027-01-01','2027-01-02'], defaultSat: '2027-01-02', mastersWeek: false, finalsRevealed: true, seasonRoundDates: [] }), /2027 赛季 · 揭幕战 01-01/);
 assert.match(seasonStatusTag({ today: '2027-01-02', defaultSat: '2027-01-02', mastersWeek: false, finalsRevealed: true, seasonRoundDates: ['2027-01-01'] }), /2027 赛季 · 已战 1 场/);
 
 // Before 2026 finals concludes (today 2026-12-25): 2026 season awards are locked, NO 2027 finals targets yet

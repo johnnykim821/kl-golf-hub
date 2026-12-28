@@ -489,3 +489,16 @@ export interface RankingsData {
   womenWorldRanking: WorldRankingEntry[];
   womenChinaOutsideTop100?: WorldRankingEntry[];
 }
+
+export interface ExtraRound {
+  date: string;
+  title: string;
+  id: string;
+  status: 'manual'|'pending'|'scheduled'|'running'|'booked'|'failed'|'uncertain';
+  teeTime?: string;
+  teeBox?: string;
+}
+export interface ExtraSchedule {
+  online: boolean;
+  rounds: ExtraRound[];
+}
