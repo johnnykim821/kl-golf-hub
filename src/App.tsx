@@ -9,11 +9,8 @@ import {
   Compass,
   Gamepad2,
   Globe,
-  MonitorPlay,
   LayoutGrid,
   UserCheck,
-  Shield,
-  BarChart3,
   RefreshCw,
   ChevronLeft,
   ChevronsRight,
@@ -43,7 +40,6 @@ import { BukitJalilSection } from './components/BukitJalilSection';
 import { SquadSection } from './components/SquadSection';
 import { GolfGameSection } from './components/GolfGameSection';
 import { RankingsSection } from './components/RankingsSection';
-import { IndoorSection } from './components/IndoorSection';
 import { EquipmentBagModal } from './components/EquipmentBagModal';
 import { GearEncyclopediaSection } from './components/GearEncyclopediaSection';
 import { AdminUsersSection } from './components/AdminUsersSection';
@@ -64,7 +60,6 @@ const BASE_NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeo
   { id: 'squad', label: '球友首页 · 周六球局', shortLabel: '球友首页', icon: Trophy },
   { id: 'news', label: '每日高球速报', shortLabel: '每日速报', icon: Newspaper },
   { id: 'rankings', label: '赛事与世界排名', shortLabel: '赛事排名', icon: Globe },
-  { id: 'gtour', label: '室内模拟', shortLabel: '室内模拟', icon: MonitorPlay },
   { id: 'gear', label: '球具装备百科', shortLabel: '球具百科', icon: Wrench },
   { id: 'courses', label: '吉隆坡球场地图', shortLabel: 'KL球场', icon: Map },
   { id: 'bukit-jalil', label: 'Bukit Jalil 主场', shortLabel: '主场18洞', icon: Flag },
@@ -238,13 +233,6 @@ export default function App() {
     gear: '球具',
   };
   const subpage = activeTab === 'squad' ? page !== 'home' : !mobileTabs.some((t) => t.id === activeTab);
-  const navTabs = isAdmin
-    ? [
-        ...BASE_NAV_TABS,
-        { id: 'admin-users' as TabId, label: '用户管理', shortLabel: '用户管理', icon: Shield },
-        { id: 'admin-analytics' as TabId, label: '访问统计', shortLabel: '统计', icon: BarChart3 },
-      ]
-    : BASE_NAV_TABS;
 
   const updateNavScrollHints = useCallback(() => {
     const el = navRef.current;
@@ -269,7 +257,7 @@ export default function App() {
       window.removeEventListener('resize', onResize);
       ro?.disconnect();
     };
-  }, [updateNavScrollHints, navTabs.length]);
+  }, [updateNavScrollHints, BASE_NAV_TABS.length]);
 
   const handleScrollNav = (direction: 'left' | 'right') => {
     const el = navRef.current;
@@ -372,9 +360,9 @@ export default function App() {
                 onScroll={updateNavScrollHints}
                 className="flex items-end gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
-                {navTabs.map((tab) => {
+                {BASE_NAV_TABS.map((tab) => {
                   const Icon = tab.icon;
-                  const active = activeTab === tab.id;
+                  const active = activeTab === tab.id || (tab.id === 'rankings' && mobileChannel(activeTab) === 'rankings');
                   return (
                     <button
                       key={tab.id}
@@ -466,21 +454,11 @@ export default function App() {
                 </Activity>
               ),
           )}
-          {visited.has('rankings') && (
-            <Activity mode={activeTab === 'rankings' ? 'visible' : 'hidden'}>
+          {(visited.has('rankings') || visited.has('gtour')) && (
+            <Activity mode={activeTab === 'rankings' || activeTab === 'gtour' ? 'visible' : 'hidden'}>
               <RankingsSection
                 onNavigate={setActiveTab}
-                onIndoor={() => setActiveTab('gtour')}
-                data={rankingsData}
-                currentUser={currentUser}
-                onOpenAuth={handleOpenAuth}
-              />
-            </Activity>
-          )}
-          {visited.has('gtour') && (
-            <Activity mode={activeTab === 'gtour' ? 'visible' : 'hidden'}>
-              <IndoorSection
-                onNavigate={setActiveTab}
+                indoor={activeTab === 'gtour'}
                 data={rankingsData}
                 currentUser={currentUser}
                 onOpenAuth={handleOpenAuth}
@@ -528,7 +506,6 @@ export default function App() {
             <SquadSection
               key={currentUser?.id ?? 'guest'}
               ready={clubReady}
-              onOpenBag={openBag}
               page={activeTab === 'more' ? 'more' : page}
               linkedWeek={week}
               onNavigate={setActiveTab}

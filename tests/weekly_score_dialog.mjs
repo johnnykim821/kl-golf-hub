@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 const { outputFiles } = await build({
   stdin: {
     contents: `
+      export { SquadSection } from './src/components/SquadSection';
       export { SquadBookingPanel } from './src/components/SquadBookingPanel';
       export { WeeklyScoreDialog } from './src/components/WeeklyScoreDialog';
       export { default as squad } from './src/data/squad.json';
@@ -20,7 +21,7 @@ const bundle = { exports: {} };
 new Function('module', 'exports', 'require', outputFiles[0].text)(
   bundle, bundle.exports, createRequire(import.meta.url),
 );
-const { SquadBookingPanel, WeeklyScoreDialog, squad } = bundle.exports;
+const { SquadSection, SquadBookingPanel, WeeklyScoreDialog, squad } = bundle.exports;
 const weekly = (currentUser) => renderToStaticMarkup(createElement(SquadBookingPanel, {
   members: squad.members, weeklyBookings: [], eventCheers: [], currentUser, storageMode: 'local',
 }));
@@ -30,11 +31,14 @@ try {
     Date.now = () => Date.parse('2027-01-02T' + time + ':00+08:00');
     const member = weekly({ squadMemberId: 'lmz' });
     assert.equal(member.includes('本周已完赛'), time === '15:00');
-    assert.equal(member.match(/完赛录成绩/g)?.length, 1);
-    assert.match(member, /aria-haspopup="dialog"[^>]*min-h-\[56px\][^>]*w-full/);
-    assert.doesNotMatch(member, /<dialog|squad-round-form/);
-    assert.match(weekly(null), /登录后录入本场成绩/);
-    assert.doesNotMatch(weekly({ squadMemberId: null }), /完赛录成绩|登录后录入本场成绩/);
+    for (const page of [member, weekly(null), weekly({ squadMemberId: null })])
+      assert.doesNotMatch(page, /完赛录成绩|登录后录入本场成绩|<dialog|squad-round-form/);
+    const home = renderToStaticMarkup(createElement(SquadSection, {
+      data: squad, currentUser: {squadMemberId:'lmz'}, storageMode:'local', page:'home',
+      syncState: { memberStats:{}, claimedMemberIds:[], rounds:[], weeklyBookings:[] },
+    }));
+    assert.equal(home.split('<dialog')[0].match(/>录成绩</g)?.length, 1);
+    assert.doesNotMatch(home,/完赛录成绩|查看战报|战绩中心/);
   }
 } finally { Date.now = now; }
 

@@ -53,7 +53,7 @@ const renderGame = (chosenDate, cycle) => renderToStaticMarkup(createElement(Squ
 const before = at('2026-12-28T08:00',[game]);
 assert.match(renderGame(friday.playDate,before),/新赛季揭幕战.*周五.*01.01.*07:45.*参加/);
 assert.doesNotMatch(renderGame(friday.playDate,before),/07:51|jan-id/);
-assert.match(renderGame(friday.playDate,at('2027-01-01T16:00',[game])),/新赛季揭幕战.*完赛录成绩/);
+assert.match(renderGame(friday.playDate,at('2027-01-01T16:00',[game])),/新赛季揭幕战.*已完赛/);
 assert.match(renderGame(jan.playDate,before),/周六球局.*01.02.*07:51.*参加/);
 assert.doesNotMatch(renderGame(jan.playDate,before),/揭幕战|07:45/);
 const fridayFull = renderToStaticMarkup(createElement(SquadBookingPanel, {
@@ -115,7 +115,8 @@ try {
   assert.match(skippedBooking, /周六 18 洞 · 本周休战.*本周六暂停下场，自动抢坑已暂停，敬请期待下周。.*休战不会自动退订球场订单/);
   const skippedMemberHome = render([jan], {squadMemberId:'adx'}, 'home', ['2027-01-02']);
   assert.match(skippedMemberHome, /本周休战.*本周六暂停下场，敬请期待下周。/);
-  assert.doesNotMatch(skippedMemberHome, />参加<|周六休战/);
+  assert.doesNotMatch(skippedMemberHome, />参加<|周六休战 \(/);
+  assert.match(skippedMemberHome, /俱乐部新闻.*本周六休战/);
   const extraStillWorks = renderToStaticMarkup(createElement(SquadBookingPanel, {
     members:squad.members, currentUser:member, weeklyBookings:[friday,jan],
     cycle:before, chosenDate:friday.playDate, isSkippedSaturday:false,
@@ -123,7 +124,9 @@ try {
   }));
   assert.match(extraStillWorks, /新赛季揭幕战.*参加/);
   Date.now = () => Date.parse('2027-01-02T16:00:00+08:00');
-  assert.match(render([jan],member),/完赛录成绩.*查看战报/);
+  const finished = render([jan],member);
+  assert.match(finished,/已完赛.*>录成绩<.*每周战报.*更多球友功能.*俱乐部新闻/);
+  assert.doesNotMatch(finished,/完赛录成绩|查看战报|战绩中心|俱乐部动态/);
   assert.doesNotMatch(render([jan],member),/>参加</);
 } finally {
   Date.now = originalNow;

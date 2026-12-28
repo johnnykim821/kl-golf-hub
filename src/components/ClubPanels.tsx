@@ -9,7 +9,7 @@ import { GrowthArchive } from './GrowthArchive';
 import { Predictions } from './ClubExtras';
 
 import type { ClubPage } from '../utils/clubNavigation';
-import { ChampionshipLink } from './FinalsArchive';
+import { ChampionshipSummary } from './FinalsArchive';
 import { publicCards } from '../utils/mastersFinals';
 import { activeSeason } from '../utils/season';
 
@@ -157,7 +157,7 @@ export function ClubPanels({ user, members, state, club, cycle, active, linkedWe
   return <section id="club-detail" className="mx-auto max-w-5xl space-y-3 rounded-2xl border border-[#C59B42]/40 bg-white p-3 text-sm leading-relaxed text-[#143D30] shadow-sm [overflow-wrap:anywhere] sm:p-5">
       {(active === 'growth' || active === 'year') &&
         <GrowthArchive mode={active} players={members} cards={cards} awards={awards} me={me} year={season}
-          finalsLink={<ChampionshipLink state={state.masters2026} open={()=>open('finals')}/>}/>}
+          finalsSummary={<ChampionshipSummary state={state.masters2026}/>}/>}
       {active === 'prediction' && <Predictions today={today} user={user} profiles={members} onLogin={onLogin}
         bookings={state.weeklyBookings ?? []} cards={cards}/>}
       {active === 'duel' && <DuelPanel cards={cards} ids={ids} first={first} second={rival.id}/>}

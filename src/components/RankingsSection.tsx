@@ -33,6 +33,7 @@ import {
 } from '../services/liveGolfLeaderboard';
 import { COUNTRY_FLAG, usePlayerCard } from './usePlayerCard';
 import { acquireDesktopScrollLock } from '../utils/scrollLock';
+import { IndoorSection } from './IndoorSection';
 import { ChannelTabs } from './ChannelControls';
 
 function parseEventDateRange(dates: string): { startIso: string; endIso: string } | null {
@@ -61,7 +62,7 @@ function getTodayLocalIso(): string {
 }
 
 interface RankingsSectionProps {
-  onIndoor?: () => void;
+  indoor?: boolean;
   onNavigate?: (id: string) => void;
   data: RankingsData;
   currentUser: AuthUser | null;
@@ -92,7 +93,7 @@ function eventNamesOverlap(a: string, b: string): boolean {
 
 type RankingsSubTab = TourId | 'MEN_WORLD' | 'WOMEN_WORLD';
 
-export function RankingsSection({ data, currentUser, onIndoor, onNavigate }: RankingsSectionProps) {
+export function RankingsSection({ data, currentUser, indoor = false, onNavigate, onOpenAuth }: RankingsSectionProps) {
   const {
     playerCard,
     playerModalOpen,
@@ -101,7 +102,7 @@ export function RankingsSection({ data, currentUser, onIndoor, onNavigate }: Ran
     favoriteBusyKey,
     handleToggleFavorite,
   } = usePlayerCard(currentUser, data);
-  // Only global tours (PGA / DP World Tour / LPGA); GTOUR & WGTOUR live in their own dedicated tab!
+  // Indoor leagues have their own standings and schedule.
   const globalTours = useMemo(
     () => data.tours.filter((t) => t.id !== 'GTOUR' && t.id !== 'WGTOUR'),
     [data.tours],
@@ -178,7 +179,7 @@ export function RankingsSection({ data, currentUser, onIndoor, onNavigate }: Ran
   }, []);
 
   useEffect(() => {
-    if (isWorldTab || view !== 'live' || !activeTour) return;
+    if (indoor || isWorldTab || view !== 'live' || !activeTour) return;
     setSelectedBoardIdx(0);
     setShowAllLeaders(false);
     setShowOffSeasonFinalBoard(false);
@@ -187,7 +188,7 @@ export function RankingsSection({ data, currentUser, onIndoor, onNavigate }: Ran
       void refreshLiveBoard(activeTour);
     }, 60000);
     return () => window.clearInterval(intervalId);
-  }, [isWorldTab, view, activeTour, refreshLiveBoard]);
+  }, [indoor, isWorldTab, view, activeTour, refreshLiveBoard]);
 
   const activeBoards = liveBoardsByTour[activeTour.id] ?? activeTour.liveTournaments ?? [];
   const activeBoard = activeBoards[selectedBoardIdx] ?? activeBoards[0] ?? null;
@@ -296,20 +297,9 @@ export function RankingsSection({ data, currentUser, onIndoor, onNavigate }: Ran
     );
   }, [eventDetailResult, modalSearch]);
 
-  return (
-    <section className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-bold text-[#0E3B2B]">赛事与世界排名</h2>
-        {onIndoor && (
-          <button
-            type="button"
-            onClick={onIndoor}
-            className="min-h-10 rounded-xl border border-[#C59B42]/40 bg-[#FAF6E9] px-3 text-sm font-bold text-[#785918]"
-          >
-            室内模拟 ›
-          </button>
-        )}
-      </div>
+  const header = (
+    <>
+      <h2 className="text-xl font-bold text-[#0E3B2B]">赛事与世界排名</h2>
       {onNavigate && (
         <div className="grid grid-cols-3 gap-2 text-sm font-bold text-[#0E3B2B]">
           {(
@@ -330,24 +320,45 @@ export function RankingsSection({ data, currentUser, onIndoor, onNavigate }: Ran
           ))}
         </div>
       )}
-      <div className="space-y-2">
-        <ChannelTabs
-          label="赛事频道"
-          items={
-            [
-              ['PGA', 'PGA'],
-              ['LPGA', 'LPGA'],
-              ['DP_WORLD', '欧巡'],
-              ['world', '世界排名'],
-            ] as const
+      <ChannelTabs
+        label="赛事频道"
+        columns="grid-cols-[1fr_1fr_1fr_1.3fr_1.3fr] sm:grid-cols-5"
+        items={
+          [
+            ['PGA', 'PGA'],
+            ['LPGA', 'LPGA'],
+            ['DP_WORLD', '欧巡'],
+            ['gtour', '室内模拟'],
+            ['world', '世界排名'],
+          ] as const
+        }
+        value={indoor ? 'gtour' : isWorldTab ? 'world' : (activeTour.id as 'PGA' | 'DP_WORLD' | 'LPGA')}
+        onChange={(id) => {
+          if (id === 'gtour') {
+            if (!indoor) onNavigate?.('gtour');
+            return;
           }
-          value={isWorldTab ? 'world' : (activeTour.id as 'PGA' | 'DP_WORLD' | 'LPGA')}
-          onChange={(id) => {
-            if (id === 'world') {
-              if (!isWorldTab) openRanking('MEN_WORLD');
-            } else setActiveSubTab(id);
-          }}
-        />
+          if (indoor) onNavigate?.('rankings');
+          if (id === 'world') {
+            if (!isWorldTab) openRanking('MEN_WORLD');
+          } else setActiveSubTab(id);
+        }}
+      />
+    </>
+  );
+  if (indoor) {
+    return (
+      <section className="space-y-3">
+        {header}
+        <IndoorSection data={data} currentUser={currentUser} onOpenAuth={onOpenAuth} />
+      </section>
+    );
+  }
+
+  return (
+    <section className="space-y-3">
+      {header}
+      <div className="space-y-2">
         {isWorldTab ? (
           <ChannelTabs
             label="世界排名"

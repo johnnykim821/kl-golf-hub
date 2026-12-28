@@ -1,24 +1,15 @@
-import { Trophy, ChevronRight } from 'lucide-react';
+import { Trophy } from 'lucide-react';
 import { finalsArchive } from '../utils/finalsArchive';
 import type { MastersPublicState } from '../types';
 
-export function ChampionshipLink({ state, open }: { state?: MastersPublicState; open: () => void }) {
+export function ChampionshipSummary({ state }: { state?: MastersPublicState }) {
   const winner = finalsArchive(state)?.teams.find((t) => t.champion);
+  if (!winner) return null;
   return (
-    <button
-      type="button"
-      onClick={open}
-      className="flex w-full items-center gap-3 rounded-2xl border border-[#C59B42]/40 bg-[#FCF4DC] p-4 text-left text-[#644809]"
-    >
-      <Trophy size={25} className="shrink-0 text-[#A87C1F]" />
-      <span className="flex-1 text-sm font-bold">
-        2026 年终总决赛
-        <span className="mt-1 block text-xs font-medium">
-          {winner ? '团队冠军 · ' + winner.names : '个人与团队排名'} · 晚餐名单
-        </span>
-      </span>
-      <ChevronRight size={17} />
-    </button>
+    <p className="flex items-center gap-3 rounded-2xl border border-[#C59B42]/40 bg-[#FCF4DC] p-4 text-sm font-bold text-[#644809]">
+      <Trophy size={22} className="shrink-0 text-[#A87C1F]" />
+      2026 年终总决赛 · 团队冠军 {winner.names}
+    </p>
   );
 }
 

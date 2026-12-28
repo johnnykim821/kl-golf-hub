@@ -9,10 +9,10 @@ const { outputFiles } = await build({
   stdin: {
     contents: `
     export {route,clubPages,siteTabs,mobileChannel} from './src/utils/clubNavigation';
-    export {clubMenu,moreMenu} from './src/components/ClubMenuGroups';
+    export {clubMenu,moreMenu,defaults,clubTools} from './src/components/ClubMenuGroups';
     export {finalsArchive} from './src/utils/finalsArchive';
     export {FinalsArchive} from './src/components/FinalsArchive';
-    export {readShortcuts,defaults,ClubDirectory} from './src/components/ClubHome';
+    export {readShortcuts,ClubDirectory} from './src/components/ClubHome';
     export {weeklyPrefill,SquadBookingPanel} from './src/components/SquadBookingPanel';
   `,
     resolveDir: process.cwd(),
@@ -37,6 +37,7 @@ const {
   siteTabs,
   mobileChannel,
   clubMenu,
+  clubTools,
   moreMenu,
   finalsArchive,
   FinalsArchive,
@@ -58,60 +59,52 @@ assert.match(
   render(ClubDirectory, { page: 'profile', user: { squadMemberId: 'jmh' }, profile: {} }),
   /编辑 PB.*用户管理.*访问统计/,
 );
-assert.equal(clubPages[route('#club-all').page], '球友功能');
-const menuIds = (groups) => groups.flatMap(([, ids]) => ids);
-const clubIds = menuIds(clubMenu);
-const moreIds = menuIds(moreMenu);
-assert.deepEqual(clubIds, [
-  'booking',
-  'score',
-  'range',
-  'trends',
-  'leaderboard',
-  'duel',
-  'growth',
-  'report',
-  'challenge',
-  'prediction',
-  'honors',
-  'career',
-  'year',
-  'finals',
-]);
-assert.deepEqual(moreIds, ['courses', 'bukit-jalil', 'game', 'gtour', 'profile', 'records']);
-assert.equal(new Set([...clubIds, ...moreIds]).size, 20);
-for (const [directory, size] of [
-  ['all', 14],
-  ['more', 6],
-]) {
-  const html = render(ClubDirectory, { page: directory, user: null });
-  assert.equal((html.match(/<button /g) ?? []).length, size);
-  assert.doesNotMatch(html, /全部功能|球员资料库|观赛中心|我的关注/);
-}
-assert.match(render(ClubDirectory, { page: 'more' }), /主场18洞.*打18洞.*室内模拟.*个人中心.*战绩中心/);
+assert.equal(clubPages[route('#club-all').page], '更多球友功能');
+assert.equal(route('#club-records').page, 'home');
+assert(!('records' in clubPages));
+const menuIds = groups => groups.flatMap(([, ids]) => ids);
+assert.deepEqual(menuIds(clubMenu(defaults)), ['growth','challenge']);
+assert.deepEqual(menuIds(moreMenu), ['courses','bukit-jalil','game']);
+const all = render(ClubDirectory,{page:'all',user:null});
+assert.match(all, /更多球友功能.*成长档案.*每周挑战/);
+assert.doesNotMatch(all,/周六球局|录成绩|练习打卡|战绩中心|荣誉殿堂|每周战报/);
+assert.equal((all.match(/<button /g) ?? []).length,2);
+const more = render(ClubDirectory,{page:'more',user:null});
+assert.match(more,/KL 球场.*主场18洞.*打18洞/);
+assert.doesNotMatch(more,/室内模拟|战绩中心|个人中心/);
 const memberProfile = render(ClubDirectory, {
-  page: 'profile',
-  user: { squadMemberId: 'adx' },
-  profile: {},
+  page: 'profile', user: { squadMemberId: 'adx' }, profile: {},
 });
-assert.match(memberProfile, /退出登录.*编辑 PB.*我的球包.*成长档案.*战绩中心.*荣誉殿堂.*我的关注/);
-assert.doesNotMatch(memberProfile, /球员资料库|观赛中心|全部功能|练习打卡|用户管理|访问统计/);
+assert.match(memberProfile, /退出登录.*编辑 PB/);
+assert.doesNotMatch(memberProfile, /战绩中心|荣誉殿堂|成长档案|我的关注|用户管理|访问统计/);
 for (const id of ['gtour', 'following', 'players', 'watch']) assert.equal(mobileChannel(id), 'rankings');
 for (const id of ['game', 'courses', 'bukit-jalil']) assert.equal(mobileChannel(id), 'more');
-const picked = ['gtour', 'bag', 'courses', 'players', 'watch', 'following', 'profile', 'records'];
+// Every valid choice of eight shortcuts partitions the same set.
+for (const first of clubTools) for (const second of clubTools) {
+  if (first === second) continue;
+  const selected = clubTools.filter(id => id !== first && id !== second);
+  const rest = menuIds(clubMenu(selected));
+  assert.deepEqual([...rest].sort(),[first,second].sort());
+  assert.equal(new Set([...selected,...rest]).size,clubTools.length);
+}
+const picked = ['challenge','range',...defaults.filter(id=>id!=='score' && id!=='range')];
+const custom = render(ClubDirectory,{page:'all',user:null,selected:picked});
+assert.match(custom,/录成绩.*成长档案/);
+assert.doesNotMatch(custom,/每周挑战|练习打卡/);
 globalThis.window = {
   localStorage: {
-    getItem: (k) =>
-      ({
-        first: JSON.stringify(picked),
-        bad: '{',
-        dup: JSON.stringify(Array(8).fill('year')),
-        invalid: JSON.stringify(['admin-users', ...picked.slice(1)]),
-      })[k],
+    getItem: (k) => ({
+      first: JSON.stringify(picked), bad: '{', dup: JSON.stringify(Array(8).fill('year')),
+      legacy: JSON.stringify(['gtour','challenge','booking','records','range','players','growth','bag']),
+    })[k],
   },
 };
 assert.deepEqual(readShortcuts('first'), picked);
-for (const key of ['second', 'bad', 'dup', 'invalid']) assert.deepEqual(readShortcuts(key), defaults);
+const migrated = readShortcuts('legacy');
+assert.equal(new Set(migrated).size,8);
+assert(migrated.every(id => clubTools.includes(id)));
+assert.deepEqual([migrated[1],migrated[4],migrated[6]], ['challenge','range','growth']);
+for (const key of ['second','bad','dup']) assert.deepEqual(readShortcuts(key),defaults);
 delete globalThis.window;
 const ids = ['adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz'];
 const scores = ids.map((memberId, i) => ({ memberId, front9: 42 + i, back9: 46 + i, note: 'hidden' }));

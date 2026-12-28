@@ -4,11 +4,13 @@ import { acquireDesktopScrollLock } from '../utils/scrollLock';
 
 export function ChannelTabs<T extends string>({
   label,
+  columns,
   items,
   value,
   onChange,
 }: {
   label: string;
+  columns?: string;
   items: readonly (readonly [T, string])[];
   value: T;
   onChange: (id: T) => void;
@@ -30,7 +32,7 @@ export function ChannelTabs<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className={`grid ${gridColsClass} gap-1 rounded-xl border border-[#0E3B2B]/15 bg-[#F6F4EC] p-1`}
+      className={`grid ${columns ?? gridColsClass} gap-1 rounded-xl border border-[#0E3B2B]/15 bg-[#F6F4EC] p-1`}
     >
       {items.map(([id, text]) => {
         const isActive = id === value;

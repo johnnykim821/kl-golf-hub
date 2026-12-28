@@ -20,8 +20,7 @@ export const siteTabs = [
 export type TabId = (typeof siteTabs)[number];
 export const clubPages = {
   home: '球友',
-  all: '球友功能',
-  records: '战绩中心',
+  all: '更多球友功能',
   profile: '个人中心',
   booking: '周六球局',
   trends: '战绩趋势',

@@ -2,18 +2,17 @@ import { ChevronRight, type LucideIcon } from 'lucide-react';
 
 export type Group = [string, string[]];
 
-export const results: Group[] = [
-  ['球友战绩', ['trends', 'leaderboard', 'duel', 'growth']],
-  ['本周看点', ['report', 'challenge', 'prediction']],
-  ['荣誉与回忆', ['honors', 'career', 'year', 'finals']],
-];
+// Every club tool lives in either the grid or its overflow menu.
+export const defaults = ['score', 'trends', 'leaderboard', 'range', 'duel', 'prediction', 'trophies', 'report'];
+export const clubTools = [...defaults, 'growth', 'challenge'];
 
-export const clubMenu: Group[] = [['球局与练习', ['booking', 'score', 'range']], ...results];
+export function clubMenu(selected: string[]): Group[] {
+  return [['', clubTools.filter(id => !selected.includes(id))]];
+}
 
 export const moreMenu: Group[] = [
   ['球场与攻略', ['courses', 'bukit-jalil']],
-  ['休闲娱乐', ['game', 'gtour']],
-  ['我的', ['profile', 'records']],
+  ['休闲娱乐', ['game']],
 ];
 
 export function ClubMenuGroups({
@@ -31,7 +30,7 @@ export function ClubMenuGroups({
     <div
       className={
         compact
-          ? 'grid w-full items-start grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-2.5'
+          ? 'grid w-full items-start grid-cols-1 gap-2'
           : 'grid w-full items-start grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4'
       }
     >
@@ -44,7 +43,7 @@ export function ClubMenuGroups({
               : 'min-w-0 rounded-xl border border-[#0E3B2B]/15 bg-white'
           }
         >
-          <h3
+          {title && <h3
             className={
               compact
                 ? 'px-2 pb-1 text-xs font-semibold tracking-wide text-[#85601C]'
@@ -52,7 +51,7 @@ export function ClubMenuGroups({
             }
           >
             {title}
-          </h3>
+          </h3>}
 
           <ul className={compact ? 'grid grid-flow-col auto-cols-fr' : 'divide-y divide-[#0E3B2B]/10'}>
             {ids.map((id) => {

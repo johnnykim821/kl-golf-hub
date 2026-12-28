@@ -47,12 +47,14 @@ assert.match(news, /搜索新闻.*消息0.*消息7.*加载更多/s);
 assert.doesNotMatch(news, /消息8|速报详情/);
 const tours = render('RankingsSection', {
   data: api.tours,
-  onIndoor() {},
   onOpenAuth() {},
   onNavigate() {},
 });
-assert.match(tours, /室内模拟.*我的关注.*球员资料库.*观赛中心/s);
-assert.match(tours, /室内模拟.*世界排名.*赛程.*赛果/s);
+assert.match(tours, /我的关注.*球员资料库.*观赛中心.*赛事频道.*PGA.*LPGA.*欧巡.*室内模拟.*世界排名.*赛程.*赛果/s);
+assert.equal(tours.match(/>室内模拟</g)?.length,1);
+const indoor = render('RankingsSection', { data:api.tours, indoor:true, onNavigate() {}, onOpenAuth() {} });
+assert.match(indoor, /赛事频道.*aria-pressed="true"[^>]*>室内模拟.*世界排名.*GOLFZON.*TGL/s);
+assert.doesNotMatch(indoor,/巡回赛内容|rankings-sec-live/);
 assert.doesNotMatch(tours, /搜索世界排名|id="rankings-sec-standings"/);
 const gear = render('GearEncyclopediaSection', { onOpenBag() {} });
 assert.match(gear, /球具装备百科.*球友球包/s);

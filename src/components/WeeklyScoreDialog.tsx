@@ -16,6 +16,7 @@ export interface WeeklyScoreDialogProps {
     course: string;
     note: string;
   };
+  prefill?: (date: string) => WeeklyScoreDialogProps['initial'];
   initialTarget: CoreMemberId;
   targets: CoreMemberId[];
   onSave: (target: CoreMemberId, value: WeeklyDraft) => Promise<void>;
@@ -41,6 +42,7 @@ function createInitialDraft(initial: WeeklyScoreDialogProps['initial']): WeeklyD
 export function WeeklyScoreDialog({
   initial,
   initialTarget,
+  prefill,
   targets,
   onSave,
   onClose,
@@ -166,7 +168,17 @@ export function WeeklyScoreDialog({
               required
               disabled={busy}
               value={draft.date}
-              onChange={(e) => setDraft({ ...draft, date: e.target.value })}
+              onChange={(e) => {
+                const date = e.target.value;
+                const previous = prefill?.(draft.date);
+                const next = prefill?.(date);
+                // Only replace untouched booking fields when switching rounds.
+                setDraft({
+                  ...draft, date,
+                  course: next && draft.course === previous?.course ? next.course : draft.course,
+                  note: next && draft.note === previous?.note ? next.note : draft.note,
+                });
+              }}
               className="w-full min-w-0 rounded-lg border border-emerald-800/30 bg-white px-3 py-2 text-sm text-emerald-950 shadow-xs focus:border-amber-600 focus:ring-2 focus:ring-amber-500/30 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
             />
           </div>

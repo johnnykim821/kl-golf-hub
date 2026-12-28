@@ -117,11 +117,12 @@ export function ClubShortcuts({
             <button
               key={shortcut.id}
               type="button"
+              aria-haspopup={shortcut.id === 'score' ? 'dialog' : undefined}
               onClick={() => onOpen(shortcut.id)}
               className="flex h-[66px] lg:h-[84px] flex-col items-center justify-center gap-1 px-1.5 text-center transition-colors hover:bg-[#0E3B2B]/[0.03] active:bg-[#0E3B2B]/[0.06] focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#C59B42]"
             >
               <Icon className="size-[22px] shrink-0 text-[#0E3B2B]" strokeWidth={1.8} aria-hidden="true" />
-              <span className="max-w-full truncate text-[13px] font-semibold leading-tight text-[#0E3B2B]">
+              <span className="max-w-full text-[13px] font-semibold leading-tight text-[#0E3B2B]">
                 {shortcut.label}
               </span>
             </button>
@@ -134,8 +135,8 @@ export function ClubShortcuts({
           className="flex h-[66px] lg:h-[84px] flex-col items-center justify-center gap-1 px-1.5 text-center transition-colors hover:bg-[#C59B42]/10 active:bg-[#C59B42]/15 focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#C59B42]"
         >
           <LayoutGrid className="size-[22px] shrink-0 text-[#C59B42]" strokeWidth={1.8} aria-hidden="true" />
-          <span className="max-w-full truncate text-[13px] font-semibold leading-tight text-[#0E3B2B]">
-            球友功能
+          <span className="max-w-full text-[13px] font-semibold leading-tight text-[#0E3B2B]">
+            更多球友功能
           </span>
         </button>
       </div>
@@ -166,7 +167,7 @@ export function ClubShortcuts({
 
           <div className="flex-1 overflow-y-auto overscroll-contain px-3.5 py-3">
             <p className="mb-2.5 rounded-lg bg-[#0E3B2B]/[0.04] px-3 py-2 text-xs leading-relaxed text-[#0E3B2B]/80">
-              可调整 8 个常用功能顺序或替换项目，偏好设置仅保存在本机。
+              选 8 项放在首页，其余自动移到「更多球友功能」。设置仅保存在本机。
             </p>
 
             <ul className="space-y-2">

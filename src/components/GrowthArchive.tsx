@@ -24,7 +24,7 @@ export function GrowthArchive({
   cards,
   awards,
   me,
-  year, finalsLink,
+  year, finalsSummary,
 }: {
   mode: 'growth' | 'year';
   players: Player[];
@@ -32,7 +32,7 @@ export function GrowthArchive({
   awards: AwardItem[];
   me?: string | null;
   year: number;
-  finalsLink?: React.ReactNode;
+  finalsSummary?: React.ReactNode;
 }) {
   const playerIds = useMemo(() => {
     const set = new Set<string>();
@@ -382,7 +382,7 @@ export function GrowthArchive({
         </div>
       </div>
 
-      {mode==='year' && activeYear===2026 && <div className="mb-3">{finalsLink}</div>}
+      {mode==='year' && activeYear===2026 && <div className="mb-3">{finalsSummary}</div>}
       {art && <div className="rounded-xl mb-3 bg-[#F4EBD2] px-3 py-3 text-xs leading-relaxed text-[#0E3B2B]">
         <div className="flex flex-wrap justify-between gap-1 font-bold">
           <span>{art.title} · {art.stageLabel}</span><span>功力 {art.percent}%</span>

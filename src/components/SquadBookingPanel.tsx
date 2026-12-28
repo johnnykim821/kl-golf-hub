@@ -37,7 +37,6 @@ import {
   adminUpdateBookingMeta,
   saveBookingRsvp,
 } from '../services/golfBackend';
-import { ScoreLaunchButton } from './ScoreDialog';
 import { bookingCycle, weeklyDates } from '../utils/bookingDates';
 import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
 
@@ -58,8 +57,6 @@ interface SquadBookingPanelProps {
   onOpenAuth: (mode: 'login' | 'register') => void;
   onRefreshState: () => Promise<void>;
   onFlash: (msg: string) => void;
-  scoreNotice?: { date: string; message: string } | null;
-  onPrefillRound: (prefill: { date: string; course: string; note: string }) => void;
 }
 
 const PARTNER_CANDIDATE_IDS: CoreMemberId[] = ['adx', 'jhm', 'csl', 'clt', 'lmz', 'lj'];
@@ -122,8 +119,6 @@ export function SquadBookingPanel({
   onOpenAuth,
   onRefreshState,
   onFlash,
-  onPrefillRound,
-  scoreNotice,
 }: SquadBookingPanelProps) {
   const myMemberId = currentUser?.squadMemberId ?? null;
   const isAdmin = myMemberId === 'jmh';
@@ -450,20 +445,6 @@ export function SquadBookingPanel({
     }
   };
 
-  const openScorecard = () => onPrefillRound(weeklyPrefill(selectedDate,activeRecord));
-
-  const scoreLauncher = (myMemberId || !currentUser) && (
-    <div className="mt-4">
-      <ScoreLaunchButton
-        label={myMemberId ? '完赛录成绩' : '登录后录入本场成绩'}
-        onClick={myMemberId ? openScorecard : () => onOpenAuth('login')}
-      />
-      {myMemberId && scoreNotice?.date === selectedDate && (
-        <p role="status" className="mt-2 text-sm font-medium text-[#0E3B2B]">{scoreNotice.message}</p>
-      )}
-    </div>
-  );
-
   if (compact && open) {
     if (isSkipped) {
       return <section className={isAdmin ? 'px-3.5 pb-3' : 'rounded-2xl border border-stone-200/90 bg-white px-4 pb-3 shadow-xs'}>
@@ -506,20 +487,13 @@ export function SquadBookingPanel({
         <span>{isSynced ? activeFlightIds.join(' · ').toUpperCase() : '已报名 '+signedInIds.length+' 人'}</span>
         <span>{status}{scoreDay && isSynced && ' · 已交卡 '+count+'/'+activeFlightIds.length}</span>
       </div>
-      {scoreDay ? <div className={'grid gap-2 '+(myMemberId?'grid-cols-2':'')}>
-        {myMemberId && <button type="button" aria-haspopup="dialog" onClick={openScorecard} className="min-h-11 rounded-xl bg-[#0E3B2B] text-sm font-semibold text-white">完赛录成绩</button>}
-        <button type="button" onClick={()=>open(isFinished?'report':'booking')} className="min-h-11 rounded-xl bg-[#F1F6F2] text-sm font-semibold text-[#0E3B2B]">{isFinished?'查看战报':'本场详情'}</button>
-      </div> : myMemberId && !isSynced ? <div className="grid grid-cols-3 gap-2">
+      {!scoreDay && myMemberId && !isSynced && <div className="grid grid-cols-3 gap-2">
         {(['in','maybe','out'] as const).map(st=><button key={st} type="button" disabled={!!savingRsvpKey}
           aria-pressed={st===rsvp} onClick={()=>void handleRsvp(st)}
           className={'min-h-11 rounded-xl border text-sm font-bold disabled:opacity-60 '+(st===rsvp?'border-[#0E3B2B] bg-[#0E3B2B] text-white':'border-green-950/15 text-[#0E3B2B]')}>
           {savingRsvpKey===myMemberId+':'+st?'保存中':({in:'参加',maybe:'待定',out:'请假'})[st]}
         </button>)}
-      </div> : <button type="button" onClick={()=>!currentUser ? onOpenAuth('login') : open(isSynced && !extra?'prediction':'booking')}
-        className="min-h-11 w-full rounded-xl bg-[#0E3B2B] text-sm font-bold text-white">
-        {!currentUser?'登录查看球局':isSynced && !extra?'趣味预测':'为球友助威'}
-      </button>}
-      {scoreNotice?.date===selectedDate && <p className="mt-2 text-sm" role="status">{scoreNotice.message}</p>}
+      </div>}
     </section>;
   }
 
@@ -602,7 +576,7 @@ export function SquadBookingPanel({
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                已完赛 · 欢迎补录成绩
+                可在球友页「录成绩」补录
               </span>
             </div>
 
@@ -649,7 +623,6 @@ export function SquadBookingPanel({
           </div>
         </div>
 
-        {scoreLauncher}
 
         {/* Post-Round Lineup Recap + Next-Week Rollover Notice */}
         <div className="mt-4 rounded-xl border border-[#14533C]/12 bg-white p-3.5">
@@ -840,7 +813,6 @@ export function SquadBookingPanel({
         </div>
       </div>
 
-      {scoreLauncher}
 
       {/* 4-Step Weekly Workflow Progress Strip */}
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">

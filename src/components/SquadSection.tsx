@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ClubDirectory, ClubHome } from './ClubHome';
+import { clubNews, recentMedals } from '../utils/clubNews';
+import { ClubDirectory, ClubHome, readShortcuts, shortcutKey } from './ClubHome';
 import { RangePanel } from './RangePanel';
 import { ScoreDialog } from './ScoreDialog';
 import type { ClubPage } from '../utils/clubNavigation';
 import {
   Trophy,
   TrendingDown,
-  PlusCircle,
   Users,
   Pencil,
   Trash2,
@@ -19,7 +19,7 @@ import {
 } from '../data/equipmentCatalog';
 import { WeeklyScoreDialog, type WeeklyDraft } from './WeeklyScoreDialog';
 import { archive, clubCards, monday } from '../utils/club';
-import { careerMedals } from '../utils/careerMedals';
+import { careerMedals, type MedalBook } from '../utils/careerMedals';
 import {
   encodeScoreExtrasInNote,
   parseScoreExtrasFromNote,
@@ -60,7 +60,6 @@ interface SquadSectionProps {
   linkedWeek:string;
   onNavigate:(id:string)=>void;
   onLogout:()=>void;
-  onOpenBag: (member: CoreMemberId) => void;
   onScoreDraftChange: (dirty: boolean) => void;
   skippedSaturdays?: string[];
 }
@@ -73,7 +72,6 @@ export function SquadSection({
   onOpenAuth,
   onRefreshState,
   ready=true, page='home', linkedWeek='', onNavigate, onLogout,
-  onOpenBag: openBagFor,
   onScoreDraftChange,
   skippedSaturdays,
 }: SquadSectionProps) {
@@ -110,6 +108,7 @@ export function SquadSection({
       window.removeEventListener('focus', update);
     };
   }, []);
+  const [shortcuts, setShortcuts] = useState(() => readShortcuts(shortcutKey(currentUser)));
   const [chosenDate, setSelectedDate] = useState('');
   const myMemberId = currentUser?.squadMemberId ?? null;
   const [selectedMemberId, setSelectedMemberId] = useState<string>(myMemberId ?? 'ALL');
@@ -129,16 +128,8 @@ export function SquadSection({
   const [roundDirty, setRoundDirty] = useState(false);
   const [savingRound, setSavingRound] = useState(false);
 
-  // Keep the Saturday card independent of any open profile editor.
+  // Keep new score drafts independent of edits to saved cards.
   const [weeklyCard, setWeeklyCard] = useState<Pick<WeeklyDraft, 'date' | 'course' | 'note'> | null>(null);
-  const [scoreNotice, setScoreNotice] = useState<{ date: string; message: string } | null>(null);
-
-  useEffect(() => {
-    if (!scoreNotice) return;
-    const timer = window.setTimeout(() => setScoreNotice(null), 8000);
-    return () => window.clearTimeout(timer);
-  }, [scoreNotice]);
-
   // PB / Target / Motto edit states (supports multi-member batch editing for JMH admin)
   const [showPbEditor, setShowPbEditor] = useState(false);
   const [pbTargetMemberId, setPbTargetMemberId] = useState<CoreMemberId>('jmh');
@@ -195,6 +186,30 @@ export function SquadSection({
       };
     });
   }, [data.members, syncState.memberStats, syncState.claimedMemberIds, allRounds]);
+
+  const [newsBook, setNewsBook] = useState<MedalBook>();
+  const showNews = ready && page === 'home';
+  useEffect(() => {
+    if (!showNews || storageMode !== 'supabase') return;
+    let active = true;
+    getMedalBook(currentUser).then(result => {
+      if (active) setNewsBook(result);
+    }).catch(() => {
+      if (active) setNewsBook(undefined);
+    });
+    return () => { active = false; };
+  }, [showNews, storageMode, currentUser, syncState.rounds]);
+  const medalStories = useMemo(() =>
+    !showNews || (storageMode === 'supabase' && !newsBook) ? [] :
+      recentMedals(mergedMembers, club.cards, cycle.today, syncState.masters2026?.scores ?? [], newsBook),
+    [showNews, storageMode, newsBook, mergedMembers, club.cards, cycle.today, syncState.masters2026?.scores]);
+  const knownSchedule = skippedSaturdays !== undefined || storageMode !== 'supabase' ||
+    (skipManager.loaded && !skipManager.failed);
+  const news = showNews ? clubNews({
+    cycle, bookings, skipped: activeSkippedDays, cards: club.cards, members: mergedMembers,
+    finals: syncState.masters2026?.scores, medals: medalStories,
+  }).filter(item => (knownSchedule || (item.kind !== 'weekly' && item.kind !== 'banter')) &&
+    (!manager.failed || item.kind !== 'extra')) : [];
 
   const memberById = useMemo(() => {
     const map = new Map<string, (typeof mergedMembers)[number]>();
@@ -294,30 +309,6 @@ export function SquadSection({
     } finally {
       setSavingPb(false);
     }
-  };
-
-  const openNewRoundForm = (explicitTarget?: CoreMemberId) => {
-    if (!myMemberId) {
-      onOpenAuth('login');
-      return;
-    }
-    const defaultTarget: CoreMemberId = isAdmin
-      ? explicitTarget || (!isAllView ? (selectedMember.id as CoreMemberId) : 'jmh')
-      : myMemberId;
-    setRoundTargetMemberId(defaultTarget);
-    setEditingRoundId(null);
-    setRoundDate(cycle.today);
-    setCourse('Bukit Jalil');
-    setFront9('46');
-    setBack9('46');
-    setPars('5');
-    setBirdies('0');
-    setEagles('0');
-    setHoleInOnes('0');
-    setNote('');
-    setFeedback(null);
-    setRoundDirty(false);
-    setShowRoundForm(true);
   };
 
   const openEditRoundForm = (r: RoundRecord) => {
@@ -420,8 +411,7 @@ export function SquadSection({
       front9: Number(draft.front), back9: Number(draft.back),
       pars: Number(draft.pars), birdies: Number(draft.birdies), putts: 34,
     });
-    if (page!=='booking' && page!=='home') flash(message);
-    setScoreNotice({ date: weeklyCard?.date ?? draft.date, message: `${draft.date} · ${message}` });
+    flash(`${draft.date} · ${message}`, 7000);
   };
 
   const handleSaveRound = async (e: React.FormEvent) => {
@@ -527,18 +517,18 @@ export function SquadSection({
     setShowPbEditor(false);
   }
 
+  function scorePrefill(date: string) {
+    const booking = activeSkippedDays.includes(date) ? undefined : bookings.find(b => b.playDate === date);
+    return weeklyPrefill(date, booking);
+  }
+
   function open(id:string, bookingDate = cycle.defaultSat) {
-    if (!ready && ['score','pb','bag'].includes(id)) return flash('请等球局数据同步后再试。');
+    if (!ready && ['score','pb'].includes(id)) return flash('请等球局数据同步后再试。');
     if (id==='score') {
       if (!currentUser) return onOpenAuth('login');
       if (!myMemberId) return flash('仅核心球友可以录成绩。');
-      if (cycle.scheduledDates.includes(cycle.today)) {
-        const booking=bookings.find(b=>b.playDate===cycle.today);
-        return setWeeklyCard(weeklyPrefill(cycle.today, booking));
-      }
-      return openNewRoundForm(myMemberId);
+      return setWeeklyCard(scorePrefill(cycle.today));
     }
-    if (id==='bag') return openBagFor(myMemberId ?? 'jmh');
     if (id==='pb') return openPbEditor(myMemberId ?? undefined);
     if (id==='booking') setSelectedDate(bookingDate);
 
@@ -570,11 +560,6 @@ export function SquadSection({
           onOpenAuth={onOpenAuth}
           onRefreshState={onRefreshState}
           onFlash={flash}
-          scoreNotice={scoreNotice}
-          onPrefillRound={(prefill) => {
-            setScoreNotice(null);
-            setWeeklyCard(prefill);
-          }}
         />
     );
   };
@@ -587,7 +572,8 @@ export function SquadSection({
   });
   return (
     <section id="club-start" className="space-y-3">
-      {page==='home' && <ClubHome user={currentUser} profile={myProfile} open={open} club={club} cycle={cycle}>
+      {page==='home' && <ClubHome user={currentUser} profile={myProfile} open={open} club={club} cycle={cycle}
+        selected={shortcuts} onSelect={setShortcuts} news={news} ready={ready}>
         {ready && isAdmin ? (
           <section aria-label="球局安排" className="rounded-2xl border border-[#0E3B2B]/10 bg-white shadow-xs">
             <ExtraControls
@@ -608,7 +594,7 @@ export function SquadSection({
         ) : homeBookings}
       </ClubHome>}
       {page==='booking' && ready && <div id="squad-sec-booking">{bookingPanel(chosenDate || cycle.defaultSat)}</div>}
-      <ClubDirectory page={page} user={currentUser} profile={myProfile} open={open}
+      <ClubDirectory selected={shortcuts} page={page} user={currentUser} profile={myProfile} open={open}
         onLogin={()=>onOpenAuth('login')} onLogout={onLogout}/>
       <ClubPanels user={currentUser} members={mergedMembers} state={syncState} club={club} cycle={cycle}
         active={page} linkedWeek={linkedWeek} onLogin={() => onOpenAuth('login')} open={open}/>
@@ -884,6 +870,7 @@ export function SquadSection({
         {weeklyCard && myMemberId && (
           <WeeklyScoreDialog
             initial={weeklyCard}
+            prefill={scorePrefill}
             initialTarget={myMemberId}
             targets={isAdmin ? mergedMembers.map((m) => m.id as CoreMemberId) : [myMemberId]}
             onSave={saveWeeklyScore}
@@ -1030,15 +1017,6 @@ export function SquadSection({
                   <h4 className="text-xs font-bold text-[#0E3B2B]">
                     全队最新 18 洞实战流水（按日期倒序 · 共 {allRounds.length} 场）
                   </h4>
-                  {myMemberId && (
-                    <button
-                      type="button"
-                      onClick={() => openNewRoundForm()}
-                      className="cursor-pointer text-[11px] font-bold text-[#14533C] hover:underline"
-                    >
-                      {isAdmin ? '+ 录入球友新一场' : `+ 记录 ${myMemberId.toUpperCase()} 新一场`}
-                    </button>
-                  )}
                 </div>
 
                 {allRounds.length > 0 ? (
@@ -1135,16 +1113,6 @@ export function SquadSection({
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  {canEditSelected && (
-                    <button
-                      type="button"
-                      onClick={() => openPbEditor(selectedMember.id as CoreMemberId)}
-                      className="cursor-pointer inline-flex items-center gap-1 rounded-full border border-[#C59B42] bg-[#FAF2DC] px-2.5 py-1 text-[11px] font-bold text-[#7A5913] hover:bg-[#F3E5BF]"
-                    >
-                      <Pencil className="h-3 w-3" />
-                      改 {selectedMember.id.toUpperCase()} PB
-                    </button>
-                  )}
                   <span className="rounded-full bg-[#E8F0EC] px-2.5 py-1 text-[11px] font-bold text-[#0E3B2B]">
                     {selectedMember.pb <= selectedMember.target
                       ? '🏆 已达成目标！'
@@ -1251,21 +1219,6 @@ export function SquadSection({
                   <p className="font-semibold text-[#0E3B2B]">
                     {selectedMember.name} 暂未录入 18 洞实战记录
                   </p>
-                  <p className="mt-1">
-                    {canEditSelected
-                      ? '点击上方「记录下场成绩」，开启你的专属杆数进化曲线！'
-                      : `可点击上方切换其他球友，或登录为 ${selectedMember.id.toUpperCase()} 后录入战绩。`}
-                  </p>
-                  {canEditSelected && (
-                    <button
-                      type="button"
-                      onClick={() => openNewRoundForm(selectedMember.id as CoreMemberId)}
-                      className="cursor-pointer mt-3 inline-flex items-center gap-1 rounded-lg bg-[#0E3B2B] px-3.5 py-1.5 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C]"
-                    >
-                      <PlusCircle className="h-3.5 w-3.5" />
-                      录入第一场成绩
-                    </button>
-                  )}
                 </div>
               )}
 
@@ -1275,15 +1228,6 @@ export function SquadSection({
                   <h4 className="text-xs font-bold text-[#0E3B2B]">
                     {selectedMember.name} 的近期 18 洞实战流水（共 {selectedRounds.length} 场）
                   </h4>
-                  {canEditSelected && (
-                    <button
-                      type="button"
-                      onClick={() => openNewRoundForm(selectedMember.id as CoreMemberId)}
-                      className="cursor-pointer text-[11px] font-bold text-[#14533C] hover:underline"
-                    >
-                      + 为 {selectedMember.id.toUpperCase()} 新增一场
-                    </button>
-                  )}
                 </div>
 
                 {selectedRounds.length > 0 ? (
@@ -1362,7 +1306,6 @@ export function SquadSection({
                 <Trophy className="h-4 w-4 text-[#C59B42]" />
                 7 位球友 PB 排行榜
               </h3>
-              <span className="text-[11px] text-[#64786D]">点击球友查看曲线</span>
             </div>
             <div className="mt-3 space-y-2.5">
               {[...mergedMembers]
@@ -1373,15 +1316,14 @@ export function SquadSection({
                   const bag = resolveMemberBag(m.id, syncState.bags);
                   const driver = findEquipmentItem('driver',bag.driver);
                   return <div key={m.id} className="rounded-xl border border-green-950/10 bg-[#FCFBF8]">
-                    <button type="button" onClick={()=>{setSelectedMemberId(m.id);onNavigate('trends');}}
-                      className="flex min-h-16 w-full items-center gap-2 rounded-xl px-3 text-left text-sm hover:bg-green-50">
+                    <div className="flex min-h-16 w-full items-center gap-2 rounded-xl px-3 text-sm">
                       <b className="grid size-7 shrink-0 place-items-center rounded-full bg-[#0E3B2B] text-[#E5C16C]">{i+1}</b>
                       <span className="min-w-0 flex-1">
                         <b>{m.name}{m.id===myMemberId?' · 我':''}</b>
                         <span className="block text-xs text-[#52695D]">目标 {m.target} · {m.roundCount} 场</span>
                       </span>
-                      <b className="shrink-0 text-[#0E3B2B]">PB {m.pb} ›</b>
-                    </button>
+                      <b className="shrink-0 text-[#0E3B2B]">PB {m.pb}</b>
+                    </div>
                     <details className="border-t border-green-950/10 px-3 text-xs text-[#52695D]">
                       <summary className="cursor-pointer py-2.5">{cult?.stageLabel} · 球友资料与装备</summary>
                       <p>{m.role} · {m.motto}</p>
@@ -1390,9 +1332,9 @@ export function SquadSection({
                         <b>{cult.skill.icon} {cult.skill.skillName} · 功力 {cult.percent}%</b>
                         <p>{cult.skill.flavor} · {cult.nextMilestoneText}</p>
                       </div>}
-                      <button type="button" onClick={()=>openBagFor(m.id as CoreMemberId)} className="min-h-11 text-left font-bold text-[#0E3B2B]">
-                        装备库 · {driver.id===NONE_EQUIPMENT_ID?'查看球包':driver.brand+' '+driver.model} ›
-                      </button>
+                      {driver.id !== NONE_EQUIPMENT_ID && (
+                        <p className="py-3 font-bold text-[#0E3B2B]">一号木 · {driver.brand} {driver.model}</p>
+                      )}
                     </details>
                   </div>;
                 })}
