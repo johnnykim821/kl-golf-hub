@@ -397,9 +397,21 @@ def attempt(client, job, day, stop):
                 phase = "刷新登录"
                 client.login()
                 raise ValueError("会话已刷新")
-            if not ok(data.get("Status")) or not isinstance(data.get("Result"), list):
+            rows = data.get("Result")
+            if not ok(data.get("Status")):
+                # At 00:00:00 before the club opens slots, GolfGetTeeTime can return
+                # Status=false with an empty/null Result. Retry at the fast 0.5s cadence
+                # like the Saturday V2 script instead of exponential error backoff.
+                if rows in (None, []):
+                    slots = []
+                else:
+                    raise ValueError("未取得场次")
+            elif rows is None:
+                slots = []
+            elif isinstance(rows, list):
+                slots = list(candidates(rows, day))
+            else:
                 raise ValueError("未取得场次")
-            slots = list(candidates(data["Result"], day))
             if now() >= log_at:
                 trace(day, f"扫描轮数={scans} 可选早场={len(slots)}")
                 log_at = now() + timedelta(minutes=1)

@@ -59,6 +59,7 @@ begin
     'online',exists(select from public.kl_extra_heartbeat where seen>now()-interval '95 seconds'),
     'rounds',coalesce((select jsonb_agg(jsonb_build_object(
       'date',g.day,'id',g.id,'title',g.title,'status',case
+        when g.status<>'manual' and coalesce(b.tee_time,'')<>'' then 'booked'
         when g.status in ('pending','scheduled') and g.stops<=t then 'failed'
         when g.status='running' and g.stops<=t then 'uncertain' else g.status end,
       'teeTime',b.tee_time,'teeBox',b.tee_box
@@ -101,14 +102,15 @@ begin
       update public.kl_extra_rounds set status='running',updated=now() where id=p_id;
     end if;
     return jsonb_build_object('date',g.day,'stop',g.stops);
-  elsif p_action in ('booked','failed','uncertain') and g.status='running' then
+  elsif (p_action in ('booked','failed','uncertain') and g.status='running')
+        or (p_action='booked' and g.status in ('failed','uncertain')) then
     if p_action='booked' then
       if p_time is null or p_time!~'^(0[0-9]|1[01]):[0-5][0-9]$' or p_box is null or p_box not in ('1','10')
         then raise exception '无效开球信息'; end if;
       insert into public.kl_weekly_bookings(play_date,tee_time,tee_box,pax)
         values(to_char(g.day,'YYYY-MM-DD'),p_time,p_box,3)
       on conflict(play_date) do update set tee_time=excluded.tee_time,tee_box=excluded.tee_box,updated_at=now()
-        where kl_weekly_bookings.booking_id='' and kl_weekly_bookings.tee_time='';
+        where kl_weekly_bookings.booking_id='' and kl_weekly_bookings.tee_time in ('',excluded.tee_time);
       if not found then p_action:='uncertain'; end if;
     end if;
     update public.kl_extra_rounds set status=p_action,updated=now() where id=p_id;
@@ -120,5 +122,9 @@ revoke all on function public.kl_extra_games(text,text,date,text,boolean,boolean
   public.kl_extra_worker(text,text,uuid,text,text) from public;
 grant execute on function public.kl_extra_games(text,text,date,text,boolean,boolean,uuid),
   public.kl_extra_worker(text,text,uuid,text,text) to anon,authenticated;
+update public.kl_extra_rounds g set status='booked',updated=now()
+  from public.kl_weekly_bookings b
+  where b.play_date=to_char(g.day,'YYYY-MM-DD') and b.tee_time<>''
+    and g.status in ('failed','uncertain');
 notify pgrst,'reload schema';
 commit;

@@ -389,3 +389,49 @@ class ExtraRoundTests(unittest.TestCase):
             worker.run_cycle(sb=sb,bj_username="",bj_password="",alias_map={},
                              log_path=self.base/"absent",force_sync_log=False)
             sb.pull_pending_tasks.assert_called_once()
+
+    def test_empty_teetime_before_open_uses_fast_retry_not_error_backoff(self):
+        self.clock = self.open
+        calls = 0
+        def slow_open(url, payload):
+            nonlocal calls
+            if payload["Type"] == "GolfGetTeeTime":
+                calls += 1
+                if calls <= 2:
+                    return {"Status": False, "Reason": "", "Result": None}
+            return self.post(url, payload)
+        self.client._post.side_effect = slow_open
+        self.execute()
+        self.assertEqual(calls, 3)
+        self.assertEqual(self.events[-1]["p_action"], "booked")
+        # Two 0.5s fast retries + 0.2s lock delay = ~1.2s, never 2s+4s error backoff.
+        self.assertLess((self.clock - self.open).total_seconds(), 2.0)
+        self.osascript.assert_not_called()
+
+    def test_execute_edit_redacts_member_ids_and_explains_same_day_conflict(self):
+        fake_client = Mock()
+        fake_client.get_bookings.return_value = [{
+            "BookingID": "01012027-011", "CourseID": "BJ01", "TxnDate": "2027-01-01T00:00:00",
+            "Session": "Morning", "TeeBox": "1", "TeeTime": "1899-12-30T07:51:00", "Hole": 18,
+        }]
+        header = {"CourseID": "BJ01", "BookingDate": "2027-01-01T00:00:00", "Session": "Morning",
+                  "TeeBox": "1", "TeeTime": "1899-12-30T07:51:00", "Hole": 18, "Pax": 3, "RequireBuggy": False}
+        fake_client.get_booking_detail.return_value = (header, [])
+        fake_client.set_slot_lock.return_value = {"Status": True}
+        fake_client.edit_booking.return_value = {
+            "Status": False, "Reason": "Member number BJ2835-N have booking in the same day."
+        }
+        sb = Mock()
+        with patch.object(worker, "BukitJalilClient", return_value=fake_client), patch.object(worker, "log"):
+            worker.execute_edit_task(
+                {"playDate": "2027-01-01", "bookingId": "", "selectedPartners": ["adx", "jhm", "csl"],
+                 "requireBuggy": False, "isExtraRound": True},
+                bj_username="BJ6052-N", bj_password="pw",
+                alias_map={"jmh": "BJ6052-N", "adx": "BJ0576-N", "jhm": "BJ2835-N", "csl": "BJ5982-N"},
+                sb=sb,
+            )
+        final = sb.report_sync.call_args_list[-1].kwargs
+        self.assertEqual(final["edit_status"], "failed")
+        self.assertNotIn("BJ2835-N", final["edit_message"])
+        self.assertNotIn("01012027-011", final["edit_message"])
+        self.assertIn("JHM 当天在球场已有其他订单", final["edit_message"])

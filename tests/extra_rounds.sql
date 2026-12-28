@@ -38,6 +38,10 @@ begin
   assert r#>>'{rounds,0,teeTime}'='07:33' and r#>>'{rounds,0,status}'='booked';
   assert (select signups ? 'demo' and booking_id='' from kl_weekly_bookings where play_date=d::text);
   assert (select signups ? 'sat' and tee_time='' from kl_weekly_bookings where play_date=(d+1)::text);
+  update kl_extra_rounds set status='failed' where id=id2;
+  assert (kl_extra_games()#>>'{rounds,0,status}')='booked';
+  assert kl_extra_worker(sec,'booked',id2,'07:33','10')='true';
+  assert (select status from kl_extra_rounds where id=id2)='booked';
 end $$;
 set local role anon;
 do $$ begin

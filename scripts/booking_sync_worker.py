@@ -73,6 +73,11 @@ RE_SUCCESS = re.compile(
 RE_INLINE_TEEBOX = re.compile(r"Tee\s*Box[:：]?\s*([0-9A-Za-z]+)", re.IGNORECASE)
 RE_BOOKING_ID_DATE = re.compile(r"^(\d{2})(\d{2})(\d{4})-")
 RE_BOOKING_ID_TOKEN = re.compile(r"\b\d{8}-\d+\b")
+RE_MEMBER_ID_TOKEN = re.compile(r"\b[A-Z]{2}\d{3,6}(?:-[A-Z0-9]+)?\b", re.IGNORECASE)
+RE_SAME_DAY_BOOKING = re.compile(
+    r"Member\s+number\s+([A-Z0-9\-]+)\s+have\s+booking\s+in\s+the\s+same\s+day",
+    re.IGNORECASE,
+)
 
 
 def log(msg: str) -> None:
@@ -91,6 +96,41 @@ def sanitize_booking_id_in_text(text: str, extra_id: str | None = None) -> str:
     cleaned = RE_BOOKING_ID_TOKEN.sub("[已隐藏订单号]", text)
     if extra_id:
         cleaned = cleaned.replace(extra_id, "[已隐藏订单号]")
+    return cleaned
+
+
+def sanitize_edit_error(
+    raw_err: str,
+    *,
+    alias_map: dict[str, str],
+    assignments: list[dict[str, str | None]] | None = None,
+    hide_booking_id: bool = False,
+    extra_id: str | None = None,
+) -> str:
+    """脱敏球场改单错误信息：绝不把真实会员号（及加场订单号）写入公开 Supabase 状态。"""
+    id_to_code: dict[str, str] = {}
+    for code, mno in alias_map.items():
+        clean = str(mno or "").strip().upper()
+        if clean and clean not in id_to_code:
+            id_to_code[clean] = str(code).strip().upper()
+    for a in assignments or []:
+        clean = str(a.get("memberId") or "").strip().upper()
+        code = str(a.get("code") or "").strip().upper()
+        if clean and code:
+            id_to_code[clean] = code
+
+    same_day = RE_SAME_DAY_BOOKING.search(raw_err)
+    if same_day:
+        raw_mid = same_day.group(1).strip().upper()
+        who = id_to_code.get(raw_mid, "同组球友")
+        return f"{who} 当天在球场已有其他订单，无法重复加入本组，请先处理其原订单或调整本场名单后重试。"
+
+    cleaned = raw_err
+    for mid, code in sorted(id_to_code.items(), key=lambda kv: len(kv[0]), reverse=True):
+        cleaned = re.sub(re.escape(mid), code, cleaned, flags=re.IGNORECASE)
+    cleaned = RE_MEMBER_ID_TOKEN.sub("[已隐藏会员号]", cleaned)
+    if hide_booking_id:
+        cleaned = sanitize_booking_id_in_text(cleaned, extra_id)
     return cleaned
 
 
@@ -510,6 +550,7 @@ def execute_edit_task(
         f"partners={selected_partners}"
     )
 
+    assignments: list[dict[str, str | None]] | None = None
     try:
         assignments = resolve_member_assignments(selected_partners, alias_map, bj_username)
         partner_member_ids = [str(a["memberId"]) for a in assignments]
@@ -624,11 +665,14 @@ def execute_edit_task(
 
     except Exception as exc:
         raw_err = str(exc)
-        err_msg = (
-            f"名单更新未完成：{sanitize_booking_id_in_text(raw_err, local_private_bid)}"
-            if hide_booking_id
-            else f"名单更新未完成：{raw_err}"
+        safe_err = sanitize_edit_error(
+            raw_err,
+            alias_map=alias_map,
+            assignments=assignments,
+            hide_booking_id=hide_booking_id,
+            extra_id=local_private_bid,
         )
+        err_msg = f"名单更新未完成：{safe_err}"
         log(f"❌ {err_msg}")
         try:
             sb.report_sync(

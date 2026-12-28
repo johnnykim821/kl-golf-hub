@@ -195,7 +195,9 @@ export function ExtraStatus({
   flash: (s: string) => void;
 }) {
   const { busy, load, data, failed } = manager;
-  const waiting = ['scheduled', 'pending'].includes(game.status);
+  const confirmed = Boolean(game.teeTime?.trim()) && game.status !== 'manual';
+  const effectiveStatus = confirmed ? 'booked' : game.status;
+  const waiting = ['scheduled', 'pending'].includes(effectiveStatus);
   const cancel = async () => {
     if (
       !window.confirm(
@@ -214,11 +216,11 @@ export function ExtraStatus({
   return (
     <div className={`flex flex-wrap items-center justify-between gap-1 bg-[#F1F6F2] px-3 py-1 text-xs text-[#26573E] ${admin ? 'mx-3.5 rounded-lg' : 'rounded-b-xl'}`}>
       <span role="status">
-        {labels[game.status]}
+        {labels[effectiveStatus]}
         {waiting && ' · ' + addDaysIso(game.date, -3) + ' 00:00 开放'}
         {waiting && (failed || !data?.online) && ' · Mac 未在线，可能错过抢位'}
       </span>
-      {admin && (waiting || game.status === 'manual' || game.status === 'failed') && (
+      {admin && !confirmed && (waiting || effectiveStatus === 'manual' || effectiveStatus === 'failed') && (
         <button
           type="button"
           disabled={busy}
