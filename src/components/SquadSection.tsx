@@ -205,6 +205,13 @@ export function SquadSection({
     [showNews, storageMode, newsBook, mergedMembers, club.cards, cycle.today, syncState.masters2026?.scores]);
   const knownSchedule = skippedSaturdays !== undefined || storageMode !== 'supabase' ||
     (skipManager.loaded && !skipManager.failed);
+  useEffect(() => {
+    if (page !== 'prediction' || !ready || storageMode !== 'supabase') return;
+    const refresh = () => { if (!document.hidden) void onRefreshState(); };
+    refresh();
+    const timer = window.setInterval(refresh, 60000);
+    return () => window.clearInterval(timer);
+  }, [page,ready,storageMode,onRefreshState]);
   const news = showNews ? clubNews({
     cycle, bookings, skipped: activeSkippedDays, cards: club.cards, members: mergedMembers,
     finals: syncState.masters2026?.scores, medals: medalStories,
@@ -597,6 +604,17 @@ export function SquadSection({
       <ClubDirectory selected={shortcuts} page={page} user={currentUser} profile={myProfile} open={open}
         onLogin={()=>onOpenAuth('login')} onLogout={onLogout}/>
       <ClubPanels user={currentUser} members={mergedMembers} state={syncState} club={club} cycle={cycle}
+        predictionSource={{
+          bookings, schedule: {extras:cycle.extras, skipped:activeSkippedDays},
+          ready: ready && knownSchedule && (storageMode !== 'supabase' || !!manager.data),
+          failed: manager.failed || (skippedSaturdays === undefined && skipManager.failed),
+          refresh: () => {
+            if (storageMode !== 'supabase') return;
+            void onRefreshState();
+            void manager.load();
+            if (skippedSaturdays === undefined) void skipManager.load();
+          },
+        }}
         active={page} linkedWeek={linkedWeek} onLogin={() => onOpenAuth('login')} open={open}/>
       {page==='finals' && ready && <FinalsArchive state={syncState.masters2026} retry={onRefreshState}/>}
       {feedback && !showPbEditor && !showRoundForm && <p role="status" className="pointer-events-none fixed inset-x-4 top-20 z-50 mx-auto max-w-md rounded-xl bg-[#0E3B2B] p-3 text-center text-sm text-white shadow-lg">{feedback}</p>}

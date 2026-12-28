@@ -6,7 +6,7 @@ export function FunPrediction({
   event,
   deadline,
   players,
-  locked,
+  locked, pending,
   result,
   saved,
   canPlay,
@@ -21,6 +21,7 @@ export function FunPrediction({
   deadline: string;
   players: string[];
   locked: boolean;
+  pending?: string;
   result: string;
   saved?: { pick: string; total: number };
   canPlay: boolean;
@@ -47,7 +48,7 @@ export function FunPrediction({
   const validTotal = Number.isInteger(parsedTotal) && parsedTotal >= 50 && parsedTotal <= 190;
   const selected = insights?.[pick];
   const rival = selected && players.find(id=>(insights?.[id]?.stageNum ?? 0) > selected.stageNum);
-  const editable = canPlay && !locked;
+  const editable = canPlay && !locked && !pending;
 
   const handleSave = async () => {
     if (!editable || saving || !players.includes(pick) || !validTotal) return;
@@ -113,7 +114,11 @@ export function FunPrediction({
             </div>
           )}
 
-          {!canPlay ? (
+          {pending ? (
+            <p role="status" className="flex items-center gap-2 rounded-lg bg-white/10 p-3 text-sm">
+              <Users size={16} />{pending}
+            </p>
+          ) : !canPlay && !locked ? (
             <button
               type="button"
               onClick={onLogin}

@@ -1,6 +1,6 @@
 import type { Claim, MedalBook } from '../utils/careerMedals';
 import type { RangeEntry, RangeRow } from '../utils/range';
-import { practiceHub, type Hub, type Change } from '../utils/clubExtras';
+import { practiceHub, type Hub, type Change, type PredictionSchedule } from '../utils/clubExtras';
 import { publicCards } from '../utils/mastersFinals';
 import type {
   AuthUser,
@@ -2120,8 +2120,8 @@ export async function toggleFavoritePlayer(params: {
 
 // Independent of the booking and Masters RPCs. Never present a device-only
 // entry as an accepted shared prediction or weekly score.
-export async function clubHub(user:AuthUser|null, change?:Change, bookings:WeeklyBookingRecord[]=[]):Promise<Hub> {
-  if (STORAGE_MODE === 'local') return practiceHub(user, change, bookings);
+export async function clubHub(user:AuthUser|null, change?:Change, bookings:WeeklyBookingRecord[]=[], schedule?:PredictionSchedule):Promise<Hub> {
+  if (STORAGE_MODE === 'local') return practiceHub(user, change, bookings, Date.now(), schedule);
   const token = user ? getStoredToken() || '' : '';
   if (change && !token) throw new Error('请先登录。');
   const args = !change ? {} : 'day' in change
@@ -2131,7 +2131,7 @@ export async function clubHub(user:AuthUser|null, change?:Change, bookings:Weekl
   try {
     data = await supabaseRpc<Hub>('kl_club_hub', {p_token:token,...args});
   } catch (error) {
-    if (error instanceof Error && error.message === 'CLUB_NOT_INSTALLED') return practiceHub(user,change,bookings);
+    if (error instanceof Error && error.message === 'CLUB_NOT_INSTALLED') return practiceHub(user,change,bookings,Date.now(),schedule);
     throw error;
   }
   if (!Array.isArray(data?.picks) || !Array.isArray(data?.games) || !data.week || !data.now)

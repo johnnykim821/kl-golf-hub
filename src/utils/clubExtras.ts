@@ -1,25 +1,63 @@
 import { getMemberCultivation } from '../data/martialArts';
-import type { AuthUser, WeeklyBookingRecord } from '../types';
+import type { AuthUser, ExtraRound, WeeklyBookingRecord } from '../types';
+import { bookingCycle, MASTERS_BOOKING_DATE } from './bookingDates';
 import { COMPETITORS, FINAL_CONFIG } from './mastersFinals';
-import { names, monday, shift, recent, type Card } from './club';
+import { names, monday, recent, type Card } from './club';
 
 type Entry = { name: string; me: boolean; total: number };
-export type PickEntry = Entry & { day: string; pick: string };
+export type PickEntry = Entry & { day: string; pick: string; title?: string };
 export type Hub = {
-  week: string; now: string; practice?:boolean;
+  week: string; now: string; practice?:boolean; predictionVersion?:number;
   games: (Entry & { week: string; course: string; holes: 9 | 18 })[];
   picks: PickEntry[];
 };
 export type GameChoice = { course: string; holes: 9 | 18 };
 
+function teeTime(tee?: string) {
+  return tee && /^([01]?\d|2[0-3]):[0-5]\d$/.test(tee) ? tee.padStart(5,'0') : '';
+}
+
 export function fixture(day: string, bookings: WeeklyBookingRecord[]) {
   const masters = day === FINAL_CONFIG.finalDate;
-  const slot = bookings.find(b => b.playDate === day && b.editStatus === 'synced');
+  const slot = bookings.find(b => b.playDate === day);
   const players = masters ? [...COMPETITORS] :
-    slot?.selectedPartners.length ? ['jmh', ...slot.selectedPartners] : [];
-  const tee = slot?.teeTime ?? '';
-  const time = masters ? '07:33' : /^([01]?\d|2[0-3]):[0-5]\d$/.test(tee) ? tee.padStart(5,'0') : '00:00';
-  return { players, time, title: masters ? '年终总决赛' : '周六球局', course: slot?.courseName };
+    slot?.editStatus === 'synced' && slot.selectedPartners.length ? ['jmh', ...slot.selectedPartners] : [];
+  const time = masters ? '07:33' : teeTime(slot?.teeTime);
+  return { players, time, title: masters ? '年终总决赛' : new Date(day).getUTCDay() === 6 ? '周六球局' : '临时加场', course: slot?.courseName };
+}
+
+export type PredictionSchedule = { extras: ExtraRound[]; skipped: string[] };
+
+export function predictionCalendar(now: number, schedule: PredictionSchedule,
+  bookings: WeeklyBookingRecord[], picks: PickEntry[], extrasEnabled = true) {
+  const cycle = bookingCycle(now, schedule.extras);
+  const saturday = cycle.mastersWeek ? MASTERS_BOOKING_DATE : cycle.defaultSat;
+  const skipped = schedule.skipped.includes(saturday);
+  const scheduled = new Map(cycle.extras.map(g => [g.date, g]));
+  const days = new Set([saturday, ...scheduled.keys(), ...picks.map(p => p.day)]);
+  const options = [];
+  for (const day of [...days].sort()) {
+    const extra = scheduled.get(day);
+    if (schedule.skipped.includes(day) || extra?.status === 'failed') continue;
+    // Old picks may supply history but can never reopen an absent or cancelled event.
+    if (!extra && day !== saturday && day >= cycle.today) continue;
+    const match = fixture(day, bookings);
+    const title = extra?.title || picks.find(p => p.day === day)?.title || match.title;
+    const time = teeTime(extra?.teeTime) || match.time;
+    const cutoff = time ? Date.parse(day+'T'+time+':00+08:00') : NaN;
+    const locked = day < cycle.today || now >= cutoff;
+    const waiting = extra?.status === 'uncertain' ? '订场结果待核实'
+      : extra && !['manual','booked'].includes(extra.status) ? '等待订场确认'
+      : !match.players.length ? '等待阵容确认' : !Number.isFinite(cutoff) ? '等待开球时间确认'
+      : extra && !extrasEnabled ? '加场预测等待云端升级' : '';
+    const status = locked ? '已封盘' : waiting || '可预测';
+    const date = day.slice(0,4) === cycle.today.slice(0,4) ? day.slice(5) : day;
+    const label = date+' 周'+'日一二三四五六'[new Date(day).getUTCDay()]+' · '+status+' · '+title;
+    options.push({...match,day,title,time,cutoff,locked,waiting,label});
+  }
+  const upcoming = options.filter(o => !o.locked);
+  const history = options.filter(o => o.locked).reverse();
+  return {options:[...upcoming,...history], skipped, hasUpcoming:upcoming.length>0};
 }
 
 export function standings(day: string, cards: Card[], bookings: WeeklyBookingRecord[], picks: PickEntry[]) {
@@ -72,7 +110,8 @@ type LocalRows = {
 
 // Separate practice results from the shared server. Do not backdate a local
 // pick or send it to a later round when the database becomes available.
-export function practiceHub(user:AuthUser|null, change:Change|undefined, slots:WeeklyBookingRecord[], now=Date.now()):Hub {
+export function practiceHub(user:AuthUser|null, change:Change|undefined, slots:WeeklyBookingRecord[], now=Date.now(),
+  schedule:PredictionSchedule={extras:[],skipped:[]}):Hub {
   const key='kl_club_practice_v1';
   const iso=new Date(now+8*3600000).toISOString().slice(0,19);
   const week=monday(iso.slice(0,10));
@@ -82,12 +121,11 @@ export function practiceHub(user:AuthUser|null, change:Change|undefined, slots:W
     const owner=user.id;
     const name=user.squadMemberId?.toUpperCase() ?? '@'+user.username;
     if ('day' in change) {
-      const event=fixture(change.day,slots);
-      const cutoff=Date.parse(change.day+'T'+event.time+':00+08:00');
-      if (change.day!==shift(week,5) || now>=cutoff || !event.players.includes(change.pick) ||
+      const event=predictionCalendar(now,schedule,slots,[]).options.find(o=>o.day===change.day);
+      if (!event || event.locked || event.waiting || !event.players.includes(change.pick) ||
           !Number.isInteger(change.total) || change.total<50 || change.total>190) throw new Error('预测已截止或内容无效。');
       data.picks=data.picks.filter(p=>p.owner!==owner || p.day!==change.day);
-      data.picks.push({...change,name,owner,cutoff,me:true});
+      data.picks.push({...change,name,owner,cutoff:event.cutoff,title:event.title,me:true});
     } else {
       const old=data.games.find(g=>g.owner===owner && g.week===week && g.course===change.course && g.holes===change.holes);
       if(old) old.total=Math.min(old.total,change.total);

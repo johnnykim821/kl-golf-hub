@@ -4,9 +4,10 @@ import { clubHub } from '../services/golfBackend';
 import squad from '../data/squad.json';
 import { getMemberCultivation } from '../data/martialArts';
 import type { AuthUser, GamePbEntry, MemberStatOverride, WeeklyBookingRecord } from '../types';
-import { fixture, standings, martialProfile, type Profile, type GameChoice, type Hub } from '../utils/clubExtras';
-import { monday, shift, type Card } from '../utils/club';
+import { predictionCalendar, type PredictionSchedule, standings, martialProfile, type Profile, type GameChoice, type Hub } from '../utils/clubExtras';
+import { monday, type Card } from '../utils/club';
 import { bookingCycle } from '../utils/bookingDates';
+import { PredictionPicker } from './PredictionPicker';
 import { FunPrediction } from './FunPrediction';
 import { WeeklyGameBoard } from './WeeklyGameBoard';
 
@@ -36,9 +37,18 @@ function Retry({load}:{load:()=>void}) {
   </button>;
 }
 
-export function Predictions({cards,bookings,user,profiles,onLogin,today}:{
-  cards: Card[]; bookings:WeeklyBookingRecord[]; user:AuthUser|null; profiles:Profile[]; onLogin:()=>void; today:string;
+export type PredictionSource = {
+  bookings: WeeklyBookingRecord[];
+  schedule: PredictionSchedule;
+  ready: boolean;
+  failed: boolean;
+  refresh: () => void;
+};
+
+export function Predictions({cards,source,user,profiles,onLogin,today}:{
+  cards: Card[]; source:PredictionSource; user:AuthUser|null; profiles:Profile[]; onLogin:()=>void; today:string;
 }) {
+  const {bookings,schedule,ready,failed,refresh} = source;
   const revision = cards.map(c=>c.id + ':' + c.score).join('|');
   const {data,load,error,accept} = useHub(today+revision,user);
   const [selected,setSelected] = useState('');
@@ -47,37 +57,50 @@ export function Predictions({cards,bookings,user,profiles,onLogin,today}:{
     const timer = window.setInterval(()=>setClock(Date.now()),10000);
     return () => window.clearInterval(timer);
   }, []);
-  const upcoming = shift(data?.week ?? monday(today),5);
-  const dates = Array.from(new Set([upcoming,...(data?.picks.map(p=>p.day) ?? [])])).sort().reverse();
-  const day = dates.includes(selected) ? selected : upcoming;
-  const game = fixture(day,bookings);
-  const cutoff = Date.parse(day+'T'+game.time+':00+08:00');
-  const locked = day !== upcoming || clock >= cutoff || Boolean(data && Date.parse(data.now+'+08:00') >= cutoff);
-  useEffect(()=>{ if (locked) void load(); }, [locked,day]);
-  const {board,detail} = standings(day,cards,bookings,data?.picks ?? []);
-  const saved = data?.picks.find(p => p.day === day && p.me);
+  const serverTime = data ? Date.parse(data.now+'+08:00') : 0;
+  const now = Math.max(clock,serverTime || 0);
+  const {options,skipped,hasUpcoming} = predictionCalendar(now,schedule,bookings,data?.picks ?? [],
+    !!data?.practice || data?.predictionVersion === 2);
+  const game = options.find(o=>o.day===selected) ?? options[0];
+  const day = game?.day;
+  // Refresh sealed picks when the tee time passes, even if another round becomes the default.
+  const finished = new Set(options.filter(o=>o.locked).map(o=>o.day));
+  const closed = [...finished].join();
+  const previous = useRef(closed);
+  useEffect(()=>{
+    if (closed !== previous.current) {
+      previous.current = closed;
+      void load();
+    }
+  },[closed]);
+  const refreshAll = () => { refresh(); void load(); };
+  if (error || failed) return <Retry load={refreshAll}/>;
+  if (!ready || !data) return <p>正在核对球局安排和预测…</p>;
+  const message = [skipped && '本周六休战。',!hasUpcoming && '暂无待开球场次。'].filter(Boolean).join('');
+  const picker = <PredictionPicker options={options} value={day ?? ''} onChange={setSelected}
+    onRefresh={refreshAll} message={message}/>;
+  if (!game) return picker;
+  const saved = data.picks.find(p=>p.day===day && p.me);
+  const revealed = data.picks.filter(p=>finished.has(p.day));
+  const {board,detail} = standings(day,cards,bookings,revealed);
+  const pending = !game.locked && game.waiting;
   async function save(pick:string,total:number) {
-    const next = await clubHub(user,{day,pick,total},bookings);
+    if (pending || game.locked) throw new Error('当前场次暂不可预测。');
+    const next = await clubHub(user,{day,pick,total},bookings,schedule);
     if (!next.picks.some(p=>p.me && p.day===day && p.pick===pick && p.total===total))
       throw new Error('预测未确认，请重新加载。');
     accept(next);
   }
-  return <div className="space-y-2">
-    <div className="flex flex-wrap items-center gap-2 pr-10 text-xs">
-      <select aria-label="选择预测场次" className="rounded-lg border p-2" value={day} onChange={e=>setSelected(e.target.value)}>
-        {dates.map(d=><option key={d}>{d}</option>)}
-      </select>
-      <button type="button" className="rounded-lg border px-3 py-2" onClick={load}>刷新预测</button>
-    </div>
-    {error && <Retry load={load}/>}
-    {!data && !error && <p>正在读取本周预测…</p>}
-    {data && <FunPrediction key={day} event={game.title+' · 赛前趣味预测'}
-      deadline={day+' '+game.time} players={game.players} locked={locked} saved={saved}
-      result={detail || (locked && game.players.length ? '等待全部参赛球友交卡' : '')}
+  return <div className="space-y-3">
+    {picker}
+    <FunPrediction key={day} event={game.title+' · 赛前趣味预测'}
+      deadline={day+' '+(game.time || '开球时间待定')} players={game.players} locked={game.locked} saved={saved}
+      pending={pending || undefined}
+      result={game.locked ? detail || (game.players.length ? '等待全部参赛球友交卡' : '') : ''}
       insights={Object.fromEntries(profiles.filter(m=>game.players.includes(m.id)).map(m=>[m.id,martialProfile(m,cards,day)]))}
       canPlay={!!user} onLogin={onLogin} onSave={save} board={board}
       scope={data.practice ? '仅本机练习，预测和积分不上传。截止前可改。' : '截止前可改，截止后公开预测。按比赛所在月份计分，交齐后结算。'}
-      revealed={locked ? data.picks.filter(p=>p.day===day) : []}/>}
+      revealed={revealed.filter(p=>p.day===day)}/>
   </div>;
 }
 

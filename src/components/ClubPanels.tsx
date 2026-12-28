@@ -6,7 +6,7 @@ import { bookingCycle } from '../utils/bookingDates';
 import { challenge, duel, monday, names, recent, report, reportWeek, shift, weekLabel, type archive, type Card, type Honor } from '../utils/club';
 
 import { GrowthArchive } from './GrowthArchive';
-import { Predictions } from './ClubExtras';
+import { Predictions, type PredictionSource } from './ClubExtras';
 
 import type { ClubPage } from '../utils/clubNavigation';
 import { ChampionshipSummary } from './FinalsArchive';
@@ -123,10 +123,10 @@ function HonorPanel({ awards, ids, month, me }: { awards: Honor[]; ids: string[]
 interface Props {
   user: AuthUser | null; members: SquadMember[]; state: ClubSyncState; club: ReturnType<typeof archive>;
   onLogin:()=>void;
-  cycle: ReturnType<typeof bookingCycle>;
+  cycle: ReturnType<typeof bookingCycle>; predictionSource: PredictionSource;
   active:ClubPage|'more'; linkedWeek:string; open:(id:string)=>void;
 }
-export function ClubPanels({ user, members, state, club, cycle, active, linkedWeek, open, onLogin }: Props) {
+export function ClubPanels({ user, members, state, club, cycle, predictionSource, active, linkedWeek, open, onLogin }: Props) {
   const [challengeWeek,setChallengeWeek] = useState('');
   const [chosenWeek,setWeek] = useState(linkedWeek);
   useEffect(()=>setWeek(linkedWeek),[linkedWeek]);
@@ -159,7 +159,7 @@ export function ClubPanels({ user, members, state, club, cycle, active, linkedWe
         <GrowthArchive mode={active} players={members} cards={cards} awards={awards} me={me} year={season}
           finalsSummary={<ChampionshipSummary state={state.masters2026}/>}/>}
       {active === 'prediction' && <Predictions today={today} user={user} profiles={members} onLogin={onLogin}
-        bookings={state.weeklyBookings ?? []} cards={cards}/>}
+        source={predictionSource} cards={cards}/>}
       {active === 'duel' && <DuelPanel cards={cards} ids={ids} first={first} second={rival.id}/>}
       {active === 'career' && <CareerHall members={members} cards={cards} finals={state.masters2026?.scores ?? []} today={today} user={user} onLogin={onLogin}/>}
       {active === 'honors' && <HonorPanel awards={monthly} ids={ids} month={month} me={me}/>}
