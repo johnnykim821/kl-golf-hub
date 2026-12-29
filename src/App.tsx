@@ -58,7 +58,7 @@ import { useAutoAppUpdate } from './hooks/useAutoAppUpdate';
 
 const BASE_NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeof Newspaper }[] = [
   { id: 'squad', label: '球友首页 · 周六球局', shortLabel: '球友首页', icon: Trophy },
-  { id: 'news', label: '每日高球速报', shortLabel: '每日速报', icon: Newspaper },
+  { id: 'news', label: '高尔夫杂志', shortLabel: '高球杂志', icon: Newspaper },
   { id: 'rankings', label: '赛事与世界排名', shortLabel: '赛事排名', icon: Globe },
   { id: 'gear', label: '球具装备百科', shortLabel: '球具百科', icon: Wrench },
   { id: 'courses', label: '吉隆坡球场地图', shortLabel: 'KL球场', icon: Map },
@@ -228,7 +228,7 @@ export default function App() {
   ];
   const mobileLabel: Record<string, string> = {
     squad: '球友',
-    news: '速报',
+    news: '杂志',
     rankings: '赛事',
     gear: '球具',
   };

@@ -6,6 +6,7 @@ export interface NewsItem {
   titleZh: string;
   titleEn: string;
   summaryZh: string;
+  detailsZh?: string[];
   keyTakeaway: string;
   source: string;
   publishedAt: string;

@@ -38,6 +38,8 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: npm run build
+      - name: Install rolling magazine snapshot
+        run: python3 -B scripts/magazine_snapshot.py install
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

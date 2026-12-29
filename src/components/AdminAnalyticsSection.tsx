@@ -33,7 +33,7 @@ const MAIN_TAB_ORDER = [
 ] as const;
 
 const TAB_LABELS: Record<string, string> = {
-  news: '每日高球速报',
+  news: '高尔夫杂志',
   rankings: '赛事与世界排名',
   gtour: '室内模拟',
   gear: '球具装备百科',

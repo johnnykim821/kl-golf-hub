@@ -34,6 +34,8 @@ def local_model(model):
 def translation_record(row, model):
     # Detect edited text and legacy caches. This is a change detector, not a signature.
     fields = ("url", "titleEn", "titleZh", "summaryZh", "keyTakeaway", "tags")
+    if "detailsZh" in row:
+        fields += ("detailsZh",)
     content = json.dumps([model, *(row.get(k) for k in fields)], ensure_ascii=False)
     return {"provider": "local-ollama", "model": model,
             "checksum": hashlib.sha256(content.encode("utf-8")).hexdigest()}
@@ -110,6 +112,12 @@ def unique(items):
 def faithful(raw, row):
     source = (raw['titleEn'] + ' ' + raw.get('rawDesc', '')).lower()
     zh = row['titleZh'] + row['summaryZh']
+    if 'mcilroy' in source and '麦金罗' in zh:
+        return False
+    if 'tgl' in source and re.search('前[三3]洞.{0,28}后[六6]洞', ''.join(row.get('detailsZh', []))):
+        return False
+    if re.search(r'\bnext .{0,35}start\b', source + ' ' + raw.get('article', '')[:500].lower()) and '首秀' in zh:
+        return False
     if 'chrome tour x' in source and '球杆' in zh and 'club' not in source:
         return False
     if re.search(r'career (?:money|earnings)', source) and re.search('终身|永久', zh):

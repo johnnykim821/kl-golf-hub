@@ -77,7 +77,12 @@ def check_live(expected):
     match = re.search(rb'src="\./(assets/index-[\w-]+\.js)"', read(''))
     if not match or expected.encode() not in read(match[1].decode()):
         raise ValueError('线上首页未加载当前版本')
-    print('Pages', actual)
+    edition = json.loads(read('magazine/index.json'))
+    if edition['date'] != dt.datetime.now(MYT).date().isoformat():
+        raise ValueError('杂志尚未更新，检查 Mac 空闲队列')
+    if not 1 <= len(edition['stars']) <= 7 or len(edition['features']) != 4 or not edition['quiz']['options']:
+        raise ValueError('杂志栏目或期数异常')
+    print('Pages', actual, 'Magazine', edition['date'])
 
 
 def main():

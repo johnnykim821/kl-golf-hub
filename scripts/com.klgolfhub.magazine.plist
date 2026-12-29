@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.klgolfhub.magazine</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/python3</string>
+    <string>-Bu</string>
+    <!-- Replace with the absolute path when installing the LaunchAgent. -->
+    <string>__PROJECT_ROOT__/scripts/magazine.py</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>
+  <key>StartInterval</key><integer>1200</integer>
+  <key>ProcessType</key><string>Background</string>
+  <key>Nice</key><integer>12</integer>
+  <key>LowPriorityIO</key><true/>
+  <key>StandardOutPath</key><string>/tmp/kl-golf-hub-magazine.log</string>
+  <key>StandardErrorPath</key><string>/tmp/kl-golf-hub-magazine.err.log</string>
+</dict>
+</plist>

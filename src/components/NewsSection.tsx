@@ -1,7 +1,8 @@
 import { useFollows } from './FollowProvider';
 import type { RankingsData } from '../types';
 import { followedPeople, relevance } from '../services/tourDirectory';
-import { useMemo, useState } from 'react';
+import { Magazine } from './Magazine';
+import { useMemo, useRef, useState } from 'react';
 import { Clock, ExternalLink, Search, Sparkles, X } from 'lucide-react';
 import { ChannelDialog, ChannelTabs } from './ChannelControls';
 import type { NewsCategory, NewsData, NewsItem } from '../types';
@@ -27,6 +28,8 @@ const CATEGORY_LABELS: Record<NewsCategory, string> = {
 const BATCH_SIZE = 8;
 
 export function NewsSection({ data, rankings }: { data: NewsData; rankings?: RankingsData }) {
+  const headlines = useRef<HTMLElement>(null);
+  const jump = () => headlines.current?.scrollIntoView({ block: 'start' });
   const { keys } = useFollows();
   const related = useMemo(() => {
     if (!keys.size || !rankings) return new Map<string, number>();
@@ -53,6 +56,7 @@ export function NewsSection({ data, rankings }: { data: NewsData; rankings?: Ran
           item.titleZh.toLowerCase().includes(normalizedQuery) ||
           item.titleEn.toLowerCase().includes(normalizedQuery) ||
           item.summaryZh.toLowerCase().includes(normalizedQuery) ||
+          item.detailsZh?.some(p => p.toLowerCase().includes(normalizedQuery)) ||
           item.tags.some((tag) => tag.toLowerCase().includes(normalizedQuery))
         );
       })
@@ -66,7 +70,7 @@ export function NewsSection({ data, rankings }: { data: NewsData; rankings?: Ran
   const handleCategoryChange = (nextCategory: NewsCategory) => {
     setCategory(nextCategory);
     setVisibleCount(BATCH_SIZE);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    jump();
   };
 
   const handleQueryChange = (nextQuery: string) => {
@@ -76,11 +80,12 @@ export function NewsSection({ data, rankings }: { data: NewsData; rankings?: Ran
 
   return (
     <section
-      aria-label="每日高球速报"
+      aria-label="高尔夫杂志与今日速报"
       className="mx-auto w-full max-w-4xl min-w-0 text-[#0E3B2B] [overflow-wrap:anywhere]"
     >
-      <header className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-xl font-bold tracking-tight text-[#0E3B2B] sm:text-2xl">每日高球速报</h1>
+      <Magazine jump={jump} />
+      <header ref={headlines} className="scroll-mt-28 mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-xl font-bold tracking-tight text-[#0E3B2B] sm:text-2xl">今日速报</h2>
         <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#0E3B2B]/65">
           <Clock className="h-3.5 w-3.5 shrink-0 text-[#0E3B2B]/55" />
           <span>{data.updatedAt}</span>
@@ -225,6 +230,15 @@ export function NewsSection({ data, rankings }: { data: NewsData; rankings?: Ran
               <h3 className="text-xs font-semibold tracking-wide text-[#0E3B2B]/60">摘要</h3>
               <p className="break-words leading-relaxed text-[#0E3B2B]/90">{selectedItem.summaryZh}</p>
             </div>
+
+            {selectedItem.detailsZh?.length ? (
+              <section className="space-y-3 border-t border-[#0E3B2B]/10 pt-4">
+                <h3 className="text-xs font-semibold tracking-wide text-[#0E3B2B]/60">报道详读</h3>
+                {selectedItem.detailsZh.map((paragraph, i) => (
+                  <p key={i} className="text-base leading-8">{paragraph}</p>
+                ))}
+              </section>
+            ) : null}
 
             {selectedItem.keyTakeaway ? (
               <div className="rounded-xl border border-[#E5C16C]/50 bg-[#E5C16C]/15 p-3">

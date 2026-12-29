@@ -3,6 +3,9 @@ set -euo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH:-}"
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO_DIR"
+if [ "${1:-}" != "--locked" ]; then
+  exec python3 scripts/magazine_idle.py
+fi
 echo "=== [KL Fairway] Daily Local Ollama Sync ($(date '+%Y-%m-%d %H:%M:%S')) ==="
 
 # A scheduled refresh must never stage or push the developer's work.
@@ -38,6 +41,8 @@ if ! python3 scripts/check_content.py; then
   python3 scripts/check_content.py --allow-yesterday
 fi
 
+# No magazine model calls in the morning. Never block news on an empty queue.
+python3 scripts/magazine_snapshot.py publish || failed+=" 杂志库存"
 git add -- src/data/news.json src/data/rankings.json src/data/playerProfilesDynamic.json src/data/gearReleasesDynamic.json public/players public/gear
 if ! git diff --cached --quiet; then
   git commit -m "chore(data): daily golf update $(date '+%Y-%m-%d')"

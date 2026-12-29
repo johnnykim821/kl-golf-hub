@@ -358,6 +358,7 @@ export function TourPages(
               {story.source} · {story.publishedAt}
             </p>
             <p>{story.summaryZh}</p>
+            {story.detailsZh?.map((text, i) => <p key={i} className="text-base leading-8">{text}</p>)}
             {story.keyTakeaway && <p>{story.keyTakeaway}</p>}
             <a
               className="inline-flex min-h-11 items-center font-bold underline"
