@@ -1,5 +1,5 @@
 import type { MastersScoreEntry, SquadMember, WeeklyBookingRecord } from '../types';
-import { type bookingCycle, isRoundFinished } from './bookingDates';
+import { type bookingCycle, bookingLineup, isRoundFinished } from './bookingDates';
 import { careerMedals, type MedalBook } from './careerMedals';
 import { monday, names, shift, type Card } from './club';
 import { calculateFinals, FINAL_CONFIG, publicCards } from './mastersFinals';
@@ -106,9 +106,8 @@ export function clubNews({ cycle, bookings, skipped, cards, members, finals = []
     const schedule = problem ? (extra.status === 'failed' ? '抢位未成功' : '订场结果待核实')
       : time ? time + ' 开球' : '开球时间待定';
     const title = extra ? when + '临时加场' : when + (time || confirmed ? '照常下场' : '球局筹备中');
-    const lineup = confirmed && game.selectedPartners.length
-      ? names(['jmh', ...game.selectedPartners]) + ' 已组队'
-      : '';
+    const roster = confirmed ? bookingLineup(game) : [];
+    const lineup = roster.length ? names(roster) + ' 已组队' : '';
     upcoming.push({
       id, kind, date: day, title,
       detail: [extra?.title || game?.courseName || 'Bukit Jalil', schedule, !problem && lineup].filter(Boolean).join(' · '),
@@ -120,7 +119,7 @@ export function clubNews({ cycle, bookings, skipped, cards, members, finals = []
   // Don't infer that someone skipped a game from an absent score or unconfirmed RSVP.
   const quit = (game: WeeklyBookingRecord, id: string) =>
     game.signups?.[id as keyof typeof game.signups]?.status === 'out' &&
-    !game.selectedPartners?.some(p => p === id) && !cards.some(c => c.date === game.playDate && c.playerId === id);
+    !bookingLineup(game).some(p => p === id) && !cards.some(c => c.date === game.playDate && c.playerId === id);
   const weekly = bookings.filter(b => b.playDate >= since && b.playDate <= defaultSat &&
     new Date(b.playDate).getUTCDay() === 6 && !skipped.includes(b.playDate) && b.playDate !== date)
     .sort((a,b) => b.playDate.localeCompare(a.playDate));

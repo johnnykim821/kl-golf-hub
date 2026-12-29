@@ -24,6 +24,10 @@ const booked = {playDate:a.date,courseName:'Demo',teeTime:'07:30',teeBox:'1',sel
 assert.equal(vs(make([a,{...b,note:''}],[booked])).games.length,1);
 assert.equal(vs(make([a,{...b,note:''}],[{...booked,editStatus:'pending'}])).games.length,0);
 assert.equal(vs(make([a,{...b,note:'09:00'}],[booked])).games.length,0);
+const manualBooked = {playDate:'2027-01-01',courseName:'Demo',teeTime:'07:33',teeBox:'1',manualOnly:true,selectedPartners:['jhm','adx'],editStatus:'synced'};
+const manualCards = make([row('jhm','2027-01-01',42,43,''), row('adx','2027-01-01',44,44,'')],[manualBooked]);
+assert.equal(duel(manualCards,'jhm','adx').games.length,1);
+assert.equal(make([row('jmh','2027-01-01',40,40,'')],[manualBooked])[0].group,'');
 assert.equal(make([{...a,score:1},{...a,date:'2026-11-31'},{...a,date:'2028-01-01'}]).length,0);
 const latest = row('jmh','2027-01-02',46,41);
 const rows = [latest, row('adx',latest.date,47,42),a,b];

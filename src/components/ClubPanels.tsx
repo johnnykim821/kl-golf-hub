@@ -2,7 +2,7 @@ import { CareerHall } from './CareerHall';
 import { useEffect, useState } from 'react';
 import { Award, Copy, Trophy } from 'lucide-react';
 import type { AuthUser, ClubSyncState, SquadMember } from '../types';
-import { bookingCycle } from '../utils/bookingDates';
+import { bookingCycle, bookingLineup } from '../utils/bookingDates';
 import { challenge, duel, monday, names, recent, report, reportWeek, shift, weekLabel, type archive, type Card, type Honor } from '../utils/club';
 
 import { GrowthArchive } from './GrowthArchive';
@@ -139,7 +139,7 @@ export function ClubPanels({ user, members, state, club, cycle, predictionSource
   const { cards, weeks, awards } = club;
   const mine = cards.filter(r => r.playerId === me);
   const booking = state.weeklyBookings?.find(b => b.playDate === defaultSat);
-  const lineup: string[] = booking?.editStatus === 'synced' ? ['jmh', ...booking.selectedPartners] : [];
+  const lineup: string[] = booking?.editStatus === 'synced' ? bookingLineup(booking) : [];
   const first = me || cards.find(c => c.group)?.playerId || ids[0];
   const rivals = ids.filter(id => id !== first).map(id => ({ id, ...duel(cards, first, id) }))
     .sort((a,b) => Number(lineup.includes(b.id)) - Number(lineup.includes(a.id)) || b.games.length - a.games.length);

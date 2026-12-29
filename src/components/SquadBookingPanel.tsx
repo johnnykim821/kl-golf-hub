@@ -38,7 +38,7 @@ import {
   adminUpdateBookingMeta,
   saveBookingRsvp,
 } from '../services/golfBackend';
-import { bookingCycle, isRoundFinished, weeklyDates } from '../utils/bookingDates';
+import { bookingCycle, bookingLineup, isRoundFinished, weeklyDates } from '../utils/bookingDates';
 import { matchesBooking, type Card } from '../utils/club';
 import { ScoreLaunchButton } from './ScoreDialog';
 import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
@@ -64,6 +64,7 @@ interface SquadBookingPanelProps {
 }
 
 const PARTNER_CANDIDATE_IDS: CoreMemberId[] = ['adx', 'jhm', 'csl', 'clt', 'lmz', 'lj'];
+const ALL_CORE_MEMBER_IDS: CoreMemberId[] = ['jmh', 'adx', 'jhm', 'csl', 'clt', 'lmz', 'lj'];
 
 function getWeekdayLabel(isoDate: string): string {
   const parts = isoDate.split('-').map(Number);
@@ -103,11 +104,11 @@ const RSVP_META: Record<
 };
 
 export function weeklyPrefill(date:string, record?:WeeklyBookingRecord) {
-  const partners = record?.editStatus==='synced' ? record.selectedPartners : [];
+  const lineup = record?.editStatus==='synced' ? bookingLineup(record) : [];
   const note = [
     record?.teeTime,
     record?.teeBox && 'Tee ' + record.teeBox,
-    partners.length ? '同组: ' + ['jmh', ...partners].join('/').toUpperCase() : '',
+    lineup.length ? '同组: ' + lineup.join('/').toUpperCase() : '',
   ].filter(Boolean).join(' · ');
   return {date, course:record?.courseName || 'Bukit Jalil', note};
 }
@@ -155,14 +156,17 @@ export function SquadBookingPanel({
       }
     );
   }, [weeklyBookings, selectedDate]);
+  const isManualOnly = Boolean(activeRecord.manualOnly);
+  const maxPickCount = isManualOnly ? 4 : 3;
+  const candidatePool = isManualOnly ? ALL_CORE_MEMBER_IDS : PARTNER_CANDIDATE_IDS;
   const isFinished = isRoundFinished(cycle.now, selectedDate, extra?.teeTime || activeRecord.teeTime);
 
   // Auto-poll Supabase ONLY when booking exists and worker is actively running/claiming the edit
   const hasBooking = Boolean(activeRecord.bookingId || activeRecord.teeTime);
   const canSyncLineup = hasBooking;
-  const isScheduledAutoEdit = activeRecord.editStatus === 'pending' && !canSyncLineup;
-  const isEditInFlight = activeRecord.editStatus === 'running' ||
-    (activeRecord.editStatus === 'pending' && canSyncLineup);
+  const isScheduledAutoEdit = !isManualOnly && activeRecord.editStatus === 'pending' && !canSyncLineup;
+  const isEditInFlight = !isManualOnly && (activeRecord.editStatus === 'running' ||
+    (activeRecord.editStatus === 'pending' && canSyncLineup));
   useEffect(() => {
     if (storageMode !== 'supabase') return;
     if (!isEditInFlight) return;
@@ -181,10 +185,10 @@ export function SquadBookingPanel({
   // Build participant status map for the Fan Cheering bar
   const { cheerParticipantStatusMap, isCoreNonParticipant } = useMemo(() => {
     const map: Partial<Record<CoreMemberId, CheerParticipantStatus>> = {};
-    const selectedPartners = activeRecord.selectedPartners ?? [];
-    const hasLockedLineup = selectedPartners.length > 0;
-    const lockedSet = new Set<CoreMemberId>(selectedPartners);
-    if (hasLockedLineup || activeRecord.bookingId || activeRecord.teeTime) {
+    const lineup = bookingLineup(activeRecord);
+    const hasLockedLineup = lineup.length > 0;
+    const lockedSet = new Set<CoreMemberId>(lineup);
+    if (!isManualOnly && (hasLockedLineup || activeRecord.bookingId || activeRecord.teeTime)) {
       lockedSet.add('jmh');
     }
     for (const m of members) {
@@ -210,10 +214,8 @@ export function SquadBookingPanel({
   }, [
     members,
     myMemberId,
-    activeRecord.selectedPartners,
-    activeRecord.signups,
-    activeRecord.bookingId,
-    activeRecord.teeTime,
+    isManualOnly,
+    activeRecord,
   ]);
 
   // Local RSVP note state
@@ -231,18 +233,22 @@ export function SquadBookingPanel({
 
   useEffect(() => {
     if (activeRecord.selectedPartners && activeRecord.selectedPartners.length > 0) {
-      setPickedPartners(activeRecord.selectedPartners);
+      setPickedPartners(
+        isManualOnly
+          ? activeRecord.selectedPartners.slice(0, 4)
+          : activeRecord.selectedPartners.filter((id) => id !== 'jmh').slice(0, 3),
+      );
     } else {
-      // Pre-suggest up to 3 signed-up ('in') partners when idle
+      // Pre-suggest up to 4 (external mode) or 3 (auto mode) signed-up ('in') players when idle
       const suggested: CoreMemberId[] = [];
-      for (const id of PARTNER_CANDIDATE_IDS) {
+      for (const id of candidatePool) {
         if (activeRecord.signups[id]?.status !== 'in') continue;
         suggested.push(id);
-        if (suggested.length === 3) break;
+        if (suggested.length === maxPickCount) break;
       }
       setPickedPartners(suggested);
     }
-  }, [selectedDate, activeRecord.selectedPartners, activeRecord.signups]);
+  }, [selectedDate, isManualOnly, maxPickCount, candidatePool, activeRecord.selectedPartners, activeRecord.signups]);
 
   // Admin manual booking metadata editor
   const [showMetaEditor, setShowMetaEditor] = useState(false);
@@ -250,6 +256,7 @@ export function SquadBookingPanel({
   const [metaTeeTime, setMetaTeeTime] = useState('');
   const [metaTeeBox, setMetaTeeBox] = useState('');
   const [metaCourse, setMetaCourse] = useState('Bukit Jalil');
+  const [metaManualOnly, setMetaManualOnly] = useState(false);
   const [savingMeta, setSavingMeta] = useState(false);
 
   const [copiedRecap, setCopiedRecap] = useState(false);
@@ -272,6 +279,7 @@ export function SquadBookingPanel({
     setMetaTeeTime(activeRecord.teeTime || '07:33');
     setMetaTeeBox(activeRecord.teeBox || '1');
     setMetaCourse(activeRecord.courseName || 'Bukit Jalil');
+    setMetaManualOnly(Boolean(activeRecord.manualOnly));
     setShowMetaEditor((prev) => !prev);
   };
 
@@ -305,8 +313,12 @@ export function SquadBookingPanel({
       if (prev.includes(id)) {
         return prev.filter((item) => item !== id);
       }
-      if (prev.length >= 3) {
-        onFlash('⚠️ 每张订单除主订人 JMH 外最多勾选 3 位同组球友');
+      if (prev.length >= maxPickCount) {
+        onFlash(
+          isManualOnly
+            ? '⚠️ 外部订场模式单组最多勾选 4 位上场球友'
+            : '⚠️ 每张订单除主订人 JMH 外最多勾选 3 位同组球友',
+        );
         return prev;
       }
       return [...prev, id];
@@ -316,7 +328,7 @@ export function SquadBookingPanel({
   const handleSubmitEdit = async () => {
     if (!isAdmin) return;
     if (pickedPartners.length === 0) {
-      onFlash('请至少勾选 1 位同组球友');
+      onFlash(isManualOnly ? '请至少勾选 1 位上场球友' : '请至少勾选 1 位同组球友');
       return;
     }
     setSubmittingEdit(true);
@@ -326,13 +338,16 @@ export function SquadBookingPanel({
         selectedPartners: pickedPartners,
         bookingId: activeRecord.bookingId || undefined,
         requireBuggy: false,
+        manualOnly: isManualOnly,
       });
       await onRefreshState();
       const names = pickedPartners.map((p) => p.toUpperCase()).join(' / ');
       onFlash(
-        canSyncLineup
-          ? `✅ 已提交本场阵容：JMH + ${names}，正在同步更新`
-          : `✅ 已预留本场阵容：JMH + ${names}，待订场确认后自动同步`,
+        isManualOnly
+          ? `✅ 已保存本场网站名单：${names}（外部订场，未触发球场改单）`
+          : canSyncLineup
+            ? `✅ 已提交本场阵容：JMH + ${names}，正在同步更新`
+            : `✅ 已预留本场阵容：JMH + ${names}，待订场确认后自动同步`,
       );
     } catch (err) {
       onFlash(err instanceof Error ? err.message : '提交改单任务失败');
@@ -364,10 +379,15 @@ export function SquadBookingPanel({
         teeBox: metaTeeBox,
         courseName: metaCourse,
         requireBuggy: false,
+        manualOnly: metaManualOnly,
       });
       await onRefreshState();
       setShowMetaEditor(false);
-      onFlash(`✅ 已更新 ${formatDateShort(selectedDate)} 的订单基础信息`);
+      onFlash(
+        metaManualOnly
+          ? `✅ 已保存 ${formatDateShort(selectedDate)} 外部订场信息（仅网站展示，不触发球场自动改单）`
+          : `✅ 已更新 ${formatDateShort(selectedDate)} 的订单基础信息`,
+      );
     } catch (err) {
       onFlash(err instanceof Error ? err.message : '更新订单信息失败');
     } finally {
@@ -392,23 +412,28 @@ export function SquadBookingPanel({
       if (st === 'out') return 3;
       return 2;
     };
-    return [...PARTNER_CANDIDATE_IDS].sort((a, b) => rank(a) - rank(b));
-  }, [activeRecord.signups]);
+    return [...candidatePool].sort((a, b) => rank(a) - rank(b));
+  }, [activeRecord.signups, candidatePool]);
 
   // Determine the 4-slot flight lineup to display
   const activeFlightIds: CoreMemberId[] = useMemo(() => {
+    if (isManualOnly) {
+      return activeRecord.editStatus === 'synced' && activeRecord.selectedPartners.length > 0
+        ? activeRecord.selectedPartners
+        : pickedPartners;
+    }
     const partners =
       activeRecord.editStatus === 'synced' && activeRecord.selectedPartners.length > 0
         ? activeRecord.selectedPartners
         : pickedPartners;
     return ['jmh', ...partners];
-  }, [activeRecord.editStatus, activeRecord.selectedPartners, pickedPartners]);
+  }, [isManualOnly, activeRecord.editStatus, activeRecord.selectedPartners, pickedPartners]);
 
   // Weekly rotating golf quote & squad banter (updates once per week based on selectedDate)
   const weeklyQuote = useMemo(() => getWeeklyGolfMotivation(selectedDate), [selectedDate]);
 
   // Independent status flags for the 4-step workflow (selecting players must NOT mark step 1 as booked!)
-  const isRosterFull = pickedPartners.length === 3;
+  const isRosterFull = pickedPartners.length === maxPickCount;
   const hasAnyPartner = pickedPartners.length > 0;
   const isSynced = activeRecord.editStatus === 'synced';
   const isCurrentLineupSubmitted = useMemo(() => {
@@ -680,7 +705,7 @@ export function SquadBookingPanel({
                   }`}
                 >
                   <div className="font-mono-num text-[10px] font-bold text-[#7A5913]">
-                    #{slotIdx + 1} {slotIdx === 0 ? '订场人' : '球友位'}
+                    #{slotIdx + 1} {!isManualOnly && slotIdx === 0 ? '订场人' : '球友位'}
                   </div>
                   {slotMemberId ? (
                     <>
@@ -714,6 +739,11 @@ export function SquadBookingPanel({
               {extra ? matchTitle + ' · ' + getWeekdayLabel(selectedDate) + ' 18 洞' : '周六 18 洞约球 & 阵容确认'}
             </span>
 
+            {isManualOnly && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#C59B42]/50 bg-[#FAF7EE] px-2.5 py-0.5 text-[11px] font-bold text-[#7A5913]">
+                外部订场 · 不自动改单
+              </span>
+            )}
             {activeRecord.editStatus === 'synced' && (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
                 <CheckCircle2 className="h-3.5 w-3.5" />
@@ -857,9 +887,9 @@ export function SquadBookingPanel({
             badge: isRosterFull || isSynced ? '已选齐' : undefined,
             desc:
               isRosterFull || isSynced
-                ? '已选定 4 人阵容'
+                ? `已选定 ${activeFlightIds.length} 人阵容`
                 : hasAnyPartner
-                  ? `已选 ${pickedPartners.length}/3 位球友`
+                  ? `已选 ${pickedPartners.length}/${maxPickCount} 位球友`
                   : signedInIds.length > 0
                     ? `已报名 ${signedInIds.length} 人`
                     : '待确认同组球友',
@@ -878,10 +908,14 @@ export function SquadBookingPanel({
               : isScheduledAutoEdit
                 ? '已预留，待订场后确认'
                 : isSynced
-                  ? '名单已提交确认'
-                  : !hasBooking
-                    ? '可提前选定本场阵容'
-                    : `已选 ${pickedPartners.length}/3 位 · 待提交`,
+                  ? isManualOnly
+                    ? '网站展示名单已保存'
+                    : '名单已提交确认'
+                  : isManualOnly
+                    ? `已选 ${pickedPartners.length}/${maxPickCount} 位 · 仅保存网站`
+                    : !hasBooking
+                      ? '可提前选定本场阵容'
+                      : `已选 ${pickedPartners.length}/3 位 · 待提交`,
             state: (isSynced
               ? 'done'
               : isEditInFlight || isScheduledAutoEdit || (hasBooking && hasAnyPartner)
@@ -969,11 +1003,13 @@ export function SquadBookingPanel({
           </div>
           <div className="grid gap-2.5 sm:grid-cols-4">
             <div>
-              <label className="block text-[11px] font-bold text-[#3C5045]">订单号 BookingID</label>
+              <label className="block text-[11px] font-bold text-[#3C5045]">
+                订单号 BookingID{metaManualOnly ? '（可选）' : ''}
+              </label>
               <input
                 value={metaBookingId}
                 onChange={(e) => setMetaBookingId(e.target.value)}
-                placeholder="例如：12122026-004"
+                placeholder={metaManualOnly ? '外部订单可留空' : '例如：12122026-004'}
                 className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 px-2.5 py-1.5 text-xs"
               />
             </div>
@@ -1004,6 +1040,27 @@ export function SquadBookingPanel({
               />
             </div>
           </div>
+          <label className="mt-3 flex cursor-pointer items-start gap-2 rounded-lg border border-[#C59B42]/35 bg-[#FAF7EE] px-3 py-2 text-xs text-[#0E3B2B]">
+            <input
+              type="checkbox"
+              checked={metaManualOnly}
+              onChange={(e) => setMetaManualOnly(e.target.checked)}
+              className="mt-0.5 h-4 w-4 accent-[#0E3B2B]"
+            />
+            <span>
+              <strong className="font-bold">使用他人/外部订单（仅更新网站展示，不触发球场自动改单）</strong>
+              <span className="mt-0.5 block text-[11px] text-[#536759]">
+                开启后可从全部 7 位核心球友中自由选 1~4 人（不强制含 JMH），保存阵容直接绿灯展示，不会调用本机改单脚本。
+              </span>
+            </span>
+          </label>
+          {!metaManualOnly &&
+            ((Boolean(activeRecord.teeTime) && metaTeeTime.trim() !== activeRecord.teeTime) ||
+              (metaCourse.trim() !== '' && metaCourse.trim().toLowerCase() !== 'bukit jalil')) && (
+              <p className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-[11px] text-amber-900">
+                提示：检测到开球时间或球场变更。如果已取消原订单、改用队友或外部订场，请勾选上方选项以避免触发自动改单。
+              </p>
+            )}
           <div className="mt-3 flex justify-end gap-2">
             <button
               type="button"
@@ -1214,7 +1271,7 @@ export function SquadBookingPanel({
                   }`}
                 >
                   <div className="font-mono-num text-[10px] font-bold text-[#7A5913]">
-                    #{slotIdx + 1} {slotIdx === 0 ? '订场人' : '球友位'}
+                    #{slotIdx + 1} {!isManualOnly && slotIdx === 0 ? '订场人' : '球友位'}
                   </div>
                   {slotMemberId ? (
                     <>
@@ -1254,14 +1311,18 @@ export function SquadBookingPanel({
             <div className="mt-3 rounded-xl border border-[#0E3B2B]/15 bg-[#F4F8F5] p-3">
               <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0E3B2B]">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#C59B42]" />
-                <span>管理员确认本场上场球友（选 1~3 位）</span>
+                <span>
+                  {isManualOnly
+                    ? '管理员登记本场上场球友（7 位任选 1~4 位，不强制含 JMH）'
+                    : '管理员确认本场上场球友（选 1~3 位）'}
+                </span>
               </div>
 
               <div className="mt-2 grid grid-cols-3 gap-1.5">
                 {orderedCandidates.map((id) => {
                   const selected = pickedPartners.includes(id);
                   const rsvp = activeRecord.signups[id]?.status;
-                  const disabled = (!selected && pickedPartners.length >= 3) || submittingEdit;
+                  const disabled = (!selected && pickedPartners.length >= maxPickCount) || submittingEdit;
 
                   return (
                     <button
@@ -1307,12 +1368,16 @@ export function SquadBookingPanel({
                   {submittingEdit
                     ? '保存中...'
                     : isCurrentLineupSubmitted
-                      ? '已经提交'
-                      : canSyncLineup
-                        ? `确认并提交这 ${pickedPartners.length} 位球友`
-                        : isScheduledAutoEdit
-                          ? `更新预留的这 ${pickedPartners.length} 位球友`
-                          : `保存这 ${pickedPartners.length} 位球友阵容`}
+                      ? isManualOnly
+                        ? '已保存网站阵容'
+                        : '已经提交'
+                      : isManualOnly
+                        ? `仅保存网站阵容（${pickedPartners.length} 位 · 不改球场订单）`
+                        : canSyncLineup
+                          ? `确认并提交这 ${pickedPartners.length} 位球友`
+                          : isScheduledAutoEdit
+                            ? `更新预留的这 ${pickedPartners.length} 位球友`
+                            : `保存这 ${pickedPartners.length} 位球友阵容`}
                 </button>
 
                 {(activeRecord.editStatus === 'pending' || activeRecord.editStatus === 'failed') && (

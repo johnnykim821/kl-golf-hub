@@ -453,3 +453,28 @@ class ExtraRoundTests(unittest.TestCase):
         self.assertEqual(self.events[-1]["p_action"], "booked")
         self.assertEqual(len(self.submissions), 1)
         self.assertLess((self.clock - self.open).total_seconds(), 2.0)
+
+    def test_manual_only_booking_is_never_pulled_or_edited_by_worker(self):
+        sb = worker.SupabaseBotClient("https://example.supabase.co", "anon", "secret")
+        def fake_rpc(name, payload):
+            if name == "kl_extra_games":
+                return {"online": True, "rounds": [{"date": "2027-01-01", "status": "booked", "teeTime": "07:33"}]}
+            return {"weeklyBookings": [{
+                "playDate": "2027-01-01", "bookingId": "", "teeTime": "07:33",
+                "editStatus": "pending", "manualOnly": True,
+                "selectedPartners": ["jhm", "adx", "csl", "lmz"], "requireBuggy": False,
+            }]}
+        with patch.object(sb, "rpc", side_effect=fake_rpc):
+            self.assertEqual(sb.pull_pending_extra_tasks(), [])
+
+        mock_sb = Mock()
+        with patch.object(worker, "BukitJalilClient") as cli, patch.object(worker, "log"):
+            worker.execute_edit_task(
+                {"playDate": "2027-01-01", "bookingId": "", "selectedPartners": ["jhm", "adx"],
+                 "manualOnly": True, "isExtraRound": True},
+                bj_username="BJ6052-N", bj_password="pw",
+                alias_map={"jmh": "BJ6052-N", "jhm": "BJ2835-N", "adx": "BJ0576-N"},
+                sb=mock_sb,
+            )
+        cli.assert_not_called()
+        mock_sb.report_sync.assert_not_called()

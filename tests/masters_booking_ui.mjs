@@ -8,9 +8,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 const { outputFiles } = await build({
   stdin: {
     contents: `
-      export { bookingCycle, weeklyDates } from './src/utils/bookingDates';
+      export { bookingCycle, bookingLineup, weeklyDates } from './src/utils/bookingDates';
       export { upcomingSaturdays } from './src/components/SaturdaySkips';
-      export { SquadBookingPanel } from './src/components/SquadBookingPanel';
+      export { SquadBookingPanel, weeklyPrefill } from './src/components/SquadBookingPanel';
       export { SquadSection } from './src/components/SquadSection';
       export { default as squad } from './src/data/squad.json';
     `,
@@ -23,7 +23,7 @@ const bundle = { exports: {} };
 new Function('module', 'exports', 'require', outputFiles[0].text)(
   bundle, bundle.exports, createRequire(import.meta.url),
 );
-const { bookingCycle, weeklyDates, upcomingSaturdays, squad, SquadSection, SquadBookingPanel } = bundle.exports;
+const { bookingCycle, bookingLineup, weeklyDates, upcomingSaturdays, squad, SquadSection, SquadBookingPanel, weeklyPrefill } = bundle.exports;
 const at = (s, extras=[]) => bookingCycle(Date.parse(s + '+08:00'),extras);
 const event = { playDate: '2026-12-26', editStatus: 'pending', bookingId: 'hidden-id', teeTime: '07:33', teeBox: '10' };
 const jan = { playDate: '2027-01-02', editStatus: 'idle', bookingId: 'jan-id', teeTime: '07:51',
@@ -146,3 +146,52 @@ assert.match(renderGame(friday.playDate,at('2027-01-01T12:15',[game])),/已完�
 assert.doesNotMatch(renderGame(jan.playDate,at('2027-01-02T12:20')),/已完赛/);
 assert.match(renderGame(jan.playDate,at('2027-01-02T12:21')),/已完赛/);
 for(const status of ['failed','uncertain','scheduled'])assert.doesNotMatch(extraDetails('2027-01-01T16:00',status),/提交成绩|修改成绩/);
+
+// External booking mode (manualOnly): up to 4 players without forcing JMH, never shows auto-edit queue copy
+assert.deepEqual(bookingLineup({ selectedPartners: ['adx', 'jhm'], manualOnly: false }), ['jmh', 'adx', 'jhm']);
+assert.deepEqual(bookingLineup({ selectedPartners: ['jhm', 'adx', 'csl', 'lmz'], manualOnly: true }), ['jhm', 'adx', 'csl', 'lmz']);
+const manualFriday = {
+  ...friday,
+  teeTime: '07:33',
+  teeBox: '1',
+  manualOnly: true,
+  editStatus: 'synced',
+  selectedPartners: ['jhm', 'adx', 'csl', 'lmz'],
+  syncedPlayers: ['jhm', 'adx', 'csl', 'lmz'].map((id, i) => ({
+    counter: i + 1, guestType: 'Member', name: id.toUpperCase(), squadMemberId: id,
+  })),
+  editMessage: '✅ 已登记本场名单（外部订场 · 仅网站展示）：JHM / ADX / CSL / LMZ',
+};
+assert.equal(weeklyPrefill(friday.playDate, manualFriday).note, '07:33 · Tee 1 · 同组: JHM/ADX/CSL/LMZ');
+const manualFull = renderToStaticMarkup(createElement(SquadBookingPanel, {
+  members: squad.members, currentUser: { squadMemberId: 'jmh' },
+  weeklyBookings: [manualFriday, jan],
+  cycle: before, chosenDate: friday.playDate, eventCheers: [], storageMode: 'local',
+}));
+assert.match(manualFull, /外部订场 · 不自动改单/);
+assert.match(manualFull, /网站展示名单已保存/);
+assert.match(manualFull, /仅保存网站阵容/);
+assert.match(manualFull, /#1 球友位.*JHM.*#2 球友位.*ADX.*#3 球友位.*CSL.*#4 球友位.*LMZ/);
+assert.doesNotMatch(manualFull, /#1 订场人/);
+const manualIdle = renderToStaticMarkup(createElement(SquadBookingPanel, {
+  members: squad.members, currentUser: { squadMemberId: 'jmh' },
+  weeklyBookings: [{ ...manualFriday, editStatus: 'idle', selectedPartners: [], syncedPlayers: [], signups: { jhm: { status: 'in' }, adx: { status: 'in' } } }, jan],
+  cycle: before, chosenDate: friday.playDate, eventCheers: [], storageMode: 'local',
+}));
+assert.match(manualIdle, /7 位任选 1~4 位，不强制含 JMH/);
+assert.match(manualIdle, /仅保存网站阵容（0 位 · 不改球场订单）/);
+const manualFinishedJhm = renderToStaticMarkup(createElement(SquadBookingPanel, {
+  members: squad.members, currentUser: { squadMemberId: 'jhm' }, onScore() {},
+  weeklyBookings: [manualFriday, jan],
+  cycle: at('2027-01-01T16:00', [{ ...game, status: 'booked', teeTime: '07:33' }]),
+  chosenDate: friday.playDate, eventCheers: [], storageMode: 'local',
+}));
+assert.match(manualFinishedJhm, /提交成绩/);
+const manualFinishedJmh = renderToStaticMarkup(createElement(SquadBookingPanel, {
+  members: squad.members, currentUser: { squadMemberId: 'jmh' }, onScore() {},
+  weeklyBookings: [manualFriday, jan],
+  cycle: at('2027-01-01T16:00', [{ ...game, status: 'booked', teeTime: '07:33' }]),
+  chosenDate: friday.playDate, eventCheers: [], storageMode: 'local',
+}));
+assert.doesNotMatch(manualFinishedJmh, /提交成绩|修改成绩/);
+console.log('External booking mode (manualOnly, no forced JMH) passed.');

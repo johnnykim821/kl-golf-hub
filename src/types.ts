@@ -197,6 +197,7 @@ export interface WeeklyBookingRecord {
   sessionName: string;
   pax: number;
   requireBuggy: boolean;
+  manualOnly?: boolean;
   signups: Partial<Record<CoreMemberId, BookingSignupEntry>>;
   selectedPartners: CoreMemberId[];
   editStatus: BookingEditStatus;

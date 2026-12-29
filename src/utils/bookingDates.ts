@@ -1,6 +1,16 @@
-import type { ExtraRound, WeeklyBookingRecord } from '../types';
+import type { CoreMemberId, ExtraRound, WeeklyBookingRecord } from '../types';
 
 export const MASTERS_BOOKING_DATE = '2026-12-26';
+
+export function bookingLineup(
+  record?: Partial<Pick<WeeklyBookingRecord, 'selectedPartners' | 'manualOnly'>> | null,
+): CoreMemberId[] {
+  const raw = Array.from(new Set(record?.selectedPartners ?? []));
+  if (record?.manualOnly) {
+    return raw;
+  }
+  return raw.length > 0 ? ['jmh', ...raw.filter((id) => id !== 'jmh')] : [];
+}
 
 export function isRoundFinished(now: number, day: string, teeTime?: string) {
   const slot = teeTime?.trim().match(/^([01]?\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/);

@@ -1135,23 +1135,49 @@ export async function adminSubmitBookingEdit(params: {
   selectedPartners: CoreMemberId[];
   bookingId?: string;
   requireBuggy?: boolean;
+  manualOnly?: boolean;
 }): Promise<void> {
   const token = getStoredToken();
   if (!token) throw new Error('请先登录');
 
-  const uniquePartners = Array.from(new Set(params.selectedPartners)).filter((id) => id !== 'jmh');
-  if (uniquePartners.length < 1 || uniquePartners.length > 3) {
+  const isManualOnly = Boolean(params.manualOnly);
+  const uniquePartners = isManualOnly
+    ? Array.from(new Set(params.selectedPartners))
+    : Array.from(new Set(params.selectedPartners)).filter((id) => id !== 'jmh');
+
+  if (isManualOnly) {
+    if (uniquePartners.length < 1 || uniquePartners.length > 4) {
+      throw new Error('外部订场模式请从 7 位核心球友中勾选 1 到 4 位上场球友');
+    }
+  } else if (uniquePartners.length < 1 || uniquePartners.length > 3) {
     throw new Error('请勾选 1 到 3 位同组球友（不含主订人 JMH）');
   }
 
   if (STORAGE_MODE === 'supabase') {
-    await supabaseRpc('kl_admin_submit_booking_edit', {
+    const payload: Record<string, unknown> = {
       p_token: token,
       p_play_date: params.playDate,
       p_selected_partners: uniquePartners,
       p_booking_id: params.bookingId?.trim() || null,
       p_require_buggy: Boolean(params.requireBuggy),
-    });
+    };
+    if (params.manualOnly !== undefined) {
+      payload.p_manual_only = isManualOnly;
+    }
+    try {
+      await supabaseRpc('kl_admin_submit_booking_edit', payload);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (isManualOnly && /PGRST202|Could not find the function|kl_admin_submit_booking_edit/i.test(msg)) {
+        throw new Error('云端数据库尚未升级外部订场功能，请先在 Supabase SQL Editor 执行 supabase/upgrade_manual_booking.sql。');
+      }
+      if (!isManualOnly && params.manualOnly !== undefined && /PGRST202|Could not find the function/i.test(msg)) {
+        delete payload.p_manual_only;
+        await supabaseRpc('kl_admin_submit_booking_edit', payload);
+        return;
+      }
+      throw err;
+    }
     return;
   }
 
@@ -1159,10 +1185,23 @@ export async function adminSubmitBookingEdit(params: {
     ...prev,
     bookingId: params.bookingId?.trim() || prev.bookingId,
     requireBuggy: Boolean(params.requireBuggy),
+    manualOnly: isManualOnly,
     selectedPartners: uniquePartners,
-    editStatus: 'pending',
+    pax: isManualOnly ? uniquePartners.length : 1 + uniquePartners.length,
+    syncedPlayers: isManualOnly
+      ? uniquePartners.map((id, idx) => ({
+          counter: idx + 1,
+          guestType: 'Member',
+          name: id.toUpperCase(),
+          squadMemberId: id,
+        }))
+      : prev.syncedPlayers,
+    editStatus: isManualOnly ? 'synced' : 'pending',
     editRequestedAt: new Date().toISOString(),
-    editMessage: '已保存本场阵容（本机演示模式）',
+    editCompletedAt: isManualOnly ? new Date().toISOString() : null,
+    editMessage: isManualOnly
+      ? `✅ 已登记本场名单（外部订场 · 仅网站展示）：${uniquePartners.map((id) => id.toUpperCase()).join(' / ')}`
+      : '已保存本场阵容（本机演示模式）',
     updatedAt: new Date().toISOString(),
   }));
 }
@@ -1175,12 +1214,13 @@ export async function adminUpdateBookingMeta(params: {
   sessionName?: string;
   courseName?: string;
   requireBuggy?: boolean;
+  manualOnly?: boolean;
 }): Promise<void> {
   const token = getStoredToken();
   if (!token) throw new Error('请先登录');
 
   if (STORAGE_MODE === 'supabase') {
-    await supabaseRpc('kl_admin_update_booking_meta', {
+    const payload: Record<string, unknown> = {
       p_token: token,
       p_play_date: params.playDate,
       p_booking_id: params.bookingId.trim(),
@@ -1189,20 +1229,48 @@ export async function adminUpdateBookingMeta(params: {
       p_session_name: params.sessionName?.trim() || 'Morning',
       p_course_name: params.courseName?.trim() || 'Bukit Jalil',
       p_require_buggy: Boolean(params.requireBuggy),
-    });
+    };
+    if (params.manualOnly !== undefined) {
+      payload.p_manual_only = Boolean(params.manualOnly);
+    }
+    try {
+      await supabaseRpc('kl_admin_update_booking_meta', payload);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (params.manualOnly && /PGRST202|Could not find the function|kl_admin_update_booking_meta/i.test(msg)) {
+        throw new Error('云端数据库尚未升级外部订场功能，请先在 Supabase SQL Editor 执行 supabase/upgrade_manual_booking.sql。');
+      }
+      if (!params.manualOnly && params.manualOnly !== undefined && /PGRST202|Could not find the function/i.test(msg)) {
+        delete payload.p_manual_only;
+        await supabaseRpc('kl_admin_update_booking_meta', payload);
+        return;
+      }
+      throw err;
+    }
     return;
   }
 
-  upsertLocalBooking(params.playDate, (prev) => ({
-    ...prev,
-    bookingId: params.bookingId.trim(),
-    teeTime: params.teeTime.trim(),
-    teeBox: params.teeBox.trim(),
-    sessionName: params.sessionName?.trim() || 'Morning',
-    courseName: params.courseName?.trim() || 'Bukit Jalil',
-    requireBuggy: Boolean(params.requireBuggy),
-    updatedAt: new Date().toISOString(),
-  }));
+  upsertLocalBooking(params.playDate, (prev) => {
+    const nextManual = params.manualOnly ?? Boolean(prev.manualOnly);
+    const modeChanged = Boolean(prev.manualOnly) !== nextManual;
+    const clearQueue = modeChanged || (nextManual && ['pending', 'running', 'failed'].includes(prev.editStatus));
+    return {
+      ...prev,
+      bookingId: params.bookingId.trim(),
+      teeTime: params.teeTime.trim(),
+      teeBox: params.teeBox.trim(),
+      sessionName: params.sessionName?.trim() || 'Morning',
+      courseName: params.courseName?.trim() || 'Bukit Jalil',
+      requireBuggy: Boolean(params.requireBuggy),
+      manualOnly: nextManual,
+      selectedPartners: modeChanged ? [] : prev.selectedPartners,
+      syncedPlayers: modeChanged ? [] : prev.syncedPlayers,
+      editStatus: clearQueue ? 'idle' : prev.editStatus,
+      editCompletedAt: clearQueue ? null : prev.editCompletedAt,
+      editMessage: clearQueue ? '' : prev.editMessage,
+      updatedAt: new Date().toISOString(),
+    };
+  });
 }
 
 export async function adminCancelBookingEdit(playDate: string): Promise<void> {

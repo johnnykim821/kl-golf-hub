@@ -1,6 +1,6 @@
 import { getMemberCultivation } from '../data/martialArts';
 import type { AuthUser, ExtraRound, WeeklyBookingRecord } from '../types';
-import { bookingCycle, MASTERS_BOOKING_DATE } from './bookingDates';
+import { bookingCycle, bookingLineup, MASTERS_BOOKING_DATE } from './bookingDates';
 import { COMPETITORS, FINAL_CONFIG } from './mastersFinals';
 import { names, monday, recent, type Card } from './club';
 
@@ -20,8 +20,8 @@ function teeTime(tee?: string) {
 export function fixture(day: string, bookings: WeeklyBookingRecord[]) {
   const masters = day === FINAL_CONFIG.finalDate;
   const slot = bookings.find(b => b.playDate === day);
-  const players = masters ? [...COMPETITORS] :
-    slot?.editStatus === 'synced' && slot.selectedPartners.length ? ['jmh', ...slot.selectedPartners] : [];
+  const players: string[] = masters ? [...COMPETITORS] :
+    slot?.editStatus === 'synced' ? bookingLineup(slot) : [];
   const time = masters ? '07:33' : teeTime(slot?.teeTime);
   return { players, time, title: masters ? '年终总决赛' : new Date(day).getUTCDay() === 6 ? '周六球局' : '临时加场', course: slot?.courseName };
 }

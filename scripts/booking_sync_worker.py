@@ -300,6 +300,8 @@ class SupabaseBotClient:
                 continue
             if row.get("editStatus") != "pending":
                 continue
+            if row.get("manualOnly"):
+                continue
             if str(row.get("bookingId") or "").strip():
                 continue
             partners = [
@@ -502,6 +504,9 @@ def execute_edit_task(
     is_extra_round = bool(task.get("isExtraRound"))
     hide_booking_id = is_extra_round and not requested_booking_id
 
+    if task.get("manualOnly"):
+        log(f"跳过外部订场任务 {play_date}：仅网站展示，不触发球场自动改单。")
+        return
     if play_date == MASTERS_DATE or date_from_booking_id(requested_booking_id or "") == MASTERS_DATE:
         # 保护已在旧页面排队的任务，禁止按普通单组名单改写大赛订单。
         sb.report_sync(play_date=play_date, edit_status="failed",

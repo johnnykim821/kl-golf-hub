@@ -1,4 +1,5 @@
 import type { MastersScoreEntry, RoundRecord, WeeklyBookingRecord } from '../types';
+import { bookingLineup } from './bookingDates';
 import { COMPETITORS, FINAL_CONFIG, publicCards, validNine } from './mastersFinals';
 import { parseScoreExtrasFromNote } from './scoreExtras';
 import { seasonOfDate, seasonOpenerDate } from './season';
@@ -24,16 +25,17 @@ export type Card = RoundRecord & {
 // A booking can share its date and course with another tee time. Respect any
 // explicit slot and group on the card, including cards entered from the home grid.
 export function matchesBooking(card: Card, booking: Pick<WeeklyBookingRecord, 'playDate' | 'courseName'> &
-    Partial<Pick<WeeklyBookingRecord, 'teeTime' | 'teeBox' | 'editStatus' | 'selectedPartners'>>) {
+    Partial<Pick<WeeklyBookingRecord, 'teeTime' | 'teeBox' | 'editStatus' | 'selectedPartners' | 'manualOnly'>>) {
   if (card.date !== booking.playDate || card.group === 'masters' ||
       courseKey(card.course) !== courseKey(booking.courseName || 'Bukit Jalil')) return false;
   const time = card.note?.match(/\b\d{1,2}:\d{2}\b/)?.[0];
   const tee = card.note?.match(/\bTee\s+(\w+)/i)?.[1];
   if (time && booking.teeTime && time.padStart(5,'0') !== booking.teeTime.padStart(5,'0')) return false;
   if (tee && booking.teeBox && tee !== booking.teeBox) return false;
-  if (booking.editStatus === 'synced' && booking.selectedPartners?.length) {
-    const roster = ['jmh', ...booking.selectedPartners].sort();
-    if (!roster.includes(card.playerId)) return false;
+  const lineup = booking.editStatus === 'synced' ? bookingLineup(booking) : [];
+  if (lineup.length) {
+    const roster = [...lineup].sort();
+    if (!roster.includes(card.playerId as (typeof roster)[number])) return false;
     if (card.group) return card.group.split('|').at(-1) === roster.join('/');
   }
   return Boolean(card.group) || !/同组[:：]/.test(card.note ?? '');
@@ -54,13 +56,13 @@ function flight(r: RoundRecord, bookings: WeeklyBookingRecord[]) {
   }
   if (/同组[:：]/.test(note)) return '';
   const records = bookings.filter(b => b.editStatus === 'synced' && b.playDate === r.date &&
-    courseKey(b.courseName) === course && b.selectedPartners.length);
+    courseKey(b.courseName) === course && bookingLineup(b).length);
   if (records.length !== 1) return '';
   const b = records[0];
-  const ids = ['jmh', ...b.selectedPartners].sort();
+  const ids = [...bookingLineup(b)].sort();
   const bookedSlot = [b.teeTime, b.teeBox && 'Tee ' + b.teeBox].filter(Boolean).join(' ');
   if (slot && slot !== bookedSlot) return '';
-  return ids.includes(r.playerId) ? prefix + bookedSlot + '|' + ids.join('/') : '';
+  return ids.includes(r.playerId as (typeof ids)[number]) ? prefix + bookedSlot + '|' + ids.join('/') : '';
 }
 
 export function clubCards(rounds: RoundRecord[], bookings: WeeklyBookingRecord[], finals: MastersScoreEntry[],
