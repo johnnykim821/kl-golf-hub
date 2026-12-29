@@ -1,265 +1,291 @@
 {
-  "updatedAt": "2026-12-29 14:27 MYT",
-  "updatedBy": "本地 Ollama (qwen2.5:14b / qwen3.5:9b)",
+  "updatedAt": "2026-12-30 06:32 MYT",
+  "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-40e860d22ec1",
+      "id": "rss-ad5793e1d85e",
       "category": "PGA",
-      "titleEn": "Bryson DeChambeau expected to give up LIV bankruptcy claim to help vendors",
+      "titleEn": "My favorite course of 2026 wasn't really about the course at all",
       "source": "Golf.com",
-      "publishedAt": "2026-12-28",
-      "url": "https://golf.com/news/bryson-dechambeau-expected-give-up-liv-bankruptcy-claim-help-vendors/",
-      "titleZh": "德尚博拟放弃 LIV 破产索赔以助供应商获偿",
-      "summaryZh": "据《金融时报》报道，Bryson DeChambeau 预计将放弃其对 LIV 的未付收入索赔请求，以协助联赛众多未获支付的供应商获得部分款项。此举旨在确保从 LIV 恢复基金中优先受偿的不是那些已领取数百万美元的球员，而是被该事件结果最辜负的普通从业者。",
-      "keyTakeaway": "球友启示：在利益分配不均时，主动退让一步往往能赢得更多尊重与支持。",
+      "publishedAt": "2026-12-29",
+      "url": "https://golf.com/travel/my-favorite-golf-course-2026-oak-ridge/",
+      "titleZh": "2026 年最爱球场并非关于球场本身",
+      "summaryZh": "作者称威斯康星州米尔顿的 Oak Ridge Golf Course 为 2026 年最爱，该处曾发生其职业生涯最佳击球，且适合轻松测试新装备。",
+      "keyTakeaway": "放下对完美成绩的执念，在轻松氛围中专注享受挥杆乐趣与器材探索，往往能激发出意想不到的精彩表现。",
       "detailsZh": [
-        "随着 LIV 破产程序启动，许多负责赛事常规运作的小型任务供应商曾提交请求以追回欠款。然而由于联赛资产分配方式，这些供应商与 Bryson DeChambeau、Talor Gooch 等高薪球员被归为同一类别。尽管部分球迷对球星提出索赔感到愤怒，但鉴于普通从业者从未收到任何报酬，这种局面显得不合时宜。",
-        "周一午后，《金融时报》披露 DeChambeau 计划“降级”其索赔请求，Gooch、Patrick Reed 和 Tyrrell Hatton 也在协商类似安排，以便供应商能从服务中获得支付。作为交换，DeChambeau 预计将获得联赛的部分知识产权。此前 Jon Rahm 在十月份已放弃自身索赔以换取知识产权，并计划在 2027 年参加 DP World Tour。",
-        "LIV 破产程序已设立最高达 3000 万美元的恢复基金，法院文件显示联赛面临来自各未付债权人的超过 5 亿美元索赔。尽管球员从破产中获偿的可能性一直很低，但此次让步旨在确保首批受偿者并非早已领取巨额款项的球员。1 月 7 日将举行听证会以最终确定破产事宜，届时将揭晓真正的赢家是谁。"
+        "Oak Ridge Golf Course 布局狂野，是作者及其家人常去之地。球场主人 Jerry 每日在场并熟识常客，允许他们在清晨提前开球，享受不被打扰的打球时光。",
+        "该球场长度适中但果岭保护极强，推杆难度极大。尽管地图上看并不困难，实际下场时极易丢杆，甚至从未在第十洞抓过保帕推杆，充满不可预测的乐趣。",
+        "作者在此常测试新 driver、球及铁杆等装备。由于缺乏压力且主人包容，这里是验证新器材的理想场所，即便打出失误也能保持轻松心态，纯粹享受击球过程。"
       ],
       "tags": [
-        "LIV",
-        "Bryson DeChambeau",
-        "破产程序"
+        "高尔夫球场",
+        "Oak Ridge",
+        "装备测试"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "4d3dde493636f8e021f427f822ec946504dd5a8402a8ca1fb2224b05b7d3cff5"
+        "checksum": "7e181a482de69fdfd63c4ad39c0041004b9b570d8b370bc2572d22800b1fc58e"
       }
     },
     {
-      "id": "rss-9c0e16ad5141",
-      "category": "GEAR",
-      "titleEn": "Brooks Koepka spotted with new TaylorMade fairway wood at TGL",
+      "id": "rss-742f60173026",
+      "category": "PGA",
+      "titleEn": "My 3 biggest gear takeaways from 2026",
       "source": "Golf.com",
-      "publishedAt": "2026-12-28",
-      "url": "https://golf.com/gear/fairway-woods/brooks-koepka-taylormade-3-wood-tgl/",
-      "titleZh": "TGL 第三赛季首秀：布罗克斯·科普卡换上新泰勒梅球道木",
-      "summaryZh": "在 TGL 第三赛季揭幕战中，五届大满贯得主布罗克斯·科普卡携队友以 9-3 大胜对手。现场观察发现其球包中出现了疑似泰勒梅 Qi4D 三号木，标志着他更换了陪伴多年的 M2 球道木。",
-      "keyTakeaway": "球友启示：像职业选手一样在球包中准备不同杆面或角度的选项，能更好地适应不同球场条件。",
+      "publishedAt": "2026-12-29",
+      "url": "https://golf.com/gear/3-golf-gear-takeaways-2026/",
+      "titleZh": "2026 装备测试三大心得：一号木与混合杆的抉择",
+      "summaryZh": "作者通过全年设备测试发现，在模拟器外场表现、保帕推杆信心及特定距离稳定性上，混合杆或球道木可能优于铁杆。",
+      "keyTakeaway": "装备选择不仅看数据，更要在真实球场上验证其应对不同击球情境的可靠性。",
       "detailsZh": [
-        "TGL 第三赛季于周日拉开帷幕，布罗克斯·科普卡与队友杰克逊·科伊文、西武·金帮助底特律高尔夫俱乐部以 9-3 的比分完胜罗里·麦克罗伊的波士顿共同高尔夫队。尽管比赛精彩，但科普卡球包中的新装备引起了媒体注意，那支疑似泰勒梅 Qi4D 三号木取代了他长期使用的 M2 球道木。",
-        "熟悉科普卡装备配置的业内人士指出，他此前曾使用过配备美津浓 Diamana D-Plus 80TX 杆身的 16.5 度 M2 Tour 3HL 球道木，该组合助其赢得五项大满贯冠军。泰勒梅 PGA 巡回赛代表阿德里安·里特韦尔德证实，自阿尔弗雷德邓希尔林克斯锦标赛以来，团队一直在为其提供不同选项，包括他喜爱的迷你驱动器和弱度 5 号木及 7 号木，旨在根据球场需求灵活调整。",
-        "这种在球包顶部配置多种选项的做法，与斯科蒂·舍夫勒使用 7 号木的情况类似，赋予了科普卡应对不同球场挑战的灵活性。虽然无法从周日比赛的照片中完全看清新球道木的具体 loft 或套筒设置，但泰勒梅方面表示已与其多次会面并完成了适配工作。至于科普卡是否彻底告别了值得信赖的 M2 球道木，目前尚无定论，但 2027 年其球包顶部的配置变化值得持续关注。"
+        "过去一年，作者在爱达荷州严寒中主要利用模拟器测试装备。虽无法完全模拟粗糙草地击球，但他深入反思了关于器材的固有观念，为 2027 赛季做准备。",
+        "在替换五号铁杆时，作者对比了混合杆与九号木的表现。尽管两者携带距离相似，但后者在发球台表现更佳且滚动更少，能帮助球员更自信地将球打入果岭。",
+        "职业特权在于能将顶级定制装备直接带到球场验证。作者建议若有机会，应耐心进行至少九个洞的实地测试，以评估实战中的性能与自身发挥，而非仅依赖模拟器节奏。"
       ],
       "tags": [
-        "TGL",
-        "泰勒梅",
-        "科普卡"
+        "高尔夫装备",
+        "器材评测",
+        "球场实战"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "4b6251a5d47218f06c6188e0c541605f9cdf84bb84690080c1b45ef4dbfa2a31"
+        "checksum": "65924358240760b3faff607d040ba4aa2ca4f19d6a2d07bb2f1cd17722ffc3f7"
       }
     },
     {
-      "id": "rss-23a46c74c6c1",
+      "id": "rss-087c3917a3f2",
       "category": "LPGA",
-      "titleEn": "Tiger, Nelly and making the world ‘a better place’: 26 wishes for the holidays",
+      "titleEn": "Nelly Korda won 2 majors in 2026. Here’s why she'll tell you more are coming",
       "source": "Golf.com",
-      "publishedAt": "2026-12-28",
-      "url": "https://golf.com/news/tiger-nelly-world-better-26-wishes-holidays/",
-      "titleZh": "老虎、内莉和让世界变得更美好：26个节日愿望",
-      "summaryZh": "报道讲述了一位职业高尔夫球手在朋友遇到困难时给予支持的故事，强调了高尔夫运动中的友情和精神。",
-      "keyTakeaway": "高尔夫不仅仅是关于胜利，更是关于传承和如何对待他人。",
+      "publishedAt": "2026-12-29",
+      "url": "https://golf.com/news/nelly-korda-2-majors-2026-more/",
+      "titleZh": "内莉·科达 2026 年豪取两项大满贯，她透露更多冠军即将来袭",
+      "summaryZh": "Nelly Korda 在 2026 年赢得两项大满贯赛事，成为年度焦点故事，她表示未来还将有更多重大胜利。",
+      "keyTakeaway": "真正的成就不仅来自奖杯，更在于持续追求梦想的过程；即使登顶，也要不断寻找内心深处的意义与动力。",
       "detailsZh": [
-        "今年读到的最好的故事之一是由球手Aaron Rai讲述的。在7月初，他与老朋友Pablo Larrazabal重逢，后者透露自己最近遇到了一些困难。",
-        "Rai被Larrazabal的话触动，决定为他留下一张鼓励的便条，放在他的更衣柜里，鼓励他继续努力，保持信念。这张便条让Larrazabal深受感动，认为这是对他多年来行为的认可。",
-        "Rai的行为体现了真正的冠军精神，不仅在球场上，也在场外。Rory McIlroy曾称赞Rai是‘终极职业选手’，认为如果每个人都能多一点像Rai这样的精神，世界会变得更美好。"
+        "过去十二个月见证了 Rory 再夺大师赛、高尔夫联盟解散等事件。随着 2027 年临近，媒体回顾 2026 年最难忘时刻，包括 Brooks Koepka 回归及 Scottie Scheffler 的惊人表现。",
+        "Scottie Scheffler 在赢得 PGA 锦标赛和大师赛后，对赛事意义产生困惑。他认为虽然成就令人感动，但仅靠胜利无法填补内心深处的空虚，常思考为何如此渴望夺冠。",
+        "Rory McIlroy 完成职业生涯全满贯后也面临动力缺失的困扰。他在加拿大公开赛和美国公开赛期间坦言，在达成目标后难以重新找到继续拼搏的热情与动机。"
       ],
       "tags": [
-        "高尔夫精神",
-        "友情",
-        "职业精神"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen2.5:14b",
-        "checksum": "540009ee45b8eb2af556841389158885cbee7e2b5dbc47f3b7833a1ff72d755c"
-      }
-    },
-    {
-      "id": "rss-8b3ede084354",
-      "category": "GEAR",
-      "titleEn": "Why a 260-yard 7-wood makes sense for creator Ben Hadden | Fully Equipped",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-28",
-      "url": "https://golf.com/gear/fairway-woods/ben-hadden-long-game-experiments/",
-      "titleZh": "本·哈登的 260 码七号木：高杆速下的精准掌控之道",
-      "summaryZh": "在 Fully Equipped 播客中，Ben Hadden 分享了与 PING 团队合作定制 260 码七号木的经历。尽管该球具对普通业余球手缺乏参考价值，但哈登凭借极高的挥杆速度成功驾驭了这款长距离球道木。",
-      "keyTakeaway": "球友启示：选杆需先认清自己的挥杆速度与控球能力，盲目追求超长距离反而可能牺牲击球精度与战术灵活性。",
-      "detailsZh": [
-        "本·哈登在最新一期播客中讨论了其独特的球包配置策略。他坦言此前曾反对许多具备速度与力量基础的球员使用高 loft 的球道木，认为他们无需额外帮助。然而，哈登本人属于极少数能驾驭此类长距离装备的球员，他特别指出 PING G450 七号木让他能够自如控制飞行轨迹与旋转，避免了以往击球过高或失控的问题。",
-        "哈登透露目前球包中已有一支由 KBS $Taper 130 杆身打造的 i240 三号铁，距离约为 250 至 260 码，并正在测试 100 克混合杆身以打造第五种选择。他强调无论高抛还是低飞，这款七号木都能提供多种战术选项，包括斯科蒂·舍夫勒偏爱的高弹道切球。对于需要填补特定距离空缺的球包位置，哈登认为一旦找到合适的装备，替换难度极大。",
-        "虽然哈登的 260 码实验对普通球友难以直接借鉴，但其探索方向揭示了长杆身区域配置的普遍难题。许多职业球员如亨里克·斯滕森和布罗克斯·科普卡都在长期寻找适合特定距离的三号木或七号木方案。对于业余球手而言，理解自身挥杆速度与技术特点后，再决定是否尝试此类极限距离球具至关重要，切勿盲目追求数据而忽视实际击球稳定性。"
-      ],
-      "tags": [
-        "装备评测",
-        "本·哈登",
-        "PING"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "73564da23b2e301d9eebd2205f39a6a4667aa4616d2c2d850a34822f516c769a"
-      }
-    },
-    {
-      "id": "rss-ab8858ec0caa",
-      "category": "PGA",
-      "titleEn": "Make your New Year’s resolution to have more fun on the course with this awesome combo GPS and speaker",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-28",
-      "url": "https://golf.com/gear/golf-accessories/have-fun-course-awesome-wingman-hd/",
-      "titleZh": "新年新装备：Bushnell Wingman HD 助您在球道更从容",
-      "summaryZh": "随着元旦临近，Bushnell 推出集 GPS、蓝牙音箱与记分卡于一体的 Wingman HD 设备。该设备旨在帮助球手在球场上放松心态，通过精准的测距数据辅助选杆决策，让高尔夫体验更加轻松有趣。",
-      "keyTakeaway": "球友启示：选杆时多信赖设备数据而非盲目猜测，让科技帮你建立更坚定的击球信心。",
-      "detailsZh": [
-        "新年伊始，许多球友立下新决心，希望减少严肃感，享受更多乐趣。Bushnell 作为长期领先的测距仪品牌，此次推出的 Wingman HD 不仅延续了精准测距功能，更整合了高性能音响系统。这款设备让球手在挥杆间隙能随时聆听音乐，同时通过内置 GPS 轻松获取球场信息，有效缓解逐洞间的焦虑情绪。",
-        "Wingman HD 配备 3.5 英寸高清触摸屏，直观显示洞号、难度及前后中距离等关键数据。用户可滑动切换设置、测距、果岭视图等功能界面，甚至能调用 Bushnell Golf Plus 订阅服务。设备利用 BITE 磁吸技术牢固吸附于球车，支持连接多达百个音箱并续航八小时，兼具防尘防水特性，为实战提供全方位数据支撑与智能建议。",
-        "这款全能设备目前正以三十美元优惠价格销售，适合考虑升级装备的球友。对于希望提升选杆信心或优化训练体验的业余爱好者而言，它不仅能验证携带距离，还能结合风速、坡度等环境因素提供策略参考。若您的购物清单中有闲置礼品卡，不妨借此机会为球包增添这份兼具实用与娱乐性的新伙伴。"
-      ],
-      "tags": [
-        "PGA",
-        "Bushnell",
-        "高尔夫装备"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "ed25a85374143eb9c296e3d40a2fd954c3ae7275d09345c8629a1a2da751da6c"
-      }
-    },
-    {
-      "id": "rss-dff87fedbe4b",
-      "category": "PGA",
-      "titleEn": "My favorite golf find of 2026? It’s THE steal in Las Vegas",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-28",
-      "url": "https://golf.com/news/my-favorite-find-2026-steal-las-vegas/",
-      "titleZh": "2026年我在拉斯维加斯发现的最棒高尔夫体验",
-      "summaryZh": "作者在拉斯维加斯体验了一家名为Atomic Golf的新型高尔夫娱乐场所，结合了模拟高尔夫和互动游戏，吸引了不同水平的高尔夫爱好者。",
-      "keyTakeaway": "无论你是高尔夫新手还是资深球手，Atomic Golf都能提供适合你的娱乐体验。",
-      "detailsZh": [
-        "作者在12月的一个周五中午访问了位于拉斯维加斯北部的Atomic Golf，该场所提供模拟高尔夫和互动游戏，吸引了大量高尔夫爱好者。",
-        "Atomic Golf的设施包括模拟高尔夫球场和互动游戏，如使用9号铁杆触发弹出球的装置，以及带有大屏幕跟踪系统的高尔夫击球区。",
-        "除了高尔夫体验，Atomic Golf还提供各种美食和饮品，满足不同顾客的需求，成为拉斯维加斯娱乐业的新亮点。"
-      ],
-      "tags": [
-        "拉斯维加斯",
-        "模拟高尔夫",
-        "互动游戏"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen2.5:14b",
-        "checksum": "14e5dcc477d7b4db81d5c7a81f376fca0e024a6c5c85aa9db317a82f0fbda864"
-      }
-    },
-    {
-      "id": "rss-d267d3bd5034",
-      "category": "PLAYERS",
-      "titleEn": "Rory McIlroy And Tiger Woods Respond To Reports Genesis Invitational Could Move To Florida",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-28",
-      "url": "https://www.golfmonthly.com/news/rory-mcilroy-and-tiger-woods-respond-to-reports-genesis-invitational-could-move-to-florida",
-      "titleZh": "Genesis 邀请赛拟迁址佛罗里达，McIlroy 与 Woods 回应传闻",
-      "summaryZh": "Rory McIlroy 和 Tiger Woods 针对 Genesis Invitational 可能从洛杉矶 Riviera Country Club 迁至佛罗里达的传闻作出回应。Golfweek 此前报道该赛事或将成为 Riviera 的最后一年，而 Palm Beach Post 则称 PGA National 有望成为 2028 年的新主场。",
-      "keyTakeaway": "球友启示：选杆与心态上，无论主场优势多大，像 Woods 那样渴望在挚爱球场夺冠的执念才是突破瓶颈的关键动力。",
-      "detailsZh": [
-        "尽管 PGA Tour 尚未官方确认搬迁事宜，但两位球星在 TGL 新赛季开幕后均发表了看法。McIlroy 对迁址表示支持，认为这符合逻辑，因为许多球员居住在佛罗里达，且该地拥有热爱高尔夫的社区。他提到若成真，Championship Series 将在佛罗里达举办四站赛事，能减少球员的差旅负担。",
-        "Woods 自 2017 年起主办该赛事，与 Riviera Country Club 渊源深厚，曾于 1992 年以业余身份在此首秀。他坦言 Riv 一直深植于心，见证了其从常规赛升级为 Signature Event 的过程，并指出该球场将承办奥运会和美国公开赛，是传统高尔夫球场的典范。尽管热爱此地，Woods 至今尚未在此夺冠。",
-        "Riviera Country Club 的未来虽存变数，但已确定将在 2028 年奥运会及 2031 年美国公开赛期间作为比赛场地。McIlroy 表示若能重返 PGA National 感受昔日氛围将令人惊叹，而 Woods 则期待继续享受在 Riviera 的打球体验，尽管他尚未实现在此获胜的愿望。"
-      ],
-      "tags": [
-        "Genesis Invitational",
-        "Tiger Woods",
+        "Nelly Korda",
+        "Scottie Scheffler",
         "Rory McIlroy"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "77d0a2bb7aa580c269ae400878d4e106dd9c8159438239ab54cfdb304ba68efe"
+        "checksum": "3d38094758aab8709b469dec9ac441ab439444137dc86da71363eb0b63122b64"
       }
     },
     {
-      "id": "rss-abd10d6a7425",
+      "id": "rss-7d9225d0e53b",
+      "category": "PGA",
+      "titleEn": "This golf travel bag changed my life as a nomad player forever",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-29",
+      "url": "https://golf.com/gear/favorite-golf-find-2026-sun-mountain-clubglider-meridian/",
+      "titleZh": "这款高尔夫球包彻底改变了我的游牧球员生活",
+      "summaryZh": "作者在法国戛纳经历负重徒步的惨痛教训后，决定更换旧装备，转而使用带有隐藏轮子的 Sun Mountain ClubGlider Meridian 球包。",
+      "keyTakeaway": "选择能减轻身体负担的装备，能让你的高尔夫之旅更加轻松愉快。",
+      "detailsZh": [
+        "报道日期为 2026 年 7 月 20 日，地点位于法国戛纳。作者在结束英国南波特公开赛报道后，拖着沉重的旧装备在烈日下徒步前往住宿点，因不熟悉地形和语言而迷失方向长达半小时。",
+        "作者原本使用的球包虽曾环球旅行，但已严重磨损且重达 50 磅。这次经历让他决心不再使用此类传统球包，转而寻找能像普通行李箱一样轻松携带的装备，最终锁定了 Sun Mountain ClubGlider Meridian。",
+        "Sun Mountain ClubGlider Meridian 球包底部内置独立轮组及可伸缩支架，使用时展开如拉杆箱，收纳后轮子隐藏于包内。这种设计让球员在携带一号木、铁杆等装备时无需双手负重，极大提升了旅行便利性。"
+      ],
+      "tags": [
+        "高尔夫装备",
+        "Sun Mountain",
+        "旅行球包"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "b932acf99cc148ad09c7d54e41049fa05ebe6b58571b49b736e9b686fc9cd100"
+      }
+    },
+    {
+      "id": "rss-089ebe586562",
+      "category": "LPGA",
+      "titleEn": "Tennis Legend Serena Williams Reveals Unexpected Personal Impact Of Inaugural WTGL Season",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-29",
+      "url": "https://www.golfmonthly.com/news/tennis-legend-serena-williams-reveals-unexpected-impact-of-inaugural-wtgl-season",
+      "titleZh": "网球传奇塞雷娜·威廉姆斯透露首届 WTGL 赛季带来的意外个人影响",
+      "summaryZh": "23 次大满贯单打冠军塞雷娜·威廉姆斯表示，观看首届 WTGL 女子联赛让她深受启发，甚至拿起球杆尝试高尔夫。",
+      "keyTakeaway": "跨界灵感往往源于纯粹的热爱与观察，保持开放心态能让你发现新世界的乐趣。",
+      "detailsZh": [
+        "23 次大满贯单打冠军塞雷娜·威廉姆斯在结束职业网球生涯后，于 2022 年成为 TMRW Sports 的高层投资者，随后与姐姐及丈夫共同拥有洛杉矶高尔夫俱乐部。",
+        "首届 WTGL 赛季于 12 月 23 日落幕，纽约高尔夫俱乐部夺冠。威廉姆斯在 X 平台发文称，观看女子比赛让她意识到自己热爱这项运动，并拿起球杆尝试。",
+        "尽管未来是否频繁下场尚不确定，但首届 WTGL 显然让她对高尔夫产生了新的欣赏。她强调女性之间的相互激励，并表示这是女性特有的影响力。"
+      ],
+      "tags": [
+        "塞雷娜·威廉姆斯",
+        "WTGL",
+        "高尔夫新闻"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "d99e7bc6fdcf455fa2a3949f542b441d99799ab20031345b76cb7aeafeea1942"
+      }
+    },
+    {
+      "id": "rss-9503847d68da",
       "category": "PLAYERS",
-      "titleEn": "Tiger Woods Targets Return To The Majors As He Outlines 2027 Plans",
+      "titleEn": "The Most Random Golfing Storylines Of 2026 (That You May Have Missed)",
       "source": "Golf Monthly",
-      "publishedAt": "2026-12-28",
-      "url": "https://www.golfmonthly.com/news/tiger-woods-targets-return-to-the-majors-as-he-outlines-2027-plans",
-      "titleZh": "伍兹透露 2027 年重返大满贯计划：TGL 首秀为复出铺路",
-      "summaryZh": "老虎伍兹在 TGL 第三赛季揭幕战后表示，希望于 2027 年恢复更密集的参赛节奏并重返大满贯赛场。尽管在 SoFi Center 的模拟赛中失利，他仍强调康复进展及团队支持对其回归的重要性。",
-      "keyTakeaway": "球友启示：伤病恢复是持久战，保持移动能力和心态积极比追求完美体能更重要，业余球友也应重视日常练习量的积累而非盲目加量。",
+      "publishedAt": "2026-12-29",
+      "url": "https://www.golfmonthly.com/features/the-most-random-golfing-storylines-of-2026-that-you-may-have-missed",
+      "titleZh": "2026 年最离奇的高尔夫故事盘点",
+      "summaryZh": "本文回顾了 2026 年高尔夫界几则令人意外的趣闻，包括未开放球场被收购、职业球员改用黄球及迟到罚杆等争议事件。",
+      "keyTakeaway": "规则与传统的边界常随时代演变，保持开放心态才能拥抱高尔夫的新机遇。",
+      "detailsZh": [
+        "一座由 David McLay Kidd 设计却从未开放的球场，因长期缺乏运营而面临荒废。该球场最终被邻近的 Gleneagles Hotel 收购，但能否正式开放仍存悬念。",
+        "过去被视为不专业的黄球如今已被多位顶尖球员采用，包括 Wyndham Clark 和 Aaron Rai。此外，Garrick Higgo 因迟到数秒在 PGA 锦标赛上受到两杆处罚引发讨论。",
+        "Joaquin Niemann 在美国公开赛首轮违反新规被罚两杆，导致九杆变十一杆。另有 JT Poston 在 Travelers 锦标赛打出十二杆的高分纪录，其球路过程极为惊险。"
+      ],
       "tags": [
-        "TGL",
-        "伍兹",
-        "大满贯"
+        "高尔夫趣闻",
+        "赛事回顾",
+        "职业球员"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "ad366718b2994b8148ff23b31c72125e89157cf2ee9e5e3ad0a098a551a07ef9"
-      },
-      "detailsZh": [
-        "伍兹在完成自 2024 年英雄世界挑战赛以来的首次正式竞技亮相后，参与了 TGL 第三赛季的首日比赛。他在佛罗里达州 SoFi Center 代表木星 Links GC 出战，最终以 5-7 的比分不敌洛杉矶高尔夫俱乐部。尽管遭遇败绩，这次出场被视为其复出进程中的重要一步，标志着他在经历三次手术及康复期后重新回到竞技状态。",
-        "伍兹在接受 ESPN 采访时透露，他渴望在 2027 年参加更多赛事，特别是大满贯锦标赛。他指出过去两年半错过了大满贯，希望能回到赛场磨练手感。此外，他提到背部状况虽有好转但可能无法恢复至完全强壮，因此练习时长受限，但他仍希望保持移动能力并争取在大满贯举办地如奥古斯塔、 Pebble Beach 或圣安德鲁斯等地参赛。",
-        "伍兹已激活职业生涯奖金排名豁免资格，为 2027 年更完整的参赛日程迈出一步。他提到 TGL 的出场是备战明年的重要环节，旨在通过模拟赛积累手感并适应身体状态。尽管无法像从前那样进行高强度训练，他仍希望在大满贯赛场找回状态，并感谢周围关心他的团队支持其康复与回归之路。"
-      ]
-    },
-    {
-      "id": "rss-383b995f4def",
-      "category": "GEAR",
-      "titleEn": "Every Golfer Need At Least One Of These 3 Clubs In Their Bag (Find Out Which)",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-28",
-      "url": "https://www.golfmonthly.com/features/every-golfer-need-at-least-one-of-these-3-clubs-in-their-bag-find-out-which",
-      "titleZh": "Ping 三款 26 度杆头实测：谁才是你球包的最佳替代？",
-      "summaryZh": "Golf Monthly 在性能实验室将 Ping Blueprint T 5 铁、Ping G440 5 混合杆及 loft 至 25.5 度的 9 木进行同角度对比测试。数据显示，尽管 9 木球速显著领先，但其过高弹道在风中易受干扰，而混合杆凭借适中弹道与稳定性成为多数业余球友的首选方案。",
-      "keyTakeaway": "球友启示：若你常在风中打球或追求精准控距，别盲目追求高弹道木杆，试试把混合杆放回球包吧。",
-      "detailsZh": [
-        "面对当今球具市场丰富的选择，Golf Monthly 决定通过实测解决关于中距离杆位配置的争议。测试团队进入 Golf Monthly Performance Lab，将三把 loft 几乎相同的杆头——Ping Blueprint T 5 铁（26°）、Ping G440 5 混合杆（26°）以及 loft 上调至 25.5°的 Ping G440 Max 9 木——置于发射台进行头对头较量。",
-        "发射台数据揭示了三款杆头截然不同的表现逻辑：Ping Blueprint T 5 铁拥有紧凑刀口式杆头和极薄顶线，虽容错低但反馈精准；Ping G440 5 混合杆通过后置配重系统降低重心，促进高弹道且保持操控性；而 Ping G440 Max 9 木则凭借巨大的浅底杆头和 Carbonfly Crown 提供极致球速。",
-        "测试中 9 木球速比 5 铁高出约 11.9 英里/小时，但仅多飞 8 码，原因在于其近 150 英尺的弹道在风中极易受损。相比之下，5 铁穿透力强的 101 英尺弹道抗风性最佳，混合杆则以 129 英尺平均高度完美平衡。此外，5 铁的自旋一致性（80rpm 方差）远超其他两款，而混合杆仅偏左 1 码的轻微曲球特性使其成为最全面的武器。"
-      ],
-      "tags": [
-        "装备评测",
-        "Ping",
-        "选杆建议"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "84c1acf880746334e819fbdf0e37a2d220af51273932adec8d362e774686e310"
+        "checksum": "22f1a31854eb5cf8fd72cdb25968528ff5c9d99e9084f569961572ea817d7868"
       }
     },
     {
-      "id": "rss-b48d7aa2060c",
+      "id": "rss-bb51bbb95a28",
       "category": "GEAR",
-      "titleEn": "Nelly, Rory, Aaron Rai, and more: The 10 most-read WITBs on GolfWRX of 2026",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-28",
-      "url": "https://golfwrx.com/791560/nelly-rory-aaron-rai-and-more-the-10-most-read-witbs-on-golfwrx-of-2026/",
-      "titleZh": "2026 年最受关注的十大 WITB：从斯科蒂·舍夫勒到阿伦·雷的装备揭秘",
-      "summaryZh": "GolfWRX 盘点 2026 年度阅读量最高的十大职业球手装备清单，涵盖 Rory McIlroy、Scottie Scheffler 及多位冠军得主。文章详细解析了各球星在重大赛事前后的杆面选择变化，包括一号木、铁杆及挖起杆的具体型号更迭，展现了顶尖选手对器材的忠诚度与微调策略。",
-      "keyTakeaway": "球友启示：不必盲目追求最新科技，像 Aaron Rai 那样用七年前的老杆面夺冠，说明适合自己的才是最好的。",
+      "titleEn": "Budget vs Premium Golf Balls: I Tested Both To See Where The Money Really Goes",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-29",
+      "url": "https://www.golfmonthly.com/features/budget-vs-premium-golf-balls-i-tested-both-to-see-where-the-money-really-goes",
+      "titleZh": "预算与高端高尔夫球实测：多花的钱到底花在哪了",
+      "summaryZh": "单数杆手杰斯·拉特克利夫对比测试两款不同价位的高尔夫球，发现一号木距离差异微小，但在果岭边控制力上高端球优势明显。",
+      "keyTakeaway": "对于大多数业余球友而言，预算型高尔夫球在开球距离上完全够用，若想提升推杆机会与控球精度，才需考虑投资高端多层球。",
       "detailsZh": [
-        "2026 年伊始，职业高尔夫球手们的装备动态成为 GolfWRX 网站的热议焦点。随着 Rory McIlroy 备战大师赛，球迷纷纷关注其在一号木及球道木上全面采用 Qi4D 系列的动向。斯科蒂·舍夫勒虽对现有装备保持极高忠诚度，但在四月大师赛前仍进行了部分调整，其稳定的表现使其装备清单备受追捧。布鲁克斯·科帕等名将的回归也引发了广泛讨论，他们的装备组合再次吸引了大量目光。",
-        "文章深入剖析了多位冠军球手的详细杆面配置与数据细节。Rory McIlroy 在铁杆方面坚持使用 P760 4 号铁及 RORS Proto 5-9 号铁，搭配 MG5 挖起杆和 TaylorMade Spider Tour X 推杆。斯科蒂·舍夫勒则更换了 Srixon ZU85 3 号铁为 TaylorMade Qi4D 7 号木，并在四月将 Vokey SM9 T-grind 挖起杆换为 Design WedgeWorks 60-06K。年轻新星 Jackson Koivun 以全 Titleist 装备赢得 3M Open，而 Aaron Rai 则坚持使用七年前的 M6 一号木夺冠。",
-        "这些装备故事背后折射出职业巡回赛的竞争格局与品牌策略。Tommy Fleetwood 全面拥抱高 loft 球道木趋势，Frankie 的父亲在二月展示了其独特的多支球道木组合。Justin Rose 在四月推出与 McLaren Golf 合作的新型铁杆，成为年度最受欢迎装备之一。Nelly Korda 作为泰勒梅员工，其混合了多种品牌铁杆的配置也备受女性球手关注。这些案例不仅展示了顶级选手的选杆哲学，也为业余爱好者提供了宝贵的参考样本。"
+        "报道者用威尔逊 Smart Core 和泰勒梅 TP5 在理想天气下实测。一号木开球距离差距不到五码，飞行轨迹与击球手感也几无差别，预算球并未拖后腿。",
+        "进入果岭区域后差异显现。从一百码处击球，高端球能精准停在目标点附近，而预算球则短了六码落在草皮上。这六码差距直接决定了能否获得推杆机会。",
+        "控制力是核心区别所在。使用 TP5 时仿佛能精准掌控落点并让其停留，而威尔逊球即便挥杆一致也常出现偏差。果岭边表现才是决定分数高低的关键环节。"
       ],
       "tags": [
-        "装备评测",
-        "职业巡回赛",
-        "WITB"
+        "高尔夫球",
+        "装备对比",
+        "实战测试"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "eb12e80600beb4d629f71ef5b86cef6d01d1db0c03350349e2349852b6e0bb43"
+        "checksum": "4b2ad15155500b3bfa100ce9bd273893cc31bbbc3f0db839ba9e8d83e837ddd5"
+      }
+    },
+    {
+      "id": "rss-6d0f2fd60f72",
+      "category": "PLAYERS",
+      "titleEn": "Bryson DeChambeau Reaches Settlement Over $15m LIV Golf Claim",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-29",
+      "url": "https://www.golfmonthly.com/news/bryson-dechambeau-set-to-forfeit-usd15m-liv-golf-claim",
+      "titleZh": "德尚博就 LIV 高尔夫索赔案达成和解",
+      "summaryZh": "两届美巡赛冠军德尚博同意将索赔额降至 1000 万美元，并赋予 LIV 高尔夫供应商优先受偿权以达成和解。",
+      "keyTakeaway": "在商业纠纷中，灵活调整诉求以保障核心资产（如品牌 IP）的完整性，往往比坚持全额索赔更能实现长远利益。",
+      "detailsZh": [
+        "前 Crushers GC 队长德尚博与 Talor Gooch 已提交文件，将其对 LIV 高尔夫的未担保债权转为次级债权。此举旨在保障欠款企业的偿付机会，预计其他球员近期也将跟进类似操作。",
+        "作为和解条件，德尚博保留其 Crushers GC 团队的所有知识产权，包括队名、标志及社交媒体账号等。同时他获释所有服务义务，可自由参加任何职业高尔夫巡回赛或赛事，但重返美巡赛资格尚不明确。",
+        "LIV 高尔夫因沙特公共投资基金撤资而进入第 11 章破产程序，总索赔额约 5.5 亿美元。尽管基金将未担保债权人偿付上限从 200 万增至 3000 万美元，但德尚博等人的债权调整仍无法完全覆盖巨额债务缺口。"
+      ],
+      "tags": [
+        "LIV Golf",
+        "Bryson DeChambeau",
+        "破产重组"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "c89a11d385a5be53bdcd49d6691e6a848542758e6ec119db381751b2dfd2bce9"
+      }
+    },
+    {
+      "id": "rss-fdad4c242955",
+      "category": "GEAR",
+      "titleEn": "These 12 Drivers Are Being Replaced In 2027 So Now Is The Best Time To Grab A Deal",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-29",
+      "url": "https://www.golfmonthly.com/buying-advice/these-12-drivers-are-being-replaced-in-2027-so-now-is-the-best-time-to-grab-a-deal",
+      "titleZh": "2027 款一号木即将上市，现在入手 2026 款是最佳时机",
+      "summaryZh": "随着 2027 年新款设备测试启动，部分 2026 款顶级一号木正面临替换并推出折扣，球友可趁此良机选购心仪装备。",
+      "keyTakeaway": "装备更新换代时往往伴随价格优惠，提前关注即将停产的热门型号能帮你以更低成本获得高性能一号木。",
+      "detailsZh": [
+        "高尔夫月度杂志设备测试团队已着手评测 2027 年即将发布的新款一号木。由于保密协议限制，具体信息暂无法透露，但已知多款 2026 年生产的型号将被替换且目前仍在销售中。",
+        "从 Ping G440 系列到 Callaway Quantum 系列，共有十二款 2026 周期的一号木被列入折扣清单。对于计划迎接繁忙 2027 赛季的球友而言，此刻是挑选最适合自己挥杆设置的最佳时机。",
+        "文章作者 Conor 于 2024 年底加入该杂志，拥有体育新闻硕士学位，负责评测测距仪、GPS 设备及高尔夫手表。他家住皇家郡达恩高尔夫俱乐部，四岁开始打球，十一岁成为球童，业余 handicap 为 5。"
+      ],
+      "tags": [
+        "高尔夫装备",
+        "一号木推荐",
+        "折扣信息"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "173493b041cee07dd3dc53d37d6d8bcc5b87bd3c8fa7dc19a0d82464e4fb4c6b"
+      }
+    },
+    {
+      "id": "rss-c6599287b1a6",
+      "category": "GEAR",
+      "titleEn": "The Hidden Downsides Of High-Lofted Fairway Woods",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-29",
+      "url": "https://mygolfspy.com/news-opinion/the-hidden-downsides-of-high-lofted-fairway-woods/",
+      "titleZh": "高 loft 球道木的隐藏弊端：高度与控球难兼得",
+      "summaryZh": "高 loft 球道木虽能增加飞行高度和距离，但往往牺牲控球能力，需权衡风阻影响与击球选择。",
+      "keyTakeaway": "选杆勿盲目追高 loft，先解决击球痛点再权衡得失，确保新装备真正适配你的实战需求。",
+      "detailsZh": [
+        "实验室测试显示，7 号木在 15 名球手试打中飞得最远，却比混合杆落点更远。额外四码的飞行距离意味着球可能落在旗杆十英尺外，暴露于风中且难以判断精准落点。",
+        "增加 loft 通常带来更高弹道和更多旋转，虽有助于快速停球，但也增加了受风影响风险。若本身已高飞多旋或常遇大风，需谨慎考虑是否替换现有混合杆或长铁杆解决特定难题。",
+        "更换前需明确该杆用途，如攻果岭上 bunker 的长三杆或第二杆止球。测试时应保持正常挥杆节奏，避免刻意助飞，并记录不同距离下的实际落点，而非仅关注最佳一击，以评估是否适合自身技术特点。"
+      ],
+      "tags": [
+        "高尔夫装备",
+        "球道木",
+        "挥杆技巧"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "87dc0be306d54b4f588c6d70a61ca2013ed4ecc4f248bf2756b61306b3ceb2d7"
+      }
+    },
+    {
+      "id": "rss-b965af4928a9",
+      "category": "GEAR",
+      "titleEn": "MyGolfSpy Drill Of The Week: The Armpit Stick Putting Drill",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-29",
+      "url": "https://mygolfspy.com/news-opinion/instruction/mygolfspy-drill-of-the-week-the-armpit-stick-putting-drill/",
+      "titleZh": "本周高尔夫练习：腋下杆推杆训练法",
+      "summaryZh": "本期介绍源自 Titleist 与 James Sieckmann 的腋下杆推杆练习，利用两根对齐杆帮助球手在室内或休赛期统一身体动作节奏，提升击球连贯性。",
+      "keyTakeaway": "推杆时关注全身同步感，用简单工具统一动作节奏，比孤立调整局部更有效。",
+      "detailsZh": [
+        "报道指出近期未进行推杆专项训练，此法适合室内练习以应对休赛期。该练习源自 Titleist 与 James Sieckmann 的视频，仅需两根对齐杆，约一分钟即可布置完成。",
+        "练习旨在让手指、手腕、肘部及肩部同步运动。Sieckmann 表示若达成此状态，技术层面即属良好。个人关键感受因人而异，对 Sieckmann 而言则是领肩随手部动作上移的感觉。",
+        "对齐杆能保持身体各部位连接，避免单独调整手、臂或肩。此举有助于重复击球节奏，适合感觉动作脱节的球友。该练习亦是推杆训练前的极佳热身，值得本周尝试。"
+      ],
+      "tags": [
+        "推杆技巧",
+        "室内练习",
+        "对齐杆用法"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "d009688dfcd6039951e1937eafa2c8ff81ac534a354ff59500adebe584fd091e"
       }
     }
   ]

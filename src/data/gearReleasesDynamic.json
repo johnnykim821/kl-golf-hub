@@ -1,7 +1,79 @@
 {
-  "updatedAt": "2026-12-29 06:40 MYT",
+  "updatedAt": "2026-12-30 06:38 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-bb51bbb95a28",
+      "brand": "综合装备",
+      "category": "ball",
+      "categoryLabel": "高尔夫球",
+      "titleZh": "预算与高端高尔夫球：我测试了两者，看看钱到底花在哪里",
+      "titleEn": "Budget vs Premium Golf Balls: I Tested Both To See Where The Money Really Goes",
+      "summaryZh": "从一号木到推杆，单数杆差的高尔夫球手 Jess Ratcliffe 将一款预算双层球与五层巡赛级球进行对比，以找出多花钱究竟能在哪里帮你节省杆数",
+      "publishedAt": "2026-12-29",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/features/budget-vs-premium-golf-balls-i-tested-both-to-see-where-the-money-really-goes",
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "7da37189afb8c314013925d6f3051253fa8cd94425db6e845a21afa0bf544a0e"
+      },
+      "image": "gear/bb51bbb95a28.jpg"
+    },
+    {
+      "id": "gear-c6599287b1a6",
+      "brand": "综合装备",
+      "category": "fairway",
+      "categoryLabel": "球道木",
+      "titleZh": "高 loft 球道木的隐藏弊端",
+      "titleEn": "The Hidden Downsides Of High-Lofted Fairway Woods",
+      "summaryZh": "高 loft 球道木能提供高度和射程，但不一定带来控制力。7 号木、9 号木甚至 11 号木都很容易让人喜欢，它们能将球打高并让其柔和落地。在决定其中一支球杆是否最适合你的高尔夫水平之前，我们学到了一些事情 [...] 本文《高 loft 球道木的隐藏弊端》首次发布于 MyGolfSpy。",
+      "publishedAt": "2026-12-29",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/the-hidden-downsides-of-high-lofted-fairway-woods/",
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "01b0833f2fabc29bb10037cb695804e82df096732453731e1d468ad07d14767f"
+      },
+      "image": "gear/c6599287b1a6.jpg"
+    },
+    {
+      "id": "gear-e9b8e77ecc03",
+      "brand": "综合装备",
+      "category": "shoe",
+      "categoryLabel": "球鞋",
+      "titleZh": "今年加入我轮换阵容的 5 款高尔夫球鞋",
+      "titleEn": "5 Golf Shoes That Entered My Rotation This Year",
+      "summaryZh": "想要进入我的球鞋轮换阵容并不容易，最后清点大约有 75 双。一双新鞋必须相当特别才能从架子上下来并穿在脚上不止一两次。这五双今年做到了。如果您阅读了之前的最爱列表 [...] 这篇文章《今年加入我轮换阵容的 5 款高尔夫球鞋》首发于 MyGolfSpy。",
+      "publishedAt": "2026-12-29",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/5-golf-shoes-that-entered-my-rotation-this-year/",
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "0a88c3e5ea5536d14cd8b7987deba63eca7d4a7ddcb732492ee6e3a1b43968d4"
+      },
+      "image": "gear/e9b8e77ecc03.jpg"
+    },
+    {
+      "id": "gear-fdad4c242955",
+      "brand": "综合装备",
+      "category": "driver",
+      "categoryLabel": "一号木",
+      "titleZh": "这 12 款一号木将于 2027 年换代，现在正是入手的好时机",
+      "titleEn": "These 12 Drivers Are Being Replaced In 2027 So Now Is The Best Time To Grab A Deal",
+      "summaryZh": "2027 年新款即将上市，但你现在就可以享受最佳 2026 款一号木的折扣优惠",
+      "publishedAt": "2026-12-29",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/buying-advice/these-12-drivers-are-being-replaced-in-2027-so-now-is-the-best-time-to-grab-a-deal",
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "a46e82765d6709f6882ff5e4011217ce384807d0c7ab1abce8a2e840693def7e"
+      },
+      "image": "gear/fdad4c242955.jpg"
+    },
     {
       "id": "gear-9c0e16ad5141",
       "brand": "TaylorMade",
@@ -21,42 +93,6 @@
       "image": "gear/9c0e16ad5141.webp"
     },
     {
-      "id": "gear-8b3ede084354",
-      "brand": "PING",
-      "category": "fairway",
-      "categoryLabel": "球道木",
-      "titleZh": "为什么 260 码的 7 号木对创作者 Ben Hadden 来说合情合理 | Fully Equipped",
-      "titleEn": "Why a 260-yard 7-wood makes sense for creator Ben Hadden | Fully Equipped",
-      "summaryZh": "Ben Hadden 拥有充沛的速度。这种速度有时会导致难以将长距离击球工具完美地纳入球包。以下是 PING 如何帮助 Ben Hadden 找到这一选择的。",
-      "publishedAt": "2026-12-29",
-      "source": "Golf.com",
-      "url": "https://golf.com/gear/fairway-woods/ben-hadden-long-game-experiments/",
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "8a790ba8787c9c906a227de9e7025f037d2513f70cbe4811225d8b0018c9b408"
-      },
-      "image": "gear/8b3ede084354.webp"
-    },
-    {
-      "id": "gear-ab8858ec0caa",
-      "brand": "Bushnell",
-      "category": "tech",
-      "categoryLabel": "高球电子",
-      "titleZh": "新年许下在球场更有趣的愿望，试试这款超棒的组合 GPS 与扬声器",
-      "titleEn": "Make your New Year’s resolution to have more fun on the course with this awesome combo GPS and speaker",
-      "summaryZh": "Bushnell Wingman HD 是一款集 GPS、扬声器和记分卡等功能于一体的设备。该文章《新年许下在球场更有趣的愿望，试试这款超棒的组合 GPS 与扬声器》首发于 Golf。",
-      "publishedAt": "2026-12-28",
-      "source": "Golf.com",
-      "url": "https://golf.com/gear/golf-accessories/have-fun-course-awesome-wingman-hd/",
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "6cb065283630a231809f264c5a9747493ec44d6d3f1c5994ddc22d59aa2868b7"
-      },
-      "image": "gear/ab8858ec0caa.webp"
-    },
-    {
       "id": "gear-5871d2b33e2e",
       "brand": "综合装备",
       "category": "ball",
@@ -73,42 +109,6 @@
         "checksum": "552e78d9bbba48208c99d1b2034f1777c3376baba6bb592698b39ca778e6a97d"
       },
       "image": "gear/5871d2b33e2e.jpg"
-    },
-    {
-      "id": "gear-06d32579177b",
-      "brand": "Titleist",
-      "category": "driver",
-      "categoryLabel": "一号木",
-      "titleZh": "二手值得买？Titleist GT2 一号木售价 370 美元",
-      "titleEn": "Worth It Used? Titleist GT2 Driver at $370",
-      "summaryZh": "欢迎回到《二手值得买？》，这是“交易还是拒绝”节目的二手球具特辑。每周我们选取一款标价为实价的二手球具，探讨其是否值得购买而非购买新品。本周评测的是一款售价 370 美元的 Titleist GT2 一号木。",
-      "publishedAt": "2026-12-27",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/worth-it-used-titleist-gt2-driver-at-370/",
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "0b33088f26cfaaf14a34f9dc32958e4126be4f960d532c62e9d7222fd2bbaae7"
-      },
-      "image": "gear/06d32579177b.jpg"
-    },
-    {
-      "id": "gear-8bf223dd8ac8",
-      "brand": "综合装备",
-      "category": "driver",
-      "categoryLabel": "一号木",
-      "titleZh": "圣诞节一号木买错了？现在怎么办？",
-      "titleEn": "Got The Wrong Driver For Christmas? Now What?",
-      "summaryZh": "所以圣诞老人给你送来了一支杆身错误的一号木，或者一个多余的测距仪，又或者一支你永远不会在球场上使用的推杆。大部分问题都可以解决，但时效和条款细节取决于你在哪里购买的。在撕掉更多标签之前，向送礼者索要收据或礼品收据 [...] 文章《圣诞节一号木买错了？现在怎么办？》首次发布于 MyGolfSpy。",
-      "publishedAt": "2026-12-26",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/got-the-wrong-driver-for-christmas-now-what/",
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "cfac6933dcb9f7f3bdae4f0151b4e99d270992ff07e32a3680e0476e8687df0c"
-      },
-      "image": "gear/8bf223dd8ac8.jpg"
     },
     {
       "id": "gear-6e4a754fa9ba",
