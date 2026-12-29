@@ -4,7 +4,7 @@ import { build } from 'esbuild';
 const { outputFiles } = await build({
   entryPoints: ['src/utils/club.ts'], bundle: true, format: 'esm', write: false,
 });
-const { archive, reportWeek, monday, shift, clubCards, duel, challenge, honors, report } =
+const { archive, reportWeek, monday, shift, clubCards, duel, challenge, honors, report, mergeUnifiedRounds } =
   await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64'));
 const ids = ['adx','jhm','jmh','csl','clt','lmz'];
 let n = 0;
@@ -85,3 +85,22 @@ assert.deepEqual(achievements('2027-01').map(h => h.title), ['本月首次破80'
 assert.match(report('2026-11-30',records,week), /刷新本月最佳/);
 assert.doesNotMatch(report('2026-11-30',records,week), /刷新个人实战纪录/);
 console.log('Monthly milestones, exact thresholds, ties and cross-year resets passed.');
+
+// Unified rounds & LJ guest isolation on 2026 Masters Finals
+const sevenIds = [...ids, 'lj'];
+const sevenFinals = [...finals, { memberId: 'lj', front9: 66, back9: 65, pars: 0, birdies: 0, note: 'guest' }];
+const ljDup = row('lj', '2026-12-26', 66, 65, '');
+const extraFri = row('jmh', '2027-01-01', 45, 44, '');
+const unifiedCards = clubCards([overlap, ljDup, extraFri], [], sevenFinals, sevenIds, '2027-01-31');
+assert.equal(unifiedCards.filter(c => c.date === '2026-12-26').length, 7);
+const ljFinalCard = unifiedCards.find(c => c.playerId === 'lj' && c.date === '2026-12-26');
+assert.equal(ljFinalCard.score, 131);
+assert.equal(ljFinalCard.group, '');
+assert.equal(duel(unifiedCards, 'lj', 'jmh').games.length, 0);
+assert.equal(duel(unifiedCards, 'adx', 'jmh').games.length, 1);
+const merged = mergeUnifiedRounds([overlap, ljDup, extraFri], sevenFinals, sevenIds, '2027-01-31');
+assert.equal(merged.rounds.length, 8);
+assert.equal(merged.mastersIds.size, 7);
+assert.equal(merged.mastersIds.has('masters-lj'), true);
+assert.equal(merged.mastersIds.has(extraFri.id), false);
+console.log('Unified rounds (extra + Masters + LJ guest isolation) passed.');

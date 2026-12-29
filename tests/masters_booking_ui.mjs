@@ -196,3 +196,52 @@ const manualFinishedJmh = renderToStaticMarkup(createElement(SquadBookingPanel, 
 }));
 assert.doesNotMatch(manualFinishedJmh, /提交成绩|修改成绩/);
 console.log('External booking mode (manualOnly, no forced JMH) passed.');
+
+// Trends view merges Masters (including LJ) + extra rounds, keeps Masters read-only, and derives min PB
+const originalNowTrends = Date.now;
+try {
+  Date.now = () => Date.parse('2027-01-02T16:00:00+08:00');
+  const finalsScores = ['adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj'].map((memberId) => ({
+    memberId,
+    front9: memberId === 'lj' ? 52 : 45,
+    back9: memberId === 'lj' ? 53 : 45,
+    pars: 2,
+    birdies: 0,
+    note: '',
+  }));
+  const extraRoundCard = {
+    id: 'extra-fri-1', playerId: 'jmh', date: '2027-01-01', course: 'Bukit Jalil',
+    front9: 44, back9: 44, score: 88, pars: 5, birdies: 1, putts: 0, note: '元旦加场',
+  };
+  const baseTrendsState = {
+    memberStats: { lj: { memberId: 'lj', pb: 108, target: 100, motto: '' } },
+    claimedMemberIds: [],
+    rounds: [extraRoundCard],
+    weeklyBookings: [],
+    masters2026: { scores: finalsScores },
+  };
+  // All-squad view (guest defaults to ALL)
+  const allTrendsHtml = renderToStaticMarkup(createElement(SquadSection, {
+    data: squad, currentUser: null, storageMode: 'local', page: 'trends',
+    skippedSaturdays: [], syncState: baseTrendsState,
+  }));
+  assert.match(allTrendsHtml, /全队累计 8 场战绩/);
+  assert.match(allTrendsHtml, /年终总决赛/);
+  assert.match(allTrendsHtml, /Bukit Jalil Masters/);
+  assert.match(allTrendsHtml, /2027-01-01/);
+  // LJ scored 105 in Masters (< stored profile PB 108) -> displayed PB automatically updates to 105
+  assert.match(allTrendsHtml, /LJ<\/span>.*1场.*PB 105/);
+  // Personal view (logged in as JMH) shows both 2027-01-01 extra round and 2026-12-26 Masters, with Edit/Delete only on the regular round
+  const myTrendsHtml = renderToStaticMarkup(createElement(SquadSection, {
+    data: squad, currentUser: { squadMemberId: 'jmh' }, storageMode: 'local', page: 'trends',
+    skippedSaturdays: [], syncState: baseTrendsState,
+  }));
+  assert.match(myTrendsHtml, /全队 7 人汇总.*8场/);
+  assert.match(myTrendsHtml, /JMH \(我\) 的近期 18 洞实战流水（共 2 场）/);
+  assert.match(myTrendsHtml, /2026-12-26.*Bukit Jalil Masters.*年终总决赛/);
+  assert.equal(myTrendsHtml.match(/title="编辑本场"/g)?.length, 1);
+  assert.equal(myTrendsHtml.match(/title="删除本场"/g)?.length, 1);
+  console.log('Trends unified Masters + extra rounds, read-only Masters cards and effective PB passed.');
+} finally {
+  Date.now = originalNowTrends;
+}

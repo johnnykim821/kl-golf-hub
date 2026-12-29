@@ -18,7 +18,7 @@ import {
   resolveMemberBag,
 } from '../data/equipmentCatalog';
 import { WeeklyScoreDialog, type WeeklyDraft, type WeeklyScoreDialogProps } from './WeeklyScoreDialog';
-import { archive, clubCards, matchesBooking, monday } from '../utils/club';
+import { archive, clubCards, matchesBooking, mergeUnifiedRounds, monday } from '../utils/club';
 import { careerMedals, type MedalBook } from '../utils/careerMedals';
 import {
   encodeScoreExtrasInNote,
@@ -149,29 +149,42 @@ export function SquadSection({
   };
 
   // Merge static seed rounds with synced cloud/local rounds (synced overrides by ID)
-  const allRounds = useMemo(() => {
+  const regularRounds = useMemo(() => {
     const byId = new Map<string, RoundRecord>();
     data.rounds.forEach((r) => byId.set(r.id, r));
     syncState.rounds.forEach((r) => byId.set(r.id, r));
     return Array.from(byId.values()).sort((a, b) => a.date.localeCompare(b.date));
   }, [data.rounds, syncState.rounds]);
 
+  const memberIds = useMemo(() => data.members.map((m) => m.id), [data.members]);
+
+  // Unified 18-hole rounds for Trends & PB: regular rounds (Saturday, extra rounds, arbitrary) + published Masters rounds
+  const { rounds: allRounds, mastersIds: mastersRoundIds } = useMemo(
+    () => mergeUnifiedRounds(regularRounds, syncState.masters2026?.scores ?? [], memberIds, cycle.today),
+    [regularRounds, syncState.masters2026?.scores, memberIds, cycle.today],
+  );
+
   const club = useMemo(() => archive(clubCards(
-    allRounds, syncState.weeklyBookings ?? [], syncState.masters2026?.scores ?? [],
-    data.members.map(m => m.id), cycle.today,
-  ), monday(cycle.today)), [allRounds, syncState.weeklyBookings, syncState.masters2026?.scores, data.members, cycle.today]);
+    regularRounds, syncState.weeklyBookings ?? [], syncState.masters2026?.scores ?? [],
+    memberIds, cycle.today,
+  ), monday(cycle.today)), [regularRounds, syncState.weeklyBookings, syncState.masters2026?.scores, memberIds, cycle.today]);
 
   const syncedRoundIds = useMemo(
     () => new Set(syncState.rounds.map((r) => r.id)),
     [syncState.rounds],
   );
 
-  // Merge member baseline data with PB/Target/Motto overrides + best recorded round
+  // Merge member baseline data with PB/Target/Motto overrides + best recorded official 18-hole round
   const mergedMembers: (SquadMember & { isClaimed: boolean; roundCount: number })[] = useMemo(() => {
     return data.members.map((m) => {
       const override = syncState.memberStats[m.id];
       const memberRounds = allRounds.filter((r) => r.playerId === m.id);
-      const effectivePb = override?.pb ?? m.pb;
+      const profilePb = override?.pb ?? m.pb;
+      const bestRecorded = memberRounds.reduce(
+        (best, r) => (r.score > 0 ? Math.min(best, r.score) : best),
+        Infinity,
+      );
+      const effectivePb = Math.min(profilePb, bestRecorded);
       const effectiveTarget = override?.target ?? m.target;
       const effectiveMotto = override?.motto || m.motto;
       const avgScore =
@@ -367,7 +380,12 @@ export function SquadSection({
     try {
       if (profile) {
         const book = storageMode === 'supabase' ? await getMedalBook(currentUser).catch(() => undefined) : undefined;
-        const beforeCtx = { members: mergedMembers, today: cycle.today, historyMap: book?.members };
+        const beforeCtx = {
+          members: mergedMembers,
+          today: cycle.today,
+          finals: syncState.masters2026?.scores,
+          historyMap: book?.members,
+        };
         const beforeIds = new Set(
           careerMedals(profile, club.cards, book?.members[target], beforeCtx)
             .filter((m) => m.unlocked)
@@ -386,17 +404,22 @@ export function SquadSection({
           putts: input.putts,
           note: input.note,
         };
-        const mergedRounds = [...allRounds.filter((r) => r.id !== nextRound.id), nextRound];
+        const mergedRegularRounds = [...regularRounds.filter((r) => r.id !== nextRound.id), nextRound];
         const nextMembers = mergedMembers.map((m) => (m.id === target ? { ...m, pb: Math.min(m.pb, nextPb) } : m));
         const nextCards = clubCards(
-          mergedRounds,
+          mergedRegularRounds,
           syncState.weeklyBookings ?? [],
           syncState.masters2026?.scores ?? [],
           nextMembers.map((m) => m.id),
           cycle.today,
         );
         const nextProfile = { ...profile, pb: Math.min(profile.pb, nextPb) };
-        const afterCtx = { members: nextMembers, today: cycle.today, historyMap: book?.members };
+        const afterCtx = {
+          members: nextMembers,
+          today: cycle.today,
+          finals: syncState.masters2026?.scores,
+          historyMap: book?.members,
+        };
         const newlyUnlocked = careerMedals(nextProfile, nextCards, book?.members[target], afterCtx)
           .filter((m) => m.unlocked && !beforeIds.has(m.id));
         if (newlyUnlocked.length > 0) {
@@ -1071,8 +1094,9 @@ export function SquadSection({
                   <div className="space-y-2">
                     {[...allRounds].reverse().map((r) => {
                       const player = memberById.get(r.playerId);
+                      const isMastersRound = mastersRoundIds.has(r.id);
                       const isMine = Boolean(myMemberId && r.playerId === myMemberId);
-                      const canManageRound = Boolean(myMemberId && (isAdmin || isMine));
+                      const canManageRound = !isMastersRound && Boolean(myMemberId && (isAdmin || isMine));
                       const canDeleteRound = canManageRound && syncedRoundIds.has(r.id);
                       const isPbRound = player ? r.score <= player.pb : false;
                       return (
@@ -1097,6 +1121,11 @@ export function SquadSection({
                                 {r.date}
                               </span>
                               <span className="font-semibold text-[#1E3328]">{r.course}</span>
+                              {isMastersRound && (
+                                <span className="rounded bg-[#0E3B2B] px-1.5 py-0.5 text-[10px] font-bold text-[#E5C16C]">
+                                  年终总决赛
+                                </span>
+                              )}
                               {isPbRound && (
                                 <span className="rounded bg-[#FAF2DC] px-1.5 py-0.5 text-[10px] font-bold text-[#8E640C]">
                                   PB 最佳
@@ -1281,7 +1310,8 @@ export function SquadSection({
                 {selectedRounds.length > 0 ? (
                   <div className="space-y-2">
                     {[...selectedRounds].reverse().map((r) => {
-                      const isOwnSynced = canEditSelected && syncedRoundIds.has(r.id);
+                      const isMastersRound = mastersRoundIds.has(r.id);
+                      const isOwnSynced = canEditSelected && !isMastersRound && syncedRoundIds.has(r.id);
                       return (
                         <div
                           key={r.id}
@@ -1291,6 +1321,11 @@ export function SquadSection({
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="font-mono-num font-bold text-[#0E3B2B]">{r.date}</span>
                               <span className="font-semibold text-[#1E3328]">{r.course}</span>
+                              {isMastersRound && (
+                                <span className="rounded bg-[#0E3B2B] px-1.5 py-0.5 text-[10px] font-bold text-[#E5C16C]">
+                                  年终总决赛
+                                </span>
+                              )}
                               {r.score <= selectedMember.pb && (
                                 <span className="rounded bg-[#C59B42] px-1.5 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
                                   PB 最佳
@@ -1306,7 +1341,7 @@ export function SquadSection({
                             <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-bold text-[#E5C16C]">
                               {r.score}
                             </span>
-                            {canEditSelected && (
+                            {canEditSelected && !isMastersRound && (
                               <div className="flex items-center gap-1.5">
                                 <button
                                   type="button"

@@ -391,4 +391,29 @@ assert.equal(find(cslFinalsMedals, 'birdies-hio').unlocked, true);
 assert.equal(find(cslFinalsMedals, 'birdies-hio').date, '2026-12-26');
 assert.equal(find(cslFinalsMedals, 'birdies-hio').detail, '单场 1 次一杆进洞');
 
+// LJ guest Masters card enters LJ's career medals & triggers PB breakthrough when beating initialPb, while staying isolated from 6-player Masters duel
+const finalsWithLjBreakPb = clubCards(
+  [],
+  [],
+  [
+    ...['adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz'].map(memberId => ({
+      memberId, front9: 45, back9: 45, pars: 4, birdies: 0, note: '',
+    })),
+    { memberId: 'lj', front9: 52, back9: 53, pars: 2, birdies: 0, note: '' },
+  ],
+  ids,
+  '2026-12-26',
+);
+const ljFinalsMedals = careerMedals(
+  { id: 'lj', pb: 105 },
+  finalsWithLjBreakPb,
+  { initialPb: 108, pars: 0, birdies: 0, claimedOn: null },
+  { members, today: '2026-12-26', finals: ['adx', 'jhm', 'jmh', 'csl', 'clt', 'lmz', 'lj'].map(memberId => ({ memberId, front9: 52, back9: 53, pars: 2, birdies: 0 })) },
+);
+assert.equal(find(ljFinalsMedals, 'comeback-pb').unlocked, true);
+assert.equal(find(ljFinalsMedals, 'comeback-pb').date, '2026-12-26');
+assert.equal(find(ljFinalsMedals, 'comeback-pb').detail, '刷新至 105 杆');
+assert.equal(find(ljFinalsMedals, 'score-110').unlocked, true);
+assert.equal(find(ljFinalsMedals, 'friend-first').unlocked, false);
+
 console.log('7-series martial medals, 5 rarities, dual-player cards, 7-member friendship, sealed finals, structured eagles/HIO & annual settlement passed.');

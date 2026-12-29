@@ -65,22 +65,59 @@ function flight(r: RoundRecord, bookings: WeeklyBookingRecord[]) {
   return ids.includes(r.playerId as (typeof ids)[number]) ? prefix + bookedSlot + '|' + ids.join('/') : '';
 }
 
+export function mastersFinalRounds(
+  finals: MastersScoreEntry[],
+  ids: string[],
+  today: string,
+): RoundRecord[] {
+  if (today < finalDate) return [];
+  return publicCards(finals).scores
+    .filter((s) => ids.includes(s.memberId))
+    .map((s) => ({
+      id: 'masters-' + s.memberId,
+      playerId: s.memberId,
+      date: finalDate,
+      course: 'Bukit Jalil Masters',
+      front9: s.front9,
+      back9: s.back9,
+      score: s.front9 + s.back9,
+      pars: s.pars,
+      birdies: s.birdies,
+      putts: 0,
+      note: s.note ?? '',
+    }));
+}
+
+export function mergeUnifiedRounds(
+  regularRounds: RoundRecord[],
+  finals: MastersScoreEntry[],
+  ids: string[],
+  today: string,
+): { rounds: RoundRecord[]; mastersIds: Set<string> } {
+  const competitors: string[] = COMPETITORS;
+  const official = mastersFinalRounds(finals, ids, today);
+  const mastersIds = new Set(official.map((r) => r.id));
+  const officialPlayerIds = new Set(official.map((r) => r.playerId));
+  const dedupedRegular = regularRounds.filter(
+    (r) => !(r.date === finalDate && (officialPlayerIds.has(r.playerId) || (official.length > 0 && competitors.includes(r.playerId)))),
+  );
+  const rounds = [...dedupedRegular, ...official].sort(
+    (a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id),
+  );
+  return { rounds, mastersIds };
+}
+
 export function clubCards(rounds: RoundRecord[], bookings: WeeklyBookingRecord[], finals: MastersScoreEntry[],
   ids: string[], today: string): Card[] {
   const competitors: string[] = COMPETITORS;
-  // The championship owns this date for its six players. Never infer missing cards
-  // from other records or count a duplicate manual entry as a second round.
+  const official = mastersFinalRounds(finals, ids, today);
+  const officialPlayerIds = new Set(official.map(r => r.playerId));
+  // The championship owns this date for its six official players and any published guest card.
+  // Never infer missing cards from other records or count a duplicate manual entry as a second round.
   const regular = rounds.filter(r => ids.includes(r.playerId) && r.date <= today &&
     /^\d{4}-\d{2}-\d{2}$/.test(r.date) && Number.isFinite(Date.parse(r.date)) && shift(r.date, 0) === r.date &&
     r.course?.trim() && validNine(r.front9) && validNine(r.back9) && r.front9 + r.back9 === r.score &&
-    !(r.date === finalDate && competitors.includes(r.playerId)));
-  const official: RoundRecord[] = today < finalDate ? [] : publicCards(finals).scores
-    .filter(s => competitors.includes(s.memberId))
-    .map(s => ({
-      id: 'masters-' + s.memberId, playerId: s.memberId, date: finalDate, course: 'Bukit Jalil Masters',
-      front9: s.front9, back9: s.back9, score: s.front9 + s.back9, pars: s.pars, birdies: s.birdies,
-      putts: 0, note: s.note ?? '',
-    }));
+    !(r.date === finalDate && (competitors.includes(r.playerId) || officialPlayerIds.has(r.playerId))));
   const history = new Map<string, RoundRecord[]>();
   const result: Card[] = [];
   for (const r of [...regular, ...official].sort((a,b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))) {
@@ -103,7 +140,8 @@ export function clubCards(rounds: RoundRecord[], bookings: WeeklyBookingRecord[]
       birdies: validBasic ? r.birdies : 0,
       eagles: validExtras ? rawEagles : 0,
       holeInOnes: validExtras ? rawHio : 0,
-      week: monday(r.date), group: official.includes(r) ? 'masters' : flight(r, bookings),
+      week: monday(r.date),
+      group: official.includes(r) ? (competitors.includes(r.playerId) ? 'masters' : '') : flight(r, bookings),
       improvement: base === null ? null : +(base - r.score).toFixed(1),
       monthlyBest: earlier.length > 0 && r.score < previousBest,
       monthlyBreak: monthlyBreak ?? null,
