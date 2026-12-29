@@ -16,7 +16,6 @@ import {
   UserCheck,
   Users,
   AlertTriangle,
-  X,
 } from 'lucide-react';
 import type {
   AuthUser,
@@ -40,7 +39,7 @@ import {
 } from '../services/golfBackend';
 import { bookingCycle, bookingLineup, isRoundFinished, weeklyDates } from '../utils/bookingDates';
 import { matchesBooking, type Card } from '../utils/club';
-import { ScoreLaunchButton } from './ScoreDialog';
+import { ScoreDialog, ScoreLaunchButton } from './ScoreDialog';
 import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
 
 interface SquadBookingPanelProps {
@@ -159,7 +158,7 @@ export function SquadBookingPanel({
   const isManualOnly = Boolean(activeRecord.manualOnly);
   const maxPickCount = isManualOnly ? 4 : 3;
   const candidatePool = isManualOnly ? ALL_CORE_MEMBER_IDS : PARTNER_CANDIDATE_IDS;
-  const isFinished = isRoundFinished(cycle.now, selectedDate, extra?.teeTime || activeRecord.teeTime);
+  const isFinished = isRoundFinished(cycle.now, selectedDate, activeRecord.teeTime || extra?.teeTime);
 
   // Auto-poll Supabase ONLY when booking exists and worker is actively running/claiming the edit
   const hasBooking = Boolean(activeRecord.bookingId || activeRecord.teeTime);
@@ -280,7 +279,7 @@ export function SquadBookingPanel({
     setMetaTeeBox(activeRecord.teeBox || '1');
     setMetaCourse(activeRecord.courseName || 'Bukit Jalil');
     setMetaManualOnly(Boolean(activeRecord.manualOnly));
-    setShowMetaEditor((prev) => !prev);
+    setShowMetaEditor(true);
   };
 
   const handleRsvp = async (status: BookingRsvpStatus, targetId?: CoreMemberId) => {
@@ -858,6 +857,7 @@ export function SquadBookingPanel({
           {isAdmin && (
             <button
               type="button"
+              aria-haspopup="dialog"
               onClick={openMetaEditor}
               className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-[#0E3B2B]/25 bg-white px-3 py-1.5 text-xs font-bold text-[#0E3B2B] transition hover:bg-[#E8F0EC]"
             >
@@ -983,101 +983,105 @@ export function SquadBookingPanel({
         })}
       </div>
 
-      {/* Admin Manual Booking Meta Form */}
+      {/* Admin Manual Booking Meta Dialog */}
       {showMetaEditor && isAdmin && (
-        <form
-          onSubmit={handleSaveMeta}
-          className="mt-4 rounded-xl border border-[#0E3B2B]/20 bg-white p-3.5 shadow-sm"
+        <ScoreDialog
+          title={`维护 ${formatDateShort(selectedDate)} 的订场信息`}
+          busy={savingMeta}
+          onDismiss={() => setShowMetaEditor(false)}
         >
-          <div className="mb-2.5 flex items-center justify-between">
-            <span className="text-xs font-bold text-[#0E3B2B]">
-              维护 {formatDateShort(selectedDate)} 的订场信息
-            </span>
-            <button
-              type="button"
-              onClick={() => setShowMetaEditor(false)}
-              className="cursor-pointer text-[#5B6E64] hover:text-[#0E3B2B]"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-          <div className="grid gap-2.5 sm:grid-cols-4">
-            <div>
-              <label className="block text-[11px] font-bold text-[#3C5045]">
-                订单号 BookingID{metaManualOnly ? '（可选）' : ''}
-              </label>
-              <input
-                value={metaBookingId}
-                onChange={(e) => setMetaBookingId(e.target.value)}
-                placeholder={metaManualOnly ? '外部订单可留空' : '例如：12122026-004'}
-                className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 px-2.5 py-1.5 text-xs"
-              />
+          <form onSubmit={handleSaveMeta} className="space-y-4">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="block text-xs font-bold text-[#3C5045]">
+                  开球时间 Tee Time
+                </label>
+                <input
+                  value={metaTeeTime}
+                  onChange={(e) => setMetaTeeTime(e.target.value)}
+                  placeholder="07:33"
+                  disabled={savingMeta}
+                  className="font-mono-num mt-1 h-10 w-full rounded-xl border border-[#14533C]/20 bg-white px-3 text-sm text-[#0E3B2B] focus:border-[#0E3B2B] focus:ring-2 focus:ring-[#E5C16C]/50 focus:outline-none disabled:opacity-60"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[#3C5045]">
+                  发球台 Tee Box
+                </label>
+                <input
+                  value={metaTeeBox}
+                  onChange={(e) => setMetaTeeBox(e.target.value)}
+                  placeholder="1 或 10"
+                  disabled={savingMeta}
+                  className="font-mono-num mt-1 h-10 w-full rounded-xl border border-[#14533C]/20 bg-white px-3 text-sm text-[#0E3B2B] focus:border-[#0E3B2B] focus:ring-2 focus:ring-[#E5C16C]/50 focus:outline-none disabled:opacity-60"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[#3C5045]">球场</label>
+                <input
+                  value={metaCourse}
+                  onChange={(e) => setMetaCourse(e.target.value)}
+                  disabled={savingMeta}
+                  className="mt-1 h-10 w-full rounded-xl border border-[#14533C]/20 bg-white px-3 text-sm text-[#0E3B2B] focus:border-[#0E3B2B] focus:ring-2 focus:ring-[#E5C16C]/50 focus:outline-none disabled:opacity-60"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[#3C5045]">
+                  订单号 BookingID{metaManualOnly ? '（可选）' : ''}
+                </label>
+                <input
+                  value={metaBookingId}
+                  onChange={(e) => setMetaBookingId(e.target.value)}
+                  placeholder={metaManualOnly ? '外部订单可留空' : '例如：12122026-004'}
+                  disabled={savingMeta}
+                  className="font-mono-num mt-1 h-10 w-full rounded-xl border border-[#14533C]/20 bg-white px-3 text-sm text-[#0E3B2B] focus:border-[#0E3B2B] focus:ring-2 focus:ring-[#E5C16C]/50 focus:outline-none disabled:opacity-60"
+                />
+              </div>
             </div>
-            <div>
-              <label className="block text-[11px] font-bold text-[#3C5045]">开球时间 Tee Time</label>
+
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#C59B42]/45 bg-[#FAF7EE] px-3.5 py-3 text-xs text-[#0E3B2B]">
               <input
-                value={metaTeeTime}
-                onChange={(e) => setMetaTeeTime(e.target.value)}
-                placeholder="07:33"
-                className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 px-2.5 py-1.5 text-xs"
+                type="checkbox"
+                checked={metaManualOnly}
+                disabled={savingMeta}
+                onChange={(e) => setMetaManualOnly(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-[#0E3B2B]"
               />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold text-[#3C5045]">发球台 Tee Box</label>
-              <input
-                value={metaTeeBox}
-                onChange={(e) => setMetaTeeBox(e.target.value)}
-                placeholder="1 或 10"
-                className="font-mono-num mt-1 w-full rounded-lg border border-[#14533C]/20 px-2.5 py-1.5 text-xs"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold text-[#3C5045]">球场</label>
-              <input
-                value={metaCourse}
-                onChange={(e) => setMetaCourse(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#14533C]/20 px-2.5 py-1.5 text-xs"
-              />
-            </div>
-          </div>
-          <label className="mt-3 flex cursor-pointer items-start gap-2 rounded-lg border border-[#C59B42]/35 bg-[#FAF7EE] px-3 py-2 text-xs text-[#0E3B2B]">
-            <input
-              type="checkbox"
-              checked={metaManualOnly}
-              onChange={(e) => setMetaManualOnly(e.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[#0E3B2B]"
-            />
-            <span>
-              <strong className="font-bold">使用他人/外部订单（仅更新网站展示，不触发球场自动改单）</strong>
-              <span className="mt-0.5 block text-[11px] text-[#536759]">
-                开启后可从全部 7 位核心球友中自由选 1~4 人（不强制含 JMH），保存阵容直接绿灯展示，不会调用本机改单脚本。
+              <span>
+                <strong className="font-bold">使用他人/外部订单（仅更新网站展示，不触发球场自动改单）</strong>
+                <span className="mt-1 block text-[11px] leading-relaxed text-[#536759]">
+                  开启后可从全部 7 位核心球友中自由选 1~4 人（不强制含 JMH），保存阵容直接绿灯展示，不会调用本机改单脚本。
+                </span>
               </span>
-            </span>
-          </label>
-          {!metaManualOnly &&
-            ((Boolean(activeRecord.teeTime) && metaTeeTime.trim() !== activeRecord.teeTime) ||
-              (metaCourse.trim() !== '' && metaCourse.trim().toLowerCase() !== 'bukit jalil')) && (
-              <p className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-[11px] text-amber-900">
-                提示：检测到开球时间或球场变更。如果已取消原订单、改用队友或外部订场，请勾选上方选项以避免触发自动改单。
-              </p>
-            )}
-          <div className="mt-3 flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setShowMetaEditor(false)}
-              className="cursor-pointer rounded-lg border border-[#14533C]/20 px-3 py-1.5 text-xs font-semibold text-[#4B6156]"
-            >
-              取消
-            </button>
-            <button
-              type="submit"
-              disabled={savingMeta}
-              className="cursor-pointer rounded-lg bg-[#0E3B2B] px-3.5 py-1.5 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C] disabled:opacity-60"
-            >
-              {savingMeta ? '保存中...' : '保存订单信息'}
-            </button>
-          </div>
-        </form>
+            </label>
+
+            {!metaManualOnly &&
+              ((Boolean(activeRecord.teeTime) && metaTeeTime.trim() !== activeRecord.teeTime) ||
+                (metaCourse.trim() !== '' && metaCourse.trim().toLowerCase() !== 'bukit jalil')) && (
+                <p className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs leading-relaxed text-amber-900">
+                  提示：检测到开球时间或球场变更。如果已取消原订单、改用队友或外部订场，请勾选上方选项以避免触发自动改单。
+                </p>
+              )}
+
+            <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                disabled={savingMeta}
+                onClick={() => setShowMetaEditor(false)}
+                className="cursor-pointer min-h-10 rounded-xl border border-[#14533C]/20 bg-white px-4 py-2 text-xs font-semibold text-[#4B6156] hover:bg-stone-50 disabled:opacity-50"
+              >
+                取消
+              </button>
+              <button
+                type="submit"
+                disabled={savingMeta}
+                className="cursor-pointer min-h-10 rounded-xl bg-[#0E3B2B] px-5 py-2 text-xs font-bold text-[#E5C16C] shadow-sm hover:bg-[#14533C] disabled:opacity-60"
+              >
+                {savingMeta ? '保存中...' : '保存订单信息'}
+              </button>
+            </div>
+          </form>
+        </ScoreDialog>
       )}
 
       {/* Main 2-Column Body: Left = 7-Member RSVP | Right = 4-Slot Lineup + JMH Auto-Edit Submit */}

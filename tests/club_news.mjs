@@ -62,9 +62,11 @@ assert.equal(recentMedals(members,cardsFor(rows),'2027-02-04',[]).length,0);
 assert.doesNotMatch(JSON.stringify(recentMedals(members,[],sat,[])),/雏鸟展翅/);
 assert.equal(recentMedals(members,[],sat,[],{members:{jmh:{initialPb:110,claimedOn:sat,birdies:1,pars:1}}}).some(m=>m.detail.includes('雏鸟展翅')),false);
 const manualNews = txt({
-  cycle: cycle('2026-12-28', [{ ...game, teeTime: '07:33' }]),
+  cycle: cycle('2026-12-28', [{ ...game, teeTime: '07:51' }]),
   bookings: [{ ...jan, playDate: fri, teeTime: '07:33', manualOnly: true, selectedPartners: ['jhm', 'adx', 'csl', 'lmz'], signups: {} }],
 });
+assert.match(manualNews, /07:33 开球/);
+assert.doesNotMatch(manualNews, /07:51/);
 assert.match(manualNews, /JHM、ADX、CSL、LMZ 已组队/);
 assert.doesNotMatch(manualNews, /JMH、JHM/);
 console.log('Schedule, skips, confirmed absences, complete flights, ties, finals privacy and medal dates passed.');

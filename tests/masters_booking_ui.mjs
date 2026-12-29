@@ -168,6 +168,7 @@ const manualFull = renderToStaticMarkup(createElement(SquadBookingPanel, {
   weeklyBookings: [manualFriday, jan],
   cycle: before, chosenDate: friday.playDate, eventCheers: [], storageMode: 'local',
 }));
+assert.match(manualFull, /aria-haspopup="dialog"[^>]*>.*订单信息/);
 assert.match(manualFull, /外部订场 · 不自动改单/);
 assert.match(manualFull, /网站展示名单已保存/);
 assert.match(manualFull, /仅保存网站阵容/);

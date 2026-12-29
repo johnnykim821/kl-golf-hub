@@ -87,7 +87,11 @@ export function SquadSection({
       const index = rows.findIndex(b=>b.playDate===game.date);
       const base = rows[index] ?? {playDate:game.date,courseName:'Bukit Jalil',bookingId:'',
         signups:{},sessionName:'Morning',selectedPartners:[],editStatus:'idle' as const,pax:3,requireBuggy:false};
-      const updated = {...base, teeTime:game.teeTime, teeBox:game.teeBox || base.teeBox || ''};
+      const updated = {
+        ...base,
+        teeTime: base.teeTime || game.teeTime,
+        teeBox: base.teeBox || game.teeBox || '',
+      };
       if (index<0) rows.push(updated);
       else rows[index]=updated;
     }
@@ -586,7 +590,12 @@ export function SquadSection({
           currentUser={currentUser}
           storageMode={storageMode}
           onOpenAuth={onOpenAuth}
-          onRefreshState={onRefreshState}
+          onRefreshState={async () => {
+            await Promise.all([
+              onRefreshState(),
+              storageMode === 'supabase' ? manager.load() : Promise.resolve(),
+            ]);
+          }}
           onFlash={flash}
         />
     );

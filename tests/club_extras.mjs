@@ -122,6 +122,7 @@ const extraCards=cards.map((c,i)=>({...c,playerId:i?'jmh':'clt',date:friday,grou
 assert.equal(standings(friday,[...cards,...extraCards],slots,[...prediction,{...prediction[0],day:friday,pick:'clt'}]).board[0].points,10);
 const manualSlot = { playDate: friday, courseName: 'Demo', editStatus: 'synced', manualOnly: true, selectedPartners: ['jhm', 'adx', 'csl', 'lmz'], teeTime: '07:33' };
 assert.deepEqual(fixture(friday, [manualSlot]).players, ['jhm', 'adx', 'csl', 'lmz']);
+assert.equal(predictionCalendar(present, { extras: [{ ...extra, teeTime: '07:51' }], skipped: [] }, [manualSlot], []).options[0].time, '07:33');
 assert.throws(() => practiceHub(user, { day: friday, pick: 'jmh', total: 88 }, [manualSlot], present, preset));
 assert.equal(practiceHub(user, { day: friday, pick: 'jhm', total: 88 }, [manualSlot], present, preset).picks.filter(p => p.day === friday)[0].pick, 'jhm');
 console.log('Dynamic rounds, separate lineups, missing dates, cancellations, tee times and monthly points passed.');

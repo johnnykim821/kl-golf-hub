@@ -43,7 +43,7 @@ export function predictionCalendar(now: number, schedule: PredictionSchedule,
     if (!extra && day !== saturday && day >= cycle.today) continue;
     const match = fixture(day, bookings);
     const title = extra?.title || picks.find(p => p.day === day)?.title || match.title;
-    const time = teeTime(extra?.teeTime) || match.time;
+    const time = match.time || teeTime(extra?.teeTime);
     const cutoff = time ? Date.parse(day+'T'+time+':00+08:00') : NaN;
     const locked = day < cycle.today || now >= cutoff;
     const waiting = extra?.status === 'uncertain' ? '订场结果待核实'

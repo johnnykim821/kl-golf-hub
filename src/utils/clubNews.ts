@@ -94,7 +94,7 @@ export function clubNews({ cycle, bookings, skipped, cards, members, finals = []
       continue;
     }
     if (recent.some(r => r.kind === 'result' && r.date === day)) continue;
-    const time = extra?.teeTime || game?.teeTime;
+    const time = game?.teeTime || extra?.teeTime;
     const confirmed = game?.editStatus === 'synced';
     const label = extra ? '临时加场' : '固定球局';
     const count = cards.filter(c => c.date === day && c.group && c.group !== 'masters').length;
