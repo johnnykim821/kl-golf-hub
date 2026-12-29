@@ -30,7 +30,12 @@ class MagazineTests(unittest.TestCase):
             tasks = mag.tasks(mag.START + dt.timedelta(days=i))
             self.assertEqual(len(tasks),5)
             self.assertEqual(tasks[0][0],tasks[1][0])
-            self.assertTrue(all(d == mag.START + dt.timedelta(days=(i//7)*7) for d,_ in tasks[2:]))
+            for (date, stem), weekday in zip(tasks[2:], [0, 2, 4]):
+                self.assertTrue(date == mag.START or date.weekday() == weekday)
+                self.assertIn((tasks[0][0]-date).days,range(7))
+                self.assertEqual(mag.feature_day(date,stem),date)
+        self.assertEqual([d.isoformat() for d,_ in mag.tasks(dt.date(2027,1,4))[2:]],
+                         ['2027-01-04','2026-12-30','2027-01-01'])
         for i in range(len(BANK)):
             item = quiz(i)
             self.assertIn(item['correct'],range(len(item['options'])))
@@ -76,6 +81,14 @@ class MagazineTests(unittest.TestCase):
                         f = mag.stored(date,stem)
                         f.parent.mkdir(exist_ok=True,parents=True)
                         f.write_text(json.dumps(dict(slug=str(offset),date=str(date),images=[],body=['test'],sources=['https://example.org'])))
+                    if offset == 1:
+                        draft = mag.stored(today, 'bag')
+                        saved = draft.read_bytes()
+                        draft.unlink()
+                        late = json.loads(snap.snapshot(today)['index.json'])
+                        self.assertEqual(late['features'][2]['date'], str(mag.START))
+                        self.assertEqual(late['date'], str(today))
+                        draft.write_bytes(saved)
                     if offset in (0,6,7):
                         snap.publish_snapshot(today)
                         snap.publish_snapshot(today)

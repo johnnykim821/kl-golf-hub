@@ -1,3 +1,4 @@
+import { useViewed } from '../hooks/useNotices';
 import { ChannelTabs } from './ChannelControls';
 import { useState, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
@@ -9,9 +10,10 @@ export function IndoorNav({
   active: 'golfzon' | 'tgl';
   onChange: (next: 'golfzon' | 'tgl') => void;
 }) {
+  useViewed('rankings.gtour.' + active);
   return (
     <ChannelTabs
-      label="室内模拟主导航"
+      label="室内模拟主导航" notices="rankings.gtour"
       items={
         [
           ['golfzon', 'GOLFZON'],

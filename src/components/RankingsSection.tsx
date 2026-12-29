@@ -1,3 +1,4 @@
+import { useViewed } from '../hooks/useNotices';
 import { playerKey } from '../services/tourDirectory';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -297,6 +298,8 @@ export function RankingsSection({ data, currentUser, indoor = false, onNavigate,
     );
   }, [eventDetailResult, modalSearch]);
 
+  useViewed(indoor ? '' : isWorldTab ? 'rankings.world.' + activeSubTab : 'rankings.' + activeTour?.id + '.' + view);
+
   const header = (
     <>
       <h2 className="text-xl font-bold text-[#0E3B2B]">赛事与世界排名</h2>
@@ -321,7 +324,7 @@ export function RankingsSection({ data, currentUser, indoor = false, onNavigate,
         </div>
       )}
       <ChannelTabs
-        label="赛事频道"
+        label="赛事频道" notices="rankings"
         columns="grid-cols-[1fr_1fr_1fr_1.3fr_1.3fr] sm:grid-cols-5"
         items={
           [
@@ -361,7 +364,7 @@ export function RankingsSection({ data, currentUser, indoor = false, onNavigate,
       <div className="space-y-2">
         {isWorldTab ? (
           <ChannelTabs
-            label="世界排名"
+            label="世界排名" notices="rankings.world"
             value={activeSubTab}
             items={
               [
@@ -373,7 +376,7 @@ export function RankingsSection({ data, currentUser, indoor = false, onNavigate,
           />
         ) : (
           <ChannelTabs
-            label="巡回赛内容"
+            label="巡回赛内容" notices={"rankings." + activeTour.id}
             value={view}
             onChange={setView}
             items={

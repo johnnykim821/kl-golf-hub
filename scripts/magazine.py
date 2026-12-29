@@ -271,10 +271,18 @@ def star_order(number, profiles, recent):
     return pool
 
 
+# The inaugural edition was a Tuesday. Each column switches to its own
+# weekday on the first occurrence after launch, without renumbering issue 1.
+WEEKDAYS = {'course': 0, 'bag': 2, 'clubhouse': 4}
+
+
+def feature_day(day, stem):
+    return max(START, day - dt.timedelta(days=(day.weekday() - WEEKDAYS[stem]) % 7))
+
+
 def tasks(day):
-    week = (day - START).days // 7
     return [(day, 'star'), (day, 'history')] + [
-        (START + dt.timedelta(days=week*7), stem) for stem in ['course', 'bag', 'clubhouse']]
+        (feature_day(day, stem), stem) for stem in WEEKDAYS]
 
 
 def stored(day, stem):
@@ -308,7 +316,7 @@ def prepare(day, stem):
     elif stem == 'history':
         data = history(folder, day)
     else:
-        data = weekly(folder, stem, issue // 7)
+        data = weekly(folder, stem, (issue + 6) // 7)
     publish(target, data)
 
 

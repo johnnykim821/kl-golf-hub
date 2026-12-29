@@ -1,34 +1,5 @@
 import { useState } from 'react';
-import {
-  ArrowRight,
-  BookOpen,
-  Briefcase,
-  Check,
-  Compass,
-  ExternalLink,
-  Flag,
-  History,
-  RotateCcw,
-  Wine,
-  X,
-} from 'lucide-react';
-
-function renderFeatureIcon(label: string) {
-  const iconClass = 'h-4 w-4 shrink-0';
-
-  switch (label) {
-    case '世界名场巡礼':
-      return <Flag className={iconClass} aria-hidden="true" />;
-    case '球包里的秘密':
-      return <Briefcase className={iconClass} aria-hidden="true" />;
-    case '第十九洞':
-      return <Wine className={iconClass} aria-hidden="true" />;
-    case '历史上的今天':
-      return <History className={iconClass} aria-hidden="true" />;
-    default:
-      return <Compass className={iconClass} aria-hidden="true" />;
-  }
-}
+import { BookOpen, Check, ExternalLink, RotateCcw, X } from 'lucide-react';
 
 function getOptionCode(index: number): string {
   return index >= 0 && index < 26
@@ -36,161 +7,15 @@ function getOptionCode(index: number): string {
     : String(index + 1);
 }
 
-export function Cover({
-  name,
-  title,
-  date,
-  issue,
-  photo,
-  onOpen,
-}: {
-  name: string;
-  title: string;
-  date: string;
-  issue: number;
-  photo: string;
-  onOpen: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl border border-[#C8A45D]/40 bg-linear-to-br from-[#0E3B2B] via-[#114533] to-[#08241A] p-5 text-left text-[#FAF7F0] shadow-md transition-all duration-300 hover:border-[#D9BA78]/75 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A45D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF7F0] sm:p-7 md:p-8"
-    >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-linear-to-r from-[#C8A45D]/30 via-[#E2C686] to-[#C8A45D]/30"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-2.5 rounded-xl border border-[#C8A45D]/18 sm:inset-3"
-      />
-
-      <span className="relative flex items-center justify-between gap-2 sm:gap-7 md:gap-9">
-        <span className="flex min-w-0 flex-1 flex-col justify-between gap-4 sm:gap-5">
-          <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs tracking-wider">
-            <span className="inline-flex items-center rounded-full border border-[#C8A45D]/55 bg-[#C8A45D]/15 px-2.5 py-0.5 font-medium text-[#E8CF96]">
-              每天一球星
-            </span>
-            <span className="font-medium text-[#DFC384] tabular-nums">
-              第 {issue} 期
-            </span>
-            <span aria-hidden="true" className="text-[#C8A45D]/60">
-              ·
-            </span>
-            <span className="text-[#D8D3C6] tabular-nums">{date}</span>
-          </span>
-
-          <span className="flex min-w-0 flex-col gap-2.5">
-            <span className="block font-serif text-xl leading-tight font-semibold tracking-tight break-words text-[#FAF7F0] sm:text-3xl md:text-[2.125rem]">
-              {name}
-            </span>
-            <span
-              aria-hidden="true"
-              className="block h-px w-12 bg-linear-to-r from-[#D9BA78] to-transparent"
-            />
-            <span className="block font-serif text-[15px] leading-relaxed font-medium break-words text-[#EAE2D0] sm:text-lg md:text-xl">
-              {title}
-            </span>
-          </span>
-
-          <span className="pt-1">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#D9BA78]/60 bg-[#FAF7F0] px-4 py-2 text-sm font-medium text-[#0E3B2B] shadow-xs transition-colors duration-200 group-hover:bg-[#F1E7D2]">
-              <span>阅读全文</span>
-              <ArrowRight
-                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </span>
-          </span>
-        </span>
-
-        <span className="relative mx-auto block aspect-square w-[36%] max-w-[220px] shrink-0 overflow-hidden rounded-xl bg-linear-to-b from-[#F4ECDD] via-[#E5D3B0] to-[#C8A45D] px-2 pt-3 shadow-inner ring-1 ring-[#E2C686]/55 sm:mx-0 sm:w-52 sm:max-w-none md:w-60">
-          <img
-            src={photo}
-            alt={name}
-            className="h-full w-full origin-bottom object-contain object-bottom transition-transform duration-500 group-hover:scale-[1.02]"
-          />
-        </span>
-      </span>
-    </button>
-  );
-}
-
-export function FeatureCard({
-  label,
-  title,
-  teaser,
-  date,
-  onOpen,
-}: {
-  label: string;
-  title: string;
-  teaser: string;
-  date: string;
-  onOpen: () => void;
-}) {
-  const isHistory = label === '历史上的今天';
-
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className="group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-[#0E3B2B]/14 bg-[#FAF7F0] p-4 text-left text-[#0E3B2B] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8A45D] hover:bg-[#FCF9F3] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E3B2B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF7F0] sm:p-5"
-    >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-[#0E3B2B]/0 via-[#C8A45D]/70 to-[#0E3B2B]/0 opacity-60 transition-opacity duration-200 group-hover:opacity-100"
-      />
-
-      <span className="flex min-w-0 flex-col gap-3">
-        <span className="flex min-w-0 items-center gap-2.5">
-          <span
-            className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
-              isHistory
-                ? 'border-[#C8A45D]/45 bg-[#EFE4CC] text-[#7D5D22]'
-                : 'border-[#0E3B2B]/15 bg-[#0E3B2B] text-[#E6CB8B]'
-            }`}
-          >
-            {renderFeatureIcon(label)}
-          </span>
-          <span className="min-w-0 text-xs font-semibold tracking-wider break-words text-[#7D5D22]">
-            {label}
-          </span>
-        </span>
-
-        <span className="block font-serif text-lg leading-snug font-semibold break-words text-[#0E3B2B] transition-colors duration-200 group-hover:text-[#16543E] sm:text-[1.0625rem]">
-          {title}
-        </span>
-
-        <span className="block text-sm leading-relaxed break-words text-[#3D4E46]">
-          {teaser}
-        </span>
-      </span>
-
-      <span className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#0E3B2B]/10 pt-3">
-        <span className="text-xs tracking-wide text-[#6F6655] tabular-nums">
-          {date}
-        </span>
-        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0E3B2B] transition-colors duration-200 group-hover:text-[#8A6728]">
-          <span>阅读</span>
-          <ArrowRight
-            className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </span>
-      </span>
-    </button>
-  );
-}
-
 export function Challenge({
+  onAnswer,
   question,
   options,
   correct,
   explanation,
   url,
 }: {
+  onAnswer?: () => void;
   question: string;
   options: string[];
   correct: number;
@@ -261,7 +86,7 @@ export function Challenge({
                 type="button"
                 disabled={isAnswered}
                 aria-pressed={isSelectedOption}
-                onClick={() => setSelected(index)}
+                onClick={() => { setSelected(index); onAnswer?.(); }}
                 className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E3B2B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF7F0] disabled:cursor-default sm:p-4 ${
                   isAnswered ? '' : 'cursor-pointer'
                 } ${buttonStyle}`}

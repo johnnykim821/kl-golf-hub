@@ -1,3 +1,4 @@
+import { Badge, useNotices } from '../hooks/useNotices';
 import { useEffect, useRef, useId, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { acquireDesktopScrollLock } from '../utils/scrollLock';
@@ -5,16 +6,19 @@ import { acquireDesktopScrollLock } from '../utils/scrollLock';
 export function ChannelTabs<T extends string>({
   label,
   columns,
+  notices,
   items,
   value,
   onChange,
 }: {
   label: string;
+  notices?: string;
   columns?: string;
   items: readonly (readonly [T, string])[];
   value: T;
   onChange: (id: T) => void;
 }) {
+  const { unread } = useNotices();
   const gridColsClass =
     items.length === 6
       ? 'grid-cols-6'
@@ -42,13 +46,14 @@ export function ChannelTabs<T extends string>({
             type="button"
             aria-pressed={isActive}
             onClick={() => onChange(id)}
-            className={`min-h-10 min-w-0 cursor-pointer rounded-lg px-0.5 py-1 text-center text-xs font-semibold sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0E3B2B] ${
+            className={`relative min-h-10 min-w-0 cursor-pointer rounded-lg px-0.5 py-1 text-center text-xs font-semibold sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0E3B2B] ${
               isActive
                 ? 'bg-[#0E3B2B] text-[#F6F4EC] shadow-xs'
                 : 'text-[#0E3B2B]/80 hover:bg-[#0E3B2B]/8 hover:text-[#0E3B2B]'
             }`}
           >
             {text}
+            {notices && unread(notices + '.' + id) && <span className="absolute right-1 top-1 flex"><Badge dot /></span>}
           </button>
         );
       })}

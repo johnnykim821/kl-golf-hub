@@ -1,3 +1,5 @@
+import { version } from '../utils/notices';
+import { useViewed } from '../hooks/useNotices';
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -115,6 +117,14 @@ const searchClubs = clubSearch(ALL_CLUBS);
 const ALL_SHAFTS = mergeById(SHAFT_PRODUCTS_2020_2026, GEAR_AUTO_ADDED.shafts || []);
 const ALL_SHOES = mergeById(SHOE_PRODUCTS_2020_2026, GEAR_AUTO_ADDED.shoes || []);
 const ALL_TECH = mergeById(TECH_PRODUCTS_CATALOG, GEAR_AUTO_ADDED.tech || []);
+
+export const gearSignals = {
+  'gear.catalog.clubs': version(ALL_CLUBS.map(c => c.id).sort()),
+  'gear.catalog.shafts': version(ALL_SHAFTS.map(c => c.id).sort()),
+  'gear.catalog.shoes': version(ALL_SHOES.map(c => c.id).sort()),
+  'gear.catalog.tech': version(ALL_TECH.map(c => c.id).sort()),
+  'gear.releases': version(GEAR_RELEASES.items.map(r => r.id).sort()),
+};
 
 const MAX_CATALOG_YEAR = Math.max(
   2026,
@@ -382,6 +392,7 @@ export function GearEncyclopediaSection({
     : GEAR_RELEASES.items.slice(0, 6);
 
   const [page, setPage] = useState<'catalog' | 'releases'>('catalog');
+  useViewed(page === 'catalog' ? 'gear.catalog.' + sectionMode : 'gear.releases');
   const [filters, setFilters] = useState(false);
   const filterCount = {
     clubs: [clubBrand, clubCategory, clubYear],
@@ -440,7 +451,7 @@ export function GearEncyclopediaSection({
         )}
       </div>
       <ChannelTabs
-        label="装备频道"
+        label="装备频道" notices="gear"
         items={
           [
             ['catalog', '装备查询'],
@@ -591,7 +602,7 @@ export function GearEncyclopediaSection({
               </button>
             </div>
             <ChannelTabs
-              label="装备种类"
+              label="装备种类" notices="gear.catalog"
               items={
                 [
                   ['clubs', '球杆'],

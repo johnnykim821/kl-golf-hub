@@ -28,6 +28,7 @@ const CATEGORY_LABELS: Record<NewsCategory, string> = {
 const BATCH_SIZE = 8;
 
 export function NewsSection({ data, rankings }: { data: NewsData; rankings?: RankingsData }) {
+  const [filters, setFilters] = useState(false);
   const headlines = useRef<HTMLElement>(null);
   const jump = () => headlines.current?.scrollIntoView({ block: 'start' });
   const { keys } = useFollows();
@@ -83,17 +84,20 @@ export function NewsSection({ data, rankings }: { data: NewsData; rankings?: Ran
       aria-label="高尔夫杂志与今日速报"
       className="mx-auto w-full max-w-4xl min-w-0 text-[#0E3B2B] [overflow-wrap:anywhere]"
     >
-      <Magazine jump={jump} />
-      <header ref={headlines} className="scroll-mt-28 mb-3 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xl font-bold tracking-tight text-[#0E3B2B] sm:text-2xl">今日速报</h2>
-        <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#0E3B2B]/65">
-          <Clock className="h-3.5 w-3.5 shrink-0 text-[#0E3B2B]/55" />
-          <span>{data.updatedAt}</span>
-          {data.updatedBy ? <span>· {data.updatedBy}</span> : null}
-        </div>
+      <Magazine>
+      <header ref={headlines} className="scroll-mt-28 flex flex-wrap items-center justify-between gap-1 sm:mb-2">
+        <h2 className="sr-only">今日速报</h2>
+        <span className="flex items-center gap-1 text-[11px] text-[#52695D] sm:text-xs">
+          <Clock size={13} aria-hidden="true" />
+          更新于 {data.updatedAt}
+        </span>
+        <button type="button" aria-expanded={filters} onClick={()=>setFilters(v=>!v)}
+          className="flex min-h-11 items-center gap-1 text-xs font-semibold sm:hidden">
+          <Search size={14} aria-hidden="true" />
+          {filters ? '收起筛选' : query || category !== 'ALL' ? '已筛选' : '搜索与筛选'}
+        </button>
       </header>
-
-      <div className="mb-2">
+      <div className={filters ? 'mb-2' : 'mb-2 max-sm:hidden'}>
         <div className="relative flex items-center">
           <Search className="pointer-events-none absolute left-3 h-4 w-4 text-[#0E3B2B]/50" />
           <input
@@ -117,7 +121,7 @@ export function NewsSection({ data, rankings }: { data: NewsData; rankings?: Ran
         </div>
       </div>
 
-      <div className="sticky top-[var(--site-header-height,57px)] z-10 -mx-3 bg-[#F6F4EC]/95 px-3 py-2 backdrop-blur-xs sm:-mx-5 sm:px-5">
+      <div className={'sticky top-[var(--site-header-height,57px)] z-10 -mx-3 bg-[#F6F4EC]/95 px-3 py-2 backdrop-blur-xs sm:-mx-5 sm:px-5' + (filters ? '' : ' max-sm:hidden')}>
         <ChannelTabs
           label="新闻分类"
           items={CATEGORY_ITEMS}
@@ -131,7 +135,7 @@ export function NewsSection({ data, rankings }: { data: NewsData; rankings?: Ran
           暂无匹配的新闻条目
         </div>
       ) : (
-        <div className="mt-2 space-y-3">
+        <div className="space-y-3 sm:mt-2">
           {headlineItem ? (
             <article className="min-w-0 overflow-hidden rounded-2xl bg-[#0E3B2B] text-[#F6F4EC] shadow-md">
               <button
@@ -276,6 +280,7 @@ export function NewsSection({ data, rankings }: { data: NewsData; rankings?: Ran
           </div>
         </ChannelDialog>
       ) : null}
+      </Magazine>
     </section>
   );
 }

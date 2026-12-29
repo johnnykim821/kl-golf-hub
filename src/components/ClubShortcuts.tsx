@@ -1,3 +1,4 @@
+import { Badge, useNotices } from '../hooks/useNotices';
 import { useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
@@ -24,6 +25,7 @@ export function ClubShortcuts({
   onSave: (ids: string[]) => void;
   onOpen: (id: string) => void;
 }) {
+  const {unread} = useNotices();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [draftIds, setDraftIds] = useState<string[]>(selected);
@@ -123,7 +125,7 @@ export function ClubShortcuts({
             >
               <Icon className="size-[22px] shrink-0 text-[#0E3B2B]" strokeWidth={1.8} aria-hidden="true" />
               <span className="max-w-full text-[13px] font-semibold leading-tight text-[#0E3B2B]">
-                {shortcut.label}
+                {shortcut.label}<Badge dot={unread('squad.'+shortcut.id)} />
               </span>
             </button>
           );
@@ -136,7 +138,7 @@ export function ClubShortcuts({
         >
           <LayoutGrid className="size-[22px] shrink-0 text-[#C59B42]" strokeWidth={1.8} aria-hidden="true" />
           <span className="max-w-full text-[13px] font-semibold leading-tight text-[#0E3B2B]">
-            更多球友功能
+            更多球友功能<Badge dot={items.some(item=>!selected.includes(item.id) && unread('squad.'+item.id))}/>
           </span>
         </button>
       </div>

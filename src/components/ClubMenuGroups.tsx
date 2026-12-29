@@ -1,3 +1,4 @@
+import { Badge, useNotices } from '../hooks/useNotices';
 import { ChevronRight, type LucideIcon } from 'lucide-react';
 
 export type Group = [string, string[]];
@@ -26,6 +27,7 @@ export function ClubMenuGroups({
   compact: boolean;
   open: (id: string) => void;
 }) {
+  const {unread} = useNotices();
   return (
     <div
       className={
@@ -78,7 +80,7 @@ export function ClubMenuGroups({
                       aria-hidden="true"
                     />
                     <span className={compact ? 'break-words' : 'min-w-0 flex-1 [overflow-wrap:anywhere]'}>
-                      {label}
+                      {label}<Badge dot={unread((compact ? 'squad.' : 'more.')+id)} />
                     </span>
                     {!compact && (
                       <ChevronRight

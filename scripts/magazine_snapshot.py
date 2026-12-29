@@ -6,7 +6,7 @@ import re
 import subprocess
 import sys
 
-from magazine import ARCHIVE, MYT, START, tasks, stored, publish
+from magazine import ARCHIVE, MYT, START, tasks, stored, publish, feature_day, WEEKDAYS
 from magazine_quiz import quiz
 
 PREFIX = 'refs/heads/fairway-edition/'
@@ -36,7 +36,14 @@ def snapshot(today):
              if (day := today - dt.timedelta(days=delta)) >= START]
     if len(set(s['slug'] for s in stars)) != len(stars):
         raise ValueError('Duplicate cover')
-    features = [story(day, stem) for day,stem in tasks(today)[1:]]
+    features = []
+    for day, stem in tasks(today)[1:]:
+        # A late weekly feature must not hold back a completed daily issue.
+        # Keep the actual byline date until its replacement is ready.
+        if stem in WEEKDAYS:
+            while day > START and not stored(day, stem).is_file():
+                day = feature_day(day - dt.timedelta(days=1), stem)
+        features.append(story(day, stem))
     root = dict(date=today.isoformat(), stars=stars, features=features, quiz=quiz((today-START).days))
     files['index.json'] = json.dumps(root, ensure_ascii=False, separators=(',', ':')).encode()
     if sum(map(len, files.values())) > LIMIT or len(files['index.json']) > 150000:

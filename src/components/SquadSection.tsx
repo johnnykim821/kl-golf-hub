@@ -1,3 +1,6 @@
+import { Badge, useReport, useViewed } from '../hooks/useNotices';
+import { clubSignals, version } from '../utils/notices';
+import { publicCards } from '../utils/mastersFinals';
 import { useEffect, useMemo, useState } from 'react';
 import { clubNews, recentMedals } from '../utils/clubNews';
 import { ClubDirectory, ClubHome, readShortcuts, shortcutKey } from './ClubHome';
@@ -62,27 +65,15 @@ interface SquadSectionProps {
   onLogout:()=>void;
   onScoreDraftChange: (dirty: boolean) => void;
   skippedSaturdays?: string[];
+  schedule?: {
+    extra: ReturnType<typeof useExtraRounds>;
+    skips: ReturnType<typeof useSaturdaySkips>;
+  };
 }
 
-export function SquadSection({
-  data,
-  currentUser,
-  syncState,
-  storageMode,
-  onOpenAuth,
-  onRefreshState,
-  ready=true, page='home', linkedWeek='', onNavigate, onLogout,
-  onScoreDraftChange,
-  skippedSaturdays,
-}: SquadSectionProps) {
-  const manager = useExtraRounds(ready && storageMode==='supabase');
-  const skipManager = useSaturdaySkips(ready && storageMode==='supabase', skippedSaturdays ?? []);
-  const activeSkippedDays = skippedSaturdays ?? skipManager.days;
-  const [clock, setClock] = useState(Date.now);
-  const cycle = bookingCycle(clock,manager.data?.rounds);
-  const bookings = useMemo(() => {
-    const rows = [...(syncState.weeklyBookings ?? [])];
-    for (const game of manager.data?.rounds ?? []) {
+export function scheduledBookings(records: ClubSyncState['weeklyBookings'], extras: ReturnType<typeof useExtraRounds>['data']) {
+    const rows = [...(records ?? [])];
+    for (const game of extras?.rounds ?? []) {
       if (!game.teeTime) continue;
       const index = rows.findIndex(b=>b.playDate===game.date);
       const base = rows[index] ?? {playDate:game.date,courseName:'Bukit Jalil',bookingId:'',
@@ -96,7 +87,29 @@ export function SquadSection({
       else rows[index]=updated;
     }
     return rows;
-  },[syncState.weeklyBookings,manager.data]);
+}
+
+export function SquadSection({
+  data,
+  currentUser,
+  syncState,
+  storageMode,
+  onOpenAuth,
+  onRefreshState,
+  ready=true, page='home', linkedWeek='', onNavigate, onLogout,
+  onScoreDraftChange,
+  skippedSaturdays, schedule,
+}: SquadSectionProps) {
+  // Standalone previews can still supply their own local schedule.
+  const localExtras = useExtraRounds(!schedule && ready && storageMode==='supabase');
+  const localSkips = useSaturdaySkips(!schedule && ready && storageMode==='supabase', skippedSaturdays ?? []);
+  const manager = schedule?.extra ?? localExtras;
+  const skipManager = schedule?.skips ?? localSkips;
+  const activeSkippedDays = skippedSaturdays ?? skipManager.days;
+  const [clock, setClock] = useState(Date.now);
+  const cycle = bookingCycle(clock,manager.data?.rounds);
+  const bookings = useMemo(() => scheduledBookings(syncState.weeklyBookings, manager.data),
+    [syncState.weeklyBookings,manager.data]);
   useEffect(() => {
     // 已打开的网页跨过午夜或从后台回来时，也要切换到正确的场次。
     const update = () => setClock(Date.now());
@@ -244,6 +257,21 @@ export function SquadSection({
     () => (myMemberId ? memberById.get(myMemberId) ?? null : null),
     [memberById, myMemberId],
   );
+
+  const signals = ready && knownSchedule && (storageMode !== 'supabase' || (manager.data && !manager.failed))
+    ? clubSignals(cycle, bookings, activeSkippedDays, club.cards, myMemberId) : undefined;
+  const medalToken = useMemo(() => {
+    if (!myProfile || (storageMode === 'supabase' && !newsBook)) return;
+    const unlocked = careerMedals(myProfile, club.cards, newsBook?.members[myProfile.id], {
+      members: mergedMembers, today:cycle.today, finals: publicCards(syncState.masters2026?.scores ?? []).scores,
+      historyMap: newsBook?.members,
+    }).filter(m => m.unlocked).map(m => m.id).sort();
+    return version(unlocked);
+  }, [myProfile, storageMode, newsBook, club.cards, mergedMembers, cycle.today, syncState.masters2026]);
+  if (signals && medalToken) signals.versions['squad.trophies'] = medalToken;
+  useReport(signals);
+  useViewed(page === 'home' ? 'squad.booking' : '');
+  const pending = (signals?.tasks ?? []).filter(task => task.admin === (page === 'more'));
 
   const isAllView = selectedMemberId === 'ALL';
 
@@ -632,6 +660,16 @@ export function SquadSection({
   });
   return (
     <section id="club-start" className="space-y-3">
+      {(page === 'home' || page === 'more') && pending.length > 0 && (
+        <section aria-label={page === 'more' ? '管理员待办' : '我的待办'} className="mx-auto max-w-4xl rounded-xl border border-amber-200 bg-amber-50 px-3">
+          {pending.map(task =>
+            <button type="button" key={task.date + task.label} onClick={()=>open('booking',task.date)}
+              className="flex min-h-11 w-full items-center gap-2 text-left text-sm font-semibold text-[#0E3B2B]">
+              <Badge count={1}/>{page === 'more' && '管理 · '}{task.date.slice(5)}　{task.label}
+              <span className="ml-auto text-xs text-[#765722]">查看球局 ›</span>
+            </button>)}
+        </section>
+      )}
       {page==='home' && <ClubHome user={currentUser} profile={myProfile} open={open} club={club} cycle={cycle}
         selected={shortcuts} onSelect={setShortcuts} news={news} ready={ready}>
         {ready && isAdmin ? (

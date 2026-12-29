@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
-import { ChevronDown, Newspaper } from 'lucide-react';
-import { ChannelDialog } from './ChannelControls';
-import { Challenge, Cover, FeatureCard } from './MagazineCards';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { MagazineTop } from './MagazineTop';
+import { useNotices, useViewed } from '../hooks/useNotices';
+import { ChannelDialog, ChannelTabs } from './ChannelControls';
+import { Challenge } from './MagazineCards';
 
 interface Article {
   date: string;
@@ -16,7 +17,7 @@ interface Star extends Article {
   name: string;
   issue: number;
 }
-interface Edition {
+export interface Edition {
   date: string;
   stars: Star[];
   features: Article[];
@@ -61,11 +62,10 @@ function Story({ article }: { article: Article }) {
   );
 }
 
-export function Magazine({ jump }: { jump: () => void }) {
+export function useMagazine() {
   const [edition, setEdition] = useState<Edition>();
   const [failed, setFailed] = useState(false);
   const [retry, setRetry] = useState(0);
-  const [open, setOpen] = useState<{ article: Article; label: string }>();
   useEffect(() => {
     const ctrl = new AbortController();
     async function load() {
@@ -81,58 +81,83 @@ export function Magazine({ jump }: { jump: () => void }) {
       }
     }
     void load();
-    const timer = window.setInterval(() => { if (!document.hidden) void load(); }, 30 * 60_000);
+    const timer = window.setInterval(() => { if (!document.hidden && location.hash === '#news') void load(); }, 30 * 60_000);
     return () => { clearInterval(timer); ctrl.abort(); };
   }, [retry]);
 
-  if (!edition) return failed ? (
-    <button type="button" className="mb-4 rounded-lg bg-white p-3 text-sm" onClick={() => setRetry(v => v+1)}>杂志暂未载入，点此重试</button>
-  ) : null;
-  const { stars, features, quiz } = edition;
+  return { edition, failed, retry: () => setRetry(v => v+1) };
+}
+export const MagazineData = createContext<ReturnType<typeof useMagazine>>({edition:undefined,failed:false,retry:()=>{}});
+
+// Fallback photographs from Wikimedia Commons, respectively CC0, CC0, public domain.
+// File:Kiawah_Island_Golf_Course.jpg, File:Golf_bag_and_clubs.jpg, File:WhistlingStraitsClubhouse.JPG
+export const weekly = [
+  ['course','名场巡礼','周一更新'],
+  ['bag','球包秘密','周三更新'],
+  ['clubhouse','第十九洞','周五更新'],
+] as const;
+
+export function Magazine({ children }: { children: ReactNode }) {
+  const {edition, failed, retry} = useContext(MagazineData);
+  const [open, setOpen] = useState<{article:Article; label:string}>();
+  const [archive, setArchive] = useState(false);
+  const [tab,setTab] = useState<'headlines'|'quiz'|'history'>('headlines');
+  const {read,unread} = useNotices();
+  useViewed('visit.news', tab === 'quiz' ? '' : 'news.'+tab);
+  if (!edition) return <>
+    {failed && <button type="button" className="mb-4 rounded-lg bg-white p-3 text-sm" onClick={retry}>杂志暂未载入，点此重试</button>}
+    {children}
+  </>;
+  const {stars,features,quiz} = edition;
   const cover = stars[0];
-  const showStar = (article: Star) => setOpen({ article, label: '每天一球星' });
+  const showStar = (star: Star) => {
+    setArchive(false);
+    setOpen({article:star,label:'每天一球星'});
+    if (star.date === cover.date) read('news.star');
+  };
   return (
-    <div className="mb-7 space-y-4">
-      <div className="flex items-center justify-between gap-2">
-        <div>
-          <p className="font-serif text-xs font-semibold tracking-[.22em] text-[#806025]">KL FAIRWAY</p>
-          <h1 className="text-[22px] font-bold sm:text-3xl">高尔夫杂志</h1>
-        </div>
-        <button type="button" onClick={jump} className="flex min-h-11 items-center gap-1 rounded-full border border-[#0E3B2B]/20 px-3 text-sm font-semibold">
-          <Newspaper size={16} />今日速报<ChevronDown size={14} />
-        </button>
+    <>
+      <MagazineTop cover={{...cover,photo:portrait(cover),unread:unread('news.star')}}
+        weekly={weekly.map(([key,label,day],i) => ({
+          label,day,title:features[i+1].title,unread:unread('news.'+key),
+          photo:features[i+1].images[0]?.src ?? './editorial/'+key+'.webp',
+        }))}
+        onOpen={i=>{
+          if (!i) return showStar(cover);
+          setOpen({article:features[i],label:labels[i]});
+          read('news.'+weekly[i-1][0]);
+        }}
+        archiveCount={stars.length-1} onArchive={()=>setArchive(true)} />
+      <div className="mt-3 mb-2 flex items-center gap-2 text-xs">
+        <h2 className="border-l-2 border-[#B89235] pl-1.5 font-semibold tracking-wider">每日精选</h2>
+        <span className="text-[#765722]">每日更新</span>
+        <span className="ml-auto text-[#52695D] tabular-nums">{edition.date !== today() ? '最新一期 · ' : ''}{edition.date}</span>
       </div>
-      {edition.date !== today() && <p className="text-xs">最新一期 · {edition.date}，以下故事、挑战与纪念日均按当期日期展示。</p>}
-      <Cover {...cover} photo={portrait(cover)} onOpen={() => showStar(cover)} />
-      {stars.length > 1 && (
-        <nav aria-label="往期球星" className="flex items-center gap-2 overflow-x-auto pb-1">
-          <span className="shrink-0 text-xs font-semibold">往期球星</span>
-          {stars.slice(1).map(star => (
-            <button key={star.date} type="button" className="flex shrink-0 items-center gap-2 rounded-full border border-[#0E3B2B]/10 bg-white py-1 pr-3 pl-1 text-xs" onClick={() => showStar(star)}>
-              <img className="size-9 rounded-full bg-[#EEE6D6] object-contain" loading="lazy" alt="" src={portrait(star)} />
-              <span>{star.date.slice(5)} · {star.name}</span>
-            </button>
-          ))}
-        </nav>
-      )}
-      <div className="grid gap-3 sm:grid-cols-2">
-        {features.map((article, i) => (
-          <FeatureCard key={labels[i]} {...article} label={labels[i]} date={(i ? '每周一期 · ' : '') + article.date}
-            onOpen={() => setOpen({article, label: labels[i]})} />
-        ))}
+      <div className="mb-2">
+        <ChannelTabs label="每日精选" notices="news" value={tab} onChange={setTab}
+          items={[['headlines','今日速报'],['quiz','规则挑战'],['history','历史上的今天']] as const}/>
       </div>
-      <Challenge key={edition.date} {...quiz} />
-      {open && (
-        <ChannelDialog title={open.label} onClose={() => setOpen(undefined)} key={open.article.date + open.label}>
-          <Story article={open.article} />
-          {open.label === '每天一球星' && stars.length > 1 && (
+      {tab === 'headlines' && children}
+      {tab === 'history' && <div className="rounded-2xl bg-white p-4"><Story article={features[0]}/></div>}
+      <div hidden={tab !== 'quiz'}>
+        <Challenge key={edition.date} {...quiz} onAnswer={()=>read('news.quiz')}/>
+      </div>
+      {(open || archive) && (
+        <ChannelDialog title={open?.label ?? '往期球星'} onClose={()=>{setOpen(undefined);setArchive(false);}}
+          key={open?.article.date ?? 'archive'}>
+          {open && <Story article={open.article}/>}
+          {(archive || (open?.label === '每天一球星' && stars.length > 1)) && (
             <nav className="mb-4 grid gap-2" aria-label="最近七期">
-              <strong>最近七期</strong>
-              {stars.map(star => <button key={star.date} type="button" disabled={star === open.article} className="rounded-lg bg-white p-3 text-left text-sm disabled:opacity-50" onClick={() => showStar(star)}>{star.date} · {star.name}</button>)}
+              {stars.map(star => <button key={star.date} type="button" disabled={star.date === open?.article.date}
+                className="flex min-h-12 items-center gap-3 rounded-lg bg-white p-2 text-left text-sm disabled:opacity-50"
+                onClick={()=>showStar(star)}>
+                <img className="size-10 rounded-full bg-[#EEE6D6] object-contain" loading="lazy" alt="" src={portrait(star)} />
+                {star.date} · {star.name}
+              </button>)}
             </nav>
           )}
         </ChannelDialog>
       )}
-    </div>
+    </>
   );
 }

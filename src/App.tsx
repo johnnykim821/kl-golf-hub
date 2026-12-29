@@ -1,9 +1,13 @@
+import { Badge, Notices, magazineVisit, useNoticeState } from './hooks/useNotices';
+import { clubSignals, tourSignals, version, type Versions } from './utils/notices';
+import { MagazineData, useMagazine, weekly, type Edition } from './components/Magazine';
+import { GAME_COURSES } from './data/gameCourses';
 import { FollowProvider } from './components/FollowProvider';
 import { TourPages } from './components/TourPages';
-import { Activity, useCallback, useEffect, useRef, useState } from 'react';
+import { Activity, useMemo, useCallback, useEffect, useRef, useState } from 'react';
 import {
   Newspaper,
-  Map,
+  Map as MapIcon,
   Flag,
   Trophy,
   Compass,
@@ -37,11 +41,15 @@ import type { MemberBagConfig } from './data/equipmentCatalog';
 import { NewsSection } from './components/NewsSection';
 import { CoursesSection } from './components/CoursesSection';
 import { BukitJalilSection } from './components/BukitJalilSection';
-import { SquadSection } from './components/SquadSection';
+import { useExtraRounds } from './components/ExtraRounds';
+import { useSaturdaySkips } from './components/SaturdaySkips';
+import { bookingCycle } from './utils/bookingDates';
+import { clubCards } from './utils/club';
+import { SquadSection, scheduledBookings } from './components/SquadSection';
 import { GolfGameSection } from './components/GolfGameSection';
 import { RankingsSection } from './components/RankingsSection';
 import { EquipmentBagModal } from './components/EquipmentBagModal';
-import { GearEncyclopediaSection } from './components/GearEncyclopediaSection';
+import { GearEncyclopediaSection, gearSignals } from './components/GearEncyclopediaSection';
 import { AdminUsersSection } from './components/AdminUsersSection';
 import { AdminAnalyticsSection } from './components/AdminAnalyticsSection';
 import { AuthModal } from './components/AuthModal';
@@ -61,7 +69,7 @@ const BASE_NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeo
   { id: 'news', label: '高尔夫杂志', shortLabel: '高球杂志', icon: Newspaper },
   { id: 'rankings', label: '赛事与世界排名', shortLabel: '赛事排名', icon: Globe },
   { id: 'gear', label: '球具装备百科', shortLabel: '球具百科', icon: Wrench },
-  { id: 'courses', label: '吉隆坡球场地图', shortLabel: 'KL球场', icon: Map },
+  { id: 'courses', label: '吉隆坡球场地图', shortLabel: 'KL球场', icon: MapIcon },
   { id: 'bukit-jalil', label: 'Bukit Jalil 主场', shortLabel: '主场18洞', icon: Flag },
   { id: 'game', label: '18洞高球小游戏', shortLabel: '打18洞', icon: Gamepad2 },
 ];
@@ -72,6 +80,27 @@ const EMPTY_SYNC_STATE: ClubSyncState = {
   rounds: [],
 };
 
+const channelVersions = {
+  ...gearSignals,
+  ...tourSignals(rankingsJson as RankingsData),
+  'news.headlines': version(newsJson.items.map(i => i.id).sort()),
+  'more.courses': version(coursesJson.courses),
+  'more.bukit-jalil': version(bukitJalilJson),
+  'more.game': version(GAME_COURSES),
+};
+
+function contentVersions(edition?: Edition) {
+  const items: Versions = {...channelVersions};
+  if (edition) {
+    items['news.star'] = version([edition.date,edition.stars[0].slug]);
+    items['news.quiz'] = version([edition.date,edition.quiz.question]);
+    const keys = ['history',...weekly.map(([key])=>key)];
+    edition.features.forEach((entry,i) => { items['news.'+keys[i]] = version([entry.date,entry.title]); });
+    items['visit.news'] = magazineVisit(items);
+  }
+  return items;
+}
+
 export default function App() {
   const { tab: activeTab, page, week, courseId, visited, go: setActiveTab, back } = useClubNavigation();
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
@@ -81,6 +110,21 @@ export default function App() {
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register'>('login');
   const [sessionReady, setSessionReady] = useState(false);
 
+  const magazine = useMagazine();
+  const feed = useMemo(() => contentVersions(magazine.edition),[magazine.edition]);
+  const notices = useNoticeState(sessionReady ? currentUser?.id ?? 'guest' : undefined,feed);
+  const {read} = notices;
+  useEffect(() => {
+    if (['courses','bukit-jalil','game'].includes(activeTab)) read('more.'+activeTab);
+    if (activeTab === 'squad' && !['home','more'].includes(page)) read('squad.'+page);
+  },[activeTab,page,read]);
+  function navBadge(id: string) {
+    const count = id === 'squad' || id === 'more'
+      ? notices.tasks.filter(task => task.admin === (id === 'more')).length : 0;
+    const dot = notices.unread(id === 'news' && magazine.edition ? 'visit.news'
+      : ['courses','bukit-jalil','game'].includes(id) ? 'more.' + id : id);
+    return <Badge count={count} dot={dot}/>;
+  }
   const refreshSequence = useRef(0);
   const [scoreDraftOpen, setScoreDraftOpen] = useState(false);
   const [bagPlayer, setBagPlayer] = useState<CoreMemberId | null>(null);
@@ -146,6 +190,33 @@ export default function App() {
   }, []);
 
   const clubReady = syncState !== EMPTY_SYNC_STATE && sessionReady;
+  // Share the existing schedule and its timers. A member arriving via a deep
+  // link needs one initial snapshot, but off-channel timers stay disabled.
+  const clubVisible = activeTab === 'squad' || activeTab === 'more';
+  const watchSchedule = clubVisible && clubReady && STORAGE_MODE === 'supabase';
+  const extra = useExtraRounds(watchSchedule);
+  const skips = useSaturdaySkips(watchSchedule);
+  const member = currentUser?.squadMemberId;
+  const initialSchedule = useRef(false);
+  useEffect(() => {
+    if (!clubReady || STORAGE_MODE !== 'supabase' || initialSchedule.current) return;
+    if (clubVisible) { initialSchedule.current = true; return; }
+    if (!member) return;
+    initialSchedule.current = true;
+    void extra.load();
+    void skips.load();
+  },[clubVisible,clubReady,member,extra.load,skips.load]);
+
+  const reportSignals = notices.report;
+  useEffect(() => {
+    if (!clubReady || clubVisible) return;
+    if (STORAGE_MODE === 'supabase' && (!extra.data || extra.failed || !skips.loaded || skips.failed)) return;
+    const cycle = bookingCycle(Date.now(),extra.data?.rounds);
+    const rows = new Map([...squadData.rounds,...syncState.rounds].map(r=>[r.id,r]));
+    const cards = clubCards([...rows.values()],syncState.weeklyBookings ?? [],syncState.masters2026?.scores ?? [],
+      squadData.members.map(m=>m.id),cycle.today);
+    reportSignals(clubSignals(cycle,scheduledBookings(syncState.weeklyBookings,extra.data),skips.days,cards,member));
+  },[clubReady,clubVisible,syncState,squadData,extra.data,extra.failed,skips.loaded,skips.failed,skips.days,member,reportSignals]);
   function openBag(player: CoreMemberId) {
     if (!clubReady) {
       if (syncFailed) void refreshClubState();
@@ -269,6 +340,8 @@ export default function App() {
   };
 
   return (
+    <Notices.Provider value={notices}>
+    <MagazineData.Provider value={magazine}>
     <div className="site-shell min-h-screen bg-[#F6F4EC] text-[#18241E]">
       {/* Top Augusta Green Header */}
       <header
@@ -360,6 +433,12 @@ export default function App() {
                 onScroll={updateNavScrollHints}
                 className="flex items-end gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
+                {isAdmin && notices.tasks.some(t=>t.admin) && (
+                  <button type="button" onClick={()=>setActiveTab('more')}
+                    className="flex min-h-12 shrink-0 items-center gap-1 px-3 text-sm font-semibold">
+                    管理待办 {navBadge('more')}
+                  </button>
+                )}
                 {BASE_NAV_TABS.map((tab) => {
                   const Icon = tab.icon;
                   const active = activeTab === tab.id || (tab.id === 'rankings' && mobileChannel(activeTab) === 'rankings');
@@ -380,6 +459,7 @@ export default function App() {
                       <Icon className="h-[18px] w-[18px] shrink-0 sm:h-5 sm:w-5" />
                       <span className="hidden sm:inline">{tab.label}</span>
                       <span className="sm:hidden">{tab.shortLabel}</span>
+                      {navBadge(tab.id)}
                     </button>
                   );
                 })}
@@ -436,7 +516,7 @@ export default function App() {
         <main className="mx-auto max-w-7xl px-3 py-3 sm:px-6 sm:py-6">
           {visited.has('news') && (
             <Activity mode={activeTab === 'news' ? 'visible' : 'hidden'}>
-              <NewsSection data={newsData} rankings={rankingsData} />
+              <NewsSection key={currentUser?.id ?? 'guest'} data={newsData} rankings={rankingsData} />
             </Activity>
           )}
           {(['players', 'watch', 'following'] as const).map(
@@ -506,6 +586,7 @@ export default function App() {
             <SquadSection
               key={currentUser?.id ?? 'guest'}
               ready={clubReady}
+              schedule={{extra,skips}}
               page={activeTab === 'more' ? 'more' : page}
               linkedWeek={week}
               onNavigate={setActiveTab}
@@ -562,7 +643,10 @@ export default function App() {
               className="relative flex h-15 flex-col items-center justify-center gap-1 text-xs font-semibold text-[#64786D] aria-[current]:bg-[#F1F6F2] aria-[current]:text-[#0E3B2B]"
             >
               {selected && <span className="absolute top-0 h-[3px] w-9 rounded-full bg-[#C59B42]" />}
-              <Icon size={21} strokeWidth={selected ? 2.4 : 1.8} />
+              <span className="relative">
+                <Icon size={21} strokeWidth={selected ? 2.4 : 1.8} />
+                <span className="absolute -top-1 left-[80%] flex">{navBadge(id)}</span>
+              </span>
               {mobileLabel[id] ?? shortLabel}
             </button>
           );
@@ -619,5 +703,7 @@ export default function App() {
         onClick={handleScrollToTop}
       />
     </div>
+    </MagazineData.Provider>
+    </Notices.Provider>
   );
 }
