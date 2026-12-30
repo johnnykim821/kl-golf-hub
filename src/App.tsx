@@ -6,6 +6,7 @@ import { FollowProvider } from './components/FollowProvider';
 import { TourPages } from './components/TourPages';
 import { Activity, useMemo, useCallback, useEffect, useRef, useState } from 'react';
 import {
+  createLucideIcon,
   Newspaper,
   Map as MapIcon,
   Flag,
@@ -63,6 +64,13 @@ import {
   trackPageView,
 } from './services/golfBackend';
 import { useAutoAppUpdate } from './hooks/useAutoAppUpdate';
+
+const GolfClub = createLucideIcon('GolfClub', [
+  ['path', { d: 'M20 2 11 18', key: 'shaft' }],
+  ['path', { d: 'M20 2 17.2 7', strokeWidth: '3.4', key: 'grip' }],
+  ['path', { d: 'M11 18 5 16a2 2 0 0 0-2.6 2.3l.3 1.5A2 2 0 0 0 4.7 21H9a2 2 0 0 0 2-2Z', key: 'head' }],
+  ['circle', { cx: '18', cy: '19', r: '2', key: 'ball' }],
+]);
 
 const BASE_NAV_TABS: { id: TabId; label: string; shortLabel: string; icon: typeof Newspaper }[] = [
   { id: 'squad', label: '球友首页 · 周六球局', shortLabel: '球友首页', icon: Trophy },
@@ -632,7 +640,8 @@ export default function App() {
         aria-label="手机主导航"
         className="mobile-bar fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-green-950/10 bg-white shadow-[0_-4px_20px_#0E3B2B09] lg:hidden"
       >
-        {mobileTabs.map(({ id, icon: Icon, shortLabel }) => {
+        {mobileTabs.map(({ id, icon, shortLabel }) => {
+          const Icon = id === 'gear' ? GolfClub : icon;
           const selected = id === mobileChannel(activeTab);
           return (
             <button
