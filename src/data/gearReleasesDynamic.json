@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 06:38 MYT",
+  "updatedAt": "2026-12-30 11:12 MYT",
   "sourceCount": 5,
   "items": [
     {
@@ -7,266 +7,341 @@
       "brand": "综合装备",
       "category": "ball",
       "categoryLabel": "高尔夫球",
-      "titleZh": "预算与高端高尔夫球：我测试了两者，看看钱到底花在哪里",
+      "titleZh": "预算与高端高尔夫球实测：钱花在哪了",
       "titleEn": "Budget vs Premium Golf Balls: I Tested Both To See Where The Money Really Goes",
-      "summaryZh": "从一号木到推杆，单数杆差的高尔夫球手 Jess Ratcliffe 将一款预算双层球与五层巡赛级球进行对比，以找出多花钱究竟能在哪里帮你节省杆数",
+      "summaryZh": "在温和无风的十二月条件下，测试显示两款球开球距离差异极小，但在果岭周边控制力与手感方面存在显著差距。",
       "publishedAt": "2026-12-29",
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/features/budget-vs-premium-golf-balls-i-tested-both-to-see-where-the-money-really-goes",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "7da37189afb8c314013925d6f3051253fa8cd94425db6e845a21afa0bf544a0e"
+        "checksum": "c33af7259e1d450ab0e5823e79c79f32b3dcd5c2ea7d081580fa1a330ae57d0a"
       },
-      "image": "gear/bb51bbb95a28.jpg"
+      "image": "gear/bb51bbb95a28.jpg",
+      "detailsZh": [
+        "本次测试于英国温和的十二月进行，天气平静且果岭状况极佳，排除了环境干扰。作者使用七号铁在百五十码三杆洞及一号木进行开球对比，发现两款球飞行轨迹与距离差异不足五码，预算款 Wilson Smart Core 表现令人意外地扎实。",
+        "进入果岭区域后差距显现，泰勒梅 TP5 从一百码击出能精准停在目标点附近，而威尔逊球则短约六码落在草皮边缘。这种控制力的差异在被称为得分区的百码范围内尤为关键，高端球的软面皮层能更好地利用沟槽产生旋转，确保落点稳定。",
+        "围绕果岭的切推测试中，TP5 提供明显更柔和的手感与空中旋转效果，落地后抓地迅速；威尔逊球则感觉偏硬且滚动更远。虽然部分手感差异源于对熟悉用球的适应度，但高端球在关键区域提供的信心与控制力，才是决定得分表现的核心因素。"
+      ]
     },
     {
       "id": "gear-c6599287b1a6",
       "brand": "综合装备",
       "category": "fairway",
       "categoryLabel": "球道木",
-      "titleZh": "高 loft 球道木的隐藏弊端",
+      "titleZh": "高 loft 球道木的隐藏弊端与选购指南",
       "titleEn": "The Hidden Downsides Of High-Lofted Fairway Woods",
-      "summaryZh": "高 loft 球道木能提供高度和射程，但不一定带来控制力。7 号木、9 号木甚至 11 号木都很容易让人喜欢，它们能将球打高并让其柔和落地。在决定其中一支球杆是否最适合你的高尔夫水平之前，我们学到了一些事情 [...] 本文《高 loft 球道木的隐藏弊端》首次发布于 MyGolfSpy。",
+      "summaryZh": "高 loft 球道木虽能增加飞行距离和弹道高度，但往往牺牲了控球精度，且对风阻极为敏感，需结合个人挥杆特点谨慎选择。",
       "publishedAt": "2026-12-29",
       "source": "MyGolfSpy",
       "url": "https://mygolfspy.com/news-opinion/the-hidden-downsides-of-high-lofted-fairway-woods/",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "01b0833f2fabc29bb10037cb695804e82df096732453731e1d468ad07d14767f"
+        "checksum": "93de9b3ad8c779927258c86f3844fb143cc6c70b2f0b4a8aaa93c749ff9ab75b"
       },
-      "image": "gear/c6599287b1a6.jpg"
+      "image": "gear/c6599287b1a6.jpg",
+      "detailsZh": [
+        "实验室测试显示，在杆面倾角介于二十一至二十二度之间时，七号木的空中飞行距离最长，但其落点偏离靶心的程度也显著大于混合杆。数据显示每增加约四码飞行距离，球体最终位置会远离旗杆十英尺左右。由于样本量有限，这一结果仅作为参考数据，不能直接判定所有同 loft 规格球道木的性能优劣，建议球友自行验证实际表现。",
+        "增加 loft 角度通常会提升弹道高度并增大倒旋，这对击球控制提出更高要求。高弹道意味着球体在空中暴露时间更长，面对侧风时容易受阻导致距离不足；过大的倒旋虽有助于快速止球，却可能让球体过度爬升而损失总距离。若偏好低弹道滚地球，专为高弹道设计的球道木反而会成为阻碍，需根据实际挥杆产生的倒旋量调整预期。",
+        "在决定将高 loft 球道木纳入装备前，必须评估自身是否已存在高弹道、大倒旋或常遇侧风等问题。若该球道木能解决长铁杆难以起飞的痛点，且其击球偏差在可接受范围内，则具备适配价值。选购时应明确该杆的具体用途，如攻果岭第二杆或越过沙坑的三杆洞开球，并通过对比替换杆的实际落点分布来验证效果，切勿仅凭最佳击球做判断。"
+      ]
     },
     {
       "id": "gear-e9b8e77ecc03",
       "brand": "综合装备",
       "category": "shoe",
       "categoryLabel": "球鞋",
-      "titleZh": "今年加入我轮换阵容的 5 款高尔夫球鞋",
+      "titleZh": "五款新鞋入选年度高尔夫球鞋轮换",
       "titleEn": "5 Golf Shoes That Entered My Rotation This Year",
-      "summaryZh": "想要进入我的球鞋轮换阵容并不容易，最后清点大约有 75 双。一双新鞋必须相当特别才能从架子上下来并穿在脚上不止一两次。这五双今年做到了。如果您阅读了之前的最爱列表 [...] 这篇文章《今年加入我轮换阵容的 5 款高尔夫球鞋》首发于 MyGolfSpy。",
+      "summaryZh": "从奢华麂皮到复古滑板风，五款各具特色的球鞋凭借舒适脚感与卓越抓地力成功进入个人轮换名单。",
       "publishedAt": "2026-12-29",
       "source": "MyGolfSpy",
       "url": "https://mygolfspy.com/news-opinion/5-golf-shoes-that-entered-my-rotation-this-year/",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "0a88c3e5ea5536d14cd8b7987deba63eca7d4a7ddcb732492ee6e3a1b43968d4"
+        "checksum": "8d5557b1a58a4ed59cb183662663decc17ddbf5cdac7722e6eed8309acf9e416"
       },
-      "image": "gear/e9b8e77ecc03.jpg"
+      "image": "gear/e9b8e77ecc03.jpg",
+      "detailsZh": [
+        "Sun Day Red Osprey 麂皮版本在 PGA 展上惊艳亮相，其黄油般的质感与秋季配色令人赞叹。尽管该鞋并非应对湿滑泥泞场地的最明智选择，但其外观魅力无可否认。adidas CODECHAOS 27 BOA 则重新回归，搭载全长 BOOST 中底提供柔软且非软烂的缓震效果。BOA 旋钮系统能将脚后跟稳固拉回鞋内，配合出色的抓地力与稳定性，完美满足各项需求。",
+        "SUBTXT Macaw 球鞋散发出强烈的千禧年代滑板风格，厚实的红色中底搭配洁净的白色皮革，虽缺一个踢翻板动作，但其手工组装的精湛工艺使其稳居轮换名单。该品牌由多米尼加共和国工匠亲手制作，采用天然皮革鞋面、再生 Blumaka 泡沫中底及 Vibram 外底，品质卓越。TravisMathew Modern Tour 则是自 adidas MC80 以来最舒适的巡回赛风格球鞋，也是列表中唯一带钉款式。",
+        "Alma Mater Beta Lite 售价高达 288 美元，虽超出常规预算，但测试人员将其评为 2026 年最舒适无钉高尔夫球鞋，舒适度评分满分。尽管数据表明其价格高于预期，但若将舒适度列为首要标准且对价格不敏感，这款鞋便是最佳选择。作者个人更倾向于在舒适与性能间寻找平衡，认为无需为此支付过高溢价。"
+      ]
     },
     {
       "id": "gear-fdad4c242955",
       "brand": "综合装备",
       "category": "driver",
       "categoryLabel": "一号木",
-      "titleZh": "这 12 款一号木将于 2027 年换代，现在正是入手的好时机",
+      "titleZh": "2027 款新品将至，十二款 2026 年一号木现正降价",
       "titleEn": "These 12 Drivers Are Being Replaced In 2027 So Now Is The Best Time To Grab A Deal",
-      "summaryZh": "2027 年新款即将上市，但你现在就可以享受最佳 2026 款一号木的折扣优惠",
+      "summaryZh": "随着 2027 年新款装备测试启动，部分 2026 生产周期的热门一号木面临迭代，目前正是入手这些高性价比球杆的最佳时机。",
       "publishedAt": "2026-12-29",
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/buying-advice/these-12-drivers-are-being-replaced-in-2027-so-now-is-the-best-time-to-grab-a-deal",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "a46e82765d6709f6882ff5e4011217ce384807d0c7ab1abce8a2e840693def7e"
+        "checksum": "a072520fb01facab4ee7d39e1d06ac46a2f0db3bb70bbbf729100fde4faa4cd2"
       },
-      "image": "gear/fdad4c242955.jpg"
+      "image": "gear/fdad4c242955.jpg",
+      "detailsZh": [
+        "高尔夫市场正迎来针对 2027 年繁忙赛季的装备更新潮，众多 2026 生产周期的型号面临被新款取代的命运。在此背景下，Ping Golf G440 Max Driver、Ping Golf G440 LST Driver 与 Ping Golf G440 SFT Driver 三款产品成为关注焦点。这些来自著名品牌的设备目前处于列名状态，为寻求新球杆的爱好者提供了在换代前获取优质装备的机会，使得现在成为挑选最适合个人设置的一号木的最佳时刻。",
+        "与此同时，Callaway 与 Cobra 品牌的多款一号木也加入了即将被替代的行列。Callaway Golf Quantum Max Driver、Callaway Golf Quantum Max D Driver 以及 Callaway Golf Quantum Triple Diamond Max Driver 构成了该品牌的三款主要型号。此外，Cobra Golf Optm Max-K Driver 与 Cobra Golf Optm X Driver 两款产品同样出现在折扣清单中。这些来自不同制造商的设备共同组成了十二款可选方案的一部分，展示了当前市场上丰富的选择范围。",
+        "在品牌阵容的第三部分，Srixon 与 PXG 的两款型号也位列其中。Srixon Golf ZXi Driver 与 Srixon Golf ZXi Max Driver 代表了该品牌的两款产品，而 PXG Golf Lightning Tour Driver 与 PXG Golf Lightning Max 10k+ Driver 则完成了十二款设备的完整列表。这些型号涵盖了从入门到高端的不同定位，全部源自 2026 年的生产周期。随着 2027 年高尔夫活动的预期热度上升，这些即将被替代的型号为球手提供了在价格变动前锁定心仪装备的最后窗口期。"
+      ]
     },
     {
       "id": "gear-9c0e16ad5141",
       "brand": "TaylorMade",
       "category": "fairway",
       "categoryLabel": "球道木",
-      "titleZh": "Brooks Koepka 在 TGL 被拍到使用新款 TaylorMade 球道木",
+      "titleZh": "布罗克斯·科普卡新赛季启用泰勒梅新款球道木",
       "titleEn": "Brooks Koepka spotted with new TaylorMade fairway wood at TGL",
-      "summaryZh": "Brooks Koepka 在 TGL 的球道木亮相为他在与 TaylorMade 合作期间正在进行的设备调整提供了见解。该帖子《Brooks Koepka 在 TGL 被拍到使用新款 TaylorMade 球道木》首次发布于 Golf。",
+      "summaryZh": "五届大满贯得主在 TGL 第三赛季疑似更换陪伴多年的 M2 3-wood，转而使用泰勒梅 Qi4D 型号。",
       "publishedAt": "2026-12-29",
       "source": "Golf.com",
       "url": "https://golf.com/gear/fairway-woods/brooks-koepka-taylormade-3-wood-tgl/",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "22b0a5e58db5a6c13d067efcaef0d4aff91bc6e1b0fc551fcd869fd7f81258f4"
+        "checksum": "7d55c2ed4ab542e06f8b730c2a6778782109aa1965831b6d5306f66437f16202"
       },
-      "image": "gear/9c0e16ad5141.webp"
+      "image": "gear/9c0e16ad5141.webp",
+      "detailsZh": [
+        "TGL 于周日开启第三个赛季，布罗克斯·科普卡球包中的变化引发关注。其长期使用的泰勒梅 M2 Tour 3HL 曾助他斩获五项大满贯冠军，但此次疑似被泰勒梅 Qi4D 3-wood 取代。",
+        "早在十月，科普卡便已更换发球木。事实证明，这仅是更大规模装备调整的一部分。泰勒梅 PGA Tour 代表表示，团队自赛事以来持续合作，旨在根据球场条件提供多种选项。目前科普卡已拥有深受喜爱的迷你发球木及弱五号木、七号木等组合。",
+        "正如斯科蒂·谢弗勒的案例所示，高端球包的多重选择赋予了科普卡极大的灵活性，使其能针对每场赛事需求构建最佳配置。至于那支可靠的 M2 是否彻底退役仍有待观察，但其在二零二七年球包顶端的配置无疑值得持续关注。"
+      ]
     },
     {
       "id": "gear-5871d2b33e2e",
       "brand": "综合装备",
       "category": "ball",
       "categoryLabel": "高尔夫球",
-      "titleZh": "用这 15 个绝佳优惠为 2027 年储备高尔夫球",
+      "titleZh": "2027 年高尔夫球备货指南：十五款精选优惠型号盘点",
       "titleEn": "Stock Up On Golf Balls For 2027 With These 15 Excellent Deals",
-      "summaryZh": "我精选了一些最受欢迎的高尔夫球优惠，助您为 2027 年储备充足",
+      "summaryZh": "随着 2027 年新系列即将上市，零售商正清理库存并提供大量折扣，涵盖 Titleist、Srixon、Callaway 等品牌的多种型号供不同预算的球友选购。",
       "publishedAt": "2026-12-27",
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/buying-advice/stock-up-on-golf-balls-for-2027-with-these-15-excellent-deals",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "552e78d9bbba48208c99d1b2034f1777c3376baba6bb592698b39ca778e6a97d"
+        "checksum": "c0b5c075c1d3cc57f3649ddf0ba2e6f411d0953dbbc779f8a79bfc13c09e374c"
       },
-      "image": "gear/5871d2b33e2e.jpg"
+      "image": "gear/5871d2b33e2e.jpg",
+      "detailsZh": [
+        "每逢年底，许多高尔夫爱好者会利用新模型在 2027 年上市的契机进行大规模备货，此时零售商为了清理剩余库存往往会提供极具吸引力的折扣。这种购物习惯不仅能帮助球友一次性解决全年的用球需求，还能以较低的成本获取从顶级高端到高性价比的各种选择，确保在新的一年里拥有充足的装备支持。",
+        "在知名品牌方面，Titleist 提供了 Pro V1 Golf Balls 和 Pro V1x Golf Balls 两款经典型号，同时还有 AVX Aim Golf Balls 可供选择；Srixon 则推出了 Soft Feel Golf Balls、Q-Star Tour Golf Balls 以及 Z-Star 9 Golf Balls 系列；Callaway 的阵容包括 Chrome Tour 2026 Golf Balls、Chrome Tour X 2026 Golf Balls 和 Supersoft Golf Balls。",
+        "此外，其他品牌也推出了多款值得关注的产品，其中 TaylorMade 提供了 TP5x Golf Balls 和 Speedsoft Ink Golf Balls；Vice Golf 有 Pro White Golf Balls (Double Dozen)；Mizuno 推出 RB Max Golf Balls；Bridgestone 则提供 Tour B RX Golf Balls 以及 E9 Long Drive Golf Balls。"
+      ]
     },
     {
       "id": "gear-6e4a754fa9ba",
       "brand": "综合装备",
       "category": "tech",
       "categoryLabel": "高球电子",
-      "titleZh": "PGA Tour Superstore 教你用有限预算打造终极室内高尔夫模拟器",
+      "titleZh": "预算构建终极高尔夫模拟器",
       "titleEn": "Building the ultimate golf simulator on a budget with PGA Tour Superstore",
-      "summaryZh": "作者分享其作为高尔夫媒体人的工作日常，包括与球员及品牌代表交流球杆、检查装备包并前往各地采访。尽管工作充满乐趣，但频繁的差旅导致他长期无法陪伴家人，因此正考虑利用 PGA Tour Superstore 的资源在预算范围内搭建家庭模拟器以平衡生活与工作。",
+      "summaryZh": "利用 PGA Tour Superstore 的模拟室资源，评测者将车库改造为高性价比家庭模拟器，通过对比多款发射监测仪与投影方案，实现了从塑料球到真实击球的跨越。",
       "publishedAt": "2026-12-24",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791584/building-the-ultimate-golf-simulator-on-a-budget-with-pga-tour-superstore/",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "90cafc782db789dbbbd56c28396d951a9560bfbeecd2235fd2c4e43308c9da53"
+        "checksum": "0c7d6d4cdfae96e650e63dfed629eb6682d3624023344bfca9446e08f70b533a"
       },
-      "image": "gear/6e4a754fa9ba.jpg"
+      "image": "gear/6e4a754fa9ba.jpg",
+      "detailsZh": [
+        "评测者在车库内搭建了八英尺乘八英尺的击球围栏，距离墙壁约五英尺，保留了停车功能。房间高度近十英尺，对于身高六英尺二英寸的评测者而言，挥动一号木略显局促。由于空间深度达十八英尺，最终决定采用基于摄像头的发射监测仪而非雷达设备，以避免后方支架干扰击球轨迹与数据捕捉。",
+        "在 PGA Tour Superstore 的模拟室中，团队对 Foresight GC2、Bushnell Launch Pro、SkyTrak ST Pro 及 Garmin Approach R50 进行了实测。其中 GC3 因价格下调被选中升级，其支持户外测试的特性增加了灵活性。虽然入门级型号已具备足够能力，但额外杆面倾角与倒旋数据对于日常训练仍具价值，且部分设备无需投影幕布即可通过内置屏幕显示数据。",
+        "最终配置包含 GC3 发射监测仪、BenQ TH671ST 投影仪及二手电脑组件，总花费约七千八百美元。若选用初始预算内的 GC2 则总价约为五千五百美元，而 SkyTrak 或电视加球网方案可作为更经济的替代选择。该模拟器不仅用于提升技术，更为家庭提供了亲子互动空间，证明了在有限预算下构建专业级模拟环境的可行性。"
+      ]
     },
     {
       "id": "gear-5591ea2869c0",
       "brand": "多品牌",
       "category": "witb",
       "categoryLabel": "球员球包",
-      "titleZh": "2026 赛季收官装备：Ghost Golf Anyday Stand 与 Titleist 混编球包全解析",
+      "titleZh": "Club Junkie WITB 第 48 周：2026 年最后一款球手球包",
       "titleEn": "Club Junkie WITB, week 48: The final gamer bag of 2026!",
-      "summaryZh": "本周发布的“最终玩家”球包由 Ghost Golf Anyday Stand 一号木领衔，搭配 Ping G440 Max 及 Titleist GTS300、GTS2 系列球道木与铁杆。该配置融合了 Graphite Design Tour AD EK-6s Mini、Fujikura Ventus Red+ 7-S 等定制杆身，并选用 Mizuno Pro Fi Hi 挖起杆作为补充。",
+      "summaryZh": "该清单选用 Ghost Golf Anyday Stand 球包，搭配 Ping G440 Max 一号木与 Titleist GTS300 迷你一号木作为长杆组合。",
       "publishedAt": "2026-12-23",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791562/club-junkie-witb-week-48-the-final-gamer-bag-of-2026/",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "dbf45aebc41e68bbecddfe94fa5a663c409697e2836cf464d0fe7de6975edff1"
-      }
+        "checksum": "fd27240236b4ecabef00d6e83c9fafb785bc98add3825105d97d38d0eb100235"
+      },
+      "detailsZh": [
+        "长杆部分采用 Graphite Design Tour AD EK-6s 杆身的一号木 Ping G440 Max 10.5 度，以及 Fujikura Ventus Red+ 7-S 杆身的 Titleist GTS300 13.0 度迷你一号木和 Titleist GTS2 18.0 度五号木。",
+        "中短杆配置为 Fujikura Axiom 105s 杆身的 McLaren Series 3 五号铁至挖起杆，以及 Nippon Modus Tour 105s 杆身的 Titleist Vokey SM11 50.12F、56.14F 和 WedgeWorks 60A+ Star 三款挖起杆。",
+        "果岭装备与配件包含 TPT Pulse 60 杆身的 Kevin Burns 9306 2.0 推杆，以及 Titleist ProV1x 高尔夫球。"
+      ]
     },
     {
       "id": "gear-845a3abd9f06",
       "brand": "Graphite Design",
       "category": "shaft",
       "categoryLabel": "杆身",
-      "titleZh": "杆身实验：Graphite Design Tour AD VF 与 FI 孰优孰劣？",
+      "titleZh": "AD VF 与 AD FI 杆身实验：高尔夫球友探讨弹道调整方案",
       "titleEn": "AD VF vs AD FI experiment — GolfWRXers discuss",
-      "summaryZh": "GolfWRX 论坛用户 jph4387 发起了一项对比测试，计划同时使用 Graphite Design 的 Tour AD VF 和 Tour AD FI 两款杆身进行实战体验。尽管用户坦言自己可能有些过度思考，但仍希望集合社区智慧来评估这两款不同特性的杆身在表现上的差异。",
+      "summaryZh": "一位球友在 Titleist GTS3 系列木杆中尝试 Graphite Design Tour AD VF 杆身以优化弹道，现寻求关于是否切换至 AD FI 以提升容错率与发射角度的专业建议。",
       "publishedAt": "2026-12-23",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791030/ad-vf-vs-ad-fi-experiment-golfwrxers-discuss/",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "e8563e0a9a0c638dbe0ccf10985fa1527fc09266e77f3b2d0726199c3b284fa6"
-      }
+        "checksum": "86a0c44d8b53fb97227001974c5ed09e0e8de4acf15db9b48ef41fb7a01b2cd3"
+      },
+      "detailsZh": [
+        "发帖人此前使用 Ventus TR Blue Velo+ 杆身搭配 Titleist GTS3 系列的一号木、四号木及七号木以获取更高弹道，其挥杆速度介于 108 至 110 英里每小时，过渡节奏中等偏激进。现有配置中，一号木采用 AD VF-6x 并缩短半英寸，实际倾角为 9.25 度且面角微开；四号木使用未削切的 AD VF-7x；七号木则搭配削切一英寸的 AD VF-8x。",
+        "尽管当前杆身组合成功控制了倒旋速率，但球友认为发射角度被过度压低，导致飞行高度不足。他倾向于保留 AD VF 系列的手感，同时希望寻找更具容错性且能略微提升弹道的替代方案，以维持整轮比赛中后期的击球稳定性。目前尚未测试 Graphite Design Tour AD FI 杆身，正考虑是否将其引入木杆配置中。",
+        "针对如何开始实验，发帖人提出了多个假设方向，包括减少一号木的削切长度、保持现有 VF 杆身但尝试不同削切方案，或直接将 AD VF-5x 用于一号木。此外，他也询问是否应在木杆中全面试用 AD FI 杆身并采用标准削切方式，以平衡发射角度与倒旋表现。"
+      ]
     },
     {
       "id": "gear-ed54a2df4831",
       "brand": "多品牌",
       "category": "witb",
       "categoryLabel": "球员球包",
-      "titleZh": "Qass Singh 2026 冬令装备清单：Callaway 一号木领衔，Srixon 铁杆与挖起杆成核心",
+      "titleZh": "Qass Singh 2026 年 12 月球杆配置",
       "titleEn": "Qass Singh WITB 2026 (December)",
-      "summaryZh": "职业球手 Qass Singh 公布了其 2026 年 12 月的球包配置，选用 Callaway Elyte 作为主备一号木，并搭配 Srixon ZXi RKT 及 ZX7 铁杆组。整套装备以 Fujikura Atmos 系列杆身为主，辅以 Ping G425 混合杆，展现了其在冬季赛事中的选杆策略。",
+      "summaryZh": "Callaway Elyte 一号木搭配 Fujikura Atmos 杆身，Srixon ZX7 铁杆组与 L.A.B. Golf DF3 推杆构成核心装备。",
       "publishedAt": "2026-12-23",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791381/qass-singh-witb-2026-december/",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "a9d0220733af7f7041c5b00f3935dc2b7e13af824daa76d54a253ed8b5a6ffd5"
+        "checksum": "03800fdc1f629294e9192369c2d2fc37c380033a97aa8f89ae7c17de064989d6"
       },
-      "image": "gear/ed54a2df4831.jpg"
+      "image": "gear/ed54a2df4831.jpg",
+      "detailsZh": [
+        "长杆部分采用 Callaway Elyte 型号为 8.5 度调至 7.5 度的杆头并搭配 Srixon ZXi RKT 9 度球头，杆身选用 Fujikura Atmos Tour Spec Black 5TX，迷你一号木则是 Srixon ZXi LS Mini 13.5 度配合 Fujikura Ventus Black 7 X 杆身。",
+        "中短杆配置包含 Ping G425 17 度混合杆搭配 Fujikura Atmos HB Tour Spec Black 9X 杆身，铁杆组为 Srixon ZX7 4 号至 PW 号均使用 Nippon Shaft N.S. PRO Modus3 Tour105 X 杆身，挖起杆选用 Srixon ZX7 51 度。",
+        "果岭装备方面配备 L.A.B. Golf DF3 推杆，握把采用 Lamkin UTx Midsize 型号。"
+      ]
     },
     {
       "id": "gear-e2e68d7ff146",
       "brand": "综合装备",
       "category": "driver",
       "categoryLabel": "一号木",
-      "titleZh": "一号木击球点实测：不同部位误击对距离与精准度的影响远超预期",
+      "titleZh": "实测高尔夫球杆甜区：高趾与中上区表现最佳",
       "titleEn": "What Is The Best Driver Mishit? We Tested Every Part Of The Clubface To Find Out",
-      "summaryZh": "我们前往性能实验室，对一号木杆面各个区域进行逐一测试，以评估误击位置对击球距离和准确性的具体影响。测试结果令人意外……",
+      "summaryZh": "测试发现现代一号木中心区域仍最理想，但高区与趾部因齿轮效应能有效降低倒旋并提升弹道，适合右曲球友。",
       "publishedAt": "2026-12-23",
       "source": "Golf Monthly",
       "url": "https://www.golfmonthly.com/features/what-is-the-best-driver-mishit-we-tested-every-part-of-the-clubface-to-find-out",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "6c02c838f7f9e21b6f0ccdf687e84dc7d3e293a413634dde6f3b65d4b87bcfe1"
+        "checksum": "46a7c2495b28905f3c2f4fadd5246833ed6943f18d1197ee9377012e1a52aa2e"
       },
-      "image": "gear/e2e68d7ff146.jpg"
+      "image": "gear/e2e68d7ff146.jpg",
+      "detailsZh": [
+        "研究团队使用 Foresight Sports QuadMax 发射监测仪对定制适配的 TaylorMade Qi4D 一木进行了全面评估。为了精确映射击球位置与数据的关系，研究人员将杆面划分为九宫格区域，并完成了超过六十次覆盖所有区域的击球测试。该过程详细记录了每次击球的球速、旋转率、飞行距离及散布情况，旨在揭示现代驱动杆在整个杆面上的实际行为模式以及偏离甜区是否能在特定区域带来额外收益。",
+        "实测数据表明中心击球依然统治着总距离与综合表现，并未发现故意偏离中心能持续优于纯中心击球的秘密漏洞。然而高中部区域的单轮飞行距离达到了全场最高的 264 码。紧随中心与高中部之后的是高趾区域，其击球仅比中心少 3 码，证明现代杆面在轻微偏高且偏向边缘时能极好地保护距离。相比之下，低趾区域虽然产生了测试中最快的球速，但同时也带来了最高的旋转率，导致空中表现被抵消，无法匹配中心或高趾的飞行距离。",
+        "杆跟区域的表现则与杆趾形成鲜明对比，成为距离表现最差的区域。特别是低杆跟击球，其飞行高度明显较低，距离下降曲线陡峭且球速迟缓。虽然杆跟击球并非完全无用，但在追求最大化码数时绝非理想选择。击球位置通过齿轮效应显著改变了球的飞行形态，杆趾击球促使杆面在撞击时略微开放，促进右向左的画弧轨迹并降低旋转；而杆跟击球则使杆面闭合，导致左向右的切出或切片轨迹及更低的发射角度。"
+      ]
     },
     {
       "id": "gear-39330aa774c6",
       "brand": "多品牌",
       "category": "witb",
       "categoryLabel": "球员球包",
-      "titleZh": "大卫·杜瓦尔 PNC 冠军制胜装备：罕见 8.5 度一号木搭配 Ventus TR Blue",
+      "titleZh": "BK 装备解析：大卫·杜瓦尔的 PNC 锦标赛夺冠球包",
       "titleEn": "BK’s Breakdowns: David Duval’s winning WITB, 2026 PNC Championship",
-      "summaryZh": "David Duval 在 2026 PNC Championship 夺冠时使用了 Callaway Elyte Triple Diamond Max 一号木，该型号仅提供 8.5 度和 10.5 度两种 loft，其中 8.5 度仅面向职业球员发售。其杆身选用 Fujikura Ventus TR Blue 6 X，并安装在 D/S  hosel 位置。",
+      "summaryZh": "前美巡名将大卫·杜瓦尔在 2026 年 PNC 锦标赛中使用的全套球具配置，涵盖从定制杆面角度的一号木到独特的握把选择。",
       "publishedAt": "2026-12-22",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791551/bks-breakdowns-david-duvals-winning-witb-2026-pnc-championship/",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "2e3f9a1726abd98044f0a18e3307937a1390a0b5ab9ea04449a1a990763e12d8"
-      }
+        "checksum": "d170b805544a0b81489e2504d4c406d00500433ebf720bcc51b7f1b9f327add1"
+      },
+      "detailsZh": [
+        "一号木为 Callaway Elyte Triple Diamond Max（8.5 度），杆身为 Fujikura Ventus TR Blue 6 X；三木为 Callaway Quantum Ti（15 度），杆身为 Fujikura Ventus Black 7 X。",
+        "多用途铁杆为 Callaway Apex UT（18 度），杆身为 True Temper Dynamic Gold 120 Tour Issue S400；4 号至 pitching wedge 铁杆为 Callaway Apex CB，杆身均为 True Temper Dynamic Gold 120 Tour Issue S400。",
+        "挖起杆方面，50 度与 54 度型号使用 True Temper Dynamic Gold 120 Tour Issue S400 杆身，56 度型号则升级为 True Temper Dynamic Gold 120 Tour Issue X100；推杆为 Odyssey Ai-ONE Rossie DB，握把为 Golf Pride V55 Cord，用球为 Callaway Chrome Tour。"
+      ]
     },
     {
       "id": "gear-3111db932410",
       "brand": "Mizuno",
       "category": "iron",
       "categoryLabel": "铁杆",
-      "titleZh": "美津浓 S-4 首战哈伯港：球友告别低旋转 Srixon ZXi7 的实战初体验",
+      "titleZh": "美津浓 S-4 首战 Harbor Town：球友详解换杆经过与球场实测表现",
       "titleEn": "Mizuno S-4 first round @ Harbor Town (review) — GolfWRXers discuss",
-      "summaryZh": "GolfWRX 论坛成员分享了在哈伯港（Harbor Town）使用新购的美津浓 Pro S-4 铁杆组完成首轮比赛的经历。该球友表示因厌倦了与低旋转特性的 Srixon ZXi7 球难以配合，遂在希尔顿黑德度假期间购入 S-4 进行测试。",
+      "summaryZh": "一位高尔夫爱好者因厌倦 ZXi7 低倒旋问题而购入 Mizuno Pro S-4，在 Harbor Town 球场验证其卓越性能。",
       "publishedAt": "2026-12-22",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791203/mizuno-s-4-first-round-harbor-town-review-golfwrxers-discuss/",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "0da0d8b3be4d7dcc9edb648332f7b03eab9283b5ce0e61fe61d62548020338dd"
-      }
+        "checksum": "2d8a88c976aa8f39a9593cf0d81239763c9e63aaf69780b6ae3268ebfa06ae6f"
+      },
+      "detailsZh": [
+        "博主因对前代 ZXi7 铁杆在距离一致性、接触质量及倒旋不足方面感到不满，遂于度假期间在海顿头购入配备同规格杆身的美津浓 S-4。首次模拟击球时，尽管外界常提及该系列存在偏移量问题，但博主实际挥杆中并未察觉此干扰，且其固有的左曲倾向未造成困扰，整体手感与塑形效果均符合预期。",
+        "周六遭遇恶劣天气条件下，博主在练习场初步感受新杆表现良好，但受限于击球垫环境难以全面评估。随后在海滨小镇进行的正式轮次中，该套铁杆展现出近乎完美的性能，其飞行轨迹与倒旋数据完美契合该球场狭小的果岭需求，即便从长草区或一割草层击出的球仍能保持稳定的旋转与滚动路线。",
+        "针对新推出的底纹设计，博主评价其为完美解决方案。面对海滨小镇狭窄且地下为沙质的球道，该底纹实现了无卡滞、无拖拽的流畅滑过效果，这种体验同样出色，综合表现令博主将其列为多年来的最爱铁杆，成功通过了在困难球场攻果岭的终极考验。"
+      ]
     },
     {
       "id": "gear-65df79a79737",
       "brand": "多品牌",
       "category": "witb",
       "categoryLabel": "球员球包",
-      "titleZh": "丹尼尔·特雷维诺 2026 年一号木至挖起杆装备清单",
+      "titleZh": "Daniel Trevino 2026 年 12 月球包器材清单",
       "titleEn": "Daniel Trevino WITB 2026 (December)",
-      "summaryZh": "职业球手丹尼尔·特雷维诺公布了其 2026 年 12 月的球杆配置，在驱动区混合使用了 Ping G440 K 与 Callaway Elyte Mini，并在铁杆组搭配了 Titleist TSR2。整套装备的杆身均经过精心定制，涵盖 UST Mamiya LIN-Q PowerCore Red 6X、ATTAS CoooL 6X 以及 Fujikura Ventus HB Blue 9 等多种规格。",
+      "summaryZh": "Daniel Trevino 选用 Ping G440 K 一号木与 Callaway Elyte Mini 迷你一号木作为开球装备。",
       "publishedAt": "2026-12-22",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791317/daniel-trevino-witb-2026-december/",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "382de60384a97fbdce73f3b1ebe98691f527b29eb6cf83e25fedb7857e7a4694"
+        "checksum": "d7049890e016b889379e201a1cf951ede86ff0c0f5274dc2bace2f66dc1cfeb5"
       },
-      "image": "gear/65df79a79737.jpg"
+      "image": "gear/65df79a79737.jpg",
+      "detailsZh": [
+        "长杆部分配置了 Ping G440 K 10.5 度的一号木搭配 UST Mamiya LIN-Q PowerCore Red 6X 杆身，以及 Callaway Elyte Mini 11.5 度调至 13.5 度的迷你一号木使用 UST Mamiya ATTAS CoooL 6X 杆身，球道木为 Ping G440 LST 19 度搭配 Fujikura Ventus Red 6 S 杆身。",
+        "中短杆方面混合杆包含 Ping G440 23 度和 30 度型号配 Fujikura Ventus HB Blue 9 S 杆身、Titleist TSR2 24 度配 SureFit D4 设置及 Fujikura Ventus HB Blue 9 X 杆身，铁杆为 Callaway X Forged 7 号至 9 号使用 Project X Red Rifle 110g 杆身。",
+        "果岭装备与配件由 Artisan Golf 47、51、55、59 度挖起杆组成，其中 47 度配 Project X Red Rifle 110g 杆身、51 至 59 度配 True Temper Dynamic Gold Tour Issue S400 杆身，推杆为 Toulon Golf Monaco H1，握把选用 Golf Pride V55 Cord。"
+      ]
     },
     {
       "id": "gear-8795a554c724",
       "brand": "多品牌",
       "category": "witb",
       "categoryLabel": "球员球包",
-      "titleZh": "约翰·戴利二世 2026 年球包配置揭晓，TaylorMade 与 Fujikura 再度携手",
+      "titleZh": "约翰·戴利二世 2026 年 12 月球杆清单",
       "titleEn": "John Daly II WITB 2026 (December)",
-      "summaryZh": "职业高尔夫球手约翰·戴利二世公布了其 2026 年 12 月的装备清单（WITB），全套杆头由 TaylorMade 提供，杆身则主要选用 Fujikura Ventus 系列。该配置涵盖了一号木、球道木、铁杆及挖起杆等核心装备，展现了其对特定型号与杆身特性的偏好。",
+      "summaryZh": "约翰·戴利二世的长杆选用泰勒梅 Qi4D 与迷你一号木，中短杆搭配 P·7CB、P·7MB 及 MG5 挖起杆。",
       "publishedAt": "2026-12-22",
       "source": "GolfWRX",
       "url": "https://golfwrx.com/791365/john-daly-ii-witb-2026-december/",
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "e83ada2be02b6a717395633b6107746e9ae5954561540371d0ed95b12a59a08d"
+        "checksum": "9eb5bbddce6ce65afdec44c8d24489141eb46e9ef2dde9d2d51a6c6a0782135a"
       },
-      "image": "gear/8795a554c724.jpg"
+      "image": "gear/8795a554c724.jpg",
+      "detailsZh": [
+        "长杆部分配置为 TaylorMade R7 Quad 迷你一号木，杆面角度设定为 13.5 度并安装 Fujikura Ventus Black 8 X 杆身，以及 TaylorMade Qi4D 一号木，其杆面角度为 9 度且搭配 Fujikura Ventus Blue 7 X 杆身。",
+        "中短杆部分包含 TaylorMade P·UDI 多用途铁杆，标称角度 20 度并选用 Fujikura Ventus HB Red 9 X 杆身，铁杆组由 TaylorMade P·7CB 的 4 号至 6 号杆与 TaylorMade P·7MB 的 7 号至 9 号杆组成，这些杆头均安装 Project X Rifle 6.5 杆身。",
+        "果岭装备方面，挖起杆选用 TaylorMade MG5，具体型号涵盖 46 度 SB-09、50 度 SB-09、54 度 SB-12 以及 60 度 SC-09，这些挖起杆统一使用 True Temper Dynamic Gold Tour Issue S400 杆身，推杆为 TaylorMade Spider Tour X。"
+      ]
     }
   ]
 }

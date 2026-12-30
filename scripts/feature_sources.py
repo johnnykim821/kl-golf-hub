@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 AGENT = 'KLFairway/1.0 (https://johnnykim821.github.io/kl-golf-hub/)'
 HOSTS = ('bbc.com', 'bbc.co.uk', 'espn.com', 'skysports.com', 'golf.com', 'golfmonthly.com',
-         'golfwrx.com', 'mygolfspy.com', 'en.wikipedia.org', 'wikimedia.org', 'pgatour.com',
+         'golfwrx.com', 'mygolfspy.com', 'nationalclubgolfer.com', 'en.wikipedia.org', 'wikimedia.org', 'pgatour.com',
          'lpga.com', 'theopen.com', 'usga.org', 'onthisday.com', 'tigerwoods.com')
 
 

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Briefcase,
+  ChevronRight,
   ExternalLink,
   Filter,
   Search,
@@ -62,6 +63,7 @@ import {
   TechProductVisual,
 } from './GearProductVisual';
 import { acquireDesktopScrollLock } from '../utils/scrollLock';
+import { GearStory } from './GearStory';
 import { ChannelTabs, ChannelDialog } from './ChannelControls';
 
 interface DynamicGearRelease {
@@ -72,6 +74,7 @@ interface DynamicGearRelease {
   titleZh: string;
   titleEn: string;
   summaryZh: string;
+  detailsZh?: string[];
   publishedAt: string;
   source: string;
   url: string;
@@ -210,6 +213,7 @@ export function GearEncyclopediaSection({
   const [techYear, setTechYear] = useState<number | 'ALL' | 'CLASSIC'>('ALL');
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [story, setStory] = useState<DynamicGearRelease | null>(null);
   const [showAllReleases, setShowAllReleases] = useState(false);
 
   const [activeClub, setActiveClub] = useState<CatalogClub | null>(null);
@@ -502,7 +506,7 @@ export function GearEncyclopediaSection({
               return (
                 <article
                   key={item.id}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 focus-within:ring-2 focus-within:ring-emerald-700 bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
                 >
                   <div className="relative h-36 w-full overflow-hidden bg-gradient-to-br from-slate-800 to-emerald-950">
                     {imgSrc ? (
@@ -546,21 +550,29 @@ export function GearEncyclopediaSection({
                     </p>
                     <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px]">
                       <span className="font-medium text-slate-400">{item.source}</span>
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-bold text-emerald-700 hover:text-emerald-900"
+                      <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        aria-label={'阅读全文 · ' + item.titleZh}
+                        onClick={() => setStory(item)}
+                        className="inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-emerald-700 after:absolute after:inset-0 hover:text-emerald-900"
                       >
-                        查看原文
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
+                        阅读全文
+                        <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
                     </div>
                   </div>
                 </article>
               );
             })}
           </div>
+          {story && (
+            <GearStory
+              item={story}
+              photo={failedReleaseImgs[story.id] ? null : resolveLocalAsset(story.image)}
+              onClose={() => setStory(null)}
+            />
+          )}
         </section>
       )}
 

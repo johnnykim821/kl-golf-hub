@@ -10,6 +10,7 @@ import time
 import urllib.request
 
 from content_quality import local_translation, unique
+from update_gear_releases import valid_details
 
 ROOT = Path(__file__).resolve().parents[1]
 MYT = dt.timezone(dt.timedelta(hours=8))
@@ -40,6 +41,8 @@ def issues(root, today, grace=0):
             if len({r['url'] for r in rows}) < len(rows) or len(unique(rows)) < len(rows):
                 errors.append(f'{name} 存在重复报道')
             for i, row in enumerate(rows, 1):
+                if name == 'gearReleasesDynamic' and not valid_details(row.get('detailsZh')):
+                    errors.append(f'{name} 第 {i} 条装备详读缺失或不完整')
                 if not local_translation(row):
                     errors.append(f'{name} 第 {i} 条本机翻译记录缺失、内容被修改或译文不完整')
                 if not row['url'].startswith(('https://', 'http://')):

@@ -15,6 +15,9 @@ import update_news as news
 import update_player_profiles as profiles
 
 
+BODY = [str(i) + '模拟数据用于验证正文与缓存。' * 5 for i in range(3)]
+
+
 def story(headline, n=0):
     return dict(id=str(n), titleEn=headline, titleZh='装备测试', summaryZh='新品已正式公布。',
                 url=f'https://example.org/story/{n}', publishedAt='2026-12-23', category='PGA')
@@ -66,6 +69,39 @@ class ContentTest(unittest.TestCase):
             self.assertEqual(len(rows), 4)
             self.assertEqual(rows[0], dict(category='一号木', club='Demo (9°)', shaft='A'))
 
+    def test_gear_source_and_story(self):
+        page = ('<p>Earlier story</p><div id="mvp-content-main"><p>Driver: Demo</p>'
+                '<p>Shaft: A</p><aside><p>Ad here</p></aside><p>Driver: Demo</p>'
+                '<p>Subscribe now</p></div><div id="mvp-content-bot"><p>Next article</p>')
+        self.assertEqual(gear.extract_release(page), 'Driver: Demo\nShaft: A')
+        widget = '<aside data-hawk-json="{&quot;modelName&quot;:&quot;Demo 7&quot;}"></aside>'
+        self.assertIn('Demo 7', gear.extract_release(widget))
+        with patch.object(gear, 'read', side_effect=OSError):
+            self.assertEqual(gear.release_text(dict(url='unused', feedBody='feed')), 'feed')
+        self.assertFalse(gear.valid_details([BODY[0]] * 3))
+        self.assertFalse(gear.valid_details(BODY[:2]))
+        args = ('Demo', 'Source text ' * 25, 'Demo', 'fixture')
+        data = dict(titleZh='装备测试', summaryZh='新品已正式公布。', detailsZh=BODY)
+        with patch.object(gear, 'generate_local', return_value=json.dumps(data)) as model:
+            self.assertEqual(gear.translate_with_ollama(*args)[2], BODY)
+            model.return_value = json.dumps({**data, 'titleZh': '装备测试 2027'})
+            self.assertIsNone(gear.translate_with_ollama(*args))
+            model.return_value = json.dumps({**data, 'titleZh': '挖起杆测试'})
+            self.assertIsNone(gear.translate_with_ollama(*args))
+
+    def test_gear_backfill(self):
+        items = ''.join(f'<item><title>{name} iron</title><link>https://example.org/{name}</link></item>'
+                        for name in ('First', 'Second'))
+        xml = f'<rss>{items}</rss>'.encode()
+        with tempfile.TemporaryDirectory() as folder, patch.object(gear, 'fetch_bytes', return_value=xml), \
+             patch.object(gear, 'OUTPUT_JSON', Path(folder)/'gear.json'), \
+             patch.object(sys, 'argv', ['gear', '--use-ollama', '--max-items', '1']), \
+             patch.object(gear, 'translate_with_ollama', side_effect=[None, None, ('铁杆评测', '试打最新款铁杆。', BODY)]):
+            self.assertEqual(gear.main(), 0)
+            result = json.loads(gear.OUTPUT_JSON.read_text())['items']
+            self.assertEqual(len(result), 1)
+            self.assertEqual(result[0]['detailsZh'], BODY)
+
     def test_gear_retry_and_no_overwrite(self):
         xml = b'<rss><item><title>Iron review</title><link>https://example.org/demo</link></item></rss>'
         with tempfile.TemporaryDirectory() as folder, patch.object(gear,'fetch_bytes',return_value=xml), \
@@ -76,7 +112,7 @@ class ContentTest(unittest.TestCase):
                 self.assertNotEqual(gear.main(), 0)
                 self.assertEqual(model.call_count, 2)
                 self.assertEqual(gear.OUTPUT_JSON.read_text(),'{"items":[]}')
-            with patch.object(gear,'translate_with_ollama',side_effect=[None, ('铁杆评测','试打最新款铁杆。')]):
+            with patch.object(gear,'translate_with_ollama',side_effect=[None, ('铁杆评测','试打最新款铁杆。', BODY)]):
                 self.assertEqual(gear.main(), 0)
             saved = gear.OUTPUT_JSON.read_bytes()
             with patch.object(sys,'argv',['gear']):
@@ -118,14 +154,19 @@ class ContentTest(unittest.TestCase):
              patch.object(gear, 'OUTPUT_JSON', Path(folder)/'gear.json'), \
              patch.object(sys, 'argv', ['gear', '--use-ollama', '--max-items', '1']):
             row = {**story('Demo WITB'), 'category': 'witb'}
+            row['translation'] = quality.translation_record(row, 'fixture')
             gear.OUTPUT_JSON.write_text(json.dumps({'items': [row]}))
-            fixture = (row['titleZh'], row['summaryZh'])
+            fixture = (row['titleZh'], row['summaryZh'], BODY)
             with patch.object(gear, 'translate_with_ollama', return_value=fixture) as call:
                 self.assertEqual(gear.main(), 0)
                 call.assert_called_once()
                 fresh = json.loads(gear.OUTPUT_JSON.read_text())['items'][0]
+                self.assertEqual(fresh['detailsZh'], BODY)
                 self.assertTrue(quality.local_translation(fresh))
-                self.assertEqual(gear.main(), 0)
+                self.assertFalse(quality.local_translation({**fresh, 'detailsZh': BODY[::-1]}))
+                with patch.object(gear, 'read') as fetch:
+                    self.assertEqual(gear.main(), 0)
+                    fetch.assert_not_called()
                 call.assert_called_once()
 
     def test_news_failure_preserves_edition(self):
@@ -147,6 +188,7 @@ class ContentTest(unittest.TestCase):
             data.mkdir(parents=True)
             items = [story(f'Model {i}', i) for i in range(6)]
             for row in items:
+                row['detailsZh'] = BODY
                 row["translation"] = quality.translation_record(row, "fixture")
             scores = [dict(player=str(i)) for i in range(100)]
             def write(name, **payload):
@@ -156,6 +198,10 @@ class ContentTest(unittest.TestCase):
             write('gearReleasesDynamic',items=items)
             self.assertFalse(audit.issues(root,dt.date(2026,12,24)))
             self.assertEqual(len(audit.issues(root,dt.date(2026,12,25))),3)
+            missing = {key: value for key, value in items[0].items() if key != 'detailsZh'}
+            missing['translation'] = quality.translation_record(missing, 'fixture')
+            write('gearReleasesDynamic', items=[missing, *items[1:]])
+            self.assertIn('装备详读', audit.issues(root, dt.date(2026,12,24))[0])
             items[5]['summaryZh']='English only'
             write('gearReleasesDynamic',items=items)
             self.assertIn('第 6 条',audit.issues(root,dt.date(2026,12,24))[0])

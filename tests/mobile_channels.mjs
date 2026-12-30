@@ -12,6 +12,7 @@ const { outputFiles } = await build({
       export { NewsSection } from './src/components/NewsSection';
       export { RankingsSection } from './src/components/RankingsSection';
       export { CoursesSection } from './src/components/CoursesSection';
+      export { GearStory } from './src/components/GearStory';
       export { GearEncyclopediaSection } from './src/components/GearEncyclopediaSection';
       export { BukitJalilSection } from './src/components/BukitJalilSection';
       export { GolfGameSection } from './src/components/GolfGameSection';
@@ -56,6 +57,14 @@ const indoor = render('RankingsSection', { data:api.tours, indoor:true, onNaviga
 assert.match(indoor, /赛事频道.*aria-pressed="true"[^>]*>室内模拟.*世界排名.*GOLFZON.*TGL/s);
 assert.doesNotMatch(indoor,/巡回赛内容|rankings-sec-live/);
 assert.doesNotMatch(tours, /搜索世界排名|id="rankings-sec-standings"/);
+const release = { titleZh: '样例', summaryZh: '摘要', detailsZh: ['第一段', '第二段', '第三段'],
+  brand: 'Demo', categoryLabel: '分类', publishedAt: '2026-12-30', source: '来源站', url: 'https://example.org/' };
+const story = render('GearStory', { item: release, photo: null, onClose() {} });
+assert.match(story, /<dialog.*样例.*摘要.*装备详读.*第一段.*第二段.*第三段.*来源站.*查看原文/s);
+assert.ok(story.includes('href="https://example.org/"'));
+assert.doesNotMatch(render('GearStory', {
+  item: { ...release, detailsZh: undefined, url: 'javascript:bad' }, photo: null, onClose() {},
+}), /装备详读|查看原文|javascript:/);
 const gear = render('GearEncyclopediaSection', { onOpenBag() {} });
 assert.match(gear, /球具装备百科.*球友球包/s);
 assert.match(
