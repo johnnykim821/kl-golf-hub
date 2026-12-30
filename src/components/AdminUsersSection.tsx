@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ShieldAlert,
   RefreshCw,
@@ -9,8 +9,8 @@ import {
   CheckCircle2,
   AlertCircle,
   Crown,
-  X,
 } from 'lucide-react';
+import { ScoreDialog } from './ScoreDialog';
 import type { AuthUser, CoreMemberId, StorageMode } from '../types';
 import {
   CORE_SQUAD_OPTIONS,
@@ -44,6 +44,87 @@ function formatDateTime(iso?: string): string {
   }
 }
 
+function PasswordResetDialog({ user, onDismiss }: { user: AuthUser; onDismiss: () => void }) {
+  const input = useRef<HTMLInputElement>(null);
+  const done = useRef<HTMLButtonElement>(null);
+  const [status, setStatus] = useState<'editing' | 'saving' | 'saved'>('editing');
+  const [error, setError] = useState('');
+  const [visible, setVisible] = useState(false);
+  const busy = status === 'saving';
+
+  useEffect(() => {
+    if (status === 'editing') input.current?.focus();
+    if (status === 'saved') done.current?.focus();
+  }, [status]);
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (status !== 'editing' || !input.current) return;
+    setError('');
+    setVisible(false);
+    setStatus('saving');
+    try {
+      await adminResetUserPassword(user.id, input.current.value);
+      setStatus('saved');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '重置密码失败，请重试');
+      setStatus('editing');
+    }
+  };
+
+  return (
+    <ScoreDialog title="重置密码" busy={busy} onDismiss={onDismiss}>
+      <p className="mb-4 break-all text-sm font-bold text-[#0E3B2B]">账号 @{user.username}</p>
+      {status === 'saved' ? (
+        <>
+          <p role="status" className="flex items-start gap-2 text-sm text-emerald-800">
+            <CheckCircle2 className="size-5 shrink-0" />
+            密码已重置，请让该球友使用新密码重新登录。
+          </p>
+          <button ref={done} type="button" onClick={onDismiss}
+            className="mt-5 min-h-11 w-full cursor-pointer rounded-xl bg-[#0E3B2B] text-sm font-bold text-white">
+            完成
+          </button>
+        </>
+      ) : (
+        <form onSubmit={submit} className="space-y-4">
+          <label className="block text-sm font-semibold text-[#0E3B2B]">
+            新密码（至少 4 位）
+            <input
+              ref={input}
+              type={visible ? 'text' : 'password'}
+              required
+              minLength={4}
+              autoComplete="new-password"
+              autoCapitalize="none"
+              spellCheck={false}
+              disabled={busy}
+              onChange={() => setError('')}
+              className="mt-2 block w-full rounded-xl border border-[#14533C]/30 px-3 py-2.5 text-base outline-none focus:border-[#0E3B2B] focus:ring-1 focus:ring-[#0E3B2B]"
+            />
+          </label>
+          <label className="flex w-fit cursor-pointer items-center gap-2 text-sm">
+            <input type="checkbox" checked={visible} disabled={busy}
+              onChange={e => setVisible(e.target.checked)} className="size-4 accent-[#0E3B2B]" />
+            显示新密码
+          </label>
+          {error && <p role="alert" className="break-words text-sm text-rose-800">{error}</p>}
+          <div className="flex gap-2 text-sm font-bold">
+            <button type="button" disabled={busy} onClick={onDismiss}
+              className="min-h-11 cursor-pointer rounded-xl border border-slate-300 px-4 disabled:opacity-60">
+              取消
+            </button>
+            <button type="submit" disabled={busy}
+              className="min-h-11 flex-1 cursor-pointer rounded-xl bg-[#0E3B2B] text-white hover:bg-[#14533C] disabled:opacity-60">
+              {busy ? '正在重置…' : '确认重置密码'}
+            </button>
+          </div>
+        </form>
+      )}
+    </ScoreDialog>
+  );
+}
+
 export function AdminUsersSection({
   currentUser,
   storageMode,
@@ -55,9 +136,7 @@ export function AdminUsersSection({
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
-  // Inline password reset modal/row state
   const [resetTarget, setResetTarget] = useState<AuthUser | null>(null);
-  const [newPassword, setNewPassword] = useState('');
 
   const isAdmin = currentUser?.squadMemberId === 'jmh';
 
@@ -133,23 +212,6 @@ export function AdminUsersSection({
       flash(`已删除用户 @${user.username}${extra}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : '删除用户失败');
-    } finally {
-      setBusyUserId(null);
-    }
-  };
-
-  const handleResetPasswordSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!resetTarget) return;
-    setBusyUserId(resetTarget.id);
-    setError(null);
-    try {
-      await adminResetUserPassword(resetTarget.id, newPassword);
-      flash(`已为 @${resetTarget.username} 重置登录密码（对方需用新密码重新登录）`);
-      setResetTarget(null);
-      setNewPassword('');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : '重置密码失败');
     } finally {
       setBusyUserId(null);
     }
@@ -258,47 +320,8 @@ export function AdminUsersSection({
         </div>
       </div>
 
-      {/* Inline Reset Password Bar */}
       {resetTarget && (
-        <form
-          onSubmit={handleResetPasswordSubmit}
-          className="rounded-2xl border border-[#C59B42] bg-[#FAF7EE] p-4 shadow-sm"
-        >
-          <div className="flex items-center justify-between">
-            <h3 className="flex items-center gap-1.5 text-sm font-bold text-[#0E3B2B]">
-              <KeyRound className="h-4 w-4 text-[#C59B42]" />
-              为用户 @{resetTarget.username} 重置登录密码
-            </h3>
-            <button
-              type="button"
-              onClick={() => {
-                setResetTarget(null);
-                setNewPassword('');
-              }}
-              className="cursor-pointer text-[#5B6E64] hover:text-[#0E3B2B]"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-            <input
-              type="text"
-              required
-              minLength={4}
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="输入新密码（至少 4 位，重置后告诉该球友即可）"
-              className="flex-1 rounded-xl border border-[#14533C]/20 bg-white px-3 py-2 text-xs outline-none focus:border-[#0E3B2B]"
-            />
-            <button
-              type="submit"
-              disabled={busyUserId === resetTarget.id}
-              className="cursor-pointer rounded-xl bg-[#0E3B2B] px-4 py-2 text-xs font-bold text-[#E5C16C] hover:bg-[#14533C] disabled:opacity-60"
-            >
-              确认重置密码
-            </button>
-          </div>
-        </form>
+        <PasswordResetDialog user={resetTarget} onDismiss={() => setResetTarget(null)} />
       )}
 
       {/* Registered Users Table / List */}
@@ -406,10 +429,8 @@ export function AdminUsersSection({
                       <button
                         type="button"
                         disabled={isBusy}
-                        onClick={() => {
-                          setResetTarget(u);
-                          setNewPassword('');
-                        }}
+                        aria-haspopup="dialog"
+                        onClick={() => setResetTarget(u)}
                         className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#14533C]/20 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0E3B2B] transition hover:bg-[#E8F0EC] disabled:opacity-50"
                       >
                         <KeyRound className="h-3.5 w-3.5 text-[#C59B42]" />
