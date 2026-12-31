@@ -1,7 +1,267 @@
 {
-  "updatedAt": "2026-12-31 06:32 MYT",
+  "updatedAt": "2027-01-01 06:32 MYT",
   "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
+    {
+      "id": "rss-86f6fcf71a9e",
+      "category": "PGA",
+      "titleEn": "3 dramatic scenes I'll remember from the 2026 pro golf season",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-31",
+      "url": "https://golf.com/news/2026-most-dramatic-golf-scenes/",
+      "titleZh": "2026 职业高尔夫赛季中令人难忘的三个戏剧性瞬间",
+      "summaryZh": "文章回顾了 2026 年职业高尔夫赛季的三个关键场景：贾斯汀·罗斯在 Augusta National 错失冠军、内莉·科达在美国女子公开赛最后一洞惊险保帕获胜，以及加里·伍德兰在休斯顿的顽强表现。",
+      "keyTakeaway": "高尔夫是毫厘之争，职业生涯常因草皮风向或一次推杆而改变，唯有坚韧不拔才能在逆境中重获机会。",
+      "detailsZh": [
+        "贾斯汀·罗斯在周日下午站在奥古斯塔国家俱乐部第 11 号球道时，以低于标准杆 12 杆领先两杆夺冠在望。这位 45 岁的前世界第一、去年大师赛亚军，正准备穿上绿夹克，但随后出现了一系列战术失误导致丢冠。",
+        "罗斯在第 11 洞攻果岭偏右打出 sloppy bogey，第 12 洞推杆后留下尴尬切球再丢一杆。第 13 洞虽有机会追回，却将老鹰推击打飞八英尺并错失补救机会，最终未能逆转局势，令人扼腕叹息。",
+        "罗斯表示打球是为了竞争和创造顶级赛事记忆，而非单纯享受过程。他坦言除了这些目标外已无其他迫切需求，但赛季结束后的休整或许能带来新的转机，期待明年四月再次挑战巅峰。"
+      ],
+      "tags": [
+        "2026 赛季",
+        "贾斯汀·罗斯",
+        "内莉·科达"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "9f0d0313d79910949eff0b9fb048ebdece59dda8cd931f83d2267b1563b7ca58"
+      }
+    },
+    {
+      "id": "rss-c16e643b10d6",
+      "category": "PGA",
+      "titleEn": "Rory, Nelly, AK, LIV: Inside the 10 biggest golf stories of 2026",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-31",
+      "url": "https://golf.com/news/10-biggest-golf-stories-2026/",
+      "titleZh": "2026 年高尔夫十大故事：从奥古斯塔到利比亚联赛解散",
+      "summaryZh": "回顾 2026 年，布赖森·德尚博与琼·拉姆的离队、科帕卡退出 LIV 及该联盟彻底解散等事件重塑了格局，斯科蒂·谢弗勒表现卓越且动力十足。",
+      "keyTakeaway": "逆境中保持积极心态，每一次挑战都是通往巅峰的必经之路。",
+      "detailsZh": [
+        "2026 年高尔夫界发生巨变，布赖森·德尚博与琼·拉姆让已不存在的联赛 headlines 频出。布鲁克斯·科帕卡年初宣布离开 LIV，仅五周后便通过 PGA 巡回赛回归成员计划重返赛场。",
+        "安东尼·金在阿德莱德赛事中上演惊天逆转，赢得球迷欢呼。随后巡回赛正式分为“冠军系列”与“挑战者系列”两条平行轨道，前 120 名球员进入前者，其余球员参加后者。",
+        "斯科蒂·谢弗勒全年仅一次未晋级，其余比赛均跻身前 25 并赢得三项赛事中的三场。老虎·伍兹虽无明确参赛路径，但将获特殊豁免以扩大影响力，暗示其渴望多打比赛。"
+      ],
+      "tags": [
+        "高尔夫新闻",
+        "2026 回顾",
+        "LIV 联赛解散"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "b5bbddcba97f91ed84278c34441daf9c5072434e3a019530809d4e4101e4e246"
+      }
+    },
+    {
+      "id": "rss-641578d8f937",
+      "category": "PGA",
+      "titleEn": "How LIV Golf should be remembered after 2026",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-31",
+      "url": "https://golf.com/news/how-liv-golf-should-be-remembered-2026/",
+      "titleZh": "2026 年 LIV 高尔夫在破产法庭的挣扎中落幕，一个时代终结",
+      "summaryZh": "2026 年被视为 LIV 高尔夫的终结之年，该联盟因资金链断裂在破产法庭求生，最终未能找到新投资者。",
+      "keyTakeaway": "高尔夫赛事的繁荣离不开持续的资金投入与稳定的商业生态，盲目扩张而忽视财务可持续性终将导致崩盘。",
+      "detailsZh": [
+        "2026 年见证了 LIV 高尔夫时代的结束。从红海游艇的秘密会议到南非奢华派对，联盟依靠巨额资金维持着疯狂的活动节奏，包括安东尼·金的胜利和全球巡回赛。",
+        "然而，沙特公共投资基金停止注资后，局面急转直下。支付计划开始变动，赛事接连取消，每晚的演唱会也悄然消失。联盟试图在印第安纳波利斯保住颜面，却已无力支撑。",
+        "五年间，LIV 高尔夫搅动了球员、赞助商及管理机构的关系，甚至影响美高联关系。最终，它无法找到愿意买单的新投资者，带着未竟的梦想在破产程序中走向终点。"
+      ],
+      "tags": [
+        "LIV 高尔夫",
+        "职业高尔夫",
+        "破产危机"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "511de83d97f5052b87d6d8987b43b719e42a8b20bf9fc79c3ddbb3abdd27bc49"
+      }
+    },
+    {
+      "id": "rss-07a8395c2149",
+      "category": "GEAR",
+      "titleEn": "Why this unicorn driver was my favorite golf find of 2026",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-31",
+      "url": "https://golf.com/gear/drivers/favorite-find-2026-unicorn-driver/",
+      "titleZh": "为何这款独角兽一号木成为我 2026 年最喜爱的高尔夫装备发现",
+      "summaryZh": "Gear 编辑 Drew Koch 表示，Callaway Quantum Triple Diamond Max 一号木因其低旋转与高容错性的独特结合，解决了以往难以兼顾的难题，成为其年度最爱。",
+      "keyTakeaway": "寻找那款能同时满足你距离、精度与容错需求的“万能钥匙”式装备，往往比单纯追求参数更重要。",
+      "detailsZh": [
+        "作为全职球具适配师，Koch 在年底评选中面临艰难抉择。他认为 Callaway 的这款 Quantum Triple Diamond Max 一号木是年度最佳发现。该型号将低旋转与高容错性罕见地结合，打破了传统杆头难以同时兼顾这两者的局限。",
+        "对于需要更长、更直且更稳定击球的中高差点球员，这款杆头如同万能钥匙。其稳定的低旋转特性让击球距离显著增加，即便击球点不佳也不影响表现，部分适配案例中甚至实现了三十码以上的增益。",
+        "Callaway 正致力于通过 3D 打印技术推动装备进化，并在德克萨斯州沃斯堡投入巨资建设相关设施。这款杆头已加入美国高尔夫协会合规列表，其背后的持续改进理念预示着未来产品将带来更显著的变革与提升。"
+      ],
+      "tags": [
+        "Callaway",
+        "一号木",
+        "低旋转杆头"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "6b9ad88a256d827acc95c388dcb0ffa382e8c2bcf03cfa417aa45614b70f2d1f"
+      }
+    },
+    {
+      "id": "rss-0c6c15152d1d",
+      "category": "PGA",
+      "titleEn": "I'm chasing scratch. Here's why I'm obsessing over my takeaway",
+      "source": "Golf.com",
+      "publishedAt": "2026-12-31",
+      "url": "https://golf.com/instruction/chasing-scratch-obsessing-over-takeaway/",
+      "titleZh": "追求零失误：为何我痴迷于修正挥杆起始点",
+      "summaryZh": "高尔夫教练 Addison Craig 指导学员 Zephyr 在节日后复课，重点解决其挥杆取回（takeaway）不稳定的问题，旨在简化动作并提升击球一致性。",
+      "keyTakeaway": "高尔夫进阶需平衡技术修正与身体状态，保持简单原则比过度追求复杂动作更能带来稳定提升。",
+      "detailsZh": [
+        "报道指出，尽管学员在节日期间坚持健身与模拟器训练，但受假期节奏影响，身体状态略显迟缓，导致向零失误（scratch）的进步受阻。教练强调适应变化需要时间，需平衡技术调整与保持简单原则。",
+        "课程中教练发现学员取回动作过于依赖手部发力，而非整体协同。为纠正左偏问题，学员曾过度关闭杆面并内收挥杆，导致动作变形。本次课重点在于建立更稳定的起始位置，减少多余的手部干扰。",
+        "此次训练确立了以速度训练和体能为核心的方向，将机械细节让位于运动员特质。未来课程将转向距离挖起铁杆（distance wedges）的改进，这是学员自评的弱点，也是双方确认的优先事项。"
+      ],
+      "tags": [
+        "高尔夫训练",
+        "挥杆基础",
+        "零失误挑战"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "0832c4e4bcfda6b63545f17b5803b26feb58955b3d79f3631ea3c03cd3e65a07"
+      }
+    },
+    {
+      "id": "rss-59d54e7a7a2e",
+      "category": "GEAR",
+      "titleEn": "Statistical Anomalies From The 2026 Season, Including The PGA Tour's Best Driver Losing His Card",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-31",
+      "url": "https://www.golfmonthly.com/features/statistical-anomalies-from-the-2026-season-including-the-pga-tours-best-driver-losing-his-card",
+      "titleZh": "2026 赛季统计异常：PGA 巡回赛最佳开球手竟因保帕推杆不力而丢卡",
+      "summaryZh": "Fergus Bisset 分析 2026 赛季数据，揭示多项统计异常，包括 PGA 头号开球手 Neal Shipley 虽距离领先却因推杆短板失去参赛资格。",
+      "keyTakeaway": "高尔夫竞技强调全面性，即便拥有顶级开球距离或速度，若推杆与击球质量不足，仍难在赛季末获得丰厚回报，切勿偏废任何一项基本功。",
+      "detailsZh": [
+        "报道指出，尽管 Neal Shipley 在 2026 赛季“开球增益”数据全巡排名第一，但他最终在 FedExCup 排名仅第 183 位并失去 2027 年参赛权。统计显示其推杆排名 152，难以将中距离推入洞，印证了“为展示而开球，为奖金而推杆”的格言。",
+        "此外，Ben James 和 Ben Kohles 虽得分均位列前五，但在 FedExCup 排名分别仅为第 108 和第 96；Trace Crowe 小鸟推平均数第三却排第 153。Gary Woodland 杆头速度最快但击球质量仅第 166，Min Woo Lee 多项数据靠后却因综合表现获得高额奖金。",
+        "欧洲 DP World Tour 亦存在类似现象，英格兰选手 Daniel Gavins 平均推杆数最少（28.3 个），但在迪拜赛排名中位列第 206。数据显示，仅凭单一优势无法决定最终成败，全面技术才是关键。"
+      ],
+      "tags": [
+        "PGA 巡回赛",
+        "统计异常",
+        "推杆技术"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "6a7f8859909b856714b73d6b478a3fa4d252126e56e60a45ad2190c757983d90"
+      }
+    },
+    {
+      "id": "rss-e84b6c2a7ff7",
+      "category": "PLAYERS",
+      "titleEn": "Four Years Of Golf: 3 Lessons From 2026 And 3 Things I'm Changing In 2027",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-31",
+      "url": "https://www.golfmonthly.com/features/four-years-of-golf-3-lessons-from-2026-and-3-things-im-changing-in-2027",
+      "titleZh": "四年高尔夫心得：2026 年三大领悟与 2027 年三项改变",
+      "summaryZh": "劳伦·卡蒂姆斯回顾 2026 年球技突破，强调控制神经、减少自我批评及专注内在，并计划于 2027 年延续这些积极心态。",
+      "keyTakeaway": "高尔夫不仅是技术的较量，更是心理的修行；善待自己、专注当下比盲目追求分数更能带来稳定进步。",
+      "detailsZh": [
+        "十二月是反思高尔夫的时节。作者进入这项运动四年，发现训练重点已从单纯追求低分转向心理建设与内在专注，即便付出努力，结果未必立竿见影。",
+        "她总结出三点提升自信与稳定性的关键：控制紧张情绪、建立刻意击球前流程以屏蔽干扰，以及通过关注目标而非观众来保持内心平静，从而改善铁杆击球质量。",
+        "作者学会像对待朋友一样善待自己，停止消极自我对话。这种心态转变帮助她在球场上更从容，并计划将这份内在动力带入 2027 年赛季，以此结构化的方式提升表现。"
+      ],
+      "tags": [
+        "高尔夫心态",
+        "自我提升",
+        "2027 赛季展望"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "6dac681eaa5a02bb8d00c849a1debf1da832b7121ad64bd7d720e85e3bb766ab"
+      }
+    },
+    {
+      "id": "rss-b1048a9d3f49",
+      "category": "PLAYERS",
+      "titleEn": "New Issue Out Now! Eugenio Chacarra Exclusive, 6 Ways To Perfect Your Tee Shots, Sharpen Your Short Game, Get The Most From Winter Golf & Much More!",
+      "source": "Golf Monthly",
+      "publishedAt": "2026-12-31",
+      "url": "https://www.golfmonthly.com/news/new-issue-out-now-eugenio-chacarra-exclusive-6-ways-to-perfect-your-tee-shots-sharpen-your-short-game-get-the-most-from-winter-golf-and-much-more",
+      "titleZh": "《高尔夫月刊》新年刊发布：独家专访埃纽吉奥·查卡拉，六招优化开球与冬季训练指南",
+      "summaryZh": "最新一期《高尔夫月刊》于 12 月 31 日发售，内含查卡拉专访、惠利采访及冬季装备测试等内容。",
+      "keyTakeaway": "冬季高尔夫虽具挑战，但通过调整策略与装备选择，同样能保持竞技状态并提升技术细节。",
+      "detailsZh": [
+        "新一期杂志将于 12 月 31 日周四在印刷版及 iPad、iPhone 平台上线。本期重点收录六招完美开球技巧，并独家专访埃纽吉奥·查卡拉，探讨其 2026 赛季的辉煌表现及未来展望。",
+        "杂志深入解析冬季高尔夫策略，帮助球友应对不利条件。装备方面测试了 Tour Edge 最新系列及手推车选购指南，并在实验室分析不同温度下高尔夫球的飞行行为变化。",
+        "本期还回顾了部分已关闭的经典球场，并邀请 GM 顶级教练团队提供新赛季训练建议。内容涵盖杰德·沃尔特斯改进开球法、阿利斯泰尔·戴维斯短杆大师课等实用干货。"
+      ],
+      "tags": [
+        "高尔夫月刊",
+        "埃纽吉奥·查卡拉",
+        "冬季训练"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "21b6822b2d6b41928b3d88349e0289a989dbf04b756b16241fcf869cb45630cd"
+      }
+    },
+    {
+      "id": "rss-62bad024c475",
+      "category": "GEAR",
+      "titleEn": "The Cool Clubs data behind five 2026 clubs that deliver real value",
+      "source": "GolfWRX",
+      "publishedAt": "2026-12-31",
+      "url": "https://golfwrx.com/791605/the-cool-clubs-data-behind-five-2026-clubs-that-deliver-real-value/",
+      "titleZh": "Cool Clubs 实测：2026 款五大高尔夫球具的真实价值数据",
+      "summaryZh": "Cool Clubs 通过机器人测试对比了五款 2026 年 standout 球具，用真实数据揭示设备性能差异，助您做出更明智的购买决策。",
+      "keyTakeaway": "选购装备时，应关注机器人实测数据而非营销文案，根据自身挥杆特点选择真正适合的工具。",
+      "detailsZh": [
+        "Cool Clubs 摒弃营销话术，利用机器人对球头进行独立测量及多点位固定速度击打测试。铁杆与一木分别在 80 英里/小时和 95 英里/小时下测试，仅保留球头变量，确保数据客观真实。",
+        "对比泰勒梅 P790 与 P790 五代、P770 四代，数据显示两者定位不同：P790 距离更远且偏左，适合追求速度的球员；P770 弹道更高旋转大，控球精准，适合技术型选手。",
+        "两款铁杆现已调整至 1,199.99 美元。测试还涵盖其他主流 460cc 球头，通过多层级信息展示设备实际表现，帮助球友在复杂市场中看清性能本质，实现物有所值。"
+      ],
+      "tags": [
+        "高尔夫装备",
+        "Cool Clubs",
+        "2026 新品"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "f62d112b258c3fec67c194d65ebbe413a6e2d55e49d75bffd8e68328a76a70f5"
+      }
+    },
+    {
+      "id": "rss-c0232c9dab0b",
+      "category": "GEAR",
+      "titleEn": "How Much Farther Should A 5-Iron Go Than A 7-Iron?",
+      "source": "MyGolfSpy",
+      "publishedAt": "2026-12-31",
+      "url": "https://mygolfspy.com/news-opinion/how-much-farther-should-a-5-iron-go-than-a-7-iron/",
+      "titleZh": "5 号铁杆与 7 号铁杆的距离差距究竟应为多少？",
+      "summaryZh": "文章指出高尔夫球友常误以为每支铁杆间应有 10 码差距，实测显示长铁杆数据往往低于此标准，建议通过混合杆或高 loft 球道木调整策略。",
+      "keyTakeaway": "不要盲目追求理论上的固定码数差距，应根据个人挥杆速度实测并灵活搭配混合杆或球道木来构建更合理的攻果岭组合。",
+      "detailsZh": [
+        "报道提及以往曾探讨过年度最长球杆及不同年龄段球员 7 号铁杆距离，但发现许多球友盲目追求每支铁杆间 10 码的固定差距，对此存在诸多误解。",
+        "实测数据显示，当挥杆速度低于 80 英里/小时时，5 号与 7 号铁杆的实际差距远小于预期的 20 码，而 7 号铁杆与劈起杆的差距则普遍超过 30 码。",
+        "测试仅涵盖 5、7 号铁杆及劈起杆，无法推断中间球杆的具体间隔。若长铁杆数据聚集，短铁杆未必如此，建议对比混合杆或球道木以优化击球距离。"
+      ],
+      "tags": [
+        "高尔夫铁杆",
+        "击球距离",
+        "装备测试"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "c9a3cb96ce4104e3887fdc5e19a0b3ce6503962aedcec389917078b788faf7b1"
+      }
+    },
     {
       "id": "rss-6a6ddb571add",
       "category": "DP_WORLD",
@@ -52,266 +312,6 @@
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
         "checksum": "996361f236e025be8e2d39c8bac6b28c336c3645d5eca0546f3162e5be83c59f"
-      }
-    },
-    {
-      "id": "rss-ec951dd0ea42",
-      "category": "PGA",
-      "titleEn": "2026 was the year Rory McIlroy entered rarefied air",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-30",
-      "url": "https://golf.com/news/2026-masters-rory-mcilroy-rarefied-air/",
-      "titleZh": "2026 年罗里·麦克罗伊跻身大师赛传奇殿堂",
-      "summaryZh": "罗里·麦克罗伊在 2026 年 Augusta National 卫冕成功，成为继伍兹之后首位连续两年夺冠的球员，正式加入历史名人堂。",
-      "keyTakeaway": "在高尔夫这项运动中，曾经的成功是通往更高成就的最佳阶梯，卫冕经验往往比初次挑战更具决定性优势。",
-      "detailsZh": [
-        "回顾过去十二个月，高尔夫界见证了 Brooks Koepka 回归、Scottie Scheffler 的惊人表现以及 Tiger Woods 的起伏赛季。麦克罗伊在 2026 年大师赛上再次登顶，这是他在 Augusta National 的连续第二次胜利，标志着其职业生涯进入新的高度。",
-        "作为第 19 位拥有两座或更多冠军头衔的球员，麦克罗伊打破了伍兹自 2002 年后长达二十多年的垄断。统计显示，在已举办的八十九届大师赛中，已有三十二次由曾夺冠者再次赢得，这证明了卫冕冠军在保帕推杆时拥有的独特优势。",
-        "比赛进行到周日傍晚第十八洞时，当其他选手已结束一周征程，麦克罗伊仅需一次短距离推杆即可锁定胜局。他成功加入杰克·尼克劳斯、尼克·法尔多和伍兹的行列，成为历史上仅有的几位连续两年夺冠的传奇人物之一。"
-      ],
-      "tags": [
-        "大师赛",
-        "罗里·麦克罗伊",
-        "伍兹时代终结者"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "bbca23227c5dcac23a7f627ce29e826003e540e6f8193b2c80b2f0b8a37e761a"
-      }
-    },
-    {
-      "id": "rss-4c900a3d0bf6",
-      "category": "PGA",
-      "titleEn": "A popular swing thought to improve your game in 2027",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-30",
-      "url": "https://golf.com/instruction/popular-swing-thought-improve-game-2027/",
-      "titleZh": "2027 年改善高尔夫球技的流行挥杆思路",
-      "summaryZh": "GOLF 百强教练 David Armitage 提出，通过保持背部朝向目标以延迟上半身转动，可有效纠正开球右偏的 slice 问题。",
-      "keyTakeaway": "保持背部朝向目标能延迟上半身转动，帮助球杆自然释放，有效纠正 slice 并提升开球稳定性。",
-      "detailsZh": [
-        "针对业余爱好者常见的 slice 难题，GOLF Top 100 Teacher David Armitage 分享了一个无需改变挥杆动作或站位的简单思路，旨在帮助球员稳定成绩并减少罚杆区风险。",
-        "该技巧核心在于过渡到下杆时尽量保持背部朝向目标，避免上半身过早打开导致球杆面开放。此方法源自杰克·尼克劳斯，能促使球杆自然从内侧触球。",
-        "许多业余选手因 slice 问题被迫将 driver 闲置。遵循这一简单提示可改善挥杆顺序，让球杆面在击球时自由释放，从而提升距离与控制力，无需牺牲射程换取方向。"
-      ],
-      "tags": [
-        "高尔夫技巧",
-        "挥杆思路",
-        "slice 纠正"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "3b8ff1dde83b560d2f86be2bca6facf89fb77784e0dcd0b2177e0c0558ec115f"
-      }
-    },
-    {
-      "id": "rss-7fd01be21592",
-      "category": "PGA",
-      "titleEn": "My favorite course I've played this year: Where bucket-list expectations meet reality",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-30",
-      "url": "https://golf.com/travel/kapalua-favorite-golf-course-2026/",
-      "titleZh": "今年最爱球场：卡帕卢亚庄园球场让期待与现实完美交融",
-      "summaryZh": "作者回顾五月在卡帕卢亚庄园球场的难忘经历，尽管面临侧风挑战，但球场状态与独特氛围使其成为年度最佳体验。",
-      "keyTakeaway": "真正的球场体验不仅在于分数高低，更在于沉浸其中的氛围与细节，让愿望清单上的期待在现实中完美落地。",
-      "detailsZh": [
-        "作者深情回顾五月在夏威夷卡帕卢亚的打球经历，坦言此刻比当时更感感激。该球场是许多球友心中的愿望清单，虽路途遥远且昂贵，但其深厚历史底蕴令人向往。",
-        "尽管面临侧风挑战，作者打出 82 杆的成绩，对球场状态和独特氛围赞不绝口。每一洞都充分利用海景与地形变化，甚至带有豪宅林立的路段也显得壮观非凡。",
-        "庄园内菠萝蝴蝶标志随处可见，俱乐部午餐美味可口，塔可更是值得推荐。作者建议利用五月通气期降低费用，并提醒球员面对 Maui 侧风时应适当增加杆面角度。"
-      ],
-      "tags": [
-        "高尔夫",
-        "卡帕卢亚",
-        "庄园球场"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "78d9218c8265c4e28900676d7b5572923a4e5435f16739d79bee250c24d7b6af"
-      }
-    },
-    {
-      "id": "rss-eecdced9172f",
-      "category": "PGA",
-      "titleEn": "What’s the difference between club data and ball data in a fitting?",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-30",
-      "url": "https://golf.com/gear/club-fitting/whats-difference-club-data-ball-data-fitting/",
-      "titleZh": "球杆数据与击球数据在适配中的区别",
-      "summaryZh": "前大师级球具师德鲁·科赫解析了球杆数据与击球数据的本质差异，指出前者揭示挥杆成因，后者仅反映击球结果。",
-      "keyTakeaway": "理解数据背后的成因比单纯看结果更重要，修正挥杆习惯才是解决击球问题的根本之道。",
-      "detailsZh": [
-        "文章以亚特兰大 True Spec Golf 的适配场景引入，探讨球具适配中常被忽视的数据区别。作者强调需区分反映挥杆动作的球杆数据与体现设备表现的击球数据，二者共同决定适配效果。",
-        "击球数据包含出球速度、发射角等结果性指标，直观展示击球距离与高度；而球杆数据如攻击角、杆面角度等则揭示低飞或切片等问题的根本成因，需通过练习修正而非单纯更换装备。",
-        "部分优秀适配师虽非教学背景，但能解释关键数据。例如切片问题常源于负向攻击角及杆路偏差，仅靠设备调整难以根治，必须结合挥杆训练才能真正改善击球表现。"
-      ],
-      "tags": [
-        "高尔夫适配",
-        "球杆数据",
-        "击球数据"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "72ffd16f3a064aba6b879fab1ed2e43f099fc0caf49d1449b33b494006735a40"
-      }
-    },
-    {
-      "id": "rss-5fc70aac0c30",
-      "category": "PLAYERS",
-      "titleEn": "Brooks Koepka Makes Notable Equipment Change Involving Club Used In All Five Major Wins",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-30",
-      "url": "https://www.golfmonthly.com/news/brooks-koepka-makes-notable-equipment-change-involving-club-used-in-all-five-major-wins",
-      "titleZh": "布罗克斯·科帕在 TGL 首秀中更换了曾助其赢得五大满贯的球道木",
-      "summaryZh": "布罗克斯·科帕在 Motor City Golf Club 的 TGL 首秀胜利中，被目击使用了新的泰勒梅球道木，疑似替换了曾助其五夺大满贯的 M2 型号。",
-      "keyTakeaway": "装备调整是职业球员探索最佳状态的常态，不必过度解读单次比赛中的器材变动。",
-      "detailsZh": [
-        "布罗克斯·科帕在 TGL 第三季揭幕战中协助 Motor City Golf Club 以 9-3 大胜对手。比赛中他携带了一支新的泰勒梅球道木，引发关注，因其此前长期信赖的 M2 系列曾助其实现五大满贯全胜战绩。",
-        "据泰勒梅代表证实，科帕自十月赛事起便尝试新装备，包括迷你一号木、弱度五号木及七号木。此次 TGL 首秀中他使用 Qi4D 3-wood，但这不意味着 M2 已被永久弃用，球员仍在测试不同杆面配置。",
-        "队友杰克逊·科伊文凭借出色推杆表现成为全场焦点，单洞胜两场。科帕赛后幽默表示自己是“搭便车”，并开玩笑称将负责全年球童工作，展现了轻松的比赛氛围与团队默契。"
-      ],
-      "tags": [
-        "TGL",
-        "布罗克斯·科帕",
-        "泰勒梅 M2 球道木"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "4947cf564263c84bcdd7ac17615e4d103bed79a99678c798084d48ceb176bf49"
-      }
-    },
-    {
-      "id": "rss-9489f6834da1",
-      "category": "LPGA",
-      "titleEn": "Nelly Korda’s Major Double, A Historic 60, And Solheim Cup Glory: The 10 Defining Women’s Golf Stories Of 2026",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-30",
-      "url": "https://www.golfmonthly.com/features/nelly-kordas-major-double-a-historic-60-and-solheim-cup-glory-the-10-defining-womens-golf-stories-of-2026",
-      "titleZh": "2026 年女子高尔夫十大时刻：科达双冠、 Ryu 打出历史性 60 杆及索尔海姆杯荣耀",
-      "summaryZh": "编辑艾莉森·鲁特精选了塑造 2026 年女子高尔夫不可磨灭记忆的十大故事，涵盖历史性突破与团队戏剧。",
-      "keyTakeaway": "面对逆境时，像科达和 Ryu 一样敢于调整策略并坚持拼搏，往往能创造历史性的逆转时刻。",
-      "detailsZh": [
-        "2026 赛季由历史突破、创纪录奖金及索尔海姆杯等团队戏剧塑造。内莉·科达实现大满贯双冠，哈兰· Ryu 打出 Major 赛事 60 杆，欧洲队获胜，WTGL 等新赛制带来全球持续热点。",
-        "在切弗隆锦标赛中，科达以五杆优势夺冠；随后在美国女子公开赛上，她调整握把并逆转七杆劣势，最终拿下 maiden US Women's Open 冠军，并锁定 Rolex 年度最佳球员头衔。",
-        "韩国选手 Ryu 在 KPMG 女子 PGA 锦标赛上演历史最大逆转，并在埃维安赛加洞胜亨德森夺冠；她在第三轮打出 Major 赛事首个 60 杆。美国队在 Curtis Cup 以 13-7 击败英爱队，21 岁的奥基夫成为第四位五战全胜的球员。"
-      ],
-      "tags": [
-        "女子高尔夫",
-        "大满贯",
-        "索尔海姆杯"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "44b86b521897806292c7fd5be5f293f8117382cf76afc90d8184ae65d75ce5cd"
-      }
-    },
-    {
-      "id": "rss-eccd4173bad1",
-      "category": "PLAYERS",
-      "titleEn": "Ian Poulter Raises Record $2.2m For Charity",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-30",
-      "url": "https://www.golfmonthly.com/news/ian-poulter-raises-record-usd2-2m-for-charity-as-he-looks-ahead-to-life-after-liv-golf",
-      "titleZh": "前 LIV 高尔夫球手伊恩·波尔特为慈善筹得创纪录的 220 万美元",
-      "summaryZh": "前 LIV 高尔夫球手伊恩·波尔特在佛罗里达奥兰多的家中举办活动，成功为儿童慈善机构 Dreamflight 筹集了 220 万美元善款。",
-      "keyTakeaway": "无论赛场境遇如何起伏，持续投身公益能为他人点亮希望，这份温暖同样能照亮自己的前行之路。",
-      "detailsZh": [
-        "前 LIV 高尔夫球手伊恩·波尔特结束了动荡的一年，通过在其佛罗里达州奥兰多住宅举办的活动，为儿童慈善机构 Dreamflight 筹得 220 万美元。该机构自 2009 年起由他担任赞助人，旨在为患病或残疾儿童提供难忘旅程。",
-        "活动中超过 200 名嘉宾出席，波尔特夫妇共接待了 212 位客人。他向美联社表示，仅凭单次筹款便达到此金额实属罕见。他还提到受助儿童变得独立自信，家长对此深感惊讶，认为这改变了他们对生活的看法。",
-        "此前作为 LIV Golf Majesticks GC 联合队长的波尔特，在赛事结束后仍通过官网销售商品继续筹款。他承诺匹配 NUCLR Golf 的捐款。此外，他在付清 DP World Tour 罚款后，未来可能重返巡回赛或加入 PGA Tour Champions，并将在迪拜沙漠经典赛担任其子球童。"
-      ],
-      "tags": [
-        "慈善筹款",
-        "LIV Golf",
-        "Dreamflight"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "7596a3dc54b06412c988156f1b1f7b931463ff1d04d55a581c3b13fd79e9fe15"
-      }
-    },
-    {
-      "id": "rss-b925d918a813",
-      "category": "GEAR",
-      "titleEn": "The DIY club that broke the internet: Presenting our biggest social story of the year",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-30",
-      "url": "https://golfwrx.com/791617/the-diy-club-that-broke-the-internet-presenting-our-biggest-social-story-of-the-year/",
-      "titleZh": "自制训练神器引爆网络：约翰逊在科恩费里公开赛上的独特装备",
-      "summaryZh": "2026 年高尔夫界虽有多重盛事，但迈克尔·约翰逊在科恩费里公开赛携带的自制加重铁杆仍成最大话题。",
-      "keyTakeaway": "创新训练方式未必追求完美外观，关键在于个性化尝试与持续专注，正如约翰逊用自制球杆引发关注一样，每位球员都应找到适合自己的节奏。",
-      "detailsZh": [
-        "尽管许多选手使用加重球杆或特殊棍棒训练，约翰逊却将配重块固定在 8 号铁杆尾部。这一独特设计引发论坛、X 平台及 TikTok 等社交媒体热议，网友纷纷调侃其创意与实用性。",
-        "该自制装备在 Instagram 获百条评论，有人提议用套筒调整弹道，也有人笑称果岭维护员会讨厌它造成的草痕。这种非传统训练辅助工具迅速成为年度最火社交故事之一，远超其他赛事亮点。",
-        "文章还回顾了罗里·麦克罗伊和斯科蒂·谢费尔等名将的球杆配置。麦克罗伊在 2026 年初全面采用 Qi4D 系列木杆与 P760 铁杆；谢费尔则仅微调推杆，其余装备保持一贯稳定，展现职业选手对装备的忠诚与坚持。"
-      ],
-      "tags": [
-        "高尔夫装备",
-        "DIY 训练",
-        "社交媒体热点"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "43b03a836740cf99ebaf4ee5d06e7f0f46b0dcedfc41f76bce2b5659e707581e"
-      }
-    },
-    {
-      "id": "rss-2d5cd0d37927",
-      "category": "GEAR",
-      "titleEn": "From the GolfWRX Classifieds: Miura 58°",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-30",
-      "url": "https://golfwrx.com/790967/from-the-golfwrx-classifieds-miura-58/",
-      "titleZh": "GolfWRX 分类广告：Miura 58° 锻造挖起杆与 Srixon ZXi5+ 铁杆头出售",
-      "summaryZh": "GolfWRX 论坛 BST 板块现有多款二手高尔夫装备待售，包括 Miura 挖起杆及 Srixon 铁杆头，同时有球友分享关于杆身实验的讨论。",
-      "keyTakeaway": "在装备升级或调试时，不妨像论坛球友一样通过小范围实验寻找最适合自己挥杆特性的组合，不必盲目追求最新型号。",
-      "detailsZh": [
-        "GolfWRX 社区成员热衷于分享对高尔夫运动的热爱，论坛话题涵盖从最佳一号木到标记球的细节。该平台的 BST 板块允许球友买卖装备，目前已有用户上架 Miura 58° 锻造挖起杆，搭配 Axiom 125x 硬轴，售价仅 100 美元。",
-        "另一位卖家 @Green_Hornet 在论坛出售一套全新的 Srixon ZXi5+ 铁杆头，保留 ZXIR 系列自用。该套装不含杆身，适合右撇子， loft 为标准配置，全新状态，含运费售价 1085 美元，不接受国际运输。",
-        "此外，有球友在论坛发起实验，对比 Graphite Design Tour AD VF 与 Tour AD FI 杆身表现。他目前使用 Titleist GTS3 系列木杆搭配 Ventus TR Blue Velo+ 轴，希望调整弹道高度与旋转，寻求更宽容且稳定的击球效果。"
-      ],
-      "tags": [
-        "二手装备",
-        "GolfWRX",
-        "挖起杆选购"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "28f5e2a4a49d4e88f7909dee0f4b996913163af4945e666683f5131edf2ff9f5"
-      }
-    },
-    {
-      "id": "rss-ec7ee8b74929",
-      "category": "GEAR",
-      "titleEn": "We Tested 36 Callaway Chrome Soft Balls. Here’s How The 2026 Version Held Up",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-30",
-      "url": "https://mygolfspy.com/labs/we-tested-36-callaway-chrome-soft-balls-heres-how-the-2026-version-held-up/",
-      "titleZh": "测试 36 颗卡拉威 Chrome Soft 球：2026 版表现如何",
-      "summaryZh": "2026 款卡拉威 Chrome Soft 保留低压缩特性并新增 Tour Fast Mantle 表层，在 36 颗样本中零缺陷且质量评分达 90 分。",
-      "keyTakeaway": "选择高尔夫球时，应关注压缩一致性与对称性数据，确保每一杆击球表现稳定，从而提升整体得分潜力。",
-      "detailsZh": [
-        "报道指出，Chrome Soft 系列十余年来主打巡回赛级性能与柔软手感，2026 版延续此定位并引入新材质以提升击球速度。该球为三层结构，售价每打 57.99 美元，产自马萨诸塞州奇科皮工厂。",
-        "测试数据显示，36 颗样本中无一颗被标记缺陷，核心、层压及表层均完好。压缩一致性评级 B-，差值 7.3 分优于数据库平均的 9.4 分，在 131 款测试球中排名第 44 位。",
-        "重量与直径一致性分别获 B- 和 B 级，其中第三盒略轻但仍符合 USGA 标准。对称性评级 B+，表现优于行业平均。尽管个别球体尺寸略有差异，整体质量稳定可靠。"
-      ],
-      "tags": [
-        "卡拉威",
-        "Chrome Soft",
-        "高尔夫球测试"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "ccca2428ed0786656fb2366ed2a06ede23628d5f9337cb522937be730c1cb6a9"
       }
     }
   ]

@@ -1,7 +1,76 @@
 {
-  "updatedAt": "2026-12-31 06:33 MYT",
+  "updatedAt": "2027-01-01 06:33 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-59d54e7a7a2e",
+      "brand": "综合装备",
+      "category": "driver",
+      "categoryLabel": "一号木",
+      "titleZh": "2026赛季数据异常：PGA巡回赛最佳开球手竟丢卡",
+      "titleEn": "Statistical Anomalies From The 2026 Season, Including The PGA Tour's Best Driver Losing His Card",
+      "summaryZh": "本文剖析2026赛季多项统计悖论，揭示单纯追求远度或鸟均并非夺冠唯一关键，部分顶尖球员因推杆效率、击球质量或沙坑处理等短板导致排名与数据严重背离。",
+      "detailsZh": [
+        "Neal Shipley在2026赛季以一号木杆面倾角带来的空中飞行距离领先全巡，却因推杆平均仅排第152位且中距离进洞率低，最终 FedExCup 排名垫底并失去2027年参赛权。这证明即便球道落点优于他人，若无法快速有效将球推进洞，统计数据也会呈现巨大反差，单纯依靠开球优势难以维持顶级地位。",
+        "Ben James与Ben Kohles虽分别以69.143和69.509的均杆成绩位列赛季得分榜第二及第四，但 FedExCup 最终排名分别为第108和第96位。Trace Crowe鸟均高达每轮4.64个却仅排第153，显示避免柏忌的重要性不亚于制造鸟洞，部分球员在关键场合未能控制失误导致总分优势被抹平。",
+        "Gary Woodland以127.6英里/小时的杆头速度领跑全巡，但仅因击球中心度差导致 smash factor 排第166，最终驾驶距离仅列第七。Vince Whaley推杆增益第二却奖金微薄，Min Woo Lee多项数据靠后却能进四强，这些案例表明沙坑救球、长草处理等细节往往比单一数据更能决定赛季最终成败。"
+      ],
+      "publishedAt": "2026-12-31",
+      "source": "Golf Monthly",
+      "url": "https://www.golfmonthly.com/features/statistical-anomalies-from-the-2026-season-including-the-pga-tours-best-driver-losing-his-card",
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "99e4220babaa01eaa857582114cbbe03ea6c7f377d63ecd5e6a2007b47920d0c"
+      },
+      "image": "gear/59d54e7a7a2e.jpg"
+    },
+    {
+      "id": "gear-c0232c9dab0b",
+      "brand": "综合装备",
+      "category": "iron",
+      "categoryLabel": "铁杆",
+      "titleZh": "铁杆距离真相：五号与七号木实际差距不足二十码",
+      "titleEn": "How Much Farther Should A 5-Iron Go Than A 7-Iron?",
+      "summaryZh": "实测显示长铁杆间距普遍小于传统十码规则，球手需关注弹道高度与散布而非单纯追求码数差。",
+      "detailsZh": [
+        "本次测试基于 2026 年铁杆数据，重点对比五号木与七号木的实际飞行距离。传统经验认为每降一档增加十码，两杆之间应有二十码差距，但实测发现当球速低于八十英里每小时时，实际差距往往短四至九码。这说明长铁杆间距压缩并不意味中短铁杆也遵循同样规律，数据存在明显偏差。",
+        "测试还对比了七号木到劈起杆的三档跨度，结果显示该区间在各类球速组别中均达到三十码或更多，符合常规预期。然而若发现五号木飞行距离不足比七号木多十五码，建议改用混合杆或高 loft 球道木进行测试。单纯追求码数差而忽视弹道高度与散布控制，将无法有效掌控果岭边缘。",
+        "球手应利用击球监测仪至少各打十杆五号木与七号木，比较平均空中飞行距离而非最佳单杆成绩。需记录七号木挥杆速度以对照参考表，并观察落点分散情况。若现有铁杆组合无法满足实战需求，可参考实验室混合杆、球道木与长铁杆头对头的测试结果，依据自身数据选择适配装备。"
+      ],
+      "publishedAt": "2026-12-31",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/how-much-farther-should-a-5-iron-go-than-a-7-iron/",
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "5b419ed3e863614c192c3757c64ff067c9cbf15be1b1e10e380e232f6b5d8966"
+      },
+      "image": "gear/c0232c9dab0b.jpg"
+    },
+    {
+      "id": "gear-07a8395c2149",
+      "brand": "Callaway",
+      "category": "driver",
+      "categoryLabel": "一号木",
+      "titleZh": "2026 年度最爱：Callaway Quantum Triple Diamond Max 驱动杆评测",
+      "titleEn": "Why this unicorn driver was my favorite golf find of 2026",
+      "summaryZh": "这款兼具低倒旋与高容错性的驱动杆，帮助众多球手在保持精准度的同时显著增加空中飞行距离，成为本年度最独特的装备发现。",
+      "detailsZh": [
+        "作为全职俱乐部适配师，作者在过去数月为数百名中高差点球手进行调试，发现传统上难以同时实现高容错与低倒旋。该驱动杆通过独特的量子三角钻石 Max 设计，解决了以往增加容错会导致倒旋升高、降低距离的矛盾问题，让不同水平的球手都能获得更稳定的击球表现。",
+        "在实地测试中，这款驱动杆展现出极高的稳定性，其杆面倾角调整适配器允许在不影响杆身朝向的情况下自由改变角度与方向。多位使用者反馈，无论是对低差点选手还是老年男性或青少年，均能实现十至三十码的距离增益，甚至有案例显示相比十年前的旧杆提升了七十三码，且实际击球效果与模拟器数据高度一致。",
+        "Callaway 正推动该系列向全 3D 打印技术演进，已在德克萨斯州沃斯堡投资一千五百万美元建设相关设施。目前已有六款 Quantum 2 型号及迷你一号木加入美国高尔夫协会合规列表，其中量子二代三角钻石 Max 备受期待。职业选手如阿克沙伊·巴蒂亚和贾斯汀·罗斯已率先在球包中使用新款，预示着该装备将在持续改进中为更多球手带来积极影响。"
+      ],
+      "publishedAt": "2026-12-31",
+      "source": "Golf.com",
+      "url": "https://golf.com/gear/drivers/favorite-find-2026-unicorn-driver/",
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "037a8a2fa06f446d795734ed016bc5d209100cc4450c2c3205ae3273938c1a21"
+      },
+      "image": "gear/07a8395c2149.webp"
+    },
     {
       "id": "gear-5fc70aac0c30",
       "brand": "综合装备",
@@ -70,52 +139,6 @@
         "checksum": "c33af7259e1d450ab0e5823e79c79f32b3dcd5c2ea7d081580fa1a330ae57d0a"
       },
       "image": "gear/bb51bbb95a28.jpg"
-    },
-    {
-      "id": "gear-c6599287b1a6",
-      "brand": "综合装备",
-      "category": "fairway",
-      "categoryLabel": "球道木",
-      "titleZh": "高 loft 球道木的隐藏弊端与选购指南",
-      "titleEn": "The Hidden Downsides Of High-Lofted Fairway Woods",
-      "summaryZh": "高 loft 球道木虽能增加飞行距离和弹道高度，但往往牺牲了控球精度，且对风阻极为敏感，需结合个人挥杆特点谨慎选择。",
-      "detailsZh": [
-        "实验室测试显示，在杆面倾角介于二十一至二十二度之间时，七号木的空中飞行距离最长，但其落点偏离靶心的程度也显著大于混合杆。数据显示每增加约四码飞行距离，球体最终位置会远离旗杆十英尺左右。由于样本量有限，这一结果仅作为参考数据，不能直接判定所有同 loft 规格球道木的性能优劣，建议球友自行验证实际表现。",
-        "增加 loft 角度通常会提升弹道高度并增大倒旋，这对击球控制提出更高要求。高弹道意味着球体在空中暴露时间更长，面对侧风时容易受阻导致距离不足；过大的倒旋虽有助于快速止球，却可能让球体过度爬升而损失总距离。若偏好低弹道滚地球，专为高弹道设计的球道木反而会成为阻碍，需根据实际挥杆产生的倒旋量调整预期。",
-        "在决定将高 loft 球道木纳入装备前，必须评估自身是否已存在高弹道、大倒旋或常遇侧风等问题。若该球道木能解决长铁杆难以起飞的痛点，且其击球偏差在可接受范围内，则具备适配价值。选购时应明确该杆的具体用途，如攻果岭第二杆或越过沙坑的三杆洞开球，并通过对比替换杆的实际落点分布来验证效果，切勿仅凭最佳击球做判断。"
-      ],
-      "publishedAt": "2026-12-29",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/the-hidden-downsides-of-high-lofted-fairway-woods/",
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "93de9b3ad8c779927258c86f3844fb143cc6c70b2f0b4a8aaa93c749ff9ab75b"
-      },
-      "image": "gear/c6599287b1a6.jpg"
-    },
-    {
-      "id": "gear-e9b8e77ecc03",
-      "brand": "综合装备",
-      "category": "shoe",
-      "categoryLabel": "球鞋",
-      "titleZh": "五款新鞋入选年度高尔夫球鞋轮换",
-      "titleEn": "5 Golf Shoes That Entered My Rotation This Year",
-      "summaryZh": "从奢华麂皮到复古滑板风，五款各具特色的球鞋凭借舒适脚感与卓越抓地力成功进入个人轮换名单。",
-      "detailsZh": [
-        "Sun Day Red Osprey 麂皮版本在 PGA 展上惊艳亮相，其黄油般的质感与秋季配色令人赞叹。尽管该鞋并非应对湿滑泥泞场地的最明智选择，但其外观魅力无可否认。adidas CODECHAOS 27 BOA 则重新回归，搭载全长 BOOST 中底提供柔软且非软烂的缓震效果。BOA 旋钮系统能将脚后跟稳固拉回鞋内，配合出色的抓地力与稳定性，完美满足各项需求。",
-        "SUBTXT Macaw 球鞋散发出强烈的千禧年代滑板风格，厚实的红色中底搭配洁净的白色皮革，虽缺一个踢翻板动作，但其手工组装的精湛工艺使其稳居轮换名单。该品牌由多米尼加共和国工匠亲手制作，采用天然皮革鞋面、再生 Blumaka 泡沫中底及 Vibram 外底，品质卓越。TravisMathew Modern Tour 则是自 adidas MC80 以来最舒适的巡回赛风格球鞋，也是列表中唯一带钉款式。",
-        "Alma Mater Beta Lite 售价高达 288 美元，虽超出常规预算，但测试人员将其评为 2026 年最舒适无钉高尔夫球鞋，舒适度评分满分。尽管数据表明其价格高于预期，但若将舒适度列为首要标准且对价格不敏感，这款鞋便是最佳选择。作者个人更倾向于在舒适与性能间寻找平衡，认为无需为此支付过高溢价。"
-      ],
-      "publishedAt": "2026-12-29",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/5-golf-shoes-that-entered-my-rotation-this-year/",
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "8d5557b1a58a4ed59cb183662663decc17ddbf5cdac7722e6eed8309acf9e416"
-      },
-      "image": "gear/e9b8e77ecc03.jpg"
     },
     {
       "id": "gear-fdad4c242955",
@@ -319,29 +342,6 @@
         "model": "qwen3.5:9b",
         "checksum": "2d8a88c976aa8f39a9593cf0d81239763c9e63aaf69780b6ae3268ebfa06ae6f"
       }
-    },
-    {
-      "id": "gear-65df79a79737",
-      "brand": "多品牌",
-      "category": "witb",
-      "categoryLabel": "球员球包",
-      "titleZh": "Daniel Trevino 2026 年 12 月球包器材清单",
-      "titleEn": "Daniel Trevino WITB 2026 (December)",
-      "summaryZh": "Daniel Trevino 选用 Ping G440 K 一号木与 Callaway Elyte Mini 迷你一号木作为开球装备。",
-      "detailsZh": [
-        "长杆部分配置了 Ping G440 K 10.5 度的一号木搭配 UST Mamiya LIN-Q PowerCore Red 6X 杆身，以及 Callaway Elyte Mini 11.5 度调至 13.5 度的迷你一号木使用 UST Mamiya ATTAS CoooL 6X 杆身，球道木为 Ping G440 LST 19 度搭配 Fujikura Ventus Red 6 S 杆身。",
-        "中短杆方面混合杆包含 Ping G440 23 度和 30 度型号配 Fujikura Ventus HB Blue 9 S 杆身、Titleist TSR2 24 度配 SureFit D4 设置及 Fujikura Ventus HB Blue 9 X 杆身，铁杆为 Callaway X Forged 7 号至 9 号使用 Project X Red Rifle 110g 杆身。",
-        "果岭装备与配件由 Artisan Golf 47、51、55、59 度挖起杆组成，其中 47 度配 Project X Red Rifle 110g 杆身、51 至 59 度配 True Temper Dynamic Gold Tour Issue S400 杆身，推杆为 Toulon Golf Monaco H1，握把选用 Golf Pride V55 Cord。"
-      ],
-      "publishedAt": "2026-12-22",
-      "source": "GolfWRX",
-      "url": "https://golfwrx.com/791317/daniel-trevino-witb-2026-december/",
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "d7049890e016b889379e201a1cf951ede86ff0c0f5274dc2bace2f66dc1cfeb5"
-      },
-      "image": "gear/65df79a79737.jpg"
     }
   ]
 }
