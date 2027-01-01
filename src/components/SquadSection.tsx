@@ -31,7 +31,7 @@ import {
 import { ClubPanels } from './ClubPanels';
 import { ExtraControls, ExtraStatus, useExtraRounds } from './ExtraRounds';
 import { SaturdaySkipControl, useSaturdaySkips } from './SaturdaySkips';
-import { bookingCycle } from '../utils/bookingDates';
+import { bookingCycle, roundTiming } from '../utils/bookingDates';
 import { SquadBookingPanel, weeklyPrefill } from './SquadBookingPanel';
 import { FinalsArchive } from './FinalsArchive';
 import { getMemberCultivation } from '../data/martialArts';
@@ -111,20 +111,28 @@ export function SquadSection({
   const bookings = useMemo(() => scheduledBookings(syncState.weeklyBookings, manager.data),
     [syncState.weeklyBookings,manager.data]);
   useEffect(() => {
-    // 已打开的网页跨过午夜或从后台回来时，也要切换到正确的场次。
-    const update = () => setClock(Date.now());
+    // 除整分钟刷新外，精确到秒的开球时间也要及时开放交卡。
+    const starts = bookings.map(b => roundTiming(b.playDate, b.teeTime).scoresOpenAt);
     let timer: number;
     function tick() {
-      update();
-      timer = window.setTimeout(tick,60_000-Date.now()%60_000);
+      window.clearTimeout(timer);
+      const now = Date.now();
+      setClock(now);
+      let delay = 60_000 - now % 60_000;
+      for (const start of starts) {
+        if (start > now) delay = Math.min(delay, start - now);
+      }
+      timer = window.setTimeout(tick, delay);
     }
     tick();
-    window.addEventListener('focus', update);
+    window.addEventListener('focus', tick);
+    document.addEventListener('visibilitychange', tick);
     return () => {
       window.clearTimeout(timer);
-      window.removeEventListener('focus', update);
+      window.removeEventListener('focus', tick);
+      document.removeEventListener('visibilitychange', tick);
     };
-  }, []);
+  }, [bookings]);
   const [shortcuts, setShortcuts] = useState(() => readShortcuts(shortcutKey(currentUser)));
   const [chosenDate, setSelectedDate] = useState('');
   const myMemberId = currentUser?.squadMemberId ?? null;

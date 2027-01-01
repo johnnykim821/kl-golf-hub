@@ -67,16 +67,28 @@ const detail=(rounds,player='lmz',skip=false,booking=slot)=>renderToStaticMarkup
   syncState:{memberStats:{},claimedMemberIds:[],rounds,weeklyBookings:[booking]},
 }));
 try {
-  for (const [teeTime, before, finish] of [
-    ['07:33','02T12:02:59','02T12:03:00'],
-    ['13:40:00','02T18:09:59','02T18:10:00'],
-    ['20:30','03T00:59:59','03T01:00:00'],
+  for (const [teeTime, start] of [
+    ['07:33','07:33:00'],
+    ['13:40:25','13:40:25'],
+    ['20:30','20:30:00'],
   ]) {
-    Date.now=()=>Date.parse('2027-01-'+before+'+08:00');
+    const tee=Date.parse(date+'T'+start+'+08:00');
+    Date.now=()=>tee-1;
     assert.doesNotMatch(detail([],'lmz',false,{...slot,teeTime}),/已完赛|提交成绩/);
-    Date.now=()=>Date.parse('2027-01-'+finish+'+08:00');
+    Date.now=()=>tee;
+    const started=detail([],'lmz',false,{...slot,teeTime});
+    assert.match(started,/>提交成绩</);
+    assert.doesNotMatch(started,/已完赛/);
+    Date.now=()=>tee+270*60_000-1;
+    assert.doesNotMatch(detail([],'lmz',false,{...slot,teeTime}),/已完赛/);
+    Date.now=()=>tee+270*60_000;
     assert.match(detail([],'lmz',false,{...slot,teeTime}),/已完赛.*提交成绩/);
   }
+  Date.now=()=>Date.parse(date+'T07:33:00+08:00');
+  assert.match(detail([card]),/>修改成绩</);
+  assert.doesNotMatch(detail([],'clt'),/提交成绩|修改成绩/);
+  assert.doesNotMatch(detail([],'lmz',true),/提交成绩|修改成绩/);
+  assert.doesNotMatch(detail([],'lmz',false,{...slot,teeTime:'待定'}),/提交成绩/);
   Date.now=()=>Date.parse('2027-01-03T10:00:00+08:00');
   assert.match(detail([]),/aria-haspopup="dialog".*提交成绩/);
   assert.match(detail([card]),/已交卡 · 86 杆.*修改成绩/);

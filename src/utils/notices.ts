@@ -1,5 +1,5 @@
 import type { CoreMemberId, RankingsData, WeeklyBookingRecord } from '../types';
-import { bookingLineup, isRoundFinished, type bookingCycle } from './bookingDates';
+import { bookingLineup, roundTiming, type bookingCycle } from './bookingDates';
 import { matchesBooking, monday, report, type Card } from './club';
 import { scheduleExpired } from './tourSchedule';
 
@@ -56,11 +56,11 @@ export function clubSignals(cycle: ReturnType<typeof bookingCycle>, bookings: We
     const rsvp = member && game?.signups[member]?.status;
     const playing = !!member && rsvp !== 'out' && (locked ? lineup.includes(member) : rsvp === 'in');
     const failed = extra?.status === 'failed' || extra?.status === 'uncertain';
-    const finished = isRoundFinished(cycle.now, date, tee);
+    const { scoresOpenAt, finishesAt } = roundTiming(date, tee);
     const interested = playing || rsvp === 'in' || rsvp === 'maybe' || member === 'jmh';
     schedule.push([date,extra?.title,interested && [tee,game?.teeBox,game?.courseName,locked,lineup]]);
     if (!member) continue;
-    if (member === 'jmh' && !finished) {
+    if (member === 'jmh' && cycle.now < finishesAt) {
       if (failed || game?.editStatus === 'failed') {
         tasks.push({date, label:'核实订场结果', admin:true});
       } else if ((game?.bookingId || tee) && !locked && (!game || game.editStatus === 'idle')) {
@@ -73,7 +73,7 @@ export function clubSignals(cycle: ReturnType<typeof bookingCycle>, bookings: We
         !(member === 'jmh' && !game?.manualOnly)) {
       tasks.push({date, label:'确认是否参加', admin:false});
     }
-    if (finished && playing && game && (!extra || ['manual','booked'].includes(extra.status)) &&
+    if (cycle.now >= scoresOpenAt && playing && game && (!extra || ['manual','booked'].includes(extra.status)) &&
         !cards.some(card => card.playerId === member && matchesBooking(card,game))) {
       tasks.push({date, label:'提交成绩', admin:false});
     }

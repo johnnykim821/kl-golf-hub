@@ -37,6 +37,11 @@ assert.equal(signals('adx',{...fixture,signups:{adx:{status:'out'}}}).tasks.leng
 assert.equal(signals('adx',{...fixture,signups:{adx:{status:'maybe'}}}).tasks.length,1);
 const locked = {...fixture,editStatus:'synced',selectedPartners:['adx']};
 assert.equal(signals('adx',locked).tasks.length,0);
+const tee=Date.parse(day+'T07:00:00+08:00');
+assert.equal(signals('adx',locked,bookingCycle(tee-1)).tasks.length,0);
+assert.equal(signals('adx',locked,bookingCycle(tee)).tasks[0].label,'提交成绩');
+assert.equal(signals('adx',locked,bookingCycle(tee),[],[day]).tasks.length,0);
+assert.equal(signals('adx',locked,bookingCycle(tee),[{date:day,course:'Demo',playerId:'adx',note:'07:00',group:''}]).tasks.length,0);
 assert.equal(signals('adx',locked,after).tasks[0].label,'提交成绩');
 assert.equal(signals('lj',locked,after).tasks.length,0);
 assert.equal(signals('jmh',{...locked,manualOnly:true},after).tasks.length,0);

@@ -37,7 +37,7 @@ import {
   adminUpdateBookingMeta,
   saveBookingRsvp,
 } from '../services/golfBackend';
-import { bookingCycle, bookingLineup, isRoundFinished, weeklyDates } from '../utils/bookingDates';
+import { bookingCycle, bookingLineup, roundTiming, weeklyDates } from '../utils/bookingDates';
 import { matchesBooking, type Card } from '../utils/club';
 import { ScoreDialog, ScoreLaunchButton } from './ScoreDialog';
 import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
@@ -158,7 +158,8 @@ export function SquadBookingPanel({
   const isManualOnly = Boolean(activeRecord.manualOnly);
   const maxPickCount = isManualOnly ? 4 : 3;
   const candidatePool = isManualOnly ? ALL_CORE_MEMBER_IDS : PARTNER_CANDIDATE_IDS;
-  const isFinished = isRoundFinished(cycle.now, selectedDate, activeRecord.teeTime || extra?.teeTime);
+  const { scoresOpenAt, finishesAt } = roundTiming(selectedDate, activeRecord.teeTime || extra?.teeTime);
+  const isFinished = cycle.now >= finishesAt;
 
   // Auto-poll Supabase ONLY when booking exists and worker is actively running/claiming the edit
   const hasBooking = Boolean(activeRecord.bookingId || activeRecord.teeTime);
@@ -596,13 +597,27 @@ export function SquadBookingPanel({
     );
   }
 
+  const mine = cycle.now >= scoresOpenAt
+    ? cards.filter(c=>c.playerId===myMemberId && matchesBooking(c,activeRecord)) : [];
+  const inLineup = isSynced && activeRecord.selectedPartners.length
+    ? !!myMemberId && activeFlightIds.includes(myMemberId) : !isCoreNonParticipant;
+  const canScore = cycle.now >= scoresOpenAt && onScore && cycle.scheduledDates.includes(selectedDate) &&
+    (!extra || extra.status === 'manual' || extra.status === 'booked') &&
+    (!currentUser || (myMemberId && inLineup));
+  const scoreAction = canScore && (
+    <div className="mt-4">
+      {mine.length > 1 ? (
+        <p role="status" className="text-sm text-amber-900">找到多张可能属于本场的球卡，请在「战绩趋势」中核对后修改。</p>
+      ) : (
+        <ScoreLaunchButton
+          label={!currentUser ? '登录后提交成绩' : mine.length ? '修改成绩' : '提交成绩'}
+          onClick={() => currentUser ? onScore(activeRecord, mine[0]) : onOpenAuth('login')}
+        />
+      )}
+    </div>
+  );
+
   if (isFinished) {
-    const mine = cards.filter(c=>c.playerId===myMemberId && matchesBooking(c,activeRecord));
-    const inLineup = isSynced && activeRecord.selectedPartners.length
-      ? !!myMemberId && activeFlightIds.includes(myMemberId) : !isCoreNonParticipant;
-    const canScore = onScore && cycle.scheduledDates.includes(selectedDate) &&
-      (!extra || extra.status === 'manual' || extra.status === 'booked') &&
-      (!currentUser || (myMemberId && inLineup));
     return (
       <div className="overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-gradient-to-br from-white via-[#FCFBF7] to-[#F4F8F5] p-4 shadow-sm sm:p-5">
         {/* Finished Header */}
@@ -662,16 +677,7 @@ export function SquadBookingPanel({
           </div>
         </div>
 
-        {canScore && <div className="mt-4">
-          {mine.length > 1 ? (
-            <p role="status" className="text-sm text-amber-900">找到多张可能属于本场的球卡，请在「战绩趋势」中核对后修改。</p>
-          ) : (
-            <ScoreLaunchButton
-              label={!currentUser ? '登录后提交成绩' : mine.length ? '修改成绩' : '提交成绩'}
-              onClick={() => currentUser ? onScore(activeRecord, mine[0]) : onOpenAuth('login')}
-            />
-          )}
-        </div>}
+        {scoreAction}
 
         {/* Post-Round Lineup Recap + Next-Week Rollover Notice */}
         <div className="mt-4 rounded-xl border border-[#14533C]/12 bg-white p-3.5">
@@ -868,6 +874,7 @@ export function SquadBookingPanel({
         </div>
       </div>
 
+      {scoreAction}
 
       {/* 4-Step Weekly Workflow Progress Strip */}
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
