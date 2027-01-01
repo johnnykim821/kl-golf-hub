@@ -8,6 +8,7 @@ import { RangePanel } from './RangePanel';
 import { ScoreDialog } from './ScoreDialog';
 import type { ClubPage } from '../utils/clubNavigation';
 import {
+  ChevronDown,
   Trophy,
   TrendingDown,
   Users,
@@ -32,7 +33,8 @@ import { ClubPanels } from './ClubPanels';
 import { ExtraControls, ExtraStatus, useExtraRounds } from './ExtraRounds';
 import { SaturdaySkipControl, useSaturdaySkips } from './SaturdaySkips';
 import { bookingCycle, roundTiming } from '../utils/bookingDates';
-import { useHoleScores } from '../utils/useHoleScores';
+import { coursePars, useHoleScores } from '../utils/useHoleScores';
+import { HoleScoreGrid } from './LiveScores';
 import { SquadBookingPanel, weeklyPrefill } from './SquadBookingPanel';
 import { FinalsArchive } from './FinalsArchive';
 import { getMemberCultivation } from '../data/martialArts';
@@ -47,6 +49,7 @@ import type {
 } from '../types';
 import {
   getMedalBook,
+  getRoundHoleHistory,
   removeMemberRound,
   saveMemberProfile,
   saveMemberRound,
@@ -70,6 +73,8 @@ interface SquadSectionProps {
     extra: ReturnType<typeof useExtraRounds>;
     skips: ReturnType<typeof useSaturdaySkips>;
   };
+  initialRoundHoles?: Record<string, number[]>;
+  initialExpandedHoleRoundId?: string | null;
 }
 
 export function scheduledBookings(records: ClubSyncState['weeklyBookings'], extras: ReturnType<typeof useExtraRounds>['data']) {
@@ -100,6 +105,8 @@ export function SquadSection({
   ready=true, page='home', linkedWeek='', onNavigate, onLogout,
   onScoreDraftChange,
   skippedSaturdays, schedule,
+  initialRoundHoles,
+  initialExpandedHoleRoundId = null,
 }: SquadSectionProps) {
   // Standalone previews can still supply their own local schedule.
   const localExtras = useExtraRounds(!schedule && ready && storageMode==='supabase');
@@ -236,6 +243,48 @@ export function SquadSection({
   }, [data.members, syncState.memberStats, syncState.claimedMemberIds, allRounds]);
 
   const [newsBook, setNewsBook] = useState<MedalBook>();
+  const [roundHoles, setRoundHoles] = useState<Record<string, number[]>>(() => initialRoundHoles ?? {});
+  const [expandedHoleRoundId, setExpandedHoleRoundId] = useState<string | null>(initialExpandedHoleRoundId);
+  const trackableRoundIdsKey = useMemo(
+    () =>
+      regularRounds
+        .filter((r) => Boolean(coursePars(r.course)))
+        .map((r) => r.id)
+        .sort()
+        .join(','),
+    [regularRounds],
+  );
+  useEffect(() => {
+    if (!currentUser) {
+      setRoundHoles({});
+      setExpandedHoleRoundId(null);
+      return;
+    }
+    if (page !== 'trends' || !ready || storageMode !== 'supabase' || !trackableRoundIdsKey) return;
+    let active = true;
+    const ids = trackableRoundIdsKey.split(',').filter(Boolean);
+    getRoundHoleHistory(ids)
+      .then((map) => {
+        if (active) setRoundHoles(map);
+      })
+      .catch(() => {
+        if (active) setRoundHoles({});
+      });
+    return () => {
+      active = false;
+    };
+  }, [page, ready, storageMode, currentUser, trackableRoundIdsKey]);
+
+  const holeDetailForRound = (r: RoundRecord): { strokes: number[]; pars: number[] } | null => {
+    if (!currentUser || mastersRoundIds.has(r.id)) return null;
+    const strokes = roundHoles[r.id];
+    const pars = coursePars(r.course);
+    if (!strokes || !pars || strokes.length !== 18) return null;
+    const front = strokes.slice(0, 9).reduce((a, b) => a + b, 0);
+    const back = strokes.slice(9, 18).reduce((a, b) => a + b, 0);
+    if (front !== r.front9 || back !== r.back9) return null;
+    return { strokes, pars };
+  };
   const showNews = ready && page === 'home';
   useEffect(() => {
     if (!showNews || storageMode !== 'supabase') return;
@@ -1183,73 +1232,101 @@ export function SquadSection({
                       const canManageRound = !isMastersRound && Boolean(myMemberId && (isAdmin || isMine));
                       const canDeleteRound = canManageRound && syncedRoundIds.has(r.id);
                       const isPbRound = player ? r.score <= player.pb : false;
+                      const holeDetail = holeDetailForRound(r);
+                      const showHoleDetail = Boolean(holeDetail && expandedHoleRoundId === r.id);
                       return (
                         <div
                           key={r.id}
-                          className="flex flex-col gap-1.5 rounded-xl bg-[#F9F8F3] px-3.5 py-2.5 text-xs sm:flex-row sm:items-center sm:justify-between"
+                          className="rounded-xl bg-[#F9F8F3] px-3.5 py-2.5 text-xs"
                         >
-                          <div>
-                            <div className="flex flex-wrap items-center gap-2">
-                              <button
-                                type="button"
-                                onClick={() => setSelectedMemberId(r.playerId)}
-                                className={`cursor-pointer font-mono-num rounded-md px-2 py-0.5 text-[11px] font-extrabold transition ${
-                                  isMine
-                                    ? 'bg-[#C59B42] text-[#0E3B2B]'
-                                    : 'bg-[#0E3B2B] text-[#E5C16C] hover:bg-[#14533C]'
-                                }`}
-                              >
-                                {r.playerId.toUpperCase()}
-                              </button>
-                              <span className="font-mono-num font-bold text-[#0E3B2B]">
-                                {r.date}
-                              </span>
-                              <span className="font-semibold text-[#1E3328]">{r.course}</span>
-                              {isMastersRound && (
-                                <span className="rounded bg-[#0E3B2B] px-1.5 py-0.5 text-[10px] font-bold text-[#E5C16C]">
-                                  年终总决赛
-                                </span>
-                              )}
-                              {isPbRound && (
-                                <span className="rounded bg-[#FAF2DC] px-1.5 py-0.5 text-[10px] font-bold text-[#8E640C]">
-                                  PB 最佳
-                                </span>
-                              )}
-                            </div>
-                            <p className="mt-0.5 text-[11px] text-[#5B6E64]">{stripScoreExtrasTags(r.note)}</p>
-                          </div>
-                          <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
-                            <span className="font-mono-num text-[11px] text-[#5C7065]">
-                              {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟{parseScoreExtrasFromNote(r.note).eagles > 0 ? ` ${parseScoreExtrasFromNote(r.note).eagles}鹰` : ''}{parseScoreExtrasFromNote(r.note).holeInOnes > 0 ? ` 一杆进洞×${parseScoreExtrasFromNote(r.note).holeInOnes}` : ''}
-                            </span>
-                            <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-bold text-[#E5C16C]">
-                              {r.score}
-                            </span>
-                            {canManageRound && (
-                              <div className="flex items-center gap-1.5">
+                          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                              <div className="flex flex-wrap items-center gap-2">
                                 <button
                                   type="button"
-                                  onClick={() => openEditRoundForm(r)}
-                                  title="编辑本场"
-                                  className="cursor-pointer inline-flex items-center gap-1 rounded-md border border-[#14533C]/20 bg-white px-2 py-1 text-[11px] font-semibold text-[#0E3B2B] hover:bg-[#E8F0EC]"
+                                  onClick={() => setSelectedMemberId(r.playerId)}
+                                  className={`cursor-pointer font-mono-num rounded-md px-2 py-0.5 text-[11px] font-extrabold transition ${
+                                    isMine
+                                      ? 'bg-[#C59B42] text-[#0E3B2B]'
+                                      : 'bg-[#0E3B2B] text-[#E5C16C] hover:bg-[#14533C]'
+                                  }`}
                                 >
-                                  <Pencil className="h-3 w-3" />
-                                  编辑
+                                  {r.playerId.toUpperCase()}
                                 </button>
-                                {canDeleteRound && (
-                                  <button
-                                    type="button"
-                                    onClick={() => handleDeleteRound(r.id)}
-                                    title="删除本场"
-                                    className="cursor-pointer inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-semibold text-rose-700 hover:bg-rose-100"
-                                  >
-                                    <Trash2 className="h-3 w-3" />
-                                    删除
-                                  </button>
+                                <span className="font-mono-num font-bold text-[#0E3B2B]">
+                                  {r.date}
+                                </span>
+                                <span className="font-semibold text-[#1E3328]">{r.course}</span>
+                                {isMastersRound && (
+                                  <span className="rounded bg-[#0E3B2B] px-1.5 py-0.5 text-[10px] font-bold text-[#E5C16C]">
+                                    年终总决赛
+                                  </span>
+                                )}
+                                {isPbRound && (
+                                  <span className="rounded bg-[#FAF2DC] px-1.5 py-0.5 text-[10px] font-bold text-[#8E640C]">
+                                    PB 最佳
+                                  </span>
                                 )}
                               </div>
-                            )}
+                              <p className="mt-0.5 text-[11px] text-[#5B6E64]">{stripScoreExtrasTags(r.note)}</p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
+                              <span className="font-mono-num text-[11px] text-[#5C7065]">
+                                {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟{parseScoreExtrasFromNote(r.note).eagles > 0 ? ` ${parseScoreExtrasFromNote(r.note).eagles}鹰` : ''}{parseScoreExtrasFromNote(r.note).holeInOnes > 0 ? ` 一杆进洞×${parseScoreExtrasFromNote(r.note).holeInOnes}` : ''}
+                              </span>
+                              <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-bold text-[#E5C16C]">
+                                {r.score}
+                              </span>
+                              {holeDetail && (
+                                <button
+                                  type="button"
+                                  aria-expanded={showHoleDetail}
+                                  onClick={() => setExpandedHoleRoundId(showHoleDetail ? null : r.id)}
+                                  className={`cursor-pointer inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-semibold transition ${
+                                    showHoleDetail
+                                      ? 'border-[#C59B42] bg-[#FCF8EB] text-[#0E3B2B]'
+                                      : 'border-[#14533C]/20 bg-white text-[#0E3B2B] hover:bg-[#E8F0EC]'
+                                  }`}
+                                >
+                                  18洞明细
+                                  <ChevronDown className={`h-3 w-3 transition-transform ${showHoleDetail ? 'rotate-180' : ''}`} />
+                                </button>
+                              )}
+                              {canManageRound && (
+                                <div className="flex items-center gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => openEditRoundForm(r)}
+                                    title="编辑本场"
+                                    className="cursor-pointer inline-flex items-center gap-1 rounded-md border border-[#14533C]/20 bg-white px-2 py-1 text-[11px] font-semibold text-[#0E3B2B] hover:bg-[#E8F0EC]"
+                                  >
+                                    <Pencil className="h-3 w-3" />
+                                    编辑
+                                  </button>
+                                  {canDeleteRound && (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleDeleteRound(r.id)}
+                                      title="删除本场"
+                                      className="cursor-pointer inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-semibold text-rose-700 hover:bg-rose-100"
+                                    >
+                                      <Trash2 className="h-3 w-3" />
+                                      删除
+                                    </button>
+                                  )}
+                                </div>
+                              )}
+                            </div>
                           </div>
+                          {showHoleDetail && holeDetail && (
+                            <div className="mt-2.5 rounded-xl border border-green-950/10 bg-white p-2.5 text-[#0E3B2B]">
+                              <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold">
+                                <span>{r.playerId.toUpperCase()} · {r.course}</span>
+                                <span className="tabular-nums">前九 {r.front9}　后九 {r.back9}　总杆 {r.score}</span>
+                              </div>
+                              <HoleScoreGrid strokes={holeDetail.strokes} pars={holeDetail.pars} />
+                            </div>
+                          )}
                         </div>
                       );
                     })}
@@ -1396,60 +1473,88 @@ export function SquadSection({
                     {[...selectedRounds].reverse().map((r) => {
                       const isMastersRound = mastersRoundIds.has(r.id);
                       const isOwnSynced = canEditSelected && !isMastersRound && syncedRoundIds.has(r.id);
+                      const holeDetail = holeDetailForRound(r);
+                      const showHoleDetail = Boolean(holeDetail && expandedHoleRoundId === r.id);
                       return (
                         <div
                           key={r.id}
-                          className="flex flex-col gap-1.5 rounded-xl bg-[#F9F8F3] px-3.5 py-2.5 text-xs sm:flex-row sm:items-center sm:justify-between"
+                          className="rounded-xl bg-[#F9F8F3] px-3.5 py-2.5 text-xs"
                         >
-                          <div>
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono-num font-bold text-[#0E3B2B]">{r.date}</span>
-                              <span className="font-semibold text-[#1E3328]">{r.course}</span>
-                              {isMastersRound && (
-                                <span className="rounded bg-[#0E3B2B] px-1.5 py-0.5 text-[10px] font-bold text-[#E5C16C]">
-                                  年终总决赛
-                                </span>
-                              )}
-                              {r.score <= selectedMember.pb && (
-                                <span className="rounded bg-[#C59B42] px-1.5 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
-                                  PB 最佳
-                                </span>
-                              )}
-                            </div>
-                            <p className="mt-0.5 text-[11px] text-[#5B6E64]">{stripScoreExtrasTags(r.note)}</p>
-                          </div>
-                          <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
-                            <span className="font-mono-num text-[11px] text-[#5C7065]">
-                              {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟{parseScoreExtrasFromNote(r.note).eagles > 0 ? ` ${parseScoreExtrasFromNote(r.note).eagles}鹰` : ''}{parseScoreExtrasFromNote(r.note).holeInOnes > 0 ? ` 一杆进洞×${parseScoreExtrasFromNote(r.note).holeInOnes}` : ''}
-                            </span>
-                            <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-bold text-[#E5C16C]">
-                              {r.score}
-                            </span>
-                            {canEditSelected && !isMastersRound && (
-                              <div className="flex items-center gap-1.5">
-                                <button
-                                  type="button"
-                                  onClick={() => openEditRoundForm(r)}
-                                  title="编辑本场"
-                                  className="cursor-pointer inline-flex items-center gap-1 rounded-md border border-[#14533C]/20 bg-white px-2 py-1 text-[11px] font-semibold text-[#0E3B2B] hover:bg-[#E8F0EC]"
-                                >
-                                  <Pencil className="h-3 w-3" />
-                                  编辑
-                                </button>
-                                {isOwnSynced && (
-                                  <button
-                                    type="button"
-                                    onClick={() => handleDeleteRound(r.id)}
-                                    title="删除本场"
-                                    className="cursor-pointer inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-semibold text-rose-700 hover:bg-rose-100"
-                                  >
-                                    <Trash2 className="h-3 w-3" />
-                                    删除
-                                  </button>
+                          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono-num font-bold text-[#0E3B2B]">{r.date}</span>
+                                <span className="font-semibold text-[#1E3328]">{r.course}</span>
+                                {isMastersRound && (
+                                  <span className="rounded bg-[#0E3B2B] px-1.5 py-0.5 text-[10px] font-bold text-[#E5C16C]">
+                                    年终总决赛
+                                  </span>
+                                )}
+                                {r.score <= selectedMember.pb && (
+                                  <span className="rounded bg-[#C59B42] px-1.5 py-0.5 text-[10px] font-bold text-[#0E3B2B]">
+                                    PB 最佳
+                                  </span>
                                 )}
                               </div>
-                            )}
+                              <p className="mt-0.5 text-[11px] text-[#5B6E64]">{stripScoreExtrasTags(r.note)}</p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2 sm:justify-end sm:text-right">
+                              <span className="font-mono-num text-[11px] text-[#5C7065]">
+                                {r.front9}/{r.back9} · {r.pars}帕 {r.birdies}鸟{parseScoreExtrasFromNote(r.note).eagles > 0 ? ` ${parseScoreExtrasFromNote(r.note).eagles}鹰` : ''}{parseScoreExtrasFromNote(r.note).holeInOnes > 0 ? ` 一杆进洞×${parseScoreExtrasFromNote(r.note).holeInOnes}` : ''}
+                              </span>
+                              <span className="font-mono-num rounded-lg bg-[#0E3B2B] px-2.5 py-1 text-sm font-bold text-[#E5C16C]">
+                                {r.score}
+                              </span>
+                              {holeDetail && (
+                                <button
+                                  type="button"
+                                  aria-expanded={showHoleDetail}
+                                  onClick={() => setExpandedHoleRoundId(showHoleDetail ? null : r.id)}
+                                  className={`cursor-pointer inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-semibold transition ${
+                                    showHoleDetail
+                                      ? 'border-[#C59B42] bg-[#FCF8EB] text-[#0E3B2B]'
+                                      : 'border-[#14533C]/20 bg-white text-[#0E3B2B] hover:bg-[#E8F0EC]'
+                                  }`}
+                                >
+                                  18洞明细
+                                  <ChevronDown className={`h-3 w-3 transition-transform ${showHoleDetail ? 'rotate-180' : ''}`} />
+                                </button>
+                              )}
+                              {canEditSelected && !isMastersRound && (
+                                <div className="flex items-center gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => openEditRoundForm(r)}
+                                    title="编辑本场"
+                                    className="cursor-pointer inline-flex items-center gap-1 rounded-md border border-[#14533C]/20 bg-white px-2 py-1 text-[11px] font-semibold text-[#0E3B2B] hover:bg-[#E8F0EC]"
+                                  >
+                                    <Pencil className="h-3 w-3" />
+                                    编辑
+                                  </button>
+                                  {isOwnSynced && (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleDeleteRound(r.id)}
+                                      title="删除本场"
+                                      className="cursor-pointer inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-semibold text-rose-700 hover:bg-rose-100"
+                                    >
+                                      <Trash2 className="h-3 w-3" />
+                                      删除
+                                    </button>
+                                  )}
+                                </div>
+                              )}
+                            </div>
                           </div>
+                          {showHoleDetail && holeDetail && (
+                            <div className="mt-2.5 rounded-xl border border-green-950/10 bg-white p-2.5 text-[#0E3B2B]">
+                              <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold">
+                                <span>{r.playerId.toUpperCase()} · {r.course}</span>
+                                <span className="tabular-nums">前九 {r.front9}　后九 {r.back9}　总杆 {r.score}</span>
+                              </div>
+                              <HoleScoreGrid strokes={holeDetail.strokes} pars={holeDetail.pars} />
+                            </div>
+                          )}
                         </div>
                       );
                     })}

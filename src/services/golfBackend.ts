@@ -876,6 +876,46 @@ export async function liveHoles(token:string, day:string, slot:HoleSlot, changes
   return rows;
 }
 
+export type RoundHoleHistoryEntry = {
+  roundId: string;
+  player: string;
+  course: string;
+  strokes: number[];
+};
+
+export async function getRoundHoleHistory(roundIds?: string[]): Promise<Record<string, number[]>> {
+  if (STORAGE_MODE !== 'supabase') return {};
+  const token = getStoredToken();
+  if (!token) return {};
+  try {
+    const rows = await supabaseRpc<RoundHoleHistoryEntry[]>('kl_round_hole_scores', {
+      p_token: token,
+      p_round_ids: roundIds && roundIds.length > 0 ? roundIds : null,
+    });
+    if (!Array.isArray(rows)) return {};
+    const map: Record<string, number[]> = {};
+    for (const row of rows) {
+      if (
+        row &&
+        typeof row.roundId === 'string' &&
+        row.roundId &&
+        Array.isArray(row.strokes) &&
+        row.strokes.length === 18 &&
+        row.strokes.every((v) => typeof v === 'number' && Number.isInteger(v) && v >= 1)
+      ) {
+        map[row.roundId] = row.strokes;
+      }
+    }
+    return map;
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    if (/PGRST202|Could not find the function|kl_round_hole_scores/i.test(msg)) {
+      return {};
+    }
+    throw err;
+  }
+}
+
 export async function saveMemberRound(
   targetMemberId: CoreMemberId,
   input: {

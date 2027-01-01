@@ -6,6 +6,55 @@ import type {Card} from '../utils/club';
 export type ScorePlayer = {id:string; card?:Card; strokes?: (number|null)[]};
 const relative = (n:number) => n===0?'E':n>0?'+'+n:String(n);
 
+export function HoleScoreGrid({
+  strokes,
+  pars,
+  className = '',
+}: {
+  strokes: (number | null)[];
+  pars: number[];
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      {[0, 9].map((start) => (
+        <div
+          key={start}
+          className="mt-2 grid grid-cols-9 border-t border-green-950/10 pt-2 text-center tabular-nums"
+        >
+          {pars.slice(start, start + 9).map((par, i) => {
+            const value = strokes[start + i];
+            const diff = value === null ? null : value - par;
+            const mark =
+              diff === null
+                ? 'text-stone-400'
+                : diff === 0
+                  ? 'font-bold'
+                  : diff < 0
+                    ? 'rounded-full border border-red-500 text-red-700'
+                    : 'border border-blue-500 text-blue-800';
+            return (
+              <div key={i} className="flex flex-col items-center gap-1 text-[11px]">
+                <b>{start + i + 1}</b>
+                <span className="text-stone-500">P{par}</span>
+                <span
+                  className={
+                    'grid size-5 place-items-center text-xs ' +
+                    mark +
+                    (diff !== null && Math.abs(diff) >= 2 ? ' border-double border-[3px]' : '')
+                  }
+                >
+                  {value ?? '—'}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Breakdown({player,pars}:{player:ScorePlayer;pars:number[]}) {
   const {strokes,card} = player;
   const totals = strokes && summarize(pars,strokes);
@@ -15,19 +64,7 @@ function Breakdown({player,pars}:{player:ScorePlayer;pars:number[]}) {
       {card ? <span>前九 {card.front9}　后九 {card.back9}　总杆 {card.score}</span> :
         totals && <span>{totals.played} 洞 · {totals.total} 杆（{relative(totals.relative)}）</span>}
     </div>
-    {strokes && [0,9].map(start=><div key={start} className="mt-2 grid grid-cols-9 border-t border-green-950/10 pt-2 text-center tabular-nums">
-      {pars.slice(start,start+9).map((par,i)=>{
-        const value=strokes[start+i];
-        const diff=value===null?null:value-par;
-        const mark=diff===null?'text-stone-400':diff===0?'font-bold':diff<0?
-          'rounded-full border border-red-500 text-red-700':'border border-blue-500 text-blue-800';
-        return <div key={i} className="flex flex-col items-center gap-1 text-[11px]">
-          <b>{start+i+1}</b><span className="text-stone-500">P{par}</span>
-          <span className={'grid size-5 place-items-center text-xs '+mark+
-            (diff!==null && Math.abs(diff)>=2?' border-double border-[3px]':'')}>{value??'—'}</span>
-        </div>;
-      })}
-    </div>)}
+    {strokes && <HoleScoreGrid strokes={strokes} pars={pars}/>}
   </div>;
 }
 
