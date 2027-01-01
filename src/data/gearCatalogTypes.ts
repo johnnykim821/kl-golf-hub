@@ -32,6 +32,10 @@ export interface ClubProductEntry {
   parentBrand?: ClubBrandId;
   category: ClubCategoryId;
   year: number;
+  /** Exact release/announcement date (YYYY-MM-DD) when known (used for newest-first sorting) */
+  releasedAt?: string;
+  /** Date (YYYY-MM-DD) the item was added to the catalog */
+  addedAt?: string;
   /** Optional lineage group for exact generation-to-generation timeline (e.g. 'TaylorMade P·790') */
   seriesGroup?: string;
   /** Optional generation badge e.g. '第 5 代 (2025)' */

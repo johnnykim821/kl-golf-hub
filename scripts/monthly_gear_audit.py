@@ -322,9 +322,11 @@ def build_entry_via_ollama(
     if not name_en or not name_zh or not slug:
         return None
     pub_year = year_now
-    pub_raw = str(article.get("pubDate") or "")
+    pub_raw = str(article.get("pubDate") or "").strip()
+    released_at = pub_raw[:10] if re.fullmatch(r"\d{4}-\d{2}-\d{2}", pub_raw[:10]) else f"{year_now}-01-01"
     if len(pub_raw) >= 4 and pub_raw[:4].isdigit():
         pub_year = int(pub_raw[:4])
+    added_at = dt.datetime.now(MYT).strftime("%Y-%m-%d")
     title_years = [int(y) for y in re.findall(r"\b(202\d)\b", str(article.get("title") or ""))]
     if title_years:
         year = max(2020, min(year_now + 1, title_years[-1]))
@@ -352,6 +354,8 @@ def build_entry_via_ollama(
             **({"parentBrand": "Callaway"} if brand == "Odyssey" else {}),
             "category": cat,
             "year": year,
+            "releasedAt": released_at,
+            "addedAt": added_at,
             "name": name_zh,
             "nameEn": name_en,
             "launchPriceCny": price_cny,
@@ -384,6 +388,8 @@ def build_entry_via_ollama(
             "brand": brand,
             "clubUse": cat,
             "year": year,
+            "releasedAt": released_at,
+            "addedAt": added_at,
             "name": name_zh,
             "series": name_en,
             "launchPriceCny": price_cny,
@@ -414,6 +420,8 @@ def build_entry_via_ollama(
             "brand": brand,
             "soleType": cat,
             "year": year,
+            "releasedAt": released_at,
+            "addedAt": added_at,
             "name": name_zh,
             "nameEn": name_en,
             "launchPriceCny": price_cny,
@@ -443,6 +451,8 @@ def build_entry_via_ollama(
             "brand": brand,
             "category": cat,
             "year": year,
+            "releasedAt": released_at,
+            "addedAt": added_at,
             "name": name_zh,
             "nameEn": name_en,
             "launchPriceCny": price_cny,

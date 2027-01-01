@@ -84,6 +84,8 @@ class MonthlyGearAuditTests(unittest.TestCase):
         section, entry = built
         self.assertEqual(section, "shoes")
         self.assertEqual(entry["year"], 2027)
+        self.assertEqual(entry["releasedAt"], "2027-01-01")
+        self.assertRegex(entry["addedAt"], r"^\d{4}-\d{2}-\d{2}$")
 
     def test_monthly_gear_sync_shell_syntax_and_worktree_isolation(self):
         script = ROOT / "scripts" / "monthly_gear_sync.sh"

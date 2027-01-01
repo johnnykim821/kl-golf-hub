@@ -26,6 +26,8 @@ export interface ShaftProductEntry {
   brand: ShaftBrandId;
   clubUse: ShaftUseId;
   year: number;
+  releasedAt?: string;
+  addedAt?: string;
   name: string;
   series: string;
   tagline: string;

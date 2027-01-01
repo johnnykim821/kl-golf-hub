@@ -34,6 +34,8 @@ export interface TechProductEntry {
   brand: TechBrandId;
   category: TechCategoryId;
   year: number;
+  releasedAt?: string;
+  addedAt?: string;
   name: string;
   nameEn: string;
   launchPriceCny: string;

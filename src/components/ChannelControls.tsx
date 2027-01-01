@@ -7,12 +7,14 @@ export function ChannelTabs<T extends string>({
   label,
   columns,
   notices,
+  extraUnread,
   items,
   value,
   onChange,
 }: {
   label: string;
   notices?: string;
+  extraUnread?: (id: T) => boolean;
   columns?: string;
   items: readonly (readonly [T, string])[];
   value: T;
@@ -40,6 +42,7 @@ export function ChannelTabs<T extends string>({
     >
       {items.map(([id, text]) => {
         const isActive = id === value;
+        const hasDot = Boolean((notices && unread(notices + '.' + id)) || extraUnread?.(id));
         return (
           <button
             key={id}
@@ -53,7 +56,7 @@ export function ChannelTabs<T extends string>({
             }`}
           >
             {text}
-            {notices && unread(notices + '.' + id) && <span className="absolute right-1 top-1 flex"><Badge dot /></span>}
+            {hasDot && <span className="absolute right-1 top-1 flex"><Badge dot /></span>}
           </button>
         );
       })}

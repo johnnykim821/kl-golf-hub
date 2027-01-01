@@ -1,6 +1,14 @@
 import { version } from '../utils/notices';
-import { useViewed } from '../hooks/useNotices';
-import { useEffect, useMemo, useState } from 'react';
+import { Badge, useViewed } from '../hooks/useNotices';
+import {
+  compareGearNewest,
+  computeUnreadGearIds,
+  gearSeenStorageKey,
+  loadSeenGearIds,
+  saveSeenGearIds,
+  type AutoAddedGearMeta,
+} from '../utils/gearCatalogSort';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Briefcase,
@@ -121,6 +129,19 @@ const ALL_SHAFTS = mergeById(SHAFT_PRODUCTS_2020_2026, GEAR_AUTO_ADDED.shafts ||
 const ALL_SHOES = mergeById(SHOE_PRODUCTS_2020_2026, GEAR_AUTO_ADDED.shoes || []);
 const ALL_TECH = mergeById(TECH_PRODUCTS_CATALOG, GEAR_AUTO_ADDED.tech || []);
 
+const AUTO_ADDED_BY_MODE: Record<'clubs' | 'shafts' | 'shoes' | 'tech', readonly AutoAddedGearMeta[]> = {
+  clubs: GEAR_AUTO_ADDED.clubs || [],
+  shafts: GEAR_AUTO_ADDED.shafts || [],
+  shoes: GEAR_AUTO_ADDED.shoes || [],
+  tech: GEAR_AUTO_ADDED.tech || [],
+};
+const ALL_AUTO_ADDED_META: readonly AutoAddedGearMeta[] = [
+  ...AUTO_ADDED_BY_MODE.clubs,
+  ...AUTO_ADDED_BY_MODE.shafts,
+  ...AUTO_ADDED_BY_MODE.shoes,
+  ...AUTO_ADDED_BY_MODE.tech,
+];
+
 export const gearSignals = {
   'gear.catalog.clubs': version(ALL_CLUBS.map(c => c.id).sort()),
   'gear.catalog.shafts': version(ALL_SHAFTS.map(c => c.id).sort()),
@@ -222,6 +243,62 @@ export function GearEncyclopediaSection({
   const [activeTech, setActiveTech] = useState<TechProductEntry | null>(null);
   const [failedReleaseImgs, setFailedReleaseImgs] = useState<Record<string, boolean>>({});
 
+  const accountId = currentUser?.id ?? 'guest';
+  const [seenState, setSeenState] = useState<{ accountId: string; ids: Set<string> }>(() => ({
+    accountId,
+    ids: loadSeenGearIds(accountId),
+  }));
+  const seenGearIds = useMemo(
+    () => (seenState.accountId === accountId ? seenState.ids : loadSeenGearIds(accountId)),
+    [seenState, accountId]
+  );
+
+  useEffect(() => {
+    const key = gearSeenStorageKey(accountId);
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === key) {
+        setSeenState({ accountId, ids: loadSeenGearIds(accountId) });
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [accountId]);
+
+  const markGearRead = useCallback(
+    (...ids: string[]) => {
+      const valid = ids.filter(Boolean);
+      if (valid.length === 0) return;
+      setSeenState((prev) => {
+        const base = prev.accountId === accountId ? prev.ids : loadSeenGearIds(accountId);
+        if (valid.every((id) => base.has(id))) return prev;
+        const next = new Set(base);
+        for (const id of valid) next.add(id);
+        saveSeenGearIds(accountId, next);
+        return { accountId, ids: next };
+      });
+    },
+    [accountId]
+  );
+
+  const unreadGearIds = useMemo(
+    () => computeUnreadGearIds(ALL_AUTO_ADDED_META, seenGearIds, GEAR_AUTO_ADDED.updatedAt),
+    [seenGearIds]
+  );
+  const unreadByMode = useMemo(
+    () => ({
+      clubs: AUTO_ADDED_BY_MODE.clubs.map((i) => i.id).filter((id) => unreadGearIds.has(id)),
+      shafts: AUTO_ADDED_BY_MODE.shafts.map((i) => i.id).filter((id) => unreadGearIds.has(id)),
+      shoes: AUTO_ADDED_BY_MODE.shoes.map((i) => i.id).filter((id) => unreadGearIds.has(id)),
+      tech: AUTO_ADDED_BY_MODE.tech.map((i) => i.id).filter((id) => unreadGearIds.has(id)),
+    }),
+    [unreadGearIds]
+  );
+  const totalUnreadGearCount =
+    unreadByMode.clubs.length +
+    unreadByMode.shafts.length +
+    unreadByMode.shoes.length +
+    unreadByMode.tech.length;
+
   const hasDetailModal = Boolean(activeClub || activeShaft || activeShoe || activeTech);
 
   // Reference-counted desktop scroll lock when detail modal is open
@@ -251,11 +328,7 @@ export function GearEncyclopediaSection({
       if (clubCategory !== 'ALL' && item.category !== clubCategory) return false;
       if (clubYear === 'CLASSIC') return item.year !== null && item.year <= 2019;
       return clubYear === 'ALL' || item.year === clubYear;
-    }).sort((a, b) =>
-      (b.year ?? 0) - (a.year ?? 0) ||
-      Number('reference' in a) - Number('reference' in b) ||
-      a.brand.localeCompare(b.brand)
-    );
+    }).sort(compareGearNewest);
   }, [clubBrand, clubCategory, clubYear, normalizedQuery]);
 
   const filteredShafts = useMemo(() => {
@@ -280,7 +353,7 @@ export function GearEncyclopediaSection({
         .join(' ')
         .toLowerCase();
       return haystack.includes(normalizedQuery);
-    }).sort((a, b) => b.year - a.year || a.brand.localeCompare(b.brand));
+    }).sort(compareGearNewest);
   }, [shaftBrand, shaftUse, shaftYear, normalizedQuery]);
 
   // Exact same-model generation lineage (e.g. P·790 2021 Gen 3 -> 2023 Gen 4 -> 2025 Gen 5)
@@ -332,7 +405,7 @@ export function GearEncyclopediaSection({
         .join(' ')
         .toLowerCase();
       return haystack.includes(normalizedQuery);
-    }).sort((a, b) => b.year - a.year || a.brand.localeCompare(b.brand));
+    }).sort(compareGearNewest);
   }, [shoeBrand, shoeSole, shoeYear, normalizedQuery]);
 
   const activeShaftSiblings = useMemo(() => {
@@ -377,7 +450,7 @@ export function GearEncyclopediaSection({
         .join(' ')
         .toLowerCase();
       return haystack.includes(normalizedQuery);
-    }).sort((a, b) => b.year - a.year || a.brand.localeCompare(b.brand));
+    }).sort(compareGearNewest);
   }, [techBrand, techCategory, techYear, normalizedQuery]);
 
   const activeTechSiblings = useMemo(() => {
@@ -456,6 +529,7 @@ export function GearEncyclopediaSection({
       </div>
       <ChannelTabs
         label="装备频道" notices="gear"
+        extraUnread={(tab) => tab === 'catalog' && totalUnreadGearCount > 0}
         items={
           [
             ['catalog', '装备查询'],
@@ -615,6 +689,7 @@ export function GearEncyclopediaSection({
             </div>
             <ChannelTabs
               label="装备种类" notices="gear.catalog"
+              extraUnread={(mode) => unreadByMode[mode].length > 0}
               items={
                 [
                   ['clubs', '球杆'],
@@ -1079,25 +1154,37 @@ export function GearEncyclopediaSection({
           {/* Results Grid */}
           {sectionMode === 'clubs' ? (
             <section className="space-y-3">
-              <div className="flex items-center justify-between px-1 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500">
                 <span>
                   当前筛选显示 <strong className="text-slate-900">{filteredClubs.length}</strong>{' '}
-                  条球杆档案
+                  条球杆档案（按最新发布排序）
                 </span>
-                {(clubBrand !== 'ALL' || clubCategory !== 'ALL' || clubYear !== 'ALL' || searchQuery) && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setClubBrand('ALL');
-                      setClubCategory('ALL');
-                      setClubYear('ALL');
-                      setSearchQuery('');
-                    }}
-                    className="shrink-0 font-bold text-emerald-700 hover:underline"
-                  >
-                    重置筛选
-                  </button>
-                )}
+                <div className="flex items-center gap-3">
+                  {unreadByMode.clubs.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => markGearRead(...unreadByMode.clubs)}
+                      className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-0.5 text-[11px] font-bold text-red-700 ring-1 ring-red-200 hover:bg-red-100"
+                    >
+                      <Badge dot />
+                      {unreadByMode.clubs.length} 款新品 · 标为已读
+                    </button>
+                  )}
+                  {(clubBrand !== 'ALL' || clubCategory !== 'ALL' || clubYear !== 'ALL' || searchQuery) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setClubBrand('ALL');
+                        setClubCategory('ALL');
+                        setClubYear('ALL');
+                        setSearchQuery('');
+                      }}
+                      className="shrink-0 font-bold text-emerald-700 hover:underline"
+                    >
+                      重置筛选
+                    </button>
+                  )}
+                </div>
               </div>
 
               {filteredClubs.length === 0 ? (
@@ -1106,17 +1193,31 @@ export function GearEncyclopediaSection({
                 </div>
               ) : (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredClubs.slice(0, limit).map((club) => (
+                  {filteredClubs.slice(0, limit).map((club) => {
+                    const isNew = unreadGearIds.has(club.id);
+                    const releasedAt = 'releasedAt' in club ? club.releasedAt : undefined;
+                    return (
                     <button
                       key={club.id}
                       type="button"
-                      onClick={() => setActiveClub(club)}
-                      className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md"
+                      onClick={() => {
+                        if (isNew) markGearRead(club.id);
+                        setActiveClub(club);
+                      }}
+                      className={`group flex flex-col rounded-2xl border bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md ${
+                        isNew ? 'border-red-300/90 ring-1 ring-red-100' : 'border-slate-200/90'
+                      }`}
                     >
                       <ClubProductVisual club={club} compact />
 
                       <div className="mt-3 flex items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
+                          {isNew && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-extrabold text-red-700 ring-1 ring-red-200">
+                              <Badge dot />
+                              新品
+                            </span>
+                          )}
                           <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800">
                             {club.parentBrand ? `${club.parentBrand} · ${club.brand}` : club.brand}
                           </span>
@@ -1138,9 +1239,16 @@ export function GearEncyclopediaSection({
                         </div>
                       ) : (
                         <>
-                          <div className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
-                            <span>首发参考价</span>
-                            <span>{getClubLaunchPriceCny(club)}</span>
+                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                            <div className="inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
+                              <span>首发参考价</span>
+                              <span>{getClubLaunchPriceCny(club)}</span>
+                            </div>
+                            {releasedAt && (
+                              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-slate-600">
+                                {releasedAt}
+                              </span>
+                            )}
                           </div>
                           <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
                             {club.tagline}
@@ -1173,31 +1281,44 @@ export function GearEncyclopediaSection({
                         </>
                       )}
                     </button>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </section>
           ) : sectionMode === 'shafts' ? (
             <section className="space-y-3">
-              <div className="flex items-center justify-between px-1 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500">
                 <span>
                   当前筛选显示 <strong className="text-slate-900">{filteredShafts.length}</strong>{' '}
-                  个顶级杆身系列（点击查看完整 EI 刚度曲线、扭矩与球星配置）
+                  个顶级杆身系列（按最新发布排序）
                 </span>
-                {(shaftBrand !== 'ALL' || shaftUse !== 'ALL' || shaftYear !== 'ALL' || searchQuery) && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShaftBrand('ALL');
-                      setShaftUse('ALL');
-                      setShaftYear('ALL');
-                      setSearchQuery('');
-                    }}
-                    className="shrink-0 font-bold text-emerald-700 hover:underline"
-                  >
-                    重置筛选
-                  </button>
-                )}
+                <div className="flex items-center gap-3">
+                  {unreadByMode.shafts.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => markGearRead(...unreadByMode.shafts)}
+                      className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-0.5 text-[11px] font-bold text-red-700 ring-1 ring-red-200 hover:bg-red-100"
+                    >
+                      <Badge dot />
+                      {unreadByMode.shafts.length} 款新品 · 标为已读
+                    </button>
+                  )}
+                  {(shaftBrand !== 'ALL' || shaftUse !== 'ALL' || shaftYear !== 'ALL' || searchQuery) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShaftBrand('ALL');
+                        setShaftUse('ALL');
+                        setShaftYear('ALL');
+                        setSearchQuery('');
+                      }}
+                      className="shrink-0 font-bold text-emerald-700 hover:underline"
+                    >
+                      重置筛选
+                    </button>
+                  )}
+                </div>
               </div>
 
               {filteredShafts.length === 0 ? (
@@ -1206,19 +1327,34 @@ export function GearEncyclopediaSection({
                 </div>
               ) : (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredShafts.slice(0, limit).map((shaft) => (
+                  {filteredShafts.slice(0, limit).map((shaft) => {
+                    const isNew = unreadGearIds.has(shaft.id);
+                    return (
                     <button
                       key={shaft.id}
                       type="button"
-                      onClick={() => setActiveShaft(shaft)}
-                      className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md"
+                      onClick={() => {
+                        if (isNew) markGearRead(shaft.id);
+                        setActiveShaft(shaft);
+                      }}
+                      className={`group flex flex-col rounded-2xl border bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md ${
+                        isNew ? 'border-red-300/90 ring-1 ring-red-100' : 'border-slate-200/90'
+                      }`}
                     >
                       <ShaftProductVisual shaft={shaft} compact />
 
                       <div className="mt-3 flex items-center justify-between gap-2">
-                        <span className="rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-extrabold text-sky-900">
-                          {shaft.brand}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {isNew && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-extrabold text-red-700 ring-1 ring-red-200">
+                              <Badge dot />
+                              新品
+                            </span>
+                          )}
+                          <span className="rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-extrabold text-sky-900">
+                            {shaft.brand}
+                          </span>
+                        </div>
                         <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
                           {SHAFT_USE_META[shaft.clubUse].short}
                         </span>
@@ -1227,9 +1363,16 @@ export function GearEncyclopediaSection({
                       <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-emerald-800">
                         {shaft.name}
                       </h3>
-                      <div className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
-                        <span>首发参考价</span>
-                        <span>{getShaftLaunchPriceCny(shaft)}</span>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                        <div className="inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
+                          <span>首发参考价</span>
+                          <span>{getShaftLaunchPriceCny(shaft)}</span>
+                        </div>
+                        {shaft.releasedAt && (
+                          <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-slate-600">
+                            {shaft.releasedAt}
+                          </span>
+                        )}
                       </div>
                       <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
                         {shaft.tagline}
@@ -1253,31 +1396,44 @@ export function GearEncyclopediaSection({
                         </span>
                       </div>
                     </button>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </section>
           ) : sectionMode === 'shoes' ? (
             <section className="space-y-3">
-              <div className="flex items-center justify-between px-1 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500">
                 <span>
                   当前筛选显示 <strong className="text-slate-900">{filteredShoes.length}</strong>{' '}
-                  款热门高尔夫球鞋（点击查看完整防水质保、缓震碳板、鞋楦宽窄与湿草抓地表现）
+                  款热门高尔夫球鞋（按最新发布排序）
                 </span>
-                {(shoeBrand !== 'ALL' || shoeSole !== 'ALL' || shoeYear !== 'ALL' || searchQuery) && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShoeBrand('ALL');
-                      setShoeSole('ALL');
-                      setShoeYear('ALL');
-                      setSearchQuery('');
-                    }}
-                    className="shrink-0 font-bold text-emerald-700 hover:underline"
-                  >
-                    重置筛选
-                  </button>
-                )}
+                <div className="flex items-center gap-3">
+                  {unreadByMode.shoes.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => markGearRead(...unreadByMode.shoes)}
+                      className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-0.5 text-[11px] font-bold text-red-700 ring-1 ring-red-200 hover:bg-red-100"
+                    >
+                      <Badge dot />
+                      {unreadByMode.shoes.length} 款新品 · 标为已读
+                    </button>
+                  )}
+                  {(shoeBrand !== 'ALL' || shoeSole !== 'ALL' || shoeYear !== 'ALL' || searchQuery) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShoeBrand('ALL');
+                        setShoeSole('ALL');
+                        setShoeYear('ALL');
+                        setSearchQuery('');
+                      }}
+                      className="shrink-0 font-bold text-emerald-700 hover:underline"
+                    >
+                      重置筛选
+                    </button>
+                  )}
+                </div>
               </div>
 
               {filteredShoes.length === 0 ? (
@@ -1286,17 +1442,30 @@ export function GearEncyclopediaSection({
                 </div>
               ) : (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredShoes.slice(0, limit).map((shoe) => (
+                  {filteredShoes.slice(0, limit).map((shoe) => {
+                    const isNew = unreadGearIds.has(shoe.id);
+                    return (
                     <button
                       key={shoe.id}
                       type="button"
-                      onClick={() => setActiveShoe(shoe)}
-                      className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md"
+                      onClick={() => {
+                        if (isNew) markGearRead(shoe.id);
+                        setActiveShoe(shoe);
+                      }}
+                      className={`group flex flex-col rounded-2xl border bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md ${
+                        isNew ? 'border-red-300/90 ring-1 ring-red-100' : 'border-slate-200/90'
+                      }`}
                     >
                       <ShoeProductVisual shoe={shoe} compact />
 
                       <div className="mt-3 flex items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
+                          {isNew && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-extrabold text-red-700 ring-1 ring-red-200">
+                              <Badge dot />
+                              新品
+                            </span>
+                          )}
                           <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800">
                             {shoe.brand}
                           </span>
@@ -1316,9 +1485,16 @@ export function GearEncyclopediaSection({
                       <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-emerald-800">
                         {shoe.name}
                       </h3>
-                      <div className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
-                        <span>首发参考价</span>
-                        <span>{getShoeLaunchPriceCny(shoe)}</span>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                        <div className="inline-flex w-fit items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
+                          <span>首发参考价</span>
+                          <span>{getShoeLaunchPriceCny(shoe)}</span>
+                        </div>
+                        {shoe.releasedAt && (
+                          <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-slate-600">
+                            {shoe.releasedAt}
+                          </span>
+                        )}
                       </div>
                       <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
                         {shoe.tagline}
@@ -1348,31 +1524,44 @@ export function GearEncyclopediaSection({
                         </span>
                       </div>
                     </button>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </section>
           ) : (
             <section className="space-y-3">
-              <div className="flex items-center justify-between px-1 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500">
                 <span>
                   当前筛选显示 <strong className="text-slate-900">{filteredTech.length}</strong>{' '}
-                  款高球电子装备（点击查看传感器原理、监测参数、年费订阅与人民币首发价）
+                  款高球电子装备（按最新发布排序）
                 </span>
-                {(techBrand !== 'ALL' || techCategory !== 'ALL' || techYear !== 'ALL' || searchQuery) && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setTechBrand('ALL');
-                      setTechCategory('ALL');
-                      setTechYear('ALL');
-                      setSearchQuery('');
-                    }}
-                    className="shrink-0 font-bold text-emerald-700 hover:underline"
-                  >
-                    重置筛选
-                  </button>
-                )}
+                <div className="flex items-center gap-3">
+                  {unreadByMode.tech.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => markGearRead(...unreadByMode.tech)}
+                      className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-0.5 text-[11px] font-bold text-red-700 ring-1 ring-red-200 hover:bg-red-100"
+                    >
+                      <Badge dot />
+                      {unreadByMode.tech.length} 款新品 · 标为已读
+                    </button>
+                  )}
+                  {(techBrand !== 'ALL' || techCategory !== 'ALL' || techYear !== 'ALL' || searchQuery) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTechBrand('ALL');
+                        setTechCategory('ALL');
+                        setTechYear('ALL');
+                        setSearchQuery('');
+                      }}
+                      className="shrink-0 font-bold text-emerald-700 hover:underline"
+                    >
+                      重置筛选
+                    </button>
+                  )}
+                </div>
               </div>
 
               {filteredTech.length === 0 ? (
@@ -1381,17 +1570,30 @@ export function GearEncyclopediaSection({
                 </div>
               ) : (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredTech.slice(0, limit).map((tech) => (
+                  {filteredTech.slice(0, limit).map((tech) => {
+                    const isNew = unreadGearIds.has(tech.id);
+                    return (
                     <button
                       key={tech.id}
                       type="button"
-                      onClick={() => setActiveTech(tech)}
-                      className="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md"
+                      onClick={() => {
+                        if (isNew) markGearRead(tech.id);
+                        setActiveTech(tech);
+                      }}
+                      className={`group flex flex-col rounded-2xl border bg-white p-3.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md ${
+                        isNew ? 'border-red-300/90 ring-1 ring-red-100' : 'border-slate-200/90'
+                      }`}
                     >
                       <TechProductVisual tech={tech} compact />
 
                       <div className="mt-3 flex items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
+                          {isNew && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-extrabold text-red-700 ring-1 ring-red-200">
+                              <Badge dot />
+                              新品
+                            </span>
+                          )}
                           <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-extrabold text-indigo-900">
                             {tech.brand}
                           </span>
@@ -1405,9 +1607,16 @@ export function GearEncyclopediaSection({
                       <h3 className="mt-2 text-base font-extrabold text-slate-900 group-hover:text-indigo-800">
                         {tech.name}
                       </h3>
-                      <div className="mt-1.5 inline-flex w-fit max-w-full items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
-                        <span className="shrink-0">首发参考价</span>
-                        <span className="truncate">{tech.launchPriceCny}</span>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                        <div className="inline-flex w-fit max-w-full items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-extrabold text-rose-700 ring-1 ring-rose-200/80">
+                          <span className="shrink-0">首发参考价</span>
+                          <span className="truncate">{tech.launchPriceCny}</span>
+                        </div>
+                        {tech.releasedAt && (
+                          <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-slate-600">
+                            {tech.releasedAt}
+                          </span>
+                        )}
                       </div>
                       <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
                         {tech.tagline}
@@ -1437,7 +1646,8 @@ export function GearEncyclopediaSection({
                         </span>
                       </div>
                     </button>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </section>

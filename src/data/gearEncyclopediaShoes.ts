@@ -15,6 +15,8 @@ export interface ShoeProductEntry {
   brand: ShoeBrandId;
   soleType: ShoeSoleTypeId;
   year: number;
+  releasedAt?: string;
+  addedAt?: string;
   name: string;
   nameEn: string;
   models: string[];
