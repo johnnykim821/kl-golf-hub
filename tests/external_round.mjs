@@ -211,8 +211,8 @@ const kinraraHtml = renderToStaticMarkup(
 );
 assert.match(kinraraHtml, /不支持逐洞记分/);
 
-// 6. ExtraStatus renders external label and hides cancel button
-const externalStatusHtml = renderToStaticMarkup(
+// 6. ExtraStatus renders external label and allows captain (only) to cancel
+const externalStatusAdminHtml = renderToStaticMarkup(
   createElement(ExtraStatus, {
     game: { id: 'ext-1', date: '2027-01-08', title: '矿湖约战', status: 'manual', teeTime: '08:00', teeBox: '10' },
     external: true,
@@ -221,7 +221,17 @@ const externalStatusHtml = renderToStaticMarkup(
     flash: () => {},
   }),
 );
-assert.match(externalStatusHtml, /外部订场 · 仅网站登记/);
-assert.doesNotMatch(externalStatusHtml, /取消加场/);
+assert.match(externalStatusAdminHtml, /外部订场 · 仅网站登记/);
+assert.match(externalStatusAdminHtml, /取消加场/);
+const externalStatusMemberHtml = renderToStaticMarkup(
+  createElement(ExtraStatus, {
+    game: { id: 'ext-1', date: '2027-01-08', title: '矿湖约战', status: 'manual', teeTime: '08:00', teeBox: '10' },
+    external: true,
+    manager: { busy: false, failed: false, data: { online: true, rounds: [] }, load: async () => {} },
+    admin: false,
+    flash: () => {},
+  }),
+);
+assert.doesNotMatch(externalStatusMemberHtml, /取消加场/);
 
 console.log('External-course extra round validation, SQL whitelist parity, Bukit Jalil isolation and UI passed.');

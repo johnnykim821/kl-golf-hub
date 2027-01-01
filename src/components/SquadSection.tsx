@@ -749,6 +749,7 @@ export function SquadSection({
     return game ? <div key={game.id} className={isAdmin ? 'pb-3' : undefined}>
       {bookingPanel(date)}
       <ExtraStatus game={game} manager={manager} admin={isAdmin} flash={flash}
+        onCancelled={onRefreshState}
         external={game.status==='manual' && !!game.teeTime && bookings.some(b=>b.playDate===date && b.manualOnly)}/>
     </div> : bookingPanel(date);
   });

@@ -211,26 +211,28 @@ export function ExtraStatus({
   manager,
   admin,
   flash,
+  onCancelled,
 }: {
   game: ExtraRound;
   external?: boolean;
   manager: Manager;
   admin: boolean;
   flash: (s: string) => void;
+  onCancelled?: () => Promise<void> | void;
 }) {
   const { busy, load, data, failed } = manager;
   const confirmed = Boolean(game.teeTime?.trim()) && game.status !== 'manual';
   const effectiveStatus = confirmed ? 'booked' : game.status;
   const waiting = ['scheduled', 'pending'].includes(effectiveStatus);
+  const canCancel = admin && !confirmed && (external || waiting || effectiveStatus === 'manual' || effectiveStatus === 'failed');
   const cancel = async () => {
-    if (
-      !window.confirm(
-        '取消 ' + game.date + ' ' + game.title + '？将从首页下架并停止尚未开始的抢位。不会退订球场订单。',
-      )
-    )
-      return;
+    const prompt = external
+      ? '取消 ' + game.date + ' ' + game.title + '（外场登记）？将从首页下架并清空本场网站登记信息，不会影响球场订单。'
+      : '取消 ' + game.date + ' ' + game.title + '？将从首页下架并停止尚未开始的抢位。不会退订球场订单。';
+    if (!window.confirm(prompt)) return;
     try {
       await load({ action: 'cancel', id: game.id });
+      await onCancelled?.();
       flash('已取消临时加场。');
     } catch (e) {
       flash(e instanceof Error ? e.message : '取消未确认，请刷新核对。');
@@ -244,7 +246,7 @@ export function ExtraStatus({
         {waiting && ' · ' + addDaysIso(game.date, -3) + ' 00:00 开放'}
         {waiting && (failed || !data?.online) && ' · Mac 未在线，可能错过抢位'}
       </span>
-      {admin && !confirmed && !external && (waiting || effectiveStatus === 'manual' || effectiveStatus === 'failed') && (
+      {canCancel && (
         <button
           type="button"
           disabled={busy}

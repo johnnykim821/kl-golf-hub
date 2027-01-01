@@ -48,5 +48,16 @@ begin
   end;
   assert (select course_name='The Mines Resort & Golf Club' and tee_time='08:15'
     from kl_weekly_bookings where play_date=d_text);
+
+  -- Captain can cancel an external round, resetting website booking fields so same date can be re-created cleanly
+  perform kl_extra_games('cancel', 'jmh_u', p_id => (select id from kl_extra_rounds where day=d));
+  assert (select status='cancelled' from kl_extra_rounds where day=d);
+  assert (select tee_time='' and edit_status='idle' and manual_only=false from kl_weekly_bookings where play_date=d_text);
+
+  -- Leftover idle RSVP row on a cancelled date does NOT block creating a new external round
+  update kl_weekly_bookings set signups='{"jmh":{"status":"in"}}'::jsonb where play_date=d_text;
+  res := kl_create_external_round('jmh_u', d, '重建外场', 'Kinrara Golf Club', '09:00', '1', '["jmh","adx"]'::jsonb);
+  assert (select course_name='Kinrara Golf Club' and tee_time='09:00' and edit_status='synced' and manual_only=true
+    from kl_weekly_bookings where play_date=d_text);
 end $$;
 rollback;

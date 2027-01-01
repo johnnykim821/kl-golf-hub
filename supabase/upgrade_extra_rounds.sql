@@ -27,6 +27,7 @@ declare
   t timestamp := clock_timestamp() at time zone 'Asia/Kuala_Lumpur';
   opening timestamp := (p_day - 3)::timestamp;
   label text := coalesce(nullif(btrim(p_title),''),case when p_day=date '2027-01-01' then '新赛季揭幕战' else '临时球局' end);
+  cancelled_day date;
 begin
   if p_action is distinct from 'list' and not exists (
     select 1 from public.kl_sessions s join public.kl_users u on u.id=s.user_id
@@ -51,9 +52,34 @@ begin
   elsif p_action='cancel' then
     update public.kl_extra_rounds g set status='cancelled',updated=now()
       where g.id=p_id and status in ('manual','pending','scheduled','failed')
-      and not exists (select 1 from public.kl_weekly_bookings b where b.play_date=to_char(g.day,'YYYY-MM-DD')
-        and (b.booking_id<>'' or b.tee_time<>'' or b.edit_status in ('pending','running','synced')));
+      and not exists (
+        select 1 from public.kl_weekly_bookings b
+        where b.play_date=to_char(g.day,'YYYY-MM-DD')
+          and (
+            b.booking_id<>''
+            or (not (g.status='manual' and coalesce(b.manual_only,false))
+                and (b.tee_time<>'' or b.edit_status in ('pending','running','synced')))
+          )
+      )
+      returning g.day into cancelled_day;
     if not found then raise exception '球局已变更、开始抢位或已有订单及阵容，请刷新核对'; end if;
+    update public.kl_weekly_bookings
+      set course_name='Bukit Jalil',
+          tee_time='',
+          tee_box='',
+          session_name='Morning',
+          pax=3,
+          manual_only=false,
+          selected_partners='[]'::jsonb,
+          synced_players='[]'::jsonb,
+          edit_status='idle',
+          edit_requested_at=null,
+          edit_completed_at=null,
+          edit_message='',
+          updated_at=now()
+      where play_date=to_char(cancelled_day,'YYYY-MM-DD')
+        and booking_id=''
+        and coalesce(manual_only,false);
   elsif p_action is distinct from 'list' then raise exception '无效操作'; end if;
   return jsonb_build_object(
     'online',exists(select from public.kl_extra_heartbeat where seen>now()-interval '95 seconds'),
