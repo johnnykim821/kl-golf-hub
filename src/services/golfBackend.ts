@@ -857,6 +857,25 @@ export async function saveMemberProfile(
   return updated;
 }
 
+export type HoleSlot = [string, string, string];
+export type HoleRow = {
+  player: string;
+  strokes: (number|null)[];
+  revision: number;
+  submitted: (number|null)[] | null;
+  roundId: string | null;
+};
+export type HoleChange = {index:number; before:number|null; value:number|null};
+
+export async function liveHoles(token:string, day:string, slot:HoleSlot, changes:HoleChange[], signal:AbortSignal) {
+  if (!token || token !== getStoredToken()) throw new Error('请重新登录');
+  const rows = await supabaseRpc<HoleRow[]>('kl_hole_scores_rpc', {
+    p_token:token, p_day:day, p_slot:slot, p_action:changes.length ? 'patch' : 'list', p_data:changes,
+  },signal);
+  if (token !== getStoredToken() || !Array.isArray(rows)) throw new Error('请重新登录');
+  return rows;
+}
+
 export async function saveMemberRound(
   targetMemberId: CoreMemberId,
   input: {
@@ -869,6 +888,7 @@ export async function saveMemberRound(
     birdies: number;
     putts: number;
     note: string;
+    live?: {slot:HoleSlot; strokes:(number|null)[]; token:string};
   },
 ): Promise<RoundRecord> {
   const token = getStoredToken();
@@ -878,6 +898,13 @@ export async function saveMemberRound(
   const b9 = Math.max(25, Math.min(95, Math.round(input.back9)));
 
   if (STORAGE_MODE === 'supabase') {
+    if (input.live) {
+      if (token !== input.live.token) throw new Error('请重新登录');
+      return supabaseRpc<RoundRecord>('kl_hole_scores_rpc', {
+        p_token:token, p_day:input.date, p_slot:input.live.slot, p_action:'submit',
+        p_data:{id:input.id, strokes:input.live.strokes, front9:f9, back9:b9, putts:input.putts, note:input.note.trim()},
+      });
+    }
     return supabaseRpc<RoundRecord>('kl_upsert_round', {
       p_token: token,
       p_id: input.id || '',

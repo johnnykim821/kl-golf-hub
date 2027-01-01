@@ -32,6 +32,7 @@ import { ClubPanels } from './ClubPanels';
 import { ExtraControls, ExtraStatus, useExtraRounds } from './ExtraRounds';
 import { SaturdaySkipControl, useSaturdaySkips } from './SaturdaySkips';
 import { bookingCycle, roundTiming } from '../utils/bookingDates';
+import { useHoleScores } from '../utils/useHoleScores';
 import { SquadBookingPanel, weeklyPrefill } from './SquadBookingPanel';
 import { FinalsArchive } from './FinalsArchive';
 import { getMemberCultivation } from '../data/martialArts';
@@ -136,6 +137,7 @@ export function SquadSection({
   const [shortcuts, setShortcuts] = useState(() => readShortcuts(shortcutKey(currentUser)));
   const [chosenDate, setSelectedDate] = useState('');
   const myMemberId = currentUser?.squadMemberId ?? null;
+  const isAdmin = myMemberId === 'jmh';
   const [selectedMemberId, setSelectedMemberId] = useState<string>(myMemberId ?? 'ALL');
   // Round add/edit form states
   const [showRoundForm, setShowRoundForm] = useState(false);
@@ -242,6 +244,21 @@ export function SquadSection({
     [showNews, storageMode, newsBook, mergedMembers, club.cards, cycle.today, syncState.masters2026?.scores]);
   const knownSchedule = skippedSaturdays !== undefined || storageMode !== 'supabase' ||
     (skipManager.loaded && !skipManager.failed);
+  const watching = ready && storageMode==='supabase' && !!currentUser && (page==='home'||page==='booking');
+  const liveFor = useHoleScores(currentUser, bookings, cycle, activeSkippedDays, watching);
+  const scoringBooking = weeklyCard?.fromBooking && bookings.find(b=>b.playDate===weeklyCard.date);
+  const holeEditor = scoringBooking && myMemberId &&
+    (scoringBooking.selectedPartners.includes(myMemberId) || (!scoringBooking.manualOnly && isAdmin) ||
+      scoringBooking.signups[myMemberId]?.status==='in') && !activeSkippedDays.includes(scoringBooking.playDate)
+    ? liveFor(scoringBooking.playDate) : undefined;
+  const hasStarted = watching && bookings.some(b=>cycle.scheduledDates.includes(b.playDate) &&
+    cycle.now >= roundTiming(b.playDate,b.teeTime).scoresOpenAt);
+  useEffect(()=>{
+    if (!hasStarted) return;
+    // Official cards, including quick entries, still come from the regular club feed.
+    const timer = window.setInterval(()=>{ if (!document.hidden) void onRefreshState(); },20000);
+    return ()=>window.clearInterval(timer);
+  },[hasStarted,onRefreshState]);
   useEffect(() => {
     if (page !== 'prediction' || !ready || storageMode !== 'supabase') return;
     const refresh = () => { if (!document.hidden) void onRefreshState(); };
@@ -293,7 +310,6 @@ export function SquadSection({
     [isAllView, allRounds, selectedMember.id],
   );
 
-  const isAdmin = myMemberId === 'jmh';
   const canEditSelected = Boolean(
     myMemberId && !isAllView && (isAdmin || myMemberId === selectedMember.id),
   );
@@ -473,6 +489,10 @@ export function SquadSection({
 
   const saveWeeklyScore = async (target: CoreMemberId, draft: WeeklyDraft) => {
     const saved = weeklyCard?.saved;
+    const live = draft.byHole ? liveFor(draft.date) : undefined;
+    if (draft.byHole && (!live || live.pending || !weeklyCard?.fromBooking)) {
+      throw new Error('请等待逐洞成绩同步后再提交。');
+    }
     if (weeklyCard?.fromBooking) {
       const booking = bookings.find(b => b.playDate === draft.date);
       const extra = cycle.extras.find(g => g.date === draft.date);
@@ -494,10 +514,12 @@ export function SquadSection({
     const hioCount = Number(draft.holeInOnes) || 0;
     const message = await persistRound(target, {
       id: saved?.id, date: draft.date, course: draft.course,
-      note: encodeScoreExtrasInNote(draft.note, { eagles: eaglesCount, holeInOnes: hioCount }),
+      note: live ? draft.note : encodeScoreExtrasInNote(draft.note, { eagles: eaglesCount, holeInOnes: hioCount }),
+      live: live && {slot:live.slot, strokes:live.strokes, token:live.token},
       front9: Number(draft.front), back9: Number(draft.back),
       pars: Number(draft.pars), birdies: Number(draft.birdies), putts: saved?.putts ?? 34,
     });
+    void live?.refresh();
     flash(`${draft.date} · ${message}`, 7000);
   };
 
@@ -628,6 +650,7 @@ export function SquadSection({
     return (
         <SquadBookingPanel
           key={date} cycle={cycle} chosenDate={date}
+          live={liveFor(date)}
           compact={page==='home'} open={id => open(id, date)}
           isSkippedSaturday={isSkippedSat}
           onResumeSaturday={isAdmin && storageMode==='supabase' ? async () => {
@@ -987,6 +1010,7 @@ export function SquadSection({
         {weeklyCard && myMemberId && (
           <WeeklyScoreDialog
             initial={weeklyCard}
+            holes={holeEditor}
             prefill={scorePrefill}
             initialTarget={myMemberId}
             targets={isAdmin && !weeklyCard.fromBooking ? mergedMembers.map((m) => m.id as CoreMemberId) : [myMemberId]}

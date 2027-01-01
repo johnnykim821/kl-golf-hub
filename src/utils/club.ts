@@ -30,7 +30,7 @@ export function matchesBooking(card: Card, booking: Pick<WeeklyBookingRecord, 'p
       courseKey(card.course) !== courseKey(booking.courseName || 'Bukit Jalil')) return false;
   const time = card.note?.match(/\b\d{1,2}:\d{2}\b/)?.[0];
   const tee = card.note?.match(/\bTee\s+(\w+)/i)?.[1];
-  if (time && booking.teeTime && time.padStart(5,'0') !== booking.teeTime.padStart(5,'0')) return false;
+  if (time && booking.teeTime && time.padStart(5,'0') !== booking.teeTime.split(':').slice(0,2).join(':').padStart(5,'0')) return false;
   if (tee && booking.teeBox && tee !== booking.teeBox) return false;
   const lineup = booking.editStatus === 'synced' ? bookingLineup(booking) : [];
   if (lineup.length) {

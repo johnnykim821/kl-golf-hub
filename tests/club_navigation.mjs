@@ -142,7 +142,7 @@ const date = '2027-01-02',
 assert.equal(weeklyPrefill(date, booking).note, '07:33 · Tee 1 · 同组: JMH/ADX/JHM/LMZ');
 assert.equal(weeklyPrefill(date, { ...booking, editStatus: 'idle' }).note, '07:33 · Tee 1');
 const compact = render(SquadBookingPanel, {
-  cycle: { today: date, defaultSat: date, hour: 16 },
+  cycle: { today: date, defaultSat: date, hour: 16, now: Date.parse(date+'T16:00:00+08:00') },
   compact: true,
   open: () => {},
   cards: [

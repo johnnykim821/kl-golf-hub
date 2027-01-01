@@ -41,8 +41,13 @@ import { bookingCycle, bookingLineup, roundTiming, weeklyDates } from '../utils/
 import { matchesBooking, type Card } from '../utils/club';
 import { ScoreDialog, ScoreLaunchButton } from './ScoreDialog';
 import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
+import { LiveScores, type ScorePlayer } from './LiveScores';
+import courses from '../data/courses.json';
+import { coursePars, scoreCourses, type HoleSession } from '../utils/useHoleScores';
+import { summarize } from '../utils/holeScores';
 
 interface SquadBookingPanelProps {
+  live?: HoleSession;
   compact?: boolean;
   open?: (id:string)=>void;
   isSkippedSaturday?: boolean;
@@ -113,7 +118,7 @@ export function weeklyPrefill(date:string, record?:WeeklyBookingRecord) {
 }
 
 export function SquadBookingPanel({
-  compact, open, isSkippedSaturday = false, onResumeSaturday, cards = [], onScore,
+  compact, open, live, isSkippedSaturday = false, onResumeSaturday, cards = [], onScore,
   cycle = bookingCycle(), chosenDate = cycle.defaultSat, setSelectedDate,
   members,
   weeklyBookings,
@@ -159,7 +164,8 @@ export function SquadBookingPanel({
   const maxPickCount = isManualOnly ? 4 : 3;
   const candidatePool = isManualOnly ? ALL_CORE_MEMBER_IDS : PARTNER_CANDIDATE_IDS;
   const { scoresOpenAt, finishesAt } = roundTiming(selectedDate, activeRecord.teeTime || extra?.teeTime);
-  const isFinished = cycle.now >= finishesAt;
+  const started = cycle.now >= scoresOpenAt && !isSkipped &&
+    (!extra || extra.status === 'manual' || extra.status === 'booked');
 
   // Auto-poll Supabase ONLY when booking exists and worker is actively running/claiming the edit
   const hasBooking = Boolean(activeRecord.bookingId || activeRecord.teeTime);
@@ -474,6 +480,28 @@ export function SquadBookingPanel({
     }
   };
 
+  const matching = started ? cards.filter(c=>matchesBooking(c,activeRecord)) : [];
+  const confirmed:CoreMemberId[] = !isSynced ? [] :
+    !isManualOnly && !activeRecord.selectedPartners.length ? ['jmh'] : bookingLineup(activeRecord);
+  const playerIds = confirmed.length ? confirmed :
+    [...new Set([...activeFlightIds, ...matching.map(c=>c.playerId), ...(live?.rows.map(r=>r.player) ?? [])])];
+  const players:ScorePlayer[] = playerIds.map(id=>{
+    const results = matching.filter(c=>c.playerId===id);
+    const card = results.length===1 ? results[0] : undefined;
+    const row = live?.rows.find(r=>r.player===id);
+    let strokes = id===myMemberId ? live?.strokes : row?.strokes;
+    if (card) {
+      // Keep an in-progress correction separate from the last official scorecard.
+      const saved = live && row?.submitted && row.roundId===card.id ? summarize(live.pars,row.submitted) : null;
+      strokes = saved && saved.front===card.front9 && saved.back===card.back9 ? row?.submitted ?? undefined : undefined;
+    }
+    return {id,card,strokes};
+  });
+  const count = players.filter(p=>p.card).length;
+  const isFinished = cycle.now >= finishesAt || (started && confirmed.length>0 && count===confirmed.length);
+  const scoreView = (compact:boolean) => <LiveScores key={selectedDate} compact={compact}
+    players={players} pars={live?.pars??[]} loggedIn={!!currentUser}/>;
+
   if (compact && open) {
     const row = 'lg:grid lg:grid-cols-[1fr_1fr_0.8fr_1.25fr] lg:items-center lg:gap-x-5 lg:pt-3';
     const card = isAdmin ? 'px-3.5 pb-3' :
@@ -502,25 +530,35 @@ export function SquadBookingPanel({
     const scoreDay = today >= selectedDate;
     const rsvp = myExistingSignup?.status;
     const canRespond = !scoreDay && myMemberId && !isSynced;
-    const status = isFinished ? '已完赛' : inFlight ? '已入组' : rsvp ? {in:'已报名',maybe:'待定',out:'已请假'}[rsvp] : '';
-    const count = activeFlightIds.filter(id=>cards.some(c=>c.playerId===id && matchesBooking(c,activeRecord))).length;
+    const status = isFinished ? '已完赛' : started ? '进行中' : inFlight ? '已入组' : rsvp ? {in:'已报名',maybe:'待定',out:'已请假'}[rsvp] : '';
+
     return <section className={card + ' ' + row}>
       <button type="button" onClick={()=>open('booking')} className={details}>
         <span className="flex min-w-0 items-center gap-1.5 break-all">
           <Flag size={16} className="text-[#A87C1F]"/>{matchTitle}
           {extra && <span className="shrink-0 rounded-full bg-[#FAF1D9] px-2 py-0.5 text-xs text-[#785918]">{getWeekdayLabel(selectedDate)}</span>}
         </span>
-        <span className="shrink-0 text-xs font-medium text-[#785918]">{isSynced?'查看阵容':'查看详情'} ›</span>
+        <span className="shrink-0 text-xs font-medium text-[#785918]">{started?'查看成绩':'球局详情'} ›</span>
       </button>
       <div className={venue}>
         <p className="text-base font-bold text-[#0E3B2B]">{selectedDate.slice(5).replace('-','/')} · {activeRecord.courseName || 'Bukit Jalil'}</p>
         <b className="text-sm tabular-nums text-[#0E3B2B]">{activeRecord.teeTime || '时间待定'}</b>
       </div>
-      <div className={'my-2 flex flex-wrap justify-between gap-1 text-xs text-[#536759] lg:my-0 lg:text-sm ' +
-        (canRespond ? 'lg:flex-col lg:items-start' : 'lg:col-span-2 lg:items-center')}>
-        <span>{isSynced ? activeFlightIds.join(' · ').toUpperCase() : '已报名 '+signedInIds.length+' 人'}</span>
-        <span>{status}{scoreDay && isSynced && ' · 已交卡 '+count+'/'+activeFlightIds.length}</span>
-      </div>
+      {started && currentUser ? (
+        <div className="mt-2 lg:col-span-2 lg:mt-0 lg:flex lg:items-center lg:gap-4">
+          <div className="mb-1.5 flex justify-between text-xs text-[#536759] lg:mb-0 lg:flex-col lg:gap-1">
+            <span className="font-semibold text-[#14533C]">{status}</span>
+            {!!confirmed.length && <span>已交卡 {count}/{confirmed.length}</span>}
+          </div>
+          <div className="lg:flex-1">{scoreView(true)}</div>
+        </div>
+      ) : (
+        <div className={'my-2 flex flex-wrap justify-between gap-1 text-xs text-[#536759] lg:my-0 lg:text-sm ' +
+          (canRespond ? 'lg:flex-col lg:items-start' : 'lg:col-span-2 lg:items-center')}>
+          <span>{isSynced ? activeFlightIds.join(' · ').toUpperCase() : '已报名 '+signedInIds.length+' 人'}</span>
+          <span>{status}</span>
+        </div>
+      )}
       {canRespond && <div className="grid grid-cols-3 gap-2">
         {(['in','maybe','out'] as const).map(st=><button key={st} type="button" disabled={!!savingRsvpKey}
           aria-pressed={st===rsvp} onClick={()=>void handleRsvp(st)}
@@ -597,12 +635,10 @@ export function SquadBookingPanel({
     );
   }
 
-  const mine = cycle.now >= scoresOpenAt
-    ? cards.filter(c=>c.playerId===myMemberId && matchesBooking(c,activeRecord)) : [];
+  const mine = matching.filter(c=>c.playerId===myMemberId);
   const inLineup = isSynced && activeRecord.selectedPartners.length
     ? !!myMemberId && activeFlightIds.includes(myMemberId) : !isCoreNonParticipant;
-  const canScore = cycle.now >= scoresOpenAt && onScore && cycle.scheduledDates.includes(selectedDate) &&
-    (!extra || extra.status === 'manual' || extra.status === 'booked') &&
+  const canScore = started && onScore && cycle.scheduledDates.includes(selectedDate) &&
     (!currentUser || (myMemberId && inLineup));
   const scoreAction = canScore && (
     <div className="mt-4">
@@ -617,16 +653,16 @@ export function SquadBookingPanel({
     </div>
   );
 
-  if (isFinished) {
+  if (isFinished || (started && isSynced)) {
     return (
       <div className="overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-gradient-to-br from-white via-[#FCFBF7] to-[#F4F8F5] p-4 shadow-sm sm:p-5">
-        {/* Finished Header */}
+        {/* Scorecard header */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E3B2B] px-3 py-1 text-xs font-bold text-[#E5C16C]">
                 <Flag className="h-3.5 w-3.5" />
-                {extra ? matchTitle + ' · 本场已完赛' : '周六 18 洞 · 本周已完赛'}
+                {isFinished ? (extra ? matchTitle + ' · 本场已完赛' : '周六 18 洞 · 本周已完赛') : matchTitle + ' · 进行中'}
               </span>
               {mine.length === 1 && <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
                 <CheckCircle2 className="h-3.5 w-3.5" />
@@ -644,7 +680,7 @@ export function SquadBookingPanel({
                   {activeRecord.teeBox ? ` · Tee ${activeRecord.teeBox}` : ''}
                 </span>
               )}
-              {hasBooking && activeRecord.bookingId && (
+              {isAdmin && hasBooking && activeRecord.bookingId && (
                 <span className="font-mono-num rounded-lg border border-[#C59B42]/50 bg-[#FAF7EE] px-2 py-0.5 text-[11px] font-bold text-[#7A5913]">
                   订单 #{activeRecord.bookingId}
                 </span>
@@ -679,56 +715,15 @@ export function SquadBookingPanel({
 
         {scoreAction}
 
-        {/* Post-Round Lineup Recap + Next-Week Rollover Notice */}
-        <div className="mt-4 rounded-xl border border-[#14533C]/12 bg-white p-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E3B2B]">
-              <UserCheck className="h-3.5 w-3.5 text-[#14533C]" />
-              本场完赛阵容回顾
-            </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#64786D]">
-              <Clock className="h-3 w-3 text-[#C59B42]" />
-              {extra ? `固定球局 · ${formatDateShort(defaultSat)}` : `下周六（${formatDateShort(nextCycleSat)}）约球将于周一 00:00 自动开启`}
-            </span>
+        {started && currentUser && (
+          <div className="mt-4">
+            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#536759]">
+              <span>本场成绩</span>
+              {!!confirmed.length && <span>已交卡 {count}/{confirmed.length}</span>}
+            </div>
+            {scoreView(false)}
           </div>
-
-          <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {[0, 1, 2, 3].map((slotIdx) => {
-              const syncedPlayer = activeRecord.syncedPlayers?.[slotIdx];
-              const slotMemberId = activeFlightIds[slotIdx];
-              const m = slotMemberId ? memberById.get(slotMemberId) : undefined;
-              const isConfirmedMember =
-                syncedPlayer && syncedPlayer.guestType === 'Member' && syncedPlayer.name;
-
-              return (
-                <div
-                  key={`fin-slot-${slotIdx}`}
-                  className={`rounded-xl border px-3 py-2 text-center ${
-                    slotMemberId
-                      ? 'border-emerald-200 bg-emerald-50/50'
-                      : 'border-dashed border-[#14533C]/15 bg-[#FAF9F4]'
-                  }`}
-                >
-                  <div className="font-mono-num text-[10px] font-bold text-[#7A5913]">
-                    #{slotIdx + 1} {!isManualOnly && slotIdx === 0 ? '订场人' : '球友位'}
-                  </div>
-                  {slotMemberId ? (
-                    <>
-                      <div className="font-mono-num mt-0.5 text-sm font-extrabold text-[#0E3B2B]">
-                        {slotMemberId.toUpperCase()}
-                      </div>
-                      <div className="truncate text-[10px] text-[#5B6E64]">
-                        {isConfirmedMember ? syncedPlayer.name : m ? `PB ${m.pb}` : '已出战'}
-                      </div>
-                    </>
-                  ) : (
-                    <div className="mt-1 text-xs font-medium text-[#94A39A]">—</div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        )}
       </div>
     );
   }
@@ -875,6 +870,7 @@ export function SquadBookingPanel({
       </div>
 
       {scoreAction}
+      {started && currentUser && <div className="mt-4">{scoreView(false)}</div>}
 
       {/* 4-Step Weekly Workflow Progress Strip */}
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -1026,11 +1022,19 @@ export function SquadBookingPanel({
               <div>
                 <label className="block text-xs font-bold text-[#3C5045]">球场</label>
                 <input
+                  list="score-course-list"
                   value={metaCourse}
                   onChange={(e) => setMetaCourse(e.target.value)}
                   disabled={savingMeta}
                   className="mt-1 h-10 w-full rounded-xl border border-[#14533C]/20 bg-white px-3 text-sm text-[#0E3B2B] focus:border-[#0E3B2B] focus:ring-2 focus:ring-[#E5C16C]/50 focus:outline-none disabled:opacity-60"
                 />
+                <datalist id="score-course-list">
+                  <option value="Bukit Jalil"/>
+                  {scoreCourses.map(name=><option key={name} value={name}/>)}
+                  {courses.courses.filter(c=>!['bukit-jalil','klgcc','the-mines'].includes(c.id))
+                    .map(c=><option key={c.id} value={c.nameEn}/>)}
+                </datalist>
+                {!coursePars(metaCourse) && <p className="mt-1 text-xs text-[#785918]">无已核对的逐洞标准杆，仅支持快速录入。</p>}
               </div>
               <div>
                 <label className="block text-xs font-bold text-[#3C5045]">
