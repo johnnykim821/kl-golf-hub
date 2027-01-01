@@ -1,7 +1,30 @@
 {
-  "updatedAt": "2027-01-01 06:33 MYT",
+  "updatedAt": "2027-01-02 06:32 MYT",
   "sourceCount": 5,
   "items": [
+    {
+      "id": "gear-5713c748430c",
+      "brand": "综合装备",
+      "category": "driver",
+      "categoryLabel": "一号木",
+      "titleZh": "2026 年最长球杆实测：飞行距离与总距离的真相",
+      "titleEn": "Which Driver Was Really The Longest In 2026? Carry Versus Total Distance",
+      "summaryZh": "基于四千余次击球数据，GT2 虽以 239.3 码领先飞行距离，但加入滚动后排名下滑，低倒旋型号凭借平飞轨迹在总距离上反超。",
+      "detailsZh": [
+        "本次测试涵盖四十二款驱动杆，由三十五名选手完成两万五千余次击球，旨在厘清飞行距离与总距离的真实差异。数据显示 Titleist GT2 以二百三十九点三码的飞行距离居首，GT3 紧随其后，两者仅领先第十五名两点四码，差距微小且受挥速影响显著。",
+        "加入滚动数据后排名发生剧烈变化，Callaway Quantum Max 从第三跃升至第一，总距离达二百五十五点二码。Qi4D LS 虽未进入飞行前十五，却因十六点九码的滚动位列总距第四，而 GT1 仅以十点五码滚动滑落至第十一，全场平均滚动约为十四点一码。",
+        "高弹道与陡落地角通常减少滚动，GT2 和 GT3 峰值比平均水平高一码且倒旋略低。若球场果岭较软或需飞越障碍，应侧重飞行距离；反之在硬实果岭或已具备高弹道时，总距离权重更高，选购需结合个人挥杆特征而非单纯追求最长型号。"
+      ],
+      "publishedAt": "2027-01-01",
+      "source": "MyGolfSpy",
+      "url": "https://mygolfspy.com/news-opinion/which-driver-was-really-the-longest-in-2026-carry-versus-total-distance/",
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "61b1f1c1a6283dd2f0fbdec1cee90766e1211d6de635789313252cd7fe32f63f"
+      },
+      "image": "gear/5713c748430c.jpg"
+    },
     {
       "id": "gear-59d54e7a7a2e",
       "brand": "综合装备",
@@ -93,29 +116,6 @@
         "checksum": "638afea687982f4f8c8be551624c300abe84059aa6c0e87a4f292ff304809cb3"
       },
       "image": "gear/5fc70aac0c30.jpg"
-    },
-    {
-      "id": "gear-9c73ac399e29",
-      "brand": "综合装备",
-      "category": "iron",
-      "categoryLabel": "铁杆",
-      "titleZh": "更换高尔夫球杆杆身费用详解与选购指南",
-      "titleEn": "How Much Does It Cost To Reshaft A Golf Club? What To Expect For Irons And Drivers",
-      "summaryZh": "更换球杆杆身涉及杆身、人工及握把等多重成本，铁杆组与一号木价格差异显著，且需警惕保修条款陷阱。",
-      "detailsZh": [
-        "更换高尔夫球杆杆身通常包含新杆身、人工费、新握把及可能的转接器四部分费用。钢制铁杆单支改装约需数十美元，而碳素杆身每支可能贵出二十至三十美元。若整套更换，部分店铺会提供打包优惠价，但务必索取分项报价以确认是否包含拔除旧杆身或定制零件的额外收费。",
-        "一号木杆身替换成本波动较大，单支安装总价通常在百美元至四百四十五美元之间，主要取决于所选杆身品牌及是否需要更换转接器。人工费约占二十五至四十五美元，握把约七美元，转接器二十至三十五美元。自行改装虽能省钱，但若涉及断裂杆身或转接器更换，缺乏专业设备可能导致操作失败或损坏杆头。",
-        "若球杆杆身意外断裂，支付前应先核对品牌保修政策，切勿让技师在未检查保修状态前拔除旧件。库存杆身通常享有两年保修，如卡拉威与泰勒梅，而泰勒梅部分系列仅保一年，独立购买的后市场杆身则视制造商而定。保修多涵盖材质缺陷，不赔付因抛掷球杆造成的断裂或安装费用，保留收据并购买授权经销商产品至关重要。"
-      ],
-      "publishedAt": "2026-12-30",
-      "source": "MyGolfSpy",
-      "url": "https://mygolfspy.com/news-opinion/how-much-does-it-cost-to-reshaft-a-golf-club-what-to-expect-for-irons-and-drivers/",
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "f5e946c4edab922fd0e0614223498d27464b3844666c73193003c20b9bd05736"
-      },
-      "image": "gear/9c73ac399e29.jpg"
     },
     {
       "id": "gear-bb51bbb95a28",

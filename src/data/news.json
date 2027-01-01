@@ -1,161 +1,265 @@
 {
-  "updatedAt": "2027-01-01 06:32 MYT",
+  "updatedAt": "2027-01-02 06:31 MYT",
   "updatedBy": "本地 Ollama (qwen3.5:9b)",
   "items": [
     {
-      "id": "rss-86f6fcf71a9e",
+      "id": "rss-d357ebd226ac",
       "category": "PGA",
-      "titleEn": "3 dramatic scenes I'll remember from the 2026 pro golf season",
+      "titleEn": "8 resorts we'd book for golf trips in 2027",
       "source": "Golf.com",
-      "publishedAt": "2026-12-31",
-      "url": "https://golf.com/news/2026-most-dramatic-golf-scenes/",
-      "titleZh": "2026 职业高尔夫赛季中令人难忘的三个戏剧性瞬间",
-      "summaryZh": "文章回顾了 2026 年职业高尔夫赛季的三个关键场景：贾斯汀·罗斯在 Augusta National 错失冠军、内莉·科达在美国女子公开赛最后一洞惊险保帕获胜，以及加里·伍德兰在休斯顿的顽强表现。",
-      "keyTakeaway": "高尔夫是毫厘之争，职业生涯常因草皮风向或一次推杆而改变，唯有坚韧不拔才能在逆境中重获机会。",
+      "publishedAt": "2027-01-01",
+      "url": "https://golf.com/travel/8-resorts-book-golf-trips-2027/",
+      "titleZh": "2027 年高尔夫度假胜地推荐：8 个值得预订的目的地",
+      "summaryZh": "Golf.com 编辑部向员工征集 2027 年理想的高尔夫旅行目的地，涵盖从美国加州到挪威的独特球场体验。",
+      "keyTakeaway": "真正的旅行意义在于探索未知风景与历史，而不仅是追求球场排名，愿你在旅途中发现属于自己的高尔夫之美。",
       "detailsZh": [
-        "贾斯汀·罗斯在周日下午站在奥古斯塔国家俱乐部第 11 号球道时，以低于标准杆 12 杆领先两杆夺冠在望。这位 45 岁的前世界第一、去年大师赛亚军，正准备穿上绿夹克，但随后出现了一系列战术失误导致丢冠。",
-        "罗斯在第 11 洞攻果岭偏右打出 sloppy bogey，第 12 洞推杆后留下尴尬切球再丢一杆。第 13 洞虽有机会追回，却将老鹰推击打飞八英尺并错失补救机会，最终未能逆转局势，令人扼腕叹息。",
-        "罗斯表示打球是为了竞争和创造顶级赛事记忆，而非单纯享受过程。他坦言除了这些目标外已无其他迫切需求，但赛季结束后的休整或许能带来新的转机，期待明年四月再次挑战巅峰。"
+        "为寻找 2027 年的梦幻高尔夫之旅或冷门秘境，Golf.com 向内部员工征询推荐名单。员工们分享了各自心仪的度假胜地，包括加州卡尔斯巴德的 Omni La Costa 和科罗拉多州的 Broadmoor，这些地点均提供优质的球场与配套服务。",
+        "多位编辑特别提及犹他州帕克城、蒙大拿州 Big Sky 及爱尔兰德罗莫兰城堡等目的地。他们看重这些地方壮丽的自然景观、深厚的历史底蕴以及丰富的非高尔夫活动，认为即便无法前往顶级球场，也能在风景中享受运动乐趣。",
+        "挪威罗弗oten Links 因其迷人景色被多位编辑强烈推荐，尽管面临旅行与天气挑战，仍被视为美国之外极佳的高尔夫体验地。此外，员工们还表达了对大师赛门票及各类度假村的渴望，展现了高尔夫爱好者对全球顶级赛事的热情。"
       ],
       "tags": [
-        "2026 赛季",
-        "贾斯汀·罗斯",
-        "内莉·科达"
+        "高尔夫度假",
+        "2027 目的地",
+        "球场推荐"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "9f0d0313d79910949eff0b9fb048ebdece59dda8cd931f83d2267b1563b7ca58"
+        "checksum": "ee8d34f090e3bc7c4b6ea53961ba36eee6bd31b57aacef63e6c3c6910e3aadc1"
       }
     },
     {
-      "id": "rss-c16e643b10d6",
+      "id": "rss-f0a0d81b3394",
       "category": "PGA",
-      "titleEn": "Rory, Nelly, AK, LIV: Inside the 10 biggest golf stories of 2026",
+      "titleEn": "Federal panel approves Trump's controversial D.C. golf course overhaul",
       "source": "Golf.com",
-      "publishedAt": "2026-12-31",
-      "url": "https://golf.com/news/10-biggest-golf-stories-2026/",
-      "titleZh": "2026 年高尔夫十大故事：从奥古斯塔到利比亚联赛解散",
-      "summaryZh": "回顾 2026 年，布赖森·德尚博与琼·拉姆的离队、科帕卡退出 LIV 及该联盟彻底解散等事件重塑了格局，斯科蒂·谢弗勒表现卓越且动力十足。",
-      "keyTakeaway": "逆境中保持积极心态，每一次挑战都是通往巅峰的必经之路。",
+      "publishedAt": "2027-01-01",
+      "url": "https://golf.com/news/federal-panel-approves-president-trump-east-potomac-plan/",
+      "titleZh": "联邦委员会批准特朗普改造华盛顿高尔夫球场计划",
+      "summaryZh": "国家首都规划委员会正式通过特朗普将公共高尔夫设施改建为锦标赛布局的方案，尽管面临诉讼与反对声浪。",
+      "keyTakeaway": "无论规则如何变化，热爱高尔夫的人总会找到方式延续这项运动的热情与传承。",
       "detailsZh": [
-        "2026 年高尔夫界发生巨变，布赖森·德尚博与琼·拉姆让已不存在的联赛 headlines 频出。布鲁克斯·科帕卡年初宣布离开 LIV，仅五周后便通过 PGA 巡回赛回归成员计划重返赛场。",
-        "安东尼·金在阿德莱德赛事中上演惊天逆转，赢得球迷欢呼。随后巡回赛正式分为“冠军系列”与“挑战者系列”两条平行轨道，前 120 名球员进入前者，其余球员参加后者。",
-        "斯科蒂·谢弗勒全年仅一次未晋级，其余比赛均跻身前 25 并赢得三项赛事中的三场。老虎·伍兹虽无明确参赛路径，但将获特殊豁免以扩大影响力，暗示其渴望多打比赛。"
+        "12 月 13 日东波托马克高尔夫球场的景象显示，当地居民担忧费用上涨及公园功能丧失。周四听证会中逾 150 名证人反对改造，无人支持该翻新计划。",
+        "尽管民主党将于周日掌控国会，但多项诉讼仍在审理中。法官此前虽暂停施工却未强制维持运营，政府上诉后禁令仍生效，阻止工程推进。",
+        "球友坚持免费打球并自行维护部分区域。编辑乔什·贝豪长期报道赛事与球场动态，他曾在明尼苏达与爱荷华报社工作，现居双城与家人生活。"
       ],
       "tags": [
         "高尔夫新闻",
-        "2026 回顾",
-        "LIV 联赛解散"
+        "特朗普",
+        "华盛顿特区"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "b5bbddcba97f91ed84278c34441daf9c5072434e3a019530809d4e4101e4e246"
+        "checksum": "f8df3b3cc732ca124a6676af93fbdb243b097ce6629ce5873c22bfe3a42c2875"
       }
     },
     {
-      "id": "rss-641578d8f937",
+      "id": "rss-7c2d736fc5bc",
       "category": "PGA",
-      "titleEn": "How LIV Golf should be remembered after 2026",
+      "titleEn": "Ravaged by wildfire, this Canadian golf masterpiece is making a comeback",
       "source": "Golf.com",
-      "publishedAt": "2026-12-31",
-      "url": "https://golf.com/news/how-liv-golf-should-be-remembered-2026/",
-      "titleZh": "2026 年 LIV 高尔夫在破产法庭的挣扎中落幕，一个时代终结",
-      "summaryZh": "2026 年被视为 LIV 高尔夫的终结之年，该联盟因资金链断裂在破产法庭求生，最终未能找到新投资者。",
-      "keyTakeaway": "高尔夫赛事的繁荣离不开持续的资金投入与稳定的商业生态，盲目扩张而忽视财务可持续性终将导致崩盘。",
+      "publishedAt": "2027-01-01",
+      "url": "https://golf.com/travel/wildfire-jasper-park-lodge-golf-course/",
+      "titleZh": "加拿大 wildfire 肆虐后，Stanley Thompson 杰作高尔夫球场重获新生",
+      "summaryZh": "Fairmont Jasper Park Lodge 高尔夫球场在 2024 年野火中遭受重创，目前修复工作即将完成。",
+      "keyTakeaway": "逆境中坚守信念，废墟之上亦可重塑辉煌。",
       "detailsZh": [
-        "2026 年见证了 LIV 高尔夫时代的结束。从红海游艇的秘密会议到南非奢华派对，联盟依靠巨额资金维持着疯狂的活动节奏，包括安东尼·金的胜利和全球巡回赛。",
-        "然而，沙特公共投资基金停止注资后，局面急转直下。支付计划开始变动，赛事接连取消，每晚的演唱会也悄然消失。联盟试图在印第安纳波利斯保住颜面，却已无力支撑。",
-        "五年间，LIV 高尔夫搅动了球员、赞助商及管理机构的关系，甚至影响美高联关系。最终，它无法找到愿意买单的新投资者，带着未竟的梦想在破产程序中走向终点。"
+        "2024 年 7 月 22 日，阿尔伯塔省贾斯珀镇遭遇野火威胁，约 5000 名居民撤离。火灾摧毁了镇上三分之一建筑及传奇的 Fairmont Jasper Park Lodge 高尔夫球场，维护设施与数千棵树木化为灰烬。",
+        "尽管曾被视为灾难区，但球场核心区域如 Lac Beauvert 湖畔及著名的第 15 洞“坏宝宝”受损较轻。加拿大政府等多方提供资金支持，恢复工作已近尾声，成为近年高尔夫界感人故事之一。",
+        "该球场由 Stanley Thompson 设计，1925 年建成，曾由 200 人手工打造。尽管面临巨大挑战，各方承诺重建这一贾斯珀旅游景观中的标志性球场，其修复进程展现了坚韧不拔的精神与社区凝聚力。"
       ],
       "tags": [
-        "LIV 高尔夫",
-        "职业高尔夫",
-        "破产危机"
+        "高尔夫",
+        "野火",
+        "重建"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "511de83d97f5052b87d6d8987b43b719e42a8b20bf9fc79c3ddbb3abdd27bc49"
+        "checksum": "30106bb2fc7cae59299e07f517463b9ee9c897989ee9df29264f718dce5c3446"
       }
     },
     {
-      "id": "rss-07a8395c2149",
+      "id": "rss-1085d32689f3",
+      "category": "PGA",
+      "titleEn": "7 favorite clubs our staff added to their bags in 2026",
+      "source": "Golf.com",
+      "publishedAt": "2027-01-01",
+      "url": "https://golf.com/gear/7-favorite-clubs-staff-added-bags-2026/",
+      "titleZh": "GOLF 团队 2026 年最爱新增的七支球杆",
+      "summaryZh": "GOLF 编辑团队经过大量实战测试，选出七款在 2026 赛季表现最稳定、最受青睐的高尔夫球杆。",
+      "keyTakeaway": "选择适合自身挥杆特点的球杆比盲目追求最新科技更重要，实战中的稳定性才是衡量装备优劣的核心标准。",
+      "detailsZh": [
+        "过去一年 GOLF 团队频繁下场并测试多款装备，部分球杆虽短暂停留后离去，但仍有七款因出色表现直接入驻球包，成为年度最爱。",
+        "Ping G Le4 8 号混合杆让挥杆者轻松应对长草与果岭边；Vokey S-Grind 60 度沙坑杆修复了短打弱点；OPTM 4 号混合杆填补了 175 至 185 码击球空白。",
+        "Titleist GTS3 一号木虽看似普通，却提供极高的一致性与准确性；Cobra Aerojet LS 等低重心驱动杆虽能提升弹道，但惩罚性较强，不如 GTS3 稳定可靠。"
+      ],
+      "tags": [
+        "高尔夫装备",
+        "球杆评测",
+        "2026 新品"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "99e60b62baed3fca453ef3ad527a1eb3eebfdcfd12774ca3bdb1e39d513d5d17"
+      }
+    },
+    {
+      "id": "rss-858e8c454492",
+      "category": "DP_WORLD",
+      "titleEn": "These 8 things will make 2027 the best golf year yet",
+      "source": "Golf.com",
+      "publishedAt": "2027-01-01",
+      "url": "https://golf.com/news/8-things-make-2027-best-golf-year-yet/",
+      "titleZh": "这八件事将让 2027 年成为高尔夫历史上最棒的一年",
+      "summaryZh": "圣安德鲁斯、 Pebble Beach、老虎伍兹及爱尔兰莱德杯等重磅事件齐聚，共同塑造了备受期待的 2027 年高尔夫赛季。",
+      "keyTakeaway": "传奇的回归与新星的冲刺交织，2027 年不仅是赛事的巅峰，更是见证高尔夫运动永恒魅力的绝佳时机。",
+      "detailsZh": [
+        "随着 2026 年落幕，目光转向充满传奇色彩的 2027 年。圣安德鲁斯老球场将再次迎来世界顶尖选手，考验其古老建筑在风中的表现。随后一个月前， Pebble Beach 将上演海陆交汇的巅峰对决，游艇观赛与 Cypress Point 练习轮次令人期待。",
+        "老虎伍兹若能获美巡豁免重返这两大球场，将重现昔日辉煌。51 岁的他身体已非当年，但凭借经验在奥古斯塔展现智慧，即便落后也能打出精彩比赛。李莉·科达距进入 LPGA 名人堂仅差一分，胜利或赛季均分冠军将是关键，其历程充满戏剧性。",
+        "2027 年 PGA 巡回赛秋季赛事将前所未有地决定官方参赛资格。圣安德鲁斯与 Pebble Beach 的回归、伍兹的复出以及科达的冲刺，加上爱尔兰莱德杯等焦点，共同构成高尔夫史上最难忘的一年，球迷可期待见证历史时刻。"
+      ],
+      "tags": [
+        "圣安德鲁斯",
+        "Pebble Beach",
+        "老虎伍兹"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "77f0f84e7a0945cf598f50f184300fa4a8a37e71bf0d5fc1cb988db5a03108c8"
+      }
+    },
+    {
+      "id": "rss-1280e90f1740",
+      "category": "PLAYERS",
+      "titleEn": "Where Are Golf's Biggest Tournaments Being Played In 2027?",
+      "source": "Golf Monthly",
+      "publishedAt": "2027-01-01",
+      "url": "https://www.golfmonthly.com/news/where-are-golf-biggest-tournaments-played-2027",
+      "titleZh": "2027 年高尔夫四大满贯及女子赛事举办地全解析",
+      "summaryZh": "文章详细列出了 2027 年男子与女子四大满贯、莱德杯等重磅赛事的具体举办时间、地点及卫冕冠军信息。",
+      "keyTakeaway": "关注赛事举办地变迁与卫冕选手动向，有助于提前规划观赛策略并提升对赛季节奏的把握。",
+      "detailsZh": [
+        "男子大满贯赛季始于四月，大师赛将在奥古斯塔举行，罗里·麦克罗伊力争三连冠；随后 PGA 锦标赛转战德克萨斯州弗里斯科，阿伦·雷将卫冕；美国公开赛回归 Pebble Beach，温德姆·克拉克寻求第三座美巡冠军。",
+        "男子赛季收官战为第 154 届英国公开赛，首次重返圣安德鲁斯老球场，瑞安·福克斯作为卫冕冠军出战。女子方面，雪佛龙锦标赛在休斯顿举办，内莉·科达力争连庄；六月美国女子公开赛则在俄亥俄州因弗纳斯俱乐部首次亮相。",
+        "KPMG 女子 PGA 锦标赛重返马里兰州国会山俱乐部，李海兰有望复制 2026 年哈泽尔顿的胜利；爱万挑战赛在法国埃维安举行，而 AIG 女子公开赛将首次在英格兰肯特郡皇家圣乔治球场开杆，卫冕冠军是关谷志帆。"
+      ],
+      "tags": [
+        "高尔夫满贯",
+        "2027 赛程",
+        "莱德杯前瞻"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "94b7611ff028ef761b707169fd2603a2f5b7c238a2adadedc2ad1dc5f4bc89e0"
+      }
+    },
+    {
+      "id": "rss-50a62af5cc05",
       "category": "GEAR",
-      "titleEn": "Why this unicorn driver was my favorite golf find of 2026",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-31",
-      "url": "https://golf.com/gear/drivers/favorite-find-2026-unicorn-driver/",
-      "titleZh": "为何这款独角兽一号木成为我 2026 年最喜爱的高尔夫装备发现",
-      "summaryZh": "Gear 编辑 Drew Koch 表示，Callaway Quantum Triple Diamond Max 一号木因其低旋转与高容错性的独特结合，解决了以往难以兼顾的难题，成为其年度最爱。",
-      "keyTakeaway": "寻找那款能同时满足你距离、精度与容错需求的“万能钥匙”式装备，往往比单纯追求参数更重要。",
+      "titleEn": "My 25 Most Iconic Clubs In Pro Golf History",
+      "source": "MyGolfSpy",
+      "publishedAt": "2027-01-01",
+      "url": "https://mygolfspy.com/news-opinion/my-25-most-iconic-clubs-in-pro-golf-history/",
+      "titleZh": "职业高尔夫历史上最标志性的 25 支球杆",
+      "summaryZh": "文章盘点职业高尔夫史上最具代表性的 25 支球杆，强调球员与特定装备间的情感联结及历史意义。",
+      "keyTakeaway": "真正的传奇不仅在于装备参数，更在于球员与球杆共同书写的独特故事与精神传承。",
       "detailsZh": [
-        "作为全职球具适配师，Koch 在年底评选中面临艰难抉择。他认为 Callaway 的这款 Quantum Triple Diamond Max 一号木是年度最佳发现。该型号将低旋转与高容错性罕见地结合，打破了传统杆头难以同时兼顾这两者的局限。",
-        "对于需要更长、更直且更稳定击球的中高差点球员，这款杆头如同万能钥匙。其稳定的低旋转特性让击球距离显著增加，即便击球点不佳也不影响表现，部分适配案例中甚至实现了三十码以上的增益。",
-        "Callaway 正致力于通过 3D 打印技术推动装备进化，并在德克萨斯州沃斯堡投入巨资建设相关设施。这款杆头已加入美国高尔夫协会合规列表，其背后的持续改进理念预示着未来产品将带来更显著的变革与提升。"
+        "报道探讨若仅选 25 支球杆建立博物馆的构想，指出重点非单纯性能或行业影响，而是球员与球杆的独特关系，部分球杆因改变历史的单杆入选。",
+        "列举 Freddy Couples 的 Lynx 铁杆、一号木及 Steve Stricker 的 Odyssey 推杆等案例，说明特定装备如何代表球员风格，甚至见证其职业生涯的起伏与复兴。",
+        "提及 Pavin 在 1995 年美国公开赛决赛洞用 Cleveland VAS 4-wood 攻至小鸟位虽未推入却保帕夺冠，展现其牺牲距离换取精准的独特比赛哲学。"
       ],
       "tags": [
-        "Callaway",
-        "一号木",
-        "低旋转杆头"
+        "高尔夫历史",
+        "传奇球杆",
+        "职业赛事"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "6b9ad88a256d827acc95c388dcb0ffa382e8c2bcf03cfa417aa45614b70f2d1f"
+        "checksum": "8eb171b59dde808b13887f383dffc6ba99f6b74a52a7ae4158a3ca82f263488f"
       }
     },
     {
-      "id": "rss-0c6c15152d1d",
-      "category": "PGA",
-      "titleEn": "I'm chasing scratch. Here's why I'm obsessing over my takeaway",
-      "source": "Golf.com",
-      "publishedAt": "2026-12-31",
-      "url": "https://golf.com/instruction/chasing-scratch-obsessing-over-takeaway/",
-      "titleZh": "追求零失误：为何我痴迷于修正挥杆起始点",
-      "summaryZh": "高尔夫教练 Addison Craig 指导学员 Zephyr 在节日后复课，重点解决其挥杆取回（takeaway）不稳定的问题，旨在简化动作并提升击球一致性。",
-      "keyTakeaway": "高尔夫进阶需平衡技术修正与身体状态，保持简单原则比过度追求复杂动作更能带来稳定提升。",
+      "id": "rss-ee69a3b413cc",
+      "category": "GEAR",
+      "titleEn": "Is Online Club Fitting Worth It? Golfers Who Tried Tell Us",
+      "source": "MyGolfSpy",
+      "publishedAt": "2027-01-01",
+      "url": "https://mygolfspy.com/news-opinion/is-online-club-fitting-worth-it-golfers-who-tried-tell-us/",
+      "titleZh": "在线球具试配值得吗？尝试过的球手告诉我们真相",
+      "summaryZh": "调查显示在线试配虽能配出性能相当的球杆，但仅约三成球手愿意热情推荐，主要因缺乏实物测试环节。",
+      "keyTakeaway": "选择在线试配时，务必确认是否包含真人指导与实物测试环节，避免陷入无验证的通用推荐陷阱。",
       "detailsZh": [
-        "报道指出，尽管学员在节日期间坚持健身与模拟器训练，但受假期节奏影响，身体状态略显迟缓，导致向零失误（scratch）的进步受阻。教练强调适应变化需要时间，需平衡技术调整与保持简单原则。",
-        "课程中教练发现学员取回动作过于依赖手部发力，而非整体协同。为纠正左偏问题，学员曾过度关闭杆面并内收挥杆，导致动作变形。本次课重点在于建立更稳定的起始位置，减少多余的手部干扰。",
-        "此次训练确立了以速度训练和体能为核心的方向，将机械细节让位于运动员特质。未来课程将转向距离挖起铁杆（distance wedges）的改进，这是学员自评的弱点，也是双方确认的优先事项。"
+        "MyGolfSpy 对约 2500 名球手调查，其中 51 人接受过在线或虚拟试配。其球杆表现与他人相当，48% 认为超出预期，但仅 29% 愿打满分推荐。",
+        "数据揭示在线试配存在明显短板：设备测试评分仅为 2.6/5，远低于其他渠道的 4.4 分。多数程序无法提供杆头与握把组合供现场验证。",
+        "球手反馈显示，纯流程化推荐满意度低，而结合真人指导、关注个人击球特点的混合模式更能提升体验。部分满意案例始于问卷终于人工沟通。"
+      ],
+      "tags": [
+        "高尔夫装备",
+        "在线试配",
+        "球杆选择"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "bb51ac6632e952a40b71ad9c3cc37c0646d98b94426aefd9b6764f0444174285"
+      }
+    },
+    {
+      "id": "rss-5713c748430c",
+      "category": "GEAR",
+      "titleEn": "Which Driver Was Really The Longest In 2026? Carry Versus Total Distance",
+      "source": "MyGolfSpy",
+      "publishedAt": "2027-01-01",
+      "url": "https://mygolfspy.com/news-opinion/which-driver-was-really-the-longest-in-2026-carry-versus-total-distance/",
+      "titleZh": "2026 年最长一号木实测：飞行距离与总距离的真相",
+      "summaryZh": "MyGolfSpy 年终测试显示，Callaway Quantum Max 在计入滚动后以 255.2 码总距离登顶，而 Titleist GT2 虽飞行最远却因滚动较少排名下滑。",
+      "keyTakeaway": "选择一号木时，应结合自身挥速与击球特征平衡飞行与滚动，而非盲目追求单一数据。",
+      "detailsZh": [
+        "MyGolfSpy 于 2026 年底完成包含 42 支一号木的测试，共击球超过两万次。数据显示 Callaway Quantum Max 在加入滚动数据后超越 Titleist GT2 成为总距离第一。",
+        "测试涵盖飞行与滚动两个维度，平均滚动约 14.1 码。Qi4D LS 虽未进飞行前十五，却凭借 16.9 码的惊人滚动位列总距第四；GT1 则因滚动仅 10.5 码排名大幅下滑。",
+        "飞行轨迹决定滚动表现：高弹道且落地较陡的球滚动较少，如 Titleist GT2 系列；低转速型号如 Callaway Quantum Max 飞行更平，反而在总距离榜单中上升。"
+      ],
+      "tags": [
+        "高尔夫装备",
+        "一号木测试",
+        "2026 赛季"
+      ],
+      "translation": {
+        "provider": "local-ollama",
+        "model": "qwen3.5:9b",
+        "checksum": "c161a201b0e09f46aeca8efabfba172b3631e72ffbd5a69182472923b7e28309"
+      }
+    },
+    {
+      "id": "rss-1c5b4f1d753e",
+      "category": "GEAR",
+      "titleEn": "Scratch By 50: Learning to Tell Time",
+      "source": "MyGolfSpy",
+      "publishedAt": "2027-01-01",
+      "url": "https://mygolfspy.com/news-opinion/scratch-by-50-learning-to-tell-time/",
+      "titleZh": "50 岁前降杆：学会掌控时间",
+      "summaryZh": "格雷厄姆·阿维利在 50 岁生日之际，放弃其他消费选择，立志一年内将高尔夫球差从 13 降至标准杆。他通过引入时钟系统训练短铁杆挥幅，成功提升了击球距离控制能力。",
+      "keyTakeaway": "高尔夫进步不仅依赖装备升级，更在于建立科学的量化训练体系，用数据辅助感觉能显著提升击球稳定性。",
+      "detailsZh": [
+        "格雷厄姆·阿维利今年迎来 50 岁生日，决定不再购买摩托车或纹身，而是专注于提升高尔夫水平。他以 13 杆差起步，目标是在一年内达到标准杆，目前成绩已进步至 6.1 杆差。",
+        "针对百码内进攻击球距离不稳定的问题，阿维利分析了近期数据，发现难以凭感觉判断挥杆幅度。他引入时钟系统，将双手位置对应钟表时间，以此量化不同百分比的挥杆幅度。",
+        "通过在练习场进行大量重复击球，阿维利迅速掌握了半挥杆的距离感。即使保持稳定的节奏，也能在不同时间点停止挥杆并精准控制距离，为后续使用混合杆和铁杆提供了坚实基础。"
       ],
       "tags": [
         "高尔夫训练",
-        "挥杆基础",
-        "零失误挑战"
+        "挥杆技巧",
+        "距离控制"
       ],
       "translation": {
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
-        "checksum": "0832c4e4bcfda6b63545f17b5803b26feb58955b3d79f3631ea3c03cd3e65a07"
-      }
-    },
-    {
-      "id": "rss-59d54e7a7a2e",
-      "category": "GEAR",
-      "titleEn": "Statistical Anomalies From The 2026 Season, Including The PGA Tour's Best Driver Losing His Card",
-      "source": "Golf Monthly",
-      "publishedAt": "2026-12-31",
-      "url": "https://www.golfmonthly.com/features/statistical-anomalies-from-the-2026-season-including-the-pga-tours-best-driver-losing-his-card",
-      "titleZh": "2026 赛季统计异常：PGA 巡回赛最佳开球手竟因保帕推杆不力而丢卡",
-      "summaryZh": "Fergus Bisset 分析 2026 赛季数据，揭示多项统计异常，包括 PGA 头号开球手 Neal Shipley 虽距离领先却因推杆短板失去参赛资格。",
-      "keyTakeaway": "高尔夫竞技强调全面性，即便拥有顶级开球距离或速度，若推杆与击球质量不足，仍难在赛季末获得丰厚回报，切勿偏废任何一项基本功。",
-      "detailsZh": [
-        "报道指出，尽管 Neal Shipley 在 2026 赛季“开球增益”数据全巡排名第一，但他最终在 FedExCup 排名仅第 183 位并失去 2027 年参赛权。统计显示其推杆排名 152，难以将中距离推入洞，印证了“为展示而开球，为奖金而推杆”的格言。",
-        "此外，Ben James 和 Ben Kohles 虽得分均位列前五，但在 FedExCup 排名分别仅为第 108 和第 96；Trace Crowe 小鸟推平均数第三却排第 153。Gary Woodland 杆头速度最快但击球质量仅第 166，Min Woo Lee 多项数据靠后却因综合表现获得高额奖金。",
-        "欧洲 DP World Tour 亦存在类似现象，英格兰选手 Daniel Gavins 平均推杆数最少（28.3 个），但在迪拜赛排名中位列第 206。数据显示，仅凭单一优势无法决定最终成败，全面技术才是关键。"
-      ],
-      "tags": [
-        "PGA 巡回赛",
-        "统计异常",
-        "推杆技术"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "6a7f8859909b856714b73d6b478a3fa4d252126e56e60a45ad2190c757983d90"
+        "checksum": "eb7f79f0e8c3789b92ccddf5e0553aa0beaaab1d021d78ffb4b1d696a792652b"
       }
     },
     {
@@ -208,110 +312,6 @@
         "provider": "local-ollama",
         "model": "qwen3.5:9b",
         "checksum": "21b6822b2d6b41928b3d88349e0289a989dbf04b756b16241fcf869cb45630cd"
-      }
-    },
-    {
-      "id": "rss-62bad024c475",
-      "category": "GEAR",
-      "titleEn": "The Cool Clubs data behind five 2026 clubs that deliver real value",
-      "source": "GolfWRX",
-      "publishedAt": "2026-12-31",
-      "url": "https://golfwrx.com/791605/the-cool-clubs-data-behind-five-2026-clubs-that-deliver-real-value/",
-      "titleZh": "Cool Clubs 实测：2026 款五大高尔夫球具的真实价值数据",
-      "summaryZh": "Cool Clubs 通过机器人测试对比了五款 2026 年 standout 球具，用真实数据揭示设备性能差异，助您做出更明智的购买决策。",
-      "keyTakeaway": "选购装备时，应关注机器人实测数据而非营销文案，根据自身挥杆特点选择真正适合的工具。",
-      "detailsZh": [
-        "Cool Clubs 摒弃营销话术，利用机器人对球头进行独立测量及多点位固定速度击打测试。铁杆与一木分别在 80 英里/小时和 95 英里/小时下测试，仅保留球头变量，确保数据客观真实。",
-        "对比泰勒梅 P790 与 P790 五代、P770 四代，数据显示两者定位不同：P790 距离更远且偏左，适合追求速度的球员；P770 弹道更高旋转大，控球精准，适合技术型选手。",
-        "两款铁杆现已调整至 1,199.99 美元。测试还涵盖其他主流 460cc 球头，通过多层级信息展示设备实际表现，帮助球友在复杂市场中看清性能本质，实现物有所值。"
-      ],
-      "tags": [
-        "高尔夫装备",
-        "Cool Clubs",
-        "2026 新品"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "f62d112b258c3fec67c194d65ebbe413a6e2d55e49d75bffd8e68328a76a70f5"
-      }
-    },
-    {
-      "id": "rss-c0232c9dab0b",
-      "category": "GEAR",
-      "titleEn": "How Much Farther Should A 5-Iron Go Than A 7-Iron?",
-      "source": "MyGolfSpy",
-      "publishedAt": "2026-12-31",
-      "url": "https://mygolfspy.com/news-opinion/how-much-farther-should-a-5-iron-go-than-a-7-iron/",
-      "titleZh": "5 号铁杆与 7 号铁杆的距离差距究竟应为多少？",
-      "summaryZh": "文章指出高尔夫球友常误以为每支铁杆间应有 10 码差距，实测显示长铁杆数据往往低于此标准，建议通过混合杆或高 loft 球道木调整策略。",
-      "keyTakeaway": "不要盲目追求理论上的固定码数差距，应根据个人挥杆速度实测并灵活搭配混合杆或球道木来构建更合理的攻果岭组合。",
-      "detailsZh": [
-        "报道提及以往曾探讨过年度最长球杆及不同年龄段球员 7 号铁杆距离，但发现许多球友盲目追求每支铁杆间 10 码的固定差距，对此存在诸多误解。",
-        "实测数据显示，当挥杆速度低于 80 英里/小时时，5 号与 7 号铁杆的实际差距远小于预期的 20 码，而 7 号铁杆与劈起杆的差距则普遍超过 30 码。",
-        "测试仅涵盖 5、7 号铁杆及劈起杆，无法推断中间球杆的具体间隔。若长铁杆数据聚集，短铁杆未必如此，建议对比混合杆或球道木以优化击球距离。"
-      ],
-      "tags": [
-        "高尔夫铁杆",
-        "击球距离",
-        "装备测试"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "c9a3cb96ce4104e3887fdc5e19a0b3ce6503962aedcec389917078b788faf7b1"
-      }
-    },
-    {
-      "id": "rss-6a6ddb571add",
-      "category": "DP_WORLD",
-      "titleEn": "McIlroy eyes Masters history in 2027 before home Ryder Cup",
-      "source": "BBC Golf",
-      "publishedAt": "2026-12-30",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/c63ee1k998ezo?at_medium=RSS&at_campaign=rss",
-      "titleZh": "麦吉罗瞄准 2027 大师赛三连冠及爱尔兰莱德杯历史",
-      "summaryZh": "北爱尔兰名将麦吉罗计划在 2027 年完成大师赛三连冠伟业，随后在利默里克阿代尔庄园参加回归爱尔兰的莱德杯。",
-      "keyTakeaway": "伟大成就往往源于对核心目标的专注与取舍，麦吉罗的赛季规划启示我们：明确优先级比盲目追求所有胜利更重要。",
-      "detailsZh": [
-        "2026 年麦吉罗成功卫冕大师赛，成为继伍兹、尼克劳斯和法尔多后首位连续两年夺冠的男子选手。他虽未再获其他赛事胜利，但凭借稳定表现赢得 DP 世界巡回赛总冠军，并将奖杯献给刚完成双肺移植的父亲。",
-        "2027 年若再添一冠将成就大师赛三连霸历史，同时有望冲击美国公开赛或英国公开赛。他在 PGA 弗里斯科站卫冕美巡锦标赛后，将在 Pebble Beach 挑战第二座美巡大满贯，并重返圣安德鲁斯寻求弥补遗憾。",
-        "麦吉罗计划提前完成赛季赛程，莱德杯将是其五大目标之一。尽管缺席赛季末可能影响积分排名，但他更看重在阿代尔庄园为欧洲队争取三连冠机会。该赛事自 2006 年后首次回归爱尔兰，备受期待。"
-      ],
-      "tags": [
-        "高尔夫",
-        "大师赛",
-        "莱德杯"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "17a15cde3b4ca59e05b2cb0799c1a52569d7f09297b7e3ba24368b940e98d945"
-      }
-    },
-    {
-      "id": "rss-2c1647e1f7cb",
-      "category": "DP_WORLD",
-      "titleEn": "Golf saved my life, now I'm playing for England - amputee Browne",
-      "source": "BBC Golf",
-      "publishedAt": "2026-12-30",
-      "url": "https://www.bbc.co.uk/sport/golf/articles/ckqx5n7epne9o?at_medium=RSS&at_campaign=rss",
-      "titleZh": "截肢球手布朗：高尔夫拯救了我的生命，现代表英格兰出战",
-      "summaryZh": "英军退役截肢者迈克·布朗因事故失去双腿后，通过高尔夫重拾生活希望并入选英格兰国家队。",
-      "keyTakeaway": "无论遭遇何种挫折，找到热爱之事能重塑人生意义与价值。",
-      "detailsZh": [
-        "2011 年布朗在军事训练中腿部受伤感染，历经近 30 次手术最终截肢。他坦言从健全军人变为残疾人的转变令其一度绝望甚至产生轻生念头，后转入康复中心接触高尔夫。",
-        "尽管毫无经验，布朗首次挥杆即爱上这项运动。2022 年他在爱尔兰公开赛赢得首个 G4D 赛事冠军，次年夺得迪拜总决赛，并于 2024 年在得克萨斯 CJ 杯成为首位与 PGA 巡回赛同场竞技并夺冠的残障选手。",
-        "布朗目前世界残障高尔夫排名第十二，上月入选英格兰国家队参加 2027 年赛事。他期待在 50 岁生日那年创造更多历史，用球杆证明生命仍有无限可能。"
-      ],
-      "tags": [
-        "高尔夫",
-        "残障运动",
-        "英格兰队"
-      ],
-      "translation": {
-        "provider": "local-ollama",
-        "model": "qwen3.5:9b",
-        "checksum": "996361f236e025be8e2d39c8bac6b28c336c3645d5eca0546f3162e5be83c59f"
       }
     }
   ]
