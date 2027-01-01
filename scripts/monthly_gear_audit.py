@@ -24,7 +24,13 @@ import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from content_quality import generate_local, publish
+
+ROOT_DIR = SCRIPT_DIR.parent
 DATA_DIR = ROOT_DIR / "src" / "data"
 AUTO_ADDED_PATH = DATA_DIR / "gearAutoAdded.json"
 IMAGE_MAP_PATH = DATA_DIR / "gearCatalogImages.json"
@@ -62,6 +68,7 @@ SKIP_TITLES = [
     "giveaway", "podcast", "forum", "member review", "how to", "why ",
     "what's in", "witb", "leaderboard", "ranking", "odds", "picks",
     "versus", " vs ", "compared", "comparison", "tested", "most wanted",
+    "classifieds", "worth it used", "most-read", "stories you missed", "on a budget",
     "bag", "ball ", "balls", "glove", "apparel", "shirt", "jacket", "hat",
 ]
 
@@ -128,6 +135,17 @@ def load_existing_fingerprints() -> tuple[set[str], str]:
             corpus_parts.append(p.read_text("utf-8", errors="ignore").lower())
         except Exception:
             pass
+    expanded_models_path = DATA_DIR / "clubs" / "expandedModels.json"
+    if expanded_models_path.exists():
+        try:
+            expanded = json.loads(expanded_models_path.read_text("utf-8"))
+            if isinstance(expanded, dict):
+                for brand_name, rows in expanded.items():
+                    for row in rows or []:
+                        if isinstance(row, list) and len(row) >= 2 and isinstance(row[1], str):
+                            corpus_parts.append(f"{brand_name} {row[1]}".lower())
+        except Exception:
+            pass
     if AUTO_ADDED_PATH.exists():
         try:
             auto_data = json.loads(AUTO_ADDED_PATH.read_text("utf-8"))
@@ -148,43 +166,45 @@ def model_already_exists(model_en: str, existing_ids: set[str], corpus: str) -> 
     if slug in existing_ids or f"tech-{slug}" in existing_ids:
         return True
     norm = re.sub(r"\s+", " ", model_en.strip().lower())
-    if norm in corpus:
+    if re.search(rf"(?<![a-z0-9]){re.escape(norm)}(?![a-z0-9])", corpus):
         return True
-    # Also check core tokens (brand + model number)
-    tokens = [t for t in re.findall(r"[a-z0-9]+", norm) if len(t) >= 2 and t not in {"golf", "the", "new", "series", "pro", "tour", "max", "plus", "edition", "2025", "2026", "2027"}]
-    if len(tokens) >= 2:
-        pair = f"{tokens[0]} {tokens[1]}"
-        if pair in corpus:
-            return True
+    # Strip trailing generic category/year words and require full core model match
+    # (never collapse to only the first 2 tokens, which falsely collides e.g. "ecco biom" or "cobra 3dp").
+    core = re.sub(
+        r"\b(?:golf\s+shoes?|golf\s+shoe|shoes?|drivers?|fairway\s+woods?|fairways?|hybrids?|irons?|wedges?|putters?|shafts?|rangefinders?|launch\s+monitors?|gps\s+watch(?:es)?|review|202\d)\b",
+        " ",
+        norm,
+    )
+    core = re.sub(r"\s+", " ", core).strip()
+    if len(core.split()) >= 2 and re.search(rf"(?<![a-z0-9]){re.escape(core)}(?![a-z0-9])", corpus):
+        return True
     return False
 
 
-def call_ollama_json(prompt: str, model: str, timeout: int = 90) -> dict | None:
-    payload = json.dumps(
-        {
-            "model": model,
-            "prompt": prompt,
-            "stream": False,
-            "format": "json",
-            "options": {"temperature": 0.15},
-        }
-    ).encode("utf-8")
-    req = urllib.request.Request(
-        "http://127.0.0.1:11434/api/generate",
-        data=payload,
-        headers={"Content-Type": "application/json"},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        raw = (data.get("response") or "").strip()
-        m = re.search(r"\{.*\}", raw, flags=re.S)
-        if not m:
-            return None
-        return json.loads(m.group(0))
-    except Exception as exc:
-        print(f"[WARN] Ollama call failed: {exc}", file=sys.stderr)
-        return None
+def call_ollama_json(prompt: str, model: str, timeout: int = 150, retries: int = 2) -> dict | None:
+    payload = {
+        "model": model,
+        "prompt": prompt,
+        "stream": False,
+        "think": False,
+        "keep_alive": "30s",
+        "format": "json",
+        "options": {"temperature": 0.15, "num_predict": 1400},
+    }
+    for attempt in range(max(1, retries)):
+        try:
+            raw = (generate_local(payload, timeout=timeout) or "").strip()
+            raw = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
+            m = re.search(r"\{.*\}", raw, flags=re.S)
+            if not m:
+                return None
+            return json.loads(m.group(0))
+        except Exception as exc:
+            suffix = " (retrying)" if attempt + 1 < retries else ""
+            print(f"[WARN] Ollama call failed: {exc}{suffix}", file=sys.stderr)
+            if attempt + 1 < retries:
+                time.sleep(2)
+    return None
 
 
 def search_shopify_product(query: str) -> tuple[str | None, str | None]:
@@ -253,7 +273,7 @@ def download_and_compress_image(img_url: str, target_id: str) -> bool:
 def build_entry_via_ollama(
     article: dict, price_hint: str | None, model: str, year_now: int
 ) -> tuple[str, dict] | None:
-    prompt = f"""你是专业高尔夫装备百科总编。请判断以下英文资讯是否是「单一品牌正式发布的一款全新高尔夫核心产品」（球杆、杆身、高球鞋或高球电子产品，排除配件/优惠折扣/多品牌横评/球星WITB/高尔夫球/服饰）。
+    prompt = f"""你是专业高尔夫装备百科总编。请判断以下英文资讯是否介绍「单一品牌的一款具体高尔夫核心产品」（包括新品发布、首测或单品评测，品类限于球杆、杆身、高球鞋或高球电子产品；排除配件、二手/闲置、优惠折扣、多品牌横评/合集、年度盘点、球星WITB、高尔夫球、服饰或公司新闻）。
 
 英文标题: {article['title']}
 英文摘要: {article['excerpt'][:650]}
@@ -301,8 +321,19 @@ def build_entry_via_ollama(
     slug = slugify(str(res.get("idSlug") or name_en))
     if not name_en or not name_zh or not slug:
         return None
-    year = int(res.get("year") or year_now)
-    year = max(2020, min(year_now + 1, year))
+    pub_year = year_now
+    pub_raw = str(article.get("pubDate") or "")
+    if len(pub_raw) >= 4 and pub_raw[:4].isdigit():
+        pub_year = int(pub_raw[:4])
+    title_years = [int(y) for y in re.findall(r"\b(202\d)\b", str(article.get("title") or ""))]
+    if title_years:
+        year = max(2020, min(year_now + 1, title_years[-1]))
+    else:
+        try:
+            year = int(res.get("year") or pub_year)
+        except Exception:
+            year = pub_year
+        year = max(pub_year, min(year_now + 1, year))
     price_cny = str(res.get("launchPriceCny") or price_hint or "¥待定").strip()
     if not price_cny.startswith("¥"):
         price_cny = f"¥{price_cny}"
@@ -317,6 +348,8 @@ def build_entry_via_ollama(
         entry = {
             "id": slug,
             "brand": brand,
+            **({"parentBrand": "Titleist"} if brand == "Scotty Cameron" else {}),
+            **({"parentBrand": "Callaway"} if brand == "Odyssey" else {}),
             "category": cat,
             "year": year,
             "name": name_zh,
@@ -539,14 +572,8 @@ def main() -> int:
     auto_data["lastCheckedAt"] = stamp
     if added_count > 0:
         auto_data["updatedAt"] = stamp
-        IMAGE_MAP_PATH.write_text(
-            json.dumps(dict(sorted(img_map.items())), indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
-    AUTO_ADDED_PATH.write_text(
-        json.dumps(auto_data, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
+        publish(IMAGE_MAP_PATH, dict(sorted(img_map.items())))
+    publish(AUTO_ADDED_PATH, auto_data)
 
     print(f"=== [KL Fairway] Monthly Gear Audit done: +{added_count} new items added ===")
     return 0

@@ -1,8 +1,139 @@
 {
-  "updatedAt": "2026-12-15 15:50 MYT",
-  "lastCheckedAt": "2026-12-15 15:50 MYT",
-  "clubs": [],
+  "updatedAt": "2027-01-01 21:35 MYT",
+  "lastCheckedAt": "2027-01-01 21:35 MYT",
+  "clubs": [
+    {
+      "id": "cobra-3dp-x-irons",
+      "brand": "Cobra",
+      "category": "iron",
+      "year": 2026,
+      "name": "高夫 Cobra 3DP X 铁杆组",
+      "nameEn": "Cobra 3DP X Irons",
+      "launchPriceCny": "¥18,900 (全套)",
+      "models": [
+        "3DP X Irons (7-PW)",
+        "3DP X Forged (5-PW)"
+      ],
+      "tagline": "采用独家 3D 打印技术打造杆头，最大化飞行距离与容错性，专为追求极致表现的中高端球友设计。",
+      "headWeight": "杆头重量：约 240g/支（全套）；规格：标准男士铁杆组配置",
+      "loftOptions": "倾角范围：-6°至 +12°可调（部分版本）或固定角度设计",
+      "crownMaterial": "顶盖与杆面材质：3D 打印钛合金杆头，表面覆碳素纤维纹理",
+      "weighting": "配重调节：内置可移动重心系统，支持个性化击球点优化",
+      "stockShafts": "原厂 Stock 杆身：搭配 Project X 或 KBS 标准铁杆专用钢/碳素杆身",
+      "launchSpin": "中弹道 / 均衡倒旋",
+      "forgiveness": 4,
+      "techHighlights": [
+        "3D 打印钛合金杆头技术",
+        "最大化容错性与距离平衡",
+        "定制化重心调节系统"
+      ],
+      "targetPlayer": "适合追求长距离与高容错性的进阶至职业选手，尤其适合希望提升击球稳定性的中高 handicapper。",
+      "visualTheme": {
+        "primary": "#0F172A",
+        "secondary": "#1E293B",
+        "accent": "#10B981",
+        "badgeText": "2026 NEW"
+      },
+      "imageQuery": "Cobra 3DP X Irons"
+    },
+    {
+      "id": "odyssey-square-2-square-trtl-max-putter",
+      "brand": "Odyssey",
+      "parentBrand": "Callaway",
+      "category": "putter",
+      "year": 2026,
+      "name": "奥德赛 Square 2 Square TRTL MAX 推杆",
+      "nameEn": "Odyssey Square 2 Square TRTL MAX Putter",
+      "launchPriceCny": "¥3,980",
+      "models": [
+        "Square 2 Square TRTL MAX Putter (Standard)",
+        "Square 2 Square TRTL MAX Putter (Custom Fit)"
+      ],
+      "tagline": "搭载 Odyssey 独家 TRTL 稳定科技，配合方形头设计优化视觉对齐，提供极致平稳的推击体验与精准的方向控制。",
+      "headWeight": "杆头重量：360g / 规格：标准长度 35 英寸",
+      "loftOptions": "倾角范围：±1° / 杆面平整度优化",
+      "crownMaterial": "顶盖与杆面材质：不锈钢主体 / 高耐磨 PVD 涂层杆面",
+      "weighting": "配重调节：内置可换式 TRTL 稳定块 / 重心锁定设计",
+      "stockShafts": "原厂 Stock 杆身：无（推杆通常搭配独立握把）/ 推荐 Grip 型号：Odyssey Tour Velvet",
+      "launchSpin": "中弹道 / 均衡倒旋",
+      "forgiveness": 4,
+      "techHighlights": [
+        "TRTL 稳定科技消除扭转",
+        "方形头视觉对齐辅助",
+        "高惯性矩 (MOI) 设计"
+      ],
+      "targetPlayer": "适合追求极致推击稳定性、喜欢方形杆头视觉反馈的中长推击手及职业进阶球员。",
+      "visualTheme": {
+        "primary": "#0F172A",
+        "secondary": "#1E293B",
+        "accent": "#10B981",
+        "badgeText": "2026 NEW"
+      },
+      "imageQuery": "Odyssey Square 2 Square TRTL MAX Putter"
+    }
+  ],
   "shafts": [],
-  "shoes": [],
+  "shoes": [
+    {
+      "id": "ecco-biom-h6-golf-shoe",
+      "brand": "ECCO (爱步)",
+      "soleType": "spikeless",
+      "year": 2027,
+      "name": "爱步 BIOM H6 高尔夫鞋",
+      "nameEn": "ECCO BIOM H6 Golf Shoe",
+      "launchPriceCny": "¥3,280",
+      "models": [
+        "ECCO BIOM H6 Spikeless",
+        "ECCO BIOM H6 Waterproof"
+      ],
+      "tagline": "搭载 Biom 仿生科技与 H6 防水系统，无钉设计兼顾抓地力与舒适度，适合全天候球场穿着。",
+      "waterproof": "中底采用 ECCO Biom 仿生科技，提供自然步态支撑；鞋面为透气合成材料。",
+      "lacing": "内置防水膜（H6 标准），确保雨天干爽；鞋垫具备缓震功能。",
+      "midsoleTech": "无钉橡胶大底，纹路设计优化草地抓地力；鞋楦宽度适中，适合多数脚型。",
+      "outsoleTraction": "轻量化设计，减少行走负担；鞋底柔韧性高，适应各种地形。",
+      "fitWidth": "标准系带方式，可调节松紧度；无额外电子元件或智能功能。",
+      "comfortRating": 5,
+      "tractionRating": 4,
+      "techHighlights": [
+        "Biom 仿生科技",
+        "H6 防水系统",
+        "无钉抓地设计"
+      ],
+      "proUsers": "巡回赛新款",
+      "targetPlayer": "适合追求舒适、全天候性能及自然步态的高尔夫爱好者，尤其推荐给需要频繁行走球场的球员。",
+      "accentColor": "#047857",
+      "imageQuery": "ECCO BIOM H6 Golf Shoe"
+    },
+    {
+      "id": "payntr-sport-proto-sl-2027",
+      "brand": "PAYNTR / PUMA / UA / NB",
+      "soleType": "spikeless",
+      "year": 2027,
+      "name": "PAYNTR Sport Proto SL 高球鞋",
+      "nameEn": "PAYNTR Sport Proto SL",
+      "launchPriceCny": "¥1,680",
+      "models": [
+        "PAYNTR Sport Proto SL Low",
+        "PAYNTR Sport Proto SL Mid"
+      ],
+      "tagline": "专为追求极致轻量化与敏捷步伐的进阶球手打造，采用无缝热熔工艺实现零摩擦感，搭载自适应缓震中底科技。",
+      "waterproof": "防水标准：Gore-Tex® Pro 全掌防水透湿膜",
+      "lacing": "系带方式：快速锁扣系统配合弹性织物鞋面",
+      "midsoleTech": "中底科技：EVA 发泡材料混合 TPU 支撑片，提供动态回弹",
+      "outsoleTraction": "鞋底抓地：全掌橡胶外底搭配多向防滑纹路设计",
+      "fitWidth": "鞋楦宽窄：标准偏窄鞋楦，适合低足弓与快速步态需求",
+      "comfortRating": 5,
+      "tractionRating": 4,
+      "techHighlights": [
+        "Gore-Tex® Pro 顶级防水层",
+        "无缝热熔一体成型工艺",
+        "轻量化零摩擦鞋面材质"
+      ],
+      "proUsers": "巡回赛新款",
+      "targetPlayer": "适合追求速度型挥杆、需要频繁移动且对脚部透气性与防水性有极高要求的进阶至职业选手。",
+      "accentColor": "#047857",
+      "imageQuery": "PAYNTR Sport Proto SL"
+    }
+  ],
   "tech": []
 }
