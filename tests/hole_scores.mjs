@@ -17,6 +17,11 @@ const bundle={exports:{}};
 new Function('module','exports','require',outputFiles[0].text)(bundle,bundle.exports,createRequire(import.meta.url));
 const {summarize,SquadBookingPanel,bookingCycle,coursePars,scoreCourses,HolePad}=bundle.exports;
 const pars=coursePars('Bukit Jalil');
+// GolfCore and Number & Line agree on each hole, including the short 13th.
+const bukitPar=[4,4,5,3,4,4,4,3,5, 4,5,4,3,4,4,3,5,4];
+assert.deepEqual(pars,bukitPar);
+assert.deepEqual(JSON.parse(readFileSync('src/data/bukitJalil.json','utf8')).holes.map(h=>[h.hole,h.par]),
+  bukitPar.map((par,i)=>[i+1,par]));
 const sql=readFileSync('supabase/upgrade_hole_scores.sql','utf8');
 for(const name of [...scoreCourses,'Bukit Jalil']) {
   const layout=coursePars(name);

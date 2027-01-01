@@ -1,12 +1,23 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Plus, RefreshCw } from 'lucide-react';
-import { extraGames } from '../services/golfBackend';
+import { CORE_SQUAD_OPTIONS, extraGames } from '../services/golfBackend';
+import { ExternalRoundFields } from './ExternalRoundFields';
+import { externalProblem, type ExternalDraft } from '../utils/externalRound';
+import { coursePars, scoreCourses } from '../utils/useHoleScores';
+import courseDirectory from '../data/courses.json';
 import { addDaysIso, type bookingCycle } from '../utils/bookingDates';
 import { NEW_YEAR_OPENER } from '../utils/season';
 import type { ExtraRound, ExtraSchedule } from '../types';
 import { ExtraRoundDialog } from './ExtraRoundDialog';
 
 type Cycle = ReturnType<typeof bookingCycle>;
+const memberIds = CORE_SQUAD_OPTIONS.map(m=>m.id);
+const awayNames = [
+  ...scoreCourses.filter(name=>!name.startsWith('Bukit Jalil')),
+  ...courseDirectory.courses.filter(c=>!['bukit-jalil','the-mines','klgcc'].includes(c.id)).map(c=>c.nameEn),
+];
+const awayCourses = awayNames.map(name=>({name,scoring:!!coursePars(name)}));
+const emptyExternal:ExternalDraft = {course:'',time:'',tee:'1',players:[]};
 const labels = {
   manual: '仅建球局',
   pending: '等待 Mac 接收',
@@ -79,7 +90,10 @@ export function ExtraControls({
   const [shown, show] = useState(false);
   const [date, setDate] = useState('');
   const [title, setTitle] = useState('');
-  const [auto, setAuto] = useState(true);
+  const [homeAuto, setAuto] = useState(true);
+  const [draft,setDraft] = useState(emptyExternal);
+  const external = draft.course !== '';
+  const auto = !external && homeAuto;
   const [error, setError] = useState('');
   const valid = /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date));
   const opening = valid ? addDaysIso(date, -3) : '';
@@ -97,7 +111,7 @@ export function ExtraControls({
               ? '这一天已有球局。'
               : auto && date === cycle.today && cycle.hour >= 12
                 ? '早场已结束，可以关闭自动抢位。'
-                : '';
+                : externalProblem(draft,awayNames,memberIds);
   const preview = !valid
     ? ''
     : [
@@ -110,9 +124,13 @@ export function ExtraControls({
   async function create() {
     if (busy || problem || !valid) return;
     try {
-      await load({ action: 'create', date, title, auto, late });
+      if (external) {
+        await load({action:'external',date,title,draft});
+      } else {
+        await load({ action: 'create', date, title, auto, late });
+      }
       show(false);
-      flash(date + (auto ? ' 已提交，请核对 Mac 接收状态。' : ' 已加场，未安排抢位。'));
+      flash(date + (external ? ' 已登记外场球局及阵容，未向球会下单。' : auto ? ' 已提交，请核对 Mac 接收状态。' : ' 已加场，未安排抢位。'));
     } catch (e) {
       setError(e instanceof Error ? e.message : '提交未确认，请刷新核对。');
       void load();
@@ -142,6 +160,7 @@ export function ExtraControls({
             onClick={() => {
               setDate('');
               setTitle('');
+            setDraft(emptyExternal);
               setAuto(true);
               setError('');
               show(true);
@@ -156,6 +175,9 @@ export function ExtraControls({
       </div>
       {shown && (
         <ExtraRoundDialog
+          external={external}
+          courseFields={<ExternalRoundFields draft={draft} courses={awayCourses}
+            members={memberIds} disabled={busy} onChange={next=>{setDraft(next);setError('');}}/>}
           {...{ date, title, auto, preview, late, busy }}
           min={cycle.today}
           offline={!!data && !failed && !data.online}
@@ -185,11 +207,13 @@ export function ExtraControls({
 
 export function ExtraStatus({
   game,
+  external,
   manager,
   admin,
   flash,
 }: {
   game: ExtraRound;
+  external?: boolean;
   manager: Manager;
   admin: boolean;
   flash: (s: string) => void;
@@ -216,11 +240,11 @@ export function ExtraStatus({
   return (
     <div className={`flex flex-wrap items-center justify-between gap-1 bg-[#F1F6F2] px-3 py-1 text-xs text-[#26573E] ${admin ? 'mx-3.5 rounded-lg' : 'rounded-b-xl'}`}>
       <span role="status">
-        {labels[effectiveStatus]}
+        {external ? '外部订场 · 仅网站登记' : labels[effectiveStatus]}
         {waiting && ' · ' + addDaysIso(game.date, -3) + ' 00:00 开放'}
         {waiting && (failed || !data?.online) && ' · Mac 未在线，可能错过抢位'}
       </span>
-      {admin && !confirmed && (waiting || effectiveStatus === 'manual' || effectiveStatus === 'failed') && (
+      {admin && !confirmed && !external && (waiting || effectiveStatus === 'manual' || effectiveStatus === 'failed') && (
         <button
           type="button"
           disabled={busy}

@@ -111,6 +111,15 @@ export function SquadSection({
   const cycle = bookingCycle(clock,manager.data?.rounds);
   const bookings = useMemo(() => scheduledBookings(syncState.weeklyBookings, manager.data),
     [syncState.weeklyBookings,manager.data]);
+  // The extra-round feed includes times only. Wait for the authoritative course
+  // and roster before showing a newly registered external scorecard.
+  const waitingForBooking = (day:string) => cycle.extras.some(g =>
+    g.date===day && g.status==='manual' && g.teeTime &&
+    !syncState.weeklyBookings?.some(b=>b.playDate===day && b.teeTime===g.teeTime));
+  const missingBookings = cycle.scheduledDates.filter(waitingForBooking).join(',');
+  useEffect(()=>{
+    if (storageMode==='supabase' && missingBookings) void onRefreshState();
+  },[missingBookings,storageMode,onRefreshState,manager.data]);
   useEffect(() => {
     // 除整分钟刷新外，精确到秒的开球时间也要及时开放交卡。
     const starts = bookings.map(b => roundTiming(b.playDate, b.teeTime).scoresOpenAt);
@@ -645,6 +654,10 @@ export function SquadSection({
   }
 
   const bookingPanel = (date:string) => {
+    if (waitingForBooking(date)) return <div key={date} role="status" className="p-3 text-sm text-[#536759]">
+      {date} · 正在同步球场与阵容
+      <button type="button" className="ml-3 underline" onClick={()=>void onRefreshState()}>刷新</button>
+    </div>;
     const isSkippedSat = activeSkippedDays.includes(cycle.defaultSat);
     const scheduleReady = cycle.extras.some(g => g.date === date) ? !manager.failed : knownSchedule;
     return (
@@ -686,7 +699,8 @@ export function SquadSection({
     const game=cycle.extras.find(g=>g.date===date);
     return game ? <div key={game.id} className={isAdmin ? 'pb-3' : undefined}>
       {bookingPanel(date)}
-      <ExtraStatus game={game} manager={manager} admin={isAdmin} flash={flash}/>
+      <ExtraStatus game={game} manager={manager} admin={isAdmin} flash={flash}
+        external={game.status==='manual' && !!game.teeTime && bookings.some(b=>b.playDate===date && b.manualOnly)}/>
     </div> : bookingPanel(date);
   });
   return (

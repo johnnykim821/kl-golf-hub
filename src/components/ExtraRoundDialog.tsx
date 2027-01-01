@@ -1,8 +1,10 @@
-import { useId, type FormEvent, type KeyboardEvent } from 'react';
+import { useId, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Calendar, Clock, Flag, Info, Loader, ShieldAlert, Users, WifiOff } from 'lucide-react';
 import { ScoreDialog } from './ScoreDialog';
 
 export function ExtraRoundDialog({
+  courseFields,
+  external,
   date,
   title,
   auto,
@@ -18,6 +20,8 @@ export function ExtraRoundDialog({
   onDismiss,
   onConfirm,
 }: {
+  courseFields: ReactNode;
+  external: boolean;
   date: string;
   title: string;
   auto: boolean;
@@ -44,7 +48,7 @@ export function ExtraRoundDialog({
   const hasPreview = preview.trim().length > 0;
   const canSubmit = !busy && hasDate && !hasProblem;
 
-  const submitLabel = auto ? (late ? '确认加场并立即抢位' : '确认加场并抢位') : '仅创建球局';
+  const submitLabel = external ? '创建外场球局' : auto ? (late ? '确认加场并立即抢位' : '确认加场并抢位') : '仅创建球局';
 
   function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -124,7 +128,9 @@ export function ExtraRoundDialog({
           />
         </div>
 
-        <div
+        {courseFields}
+
+        {!external && <div
           className={
             auto
               ? 'min-w-0 rounded-2xl border border-[#E5C16C] bg-[#0E3B2B]/[0.03] p-3.5 transition-colors'
@@ -202,7 +208,7 @@ export function ExtraRoundDialog({
               ) : null}
             </div>
           ) : null}
-        </div>
+        </div>}
 
         <div className="min-w-0 space-y-2 rounded-2xl border border-[#0E3B2B]/12 bg-[#F8F7F2] px-3.5 py-3 text-xs leading-relaxed text-[#0E3B2B]/85">
           {hasPreview ? (

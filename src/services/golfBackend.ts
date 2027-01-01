@@ -2292,9 +2292,29 @@ export async function getMedalBook(user: AuthUser | null, claim?: Claim): Promis
 
 export async function extraGames(change?:
   | {action:'create'; date:string; title:string; auto:boolean; late:boolean}
+  | {action:'external'; date:string; title:string; draft:import('../utils/externalRound').ExternalDraft}
   | {action:'cancel'; id:string}
 ) {
   if (STORAGE_MODE !== 'supabase') throw new Error('临时加场需要连接云端。');
+  if (change?.action==='external') {
+    const {course,time,tee,players}=change.draft;
+    let result: import('../types').ExtraSchedule;
+    try {
+      result=await supabaseRpc<import('../types').ExtraSchedule>('kl_create_external_round',{
+        p_token:getStoredToken(),p_day:change.date,p_title:change.title.trim(),
+        p_course:course,p_time:time,p_tee:tee,p_players:players,
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (/PGRST202|Could not find the function|kl_create_external_round/i.test(msg)) {
+        throw new Error('云端数据库尚未升级外场建局功能，请先在 Supabase SQL Editor 执行 supabase/upgrade_external_round.sql。');
+      }
+      throw err;
+    }
+    if (!result?.rounds?.some(r=>r.date===change.date && r.status==='manual' && r.teeTime===time))
+      throw new Error('未能确认外场球局，请刷新核对。');
+    return result;
+  }
   const args = !change ? {} : {
     p_token:getStoredToken(), p_action:change.action,
     ...(change.action === 'cancel' ? {p_id:change.id} : {
