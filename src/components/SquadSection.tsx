@@ -128,8 +128,8 @@ export function SquadSection({
     if (storageMode==='supabase' && missingBookings) void onRefreshState();
   },[missingBookings,storageMode,onRefreshState,manager.data]);
   useEffect(() => {
-    // 除整分钟刷新外，精确到秒的开球时间也要及时开放交卡。
-    const starts = bookings.map(b => roundTiming(b.playDate, b.teeTime).scoresOpenAt);
+    // 记分从当天 07:00 开放，进行中状态仍取实际开球时刻。
+    const starts = bookings.map(b => roundTiming(b.playDate, b.teeTime).startsAt);
     let timer: number;
     function tick() {
       window.clearTimeout(timer);
@@ -137,7 +137,7 @@ export function SquadSection({
       setClock(now);
       let delay = 60_000 - now % 60_000;
       for (const start of starts) {
-        if (start > now) delay = Math.min(delay, start - now);
+        if (start && start > now) delay = Math.min(delay, start - now);
       }
       timer = window.setTimeout(tick, delay);
     }
@@ -304,11 +304,6 @@ export function SquadSection({
     (skipManager.loaded && !skipManager.failed);
   const watching = ready && storageMode==='supabase' && !!currentUser && (page==='home'||page==='booking');
   const liveFor = useHoleScores(currentUser, bookings, cycle, activeSkippedDays, watching);
-  const scoringBooking = weeklyCard?.fromBooking && bookings.find(b=>b.playDate===weeklyCard.date);
-  const holeEditor = scoringBooking && myMemberId &&
-    (scoringBooking.selectedPartners.includes(myMemberId) || (!scoringBooking.manualOnly && isAdmin) ||
-      scoringBooking.signups[myMemberId]?.status==='in') && !activeSkippedDays.includes(scoringBooking.playDate)
-    ? liveFor(scoringBooking.playDate) : undefined;
   const hasStarted = watching && bookings.some(b=>cycle.scheduledDates.includes(b.playDate) &&
     cycle.now >= roundTiming(b.playDate,b.teeTime).scoresOpenAt);
   useEffect(()=>{
@@ -545,18 +540,18 @@ export function SquadSection({
     return message;
   };
 
-  const saveWeeklyScore = async (target: CoreMemberId, draft: WeeklyDraft) => {
-    const saved = weeklyCard?.saved;
+  const saveWeeklyScore = async (target: CoreMemberId, draft: WeeklyDraft, context = weeklyCard) => {
+    const saved = context?.saved;
     const live = draft.byHole ? liveFor(draft.date) : undefined;
-    if (draft.byHole && (!live || live.pending || !weeklyCard?.fromBooking)) {
+    if (draft.byHole && (!live || live.pending || !context?.fromBooking)) {
       throw new Error('请等待逐洞成绩同步后再提交。');
     }
-    if (weeklyCard?.fromBooking) {
+    if (context?.fromBooking) {
       const booking = bookings.find(b => b.playDate === draft.date);
       const extra = cycle.extras.find(g => g.date === draft.date);
       const current = weeklyPrefill(draft.date, booking);
-      if (target !== myMemberId || draft.date !== weeklyCard.date || draft.course !== current.course.trim() ||
-          current.note !== weeklyCard.note || !cycle.scheduledDates.includes(draft.date) ||
+      if (target !== myMemberId || draft.date !== context.date || draft.course !== current.course.trim() ||
+          current.note !== context.note || !cycle.scheduledDates.includes(draft.date) ||
           (extra ? manager.failed || !['booked', 'manual'].includes(extra.status)
             : !knownSchedule || activeSkippedDays.includes(draft.date))) {
         throw new Error('球局或阵容已变更，请重新打开详情核对。');
@@ -724,6 +719,9 @@ export function SquadSection({
             }
           } : undefined}
           cards={club.cards}
+          onSubmitHoles={page === 'booking' && scheduleReady && myMemberId
+            ? (initial, draft) => saveWeeklyScore(myMemberId, draft, initial)
+            : undefined}
           onScore={page === 'booking' && scheduleReady ? (booking, saved) => {
             setWeeklyCard({ ...weeklyPrefill(booking.playDate, booking), fromBooking: true, saved });
           } : undefined}
@@ -1074,7 +1072,7 @@ export function SquadSection({
         {weeklyCard && myMemberId && (
           <WeeklyScoreDialog
             initial={weeklyCard}
-            holes={holeEditor}
+            coursePars={weeklyCard.fromBooking ? coursePars(weeklyCard.course) : undefined}
             prefill={scorePrefill}
             initialTarget={myMemberId}
             targets={isAdmin && !weeklyCard.fromBooking ? mergedMembers.map((m) => m.id as CoreMemberId) : [myMemberId]}

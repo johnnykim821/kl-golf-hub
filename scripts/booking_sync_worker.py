@@ -462,7 +462,7 @@ def sync_from_booking_log(
             {"counter": 2, "guestType": "待定", "name": "空位", "squadMemberId": None},
             {"counter": 3, "guestType": "待定", "name": "空位", "squadMemberId": None},
         ]
-        sb.report_sync(
+        result = sb.report_sync(
             play_date=rec["playDate"],
             booking_id=bid,
             tee_time=rec["teeTime"],
@@ -474,8 +474,11 @@ def sync_from_booking_log(
         )
         synced_ids.add(bid)
         changed = True
+        if isinstance(result, dict) and result.get("skipped"):
+            log(f"保留网站已有球局，跳过旧抢坑记录: {rec['playDate']}")
+            continue
         log(
-            f"从本地日志同步抢坑结果上墙: {rec['playDate']} #{bid} "
+            f"从本地日志同步抢坑结果上墙: {rec['playDate']} "
             f"{rec['teeTime']} Tee {rec['teeBox'] or '?'}"
         )
 

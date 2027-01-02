@@ -14,13 +14,14 @@ export function bookingLineup(
 
 export function roundTiming(day: string, teeTime?: string) {
   const slot = teeTime?.trim().match(/^([01]?\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/);
-  // Keep the original cutoff only when the tee time is unavailable.
+  // Score entry opens independently of tee-off, always in Kuala Lumpur time.
+  const scoresOpenAt = Date.parse(day + 'T07:00:00+08:00');
   if (!slot) {
     const fallback = Date.parse(day + 'T15:00:00+08:00');
-    return { scoresOpenAt: fallback, finishesAt: fallback };
+    return { scoresOpenAt, startsAt: undefined, finishesAt: fallback };
   }
   const start = Date.parse(`${day}T${slot[1].padStart(2, '0')}:${slot[2]}:${slot[3] ?? '00'}+08:00`);
-  return { scoresOpenAt: start, finishesAt: start + 270 * 60_000 };
+  return { scoresOpenAt, startsAt: start, finishesAt: start + 270 * 60_000 };
 }
 
 export function isRoundFinished(now: number, day: string, teeTime?: string) {

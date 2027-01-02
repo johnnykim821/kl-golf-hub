@@ -27,13 +27,13 @@ const weekly = (currentUser) => renderToStaticMarkup(createElement(SquadBookingP
 }));
 const now = Date.now;
 try {
-  for (const time of ['14:59', '15:00']) {
+  for (const time of ['06:59','07:00','14:59', '15:00']) {
     Date.now = () => Date.parse('2027-01-02T' + time + ':00+08:00');
     const member = weekly({ squadMemberId: 'lmz' });
     assert.equal(member.includes('本周已完赛'), time === '15:00');
-    assert.equal(member.includes('>提交成绩<'),time==='15:00');
-    assert.equal(weekly(null).includes('登录后提交成绩'),time==='15:00');
-    assert.doesNotMatch(weekly({squadMemberId:null}), /提交成绩|修改成绩/);
+    assert.equal(member.includes('>快速录入<'),time>='07:00');
+    assert.equal(weekly(null).includes('登录后快速录入'),time>='07:00');
+    assert.doesNotMatch(weekly({squadMemberId:null}), /快速录入|修改成绩/);
     for (const page of [member, weekly(null), weekly({ squadMemberId: null })])
       assert.doesNotMatch(page, /完赛录成绩|登录后录入本场成绩|<dialog|squad-round-form/);
     const home = renderToStaticMarkup(createElement(SquadSection, {
@@ -41,7 +41,7 @@ try {
       syncState: { memberStats:{}, claimedMemberIds:[], rounds:[], weeklyBookings:[] },
     }));
     assert.equal(home.split('<dialog')[0].match(/>录成绩</g)?.length, 1);
-    assert.doesNotMatch(home,/完赛录成绩|查看战报|战绩中心|提交成绩|修改成绩/);
+    assert.doesNotMatch(home,/完赛录成绩|查看战报|战绩中心|快速录入|修改成绩/);
   }
 } finally { Date.now = now; }
 
@@ -68,41 +68,43 @@ const detail=(rounds,player='lmz',skip=false,booking=slot)=>renderToStaticMarkup
 }));
 try {
   for (const [teeTime, start] of [
+    ['06:45','06:45:00'],
     ['07:33','07:33:00'],
     ['13:40:25','13:40:25'],
     ['20:30','20:30:00'],
   ]) {
     const tee=Date.parse(date+'T'+start+'+08:00');
-    Date.now=()=>tee-1;
-    assert.doesNotMatch(detail([],'lmz',false,{...slot,teeTime}),/已完赛|提交成绩/);
-    Date.now=()=>tee;
+    const opens=Date.parse(date+'T07:00:00+08:00');
+    Date.now=()=>opens-1;
+    assert.doesNotMatch(detail([],'lmz',false,{...slot,teeTime}),/已完赛|快速录入/);
+    Date.now=()=>opens;
     const started=detail([],'lmz',false,{...slot,teeTime});
-    assert.match(started,/>提交成绩</);
+    assert.match(started,/>快速录入</);
     assert.doesNotMatch(started,/已完赛/);
     Date.now=()=>tee+270*60_000-1;
     assert.doesNotMatch(detail([],'lmz',false,{...slot,teeTime}),/已完赛/);
     Date.now=()=>tee+270*60_000;
-    assert.match(detail([],'lmz',false,{...slot,teeTime}),/已完赛.*提交成绩/);
+    assert.match(detail([],'lmz',false,{...slot,teeTime}),/已完赛.*快速录入/);
   }
   Date.now=()=>Date.parse(date+'T07:33:00+08:00');
-  assert.match(detail([card]),/>修改成绩</);
-  assert.doesNotMatch(detail([],'clt'),/提交成绩|修改成绩/);
-  assert.doesNotMatch(detail([],'lmz',true),/提交成绩|修改成绩/);
-  assert.doesNotMatch(detail([],'lmz',false,{...slot,teeTime:'待定'}),/提交成绩/);
+  assert.match(detail([card]),/>快速录入 · 修改成绩</);
+  assert.doesNotMatch(detail([],'clt'),/快速录入|修改成绩/);
+  assert.doesNotMatch(detail([],'lmz',true),/快速录入|修改成绩/);
+  assert.match(detail([],'lmz',false,{...slot,teeTime:'待定'}),/快速录入/);
   Date.now=()=>Date.parse('2027-01-03T10:00:00+08:00');
-  assert.match(detail([]),/aria-haspopup="dialog".*提交成绩/);
+  assert.match(detail([]),/aria-haspopup="dialog".*快速录入/);
   assert.match(detail([card]),/已交卡 · 86 杆.*修改成绩/);
   assert.match(detail([{...card,note:''}]),/修改成绩/);
-  assert.doesNotMatch(detail([card],'clt'),/提交成绩|修改成绩|个人备注/);
-  assert.doesNotMatch(detail([card],'lmz',true),/提交成绩|修改成绩/);
+  assert.doesNotMatch(detail([card],'clt'),/快速录入|修改成绩|个人备注/);
+  assert.doesNotMatch(detail([card],'lmz',true),/快速录入|修改成绩/);
   for(const other of [{playerId:'adx'},{date:'2027-01-01'},{course:'Another'},
     {note:'09:30 · Tee 1 · 同组: JMH/LMZ/ADX'},{note:'07:33 · Tee 10 · 同组: JMH/LMZ/ADX'},
     {note:'07:33 · Tee 1 · 同组: JMH/LMZ/CLT'}]) {
-    assert.match(detail([{...card,...other}]),/>提交成绩</);
+    assert.match(detail([{...card,...other}]),/>快速录入</);
   }
   const duplicate=detail([card,{...card,id:'duplicate'}]);
   assert.match(duplicate,/多张可能属于本场/);
-  assert.doesNotMatch(duplicate,/提交成绩|修改成绩/);
+  assert.doesNotMatch(duplicate,/快速录入|修改成绩/);
   const edit=renderToStaticMarkup(createElement(WeeklyScoreDialog,{
     initial:{date,course:'Demo Golf',note:'',fromBooking:true,saved:card},initialTarget:'lmz',targets:['lmz'],
   }));

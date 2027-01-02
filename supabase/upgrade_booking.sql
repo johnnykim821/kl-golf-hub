@@ -48,6 +48,7 @@ CREATE TABLE IF NOT EXISTS public.kl_weekly_bookings (
 );
 
 ALTER TABLE public.kl_weekly_bookings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.kl_weekly_bookings ADD COLUMN IF NOT EXISTS manual_only boolean NOT NULL DEFAULT false;
 
 -- ============================================================================
 -- 更新公共状态 RPC：新增 weeklyBookings（最近 12 场，不含敏感会员号）
@@ -614,11 +615,11 @@ BEGIN
       ELSE public.kl_weekly_bookings.booking_id
     END,
     tee_time = CASE
-      WHEN btrim(coalesce(p_tee_time, '')) <> '' THEN btrim(p_tee_time)
+      WHEN public.kl_weekly_bookings.tee_time = '' AND btrim(coalesce(p_tee_time, '')) <> '' THEN btrim(p_tee_time)
       ELSE public.kl_weekly_bookings.tee_time
     END,
     tee_box = CASE
-      WHEN btrim(coalesce(p_tee_box, '')) <> '' THEN btrim(p_tee_box)
+      WHEN public.kl_weekly_bookings.tee_box = '' AND btrim(coalesce(p_tee_box, '')) <> '' THEN btrim(p_tee_box)
       ELSE public.kl_weekly_bookings.tee_box
     END,
     session_name = coalesce(NULLIF(btrim(p_session_name), ''), public.kl_weekly_bookings.session_name),
@@ -641,7 +642,19 @@ BEGIN
     END,
     edit_message = coalesce(p_edit_message, public.kl_weekly_bookings.edit_message),
     updated_at = now()
+  -- Check under the row lock. A log replay must never replace a manual
+  -- flight, confirmed roster, or a slot the captain has already maintained.
+  WHERE NOT kl_weekly_bookings.manual_only
+    AND (p_edit_status IS NOT NULL OR v_clean_date = '2026-12-26' OR (
+      kl_weekly_bookings.edit_status <> 'synced'
+      AND kl_weekly_bookings.booking_id IN ('', EXCLUDED.booking_id)
+      AND kl_weekly_bookings.tee_time IN ('', EXCLUDED.tee_time)
+      AND kl_weekly_bookings.tee_box IN ('', EXCLUDED.tee_box)
+    ))
   RETURNING * INTO v_saved;
+  IF NOT FOUND THEN
+    RETURN jsonb_build_object('playDate', v_clean_date, 'skipped', true);
+  END IF;
 
   RETURN jsonb_build_object(
     'playDate', v_saved.play_date,

@@ -1,9 +1,10 @@
-import {useState} from 'react';
+import {useId, useState, type ReactNode} from 'react';
 import {ChevronDown} from 'lucide-react';
 import {summarize} from '../utils/holeScores';
 import type {Card} from '../utils/club';
 
 export type ScorePlayer = {id:string; card?:Card; strokes?: (number|null)[]};
+export type LiveScoresEditor = {id:string; content:ReactNode; busy:boolean};
 const relative = (n:number) => n===0?'E':n>0?'+'+n:String(n);
 
 export function HoleScoreGrid({
@@ -55,10 +56,15 @@ export function HoleScoreGrid({
   );
 }
 
-function Breakdown({player,pars}:{player:ScorePlayer;pars:number[]}) {
+function Breakdown({id,player,pars}:{id?:string;player:ScorePlayer;pars:number[]}) {
   const {strokes,card} = player;
   const totals = strokes && summarize(pars,strokes);
-  return <div className="mt-3 rounded-xl border border-green-950/10 bg-white p-2.5 text-[#0E3B2B]">
+  return <div
+    id={id}
+    role="region"
+    aria-label={`${player.id.toUpperCase()} 逐洞成绩`}
+    className="mt-3 rounded-xl border border-green-950/10 bg-white p-2.5 text-[#0E3B2B]"
+  >
     <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-semibold">
       <b>{player.id.toUpperCase()}</b>
       {card ? <span>前九 {card.front9}　后九 {card.back9}　总杆 {card.score}</span> :
@@ -68,34 +74,115 @@ function Breakdown({player,pars}:{player:ScorePlayer;pars:number[]}) {
   </div>;
 }
 
-export function LiveScores({players,pars,compact=false,loggedIn}:{
-  players:ScorePlayer[];pars:number[];compact?:boolean;loggedIn:boolean;
+export function LiveScores({players,pars,compact=false,loggedIn,editor}:{
+  players:ScorePlayer[];pars:number[];compact?:boolean;loggedIn:boolean;editor?:LiveScoresEditor;
 }) {
   const [selected,setSelected]=useState('');
+  const panelId=useId();
   if (!loggedIn || !players.length) return null;
-  const current=players.find(p=>p.id===selected);
+
+  const items=players.map(player=>{
+    const summary=player.strokes && summarize(pars,player.strokes);
+    const canView=Boolean(player.card || summary?.played);
+    const isEditable=!compact && editor?.id===player.id;
+    const canOpen=isEditable || canView;
+    return {player,summary,canView,isEditable,canOpen};
+  });
+  const currentItem=!compact ? items.find(item=>item.player.id===selected && item.canOpen) : undefined;
+  const expandedId=currentItem?.player.id ?? '';
+  const isEditing=Boolean(editor && currentItem?.isEditable);
+  const busy=!compact && Boolean(editor?.busy);
+
   return <div className="min-w-0">
     <div className="grid grid-flow-col auto-cols-fr gap-1.5 text-[#0E3B2B]">
-      {players.map(player=>{
-        const {id,strokes,card}=player;
-        const summary=strokes && summarize(pars,strokes);
-        const canView=!!(card || summary?.played);
+      {items.map(({player,summary,canView,isEditable,canOpen})=>{
+        const {id,card}=player;
+        const name=id.toUpperCase();
+        const isExpanded=id===expandedId;
+        const disabled=!canOpen || busy;
+        const scoreText=card
+          ? String(card.score)
+          : summary?.played
+            ? `${relative(summary.relative)} ${summary.played}洞`
+            : '暂无成绩';
+        const ariaLabel=isEditable
+          ? `${name} ${scoreText} 记分`
+          : canView
+            ? `${name} ${scoreText} 查看成绩`
+            : `${name} 暂无成绩`;
+
         const label=<>
-          <span className="flex items-center justify-center text-[11px] font-semibold text-[#536759]">
-            {id.toUpperCase()}
-            {canView && !compact && <ChevronDown size={13} className={selected===id?'rotate-180':''}/>}
+          <span className="flex w-full min-w-0 items-center justify-center gap-0.5 text-[11px] font-semibold text-[#536759]">
+            <span className="truncate">{name}</span>
+            {canOpen && !compact && (
+              <ChevronDown
+                size={13}
+                aria-hidden="true"
+                className={`shrink-0 transition-transform ${isExpanded?'rotate-180':''}`}
+              />
+            )}
           </span>
-          <span className="block text-base font-bold leading-tight tabular-nums">
+          <span className="block w-full truncate text-base font-bold leading-tight tabular-nums">
             {card ? card.score : summary?.played ? relative(summary.relative) : '—'}
           </span>
-          {!card && !!summary?.played && <span className="block text-[11px] text-[#536759]">{summary.played}洞</span>}
+          {isEditable ? (
+            !card && summary?.played ? (
+              <span className="block w-full truncate text-[10px] leading-tight text-[#536759]">
+                {summary.played}洞·<span className="font-semibold text-[#7A5A12]">记分</span>
+              </span>
+            ) : (
+              <span className="mt-0.5 inline-flex max-w-full items-center justify-center rounded-full bg-[#FCF8EB] px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[#7A5A12] ring-1 ring-inset ring-[#C59B42]/40 group-aria-expanded:bg-white/80">
+                <span className="truncate">记分</span>
+              </span>
+            )
+          ) : (
+            !card && !!summary?.played && (
+              <span className="block w-full truncate text-[11px] text-[#536759]">{summary.played}洞</span>
+            )
+          )}
         </>;
-        return compact ? <div key={id} className="text-center">{label}</div> :
-          <button type="button" key={id} disabled={!canView} aria-expanded={id===selected}
-            className="min-h-16 rounded-xl border border-green-950/10 bg-white py-1.5 aria-expanded:border-[#C59B42] aria-expanded:bg-[#FCF8EB] enabled:hover:bg-[#F1F6F2]"
-            onClick={()=>setSelected(selected===id?'':id)}>{label}</button>;
+
+        if (compact) {
+          return <div key={id} className="min-w-0 text-center">{label}</div>;
+        }
+
+        const borderClass=isEditable ? 'border-[#C59B42]/45' : 'border-green-950/10';
+        const stateClass=busy && canOpen
+          ? 'cursor-not-allowed' + (isExpanded ? '' : ' opacity-60')
+          : canOpen ? 'cursor-pointer enabled:hover:bg-[#F1F6F2]' : 'cursor-default';
+
+        return <button
+          type="button"
+          key={id}
+          disabled={disabled}
+          aria-expanded={isExpanded}
+          aria-controls={isExpanded ? panelId : undefined}
+          aria-label={ariaLabel}
+          aria-busy={isEditable && busy ? true : undefined}
+          className={`group flex min-h-16 w-full min-w-0 flex-col items-center justify-center rounded-xl border bg-white px-1 py-1.5 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B42] aria-expanded:border-[#C59B42] aria-expanded:bg-[#FCF8EB] ${borderClass} ${stateClass}`}
+          onClick={()=>{
+            if (disabled) return;
+            setSelected(isExpanded ? '' : id);
+          }}
+        >
+          {label}
+        </button>;
       })}
     </div>
-    {!compact && current && <Breakdown player={current} pars={pars}/>}
+    {!compact && currentItem && (
+      isEditing && editor ? (
+        <div
+          id={panelId}
+          role="region"
+          aria-label={`${currentItem.player.id.toUpperCase()} 记分`}
+          aria-busy={busy || undefined}
+          className="mt-3 min-w-0"
+        >
+          {editor.content}
+        </div>
+      ) : (
+        <Breakdown id={panelId} player={currentItem.player} pars={pars}/>
+      )
+    )}
   </div>;
 }

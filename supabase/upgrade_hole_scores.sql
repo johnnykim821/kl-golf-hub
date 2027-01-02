@@ -57,8 +57,7 @@ begin
       select from public.kl_extra_rounds where day=p_day and status<>'cancelled'
         and (status in ('manual','booked') or b.tee_time<>'')))
     then raise exception '球局已变更，请刷新'; end if;
-  if t < p_day + (case when btrim(b.tee_time) ~ '^([01]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$'
-      then b.tee_time::time else time '15:00' end) then raise exception '还没到开球时间'; end if;
+  if t < p_day + time '07:00' then raise exception '还没到当天早上 7 点'; end if;
   if not coalesce(
     (b.edit_status='synced' and (b.selected_partners ? me or (me='jmh' and not b.manual_only)))
     or ((b.edit_status<>'synced' or b.selected_partners='[]') and

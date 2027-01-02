@@ -54,6 +54,13 @@ class MastersBookingTest(unittest.TestCase):
         self.assertEqual(regular["booking_id"], "02012027-003")
         self.assertEqual(regular["tee_time"], "07:45")
 
+    def test_replay_protected_by_server(self):
+        self.sb.report_sync.return_value = {"skipped": True}
+        self.sync(JAN)
+        self.sync("log updated\n")
+        self.sb.report_sync.assert_called_once()
+        worker.log.assert_called_once_with("保留网站已有球局，跳过旧抢坑记录: 2027-01-02")
+
     def test_only_second_then_first(self):
         self.sync(START + LMZ)
         players = self.sb.report_sync.call_args.kwargs["synced_players"]

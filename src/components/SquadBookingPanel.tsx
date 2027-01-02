@@ -41,6 +41,7 @@ import { bookingCycle, bookingLineup, roundTiming, weeklyDates } from '../utils/
 import { matchesBooking, type Card } from '../utils/club';
 import { ScoreDialog, ScoreLaunchButton } from './ScoreDialog';
 import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
+import { InlineHoleScore, type WeeklyDraft, type WeeklyScoreDialogProps } from './WeeklyScoreDialog';
 import { LiveScores, type ScorePlayer } from './LiveScores';
 import courses from '../data/courses.json';
 import { coursePars, scoreCourses, type HoleSession } from '../utils/useHoleScores';
@@ -53,6 +54,7 @@ interface SquadBookingPanelProps {
   isSkippedSaturday?: boolean;
   onResumeSaturday?: () => Promise<void> | void;
   cards?: Card[];
+  onSubmitHoles?: (initial: WeeklyScoreDialogProps['initial'], draft: WeeklyDraft) => Promise<void>;
   onScore?: (booking: WeeklyBookingRecord, saved?: RoundRecord) => void;
   cycle?: ReturnType<typeof bookingCycle>;
   chosenDate?: string;
@@ -118,7 +120,7 @@ export function weeklyPrefill(date:string, record?:WeeklyBookingRecord) {
 }
 
 export function SquadBookingPanel({
-  compact, open, live, isSkippedSaturday = false, onResumeSaturday, cards = [], onScore,
+  compact, open, live, isSkippedSaturday = false, onResumeSaturday, cards = [], onScore, onSubmitHoles,
   cycle = bookingCycle(), chosenDate = cycle.defaultSat, setSelectedDate,
   members,
   weeklyBookings,
@@ -163,8 +165,9 @@ export function SquadBookingPanel({
   const isManualOnly = Boolean(activeRecord.manualOnly);
   const maxPickCount = isManualOnly ? 4 : 3;
   const candidatePool = isManualOnly ? ALL_CORE_MEMBER_IDS : PARTNER_CANDIDATE_IDS;
-  const { scoresOpenAt, finishesAt } = roundTiming(selectedDate, activeRecord.teeTime || extra?.teeTime);
-  const started = cycle.now >= scoresOpenAt && !isSkipped &&
+  const [submittingHoles, setSubmittingHoles] = useState(false);
+  const { scoresOpenAt, startsAt, finishesAt } = roundTiming(selectedDate, activeRecord.teeTime || extra?.teeTime);
+  const scoresOpen = cycle.now >= scoresOpenAt && !isSkipped &&
     (!extra || extra.status === 'manual' || extra.status === 'booked');
 
   // Auto-poll Supabase ONLY when booking exists and worker is actively running/claiming the edit
@@ -480,11 +483,14 @@ export function SquadBookingPanel({
     }
   };
 
-  const matching = started ? cards.filter(c=>matchesBooking(c,activeRecord)) : [];
+  const matching = scoresOpen ? cards.filter(c=>matchesBooking(c,activeRecord)) : [];
   const confirmed:CoreMemberId[] = !isSynced ? [] :
     !isManualOnly && !activeRecord.selectedPartners.length ? ['jmh'] : bookingLineup(activeRecord);
-  const playerIds = confirmed.length ? confirmed :
-    [...new Set([...activeFlightIds, ...matching.map(c=>c.playerId), ...(live?.rows.map(r=>r.player) ?? [])])];
+  const eligibleForHoles = myMemberId && (isSynced && activeRecord.selectedPartners.length
+    ? confirmed.includes(myMemberId)
+    : myExistingSignup?.status === 'in' || (isAdmin && !isManualOnly && myExistingSignup?.status !== 'out'));
+  const playerIds = confirmed.length && activeRecord.selectedPartners.length ? confirmed :
+    [...new Set([...activeFlightIds, ...(eligibleForHoles && myMemberId ? [myMemberId] : []), ...matching.map(c=>c.playerId), ...(live?.rows.map(r=>r.player) ?? [])])];
   const players:ScorePlayer[] = playerIds.map(id=>{
     const results = matching.filter(c=>c.playerId===id);
     const card = results.length===1 ? results[0] : undefined;
@@ -498,9 +504,9 @@ export function SquadBookingPanel({
     return {id,card,strokes};
   });
   const count = players.filter(p=>p.card).length;
-  const isFinished = cycle.now >= finishesAt || (started && confirmed.length>0 && count===confirmed.length);
-  const scoreView = (compact:boolean) => <LiveScores key={selectedDate} compact={compact}
-    players={players} pars={live?.pars??[]} loggedIn={!!currentUser}/>;
+  const isFinished = cycle.now >= finishesAt || (scoresOpen && confirmed.length>0 && count===confirmed.length);
+  const roundStatus = isFinished ? '已完赛' : startsAt && cycle.now >= startsAt ? '进行中' : '可记分';
+  const scoreProps = {players, pars:live?.pars ?? [], loggedIn:!!currentUser};
 
   if (compact && open) {
     const row = 'lg:grid lg:grid-cols-[1fr_1fr_0.8fr_1.25fr] lg:items-center lg:gap-x-5 lg:pt-3';
@@ -530,7 +536,7 @@ export function SquadBookingPanel({
     const scoreDay = today >= selectedDate;
     const rsvp = myExistingSignup?.status;
     const canRespond = !scoreDay && myMemberId && !isSynced;
-    const status = isFinished ? '已完赛' : started ? '进行中' : inFlight ? '已入组' : rsvp ? {in:'已报名',maybe:'待定',out:'已请假'}[rsvp] : '';
+    const status = scoresOpen ? roundStatus : inFlight ? '已入组' : rsvp ? {in:'已报名',maybe:'待定',out:'已请假'}[rsvp] : '';
 
     return <section className={card + ' ' + row}>
       <button type="button" onClick={()=>open('booking')} className={details}>
@@ -538,19 +544,19 @@ export function SquadBookingPanel({
           <Flag size={16} className="text-[#A87C1F]"/>{matchTitle}
           {extra && <span className="shrink-0 rounded-full bg-[#FAF1D9] px-2 py-0.5 text-xs text-[#785918]">{getWeekdayLabel(selectedDate)}</span>}
         </span>
-        <span className="shrink-0 text-xs font-medium text-[#785918]">{started?'查看成绩':'球局详情'} ›</span>
+        <span className="shrink-0 text-xs font-medium text-[#785918]">{scoresOpen?'查看成绩':'球局详情'} ›</span>
       </button>
       <div className={venue}>
         <p className="text-base font-bold text-[#0E3B2B]">{selectedDate.slice(5).replace('-','/')} · {activeRecord.courseName || 'Bukit Jalil'}</p>
         <b className="text-sm tabular-nums text-[#0E3B2B]">{activeRecord.teeTime || '时间待定'}</b>
       </div>
-      {started && currentUser ? (
+      {scoresOpen && currentUser ? (
         <div className="mt-2 lg:col-span-2 lg:mt-0 lg:flex lg:items-center lg:gap-4">
           <div className="mb-1.5 flex justify-between text-xs text-[#536759] lg:mb-0 lg:flex-col lg:gap-1">
             <span className="font-semibold text-[#14533C]">{status}</span>
             {!!confirmed.length && <span>已交卡 {count}/{confirmed.length}</span>}
           </div>
-          <div className="lg:flex-1">{scoreView(true)}</div>
+          <div className="lg:flex-1"><LiveScores {...scoreProps} compact/></div>
         </div>
       ) : (
         <div className={'my-2 flex flex-wrap justify-between gap-1 text-xs text-[#536759] lg:my-0 lg:text-sm ' +
@@ -638,22 +644,38 @@ export function SquadBookingPanel({
   const mine = matching.filter(c=>c.playerId===myMemberId);
   const inLineup = isSynced && activeRecord.selectedPartners.length
     ? !!myMemberId && activeFlightIds.includes(myMemberId) : !isCoreNonParticipant;
-  const canScore = started && onScore && cycle.scheduledDates.includes(selectedDate) &&
+  const canScore = scoresOpen && onScore && cycle.scheduledDates.includes(selectedDate) &&
     (!currentUser || (myMemberId && inLineup));
-  const scoreAction = canScore && (
+  const initial = { ...weeklyPrefill(selectedDate, activeRecord), fromBooking: true, saved: mine[0] };
+  const editor = canScore && mine.length <= 1 && myMemberId && eligibleForHoles && live && onSubmitHoles
+    ? {
+        id: myMemberId, busy: submittingHoles,
+        content: <InlineHoleScore initial={initial} holes={live} busy={submittingHoles}
+          setBusy={setSubmittingHoles} onSave={draft => onSubmitHoles(initial, draft)}/>,
+      } : undefined;
+  const scoreBoard = scoresOpen && currentUser && (
+    <div className="mt-4">
+      <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#536759]">
+        <span>本场成绩</span>
+        {!!confirmed.length && <span>已交卡 {count}/{confirmed.length}</span>}
+      </div>
+      <LiveScores key={JSON.stringify([selectedDate, myMemberId, live?.slot])} {...scoreProps} editor={editor}/>
+    </div>
+  );
+  const scoreAction = canScore && !submittingHoles && (
     <div className="mt-4">
       {mine.length > 1 ? (
         <p role="status" className="text-sm text-amber-900">找到多张可能属于本场的球卡，请在「战绩趋势」中核对后修改。</p>
       ) : (
         <ScoreLaunchButton
-          label={!currentUser ? '登录后提交成绩' : mine.length ? '修改成绩' : '提交成绩'}
+          label={!currentUser ? '登录后快速录入' : mine.length ? '快速录入 · 修改成绩' : '快速录入'}
           onClick={() => currentUser ? onScore(activeRecord, mine[0]) : onOpenAuth('login')}
         />
       )}
     </div>
   );
 
-  if (isFinished || (started && isSynced)) {
+  if (isFinished || (scoresOpen && isSynced)) {
     return (
       <div className="overflow-hidden rounded-2xl border border-[#C59B42]/45 bg-gradient-to-br from-white via-[#FCFBF7] to-[#F4F8F5] p-4 shadow-sm sm:p-5">
         {/* Scorecard header */}
@@ -662,7 +684,7 @@ export function SquadBookingPanel({
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E3B2B] px-3 py-1 text-xs font-bold text-[#E5C16C]">
                 <Flag className="h-3.5 w-3.5" />
-                {isFinished ? (extra ? matchTitle + ' · 本场已完赛' : '周六 18 洞 · 本周已完赛') : matchTitle + ' · 进行中'}
+                {isFinished ? (extra ? matchTitle + ' · 本场已完赛' : '周六 18 洞 · 本周已完赛') : matchTitle + ' · ' + roundStatus}
               </span>
               {mine.length === 1 && <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
                 <CheckCircle2 className="h-3.5 w-3.5" />
@@ -713,17 +735,8 @@ export function SquadBookingPanel({
           </div>
         </div>
 
+        {scoreBoard}
         {scoreAction}
-
-        {started && currentUser && (
-          <div className="mt-4">
-            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#536759]">
-              <span>本场成绩</span>
-              {!!confirmed.length && <span>已交卡 {count}/{confirmed.length}</span>}
-            </div>
-            {scoreView(false)}
-          </div>
-        )}
       </div>
     );
   }
@@ -869,8 +882,8 @@ export function SquadBookingPanel({
         </div>
       </div>
 
+      {scoreBoard}
       {scoreAction}
-      {started && currentUser && <div className="mt-4">{scoreView(false)}</div>}
 
       {/* 4-Step Weekly Workflow Progress Strip */}
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">

@@ -10,6 +10,7 @@ const {outputFiles}=await build({stdin:{contents:`
  export {SquadBookingPanel} from './src/components/SquadBookingPanel';
  export {bookingCycle} from './src/utils/bookingDates';
  export {coursePars,scoreCourses} from './src/utils/useHoleScores';
+ export {InlineHoleScore} from './src/components/WeeklyScoreDialog';
  export {HolePad} from './src/components/HolePad';
 `,resolveDir:process.cwd()},bundle:true,write:false,platform:'node',format:'cjs',jsx:'automatic',
  external:['react','react/*'],define:{'import.meta.env':'{}'}});
@@ -49,8 +50,10 @@ const render=(time,cards=[],currentUser=viewer,booking=game)=>renderToStaticMark
   eventCheers:[],storageMode:'local',currentUser,live,cards
 }));
 const cards=['jmh','adx','lmz'].map((playerId,i)=>({playerId,date,course,score:88+i,group:''}));
-assert.match(render('07:32'),/球局详情/);
-assert.doesNotMatch(render('07:32'),/查看成绩|1洞|进行中/);
+assert.match(render('06:59:59'),/球局详情/);
+assert.doesNotMatch(render('06:59:59'),/查看成绩|1洞|进行中/);
+assert.match(render('07:00'),/查看成绩.*可记分/);
+assert.doesNotMatch(render('07:32'),/球局详情|进行中/);
 assert.match(render('07:33',cards.slice(0,2)),/查看成绩.*进行中.*已交卡 2\/3.*88.*89.*\+1.*1洞/);
 assert.doesNotMatch(render('07:33',cards.slice(0,2),null),/已交卡|>88<|1洞|>\+1</);
 assert.match(render('07:34',cards),/已完赛.*已交卡 3\/3/);
@@ -58,3 +61,21 @@ assert.match(render('07:34',cards.slice(1),viewer,{...game,manualOnly:true}),/�
 assert.match(render('07:34',[],viewer,{...game,selectedPartners:[]}),/进行中/);
 assert.match(render('12:03',cards.slice(0,1)),/已完赛.*已交卡 1\/3/);
 console.log('Relative strokes, totals, course parity, live visibility, confirmed rosters and deadlines passed.');
+
+const detail=(id,booking=game)=>renderToStaticMarkup(createElement(SquadBookingPanel,{
+  cycle:bookingCycle(Date.parse(date+'T07:00:00+08:00')),members:[],weeklyBookings:[booking],
+  eventCheers:[],storageMode:'supabase',currentUser:{squadMemberId:id},live:{...live,strokes:empty},
+  onScore(){},onSubmitHoles(){}
+}));
+assert.match(detail('jmh'),/本场成绩.*aria-label="JMH 暂无成绩 记分".*LMZ .*查看成绩.*快速录入/);
+assert.match(detail('adx'),/aria-label="ADX 暂无成绩 记分"/);
+assert.doesNotMatch(detail('jmh',{...game,manualOnly:true}),/记分"|快速录入/);
+assert.doesNotMatch(detail('clt'),/记分"|快速录入/);
+
+const inline=(strokes,pending=false,saved)=>renderToStaticMarkup(createElement(bundle.exports.InlineHoleScore,{
+  initial:{date,course,note:'',fromBooking:true,saved},holes:{pars,strokes,pending,startHole:1},busy:false,
+}));
+assert.doesNotMatch(inline(empty),/dialog|提交逐洞成绩/);
+assert.match(inline(pars,true),/同步完成后可交卡.*<button type="button" disabled="".*提交逐洞成绩/);
+assert.match(inline(pars),/总杆 72.*提交逐洞成绩/);
+assert.match(inline(pars,false,{...cards[0],note:'',front9:44,back9:44}),/更新逐洞成绩/);

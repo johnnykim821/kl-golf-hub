@@ -138,19 +138,19 @@ const extraDetails=(clock,status)=>renderToStaticMarkup(createElement(SquadBooki
   weeklyBookings:[{...friday,editStatus:'synced',selectedPartners:['adx']},jan],
   cycle:at(clock,[{...game,status}]),chosenDate:friday.playDate,isSkippedSaturday:true,
 }));
-assert.match(extraDetails('2027-01-02T12:00','booked'),/新赛季揭幕战.*已完赛.*提交成绩/);
+assert.match(extraDetails('2027-01-02T12:00','booked'),/新赛季揭幕战.*已完赛.*快速录入/);
 for(const status of ['booked','manual']) {
-  assert.doesNotMatch(extraDetails('2027-01-01T07:44:59',status),/已完赛|提交成绩|修改成绩/);
-  assert.match(extraDetails('2027-01-01T07:45',status),/提交成绩/);
+  assert.doesNotMatch(extraDetails('2027-01-01T06:59:59',status),/已完赛|快速录入|修改成绩/);
+  assert.match(extraDetails('2027-01-01T07:00',status),/快速录入/);
   assert.doesNotMatch(extraDetails('2027-01-01T12:14:59',status),/已完赛/);
-  assert.match(extraDetails('2027-01-01T12:14:59',status),/提交成绩/);
+  assert.match(extraDetails('2027-01-01T12:14:59',status),/快速录入/);
 }
-assert.match(extraDetails('2027-01-01T12:15','booked'),/已完赛.*提交成绩/);
+assert.match(extraDetails('2027-01-01T12:15','booked'),/已完赛.*快速录入/);
 assert.doesNotMatch(renderGame(friday.playDate,at('2027-01-01T12:14',[game])),/已完赛/);
 assert.match(renderGame(friday.playDate,at('2027-01-01T12:15',[game])),/已完赛/);
 assert.doesNotMatch(renderGame(jan.playDate,at('2027-01-02T12:20')),/已完赛/);
 assert.match(renderGame(jan.playDate,at('2027-01-02T12:21')),/已完赛/);
-for(const status of ['failed','uncertain','scheduled'])assert.doesNotMatch(extraDetails('2027-01-01T16:00',status),/提交成绩|修改成绩/);
+for(const status of ['failed','uncertain','scheduled'])assert.doesNotMatch(extraDetails('2027-01-01T16:00',status),/快速录入|修改成绩/);
 
 // External booking mode (manualOnly): up to 4 players without forcing JMH, never shows auto-edit queue copy
 assert.deepEqual(bookingLineup({ selectedPartners: ['adx', 'jhm'], manualOnly: false }), ['jmh', 'adx', 'jhm']);
@@ -192,14 +192,14 @@ const manualFinishedJhm = renderToStaticMarkup(createElement(SquadBookingPanel, 
   cycle: at('2027-01-01T16:00', [{ ...game, status: 'booked', teeTime: '07:33' }]),
   chosenDate: friday.playDate, eventCheers: [], storageMode: 'local',
 }));
-assert.match(manualFinishedJhm, /提交成绩/);
+assert.match(manualFinishedJhm, /快速录入/);
 const manualFinishedJmh = renderToStaticMarkup(createElement(SquadBookingPanel, {
   members: squad.members, currentUser: { squadMemberId: 'jmh' }, onScore() {},
   weeklyBookings: [manualFriday, jan],
   cycle: at('2027-01-01T16:00', [{ ...game, status: 'booked', teeTime: '07:33' }]),
   chosenDate: friday.playDate, eventCheers: [], storageMode: 'local',
 }));
-assert.doesNotMatch(manualFinishedJmh, /提交成绩|修改成绩/);
+assert.doesNotMatch(manualFinishedJmh, /快速录入|修改成绩/);
 console.log('External booking mode (manualOnly, no forced JMH) passed.');
 
 // Trends view merges Masters (including LJ) + extra rounds, keeps Masters read-only, and derives min PB
