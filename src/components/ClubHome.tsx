@@ -52,12 +52,16 @@ const tools: Record<string, [string, LucideIcon]> = {
 };
 const items: Shortcut[] = clubTools.map(id => ({ id, label: tools[id][0], icon: tools[id][1] }));
 
-export const shortcutKey = (user: AuthUser | null) => 'kl_shortcuts_v1:' + (user?.id ?? 'guest');
+const previousDefaults = ['score', 'trends', 'leaderboard', 'range', 'duel', 'prediction', 'trophies', 'report'];
+export const shortcutKey = (user: AuthUser | null) => 'kl_shortcuts_v2:' + (user?.id ?? 'guest');
 export function readShortcuts(key: string) {
   if (typeof window === 'undefined') return defaults;
   try {
-    const saved: unknown = JSON.parse(window.localStorage.getItem(key) ?? 'null');
+    const current = window.localStorage.getItem(key);
+    const saved: unknown = JSON.parse(current ?? window.localStorage.getItem(key.replace(/^kl_shortcuts_v2:/, 'kl_shortcuts_v1:')) ?? 'null');
     if (Array.isArray(saved) && saved.length === defaults.length && new Set(saved).size === saved.length) {
+      // Only migrate the old preset. A new explicit swap back to it must survive reloads.
+      if (current === null && saved.every((id, i) => id === previousDefaults[i])) return defaults;
       // Preserve valid slots when an old shortcut now belongs to a dedicated channel.
       const replacements = defaults.filter(id => !saved.includes(id));
       return saved.map(id => clubTools.includes(id) ? id : replacements.shift()!);

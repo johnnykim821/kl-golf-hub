@@ -4,8 +4,8 @@ import { ChevronRight, type LucideIcon } from 'lucide-react';
 export type Group = [string, string[]];
 
 // Every club tool lives in either the grid or its overflow menu.
-export const defaults = ['score', 'trends', 'leaderboard', 'range', 'duel', 'prediction', 'trophies', 'report'];
-export const clubTools = [...defaults, 'growth', 'challenge'];
+export const defaults = ['score', 'trends', 'leaderboard', 'range', 'duel', 'growth', 'trophies', 'report'];
+export const clubTools = [...defaults, 'prediction', 'challenge'];
 
 export function clubMenu(selected: string[]): Group[] {
   return [['', clubTools.filter(id => !selected.includes(id))]];

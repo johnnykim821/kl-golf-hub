@@ -12,7 +12,8 @@ const { outputFiles } = await build({
     export {clubMenu,moreMenu,defaults,clubTools} from './src/components/ClubMenuGroups';
     export {finalsArchive} from './src/utils/finalsArchive';
     export {FinalsArchive} from './src/components/FinalsArchive';
-    export {readShortcuts,ClubDirectory} from './src/components/ClubHome';
+    export {ShortcutPicker} from './src/components/ShortcutPicker';
+    export {readShortcuts,shortcutKey,ClubDirectory} from './src/components/ClubHome';
     export {weeklyPrefill,SquadBookingPanel} from './src/components/SquadBookingPanel';
   `,
     resolveDir: process.cwd(),
@@ -41,7 +42,9 @@ const {
   moreMenu,
   finalsArchive,
   FinalsArchive,
+  ShortcutPicker,
   readShortcuts,
+  shortcutKey,
   defaults,
   ClubDirectory,
   weeklyPrefill,
@@ -63,12 +66,20 @@ assert.equal(clubPages[route('#club-all').page], '更多球友功能');
 assert.equal(route('#club-records').page, 'home');
 assert(!('records' in clubPages));
 const menuIds = groups => groups.flatMap(([, ids]) => ids);
-assert.deepEqual(menuIds(clubMenu(defaults)), ['growth','challenge']);
+assert.deepEqual(defaults,['score','trends','leaderboard','range','duel','growth','trophies','report']);
+assert.deepEqual(menuIds(clubMenu(defaults)), ['prediction','challenge']);
 assert.deepEqual(menuIds(moreMenu), ['courses','bukit-jalil','game']);
 const all = render(ClubDirectory,{page:'all',user:null});
-assert.match(all, /更多球友功能.*成长档案.*每周挑战/);
-assert.doesNotMatch(all,/周六球局|录成绩|练习打卡|战绩中心|荣誉殿堂|每周战报/);
+assert.match(all, /更多球友功能.*趣味预测.*每周挑战/);
+assert.doesNotMatch(all,/周六球局|录成绩|练习打卡|战绩中心|荣誉殿堂|每周战报|成长档案/);
 assert.equal((all.match(/<button /g) ?? []).length,2);
+const asItem = id => ({ id, label: id, icon: () => null });
+const picker = render(ShortcutPicker, {
+  home: defaults.map(asItem), more: menuIds(clubMenu(defaults)).map(asItem), selected: 'challenge',
+});
+assert.equal((picker.match(/aria-pressed=/g) ?? []).length, 10);
+assert.equal((picker.match(/aria-pressed="true"/g) ?? []).length, 1);
+assert.match(picker, /首页常用.*growth.*更多球友功能.*prediction.*challenge/);
 const more = render(ClubDirectory,{page:'more',user:null});
 assert.match(more,/KL 球场.*主场18洞.*打18洞/);
 assert.doesNotMatch(more,/室内模拟|战绩中心|个人中心/);
@@ -89,17 +100,29 @@ for (const first of clubTools) for (const second of clubTools) {
 }
 const picked = ['challenge','range',...defaults.filter(id=>id!=='score' && id!=='range')];
 const custom = render(ClubDirectory,{page:'all',user:null,selected:picked});
-assert.match(custom,/录成绩.*成长档案/);
+assert.match(custom,/录成绩.*趣味预测/);
 assert.doesNotMatch(custom,/每周挑战|练习打卡/);
+const oldPreset = defaults.map(id => id === 'growth' ? 'prediction' : id);
+const bothOutside = ['prediction','challenge',...defaults.slice(2)];
+const oldCustom = [...oldPreset].reverse();
+assert.deepEqual(menuIds(clubMenu(bothOutside)), ['score','trends']);
 globalThis.window = {
   localStorage: {
     getItem: (k) => ({
+      'kl_shortcuts_v1:guest': JSON.stringify(oldPreset),
+      'kl_shortcuts_v1:custom': JSON.stringify(oldCustom),
+      'kl_shortcuts_v2:swapped': JSON.stringify(oldPreset),
+      'kl_shortcuts_v2:both': JSON.stringify(bothOutside),
       first: JSON.stringify(picked), bad: '{', dup: JSON.stringify(Array(8).fill('year')),
       legacy: JSON.stringify(['gtour','challenge','booking','records','range','players','growth','bag']),
-    })[k],
+    })[k] ?? null,
   },
 };
 assert.deepEqual(readShortcuts('first'), picked);
+assert.deepEqual(readShortcuts(shortcutKey(null)),defaults);
+assert.deepEqual(readShortcuts(shortcutKey({id:'custom'})),oldCustom);
+assert.deepEqual(readShortcuts(shortcutKey({id:'swapped'})),oldPreset);
+assert.deepEqual(readShortcuts(shortcutKey({id:'both'})),bothOutside);
 const migrated = readShortcuts('legacy');
 assert.equal(new Set(migrated).size,8);
 assert(migrated.every(id => clubTools.includes(id)));
