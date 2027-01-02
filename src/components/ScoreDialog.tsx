@@ -21,11 +21,13 @@ export function ScoreDialog({
   busy,
   onDismiss,
   children,
+  footer,
 }: {
   title: string;
   busy: boolean;
   onDismiss: () => void;
   children: ReactNode;
+  footer?: ReactNode;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -95,6 +97,9 @@ export function ScoreDialog({
         </button>
       </div>
       <div className="min-h-0 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">{children}</div>
+      {footer && <div className="shrink-0 border-t border-slate-200 bg-white px-4 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] sm:px-5">
+        {footer}
+      </div>}
     </dialog>
   );
 }

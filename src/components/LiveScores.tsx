@@ -1,10 +1,14 @@
-import {useId, useState, type ReactNode} from 'react';
+import {useCallback, useId, useState, type ReactNode} from 'react';
 import {ChevronDown} from 'lucide-react';
 import {summarize} from '../utils/holeScores';
 import type {Card} from '../utils/club';
 
 export type ScorePlayer = {id:string; card?:Card; strokes?: (number|null)[]};
-export type LiveScoresEditor = {id:string; content:ReactNode; busy:boolean};
+export type LiveScoresEditor = {
+  id: string;
+  strokes: (number | null)[];
+  renderDialog: (close: () => void) => ReactNode;
+};
 const relative = (n:number) => n===0?'E':n>0?'+'+n:String(n);
 
 export function HoleScoreGrid({
@@ -24,7 +28,7 @@ export function HoleScoreGrid({
           className="mt-2 grid grid-cols-9 border-t border-green-950/10 pt-2 text-center tabular-nums"
         >
           {pars.slice(start, start + 9).map((par, i) => {
-            const value = strokes[start + i];
+            const value = strokes[start + i] ?? null;
             const diff = value === null ? null : value - par;
             const mark =
               diff === null
@@ -74,10 +78,59 @@ function Breakdown({id,player,pars}:{id?:string;player:ScorePlayer;pars:number[]
   </div>;
 }
 
+function SelfBreakdown({
+  player,
+  strokes,
+  pars,
+}: {
+  player: ScorePlayer;
+  strokes: (number | null)[];
+  pars: number[];
+}) {
+  const name = player.id.toUpperCase();
+  const totals = summarize(pars, strokes);
+  const {card} = player;
+  const draftDiffers = card && strokes.some((v, i) => v !== (player.strokes?.[i] ?? null));
+
+  return (
+    <div
+      role="region"
+      aria-label={`我的逐洞记录 · ${name}`}
+      className="mt-3 rounded-xl border border-[#C59B42]/35 bg-white p-2.5 text-[#0E3B2B]"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs">
+        <b className="font-semibold">我的逐洞记录 · {name}</b>
+        <span className="text-[#536759] tabular-nums">
+          {draftDiffers && <span className="mr-1 font-semibold text-[#7A5A12]">草稿</span>}
+          已记 {totals.played}/{pars.length} 洞 · 逐洞小计{' '}
+          {totals.played ? `${totals.total} 杆（${relative(totals.relative)}）` : '—'}
+        </span>
+      </div>
+      {card && (
+        <div
+          className={
+            draftDiffers
+              ? 'mt-1.5 flex flex-wrap items-center justify-between gap-1 rounded-lg bg-[#FCF8EB] px-2 py-1 text-[11px] text-[#7A5A12] ring-1 ring-inset ring-[#C59B42]/35 tabular-nums'
+              : 'mt-1 text-[11px] text-[#536759] tabular-nums'
+          }
+        >
+          <span>
+            正式卡 前九 {card.front9} · 后九 {card.back9} · 总杆 {card.score}
+          </span>
+          {draftDiffers && <span className="font-semibold">下方为当前草稿，与正式成绩不同</span>}
+        </div>
+      )}
+      <HoleScoreGrid strokes={strokes} pars={pars} />
+    </div>
+  );
+}
+
 export function LiveScores({players,pars,compact=false,loggedIn,editor}:{
   players:ScorePlayer[];pars:number[];compact?:boolean;loggedIn:boolean;editor?:LiveScoresEditor;
 }) {
   const [selected,setSelected]=useState('');
+  const [dialogEditorId,setDialogEditorId]=useState<string | null>(null);
+  const closeDialog=useCallback(()=>setDialogEditorId(null),[]);
   const panelId=useId();
   if (!loggedIn || !players.length) return null;
 
@@ -88,18 +141,20 @@ export function LiveScores({players,pars,compact=false,loggedIn,editor}:{
     const canOpen=isEditable || canView;
     return {player,summary,canView,isEditable,canOpen};
   });
-  const currentItem=!compact ? items.find(item=>item.player.id===selected && item.canOpen) : undefined;
+  const selfItem=!compact && editor ? items.find(item=>item.isEditable) : undefined;
+  const currentItem=!compact
+    ? items.find(item=>item.player.id===selected && !item.isEditable && item.canView)
+    : undefined;
   const expandedId=currentItem?.player.id ?? '';
-  const isEditing=Boolean(editor && currentItem?.isEditable);
-  const busy=!compact && Boolean(editor?.busy);
+  const isDialogOpen=Boolean(selfItem && dialogEditorId===selfItem.player.id);
 
   return <div className="min-w-0">
     <div className="grid grid-flow-col auto-cols-fr gap-1.5 text-[#0E3B2B]">
       {items.map(({player,summary,canView,isEditable,canOpen})=>{
         const {id,card}=player;
         const name=id.toUpperCase();
-        const isExpanded=id===expandedId;
-        const disabled=!canOpen || busy;
+        const isExpanded=!isEditable && id===expandedId;
+        const disabled=!canOpen;
         const scoreText=card
           ? String(card.score)
           : summary?.played
@@ -114,7 +169,7 @@ export function LiveScores({players,pars,compact=false,loggedIn,editor}:{
         const label=<>
           <span className="flex w-full min-w-0 items-center justify-center gap-0.5 text-[11px] font-semibold text-[#536759]">
             <span className="truncate">{name}</span>
-            {canOpen && !compact && (
+            {!isEditable && canView && !compact && (
               <ChevronDown
                 size={13}
                 aria-hidden="true"
@@ -131,7 +186,7 @@ export function LiveScores({players,pars,compact=false,loggedIn,editor}:{
                 {summary.played}洞·<span className="font-semibold text-[#7A5A12]">记分</span>
               </span>
             ) : (
-              <span className="mt-0.5 inline-flex max-w-full items-center justify-center rounded-full bg-[#FCF8EB] px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[#7A5A12] ring-1 ring-inset ring-[#C59B42]/40 group-aria-expanded:bg-white/80">
+              <span className="mt-0.5 inline-flex max-w-full items-center justify-center rounded-full bg-[#FCF8EB] px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[#7A5A12] ring-1 ring-inset ring-[#C59B42]/40">
                 <span className="truncate">记分</span>
               </span>
             )
@@ -147,21 +202,23 @@ export function LiveScores({players,pars,compact=false,loggedIn,editor}:{
         }
 
         const borderClass=isEditable ? 'border-[#C59B42]/45' : 'border-green-950/10';
-        const stateClass=busy && canOpen
-          ? 'cursor-not-allowed' + (isExpanded ? '' : ' opacity-60')
-          : canOpen ? 'cursor-pointer enabled:hover:bg-[#F1F6F2]' : 'cursor-default';
+        const stateClass=canOpen ? 'cursor-pointer enabled:hover:bg-[#F1F6F2]' : 'cursor-default';
 
         return <button
           type="button"
           key={id}
           disabled={disabled}
-          aria-expanded={isExpanded}
-          aria-controls={isExpanded ? panelId : undefined}
+          aria-haspopup={isEditable ? 'dialog' : undefined}
+          aria-expanded={isEditable ? undefined : isExpanded}
+          aria-controls={!isEditable && isExpanded ? panelId : undefined}
           aria-label={ariaLabel}
-          aria-busy={isEditable && busy ? true : undefined}
-          className={`group flex min-h-16 w-full min-w-0 flex-col items-center justify-center rounded-xl border bg-white px-1 py-1.5 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B42] aria-expanded:border-[#C59B42] aria-expanded:bg-[#FCF8EB] ${borderClass} ${stateClass}`}
+          className={`flex min-h-16 w-full min-w-0 flex-col items-center justify-center rounded-xl border bg-white px-1 py-1.5 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B42] aria-expanded:border-[#C59B42] aria-expanded:bg-[#FCF8EB] ${borderClass} ${stateClass}`}
           onClick={()=>{
             if (disabled) return;
+            if (isEditable) {
+              setDialogEditorId(id);
+              return;
+            }
             setSelected(isExpanded ? '' : id);
           }}
         >
@@ -169,20 +226,12 @@ export function LiveScores({players,pars,compact=false,loggedIn,editor}:{
         </button>;
       })}
     </div>
-    {!compact && currentItem && (
-      isEditing && editor ? (
-        <div
-          id={panelId}
-          role="region"
-          aria-label={`${currentItem.player.id.toUpperCase()} 记分`}
-          aria-busy={busy || undefined}
-          className="mt-3 min-w-0"
-        >
-          {editor.content}
-        </div>
-      ) : (
-        <Breakdown id={panelId} player={currentItem.player} pars={pars}/>
-      )
+    {selfItem && editor && (
+      <SelfBreakdown player={selfItem.player} strokes={editor.strokes} pars={pars} />
     )}
+    {!compact && currentItem && (
+      <Breakdown id={panelId} player={currentItem.player} pars={pars} />
+    )}
+    {isDialogOpen && editor?.renderDialog(closeDialog)}
   </div>;
 }

@@ -2,11 +2,11 @@
 import assert from 'node:assert/strict';
 import {build} from 'esbuild';
 const { outputFiles } = await build({
-  stdin: { contents: "export * from './src/utils/notices'; export {bookingCycle} from './src/utils/bookingDates';",
+  stdin: { contents: "export * from './src/utils/notices'; export * from './src/utils/leaderboard'; export {bookingCycle} from './src/utils/bookingDates';",
     resolveDir: process.cwd() },
   format:'esm',bundle:true,write:false,
 });
-const { acknowledge, changed, clubSignals, tourSignals, bookingCycle } =
+const { acknowledge, changed, clubSignals, tourSignals, bookingCycle, boardChanges, squadRecords } =
   await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
 
 const previous = {'news.quiz':'q1','news.bag':'b1','visit.news':'edition1'};
@@ -65,3 +65,24 @@ assert.deepEqual(versionOf(event),versionOf({...event,activeRound:3,leaders:[{to
 assert.ok(changed(versionOf(event),versionOf({...event,activeRound:4}),'rankings.PGA'));
 assert.ok(changed(versionOf(event),versionOf({...event,state:'FINAL'}),'rankings'));
 console.log('Notice baselines, selective reading, RSVP, score, admin and tournament checks passed');
+
+// Only effective PB improvements or changes of place count. Ties follow roster order.
+const ids = ['a','b','c'];
+const roster = { members: ids.map((id,i)=>({id, pb:80+i*5})), rounds:[] };
+const snapshot = (rounds,memberStats={}) => squadRecords(roster,{rounds,memberStats,claimedMemberIds:[]},day).mergedMembers.map(m=>m.pb);
+const base = snapshot([]);
+const ordinary = snapshot([{...card,playerId:'a',score:88}]);
+assert.deepEqual(boardChanges(ids,base,ordinary),[]);
+assert.equal('squad.leaderboard' in signals('adx',locked,after,[card]).versions,false);
+assert.deepEqual(boardChanges(ids,[],base),[]);
+assert.deepEqual(boardChanges(ids,base,[81,85,90]),[]);
+assert.deepEqual(boardChanges(ids,base,snapshot([],{c:{pb:85}})),[{id:'c',fromPb:90,pb:85,fromRank:3,rank:3}]);
+const moved = snapshot([{...card,id:'r',playerId:'c',score:78,front9:39,back9:39}]);
+assert.deepEqual(boardChanges(ids,base,moved),[
+  {id:'c',fromPb:90,pb:78,fromRank:3,rank:1},
+  {id:'a',fromPb:80,pb:80,fromRank:1,rank:2},
+  {id:'b',fromPb:85,pb:85,fromRank:2,rank:3},
+]);
+assert.deepEqual(boardChanges(ids,moved,moved),[]);
+assert.equal(boardChanges(ids,moved,base).length,3);
+console.log('PB improvements, unchanged results, stable ties and rank changes passed.');

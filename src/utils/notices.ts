@@ -78,12 +78,10 @@ export function clubSignals(cycle: ReturnType<typeof bookingCycle>, bookings: We
       tasks.push({date, label:'提交成绩', admin:false});
     }
   }
-  const scores = cards.map(c => [c.date,c.playerId,c.score,c.course]).sort();
   const week = monday(cycle.today);
   const latestWeek = cards.at(-1)?.week;
   const versions: Versions = {
     'squad.booking': version(schedule),
-    'squad.leaderboard': version(scores),
     'squad.report': version(latestWeek ? report(latestWeek,cards,week) : ''),
     'squad.challenge': week,
   };

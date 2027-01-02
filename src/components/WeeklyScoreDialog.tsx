@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useState, type FormEvent } from 'react';
 import { ScoreDialog } from './ScoreDialog';
 import { ScoreFields, type Fields } from './FinalsBoard';
 import { HolePad } from './HolePad';
@@ -284,23 +284,22 @@ function scoreProblem(submission: WeeklyDraft, coursePars?: readonly number[]) {
   }
 }
 
-export function InlineHoleScore({ initial, holes, busy, setBusy, onSave }: {
+export function HoleScoreDialog({ initial, player, holes, onClose, onSave, onScoreDraftChange }: {
   initial: WeeklyScoreDialogProps['initial'];
+  player: CoreMemberId;
   holes: HoleInput;
-  busy: boolean;
-  setBusy: (busy: boolean) => void;
+  onClose: () => void;
   onSave: (draft: WeeklyDraft) => Promise<void>;
+  onScoreDraftChange?: (open: boolean) => void;
 }) {
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  useEffect(() => {
+    onScoreDraftChange?.(true);
+    return () => onScoreDraftChange?.(false);
+  }, [onScoreDraftChange]);
   const summary = summarize(holes.pars, holes.strokes);
   const complete = summary.played === 18;
-  const footer = useRef<HTMLDivElement>(null);
-  const wasComplete = useRef(complete);
-  useEffect(() => {
-    if (complete && !wasComplete.current) footer.current?.scrollIntoView({block:'nearest'});
-    wasComplete.current = complete;
-  }, [complete]);
-
   const submit = async () => {
     if (busy || !complete || holes.pending) return;
     const draft = {
@@ -315,6 +314,7 @@ export function InlineHoleScore({ initial, holes, busy, setBusy, onSave }: {
     setError('');
     try {
       await onSave(draft);
+      onClose();
     } catch (err) {
       setError(err instanceof Error ? err.message : '提交失败，请稍后重试。');
     } finally {
@@ -322,29 +322,39 @@ export function InlineHoleScore({ initial, holes, busy, setBusy, onSave }: {
     }
   };
 
-  return <div className="min-w-0 space-y-3 text-emerald-950">
-    <div className="flex flex-wrap items-center justify-between gap-1">
-      <h4 className="text-sm font-bold">逐洞记分 · {summary.played}/18 洞</h4>
-      <span role="status" className="text-xs text-[#536759]">{holes.message}</span>
-    </div>
-    <HolePad pars={holes.pars} strokes={holes.strokes} startHole={holes.startHole}
-      disabled={busy} onPick={(i, n) => { setError(''); holes.onPick(i, n); }}/>
-    <div ref={footer} className="space-y-2 rounded-xl bg-[#0E3B2B] p-3 text-xs text-white">
-      <div className="flex flex-wrap justify-between gap-1 text-sm font-semibold tabular-nums text-[#E5C16C]">
-        <span>前九 {summary.front || '—'}</span><span>后九 {summary.back || '—'}</span>
-        <span>总杆 {summary.total || '—'} {summary.played > 0 && '（' + formatRelative(summary.relative) + '）'}</span>
-      </div>
-      <div className="flex flex-wrap gap-x-3">
-        <span>保帕 {summary.pars}</span><span>小鸟 {summary.birdies}</span>
-        {summary.eagles > 0 && <span>老鹰 {summary.eagles}</span>}
-        {summary.holeInOnes > 0 && <span>一杆进洞 {summary.holeInOnes}</span>}
-      </div>
-      <p className="text-emerald-100">逐洞自动保存，已登录球友可查看。{!complete ? '记满 18 洞后可交卡。' : holes.pending ? '同步完成后可交卡。' : ''}</p>
+  const footer = <>
+    {error && <p role="alert" className="mb-2 text-sm text-red-800">{error}</p>}
+    <div className="flex gap-2">
+      <button type="button" onClick={onClose} disabled={busy}
+        className="min-h-12 flex-1 rounded-xl border border-[#0E3B2B]/25 text-sm font-bold text-[#0E3B2B] disabled:opacity-60">
+        稍后继续
+      </button>
       {complete && <button type="button" disabled={busy || holes.pending} onClick={submit}
-        className="min-h-11 w-full rounded-lg bg-[#E5C16C] text-sm font-bold text-[#0E3B2B] disabled:opacity-60">
+        className="min-h-12 flex-1 rounded-xl bg-[#0E3B2B] text-sm font-bold text-[#E5C16C] disabled:opacity-60">
         {busy ? '提交中…' : initial.saved ? '更新逐洞成绩' : '提交逐洞成绩'}
       </button>}
     </div>
-    {error && <p role="alert" className="text-sm text-red-800">{error}</p>}
-  </div>;
+  </>;
+  return <ScoreDialog title={'逐洞记分 · ' + player.toUpperCase()} busy={busy} onDismiss={onClose} footer={footer}>
+    <div className="min-w-0 space-y-3 text-emerald-950">
+      <div className="flex flex-wrap items-center justify-between gap-1">
+        <h4 className="text-sm font-bold">已记 {summary.played}/18 洞</h4>
+        <span role="status" className="text-xs text-[#536759]">{holes.message}</span>
+      </div>
+      <HolePad pars={holes.pars} strokes={holes.strokes} startHole={holes.startHole}
+        disabled={busy} onPick={(i, n) => { setError(''); holes.onPick(i, n); }}/>
+      <div className="space-y-2 rounded-xl bg-[#0E3B2B] p-3 text-xs text-white">
+        <div className="flex flex-wrap justify-between gap-1 text-sm font-semibold tabular-nums text-[#E5C16C]">
+          <span>前九 {summary.front || '—'}</span><span>后九 {summary.back || '—'}</span>
+          <span>总杆 {summary.total || '—'} {summary.played > 0 && '（' + formatRelative(summary.relative) + '）'}</span>
+        </div>
+        <div className="flex flex-wrap gap-x-3">
+          <span>保帕 {summary.pars}</span><span>小鸟 {summary.birdies}</span>
+          {summary.eagles > 0 && <span>老鹰 {summary.eagles}</span>}
+          {summary.holeInOnes > 0 && <span>一杆进洞 {summary.holeInOnes}</span>}
+        </div>
+        <p className="text-emerald-100">逐洞自动保存，已登录球友可查看。{!complete ? '记满 18 洞后可交卡。' : holes.pending ? '同步完成后可交卡。' : ''}</p>
+      </div>
+    </div>
+  </ScoreDialog>;
 }

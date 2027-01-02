@@ -41,7 +41,7 @@ import { bookingCycle, bookingLineup, roundTiming, weeklyDates } from '../utils/
 import { matchesBooking, type Card } from '../utils/club';
 import { ScoreDialog, ScoreLaunchButton } from './ScoreDialog';
 import { getWeeklyGolfMotivation } from '../data/weeklyGolfQuotes';
-import { InlineHoleScore, type WeeklyDraft, type WeeklyScoreDialogProps } from './WeeklyScoreDialog';
+import { HoleScoreDialog, type WeeklyDraft, type WeeklyScoreDialogProps } from './WeeklyScoreDialog';
 import { LiveScores, type ScorePlayer } from './LiveScores';
 import courses from '../data/courses.json';
 import { coursePars, scoreCourses, type HoleSession } from '../utils/useHoleScores';
@@ -54,6 +54,7 @@ interface SquadBookingPanelProps {
   isSkippedSaturday?: boolean;
   onResumeSaturday?: () => Promise<void> | void;
   cards?: Card[];
+  onScoreDraftChange?: (open: boolean) => void;
   onSubmitHoles?: (initial: WeeklyScoreDialogProps['initial'], draft: WeeklyDraft) => Promise<void>;
   onScore?: (booking: WeeklyBookingRecord, saved?: RoundRecord) => void;
   cycle?: ReturnType<typeof bookingCycle>;
@@ -120,7 +121,7 @@ export function weeklyPrefill(date:string, record?:WeeklyBookingRecord) {
 }
 
 export function SquadBookingPanel({
-  compact, open, live, isSkippedSaturday = false, onResumeSaturday, cards = [], onScore, onSubmitHoles,
+  compact, open, live, isSkippedSaturday = false, onResumeSaturday, cards = [], onScore, onSubmitHoles, onScoreDraftChange,
   cycle = bookingCycle(), chosenDate = cycle.defaultSat, setSelectedDate,
   members,
   weeklyBookings,
@@ -165,7 +166,6 @@ export function SquadBookingPanel({
   const isManualOnly = Boolean(activeRecord.manualOnly);
   const maxPickCount = isManualOnly ? 4 : 3;
   const candidatePool = isManualOnly ? ALL_CORE_MEMBER_IDS : PARTNER_CANDIDATE_IDS;
-  const [submittingHoles, setSubmittingHoles] = useState(false);
   const { scoresOpenAt, startsAt, finishesAt } = roundTiming(selectedDate, activeRecord.teeTime || extra?.teeTime);
   const scoresOpen = cycle.now >= scoresOpenAt && !isSkipped &&
     (!extra || extra.status === 'manual' || extra.status === 'booked');
@@ -649,9 +649,10 @@ export function SquadBookingPanel({
   const initial = { ...weeklyPrefill(selectedDate, activeRecord), fromBooking: true, saved: mine[0] };
   const editor = canScore && mine.length <= 1 && myMemberId && eligibleForHoles && live && onSubmitHoles
     ? {
-        id: myMemberId, busy: submittingHoles,
-        content: <InlineHoleScore initial={initial} holes={live} busy={submittingHoles}
-          setBusy={setSubmittingHoles} onSave={draft => onSubmitHoles(initial, draft)}/>,
+        id: myMemberId, strokes: live.strokes,
+        renderDialog: (close: () => void) => <HoleScoreDialog initial={initial} player={myMemberId}
+          holes={live} onClose={close} onScoreDraftChange={onScoreDraftChange}
+          onSave={draft => onSubmitHoles(initial, draft)}/>,
       } : undefined;
   const scoreBoard = scoresOpen && currentUser && (
     <div className="mt-4">
@@ -662,7 +663,7 @@ export function SquadBookingPanel({
       <LiveScores key={JSON.stringify([selectedDate, myMemberId, live?.slot])} {...scoreProps} editor={editor}/>
     </div>
   );
-  const scoreAction = canScore && !submittingHoles && (
+  const scoreAction = canScore && (
     <div className="mt-4">
       {mine.length > 1 ? (
         <p role="status" className="text-sm text-amber-900">找到多张可能属于本场的球卡，请在「战绩趋势」中核对后修改。</p>

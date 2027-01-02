@@ -1,3 +1,4 @@
+import { squadRecords, type BoardChange } from '../utils/leaderboard';
 import { Badge, useReport, useViewed } from '../hooks/useNotices';
 import { clubSignals, version } from '../utils/notices';
 import { publicCards } from '../utils/mastersFinals';
@@ -22,7 +23,7 @@ import {
   resolveMemberBag,
 } from '../data/equipmentCatalog';
 import { WeeklyScoreDialog, type WeeklyDraft, type WeeklyScoreDialogProps } from './WeeklyScoreDialog';
-import { archive, clubCards, matchesBooking, mergeUnifiedRounds, monday } from '../utils/club';
+import { archive, clubCards, matchesBooking, monday } from '../utils/club';
 import { careerMedals, type MedalBook } from '../utils/careerMedals';
 import {
   encodeScoreExtrasInNote,
@@ -44,7 +45,6 @@ import type {
   CoreMemberId,
   RoundRecord,
   SquadData,
-  SquadMember,
   StorageMode,
 } from '../types';
 import {
@@ -57,6 +57,8 @@ import {
 
 interface SquadSectionProps {
   data: SquadData;
+  records?: ReturnType<typeof squadRecords>;
+  boardChanges?: BoardChange[];
   currentUser: AuthUser | null;
   syncState: ClubSyncState;
   storageMode: StorageMode;
@@ -105,6 +107,7 @@ export function SquadSection({
   ready=true, page='home', linkedWeek='', onNavigate, onLogout,
   onScoreDraftChange,
   skippedSaturdays, schedule,
+  records, boardChanges = [],
   initialRoundHoles,
   initialExpandedHoleRoundId = null,
 }: SquadSectionProps) {
@@ -187,20 +190,9 @@ export function SquadSection({
     setTimeout(() => setFeedback(null), ms);
   };
 
-  // Merge static seed rounds with synced cloud/local rounds (synced overrides by ID)
-  const regularRounds = useMemo(() => {
-    const byId = new Map<string, RoundRecord>();
-    data.rounds.forEach((r) => byId.set(r.id, r));
-    syncState.rounds.forEach((r) => byId.set(r.id, r));
-    return Array.from(byId.values()).sort((a, b) => a.date.localeCompare(b.date));
-  }, [data.rounds, syncState.rounds]);
-
-  const memberIds = useMemo(() => data.members.map((m) => m.id), [data.members]);
-
-  // Unified 18-hole rounds for Trends & PB: regular rounds (Saturday, extra rounds, arbitrary) + published Masters rounds
-  const { rounds: allRounds, mastersIds: mastersRoundIds } = useMemo(
-    () => mergeUnifiedRounds(regularRounds, syncState.masters2026?.scores ?? [], memberIds, cycle.today),
-    [regularRounds, syncState.masters2026?.scores, memberIds, cycle.today],
+  const { regularRounds, memberIds, allRounds, mastersRoundIds, mergedMembers } = useMemo(
+    () => records?.today === cycle.today ? records : squadRecords(data, syncState, cycle.today),
+    [records, data, syncState, cycle.today],
   );
 
   const club = useMemo(() => archive(clubCards(
@@ -212,35 +204,6 @@ export function SquadSection({
     () => new Set(syncState.rounds.map((r) => r.id)),
     [syncState.rounds],
   );
-
-  // Merge member baseline data with PB/Target/Motto overrides + best recorded official 18-hole round
-  const mergedMembers: (SquadMember & { isClaimed: boolean; roundCount: number })[] = useMemo(() => {
-    return data.members.map((m) => {
-      const override = syncState.memberStats[m.id];
-      const memberRounds = allRounds.filter((r) => r.playerId === m.id);
-      const profilePb = override?.pb ?? m.pb;
-      const bestRecorded = memberRounds.reduce(
-        (best, r) => (r.score > 0 ? Math.min(best, r.score) : best),
-        Infinity,
-      );
-      const effectivePb = Math.min(profilePb, bestRecorded);
-      const effectiveTarget = override?.target ?? m.target;
-      const effectiveMotto = override?.motto || m.motto;
-      const avgScore =
-        memberRounds.length > 0
-          ? Math.round((memberRounds.reduce((a, b) => a + b.score, 0) / memberRounds.length) * 10) / 10
-          : m.avgScore;
-      return {
-        ...m,
-        pb: effectivePb,
-        target: effectiveTarget,
-        motto: effectiveMotto,
-        avgScore,
-        isClaimed: syncState.claimedMemberIds.includes(m.id as CoreMemberId),
-        roundCount: memberRounds.length,
-      };
-    });
-  }, [data.members, syncState.memberStats, syncState.claimedMemberIds, allRounds]);
 
   const [newsBook, setNewsBook] = useState<MedalBook>();
   const [roundHoles, setRoundHoles] = useState<Record<string, number[]>>(() => initialRoundHoles ?? {});
@@ -719,6 +682,7 @@ export function SquadSection({
             }
           } : undefined}
           cards={club.cards}
+          onScoreDraftChange={onScoreDraftChange}
           onSubmitHoles={page === 'booking' && scheduleReady && myMemberId
             ? (initial, draft) => saveWeeklyScore(myMemberId, draft, initial)
             : undefined}
@@ -1578,6 +1542,20 @@ export function SquadSection({
                 7 位球友 PB 排行榜
               </h3>
             </div>
+            {boardChanges.length > 0 && (
+              <section aria-label="排行榜最新动态" className="mt-3 rounded-xl border border-[#C59B42]/40 bg-[#FFFAEC] px-3 py-3 text-sm text-[#0E3B2B]">
+                <h4 className="font-bold">排行榜最新动态</h4>
+                <ul className="mt-1.5 space-y-1.5">
+                  {boardChanges.map(({ id, fromPb, pb, fromRank, rank }) => (
+                    <li key={id} className="flex flex-wrap gap-x-2 tabular-nums">
+                      <b>{id.toUpperCase()}</b>
+                      {pb < fromPb && <span>刷新个人最佳！{fromPb} → {pb} 杆</span>}
+                      {rank !== fromRank && <span>排名{rank < fromRank ? '上升' : '下降'} {Math.abs(rank - fromRank)} 位，现第 {rank} 名</span>}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             <div className="mt-3 space-y-2.5">
               {[...mergedMembers]
                 .sort((a, b) => a.pb - b.pb)
@@ -1586,11 +1564,16 @@ export function SquadSection({
                   const medals = club.awards.filter(h=>h.ids.includes(m.id));
                   const bag = resolveMemberBag(m.id, syncState.bags);
                   const driver = findEquipmentItem('driver',bag.driver);
-                  return <div key={m.id} className="rounded-xl border border-green-950/10 bg-[#FCFBF8]">
+                  const change = boardChanges.find(c => c.id === m.id);
+                  return <div key={m.id} className={'rounded-xl border ' +
+                    (change ? 'border-[#C59B42]/60 bg-[#FFF6DC]' : 'border-green-950/10 bg-[#FCFBF8]')}>
                     <div className="flex min-h-16 w-full items-center gap-2 rounded-xl px-3 text-sm">
                       <b className="grid size-7 shrink-0 place-items-center rounded-full bg-[#0E3B2B] text-[#E5C16C]">{i+1}</b>
                       <span className="min-w-0 flex-1">
                         <b>{m.name}{m.id===myMemberId?' · 我':''}</b>
+                        {change && <span className="ml-1.5 text-xs font-semibold text-[#805C11]">
+                          {change.pb < change.fromPb ? '新 PB' : change.rank < change.fromRank ? '名次上升' : '名次下降'}
+                        </span>}
                         <span className="block text-xs text-[#52695D]">目标 {m.target} · {m.roundCount} 场</span>
                       </span>
                       <b className="shrink-0 text-[#0E3B2B]">PB {m.pb}</b>

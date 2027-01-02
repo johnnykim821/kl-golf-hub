@@ -1,3 +1,5 @@
+import { useLeaderboard } from './hooks/useLeaderboard';
+import { squadRecords } from './utils/leaderboard';
 import { Badge, Notices, magazineVisit, useNoticeState } from './hooks/useNotices';
 import { clubSignals, tourSignals, version, type Versions } from './utils/notices';
 import { MagazineData, useMagazine, weekly, type Edition } from './components/Magazine';
@@ -120,7 +122,13 @@ export default function App() {
 
   const magazine = useMagazine();
   const feed = useMemo(() => contentVersions(magazine.edition),[magazine.edition]);
-  const notices = useNoticeState(sessionReady ? currentUser?.id ?? 'guest' : undefined,feed);
+  const squadData = squadJson as SquadData;
+  const clubReady = syncState !== EMPTY_SYNC_STATE && sessionReady;
+  const account = sessionReady ? currentUser?.id ?? 'guest' : undefined;
+  const today = bookingCycle().today;
+  const records = useMemo(() => squadRecords(squadData, syncState, today), [squadData, syncState, today]);
+  const board = useLeaderboard(clubReady ? account : undefined, records, activeTab === 'squad' && page === 'leaderboard');
+  const notices = useNoticeState(account, feed, board.unread);
   const {read} = notices;
   useEffect(() => {
     if (['courses','bukit-jalil','game'].includes(activeTab)) read('more.'+activeTab);
@@ -181,7 +189,6 @@ export default function App() {
   const rankingsData = rankingsJson as RankingsData;
   const coursesData = coursesJson as CoursesData;
   const bukitJalilData = bukitJalilJson as BukitJalilData;
-  const squadData = squadJson as SquadData;
 
   const refreshClubState = useCallback(async () => {
     const request = ++refreshSequence.current;
@@ -197,7 +204,6 @@ export default function App() {
     }
   }, []);
 
-  const clubReady = syncState !== EMPTY_SYNC_STATE && sessionReady;
   // Share the existing schedule and its timers. A member arriving via a deep
   // link needs one initial snapshot, but off-channel timers stay disabled.
   const clubVisible = activeTab === 'squad' || activeTab === 'more';
@@ -220,11 +226,10 @@ export default function App() {
     if (!clubReady || clubVisible) return;
     if (STORAGE_MODE === 'supabase' && (!extra.data || extra.failed || !skips.loaded || skips.failed)) return;
     const cycle = bookingCycle(Date.now(),extra.data?.rounds);
-    const rows = new Map([...squadData.rounds,...syncState.rounds].map(r=>[r.id,r]));
-    const cards = clubCards([...rows.values()],syncState.weeklyBookings ?? [],syncState.masters2026?.scores ?? [],
-      squadData.members.map(m=>m.id),cycle.today);
+    const cards = clubCards(records.regularRounds,syncState.weeklyBookings ?? [],syncState.masters2026?.scores ?? [],
+      records.memberIds,cycle.today);
     reportSignals(clubSignals(cycle,scheduledBookings(syncState.weeklyBookings,extra.data),skips.days,cards,member));
-  },[clubReady,clubVisible,syncState,squadData,extra.data,extra.failed,skips.loaded,skips.failed,skips.days,member,reportSignals]);
+  },[clubReady,clubVisible,syncState,records,extra.data,extra.failed,skips.loaded,skips.failed,skips.days,member,reportSignals]);
   function openBag(player: CoreMemberId) {
     if (!clubReady) {
       if (syncFailed) void refreshClubState();
@@ -600,6 +605,8 @@ export default function App() {
               onNavigate={setActiveTab}
               onLogout={handleLogout}
               data={squadData}
+              records={records}
+              boardChanges={board.changes}
               currentUser={currentUser}
               syncState={syncState}
               storageMode={STORAGE_MODE}

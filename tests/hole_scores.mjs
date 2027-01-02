@@ -10,7 +10,7 @@ const {outputFiles}=await build({stdin:{contents:`
  export {SquadBookingPanel} from './src/components/SquadBookingPanel';
  export {bookingCycle} from './src/utils/bookingDates';
  export {coursePars,scoreCourses} from './src/utils/useHoleScores';
- export {InlineHoleScore} from './src/components/WeeklyScoreDialog';
+ export {HoleScoreDialog} from './src/components/WeeklyScoreDialog';
  export {HolePad} from './src/components/HolePad';
 `,resolveDir:process.cwd()},bundle:true,write:false,platform:'node',format:'cjs',jsx:'automatic',
  external:['react','react/*'],define:{'import.meta.env':'{}'}});
@@ -73,10 +73,15 @@ assert.match(detail('adx'),/aria-label="ADX 暂无成绩 记分"/);
 assert.doesNotMatch(detail('jmh',{...game,manualOnly:true}),/记分"|快速录入/);
 assert.doesNotMatch(detail('clt'),/记分"|快速录入/);
 
-const inline=(strokes,pending=false,saved)=>renderToStaticMarkup(createElement(bundle.exports.InlineHoleScore,{
-  initial:{date,course,note:'',fromBooking:true,saved},holes:{pars,strokes,pending,startHole:1},busy:false,
+assert.match(detail('jmh'), /aria-haspopup="dialog" aria-label="JMH .*我的逐洞记录 · JMH.*已记 0\/18 洞/);
+assert.doesNotMatch(detail('jmh'), /<dialog|相对标准杆/);
+assert.doesNotMatch(detail('clt'), /我的逐洞记录/);
+assert.doesNotMatch(render('07:00',[],{squadMemberId:'jmh'}), /我的逐洞记录/);
+const dialog=(strokes,pending=false,saved)=>renderToStaticMarkup(createElement(bundle.exports.HoleScoreDialog,{
+  initial:{date,course,note:'',fromBooking:true,saved},holes:{pars,strokes,pending,startHole:1},player:'jmh',
 }));
-assert.doesNotMatch(inline(empty),/dialog|提交逐洞成绩/);
-assert.match(inline(pars,true),/同步完成后可交卡.*<button type="button" disabled="".*提交逐洞成绩/);
-assert.match(inline(pars),/总杆 72.*提交逐洞成绩/);
-assert.match(inline(pars,false,{...cards[0],note:'',front9:44,back9:44}),/更新逐洞成绩/);
+assert.match(dialog(empty),/<dialog.*逐洞记分 · JMH.*稍后继续/);
+assert.doesNotMatch(dialog(empty),/提交逐洞成绩/);
+assert.match(dialog(pars,true),/同步完成后可交卡.*<button type="button" disabled="".*提交逐洞成绩/);
+assert.match(dialog(pars),/总杆 72.*提交逐洞成绩/);
+assert.match(dialog(pars,false,{...cards[0],note:'',front9:44,back9:44}),/更新逐洞成绩/);

@@ -19,7 +19,7 @@ function stored(key: string): Versions {
   return {};
 }
 
-export function useNoticeState(account: string | undefined, feed: Versions) {
+export function useNoticeState(account: string | undefined, feed: Versions, boardUnread = false) {
   const key = 'kl_seen_v1:' + account;
   const [record, setRecord] = useState(() => ({key, seen:stored(key)}));
   const [club, setClub] = useState({key, data:empty});
@@ -53,7 +53,9 @@ export function useNoticeState(account: string | undefined, feed: Versions) {
     window.addEventListener('storage',sync);
     return () => window.removeEventListener('storage',sync);
   },[key,versions]);
-  const unread = (id: string) => record.key === key && changed(record.seen,versions,id);
+  const unread = (id: string) =>
+    (boardUnread && (id === 'squad' || id === 'squad.leaderboard')) ||
+    (record.key === key && changed(record.seen,versions,id));
   return {unread, read, report, tasks:data.tasks};
 }
 
