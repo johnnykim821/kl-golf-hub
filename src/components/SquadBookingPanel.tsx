@@ -735,8 +735,8 @@ export function SquadBookingPanel({
           </div>
         </div>
 
-        {scoreBoard}
         {scoreAction}
+        {scoreBoard}
       </div>
     );
   }
@@ -882,8 +882,8 @@ export function SquadBookingPanel({
         </div>
       </div>
 
-      {scoreBoard}
       {scoreAction}
+      {scoreBoard}
 
       {/* 4-Step Weekly Workflow Progress Strip */}
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">

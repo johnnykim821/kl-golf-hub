@@ -67,7 +67,8 @@ const detail=(id,booking=game)=>renderToStaticMarkup(createElement(SquadBookingP
   eventCheers:[],storageMode:'supabase',currentUser:{squadMemberId:id},live:{...live,strokes:empty},
   onScore(){},onSubmitHoles(){}
 }));
-assert.match(detail('jmh'),/本场成绩.*aria-label="JMH 暂无成绩 记分".*LMZ .*查看成绩.*快速录入/);
+assert.match(detail('jmh'),/>快速录入<.*本场成绩.*aria-label="JMH 暂无成绩 记分".*LMZ .*查看成绩/);
+assert.match(detail('jmh',{...game,editStatus:'idle'}),/>快速录入<.*本场成绩.*aria-label="JMH 暂无成绩 记分"/);
 assert.match(detail('adx'),/aria-label="ADX 暂无成绩 记分"/);
 assert.doesNotMatch(detail('jmh',{...game,manualOnly:true}),/记分"|快速录入/);
 assert.doesNotMatch(detail('clt'),/记分"|快速录入/);
